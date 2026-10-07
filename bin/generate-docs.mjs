@@ -14,6 +14,11 @@ async function generateDocs() {
   const providerDir = getArg('--provider-dir');
   const outputDir = getArg('--output-dir');
   const providerDataDir = getArg('--provider-data-dir');
+  // Render the engine's snake_case surface for the surfaces the engine actually
+  // serves. Parameters alias on methods declaring request.nativeCasing, which
+  // this generator emits; response columns and data__ body keys do NOT alias
+  // today (stackql/any-sdk#131), so they stay wire-cased.
+  const snakeCaseSurfaces = getArg('--snake-case-aliases');
 
   if (!providerName || !providerDir || !outputDir || !providerDataDir) {
     console.error('Error: Missing required arguments');
@@ -31,7 +36,11 @@ async function generateDocs() {
       providerName,
       providerDir,
       outputDir,
-      providerDataDir
+      providerDataDir,
+      ...(snakeCaseSurfaces
+        ? { snakeCaseAliases: Object.fromEntries(
+            ['fields', 'params', 'body'].map(k => [k, snakeCaseSurfaces.split(',').map(v => v.trim()).includes(k)])) }
+        : {}),
     });
     
     console.log('Documentation generated successfully:', result);

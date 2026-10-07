@@ -477,49 +477,49 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_data_sources_get"><CopyableCode code="projects_locations_data_sources_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataSourcesId"><code>dataSourcesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_sources_id"><code>data_sources_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Retrieves a supported data source and returns its settings.</td>
 </tr>
 <tr>
     <td><a href="#projects_data_sources_get"><CopyableCode code="projects_data_sources_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-dataSourcesId"><code>dataSourcesId</code></a></td>
+    <td><a href="#parameter-data_sources_id"><code>data_sources_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Retrieves a supported data source and returns its settings.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_sources_list"><CopyableCode code="projects_locations_data_sources_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists supported data sources and returns their settings.</td>
 </tr>
 <tr>
     <td><a href="#projects_data_sources_list"><CopyableCode code="projects_data_sources_list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists supported data sources and returns their settings.</td>
 </tr>
 <tr>
     <td><a href="#projects_data_sources_check_valid_creds"><CopyableCode code="projects_data_sources_check_valid_creds" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-dataSourcesId"><code>dataSourcesId</code></a></td>
+    <td><a href="#parameter-dataSourcesId"><code>dataSourcesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Returns true if valid credentials exist for the given data source and requesting user.</td>
 </tr>
 <tr>
     <td><a href="#projects_enroll_data_sources"><CopyableCode code="projects_enroll_data_sources" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td></td>
     <td></td>
     <td>Enroll data sources in a user project. This allows users to create transfer configurations for these data sources. They will also appear in the ListDataSources RPC and as such, will appear in the [BigQuery UI](https://console.cloud.google.com/bigquery), and the documents can be found in the public guide for [BigQuery Web UI](https://cloud.google.com/bigquery/bigquery-web-ui) and [Data Transfer Service](https://cloud.google.com/bigquery/docs/working-with-transfers).</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_sources_check_valid_creds"><CopyableCode code="projects_locations_data_sources_check_valid_creds" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataSourcesId"><code>dataSourcesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataSourcesId"><code>dataSourcesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Returns true if valid credentials exist for the given data source and requesting user.</td>
 </tr>
@@ -544,25 +544,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-data_sources_id">
+    <td><CopyableCode code="data_sources_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: dataSourcesId)</td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -603,9 +613,9 @@ supportsMultipleTransfers,
 transferType,
 updateDeadlineSeconds
 FROM google.bigquerydatatransfer.data_sources
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND dataSourcesId = '{{ dataSourcesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND data_sources_id = '{{ data_sources_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -634,8 +644,8 @@ supportsMultipleTransfers,
 transferType,
 updateDeadlineSeconds
 FROM google.bigquerydatatransfer.data_sources
-WHERE projectsId = '{{ projectsId }}' -- required
-AND dataSourcesId = '{{ dataSourcesId }}' -- required
+WHERE data_sources_id = '{{ data_sources_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -664,10 +674,10 @@ supportsMultipleTransfers,
 transferType,
 updateDeadlineSeconds
 FROM google.bigquerydatatransfer.data_sources
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -697,8 +707,8 @@ transferType,
 updateDeadlineSeconds
 FROM google.bigquerydatatransfer.data_sources
 WHERE projectsId = '{{ projectsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -706,6 +716,8 @@ AND pageToken = '{{ pageToken }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_data_sources_check_valid_creds"
@@ -721,8 +733,8 @@ Returns true if valid credentials exist for the given data source and requesting
 
 ```sql
 EXEC google.bigquerydatatransfer.data_sources.projects_data_sources_check_valid_creds 
-@projectsId='{{ projectsId }}' --required, 
-@dataSourcesId='{{ dataSourcesId }}' --required
+@dataSourcesId='{{ dataSourcesId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -732,7 +744,6 @@ Enroll data sources in a user project. This allows users to create transfer conf
 
 ```sql
 EXEC google.bigquerydatatransfer.data_sources.projects_enroll_data_sources 
-@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "dataSourceIds": "{{ dataSourceIds }}"
@@ -746,9 +757,9 @@ Returns true if valid credentials exist for the given data source and requesting
 
 ```sql
 EXEC google.bigquerydatatransfer.data_sources.projects_locations_data_sources_check_valid_creds 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@dataSourcesId='{{ dataSourcesId }}' --required
+@dataSourcesId='{{ dataSourcesId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>

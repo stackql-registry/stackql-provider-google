@@ -77,7 +77,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_status"><CopyableCode code="get_status" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-vpnGateway"><code>vpnGateway</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-vpn_gateway"><code>vpn_gateway</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td></td>
     <td>Returns the status for the specified VPN gateway.</td>
 </tr>
@@ -100,17 +100,17 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-region">
     <td><CopyableCode code="region" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-vpnGateway">
-    <td><CopyableCode code="vpnGateway" /></td>
+<tr id="parameter-vpn_gateway">
+    <td><CopyableCode code="vpn_gateway" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: vpnGateway)</td>
 </tr>
 </tbody>
 </table>
@@ -131,9 +131,9 @@ Returns the status for the specified VPN gateway.
 SELECT
 result
 FROM google.compute.vpn_gateways_status
-WHERE project = '{{ project }}' -- required
-AND region = '{{ region }}' -- required
-AND vpnGateway = '{{ vpnGateway }}' -- required
+WHERE region = '{{ region }}' -- required
+AND vpn_gateway = '{{ vpn_gateway }}' -- required
+AND project = '{{ project }}' -- required
 ;
 ```
 </TabItem>

@@ -53,63 +53,63 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_agents_environments_sessions_detect_intent"><CopyableCode code="projects_locations_agents_environments_sessions_detect_intent" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-sessionsId"><code>sessionsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-sessionsId"><code>sessionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_locations_agents_environments_sessions_fulfill_intent"><CopyableCode code="projects_locations_agents_environments_sessions_fulfill_intent" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-sessionsId"><code>sessionsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-sessionsId"><code>sessionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_locations_agents_environments_sessions_match_intent"><CopyableCode code="projects_locations_agents_environments_sessions_match_intent" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-sessionsId"><code>sessionsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-sessionsId"><code>sessionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_locations_agents_environments_sessions_server_streaming_detect_intent"><CopyableCode code="projects_locations_agents_environments_sessions_server_streaming_detect_intent" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-sessionsId"><code>sessionsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-sessionsId"><code>sessionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_locations_agents_sessions_detect_intent"><CopyableCode code="projects_locations_agents_sessions_detect_intent" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-sessionsId"><code>sessionsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-sessionsId"><code>sessionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_locations_agents_sessions_fulfill_intent"><CopyableCode code="projects_locations_agents_sessions_fulfill_intent" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-sessionsId"><code>sessionsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-sessionsId"><code>sessionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_locations_agents_sessions_match_intent"><CopyableCode code="projects_locations_agents_sessions_match_intent" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-sessionsId"><code>sessionsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-sessionsId"><code>sessionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_locations_agents_sessions_server_streaming_detect_intent"><CopyableCode code="projects_locations_agents_sessions_server_streaming_detect_intent" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-sessionsId"><code>sessionsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-sessionsId"><code>sessionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_locations_agents_sessions_submit_answer_feedback"><CopyableCode code="projects_locations_agents_sessions_submit_answer_feedback" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-sessionsId"><code>sessionsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-sessionsId"><code>sessionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td></td>
 </tr>
@@ -147,7 +147,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-sessionsId">
     <td><CopyableCode code="sessionsId" /></td>
@@ -158,6 +158,8 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 </table>
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_locations_agents_environments_sessions_detect_intent"
@@ -179,11 +181,11 @@ Successful response
 
 ```sql
 EXEC google.dialogflow.sessions.projects_locations_agents_environments_sessions_detect_intent 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @agentsId='{{ agentsId }}' --required, 
 @environmentsId='{{ environmentsId }}' --required, 
-@sessionsId='{{ sessionsId }}' --required 
+@sessionsId='{{ sessionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "outputAudioConfig": "{{ outputAudioConfig }}", 
@@ -200,11 +202,11 @@ Successful response
 
 ```sql
 EXEC google.dialogflow.sessions.projects_locations_agents_environments_sessions_fulfill_intent 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @agentsId='{{ agentsId }}' --required, 
 @environmentsId='{{ environmentsId }}' --required, 
-@sessionsId='{{ sessionsId }}' --required 
+@sessionsId='{{ sessionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "match": "{{ match }}", 
@@ -220,11 +222,11 @@ Successful response
 
 ```sql
 EXEC google.dialogflow.sessions.projects_locations_agents_environments_sessions_match_intent 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @agentsId='{{ agentsId }}' --required, 
 @environmentsId='{{ environmentsId }}' --required, 
-@sessionsId='{{ sessionsId }}' --required 
+@sessionsId='{{ sessionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "persistParameterChanges": {{ persistParameterChanges }}, 
@@ -240,11 +242,11 @@ Successful response
 
 ```sql
 EXEC google.dialogflow.sessions.projects_locations_agents_environments_sessions_server_streaming_detect_intent 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @agentsId='{{ agentsId }}' --required, 
 @environmentsId='{{ environmentsId }}' --required, 
-@sessionsId='{{ sessionsId }}' --required 
+@sessionsId='{{ sessionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "outputAudioConfig": "{{ outputAudioConfig }}", 
@@ -261,10 +263,10 @@ Successful response
 
 ```sql
 EXEC google.dialogflow.sessions.projects_locations_agents_sessions_detect_intent 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @agentsId='{{ agentsId }}' --required, 
-@sessionsId='{{ sessionsId }}' --required 
+@sessionsId='{{ sessionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "outputAudioConfig": "{{ outputAudioConfig }}", 
@@ -281,10 +283,10 @@ Successful response
 
 ```sql
 EXEC google.dialogflow.sessions.projects_locations_agents_sessions_fulfill_intent 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @agentsId='{{ agentsId }}' --required, 
-@sessionsId='{{ sessionsId }}' --required 
+@sessionsId='{{ sessionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "match": "{{ match }}", 
@@ -300,10 +302,10 @@ Successful response
 
 ```sql
 EXEC google.dialogflow.sessions.projects_locations_agents_sessions_match_intent 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @agentsId='{{ agentsId }}' --required, 
-@sessionsId='{{ sessionsId }}' --required 
+@sessionsId='{{ sessionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "persistParameterChanges": {{ persistParameterChanges }}, 
@@ -319,10 +321,10 @@ Successful response
 
 ```sql
 EXEC google.dialogflow.sessions.projects_locations_agents_sessions_server_streaming_detect_intent 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @agentsId='{{ agentsId }}' --required, 
-@sessionsId='{{ sessionsId }}' --required 
+@sessionsId='{{ sessionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "outputAudioConfig": "{{ outputAudioConfig }}", 
@@ -339,10 +341,10 @@ Successful response
 
 ```sql
 EXEC google.dialogflow.sessions.projects_locations_agents_sessions_submit_answer_feedback 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @agentsId='{{ agentsId }}' --required, 
-@sessionsId='{{ sessionsId }}' --required 
+@sessionsId='{{ sessionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "answerFeedback": "{{ answerFeedback }}", 

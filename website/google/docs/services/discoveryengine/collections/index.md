@@ -53,7 +53,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_collections_delete"><CopyableCode code="projects_locations_collections_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a Collection.</td>
 </tr>
@@ -73,20 +73,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-collectionsId">
-    <td><CopyableCode code="collectionsId" /></td>
+<tr id="parameter-collections_id">
+    <td><CopyableCode code="collections_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: collectionsId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 </tbody>
 </table>
@@ -105,9 +105,9 @@ Deletes a Collection.
 
 ```sql
 DELETE FROM google.discoveryengine.collections
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND collectionsId = '{{ collectionsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND collections_id = '{{ collections_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

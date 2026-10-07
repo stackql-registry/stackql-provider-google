@@ -53,8 +53,8 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#create_snapshot"><CopyableCode code="create_snapshot" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-disk"><code>disk</code></a></td>
-    <td><a href="#parameter-guestFlush"><code>guestFlush</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-disk"><code>disk</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-guest_flush"><code>guest_flush</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Creates a snapshot of a specified persistent disk. For regular snapshot<br />creation, consider using snapshots.insert<br />instead, as that method supports more features, such as creating snapshots<br />in a project different from the source disk project.</td>
 </tr>
 </tbody>
@@ -81,22 +81,22 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-zone">
     <td><CopyableCode code="zone" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-guestFlush">
-    <td><CopyableCode code="guestFlush" /></td>
+<tr id="parameter-guest_flush">
+    <td><CopyableCode code="guest_flush" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: guestFlush)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
 </tbody>
 </table>
@@ -132,11 +132,11 @@ data__sourceDiskForRecoveryCheckpoint,
 data__sourceInstantSnapshot,
 data__sourceInstantSnapshotEncryptionKey,
 data__storageLocations,
-project,
 zone,
 disk,
-guestFlush,
-requestId
+project,
+guest_flush,
+request_id
 )
 SELECT 
 '{{ chainName }}',
@@ -155,11 +155,11 @@ SELECT
 '{{ sourceInstantSnapshot }}',
 '{{ sourceInstantSnapshotEncryptionKey }}',
 '{{ storageLocations }}',
-'{{ project }}',
 '{{ zone }}',
 '{{ disk }}',
-'{{ guestFlush }}',
-'{{ requestId }}'
+'{{ project }}',
+'{{ guest_flush }}',
+'{{ request_id }}'
 RETURNING
 id,
 name,
@@ -168,6 +168,7 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -196,14 +197,14 @@ zone
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: disks_snapshot
   props:
-    - name: project
-      value: "{{ project }}"
-      description: Required parameter for the disks_snapshot resource.
     - name: zone
       value: "{{ zone }}"
       description: Required parameter for the disks_snapshot resource.
     - name: disk
       value: "{{ disk }}"
+      description: Required parameter for the disks_snapshot resource.
+    - name: project
+      value: "{{ project }}"
       description: Required parameter for the disks_snapshot resource.
     - name: chainName
       value: "{{ chainName }}"
@@ -332,10 +333,10 @@ zone
       description: |
         Cloud Storage bucket storage location of the snapshot (regional or
         multi-regional).
-    - name: guestFlush
-      value: {{ guestFlush }}
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: guest_flush
+      value: {{ guest_flush }}
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>

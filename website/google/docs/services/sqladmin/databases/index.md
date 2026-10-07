@@ -142,43 +142,43 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-database"><code>database</code></a></td>
-    <td></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-database"><code>database</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a></td>
     <td>Retrieves a resource containing information about a database inside a Cloud SQL instance.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
-    <td></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a></td>
     <td>Lists databases in the specified Cloud SQL instance.</td>
 </tr>
 <tr>
     <td><a href="#insert"><CopyableCode code="insert" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
-    <td></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a></td>
     <td>Inserts a resource containing information about a database inside a Cloud SQL instance. **Note:** You can't modify the default character set and collation.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-database"><code>database</code></a></td>
-    <td></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-database"><code>database</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a></td>
     <td>Partially updates a resource containing information about a database inside a Cloud SQL instance. This method supports patch semantics.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-database"><code>database</code></a></td>
-    <td></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-database"><code>database</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a></td>
     <td>Updates a resource containing information about a database inside a Cloud SQL instance.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-database"><code>database</code></a></td>
-    <td></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-database"><code>database</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a></td>
     <td>Deletes a database from a Cloud SQL instance.</td>
 </tr>
 </tbody>
@@ -210,6 +210,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
+</tr>
+<tr id="parameter-location">
+    <td><CopyableCode code="location" /></td>
+    <td><code>string</code></td>
     <td></td>
 </tr>
 </tbody>
@@ -240,9 +245,10 @@ project,
 selfLink,
 sqlserverDatabaseDetails
 FROM google.sqladmin.databases
-WHERE project = '{{ project }}' -- required
-AND instance = '{{ instance }}' -- required
+WHERE instance = '{{ instance }}' -- required
 AND database = '{{ database }}' -- required
+AND project = '{{ project }}' -- required
+AND location = '{{ location }}'
 ;
 ```
 </TabItem>
@@ -255,8 +261,9 @@ SELECT
 items,
 kind
 FROM google.sqladmin.databases
-WHERE project = '{{ project }}' -- required
-AND instance = '{{ instance }}' -- required
+WHERE instance = '{{ instance }}' -- required
+AND project = '{{ project }}' -- required
+AND location = '{{ location }}'
 ;
 ```
 </TabItem>
@@ -287,8 +294,9 @@ data__name,
 data__project,
 data__selfLink,
 data__sqlserverDatabaseDetails,
+instance,
 project,
-instance
+location
 )
 SELECT 
 '{{ charset }}',
@@ -300,8 +308,9 @@ SELECT
 '{{ project }}',
 '{{ selfLink }}',
 '{{ sqlserverDatabaseDetails }}',
+'{{ instance }}',
 '{{ project }}',
-'{{ instance }}'
+'{{ location }}'
 RETURNING
 name,
 acquireSsrsLeaseContext,
@@ -331,11 +340,11 @@ user
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: databases
   props:
-    - name: project
-      value: "{{ project }}"
-      description: Required parameter for the databases resource.
     - name: instance
       value: "{{ instance }}"
+      description: Required parameter for the databases resource.
+    - name: project
+      value: "{{ project }}"
       description: Required parameter for the databases resource.
     - name: charset
       value: "{{ charset }}"
@@ -375,6 +384,8 @@ user
       value:
         compatibilityLevel: {{ compatibilityLevel }}
         recoveryModel: "{{ recoveryModel }}"
+    - name: location
+      value: "{{ location }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -406,9 +417,10 @@ data__project = '{{ project }}',
 data__selfLink = '{{ selfLink }}',
 data__sqlserverDatabaseDetails = '{{ sqlserverDatabaseDetails }}'
 WHERE 
-project = '{{ project }}' --required
-AND instance = '{{ instance }}' --required
+instance = '{{ instance }}' --required
 AND database = '{{ database }}' --required
+AND project = '{{ project }}' --required
+AND location = '{{ location}}'
 RETURNING
 name,
 acquireSsrsLeaseContext,
@@ -460,9 +472,10 @@ data__project = '{{ project }}',
 data__selfLink = '{{ selfLink }}',
 data__sqlserverDatabaseDetails = '{{ sqlserverDatabaseDetails }}'
 WHERE 
-project = '{{ project }}' --required
-AND instance = '{{ instance }}' --required
+instance = '{{ instance }}' --required
 AND database = '{{ database }}' --required
+AND project = '{{ project }}' --required
+AND location = '{{ location}}'
 RETURNING
 name,
 acquireSsrsLeaseContext,
@@ -503,9 +516,10 @@ Deletes a database from a Cloud SQL instance.
 
 ```sql
 DELETE FROM google.sqladmin.databases
-WHERE project = '{{ project }}' --required
-AND instance = '{{ instance }}' --required
+WHERE instance = '{{ instance }}' --required
 AND database = '{{ database }}' --required
+AND project = '{{ project }}' --required
+AND location = '{{ location }}'
 ;
 ```
 </TabItem>

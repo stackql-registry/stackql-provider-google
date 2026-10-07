@@ -132,14 +132,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#fetch"><CopyableCode code="fetch" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dbFrameworkComplianceReportsId"><code>dbFrameworkComplianceReportsId</code></a></td>
-    <td><a href="#parameter-endTime"><code>endTime</code></a>, <a href="#parameter-filter"><code>filter</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-db_framework_compliance_reports_id"><code>db_framework_compliance_reports_id</code></a></td>
+    <td><a href="#parameter-end_time"><code>end_time</code></a>, <a href="#parameter-filter"><code>filter</code></a></td>
     <td>Fetches the framework compliance report for a given scope.</td>
 </tr>
 <tr>
     <td><a href="#aggregate"><CopyableCode code="aggregate" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dbFrameworkComplianceReportsId"><code>dbFrameworkComplianceReportsId</code></a></td>
+    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dbFrameworkComplianceReportsId"><code>dbFrameworkComplianceReportsId</code></a></td>
     <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-interval.endTime"><code>interval.endTime</code></a>, <a href="#parameter-interval.startTime"><code>interval.startTime</code></a></td>
     <td>Gets the aggregated compliance report over time for a given scope.</td>
 </tr>
@@ -164,20 +164,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-foldersId">
-    <td><CopyableCode code="foldersId" /></td>
+<tr id="parameter-db_framework_compliance_reports_id">
+    <td><CopyableCode code="db_framework_compliance_reports_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: dbFrameworkComplianceReportsId)</td>
 </tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-endTime">
-    <td><CopyableCode code="endTime" /></td>
-    <td><code>string (google-datetime)</code></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
+<tr id="parameter-projectsId">
+    <td><CopyableCode code="projectsId" /></td>
+    <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: projectsId)</td>
+</tr>
+<tr id="parameter-end_time">
+    <td><CopyableCode code="end_time" /></td>
+    <td><code>string (google-datetime)</code></td>
+    <td> (wire: endTime)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
@@ -224,10 +239,10 @@ supportedCloudProviders,
 targetResourceDetails,
 updateTime
 FROM google.assuredworkloads.db_framework_compliance_reports
-WHERE foldersId = '{{ foldersId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND dbFrameworkComplianceReportsId = '{{ dbFrameworkComplianceReportsId }}' -- required
-AND endTime = '{{ endTime }}'
+WHERE projects_id = '{{ projects_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND db_framework_compliance_reports_id = '{{ db_framework_compliance_reports_id }}' -- required
+AND end_time = '{{ end_time }}'
 AND filter = '{{ filter }}'
 ;
 ```
@@ -236,6 +251,8 @@ AND filter = '{{ filter }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="aggregate"
@@ -249,7 +266,7 @@ Gets the aggregated compliance report over time for a given scope.
 
 ```sql
 EXEC google.assuredworkloads.db_framework_compliance_reports.aggregate 
-@foldersId='{{ foldersId }}' --required, 
+@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @dbFrameworkComplianceReportsId='{{ dbFrameworkComplianceReportsId }}' --required, 
 @filter='{{ filter }}', 

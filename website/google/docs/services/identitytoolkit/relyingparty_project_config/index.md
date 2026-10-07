@@ -133,7 +133,7 @@ The following methods are available for this resource:
     <td><a href="#get_project_config"><CopyableCode code="get_project_config" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
-    <td><a href="#parameter-delegatedProjectNumber"><code>delegatedProjectNumber</code></a>, <a href="#parameter-projectNumber"><code>projectNumber</code></a></td>
+    <td><a href="#parameter-delegated_project_number"><code>delegated_project_number</code></a>, <a href="#parameter-project_number"><code>project_number</code></a></td>
     <td>Get project configuration.</td>
 </tr>
 </tbody>
@@ -152,15 +152,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-delegatedProjectNumber">
-    <td><CopyableCode code="delegatedProjectNumber" /></td>
+<tr id="parameter-delegated_project_number">
+    <td><CopyableCode code="delegated_project_number" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: delegatedProjectNumber)</td>
 </tr>
-<tr id="parameter-projectNumber">
-    <td><CopyableCode code="projectNumber" /></td>
+<tr id="parameter-project_number">
+    <td><CopyableCode code="project_number" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectNumber)</td>
 </tr>
 </tbody>
 </table>
@@ -192,8 +192,8 @@ resetPasswordTemplate,
 useEmailSending,
 verifyEmailTemplate
 FROM google.identitytoolkit.relyingparty_project_config
-WHERE delegatedProjectNumber = '{{ delegatedProjectNumber }}'
-AND projectNumber = '{{ projectNumber }}'
+WHERE delegated_project_number = '{{ delegated_project_number }}'
+AND project_number = '{{ project_number }}'
 ;
 ```
 </TabItem>

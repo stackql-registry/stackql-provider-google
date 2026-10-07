@@ -77,21 +77,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-servicesId"><code>servicesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-networksId"><code>networksId</code></a></td>
+    <td><a href="#parameter-services_id"><code>services_id</code></a>, <a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-networks_id"><code>networks_id</code></a></td>
     <td></td>
     <td>Lists peered DNS domains for a connection.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-servicesId"><code>servicesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-networksId"><code>networksId</code></a></td>
+    <td><a href="#parameter-services_id"><code>services_id</code></a>, <a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-networks_id"><code>networks_id</code></a></td>
     <td></td>
     <td>Creates a peered DNS domain which sends requests for records in given namespace originating in the service producer VPC network to the consumer VPC network to be resolved.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-servicesId"><code>servicesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-networksId"><code>networksId</code></a>, <a href="#parameter-peeredDnsDomainsId"><code>peeredDnsDomainsId</code></a></td>
+    <td><a href="#parameter-services_id"><code>services_id</code></a>, <a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-networks_id"><code>networks_id</code></a>, <a href="#parameter-peered_dns_domains_id"><code>peered_dns_domains_id</code></a></td>
     <td></td>
     <td>Deletes a peered DNS domain.</td>
 </tr>
@@ -111,25 +111,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-networksId">
-    <td><CopyableCode code="networksId" /></td>
+<tr id="parameter-networks_id">
+    <td><CopyableCode code="networks_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: networksId)</td>
 </tr>
-<tr id="parameter-peeredDnsDomainsId">
-    <td><CopyableCode code="peeredDnsDomainsId" /></td>
+<tr id="parameter-peered_dns_domains_id">
+    <td><CopyableCode code="peered_dns_domains_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: peeredDnsDomainsId)</td>
 </tr>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
 </tr>
-<tr id="parameter-servicesId">
-    <td><CopyableCode code="servicesId" /></td>
+<tr id="parameter-services_id">
+    <td><CopyableCode code="services_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: servicesId)</td>
 </tr>
 </tbody>
 </table>
@@ -150,9 +150,9 @@ Lists peered DNS domains for a connection.
 SELECT
 peeredDnsDomains
 FROM google.servicenetworking.peered_dns_domains
-WHERE servicesId = '{{ servicesId }}' -- required
-AND projectsId = '{{ projectsId }}' -- required
-AND networksId = '{{ networksId }}' -- required
+WHERE services_id = '{{ services_id }}' -- required
+AND projects_id = '{{ projects_id }}' -- required
+AND networks_id = '{{ networks_id }}' -- required
 ;
 ```
 </TabItem>
@@ -176,16 +176,16 @@ Creates a peered DNS domain which sends requests for records in given namespace 
 INSERT INTO google.servicenetworking.peered_dns_domains (
 data__dnsSuffix,
 data__name,
-servicesId,
-projectsId,
-networksId
+services_id,
+projects_id,
+networks_id
 )
 SELECT 
 '{{ dnsSuffix }}',
 '{{ name }}',
-'{{ servicesId }}',
-'{{ projectsId }}',
-'{{ networksId }}'
+'{{ services_id }}',
+'{{ projects_id }}',
+'{{ networks_id }}'
 RETURNING
 name,
 done,
@@ -200,14 +200,14 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: peered_dns_domains
   props:
-    - name: servicesId
-      value: "{{ servicesId }}"
+    - name: services_id
+      value: "{{ services_id }}"
       description: Required parameter for the peered_dns_domains resource.
-    - name: projectsId
-      value: "{{ projectsId }}"
+    - name: projects_id
+      value: "{{ projects_id }}"
       description: Required parameter for the peered_dns_domains resource.
-    - name: networksId
-      value: "{{ networksId }}"
+    - name: networks_id
+      value: "{{ networks_id }}"
       description: Required parameter for the peered_dns_domains resource.
     - name: dnsSuffix
       value: "{{ dnsSuffix }}"
@@ -237,10 +237,10 @@ Deletes a peered DNS domain.
 
 ```sql
 DELETE FROM google.servicenetworking.peered_dns_domains
-WHERE servicesId = '{{ servicesId }}' --required
-AND projectsId = '{{ projectsId }}' --required
-AND networksId = '{{ networksId }}' --required
-AND peeredDnsDomainsId = '{{ peeredDnsDomainsId }}' --required
+WHERE services_id = '{{ services_id }}' --required
+AND projects_id = '{{ projects_id }}' --required
+AND networks_id = '{{ networks_id }}' --required
+AND peered_dns_domains_id = '{{ peered_dns_domains_id }}' --required
 ;
 ```
 </TabItem>

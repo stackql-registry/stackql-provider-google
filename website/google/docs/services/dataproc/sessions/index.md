@@ -247,35 +247,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_sessions_get"><CopyableCode code="projects_locations_sessions_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-sessionsId"><code>sessionsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-sessions_id"><code>sessions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the resource representation for an interactive session.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_sessions_list"><CopyableCode code="projects_locations_sessions_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists interactive sessions.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_sessions_create"><CopyableCode code="projects_locations_sessions_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-sessionId"><code>sessionId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-session_id"><code>session_id</code></a></td>
     <td>Create an interactive session asynchronously.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_sessions_delete"><CopyableCode code="projects_locations_sessions_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-sessionsId"><code>sessionsId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-sessions_id"><code>sessions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes the interactive session resource. If the session is not in terminal state, it is terminated, and then deleted.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_sessions_terminate"><CopyableCode code="projects_locations_sessions_terminate" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-sessionsId"><code>sessionsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-sessionsId"><code>sessionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Terminates the interactive session.</td>
 </tr>
@@ -300,40 +300,50 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-sessionsId">
     <td><CopyableCode code="sessionsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-sessions_id">
+    <td><CopyableCode code="sessions_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: sessionsId)</td>
+</tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-sessionId">
-    <td><CopyableCode code="sessionId" /></td>
+<tr id="parameter-session_id">
+    <td><CopyableCode code="session_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: sessionId)</td>
 </tr>
 </tbody>
 </table>
@@ -370,9 +380,9 @@ stateTime,
 user,
 uuid
 FROM google.dataproc.sessions
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND sessionsId = '{{ sessionsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND sessions_id = '{{ sessions_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -399,11 +409,11 @@ stateTime,
 user,
 uuid
 FROM google.dataproc.sessions
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -433,10 +443,10 @@ data__runtimeConfig,
 data__sessionTemplate,
 data__sparkConnectSession,
 data__user,
+locations_id,
 projectsId,
-locationsId,
-requestId,
-sessionId
+request_id,
+session_id
 )
 SELECT 
 '{{ environmentConfig }}',
@@ -447,10 +457,10 @@ SELECT
 '{{ sessionTemplate }}',
 '{{ sparkConnectSession }}',
 '{{ user }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ requestId }}',
-'{{ sessionId }}'
+'{{ request_id }}',
+'{{ session_id }}'
 RETURNING
 name,
 done,
@@ -465,11 +475,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: sessions
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the sessions resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the sessions resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the sessions resource.
     - name: environmentConfig
       description: |
@@ -532,10 +542,10 @@ response
       value: "{{ user }}"
       description: |
         Optional. The email address of the user who owns the session.
-    - name: requestId
-      value: "{{ requestId }}"
-    - name: sessionId
-      value: "{{ sessionId }}"
+    - name: request_id
+      value: "{{ request_id }}"
+    - name: session_id
+      value: "{{ session_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -556,10 +566,10 @@ Deletes the interactive session resource. If the session is not in terminal stat
 
 ```sql
 DELETE FROM google.dataproc.sessions
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND sessionsId = '{{ sessionsId }}' --required
-AND requestId = '{{ requestId }}'
+WHERE locations_id = '{{ locations_id }}' --required
+AND sessions_id = '{{ sessions_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>
@@ -567,6 +577,8 @@ AND requestId = '{{ requestId }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_locations_sessions_terminate"
@@ -580,9 +592,9 @@ Terminates the interactive session.
 
 ```sql
 EXEC google.dataproc.sessions.projects_locations_sessions_terminate 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@sessionsId='{{ sessionsId }}' --required 
+@sessionsId='{{ sessionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "requestId": "{{ requestId }}"

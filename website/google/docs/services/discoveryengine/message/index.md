@@ -53,14 +53,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_collections_engines_assistants_agents_a2a_v1_message_send"><CopyableCode code="projects_locations_collections_engines_assistants_agents_a2a_v1_message_send" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-enginesId"><code>enginesId</code></a>, <a href="#parameter-assistantsId"><code>assistantsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-enginesId"><code>enginesId</code></a>, <a href="#parameter-assistantsId"><code>assistantsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Send a message to the agent. This is a blocking call that will return the task once it is completed, or a LRO if requested.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_engines_assistants_agents_a2a_v1_message_stream"><CopyableCode code="projects_locations_collections_engines_assistants_agents_a2a_v1_message_stream" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-enginesId"><code>enginesId</code></a>, <a href="#parameter-assistantsId"><code>assistantsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-enginesId"><code>enginesId</code></a>, <a href="#parameter-assistantsId"><code>assistantsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>SendStreamingMessage is a streaming call that will return a stream of task update events until the Task is in an interrupted or terminal state.</td>
 </tr>
@@ -108,12 +108,14 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 </tbody>
 </table>
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_locations_collections_engines_assistants_agents_a2a_v1_message_send"
@@ -128,12 +130,12 @@ Send a message to the agent. This is a blocking call that will return the task o
 
 ```sql
 EXEC google.discoveryengine.message.projects_locations_collections_engines_assistants_agents_a2a_v1_message_send 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @collectionsId='{{ collectionsId }}' --required, 
 @enginesId='{{ enginesId }}' --required, 
 @assistantsId='{{ assistantsId }}' --required, 
-@agentsId='{{ agentsId }}' --required 
+@agentsId='{{ agentsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "configuration": "{{ configuration }}", 
@@ -149,12 +151,12 @@ SendStreamingMessage is a streaming call that will return a stream of task updat
 
 ```sql
 EXEC google.discoveryengine.message.projects_locations_collections_engines_assistants_agents_a2a_v1_message_stream 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @collectionsId='{{ collectionsId }}' --required, 
 @enginesId='{{ enginesId }}' --required, 
 @assistantsId='{{ assistantsId }}' --required, 
-@agentsId='{{ agentsId }}' --required 
+@agentsId='{{ agentsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "configuration": "{{ configuration }}", 

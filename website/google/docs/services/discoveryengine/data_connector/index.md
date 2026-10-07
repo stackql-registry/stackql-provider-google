@@ -53,7 +53,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_collections_data_connector_mcp"><CopyableCode code="projects_locations_collections_data_connector_mcp" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-contentType"><code>contentType</code></a>, <a href="#parameter-data"><code>data</code></a>, <a href="#parameter-extensions"><code>extensions</code></a></td>
     <td>ServeMcpDeleteRequest serves a MCP DELETE request.</td>
 </tr>
@@ -86,7 +86,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-contentType">
     <td><CopyableCode code="contentType" /></td>
@@ -108,6 +108,8 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
     defaultValue="projects_locations_collections_data_connector_mcp"
     values={[
@@ -120,9 +122,9 @@ ServeMcpDeleteRequest serves a MCP DELETE request.
 
 ```sql
 EXEC google.discoveryengine.data_connector.projects_locations_collections_data_connector_mcp 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @collectionsId='{{ collectionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required, 
 @contentType='{{ contentType }}', 
 @data='{{ data }}', 
 @extensions='{{ extensions }}'

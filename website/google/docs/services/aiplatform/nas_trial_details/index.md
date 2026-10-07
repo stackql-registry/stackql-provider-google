@@ -127,15 +127,15 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-nasJobsId"><code>nasJobsId</code></a>, <a href="#parameter-nasTrialDetailsId"><code>nasTrialDetailsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-nas_jobs_id"><code>nas_jobs_id</code></a>, <a href="#parameter-nas_trial_details_id"><code>nas_trial_details_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a NasTrialDetail.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-nasJobsId"><code>nasJobsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-nas_jobs_id"><code>nas_jobs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>List top NasTrialDetails of a NasJob.</td>
 </tr>
 </tbody>
@@ -154,35 +154,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
-<tr id="parameter-nasJobsId">
-    <td><CopyableCode code="nasJobsId" /></td>
+<tr id="parameter-nas_jobs_id">
+    <td><CopyableCode code="nas_jobs_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: nasJobsId)</td>
 </tr>
-<tr id="parameter-nasTrialDetailsId">
-    <td><CopyableCode code="nasTrialDetailsId" /></td>
+<tr id="parameter-nas_trial_details_id">
+    <td><CopyableCode code="nas_trial_details_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: nasTrialDetailsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -207,10 +207,10 @@ parameters,
 searchTrial,
 trainTrial
 FROM google.aiplatform.nas_trial_details
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND nasJobsId = '{{ nasJobsId }}' -- required
-AND nasTrialDetailsId = '{{ nasTrialDetailsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND nas_jobs_id = '{{ nas_jobs_id }}' -- required
+AND nas_trial_details_id = '{{ nas_trial_details_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -225,11 +225,11 @@ parameters,
 searchTrial,
 trainTrial
 FROM google.aiplatform.nas_trial_details
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND nasJobsId = '{{ nasJobsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND nas_jobs_id = '{{ nas_jobs_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>

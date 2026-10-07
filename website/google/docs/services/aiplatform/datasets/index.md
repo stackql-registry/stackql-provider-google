@@ -247,56 +247,56 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a></td>
-    <td><a href="#parameter-readMask"><code>readMask</code></a></td>
+    <td><a href="#parameter-datasets_id"><code>datasets_id</code></a></td>
+    <td><a href="#parameter-read_mask"><code>read_mask</code></a></td>
     <td>Gets a Dataset.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-readMask"><code>readMask</code></a></td>
+    <td></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-parent"><code>parent</code></a>, <a href="#parameter-read_mask"><code>read_mask</code></a></td>
     <td>Lists Datasets in a Location.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
     <td></td>
+    <td><a href="#parameter-parent"><code>parent</code></a></td>
     <td>Creates a Dataset.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-datasets_id"><code>datasets_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a Dataset.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a></td>
+    <td><a href="#parameter-datasets_id"><code>datasets_id</code></a></td>
     <td></td>
     <td>Deletes a Dataset.</td>
 </tr>
 <tr>
     <td><a href="#export"><CopyableCode code="export" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Exports data from a Dataset.</td>
 </tr>
 <tr>
     <td><a href="#import"><CopyableCode code="import" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Imports data into a Dataset.</td>
 </tr>
 <tr>
     <td><a href="#search_data_items"><CopyableCode code="search_data_items" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-annotationFilters"><code>annotationFilters</code></a>, <a href="#parameter-annotationsFilter"><code>annotationsFilter</code></a>, <a href="#parameter-annotationsLimit"><code>annotationsLimit</code></a>, <a href="#parameter-dataItemFilter"><code>dataItemFilter</code></a>, <a href="#parameter-dataLabelingJob"><code>dataLabelingJob</code></a>, <a href="#parameter-fieldMask"><code>fieldMask</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-orderByAnnotation.orderBy"><code>orderByAnnotation.orderBy</code></a>, <a href="#parameter-orderByAnnotation.savedQuery"><code>orderByAnnotation.savedQuery</code></a>, <a href="#parameter-orderByDataItem"><code>orderByDataItem</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-savedQuery"><code>savedQuery</code></a></td>
     <td>Searches DataItems in a Dataset.</td>
 </tr>
@@ -321,6 +321,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-datasets_id">
+    <td><CopyableCode code="datasets_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: datasetsId)</td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
@@ -329,7 +334,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-annotationFilters">
     <td><CopyableCode code="annotationFilters" /></td>
@@ -386,6 +391,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
+    <td><code>string</code></td>
+    <td> (wire: orderBy)</td>
+</tr>
 <tr id="parameter-pageSize">
     <td><CopyableCode code="pageSize" /></td>
     <td><code>integer (int32)</code></td>
@@ -396,20 +406,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-readMask">
-    <td><CopyableCode code="readMask" /></td>
-    <td><code>string (google-fieldmask)</code></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
+    <td><code>integer (int32)</code></td>
+    <td> (wire: pageSize)</td>
+</tr>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
+    <td><code>string</code></td>
+    <td> (wire: pageToken)</td>
+</tr>
+<tr id="parameter-parent">
+    <td><CopyableCode code="parent" /></td>
+    <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-read_mask">
+    <td><CopyableCode code="read_mask" /></td>
+    <td><code>string (google-fieldmask)</code></td>
+    <td> (wire: readMask)</td>
 </tr>
 <tr id="parameter-savedQuery">
     <td><CopyableCode code="savedQuery" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -446,10 +471,8 @@ satisfiesPzs,
 savedQueries,
 updateTime
 FROM google.aiplatform.datasets
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND datasetsId = '{{ datasetsId }}' -- required
-AND readMask = '{{ readMask }}'
+WHERE datasets_id = '{{ datasets_id }}' -- required
+AND read_mask = '{{ read_mask }}'
 ;
 ```
 </TabItem>
@@ -476,13 +499,12 @@ satisfiesPzs,
 savedQueries,
 updateTime
 FROM google.aiplatform.datasets
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND readMask = '{{ readMask }}'
+WHERE filter = '{{ filter }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND parent = '{{ parent }}'
+AND read_mask = '{{ read_mask }}'
 ;
 ```
 </TabItem>
@@ -513,8 +535,7 @@ data__metadata,
 data__metadataSchemaUri,
 data__modelReference,
 data__savedQueries,
-projectsId,
-locationsId
+parent
 )
 SELECT 
 '{{ description }}',
@@ -526,8 +547,7 @@ SELECT
 '{{ metadataSchemaUri }}',
 '{{ modelReference }}',
 '{{ savedQueries }}',
-'{{ projectsId }}',
-'{{ locationsId }}'
+'{{ parent }}'
 RETURNING
 name,
 done,
@@ -544,9 +564,6 @@ response
   props:
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the datasets resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the datasets resource.
     - name: description
       value: "{{ description }}"
@@ -595,6 +612,8 @@ response
           problemType: "{{ problemType }}"
           supportAutomlTraining: {{ supportAutomlTraining }}
           updateTime: "{{ updateTime }}"
+    - name: parent
+      value: "{{ parent }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -626,10 +645,8 @@ data__metadataSchemaUri = '{{ metadataSchemaUri }}',
 data__modelReference = '{{ modelReference }}',
 data__savedQueries = '{{ savedQueries }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND datasetsId = '{{ datasetsId }}' --required
-AND updateMask = '{{ updateMask}}'
+datasets_id = '{{ datasets_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 createTime,
@@ -666,9 +683,7 @@ Deletes a Dataset.
 
 ```sql
 DELETE FROM google.aiplatform.datasets
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND datasetsId = '{{ datasetsId }}' --required
+WHERE datasets_id = '{{ datasets_id }}' --required
 ;
 ```
 </TabItem>
@@ -676,6 +691,8 @@ AND datasetsId = '{{ datasetsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="export"
@@ -691,9 +708,9 @@ Exports data from a Dataset.
 
 ```sql
 EXEC google.aiplatform.datasets.export 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@datasetsId='{{ datasetsId }}' --required 
+@datasetsId='{{ datasetsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "exportConfig": "{{ exportConfig }}"
@@ -707,9 +724,9 @@ Imports data into a Dataset.
 
 ```sql
 EXEC google.aiplatform.datasets.import 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@datasetsId='{{ datasetsId }}' --required 
+@datasetsId='{{ datasetsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "importConfigs": "{{ importConfigs }}"
@@ -723,9 +740,9 @@ Searches DataItems in a Dataset.
 
 ```sql
 EXEC google.aiplatform.datasets.search_data_items 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @datasetsId='{{ datasetsId }}' --required, 
+@projectsId='{{ projectsId }}' --required, 
 @annotationFilters='{{ annotationFilters }}', 
 @annotationsFilter='{{ annotationsFilter }}', 
 @annotationsLimit='{{ annotationsLimit }}', 

@@ -53,7 +53,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_sharedflows_revisions_update_shared_flow_revision"><CopyableCode code="organizations_sharedflows_revisions_update_shared_flow_revision" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-sharedflowsId"><code>sharedflowsId</code></a>, <a href="#parameter-revisionsId"><code>revisionsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-sharedflows_id"><code>sharedflows_id</code></a>, <a href="#parameter-revisions_id"><code>revisions_id</code></a></td>
     <td><a href="#parameter-validate"><code>validate</code></a></td>
     <td>Updates a shared flow revision. This operation is only allowed on revisions which have never been deployed. After deployment a revision becomes immutable, even if it becomes undeployed. The payload is a ZIP-formatted shared flow. Content type must be either multipart/form-data or application/octet-stream.</td>
 </tr>
@@ -73,20 +73,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
-<tr id="parameter-revisionsId">
-    <td><CopyableCode code="revisionsId" /></td>
+<tr id="parameter-revisions_id">
+    <td><CopyableCode code="revisions_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: revisionsId)</td>
 </tr>
-<tr id="parameter-sharedflowsId">
-    <td><CopyableCode code="sharedflowsId" /></td>
+<tr id="parameter-sharedflows_id">
+    <td><CopyableCode code="sharedflows_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: sharedflowsId)</td>
 </tr>
 <tr id="parameter-validate">
     <td><CopyableCode code="validate" /></td>
@@ -115,9 +115,9 @@ data__contentType = '{{ contentType }}',
 data__data = '{{ data }}',
 data__extensions = '{{ extensions }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND sharedflowsId = '{{ sharedflowsId }}' --required
-AND revisionsId = '{{ revisionsId }}' --required
+organizations_id = '{{ organizations_id }}' --required
+AND sharedflows_id = '{{ sharedflows_id }}' --required
+AND revisions_id = '{{ revisions_id }}' --required
 AND validate = {{ validate}}
 RETURNING
 name,

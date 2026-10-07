@@ -137,7 +137,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-accessPoliciesId"><code>accessPoliciesId</code></a></td>
+    <td><a href="#parameter-access_policies_id"><code>access_policies_id</code></a></td>
     <td></td>
     <td>Returns an access policy based on the name.</td>
 </tr>
@@ -145,7 +145,7 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-parent"><code>parent</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-parent"><code>parent</code></a></td>
     <td>Lists all access policies in an organization.</td>
 </tr>
 <tr>
@@ -158,14 +158,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-accessPoliciesId"><code>accessPoliciesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-access_policies_id"><code>access_policies_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates an access policy. The long-running operation from this RPC has a successful status after the changes to the access policy propagate to long-lasting storage.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-accessPoliciesId"><code>accessPoliciesId</code></a></td>
+    <td><a href="#parameter-access_policies_id"><code>access_policies_id</code></a></td>
     <td></td>
     <td>Deletes an access policy based on the resource name. The long-running operation has a successful status after the access policy is removed from long-lasting storage.</td>
 </tr>
@@ -185,30 +185,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-accessPoliciesId">
-    <td><CopyableCode code="accessPoliciesId" /></td>
+<tr id="parameter-access_policies_id">
+    <td><CopyableCode code="access_policies_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: accessPoliciesId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 <tr id="parameter-parent">
     <td><CopyableCode code="parent" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -234,7 +234,7 @@ parent,
 scopes,
 title
 FROM google.accesscontextmanager.access_policies
-WHERE accessPoliciesId = '{{ accessPoliciesId }}' -- required
+WHERE access_policies_id = '{{ access_policies_id }}' -- required
 ;
 ```
 </TabItem>
@@ -250,8 +250,8 @@ parent,
 scopes,
 title
 FROM google.accesscontextmanager.access_policies
-WHERE pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 AND parent = '{{ parent }}'
 ;
 ```
@@ -341,8 +341,8 @@ data__parent = '{{ parent }}',
 data__scopes = '{{ scopes }}',
 data__title = '{{ title }}'
 WHERE 
-accessPoliciesId = '{{ accessPoliciesId }}' --required
-AND updateMask = '{{ updateMask}}'
+access_policies_id = '{{ access_policies_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -368,7 +368,7 @@ Deletes an access policy based on the resource name. The long-running operation 
 
 ```sql
 DELETE FROM google.accesscontextmanager.access_policies
-WHERE accessPoliciesId = '{{ accessPoliciesId }}' --required
+WHERE access_policies_id = '{{ access_policies_id }}' --required
 ;
 ```
 </TabItem>

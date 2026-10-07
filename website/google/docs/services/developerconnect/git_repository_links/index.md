@@ -207,56 +207,56 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectionsId"><code>connectionsId</code></a>, <a href="#parameter-gitRepositoryLinksId"><code>gitRepositoryLinksId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-connections_id"><code>connections_id</code></a>, <a href="#parameter-git_repository_links_id"><code>git_repository_links_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets details of a single GitRepositoryLink.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectionsId"><code>connectionsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-connections_id"><code>connections_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists GitRepositoryLinks in a given project, location, and connection.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectionsId"><code>connectionsId</code></a></td>
-    <td><a href="#parameter-gitRepositoryLinkId"><code>gitRepositoryLinkId</code></a>, <a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-connections_id"><code>connections_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-git_repository_link_id"><code>git_repository_link_id</code></a>, <a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Creates a GitRepositoryLink. Upon linking a Git Repository, Developer Connect will configure the Git Repository to send webhook events to Developer Connect. Connections that use Firebase GitHub Application will have events forwarded to the Firebase service. Connections that use Gemini Code Assist will have events forwarded to Gemini Code Assist service. All other Connections will have events forwarded to Cloud Build.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectionsId"><code>connectionsId</code></a>, <a href="#parameter-gitRepositoryLinksId"><code>gitRepositoryLinksId</code></a></td>
-    <td><a href="#parameter-etag"><code>etag</code></a>, <a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-connections_id"><code>connections_id</code></a>, <a href="#parameter-git_repository_links_id"><code>git_repository_links_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-etag"><code>etag</code></a>, <a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Deletes a single GitRepositoryLink.</td>
 </tr>
 <tr>
     <td><a href="#process_bitbucket_cloud_webhook"><CopyableCode code="process_bitbucket_cloud_webhook" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectionsId"><code>connectionsId</code></a>, <a href="#parameter-gitRepositoryLinksId"><code>gitRepositoryLinksId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectionsId"><code>connectionsId</code></a>, <a href="#parameter-gitRepositoryLinksId"><code>gitRepositoryLinksId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>ProcessBitbucketCloudWebhook is called by the external Bitbucket Cloud instances for notifying events.</td>
 </tr>
 <tr>
     <td><a href="#process_bitbucket_data_center_webhook"><CopyableCode code="process_bitbucket_data_center_webhook" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectionsId"><code>connectionsId</code></a>, <a href="#parameter-gitRepositoryLinksId"><code>gitRepositoryLinksId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectionsId"><code>connectionsId</code></a>, <a href="#parameter-gitRepositoryLinksId"><code>gitRepositoryLinksId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>ProcessBitbucketDataCenterWebhook is called by the external Bitbucket Data Center instances for notifying events.</td>
 </tr>
 <tr>
     <td><a href="#processgitlab_enterprise_webhook"><CopyableCode code="processgitlab_enterprise_webhook" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectionsId"><code>connectionsId</code></a>, <a href="#parameter-gitRepositoryLinksId"><code>gitRepositoryLinksId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectionsId"><code>connectionsId</code></a>, <a href="#parameter-gitRepositoryLinksId"><code>gitRepositoryLinksId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>ProcessGitLabEnterpriseWebhook is called by the external GitLab Enterprise instances for notifying events.</td>
 </tr>
 <tr>
     <td><a href="#processgitlab_webhook"><CopyableCode code="processgitlab_webhook" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectionsId"><code>connectionsId</code></a>, <a href="#parameter-gitRepositoryLinksId"><code>gitRepositoryLinksId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectionsId"><code>connectionsId</code></a>, <a href="#parameter-gitRepositoryLinksId"><code>gitRepositoryLinksId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>ProcessGitLabWebhook is called by the GitLab.com for notifying events.</td>
 </tr>
@@ -281,20 +281,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-connections_id">
+    <td><CopyableCode code="connections_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: connectionsId)</td>
+</tr>
 <tr id="parameter-gitRepositoryLinksId">
     <td><CopyableCode code="gitRepositoryLinksId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-git_repository_links_id">
+    <td><CopyableCode code="git_repository_links_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: gitRepositoryLinksId)</td>
 </tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-etag">
     <td><CopyableCode code="etag" /></td>
@@ -306,35 +321,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-gitRepositoryLinkId">
-    <td><CopyableCode code="gitRepositoryLinkId" /></td>
+<tr id="parameter-git_repository_link_id">
+    <td><CopyableCode code="git_repository_link_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: gitRepositoryLinkId)</td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-validateOnly">
-    <td><CopyableCode code="validateOnly" /></td>
+<tr id="parameter-validate_only">
+    <td><CopyableCode code="validate_only" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: validateOnly)</td>
 </tr>
 </tbody>
 </table>
@@ -367,10 +382,10 @@ uid,
 updateTime,
 webhookId
 FROM google.developerconnect.git_repository_links
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND connectionsId = '{{ connectionsId }}' -- required
-AND gitRepositoryLinksId = '{{ gitRepositoryLinksId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND connections_id = '{{ connections_id }}' -- required
+AND git_repository_links_id = '{{ git_repository_links_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -393,13 +408,13 @@ uid,
 updateTime,
 webhookId
 FROM google.developerconnect.git_repository_links
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND connectionsId = '{{ connectionsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND connections_id = '{{ connections_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -426,12 +441,12 @@ data__cloneUri,
 data__etag,
 data__labels,
 data__name,
+locations_id,
+connections_id,
 projectsId,
-locationsId,
-connectionsId,
-gitRepositoryLinkId,
-requestId,
-validateOnly
+git_repository_link_id,
+request_id,
+validate_only
 )
 SELECT 
 '{{ annotations }}',
@@ -439,12 +454,12 @@ SELECT
 '{{ etag }}',
 '{{ labels }}',
 '{{ name }}',
+'{{ locations_id }}',
+'{{ connections_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ connectionsId }}',
-'{{ gitRepositoryLinkId }}',
-'{{ requestId }}',
-'{{ validateOnly }}'
+'{{ git_repository_link_id }}',
+'{{ request_id }}',
+'{{ validate_only }}'
 RETURNING
 name,
 done,
@@ -459,14 +474,14 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: git_repository_links
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the git_repository_links resource.
+    - name: connections_id
+      value: "{{ connections_id }}"
+      description: Required parameter for the git_repository_links resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the git_repository_links resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the git_repository_links resource.
-    - name: connectionsId
-      value: "{{ connectionsId }}"
       description: Required parameter for the git_repository_links resource.
     - name: annotations
       value: "{{ annotations }}"
@@ -488,12 +503,12 @@ response
       value: "{{ name }}"
       description: |
         Identifier. Resource name of the repository, in the format \`projects/*/locations/*/connections/*/gitRepositoryLinks/*\`.
-    - name: gitRepositoryLinkId
-      value: "{{ gitRepositoryLinkId }}"
-    - name: requestId
-      value: "{{ requestId }}"
-    - name: validateOnly
-      value: {{ validateOnly }}
+    - name: git_repository_link_id
+      value: "{{ git_repository_link_id }}"
+    - name: request_id
+      value: "{{ request_id }}"
+    - name: validate_only
+      value: {{ validate_only }}
 `}</CodeBlock>
 
 </TabItem>
@@ -514,13 +529,13 @@ Deletes a single GitRepositoryLink.
 
 ```sql
 DELETE FROM google.developerconnect.git_repository_links
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND connectionsId = '{{ connectionsId }}' --required
-AND gitRepositoryLinksId = '{{ gitRepositoryLinksId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND connections_id = '{{ connections_id }}' --required
+AND git_repository_links_id = '{{ git_repository_links_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 AND etag = '{{ etag }}'
-AND requestId = '{{ requestId }}'
-AND validateOnly = '{{ validateOnly }}'
+AND request_id = '{{ request_id }}'
+AND validate_only = '{{ validate_only }}'
 ;
 ```
 </TabItem>
@@ -528,6 +543,8 @@ AND validateOnly = '{{ validateOnly }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="process_bitbucket_cloud_webhook"
@@ -544,10 +561,10 @@ ProcessBitbucketCloudWebhook is called by the external Bitbucket Cloud instances
 
 ```sql
 EXEC google.developerconnect.git_repository_links.process_bitbucket_cloud_webhook 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @connectionsId='{{ connectionsId }}' --required, 
-@gitRepositoryLinksId='{{ gitRepositoryLinksId }}' --required 
+@gitRepositoryLinksId='{{ gitRepositoryLinksId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "body": "{{ body }}"
@@ -561,10 +578,10 @@ ProcessBitbucketDataCenterWebhook is called by the external Bitbucket Data Cente
 
 ```sql
 EXEC google.developerconnect.git_repository_links.process_bitbucket_data_center_webhook 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @connectionsId='{{ connectionsId }}' --required, 
-@gitRepositoryLinksId='{{ gitRepositoryLinksId }}' --required 
+@gitRepositoryLinksId='{{ gitRepositoryLinksId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "body": "{{ body }}"
@@ -578,10 +595,10 @@ ProcessGitLabEnterpriseWebhook is called by the external GitLab Enterprise insta
 
 ```sql
 EXEC google.developerconnect.git_repository_links.processgitlab_enterprise_webhook 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @connectionsId='{{ connectionsId }}' --required, 
-@gitRepositoryLinksId='{{ gitRepositoryLinksId }}' --required 
+@gitRepositoryLinksId='{{ gitRepositoryLinksId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "body": "{{ body }}"
@@ -595,10 +612,10 @@ ProcessGitLabWebhook is called by the GitLab.com for notifying events.
 
 ```sql
 EXEC google.developerconnect.git_repository_links.processgitlab_webhook 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @connectionsId='{{ connectionsId }}' --required, 
-@gitRepositoryLinksId='{{ gitRepositoryLinksId }}' --required 
+@gitRepositoryLinksId='{{ gitRepositoryLinksId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "body": "{{ body }}"

@@ -347,70 +347,70 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the details of a specific instance.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all instances in a project for either a specified location or for all locations.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-instanceId"><code>instanceId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-instance_id"><code>instance_id</code></a></td>
     <td>Creates an instance. When creating from a backup, the capacity of the new instance needs to be equal to or larger than the capacity of the backup (and also equal to or larger than the minimum capacity of the tier).</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the settings of a specific instance.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-force"><code>force</code></a></td>
     <td>Deletes an instance.</td>
 </tr>
 <tr>
     <td><a href="#pause_replica"><CopyableCode code="pause_replica" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Pause the standby instance (replica). WARNING: This operation makes the standby instance's NFS filesystem writable. Any data written to the standby instance while paused will be lost when the replica is resumed or promoted.</td>
 </tr>
 <tr>
     <td><a href="#promote_replica"><CopyableCode code="promote_replica" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Promote the standby instance (replica).</td>
 </tr>
 <tr>
     <td><a href="#restore"><CopyableCode code="restore" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Restores an existing instance's file share from a backup. The capacity of the instance needs to be equal to or larger than the capacity of the backup (and also equal to or larger than the minimum capacity of the tier).</td>
 </tr>
 <tr>
     <td><a href="#resume_replica"><CopyableCode code="resume_replica" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Resume the standby instance (replica). WARNING: Any data written to the standby instance while paused will be lost when the replica is resumed.</td>
 </tr>
 <tr>
     <td><a href="#revert"><CopyableCode code="revert" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Revert an existing instance's file system to a specified snapshot.</td>
 </tr>
@@ -435,15 +435,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-instances_id">
+    <td><CopyableCode code="instances_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: instancesId)</td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
@@ -455,30 +465,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>boolean</code></td>
     <td></td>
 </tr>
-<tr id="parameter-instanceId">
-    <td><CopyableCode code="instanceId" /></td>
+<tr id="parameter-instance_id">
+    <td><CopyableCode code="instance_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: instanceId)</td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -525,9 +535,9 @@ suspensionReasons,
 tags,
 tier
 FROM google.file.instances
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND instancesId = '{{ instancesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND instances_id = '{{ instances_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -564,12 +574,12 @@ suspensionReasons,
 tags,
 tier
 FROM google.file.instances
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -605,9 +615,9 @@ data__protocol,
 data__replication,
 data__tags,
 data__tier,
+locations_id,
 projectsId,
-locationsId,
-instanceId
+instance_id
 )
 SELECT 
 {{ deletionProtectionEnabled }},
@@ -624,9 +634,9 @@ SELECT
 '{{ replication }}',
 '{{ tags }}',
 '{{ tier }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ instanceId }}'
+'{{ instance_id }}'
 RETURNING
 name,
 done,
@@ -641,11 +651,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: instances
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the instances resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the instances resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the instances resource.
     - name: deletionProtectionEnabled
       value: {{ deletionProtectionEnabled }}
@@ -700,6 +710,7 @@ response
           network: "{{ network }}"
           pscConfig:
             endpointProject: "{{ endpointProject }}"
+            requestedIpAddress: "{{ requestedIpAddress }}"
           reservedIpRange: "{{ reservedIpRange }}"
     - name: performanceConfig
       description: |
@@ -734,8 +745,8 @@ response
       description: |
         The service tier of the instance.
       valid_values: ['TIER_UNSPECIFIED', 'STANDARD', 'PREMIUM', 'BASIC_HDD', 'BASIC_SSD', 'HIGH_SCALE_SSD', 'ENTERPRISE', 'ZONAL', 'REGIONAL']
-    - name: instanceId
-      value: "{{ instanceId }}"
+    - name: instance_id
+      value: "{{ instance_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -772,10 +783,10 @@ data__replication = '{{ replication }}',
 data__tags = '{{ tags }}',
 data__tier = '{{ tier }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND instancesId = '{{ instancesId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND instances_id = '{{ instances_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -801,9 +812,9 @@ Deletes an instance.
 
 ```sql
 DELETE FROM google.file.instances
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND instancesId = '{{ instancesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND instances_id = '{{ instances_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 AND force = '{{ force }}'
 ;
 ```
@@ -812,6 +823,8 @@ AND force = '{{ force }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="pause_replica"
@@ -829,9 +842,9 @@ Pause the standby instance (replica). WARNING: This operation makes the standby 
 
 ```sql
 EXEC google.file.instances.pause_replica 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@instancesId='{{ instancesId }}' --required
+@instancesId='{{ instancesId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -841,9 +854,9 @@ Promote the standby instance (replica).
 
 ```sql
 EXEC google.file.instances.promote_replica 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@instancesId='{{ instancesId }}' --required 
+@instancesId='{{ instancesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "peerInstance": "{{ peerInstance }}"
@@ -857,9 +870,9 @@ Restores an existing instance's file share from a backup. The capacity of the in
 
 ```sql
 EXEC google.file.instances.restore 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@instancesId='{{ instancesId }}' --required 
+@instancesId='{{ instancesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "fileShare": "{{ fileShare }}", 
@@ -874,9 +887,9 @@ Resume the standby instance (replica). WARNING: Any data written to the standby 
 
 ```sql
 EXEC google.file.instances.resume_replica 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@instancesId='{{ instancesId }}' --required
+@instancesId='{{ instancesId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -886,9 +899,9 @@ Revert an existing instance's file system to a specified snapshot.
 
 ```sql
 EXEC google.file.instances.revert 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@instancesId='{{ instancesId }}' --required 
+@instancesId='{{ instancesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "targetSnapshotId": "{{ targetSnapshotId }}"

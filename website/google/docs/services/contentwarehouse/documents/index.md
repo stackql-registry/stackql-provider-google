@@ -177,63 +177,63 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-documentsId"><code>documentsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-documents_id"><code>documents_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a document. Returns NOT_FOUND if the document does not exist.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates a document.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-documentsId"><code>documentsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-documents_id"><code>documents_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Updates a document. Returns INVALID_ARGUMENT if the name of the document is non-empty and does not equal the existing name.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-documentsId"><code>documentsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-documents_id"><code>documents_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a document. Returns NOT_FOUND if the document does not exist.</td>
 </tr>
 <tr>
     <td><a href="#linked_sources"><CopyableCode code="linked_sources" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-documentsId"><code>documentsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-documentsId"><code>documentsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Return all source document-links from the document.</td>
 </tr>
 <tr>
     <td><a href="#linked_targets"><CopyableCode code="linked_targets" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-documentsId"><code>documentsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-documentsId"><code>documentsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Return all target document-links from the document.</td>
 </tr>
 <tr>
     <td><a href="#lock"><CopyableCode code="lock" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-documentsId"><code>documentsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-documentsId"><code>documentsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Lock the document so the document cannot be updated by other users.</td>
 </tr>
 <tr>
     <td><a href="#search"><CopyableCode code="search" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Searches for documents using provided SearchDocumentsRequest. This call only returns documents that the caller has permission to search against.</td>
 </tr>
 <tr>
     <td><a href="#set_acl"><CopyableCode code="set_acl" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-documentsId"><code>documentsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-documentsId"><code>documentsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Sets the access control policy for a resource. Replaces any existing policy.</td>
 </tr>
@@ -258,15 +258,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-documents_id">
+    <td><CopyableCode code="documents_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: documentsId)</td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 </tbody>
 </table>
@@ -307,9 +317,9 @@ title,
 updateTime,
 updater
 FROM google.contentwarehouse.documents
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND documentsId = '{{ documentsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND documents_id = '{{ documents_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -336,8 +346,8 @@ data__createMask,
 data__document,
 data__policy,
 data__requestMetadata,
-projectsId,
-locationsId
+locations_id,
+projectsId
 )
 SELECT 
 '{{ cloudAiDocumentOption }}',
@@ -345,8 +355,8 @@ SELECT
 '{{ document }}',
 '{{ policy }}',
 '{{ requestMetadata }}',
-'{{ projectsId }}',
-'{{ locationsId }}'
+'{{ locations_id }}',
+'{{ projectsId }}'
 RETURNING
 document,
 longRunningOperations,
@@ -360,11 +370,11 @@ ruleEngineOutput
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: documents
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the documents resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the documents resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the documents resource.
     - name: cloudAiDocumentOption
       description: |
@@ -696,9 +706,9 @@ data__document = '{{ document }}',
 data__requestMetadata = '{{ requestMetadata }}',
 data__updateOptions = '{{ updateOptions }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND documentsId = '{{ documentsId }}' --required
+locations_id = '{{ locations_id }}' --required
+AND documents_id = '{{ documents_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 RETURNING
 document,
 metadata,
@@ -722,9 +732,9 @@ Deletes a document. Returns NOT_FOUND if the document does not exist.
 
 ```sql
 DELETE FROM google.contentwarehouse.documents
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND documentsId = '{{ documentsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND documents_id = '{{ documents_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -732,6 +742,8 @@ AND documentsId = '{{ documentsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="linked_sources"
@@ -749,9 +761,9 @@ Return all source document-links from the document.
 
 ```sql
 EXEC google.contentwarehouse.documents.linked_sources 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@documentsId='{{ documentsId }}' --required 
+@documentsId='{{ documentsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "pageSize": {{ pageSize }}, 
@@ -767,9 +779,9 @@ Return all target document-links from the document.
 
 ```sql
 EXEC google.contentwarehouse.documents.linked_targets 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@documentsId='{{ documentsId }}' --required 
+@documentsId='{{ documentsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "requestMetadata": "{{ requestMetadata }}"
@@ -783,9 +795,9 @@ Lock the document so the document cannot be updated by other users.
 
 ```sql
 EXEC google.contentwarehouse.documents.lock 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@documentsId='{{ documentsId }}' --required 
+@documentsId='{{ documentsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "collectionId": "{{ collectionId }}", 
@@ -800,8 +812,8 @@ Searches for documents using provided SearchDocumentsRequest. This call only ret
 
 ```sql
 EXEC google.contentwarehouse.documents.search 
-@projectsId='{{ projectsId }}' --required, 
-@locationsId='{{ locationsId }}' --required 
+@locationsId='{{ locationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "documentQuery": "{{ documentQuery }}", 
@@ -824,9 +836,9 @@ Sets the access control policy for a resource. Replaces any existing policy.
 
 ```sql
 EXEC google.contentwarehouse.documents.set_acl 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@documentsId='{{ documentsId }}' --required 
+@documentsId='{{ documentsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "policy": "{{ policy }}", 

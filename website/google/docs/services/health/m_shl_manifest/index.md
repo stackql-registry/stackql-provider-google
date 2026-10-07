@@ -87,7 +87,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_shl_manifest"><CopyableCode code="get_shl_manifest" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-externalShlId"><code>externalShlId</code></a></td>
+    <td><a href="#parameter-external_shl_id"><code>external_shl_id</code></a></td>
     <td></td>
     <td>Forward a manifest request for a given SHL</td>
 </tr>
@@ -107,10 +107,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-externalShlId">
-    <td><CopyableCode code="externalShlId" /></td>
+<tr id="parameter-external_shl_id">
+    <td><CopyableCode code="external_shl_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: externalShlId)</td>
 </tr>
 </tbody>
 </table>
@@ -133,7 +133,7 @@ contentType,
 data,
 extensions
 FROM google.health.m_shl_manifest
-WHERE externalShlId = '{{ externalShlId }}' -- required
+WHERE external_shl_id = '{{ external_shl_id }}' -- required
 ;
 ```
 </TabItem>

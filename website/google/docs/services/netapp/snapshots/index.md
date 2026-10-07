@@ -157,35 +157,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-volumesId"><code>volumesId</code></a>, <a href="#parameter-snapshotsId"><code>snapshotsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-volumes_id"><code>volumes_id</code></a>, <a href="#parameter-snapshots_id"><code>snapshots_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Describe a snapshot for a volume.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-volumesId"><code>volumesId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-volumes_id"><code>volumes_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Returns descriptions of all snapshots for a volume.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-volumesId"><code>volumesId</code></a></td>
-    <td><a href="#parameter-snapshotId"><code>snapshotId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-volumes_id"><code>volumes_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-snapshot_id"><code>snapshot_id</code></a></td>
     <td>Create a new snapshot for a volume.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-volumesId"><code>volumesId</code></a>, <a href="#parameter-snapshotsId"><code>snapshotsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-volumes_id"><code>volumes_id</code></a>, <a href="#parameter-snapshots_id"><code>snapshots_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the settings of a specific snapshot.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-volumesId"><code>volumesId</code></a>, <a href="#parameter-snapshotsId"><code>snapshotsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-volumes_id"><code>volumes_id</code></a>, <a href="#parameter-snapshots_id"><code>snapshots_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a snapshot.</td>
 </tr>
@@ -205,55 +205,55 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-snapshotsId">
-    <td><CopyableCode code="snapshotsId" /></td>
+<tr id="parameter-snapshots_id">
+    <td><CopyableCode code="snapshots_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: snapshotsId)</td>
 </tr>
-<tr id="parameter-volumesId">
-    <td><CopyableCode code="volumesId" /></td>
+<tr id="parameter-volumes_id">
+    <td><CopyableCode code="volumes_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: volumesId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-snapshotId">
-    <td><CopyableCode code="snapshotId" /></td>
+<tr id="parameter-snapshot_id">
+    <td><CopyableCode code="snapshot_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: snapshotId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -281,10 +281,10 @@ state,
 stateDetails,
 usedBytes
 FROM google.netapp.snapshots
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND volumesId = '{{ volumesId }}' -- required
-AND snapshotsId = '{{ snapshotsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND volumes_id = '{{ volumes_id }}' -- required
+AND snapshots_id = '{{ snapshots_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -302,13 +302,13 @@ state,
 stateDetails,
 usedBytes
 FROM google.netapp.snapshots
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND volumesId = '{{ volumesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND volumes_id = '{{ volumes_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -333,19 +333,19 @@ INSERT INTO google.netapp.snapshots (
 data__description,
 data__labels,
 data__name,
+locations_id,
+volumes_id,
 projectsId,
-locationsId,
-volumesId,
-snapshotId
+snapshot_id
 )
 SELECT 
 '{{ description }}',
 '{{ labels }}',
 '{{ name }}',
+'{{ locations_id }}',
+'{{ volumes_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ volumesId }}',
-'{{ snapshotId }}'
+'{{ snapshot_id }}'
 RETURNING
 name,
 done,
@@ -360,14 +360,14 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: snapshots
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the snapshots resource.
+    - name: volumes_id
+      value: "{{ volumes_id }}"
+      description: Required parameter for the snapshots resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the snapshots resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the snapshots resource.
-    - name: volumesId
-      value: "{{ volumesId }}"
       description: Required parameter for the snapshots resource.
     - name: description
       value: "{{ description }}"
@@ -381,8 +381,8 @@ response
       value: "{{ name }}"
       description: |
         Identifier. The resource name of the snapshot. Format: \`projects/{project_id}/locations/{location}/volumes/{volume_id}/snapshots/{snapshot_id}\`.
-    - name: snapshotId
-      value: "{{ snapshotId }}"
+    - name: snapshot_id
+      value: "{{ snapshot_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -408,11 +408,11 @@ data__description = '{{ description }}',
 data__labels = '{{ labels }}',
 data__name = '{{ name }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND volumesId = '{{ volumesId }}' --required
-AND snapshotsId = '{{ snapshotsId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND volumes_id = '{{ volumes_id }}' --required
+AND snapshots_id = '{{ snapshots_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -438,10 +438,10 @@ Deletes a snapshot.
 
 ```sql
 DELETE FROM google.netapp.snapshots
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND volumesId = '{{ volumesId }}' --required
-AND snapshotsId = '{{ snapshotsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND volumes_id = '{{ volumes_id }}' --required
+AND snapshots_id = '{{ snapshots_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

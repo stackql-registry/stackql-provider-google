@@ -142,8 +142,8 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-servicesId"><code>servicesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-networksId"><code>networksId</code></a></td>
-    <td><a href="#parameter-includeUsedIpRanges"><code>includeUsedIpRanges</code></a></td>
+    <td><a href="#parameter-services_id"><code>services_id</code></a>, <a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-networks_id"><code>networks_id</code></a></td>
+    <td><a href="#parameter-include_used_ip_ranges"><code>include_used_ip_ranges</code></a></td>
     <td>Service producers use this method to get the configuration of their connection including the import/export of custom routes and subnetwork routes with public IP.</td>
 </tr>
 </tbody>
@@ -162,25 +162,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-networksId">
-    <td><CopyableCode code="networksId" /></td>
+<tr id="parameter-networks_id">
+    <td><CopyableCode code="networks_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: networksId)</td>
 </tr>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
 </tr>
-<tr id="parameter-servicesId">
-    <td><CopyableCode code="servicesId" /></td>
+<tr id="parameter-services_id">
+    <td><CopyableCode code="services_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: servicesId)</td>
 </tr>
-<tr id="parameter-includeUsedIpRanges">
-    <td><CopyableCode code="includeUsedIpRanges" /></td>
+<tr id="parameter-include_used_ip_ranges">
+    <td><CopyableCode code="include_used_ip_ranges" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: includeUsedIpRanges)</td>
 </tr>
 </tbody>
 </table>
@@ -214,10 +214,10 @@ reservedRanges,
 usedIpRanges,
 vpcScReferenceArchitectureEnabled
 FROM google.servicenetworking.networks
-WHERE servicesId = '{{ servicesId }}' -- required
-AND projectsId = '{{ projectsId }}' -- required
-AND networksId = '{{ networksId }}' -- required
-AND includeUsedIpRanges = '{{ includeUsedIpRanges }}'
+WHERE services_id = '{{ services_id }}' -- required
+AND projects_id = '{{ projects_id }}' -- required
+AND networks_id = '{{ networks_id }}' -- required
+AND include_used_ip_ranges = '{{ include_used_ip_ranges }}'
 ;
 ```
 </TabItem>

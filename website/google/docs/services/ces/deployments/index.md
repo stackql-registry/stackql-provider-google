@@ -207,35 +207,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a>, <a href="#parameter-deploymentsId"><code>deploymentsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-apps_id"><code>apps_id</code></a>, <a href="#parameter-deployments_id"><code>deployments_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets details of the specified deployment.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a></td>
-    <td><a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-apps_id"><code>apps_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists deployments in the given app.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a></td>
-    <td><a href="#parameter-deploymentId"><code>deploymentId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-apps_id"><code>apps_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-deployment_id"><code>deployment_id</code></a></td>
     <td>Creates a new deployment in the given app.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a>, <a href="#parameter-deploymentsId"><code>deploymentsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-apps_id"><code>apps_id</code></a>, <a href="#parameter-deployments_id"><code>deployments_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the specified deployment.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a>, <a href="#parameter-deploymentsId"><code>deploymentsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-apps_id"><code>apps_id</code></a>, <a href="#parameter-deployments_id"><code>deployments_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-etag"><code>etag</code></a></td>
     <td>Deletes the specified deployment.</td>
 </tr>
@@ -255,55 +255,55 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-appsId">
-    <td><CopyableCode code="appsId" /></td>
+<tr id="parameter-apps_id">
+    <td><CopyableCode code="apps_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: appsId)</td>
 </tr>
-<tr id="parameter-deploymentsId">
-    <td><CopyableCode code="deploymentsId" /></td>
+<tr id="parameter-deployments_id">
+    <td><CopyableCode code="deployments_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: deploymentsId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-deploymentId">
-    <td><CopyableCode code="deploymentId" /></td>
+<tr id="parameter-deployment_id">
+    <td><CopyableCode code="deployment_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: deploymentId)</td>
 </tr>
 <tr id="parameter-etag">
     <td><CopyableCode code="etag" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -336,10 +336,10 @@ modelSettings,
 updateTime,
 whatsappCredentials
 FROM google.ces.deployments
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND appsId = '{{ appsId }}' -- required
-AND deploymentsId = '{{ deploymentsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND apps_id = '{{ apps_id }}' -- required
+AND deployments_id = '{{ deployments_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -362,12 +362,12 @@ modelSettings,
 updateTime,
 whatsappCredentials
 FROM google.ces.deployments
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND appsId = '{{ appsId }}' -- required
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND apps_id = '{{ apps_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -398,10 +398,10 @@ data__modality,
 data__modelSettings,
 data__name,
 data__whatsappCredentials,
+locations_id,
+apps_id,
 projectsId,
-locationsId,
-appsId,
-deploymentId
+deployment_id
 )
 SELECT 
 '{{ appVersion }}',
@@ -413,10 +413,10 @@ SELECT
 '{{ modelSettings }}',
 '{{ name }}',
 '{{ whatsappCredentials }}',
+'{{ locations_id }}',
+'{{ apps_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ appsId }}',
-'{{ deploymentId }}'
+'{{ deployment_id }}'
 RETURNING
 name,
 appVersion,
@@ -438,14 +438,14 @@ whatsappCredentials
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: deployments
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the deployments resource.
+    - name: apps_id
+      value: "{{ apps_id }}"
+      description: Required parameter for the deployments resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the deployments resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the deployments resource.
-    - name: appsId
-      value: "{{ appsId }}"
       description: Required parameter for the deployments resource.
     - name: appVersion
       value: "{{ appVersion }}"
@@ -529,8 +529,8 @@ whatsappCredentials
         phoneNumber: "{{ phoneNumber }}"
         pin: "{{ pin }}"
         wabaId: "{{ wabaId }}"
-    - name: deploymentId
-      value: "{{ deploymentId }}"
+    - name: deployment_id
+      value: "{{ deployment_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -562,11 +562,11 @@ data__modelSettings = '{{ modelSettings }}',
 data__name = '{{ name }}',
 data__whatsappCredentials = '{{ whatsappCredentials }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND appsId = '{{ appsId }}' --required
-AND deploymentsId = '{{ deploymentsId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND apps_id = '{{ apps_id }}' --required
+AND deployments_id = '{{ deployments_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 appVersion,
@@ -599,10 +599,10 @@ Deletes the specified deployment.
 
 ```sql
 DELETE FROM google.ces.deployments
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND appsId = '{{ appsId }}' --required
-AND deploymentsId = '{{ deploymentsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND apps_id = '{{ apps_id }}' --required
+AND deployments_id = '{{ deployments_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 AND etag = '{{ etag }}'
 ;
 ```

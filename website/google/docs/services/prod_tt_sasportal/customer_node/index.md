@@ -87,7 +87,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#customers_nodes_get"><CopyableCode code="customers_nodes_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-customersId"><code>customersId</code></a>, <a href="#parameter-nodesId"><code>nodesId</code></a></td>
+    <td><a href="#parameter-customers_id"><code>customers_id</code></a>, <a href="#parameter-nodes_id"><code>nodes_id</code></a></td>
     <td></td>
     <td>Returns a requested node.</td>
 </tr>
@@ -107,15 +107,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-customersId">
-    <td><CopyableCode code="customersId" /></td>
+<tr id="parameter-customers_id">
+    <td><CopyableCode code="customers_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: customersId)</td>
 </tr>
-<tr id="parameter-nodesId">
-    <td><CopyableCode code="nodesId" /></td>
+<tr id="parameter-nodes_id">
+    <td><CopyableCode code="nodes_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: nodesId)</td>
 </tr>
 </tbody>
 </table>
@@ -138,8 +138,8 @@ name,
 displayName,
 sasUserIds
 FROM google.prod_tt_sasportal.customer_node
-WHERE customersId = '{{ customersId }}' -- required
-AND nodesId = '{{ nodesId }}' -- required
+WHERE customers_id = '{{ customers_id }}' -- required
+AND nodes_id = '{{ nodes_id }}' -- required
 ;
 ```
 </TabItem>

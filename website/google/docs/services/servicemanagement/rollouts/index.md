@@ -157,21 +157,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-serviceName"><code>serviceName</code></a>, <a href="#parameter-rolloutId"><code>rolloutId</code></a></td>
+    <td><a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-rollout_id"><code>rollout_id</code></a></td>
     <td></td>
     <td>Gets a service configuration rollout.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-serviceName"><code>serviceName</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-service_name"><code>service_name</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists the history of the service configuration rollouts for a managed service, from the newest to the oldest.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-serviceName"><code>serviceName</code></a></td>
+    <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Creates a new service configuration rollout. Based on rollout, the Google Service Management will roll out the service configurations to different backend services. For example, the logging configuration will be pushed to Google Cloud Logging. Please note that any previous pending and running Rollouts and associated Operations will be automatically cancelled so that the latest Rollout will not be blocked by previous Rollouts. Only the 100 most recent (in any state) and the last 10 successful (if not already part of the set of 100 most recent) rollouts are kept for each service. The rest will be deleted eventually. Operation</td>
 </tr>
@@ -191,30 +191,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-rolloutId">
-    <td><CopyableCode code="rolloutId" /></td>
+<tr id="parameter-rollout_id">
+    <td><CopyableCode code="rollout_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: rolloutId)</td>
 </tr>
-<tr id="parameter-serviceName">
-    <td><CopyableCode code="serviceName" /></td>
+<tr id="parameter-service_name">
+    <td><CopyableCode code="service_name" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: serviceName)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -242,8 +242,8 @@ serviceName,
 status,
 trafficPercentStrategy
 FROM google.servicemanagement.rollouts
-WHERE serviceName = '{{ serviceName }}' -- required
-AND rolloutId = '{{ rolloutId }}' -- required
+WHERE service_name = '{{ service_name }}' -- required
+AND rollout_id = '{{ rollout_id }}' -- required
 ;
 ```
 </TabItem>
@@ -261,10 +261,10 @@ serviceName,
 status,
 trafficPercentStrategy
 FROM google.servicemanagement.rollouts
-WHERE serviceName = '{{ serviceName }}' -- required
+WHERE service_name = '{{ service_name }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -293,7 +293,7 @@ data__rolloutId,
 data__serviceName,
 data__status,
 data__trafficPercentStrategy,
-serviceName
+service_name
 )
 SELECT 
 '{{ createTime }}',
@@ -303,7 +303,7 @@ SELECT
 '{{ serviceName }}',
 '{{ status }}',
 '{{ trafficPercentStrategy }}',
-'{{ serviceName }}'
+'{{ service_name }}'
 RETURNING
 name,
 done,
@@ -318,8 +318,8 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: rollouts
   props:
-    - name: serviceName
-      value: "{{ serviceName }}"
+    - name: service_name
+      value: "{{ service_name }}"
       description: Required parameter for the rollouts resource.
     - name: createTime
       value: "{{ createTime }}"

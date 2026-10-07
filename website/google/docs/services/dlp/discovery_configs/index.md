@@ -377,70 +377,70 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_locations_discovery_configs_get"><CopyableCode code="organizations_locations_discovery_configs_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-discoveryConfigsId"><code>discoveryConfigsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-discovery_configs_id"><code>discovery_configs_id</code></a></td>
     <td></td>
     <td>Gets a discovery configuration.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_discovery_configs_get"><CopyableCode code="projects_locations_discovery_configs_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-discoveryConfigsId"><code>discoveryConfigsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-discovery_configs_id"><code>discovery_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a discovery configuration.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_discovery_configs_list"><CopyableCode code="organizations_locations_discovery_configs_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
+    <td><a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists discovery configurations.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_discovery_configs_list"><CopyableCode code="projects_locations_discovery_configs_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists discovery configurations.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_discovery_configs_create"><CopyableCode code="organizations_locations_discovery_configs_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
     <td></td>
     <td>Creates a config for discovery to scan and profile storage.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_discovery_configs_create"><CopyableCode code="projects_locations_discovery_configs_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates a config for discovery to scan and profile storage.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_discovery_configs_patch"><CopyableCode code="organizations_locations_discovery_configs_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-discoveryConfigsId"><code>discoveryConfigsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-discovery_configs_id"><code>discovery_configs_id</code></a></td>
     <td></td>
     <td>Updates a discovery configuration.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_discovery_configs_patch"><CopyableCode code="projects_locations_discovery_configs_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-discoveryConfigsId"><code>discoveryConfigsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-discovery_configs_id"><code>discovery_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Updates a discovery configuration.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_discovery_configs_delete"><CopyableCode code="organizations_locations_discovery_configs_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-discoveryConfigsId"><code>discoveryConfigsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-discovery_configs_id"><code>discovery_configs_id</code></a></td>
     <td></td>
     <td>Deletes a discovery configuration.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_discovery_configs_delete"><CopyableCode code="projects_locations_discovery_configs_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-discoveryConfigsId"><code>discoveryConfigsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-discovery_configs_id"><code>discovery_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a discovery configuration.</td>
 </tr>
@@ -460,40 +460,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-discoveryConfigsId">
-    <td><CopyableCode code="discoveryConfigsId" /></td>
+<tr id="parameter-discovery_configs_id">
+    <td><CopyableCode code="discovery_configs_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: discoveryConfigsId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -529,9 +529,9 @@ status,
 targets,
 updateTime
 FROM google.dlp.discovery_configs
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND discoveryConfigsId = '{{ discoveryConfigsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND discovery_configs_id = '{{ discovery_configs_id }}' -- required
 ;
 ```
 </TabItem>
@@ -555,9 +555,9 @@ status,
 targets,
 updateTime
 FROM google.dlp.discovery_configs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND discoveryConfigsId = '{{ discoveryConfigsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND discovery_configs_id = '{{ discovery_configs_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -581,11 +581,11 @@ status,
 targets,
 updateTime
 FROM google.dlp.discovery_configs
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -609,11 +609,11 @@ status,
 targets,
 updateTime
 FROM google.dlp.discovery_configs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -638,14 +638,14 @@ Creates a config for discovery to scan and profile storage.
 INSERT INTO google.dlp.discovery_configs (
 data__configId,
 data__discoveryConfig,
-organizationsId,
-locationsId
+organizations_id,
+locations_id
 )
 SELECT 
 '{{ configId }}',
 '{{ discoveryConfig }}',
-'{{ organizationsId }}',
-'{{ locationsId }}'
+'{{ organizations_id }}',
+'{{ locations_id }}'
 RETURNING
 name,
 actions,
@@ -671,14 +671,14 @@ Creates a config for discovery to scan and profile storage.
 INSERT INTO google.dlp.discovery_configs (
 data__configId,
 data__discoveryConfig,
-projectsId,
-locationsId
+locations_id,
+projectsId
 )
 SELECT 
 '{{ configId }}',
 '{{ discoveryConfig }}',
-'{{ projectsId }}',
-'{{ locationsId }}'
+'{{ locations_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 actions,
@@ -701,11 +701,11 @@ updateTime
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: discovery_configs
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the discovery_configs resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
+    - name: locations_id
+      value: "{{ locations_id }}"
       description: Required parameter for the discovery_configs resource.
     - name: projectsId
       value: "{{ projectsId }}"
@@ -912,9 +912,9 @@ SET
 data__discoveryConfig = '{{ discoveryConfig }}',
 data__updateMask = '{{ updateMask }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND discoveryConfigsId = '{{ discoveryConfigsId }}' --required
+organizations_id = '{{ organizations_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND discovery_configs_id = '{{ discovery_configs_id }}' --required
 RETURNING
 name,
 actions,
@@ -941,9 +941,9 @@ SET
 data__discoveryConfig = '{{ discoveryConfig }}',
 data__updateMask = '{{ updateMask }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND discoveryConfigsId = '{{ discoveryConfigsId }}' --required
+locations_id = '{{ locations_id }}' --required
+AND discovery_configs_id = '{{ discovery_configs_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 RETURNING
 name,
 actions,
@@ -978,9 +978,9 @@ Deletes a discovery configuration.
 
 ```sql
 DELETE FROM google.dlp.discovery_configs
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND discoveryConfigsId = '{{ discoveryConfigsId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND discovery_configs_id = '{{ discovery_configs_id }}' --required
 ;
 ```
 </TabItem>
@@ -990,9 +990,9 @@ Deletes a discovery configuration.
 
 ```sql
 DELETE FROM google.dlp.discovery_configs
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND discoveryConfigsId = '{{ discoveryConfigsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND discovery_configs_id = '{{ discovery_configs_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

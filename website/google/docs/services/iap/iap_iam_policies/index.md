@@ -87,14 +87,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_iam_policy"><CopyableCode code="get_iam_policy" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-v1Id"><code>v1Id</code></a></td>
+    <td><a href="#parameter-v_1_id"><code>v_1_id</code></a></td>
     <td></td>
     <td>Gets the access control policy for an Identity-Aware Proxy protected resource. More information about managing access via IAP can be found at: https://cloud.google.com/iap/docs/managing-access#managing_access_via_the_api</td>
 </tr>
 <tr>
     <td><a href="#set_iam_policy"><CopyableCode code="set_iam_policy" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-v1Id"><code>v1Id</code></a></td>
+    <td><a href="#parameter-v_1_id"><code>v_1_id</code></a></td>
     <td></td>
     <td>Sets the access control policy for an Identity-Aware Proxy protected resource. Replaces any existing policy. More information about managing access via IAP can be found at: https://cloud.google.com/iap/docs/managing-access#managing_access_via_the_api</td>
 </tr>
@@ -126,6 +126,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-v_1_id">
+    <td><CopyableCode code="v_1_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: v1Id)</td>
+</tr>
 </tbody>
 </table>
 
@@ -147,7 +152,7 @@ condition,
 members,
 role
 FROM google.iap.iap_iam_policies
-WHERE v1Id = '{{ v1Id }}' -- required
+WHERE v_1_id = '{{ v_1_id }}' -- required
 ;
 ```
 </TabItem>
@@ -171,7 +176,7 @@ REPLACE google.iap.iap_iam_policies
 SET 
 data__policy = '{{ policy }}'
 WHERE 
-v1Id = '{{ v1Id }}' --required
+v_1_id = '{{ v_1_id }}' --required
 RETURNING
 bindings,
 etag,
@@ -182,6 +187,8 @@ version;
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="test_iam_permissions"

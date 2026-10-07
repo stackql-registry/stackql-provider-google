@@ -88,14 +88,14 @@ The following methods are available for this resource:
     <td><a href="#get_iam_policy"><CopyableCode code="get_iam_policy" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-bucket"><code>bucket</code></a>, <a href="#parameter-object"><code>object</code></a></td>
-    <td><a href="#parameter-generation"><code>generation</code></a>, <a href="#parameter-userProject"><code>userProject</code></a></td>
+    <td><a href="#parameter-generation"><code>generation</code></a>, <a href="#parameter-user_project"><code>user_project</code></a></td>
     <td>Returns an IAM policy for the specified object.</td>
 </tr>
 <tr>
     <td><a href="#set_iam_policy"><CopyableCode code="set_iam_policy" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-bucket"><code>bucket</code></a>, <a href="#parameter-object"><code>object</code></a></td>
-    <td><a href="#parameter-generation"><code>generation</code></a>, <a href="#parameter-userProject"><code>userProject</code></a></td>
+    <td><a href="#parameter-generation"><code>generation</code></a>, <a href="#parameter-user_project"><code>user_project</code></a></td>
     <td>Updates an IAM policy for the specified object.</td>
 </tr>
 <tr>
@@ -146,6 +146,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-user_project">
+    <td><CopyableCode code="user_project" /></td>
+    <td><code>string</code></td>
+    <td> (wire: userProject)</td>
+</tr>
 </tbody>
 </table>
 
@@ -170,7 +175,7 @@ FROM google.storage.objects_iam_policies
 WHERE bucket = '{{ bucket }}' -- required
 AND object = '{{ object }}' -- required
 AND generation = '{{ generation }}'
-AND userProject = '{{ userProject }}'
+AND user_project = '{{ user_project }}'
 ;
 ```
 </TabItem>
@@ -201,7 +206,7 @@ WHERE
 bucket = '{{ bucket }}' --required
 AND object = '{{ object }}' --required
 AND generation = '{{ generation}}'
-AND userProject = '{{ userProject}}'
+AND user_project = '{{ user_project}}'
 RETURNING
 bindings,
 etag,
@@ -214,6 +219,8 @@ version;
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="test_iam_permissions"

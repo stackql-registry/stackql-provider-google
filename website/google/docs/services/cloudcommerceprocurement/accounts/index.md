@@ -167,15 +167,15 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-providersId"><code>providersId</code></a>, <a href="#parameter-accountsId"><code>accountsId</code></a></td>
+    <td><a href="#parameter-providers_id"><code>providers_id</code></a>, <a href="#parameter-accounts_id"><code>accounts_id</code></a></td>
     <td><a href="#parameter-view"><code>view</code></a></td>
     <td>Gets a requested Account resource.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-providersId"><code>providersId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-providers_id"><code>providers_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists Accounts that the provider has access to.</td>
 </tr>
 <tr>
@@ -220,20 +220,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-accounts_id">
+    <td><CopyableCode code="accounts_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: accountsId)</td>
+</tr>
 <tr id="parameter-providersId">
     <td><CopyableCode code="providersId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
-    <td><code>integer (int32)</code></td>
-    <td></td>
-</tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-providers_id">
+    <td><CopyableCode code="providers_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: providersId)</td>
+</tr>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
+    <td><code>integer (int32)</code></td>
+    <td> (wire: pageSize)</td>
+</tr>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
+    <td><code>string</code></td>
+    <td> (wire: pageToken)</td>
 </tr>
 <tr id="parameter-view">
     <td><CopyableCode code="view" /></td>
@@ -267,8 +277,8 @@ resellerParentBillingAccount,
 state,
 updateTime
 FROM google.cloudcommerceprocurement.accounts
-WHERE providersId = '{{ providersId }}' -- required
-AND accountsId = '{{ accountsId }}' -- required
+WHERE providers_id = '{{ providers_id }}' -- required
+AND accounts_id = '{{ accounts_id }}' -- required
 AND view = '{{ view }}'
 ;
 ```
@@ -288,9 +298,9 @@ resellerParentBillingAccount,
 state,
 updateTime
 FROM google.cloudcommerceprocurement.accounts
-WHERE providersId = '{{ providersId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE providers_id = '{{ providers_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -298,6 +308,8 @@ AND pageToken = '{{ pageToken }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="approve"

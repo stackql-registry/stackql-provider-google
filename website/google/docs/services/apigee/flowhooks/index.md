@@ -92,7 +92,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_environments_flowhooks_get"><CopyableCode code="organizations_environments_flowhooks_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-flowhooksId"><code>flowhooksId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-flowhooks_id"><code>flowhooks_id</code></a></td>
     <td></td>
     <td>Returns the name of the shared flow attached to the specified flow hook. If there's no shared flow attached to the flow hook, the API does not return an error; it simply does not return a name in the response.</td>
 </tr>
@@ -131,15 +131,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-environments_id">
+    <td><CopyableCode code="environments_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: environmentsId)</td>
+</tr>
 <tr id="parameter-flowhooksId">
     <td><CopyableCode code="flowhooksId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-flowhooks_id">
+    <td><CopyableCode code="flowhooks_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: flowhooksId)</td>
+</tr>
 <tr id="parameter-organizationsId">
     <td><CopyableCode code="organizationsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: organizationsId)</td>
 </tr>
 </tbody>
 </table>
@@ -163,9 +178,9 @@ description,
 flowHookPoint,
 sharedFlow
 FROM google.apigee.flowhooks
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND environmentsId = '{{ environmentsId }}' -- required
-AND flowhooksId = '{{ flowhooksId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND environments_id = '{{ environments_id }}' -- required
+AND flowhooks_id = '{{ flowhooks_id }}' -- required
 ;
 ```
 </TabItem>
@@ -173,6 +188,8 @@ AND flowhooksId = '{{ flowhooksId }}' -- required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="organizations_environments_flowhooks_attach_shared_flow_to_flow_hook"

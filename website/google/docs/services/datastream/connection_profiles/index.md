@@ -317,42 +317,42 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectionProfilesId"><code>connectionProfilesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-connection_profiles_id"><code>connection_profiles_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Use this method to get details about a connection profile.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Use this method to list connection profiles created in a project and location.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-connectionProfileId"><code>connectionProfileId</code></a>, <a href="#parameter-force"><code>force</code></a>, <a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-connection_profile_id"><code>connection_profile_id</code></a>, <a href="#parameter-force"><code>force</code></a>, <a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Use this method to create a connection profile in a project and location.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectionProfilesId"><code>connectionProfilesId</code></a></td>
-    <td><a href="#parameter-force"><code>force</code></a>, <a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-connection_profiles_id"><code>connection_profiles_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-force"><code>force</code></a>, <a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Use this method to update the parameters of a connection profile.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectionProfilesId"><code>connectionProfilesId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-connection_profiles_id"><code>connection_profiles_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Use this method to delete a connection profile.</td>
 </tr>
 <tr>
     <td><a href="#discover"><CopyableCode code="discover" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Use this method to discover a connection profile. The discover API call exposes the data objects and metadata belonging to the profile. Typically, a request returns children data objects of a parent data object that's optionally supplied in the request.</td>
 </tr>
@@ -372,25 +372,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-connectionProfilesId">
-    <td><CopyableCode code="connectionProfilesId" /></td>
+<tr id="parameter-connection_profiles_id">
+    <td><CopyableCode code="connection_profiles_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: connectionProfilesId)</td>
 </tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-connectionProfileId">
-    <td><CopyableCode code="connectionProfileId" /></td>
+<tr id="parameter-connection_profile_id">
+    <td><CopyableCode code="connection_profile_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: connectionProfileId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
@@ -402,35 +407,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>boolean</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
-<tr id="parameter-validateOnly">
-    <td><CopyableCode code="validateOnly" /></td>
+<tr id="parameter-validate_only">
+    <td><CopyableCode code="validate_only" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: validateOnly)</td>
 </tr>
 </tbody>
 </table>
@@ -474,9 +479,9 @@ staticServiceIpConnectivity,
 updateTime,
 workdayProfile
 FROM google.datastream.connection_profiles
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND connectionProfilesId = '{{ connectionProfilesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND connection_profiles_id = '{{ connection_profiles_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -510,12 +515,12 @@ staticServiceIpConnectivity,
 updateTime,
 workdayProfile
 FROM google.datastream.connection_profiles
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -555,12 +560,12 @@ data__spannerProfile,
 data__sqlServerProfile,
 data__staticServiceIpConnectivity,
 data__workdayProfile,
+locations_id,
 projectsId,
-locationsId,
-connectionProfileId,
+connection_profile_id,
 force,
-requestId,
-validateOnly
+request_id,
+validate_only
 )
 SELECT 
 '{{ bigqueryProfile }}',
@@ -581,12 +586,12 @@ SELECT
 '{{ sqlServerProfile }}',
 '{{ staticServiceIpConnectivity }}',
 '{{ workdayProfile }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ connectionProfileId }}',
+'{{ connection_profile_id }}',
 '{{ force }}',
-'{{ requestId }}',
-'{{ validateOnly }}'
+'{{ request_id }}',
+'{{ validate_only }}'
 RETURNING
 name,
 done,
@@ -601,11 +606,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: connection_profiles
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the connection_profiles resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the connection_profiles resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the connection_profiles resource.
     - name: bigqueryProfile
       value: "{{ bigqueryProfile }}"
@@ -816,14 +821,14 @@ response
             rawValue: "{{ rawValue }}"
             secretVersion: "{{ secretVersion }}"
         tenant: "{{ tenant }}"
-    - name: connectionProfileId
-      value: "{{ connectionProfileId }}"
+    - name: connection_profile_id
+      value: "{{ connection_profile_id }}"
     - name: force
       value: {{ force }}
-    - name: requestId
-      value: "{{ requestId }}"
-    - name: validateOnly
-      value: {{ validateOnly }}
+    - name: request_id
+      value: "{{ request_id }}"
+    - name: validate_only
+      value: {{ validate_only }}
 `}</CodeBlock>
 
 </TabItem>
@@ -864,13 +869,13 @@ data__sqlServerProfile = '{{ sqlServerProfile }}',
 data__staticServiceIpConnectivity = '{{ staticServiceIpConnectivity }}',
 data__workdayProfile = '{{ workdayProfile }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND connectionProfilesId = '{{ connectionProfilesId }}' --required
+locations_id = '{{ locations_id }}' --required
+AND connection_profiles_id = '{{ connection_profiles_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 AND force = {{ force}}
-AND requestId = '{{ requestId}}'
-AND updateMask = '{{ updateMask}}'
-AND validateOnly = {{ validateOnly}}
+AND request_id = '{{ request_id}}'
+AND update_mask = '{{ update_mask}}'
+AND validate_only = {{ validate_only}}
 RETURNING
 name,
 done,
@@ -896,10 +901,10 @@ Use this method to delete a connection profile.
 
 ```sql
 DELETE FROM google.datastream.connection_profiles
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND connectionProfilesId = '{{ connectionProfilesId }}' --required
-AND requestId = '{{ requestId }}'
+WHERE locations_id = '{{ locations_id }}' --required
+AND connection_profiles_id = '{{ connection_profiles_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>
@@ -907,6 +912,8 @@ AND requestId = '{{ requestId }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="discover"
@@ -920,8 +927,8 @@ Use this method to discover a connection profile. The discover API call exposes 
 
 ```sql
 EXEC google.datastream.connection_profiles.discover 
-@projectsId='{{ projectsId }}' --required, 
-@locationsId='{{ locationsId }}' --required 
+@locationsId='{{ locationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "connectionProfile": "{{ connectionProfile }}", 

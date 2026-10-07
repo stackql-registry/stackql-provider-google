@@ -207,35 +207,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_instances_instance_partitions_get"><CopyableCode code="projects_instances_instance_partitions_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-instancePartitionsId"><code>instancePartitionsId</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-instance_partitions_id"><code>instance_partitions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets information about a particular instance partition.</td>
 </tr>
 <tr>
     <td><a href="#projects_instances_instance_partitions_list"><CopyableCode code="projects_instances_instance_partitions_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
-    <td><a href="#parameter-instancePartitionDeadline"><code>instancePartitionDeadline</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-instance_partition_deadline"><code>instance_partition_deadline</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all instance partitions for the given instance.</td>
 </tr>
 <tr>
     <td><a href="#projects_instances_instance_partitions_create"><CopyableCode code="projects_instances_instance_partitions_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates an instance partition and begins preparing it to be used. The returned long-running operation can be used to track the progress of preparing the new instance partition. The instance partition name is assigned by the caller. If the named instance partition already exists, `CreateInstancePartition` returns `ALREADY_EXISTS`. Immediately upon completion of this request: * The instance partition is readable via the API, with all requested attributes but no allocated resources. Its state is `CREATING`. Until completion of the returned operation: * Cancelling the operation renders the instance partition immediately unreadable via the API. * The instance partition can be deleted. * All other attempts to modify the instance partition are rejected. Upon completion of the returned operation: * Billing for all successfully-allocated resources begins (some types may have lower than the requested levels). * Databases can start using this instance partition. * The instance partition's allocated resource levels are readable via the API. * The instance partition's state becomes `READY`. The returned long-running operation will have a name of the format `/operations/` and can be used to track creation of the instance partition. The metadata field type is CreateInstancePartitionMetadata. The response field type is InstancePartition, if successful.</td>
 </tr>
 <tr>
     <td><a href="#projects_instances_instance_partitions_patch"><CopyableCode code="projects_instances_instance_partitions_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-instancePartitionsId"><code>instancePartitionsId</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-instance_partitions_id"><code>instance_partitions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Updates an instance partition, and begins allocating or releasing resources as requested. The returned long-running operation can be used to track the progress of updating the instance partition. If the named instance partition does not exist, returns `NOT_FOUND`. Immediately upon completion of this request: * For resource types for which a decrease in the instance partition's allocation has been requested, billing is based on the newly-requested level. Until completion of the returned operation: * Cancelling the operation sets its metadata's cancel_time, and begins restoring resources to their pre-request values. The operation is guaranteed to succeed at undoing all resource changes, after which point it terminates with a `CANCELLED` status. * All other attempts to modify the instance partition are rejected. * Reading the instance partition via the API continues to give the pre-request resource levels. Upon completion of the returned operation: * Billing begins for all successfully-allocated resources (some types may have lower than the requested levels). * All newly-reserved resources are available for serving the instance partition's tables. * The instance partition's new resource levels are readable via the API. The returned long-running operation will have a name of the format `/operations/` and can be used to track the instance partition modification. The metadata field type is UpdateInstancePartitionMetadata. The response field type is InstancePartition, if successful. Authorization requires `spanner.instancePartitions.update` permission on the resource name.</td>
 </tr>
 <tr>
     <td><a href="#projects_instances_instance_partitions_delete"><CopyableCode code="projects_instances_instance_partitions_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-instancePartitionsId"><code>instancePartitionsId</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-instance_partitions_id"><code>instance_partitions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-etag"><code>etag</code></a></td>
     <td>Deletes an existing instance partition. Requires that the instance partition is not used by any database or backup and is not the default instance partition of an instance. Authorization requires `spanner.instancePartitions.delete` permission on the resource name.</td>
 </tr>
@@ -255,40 +255,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-instancePartitionsId">
-    <td><CopyableCode code="instancePartitionsId" /></td>
+<tr id="parameter-instance_partitions_id">
+    <td><CopyableCode code="instance_partitions_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: instancePartitionsId)</td>
 </tr>
-<tr id="parameter-instancesId">
-    <td><CopyableCode code="instancesId" /></td>
+<tr id="parameter-instances_id">
+    <td><CopyableCode code="instances_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: instancesId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-etag">
     <td><CopyableCode code="etag" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-instancePartitionDeadline">
-    <td><CopyableCode code="instancePartitionDeadline" /></td>
+<tr id="parameter-instance_partition_deadline">
+    <td><CopyableCode code="instance_partition_deadline" /></td>
     <td><code>string (google-datetime)</code></td>
-    <td></td>
+    <td> (wire: instancePartitionDeadline)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -321,9 +321,9 @@ referencingDatabases,
 state,
 updateTime
 FROM google.spanner.instance_partitions
-WHERE projectsId = '{{ projectsId }}' -- required
-AND instancesId = '{{ instancesId }}' -- required
-AND instancePartitionsId = '{{ instancePartitionsId }}' -- required
+WHERE instances_id = '{{ instances_id }}' -- required
+AND instance_partitions_id = '{{ instance_partitions_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -346,11 +346,11 @@ referencingDatabases,
 state,
 updateTime
 FROM google.spanner.instance_partitions
-WHERE projectsId = '{{ projectsId }}' -- required
-AND instancesId = '{{ instancesId }}' -- required
-AND instancePartitionDeadline = '{{ instancePartitionDeadline }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE instances_id = '{{ instances_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND instance_partition_deadline = '{{ instance_partition_deadline }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -374,14 +374,14 @@ Creates an instance partition and begins preparing it to be used. The returned l
 INSERT INTO google.spanner.instance_partitions (
 data__instancePartition,
 data__instancePartitionId,
-projectsId,
-instancesId
+instances_id,
+projectsId
 )
 SELECT 
 '{{ instancePartition }}',
 '{{ instancePartitionId }}',
-'{{ projectsId }}',
-'{{ instancesId }}'
+'{{ instances_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 done,
@@ -396,11 +396,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: instance_partitions
   props:
+    - name: instances_id
+      value: "{{ instances_id }}"
+      description: Required parameter for the instance_partitions resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the instance_partitions resource.
-    - name: instancesId
-      value: "{{ instancesId }}"
       description: Required parameter for the instance_partitions resource.
     - name: instancePartition
       description: |
@@ -470,9 +470,9 @@ SET
 data__fieldMask = '{{ fieldMask }}',
 data__instancePartition = '{{ instancePartition }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND instancesId = '{{ instancesId }}' --required
-AND instancePartitionsId = '{{ instancePartitionsId }}' --required
+instances_id = '{{ instances_id }}' --required
+AND instance_partitions_id = '{{ instance_partitions_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 RETURNING
 name,
 done,
@@ -498,9 +498,9 @@ Deletes an existing instance partition. Requires that the instance partition is 
 
 ```sql
 DELETE FROM google.spanner.instance_partitions
-WHERE projectsId = '{{ projectsId }}' --required
-AND instancesId = '{{ instancesId }}' --required
-AND instancePartitionsId = '{{ instancePartitionsId }}' --required
+WHERE instances_id = '{{ instances_id }}' --required
+AND instance_partitions_id = '{{ instance_partitions_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 AND etag = '{{ etag }}'
 ;
 ```

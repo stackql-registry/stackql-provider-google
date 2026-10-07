@@ -97,8 +97,8 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#list_wait"><CopyableCode code="list_wait" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-featureGroupsId"><code>featureGroupsId</code></a>, <a href="#parameter-featuresId"><code>featuresId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a></td>
+    <td><a href="#parameter-feature_online_stores_id"><code>feature_online_stores_id</code></a>, <a href="#parameter-feature_views_id"><code>feature_views_id</code></a>, <a href="#parameter-operations_id"><code>operations_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a></td>
     <td>Lists operations that match the specified filter in the request. If the server doesn't support this method, it returns `UNIMPLEMENTED`.</td>
 </tr>
 </tbody>
@@ -117,40 +117,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-featureGroupsId">
-    <td><CopyableCode code="featureGroupsId" /></td>
+<tr id="parameter-feature_online_stores_id">
+    <td><CopyableCode code="feature_online_stores_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: featureOnlineStoresId)</td>
 </tr>
-<tr id="parameter-featuresId">
-    <td><CopyableCode code="featuresId" /></td>
+<tr id="parameter-feature_views_id">
+    <td><CopyableCode code="feature_views_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: featureViewsId)</td>
 </tr>
-<tr id="parameter-operationsId">
-    <td><CopyableCode code="operationsId" /></td>
+<tr id="parameter-operations_id">
+    <td><CopyableCode code="operations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: operationsId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-returnPartialSuccess">
-    <td><CopyableCode code="returnPartialSuccess" /></td>
+<tr id="parameter-return_partial_success">
+    <td><CopyableCode code="return_partial_success" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: returnPartialSuccess)</td>
 </tr>
 </tbody>
 </table>
@@ -175,13 +175,13 @@ error,
 metadata,
 response
 FROM google.aiplatform.operations_wait
-WHERE featureGroupsId = '{{ featureGroupsId }}' -- required
-AND featuresId = '{{ featuresId }}' -- required
-AND operationsId = '{{ operationsId }}' -- required
+WHERE feature_online_stores_id = '{{ feature_online_stores_id }}' -- required
+AND feature_views_id = '{{ feature_views_id }}' -- required
+AND operations_id = '{{ operations_id }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND return_partial_success = '{{ return_partial_success }}'
 ;
 ```
 </TabItem>

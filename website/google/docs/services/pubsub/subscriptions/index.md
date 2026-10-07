@@ -322,84 +322,84 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_subscriptions_get"><CopyableCode code="projects_subscriptions_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-subscriptionsId"><code>subscriptionsId</code></a></td>
+    <td><a href="#parameter-subscriptions_id"><code>subscriptions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the configuration details of a subscription.</td>
 </tr>
 <tr>
     <td><a href="#projects_topics_subscriptions_list"><CopyableCode code="projects_topics_subscriptions_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-topicsId"><code>topicsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-topics_id"><code>topics_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists the names of the attached subscriptions on this topic.</td>
 </tr>
 <tr>
     <td><a href="#projects_subscriptions_list"><CopyableCode code="projects_subscriptions_list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists matching subscriptions.</td>
 </tr>
 <tr>
     <td><a href="#projects_subscriptions_patch"><CopyableCode code="projects_subscriptions_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-subscriptionsId"><code>subscriptionsId</code></a></td>
+    <td><a href="#parameter-subscriptions_id"><code>subscriptions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Updates an existing subscription by updating the fields specified in the update mask. Note that certain properties of a subscription, such as its topic, are not modifiable.</td>
 </tr>
 <tr>
     <td><a href="#projects_subscriptions_delete"><CopyableCode code="projects_subscriptions_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-subscriptionsId"><code>subscriptionsId</code></a></td>
+    <td><a href="#parameter-subscriptions_id"><code>subscriptions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes an existing subscription. All messages retained in the subscription are immediately dropped. Calls to `Pull` after deletion will return `NOT_FOUND`. After a subscription is deleted, a new one may be created with the same name, but the new one has no association with the old subscription or its topic unless the same topic is specified.</td>
 </tr>
 <tr>
     <td><a href="#projects_subscriptions_acknowledge"><CopyableCode code="projects_subscriptions_acknowledge" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-subscriptionsId"><code>subscriptionsId</code></a></td>
+    <td><a href="#parameter-subscriptionsId"><code>subscriptionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Acknowledges the messages associated with the `ack_ids` in the `AcknowledgeRequest`. The Pub/Sub system can remove the relevant messages from the subscription. Acknowledging a message whose ack deadline has expired may succeed, but such a message may be redelivered later. Acknowledging a message more than once will not result in an error.</td>
 </tr>
 <tr>
     <td><a href="#projects_subscriptions_create"><CopyableCode code="projects_subscriptions_create" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-subscriptionsId"><code>subscriptionsId</code></a></td>
+    <td><a href="#parameter-subscriptionsId"><code>subscriptionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates a subscription to a given topic. See the [resource name rules] (https://cloud.google.com/pubsub/docs/pubsub-basics#resource_names). If the subscription already exists, returns `ALREADY_EXISTS`. If the corresponding topic doesn't exist, returns `NOT_FOUND`. If the name is not provided in the request, the server will assign a random name for this subscription on the same project as the topic, conforming to the [resource name format] (https://cloud.google.com/pubsub/docs/pubsub-basics#resource_names). The generated name is populated in the returned Subscription object. Note that for REST API requests, you must specify a name in the request.</td>
 </tr>
 <tr>
     <td><a href="#projects_subscriptions_detach"><CopyableCode code="projects_subscriptions_detach" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-subscriptionsId"><code>subscriptionsId</code></a></td>
+    <td><a href="#parameter-subscriptionsId"><code>subscriptionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Detaches a subscription from this topic. All messages retained in the subscription are dropped. Subsequent `Pull` and `StreamingPull` requests will return FAILED_PRECONDITION. If the subscription is a push subscription, pushes to the endpoint will stop.</td>
 </tr>
 <tr>
     <td><a href="#projects_subscriptions_modify_ack_deadline"><CopyableCode code="projects_subscriptions_modify_ack_deadline" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-subscriptionsId"><code>subscriptionsId</code></a></td>
+    <td><a href="#parameter-subscriptionsId"><code>subscriptionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Modifies the ack deadline for a specific message. This method is useful to indicate that more time is needed to process a message by the subscriber, or to make the message available for redelivery if the processing was interrupted. Note that this does not modify the subscription-level `ackDeadlineSeconds` used for subsequent messages.</td>
 </tr>
 <tr>
     <td><a href="#projects_subscriptions_modify_push_config"><CopyableCode code="projects_subscriptions_modify_push_config" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-subscriptionsId"><code>subscriptionsId</code></a></td>
+    <td><a href="#parameter-subscriptionsId"><code>subscriptionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Modifies the `PushConfig` for a specified subscription. This may be used to change a push subscription to a pull one (signified by an empty `PushConfig`) or vice versa, or change the endpoint URL and other attributes of a push subscription. Messages will accumulate for delivery continuously through the call regardless of changes to the `PushConfig`.</td>
 </tr>
 <tr>
     <td><a href="#projects_subscriptions_pull"><CopyableCode code="projects_subscriptions_pull" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-subscriptionsId"><code>subscriptionsId</code></a></td>
+    <td><a href="#parameter-subscriptionsId"><code>subscriptionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Pulls messages from the server.</td>
 </tr>
 <tr>
     <td><a href="#projects_subscriptions_seek"><CopyableCode code="projects_subscriptions_seek" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-subscriptionsId"><code>subscriptionsId</code></a></td>
+    <td><a href="#parameter-subscriptionsId"><code>subscriptionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Seeks an existing subscription to a point in time or to a given snapshot, whichever is provided in the request. Snapshots are used in [Seek] (https://cloud.google.com/pubsub/docs/replay-overview) operations, which allow you to manage message acknowledgments in bulk. That is, you can set the acknowledgment state of messages in an existing subscription to the state captured by a snapshot. Note that both the subscription and the snapshot must be on the same topic.</td>
 </tr>
@@ -422,27 +422,32 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-subscriptionsId">
     <td><CopyableCode code="subscriptionsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-topicsId">
-    <td><CopyableCode code="topicsId" /></td>
+<tr id="parameter-subscriptions_id">
+    <td><CopyableCode code="subscriptions_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: subscriptionsId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-topics_id">
+    <td><CopyableCode code="topics_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: topicsId)</td>
+</tr>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -486,8 +491,8 @@ tags,
 topic,
 topicMessageRetentionDuration
 FROM google.pubsub.subscriptions
-WHERE projectsId = '{{ projectsId }}' -- required
-AND subscriptionsId = '{{ subscriptionsId }}' -- required
+WHERE subscriptions_id = '{{ subscriptions_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -499,10 +504,10 @@ Lists the names of the attached subscriptions on this topic.
 SELECT
 *
 FROM google.pubsub.subscriptions
-WHERE projectsId = '{{ projectsId }}' -- required
-AND topicsId = '{{ topicsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE topics_id = '{{ topics_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -536,8 +541,8 @@ topic,
 topicMessageRetentionDuration
 FROM google.pubsub.subscriptions
 WHERE projectsId = '{{ projectsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -562,8 +567,8 @@ SET
 data__subscription = '{{ subscription }}',
 data__updateMask = '{{ updateMask }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND subscriptionsId = '{{ subscriptionsId }}' --required
+subscriptions_id = '{{ subscriptions_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 RETURNING
 name,
 ackDeadlineSeconds,
@@ -606,8 +611,8 @@ Deletes an existing subscription. All messages retained in the subscription are 
 
 ```sql
 DELETE FROM google.pubsub.subscriptions
-WHERE projectsId = '{{ projectsId }}' --required
-AND subscriptionsId = '{{ subscriptionsId }}' --required
+WHERE subscriptions_id = '{{ subscriptions_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -615,6 +620,8 @@ AND subscriptionsId = '{{ subscriptionsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_subscriptions_acknowledge"
@@ -634,8 +641,8 @@ Acknowledges the messages associated with the `ack_ids` in the `AcknowledgeReque
 
 ```sql
 EXEC google.pubsub.subscriptions.projects_subscriptions_acknowledge 
-@projectsId='{{ projectsId }}' --required, 
-@subscriptionsId='{{ subscriptionsId }}' --required 
+@subscriptionsId='{{ subscriptionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "ackIds": "{{ ackIds }}"
@@ -649,8 +656,8 @@ Creates a subscription to a given topic. See the [resource name rules] (https://
 
 ```sql
 EXEC google.pubsub.subscriptions.projects_subscriptions_create 
-@projectsId='{{ projectsId }}' --required, 
-@subscriptionsId='{{ subscriptionsId }}' --required 
+@subscriptionsId='{{ subscriptionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "ackDeadlineSeconds": {{ ackDeadlineSeconds }}, 
@@ -682,8 +689,8 @@ Detaches a subscription from this topic. All messages retained in the subscripti
 
 ```sql
 EXEC google.pubsub.subscriptions.projects_subscriptions_detach 
-@projectsId='{{ projectsId }}' --required, 
-@subscriptionsId='{{ subscriptionsId }}' --required
+@subscriptionsId='{{ subscriptionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -693,8 +700,8 @@ Modifies the ack deadline for a specific message. This method is useful to indic
 
 ```sql
 EXEC google.pubsub.subscriptions.projects_subscriptions_modify_ack_deadline 
-@projectsId='{{ projectsId }}' --required, 
-@subscriptionsId='{{ subscriptionsId }}' --required 
+@subscriptionsId='{{ subscriptionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "ackDeadlineSeconds": {{ ackDeadlineSeconds }}, 
@@ -709,8 +716,8 @@ Modifies the `PushConfig` for a specified subscription. This may be used to chan
 
 ```sql
 EXEC google.pubsub.subscriptions.projects_subscriptions_modify_push_config 
-@projectsId='{{ projectsId }}' --required, 
-@subscriptionsId='{{ subscriptionsId }}' --required 
+@subscriptionsId='{{ subscriptionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "pushConfig": "{{ pushConfig }}"
@@ -724,8 +731,8 @@ Pulls messages from the server.
 
 ```sql
 EXEC google.pubsub.subscriptions.projects_subscriptions_pull 
-@projectsId='{{ projectsId }}' --required, 
-@subscriptionsId='{{ subscriptionsId }}' --required 
+@subscriptionsId='{{ subscriptionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "maxMessages": {{ maxMessages }}, 
@@ -740,8 +747,8 @@ Seeks an existing subscription to a point in time or to a given snapshot, whiche
 
 ```sql
 EXEC google.pubsub.subscriptions.projects_subscriptions_seek 
-@projectsId='{{ projectsId }}' --required, 
-@subscriptionsId='{{ subscriptionsId }}' --required 
+@subscriptionsId='{{ subscriptionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "snapshot": "{{ snapshot }}", 

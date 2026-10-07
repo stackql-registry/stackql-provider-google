@@ -187,49 +187,49 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_data_exchanges_query_templates_get"><CopyableCode code="projects_locations_data_exchanges_query_templates_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataExchangesId"><code>dataExchangesId</code></a>, <a href="#parameter-queryTemplatesId"><code>queryTemplatesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_exchanges_id"><code>data_exchanges_id</code></a>, <a href="#parameter-query_templates_id"><code>query_templates_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a QueryTemplate</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_exchanges_query_templates_list"><CopyableCode code="projects_locations_data_exchanges_query_templates_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataExchangesId"><code>dataExchangesId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_exchanges_id"><code>data_exchanges_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all QueryTemplates in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_exchanges_query_templates_create"><CopyableCode code="projects_locations_data_exchanges_query_templates_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataExchangesId"><code>dataExchangesId</code></a></td>
-    <td><a href="#parameter-queryTemplateId"><code>queryTemplateId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_exchanges_id"><code>data_exchanges_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-query_template_id"><code>query_template_id</code></a></td>
     <td>Creates a new QueryTemplate</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_exchanges_query_templates_patch"><CopyableCode code="projects_locations_data_exchanges_query_templates_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataExchangesId"><code>dataExchangesId</code></a>, <a href="#parameter-queryTemplatesId"><code>queryTemplatesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_exchanges_id"><code>data_exchanges_id</code></a>, <a href="#parameter-query_templates_id"><code>query_templates_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates an existing QueryTemplate</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_exchanges_query_templates_delete"><CopyableCode code="projects_locations_data_exchanges_query_templates_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataExchangesId"><code>dataExchangesId</code></a>, <a href="#parameter-queryTemplatesId"><code>queryTemplatesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_exchanges_id"><code>data_exchanges_id</code></a>, <a href="#parameter-query_templates_id"><code>query_templates_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a query template.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_exchanges_query_templates_approve"><CopyableCode code="projects_locations_data_exchanges_query_templates_approve" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataExchangesId"><code>dataExchangesId</code></a>, <a href="#parameter-queryTemplatesId"><code>queryTemplatesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataExchangesId"><code>dataExchangesId</code></a>, <a href="#parameter-queryTemplatesId"><code>queryTemplatesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Approves a query template.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_exchanges_query_templates_submit"><CopyableCode code="projects_locations_data_exchanges_query_templates_submit" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataExchangesId"><code>dataExchangesId</code></a>, <a href="#parameter-queryTemplatesId"><code>queryTemplatesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataExchangesId"><code>dataExchangesId</code></a>, <a href="#parameter-queryTemplatesId"><code>queryTemplatesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Submits a query template for approval.</td>
 </tr>
@@ -254,40 +254,55 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-data_exchanges_id">
+    <td><CopyableCode code="data_exchanges_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: dataExchangesId)</td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-queryTemplatesId">
     <td><CopyableCode code="queryTemplatesId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-query_templates_id">
+    <td><CopyableCode code="query_templates_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: queryTemplatesId)</td>
+</tr>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-queryTemplateId">
-    <td><CopyableCode code="queryTemplateId" /></td>
+<tr id="parameter-query_template_id">
+    <td><CopyableCode code="query_template_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: queryTemplateId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -318,10 +333,10 @@ routine,
 state,
 updateTime
 FROM google.analyticshub.query_templates
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND dataExchangesId = '{{ dataExchangesId }}' -- required
-AND queryTemplatesId = '{{ queryTemplatesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND data_exchanges_id = '{{ data_exchanges_id }}' -- required
+AND query_templates_id = '{{ query_templates_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -342,11 +357,11 @@ routine,
 state,
 updateTime
 FROM google.analyticshub.query_templates
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND dataExchangesId = '{{ dataExchangesId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND data_exchanges_id = '{{ data_exchanges_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -374,10 +389,10 @@ data__documentation,
 data__primaryContact,
 data__proposer,
 data__routine,
+locations_id,
+data_exchanges_id,
 projectsId,
-locationsId,
-dataExchangesId,
-queryTemplateId
+query_template_id
 )
 SELECT 
 '{{ description }}',
@@ -386,10 +401,10 @@ SELECT
 '{{ primaryContact }}',
 '{{ proposer }}',
 '{{ routine }}',
+'{{ locations_id }}',
+'{{ data_exchanges_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ dataExchangesId }}',
-'{{ queryTemplateId }}'
+'{{ query_template_id }}'
 RETURNING
 name,
 createTime,
@@ -409,14 +424,14 @@ updateTime
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: query_templates
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the query_templates resource.
+    - name: data_exchanges_id
+      value: "{{ data_exchanges_id }}"
+      description: Required parameter for the query_templates resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the query_templates resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the query_templates resource.
-    - name: dataExchangesId
-      value: "{{ dataExchangesId }}"
       description: Required parameter for the query_templates resource.
     - name: description
       value: "{{ description }}"
@@ -444,8 +459,8 @@ updateTime
       value:
         definitionBody: "{{ definitionBody }}"
         routineType: "{{ routineType }}"
-    - name: queryTemplateId
-      value: "{{ queryTemplateId }}"
+    - name: query_template_id
+      value: "{{ query_template_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -474,11 +489,11 @@ data__primaryContact = '{{ primaryContact }}',
 data__proposer = '{{ proposer }}',
 data__routine = '{{ routine }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND dataExchangesId = '{{ dataExchangesId }}' --required
-AND queryTemplatesId = '{{ queryTemplatesId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND data_exchanges_id = '{{ data_exchanges_id }}' --required
+AND query_templates_id = '{{ query_templates_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 createTime,
@@ -509,10 +524,10 @@ Deletes a query template.
 
 ```sql
 DELETE FROM google.analyticshub.query_templates
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND dataExchangesId = '{{ dataExchangesId }}' --required
-AND queryTemplatesId = '{{ queryTemplatesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND data_exchanges_id = '{{ data_exchanges_id }}' --required
+AND query_templates_id = '{{ query_templates_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -520,6 +535,8 @@ AND queryTemplatesId = '{{ queryTemplatesId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_locations_data_exchanges_query_templates_approve"
@@ -534,10 +551,10 @@ Approves a query template.
 
 ```sql
 EXEC google.analyticshub.query_templates.projects_locations_data_exchanges_query_templates_approve 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @dataExchangesId='{{ dataExchangesId }}' --required, 
-@queryTemplatesId='{{ queryTemplatesId }}' --required
+@queryTemplatesId='{{ queryTemplatesId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -547,10 +564,10 @@ Submits a query template for approval.
 
 ```sql
 EXEC google.analyticshub.query_templates.projects_locations_data_exchanges_query_templates_submit 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @dataExchangesId='{{ dataExchangesId }}' --required, 
-@queryTemplatesId='{{ queryTemplatesId }}' --required
+@queryTemplatesId='{{ queryTemplatesId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>

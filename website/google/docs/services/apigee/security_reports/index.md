@@ -217,21 +217,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_environments_security_reports_get"><CopyableCode code="organizations_environments_security_reports_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-securityReportsId"><code>securityReportsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-security_reports_id"><code>security_reports_id</code></a></td>
     <td></td>
     <td>Get security report status If the query is still in progress, the `state` is set to "running" After the query has completed successfully, `state` is set to "completed"</td>
 </tr>
 <tr>
     <td><a href="#organizations_environments_security_reports_list"><CopyableCode code="organizations_environments_security_reports_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a></td>
-    <td><a href="#parameter-dataset"><code>dataset</code></a>, <a href="#parameter-from"><code>from</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-status"><code>status</code></a>, <a href="#parameter-submittedBy"><code>submittedBy</code></a>, <a href="#parameter-to"><code>to</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a></td>
+    <td><a href="#parameter-dataset"><code>dataset</code></a>, <a href="#parameter-from"><code>from</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-status"><code>status</code></a>, <a href="#parameter-submitted_by"><code>submitted_by</code></a>, <a href="#parameter-to"><code>to</code></a></td>
     <td>Return a list of Security Reports</td>
 </tr>
 <tr>
     <td><a href="#organizations_environments_security_reports_create"><CopyableCode code="organizations_environments_security_reports_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a></td>
     <td></td>
     <td>Submit a report request to be processed in the background. If the submission succeeds, the API returns a 200 status and an ID that refer to the report request. In addition to the HTTP status 200, the `state` of "enqueued" means that the request succeeded.</td>
 </tr>
@@ -251,20 +251,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-environmentsId">
-    <td><CopyableCode code="environmentsId" /></td>
+<tr id="parameter-environments_id">
+    <td><CopyableCode code="environments_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: environmentsId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
-<tr id="parameter-securityReportsId">
-    <td><CopyableCode code="securityReportsId" /></td>
+<tr id="parameter-security_reports_id">
+    <td><CopyableCode code="security_reports_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: securityReportsId)</td>
 </tr>
 <tr id="parameter-dataset">
     <td><CopyableCode code="dataset" /></td>
@@ -276,25 +276,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 <tr id="parameter-status">
     <td><CopyableCode code="status" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-submittedBy">
-    <td><CopyableCode code="submittedBy" /></td>
+<tr id="parameter-submitted_by">
+    <td><CopyableCode code="submitted_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: submittedBy)</td>
 </tr>
 <tr id="parameter-to">
     <td><CopyableCode code="to" /></td>
@@ -333,9 +333,9 @@ self,
 state,
 updated
 FROM google.apigee.security_reports
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND environmentsId = '{{ environmentsId }}' -- required
-AND securityReportsId = '{{ securityReportsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND environments_id = '{{ environments_id }}' -- required
+AND security_reports_id = '{{ security_reports_id }}' -- required
 ;
 ```
 </TabItem>
@@ -359,14 +359,14 @@ self,
 state,
 updated
 FROM google.apigee.security_reports
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND environmentsId = '{{ environmentsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND environments_id = '{{ environments_id }}' -- required
 AND dataset = '{{ dataset }}'
 AND from = '{{ from }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 AND status = '{{ status }}'
-AND submittedBy = '{{ submittedBy }}'
+AND submitted_by = '{{ submitted_by }}'
 AND to = '{{ to }}'
 ;
 ```
@@ -400,8 +400,8 @@ data__metrics,
 data__mimeType,
 data__reportDefinitionId,
 data__timeRange,
-organizationsId,
-environmentsId
+organizations_id,
+environments_id
 )
 SELECT 
 '{{ csvDelimiter }}',
@@ -415,8 +415,8 @@ SELECT
 '{{ mimeType }}',
 '{{ reportDefinitionId }}',
 '{{ timeRange }}',
-'{{ organizationsId }}',
-'{{ environmentsId }}'
+'{{ organizations_id }}',
+'{{ environments_id }}'
 RETURNING
 created,
 displayName,
@@ -439,11 +439,11 @@ updated
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: security_reports
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the security_reports resource.
-    - name: environmentsId
-      value: "{{ environmentsId }}"
+    - name: environments_id
+      value: "{{ environments_id }}"
       description: Required parameter for the security_reports resource.
     - name: csvDelimiter
       value: "{{ csvDelimiter }}"

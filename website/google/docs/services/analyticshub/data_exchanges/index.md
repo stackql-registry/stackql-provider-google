@@ -252,49 +252,49 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_data_exchanges_get"><CopyableCode code="projects_locations_data_exchanges_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataExchangesId"><code>dataExchangesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_exchanges_id"><code>data_exchanges_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the details of a data exchange.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_data_exchanges_list"><CopyableCode code="organizations_locations_data_exchanges_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all data exchanges from projects in a given organization and location.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_exchanges_list"><CopyableCode code="projects_locations_data_exchanges_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all data exchanges in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_exchanges_create"><CopyableCode code="projects_locations_data_exchanges_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-dataExchangeId"><code>dataExchangeId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-data_exchange_id"><code>data_exchange_id</code></a></td>
     <td>Creates a new data exchange.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_exchanges_patch"><CopyableCode code="projects_locations_data_exchanges_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataExchangesId"><code>dataExchangesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_exchanges_id"><code>data_exchanges_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates an existing data exchange.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_exchanges_delete"><CopyableCode code="projects_locations_data_exchanges_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataExchangesId"><code>dataExchangesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_exchanges_id"><code>data_exchanges_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes an existing data exchange.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_exchanges_subscribe"><CopyableCode code="projects_locations_data_exchanges_subscribe" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataExchangesId"><code>dataExchangesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataExchangesId"><code>dataExchangesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates a Subscription to a Data Clean Room. This is a long-running operation as it will create one or more linked datasets. Throws a Bad Request error if the Data Exchange does not contain any listings.</td>
 </tr>
@@ -319,40 +319,50 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-data_exchanges_id">
+    <td><CopyableCode code="data_exchanges_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: dataExchangesId)</td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
+</tr>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: organizationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-dataExchangeId">
-    <td><CopyableCode code="dataExchangeId" /></td>
+<tr id="parameter-data_exchange_id">
+    <td><CopyableCode code="data_exchange_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: dataExchangeId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -384,9 +394,9 @@ logLinkedDatasetQueryUserEmail,
 primaryContact,
 sharingEnvironmentConfig
 FROM google.analyticshub.data_exchanges
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND dataExchangesId = '{{ dataExchangesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND data_exchanges_id = '{{ data_exchanges_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -407,10 +417,10 @@ logLinkedDatasetQueryUserEmail,
 primaryContact,
 sharingEnvironmentConfig
 FROM google.analyticshub.data_exchanges
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -431,10 +441,10 @@ logLinkedDatasetQueryUserEmail,
 primaryContact,
 sharingEnvironmentConfig
 FROM google.analyticshub.data_exchanges
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -464,9 +474,9 @@ data__icon,
 data__logLinkedDatasetQueryUserEmail,
 data__primaryContact,
 data__sharingEnvironmentConfig,
+locations_id,
 projectsId,
-locationsId,
-dataExchangeId
+data_exchange_id
 )
 SELECT 
 '{{ description }}',
@@ -477,9 +487,9 @@ SELECT
 {{ logLinkedDatasetQueryUserEmail }},
 '{{ primaryContact }}',
 '{{ sharingEnvironmentConfig }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ dataExchangeId }}'
+'{{ data_exchange_id }}'
 RETURNING
 name,
 description,
@@ -499,11 +509,11 @@ sharingEnvironmentConfig
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: data_exchanges
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the data_exchanges resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the data_exchanges resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the data_exchanges resource.
     - name: description
       value: "{{ description }}"
@@ -542,8 +552,8 @@ sharingEnvironmentConfig
           singleLinkedDatasetPerCleanroom: {{ singleLinkedDatasetPerCleanroom }}
           singleSelectedResourceSharingRestriction: {{ singleSelectedResourceSharingRestriction }}
         defaultExchangeConfig: "{{ defaultExchangeConfig }}"
-    - name: dataExchangeId
-      value: "{{ dataExchangeId }}"
+    - name: data_exchange_id
+      value: "{{ data_exchange_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -574,10 +584,10 @@ data__logLinkedDatasetQueryUserEmail = {{ logLinkedDatasetQueryUserEmail }},
 data__primaryContact = '{{ primaryContact }}',
 data__sharingEnvironmentConfig = '{{ sharingEnvironmentConfig }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND dataExchangesId = '{{ dataExchangesId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND data_exchanges_id = '{{ data_exchanges_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 description,
@@ -608,9 +618,9 @@ Deletes an existing data exchange.
 
 ```sql
 DELETE FROM google.analyticshub.data_exchanges
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND dataExchangesId = '{{ dataExchangesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND data_exchanges_id = '{{ data_exchanges_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -618,6 +628,8 @@ AND dataExchangesId = '{{ dataExchangesId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_locations_data_exchanges_subscribe"
@@ -631,9 +643,9 @@ Creates a Subscription to a Data Clean Room. This is a long-running operation as
 
 ```sql
 EXEC google.analyticshub.data_exchanges.projects_locations_data_exchanges_subscribe 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@dataExchangesId='{{ dataExchangesId }}' --required 
+@dataExchangesId='{{ dataExchangesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "destination": "{{ destination }}", 

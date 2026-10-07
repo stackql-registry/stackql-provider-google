@@ -53,8 +53,8 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#createsecondary"><CopyableCode code="createsecondary" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-clusterId"><code>clusterId</code></a>, <a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-cluster_id"><code>cluster_id</code></a>, <a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Creates a cluster of type SECONDARY in the given location using the primary cluster as the source.</td>
 </tr>
 </tbody>
@@ -73,30 +73,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-clusterId">
-    <td><CopyableCode code="clusterId" /></td>
+<tr id="parameter-cluster_id">
+    <td><CopyableCode code="cluster_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: clusterId)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-validateOnly">
-    <td><CopyableCode code="validateOnly" /></td>
+<tr id="parameter-validate_only">
+    <td><CopyableCode code="validate_only" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: validateOnly)</td>
 </tr>
 </tbody>
 </table>
@@ -135,11 +135,11 @@ data__secondaryConfig,
 data__sslConfig,
 data__subscriptionType,
 data__tags,
+locations_id,
 projectsId,
-locationsId,
-clusterId,
-requestId,
-validateOnly
+cluster_id,
+request_id,
+validate_only
 )
 SELECT 
 '{{ annotations }}',
@@ -161,11 +161,11 @@ SELECT
 '{{ sslConfig }}',
 '{{ subscriptionType }}',
 '{{ tags }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ clusterId }}',
-'{{ requestId }}',
-'{{ validateOnly }}'
+'{{ cluster_id }}',
+'{{ request_id }}',
+'{{ validate_only }}'
 RETURNING
 name,
 done,
@@ -180,11 +180,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: clusters_secondary
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the clusters_secondary resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the clusters_secondary resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the clusters_secondary resource.
     - name: annotations
       value: "{{ annotations }}"
@@ -319,12 +319,12 @@ response
       value: "{{ tags }}"
       description: |
         Optional. Input only. Immutable. Tag keys/values directly bound to this resource. For example: \`\`\` "123/environment": "production", "123/costCenter": "marketing" \`\`\`
-    - name: clusterId
-      value: "{{ clusterId }}"
-    - name: requestId
-      value: "{{ requestId }}"
-    - name: validateOnly
-      value: {{ validateOnly }}
+    - name: cluster_id
+      value: "{{ cluster_id }}"
+    - name: request_id
+      value: "{{ request_id }}"
+    - name: validate_only
+      value: {{ validate_only }}
 `}</CodeBlock>
 
 </TabItem>

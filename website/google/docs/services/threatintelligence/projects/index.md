@@ -53,7 +53,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#generate_org_profile"><CopyableCode code="generate_org_profile" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td></td>
     <td></td>
     <td>Triggers the generation of a Customer Profile for a project.</td>
 </tr>
@@ -73,15 +73,12 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
-    <td><code>string</code></td>
-    <td></td>
-</tr>
 </tbody>
 </table>
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="generate_org_profile"
@@ -95,7 +92,6 @@ Triggers the generation of a Customer Profile for a project.
 
 ```sql
 EXEC google.threatintelligence.projects.generate_org_profile 
-@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "displayName": "{{ displayName }}", 

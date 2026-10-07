@@ -187,77 +187,77 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-featurestoresId"><code>featurestoresId</code></a>, <a href="#parameter-entityTypesId"><code>entityTypesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-featurestores_id"><code>featurestores_id</code></a>, <a href="#parameter-entity_types_id"><code>entity_types_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets details of a single EntityType.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-featurestoresId"><code>featurestoresId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-readMask"><code>readMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-featurestores_id"><code>featurestores_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-read_mask"><code>read_mask</code></a></td>
     <td>Lists EntityTypes in a given Featurestore.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-featurestoresId"><code>featurestoresId</code></a></td>
-    <td><a href="#parameter-entityTypeId"><code>entityTypeId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-featurestores_id"><code>featurestores_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-entity_type_id"><code>entity_type_id</code></a></td>
     <td>Creates a new EntityType in a given Featurestore.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-featurestoresId"><code>featurestoresId</code></a>, <a href="#parameter-entityTypesId"><code>entityTypesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-featurestores_id"><code>featurestores_id</code></a>, <a href="#parameter-entity_types_id"><code>entity_types_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the parameters of a single EntityType.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-featurestoresId"><code>featurestoresId</code></a>, <a href="#parameter-entityTypesId"><code>entityTypesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-featurestores_id"><code>featurestores_id</code></a>, <a href="#parameter-entity_types_id"><code>entity_types_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-force"><code>force</code></a></td>
     <td>Deletes a single EntityType. The EntityType must not have any Features or `force` must be set to true for the request to succeed.</td>
 </tr>
 <tr>
     <td><a href="#delete_feature_values"><CopyableCode code="delete_feature_values" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-featurestoresId"><code>featurestoresId</code></a>, <a href="#parameter-entityTypesId"><code>entityTypesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-featurestoresId"><code>featurestoresId</code></a>, <a href="#parameter-entityTypesId"><code>entityTypesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Delete Feature values from Featurestore. The progress of the deletion is tracked by the returned operation. The deleted feature values are guaranteed to be invisible to subsequent read operations after the operation is marked as successfully done. If a delete feature values operation fails, the feature values returned from reads and exports may be inconsistent. If consistency is required, the caller must retry the same delete request again and wait till the new operation returned is marked as successfully done.</td>
 </tr>
 <tr>
     <td><a href="#export_feature_values"><CopyableCode code="export_feature_values" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-featurestoresId"><code>featurestoresId</code></a>, <a href="#parameter-entityTypesId"><code>entityTypesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-featurestoresId"><code>featurestoresId</code></a>, <a href="#parameter-entityTypesId"><code>entityTypesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Exports Feature values from all the entities of a target EntityType.</td>
 </tr>
 <tr>
     <td><a href="#import_feature_values"><CopyableCode code="import_feature_values" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-featurestoresId"><code>featurestoresId</code></a>, <a href="#parameter-entityTypesId"><code>entityTypesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-featurestoresId"><code>featurestoresId</code></a>, <a href="#parameter-entityTypesId"><code>entityTypesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Imports Feature values into the Featurestore from a source storage. The progress of the import is tracked by the returned operation. The imported features are guaranteed to be visible to subsequent read operations after the operation is marked as successfully done. If an import operation fails, the Feature values returned from reads and exports may be inconsistent. If consistency is required, the caller must retry the same import request again and wait till the new operation returned is marked as successfully done. There are also scenarios where the caller can cause inconsistency. - Source data for import contains multiple distinct Feature values for the same entity ID and timestamp. - Source is modified during an import. This includes adding, updating, or removing source data and/or metadata. Examples of updating metadata include but are not limited to changing storage location, storage class, or retention policy. - Online serving cluster is under-provisioned.</td>
 </tr>
 <tr>
     <td><a href="#read_feature_values"><CopyableCode code="read_feature_values" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-featurestoresId"><code>featurestoresId</code></a>, <a href="#parameter-entityTypesId"><code>entityTypesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-featurestoresId"><code>featurestoresId</code></a>, <a href="#parameter-entityTypesId"><code>entityTypesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Reads Feature values of a specific entity of an EntityType. For reading feature values of multiple entities of an EntityType, please use StreamingReadFeatureValues.</td>
 </tr>
 <tr>
     <td><a href="#streaming_read_feature_values"><CopyableCode code="streaming_read_feature_values" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-featurestoresId"><code>featurestoresId</code></a>, <a href="#parameter-entityTypesId"><code>entityTypesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-featurestoresId"><code>featurestoresId</code></a>, <a href="#parameter-entityTypesId"><code>entityTypesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Reads Feature values for multiple entities. Depending on their size, data for different entities may be broken up across multiple responses.</td>
 </tr>
 <tr>
     <td><a href="#write_feature_values"><CopyableCode code="write_feature_values" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-featurestoresId"><code>featurestoresId</code></a>, <a href="#parameter-entityTypesId"><code>entityTypesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-featurestoresId"><code>featurestoresId</code></a>, <a href="#parameter-entityTypesId"><code>entityTypesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Writes Feature values of one or more entities of an EntityType. The Feature values are merged into existing entities if any. The Feature values to be written must have timestamp within the online storage retention.</td>
 </tr>
@@ -282,25 +282,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-entity_types_id">
+    <td><CopyableCode code="entity_types_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: entityTypesId)</td>
+</tr>
 <tr id="parameter-featurestoresId">
     <td><CopyableCode code="featurestoresId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-featurestores_id">
+    <td><CopyableCode code="featurestores_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: featurestoresId)</td>
 </tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-entityTypeId">
-    <td><CopyableCode code="entityTypeId" /></td>
+<tr id="parameter-entity_type_id">
+    <td><CopyableCode code="entity_type_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: entityTypeId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
@@ -312,30 +327,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>boolean</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-readMask">
-    <td><CopyableCode code="readMask" /></td>
+<tr id="parameter-read_mask">
+    <td><CopyableCode code="read_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: readMask)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -366,10 +381,10 @@ satisfiesPzi,
 satisfiesPzs,
 updateTime
 FROM google.aiplatform.entity_types
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND featurestoresId = '{{ featurestoresId }}' -- required
-AND entityTypesId = '{{ entityTypesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND featurestores_id = '{{ featurestores_id }}' -- required
+AND entity_types_id = '{{ entity_types_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -390,14 +405,14 @@ satisfiesPzi,
 satisfiesPzs,
 updateTime
 FROM google.aiplatform.entity_types
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND featurestoresId = '{{ featurestoresId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND featurestores_id = '{{ featurestores_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND readMask = '{{ readMask }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND read_mask = '{{ read_mask }}'
 ;
 ```
 </TabItem>
@@ -425,10 +440,10 @@ data__labels,
 data__monitoringConfig,
 data__name,
 data__offlineStorageTtlDays,
+locations_id,
+featurestores_id,
 projectsId,
-locationsId,
-featurestoresId,
-entityTypeId
+entity_type_id
 )
 SELECT 
 '{{ description }}',
@@ -437,10 +452,10 @@ SELECT
 '{{ monitoringConfig }}',
 '{{ name }}',
 {{ offlineStorageTtlDays }},
+'{{ locations_id }}',
+'{{ featurestores_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ featurestoresId }}',
-'{{ entityTypeId }}'
+'{{ entity_type_id }}'
 RETURNING
 name,
 done,
@@ -455,14 +470,14 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: entity_types
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the entity_types resource.
+    - name: featurestores_id
+      value: "{{ featurestores_id }}"
+      description: Required parameter for the entity_types resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the entity_types resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the entity_types resource.
-    - name: featurestoresId
-      value: "{{ featurestoresId }}"
       description: Required parameter for the entity_types resource.
     - name: description
       value: "{{ description }}"
@@ -499,8 +514,8 @@ response
       value: {{ offlineStorageTtlDays }}
       description: |
         Optional. Config for data retention policy in offline storage. TTL in days for feature values that will be stored in offline storage. The Feature Store offline storage periodically removes obsolete feature values older than \`offline_storage_ttl_days\` since the feature generation time. If unset (or explicitly set to 0), default to 4000 days TTL.
-    - name: entityTypeId
-      value: "{{ entityTypeId }}"
+    - name: entity_type_id
+      value: "{{ entity_type_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -529,11 +544,11 @@ data__monitoringConfig = '{{ monitoringConfig }}',
 data__name = '{{ name }}',
 data__offlineStorageTtlDays = {{ offlineStorageTtlDays }}
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND featurestoresId = '{{ featurestoresId }}' --required
-AND entityTypesId = '{{ entityTypesId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND featurestores_id = '{{ featurestores_id }}' --required
+AND entity_types_id = '{{ entity_types_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 createTime,
@@ -564,10 +579,10 @@ Deletes a single EntityType. The EntityType must not have any Features or `force
 
 ```sql
 DELETE FROM google.aiplatform.entity_types
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND featurestoresId = '{{ featurestoresId }}' --required
-AND entityTypesId = '{{ entityTypesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND featurestores_id = '{{ featurestores_id }}' --required
+AND entity_types_id = '{{ entity_types_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 AND force = '{{ force }}'
 ;
 ```
@@ -576,6 +591,8 @@ AND force = '{{ force }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="delete_feature_values"
@@ -594,10 +611,10 @@ Delete Feature values from Featurestore. The progress of the deletion is tracked
 
 ```sql
 EXEC google.aiplatform.entity_types.delete_feature_values 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @featurestoresId='{{ featurestoresId }}' --required, 
-@entityTypesId='{{ entityTypesId }}' --required 
+@entityTypesId='{{ entityTypesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "selectEntity": "{{ selectEntity }}", 
@@ -612,10 +629,10 @@ Exports Feature values from all the entities of a target EntityType.
 
 ```sql
 EXEC google.aiplatform.entity_types.export_feature_values 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @featurestoresId='{{ featurestoresId }}' --required, 
-@entityTypesId='{{ entityTypesId }}' --required 
+@entityTypesId='{{ entityTypesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "destination": "{{ destination }}", 
@@ -633,10 +650,10 @@ Imports Feature values into the Featurestore from a source storage. The progress
 
 ```sql
 EXEC google.aiplatform.entity_types.import_feature_values 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @featurestoresId='{{ featurestoresId }}' --required, 
-@entityTypesId='{{ entityTypesId }}' --required 
+@entityTypesId='{{ entityTypesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "avroSource": "{{ avroSource }}", 
@@ -659,10 +676,10 @@ Reads Feature values of a specific entity of an EntityType. For reading feature 
 
 ```sql
 EXEC google.aiplatform.entity_types.read_feature_values 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @featurestoresId='{{ featurestoresId }}' --required, 
-@entityTypesId='{{ entityTypesId }}' --required 
+@entityTypesId='{{ entityTypesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "entityId": "{{ entityId }}", 
@@ -677,10 +694,10 @@ Reads Feature values for multiple entities. Depending on their size, data for di
 
 ```sql
 EXEC google.aiplatform.entity_types.streaming_read_feature_values 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @featurestoresId='{{ featurestoresId }}' --required, 
-@entityTypesId='{{ entityTypesId }}' --required 
+@entityTypesId='{{ entityTypesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "entityIds": "{{ entityIds }}", 
@@ -695,10 +712,10 @@ Writes Feature values of one or more entities of an EntityType. The Feature valu
 
 ```sql
 EXEC google.aiplatform.entity_types.write_feature_values 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @featurestoresId='{{ featurestoresId }}' --required, 
-@entityTypesId='{{ entityTypesId }}' --required 
+@entityTypesId='{{ entityTypesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "payloads": "{{ payloads }}"

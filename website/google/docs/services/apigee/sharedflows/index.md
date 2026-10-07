@@ -117,28 +117,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_sharedflows_get"><CopyableCode code="organizations_sharedflows_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-sharedflowsId"><code>sharedflowsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-sharedflows_id"><code>sharedflows_id</code></a></td>
     <td></td>
     <td>Gets a shared flow by name, including a list of its revisions.</td>
 </tr>
 <tr>
     <td><a href="#organizations_sharedflows_list"><CopyableCode code="organizations_sharedflows_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
-    <td><a href="#parameter-includeMetaData"><code>includeMetaData</code></a>, <a href="#parameter-includeRevisions"><code>includeRevisions</code></a>, <a href="#parameter-space"><code>space</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
+    <td><a href="#parameter-include_meta_data"><code>include_meta_data</code></a>, <a href="#parameter-include_revisions"><code>include_revisions</code></a>, <a href="#parameter-space"><code>space</code></a></td>
     <td>Lists all shared flows in the organization. If the resource has the `space` attribute set, the response may not return all resources. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview).</td>
 </tr>
 <tr>
     <td><a href="#organizations_sharedflows_create"><CopyableCode code="organizations_sharedflows_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
     <td><a href="#parameter-action"><code>action</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-space"><code>space</code></a></td>
     <td>Uploads a ZIP-formatted shared flow configuration bundle to an organization. If the shared flow already exists, this creates a new revision of it. If the shared flow does not exist, this creates it. Once imported, the shared flow revision must be deployed before it can be accessed at runtime. The size limit of a shared flow bundle is 15 MB.</td>
 </tr>
 <tr>
     <td><a href="#organizations_sharedflows_delete"><CopyableCode code="organizations_sharedflows_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-sharedflowsId"><code>sharedflowsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-sharedflows_id"><code>sharedflows_id</code></a></td>
     <td></td>
     <td>Deletes a shared flow and all it's revisions. The shared flow must be undeployed before you can delete it.</td>
 </tr>
@@ -170,25 +170,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: organizationsId)</td>
+</tr>
 <tr id="parameter-sharedflowsId">
     <td><CopyableCode code="sharedflowsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-sharedflows_id">
+    <td><CopyableCode code="sharedflows_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: sharedflowsId)</td>
 </tr>
 <tr id="parameter-action">
     <td><CopyableCode code="action" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-includeMetaData">
-    <td><CopyableCode code="includeMetaData" /></td>
+<tr id="parameter-include_meta_data">
+    <td><CopyableCode code="include_meta_data" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: includeMetaData)</td>
 </tr>
-<tr id="parameter-includeRevisions">
-    <td><CopyableCode code="includeRevisions" /></td>
+<tr id="parameter-include_revisions">
+    <td><CopyableCode code="include_revisions" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: includeRevisions)</td>
 </tr>
 <tr id="parameter-name">
     <td><CopyableCode code="name" /></td>
@@ -224,8 +234,8 @@ metaData,
 revision,
 space
 FROM google.apigee.sharedflows
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND sharedflowsId = '{{ sharedflowsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND sharedflows_id = '{{ sharedflows_id }}' -- required
 ;
 ```
 </TabItem>
@@ -237,9 +247,9 @@ Lists all shared flows in the organization. If the resource has the `space` attr
 SELECT
 sharedFlows
 FROM google.apigee.sharedflows
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND includeMetaData = '{{ includeMetaData }}'
-AND includeRevisions = '{{ includeRevisions }}'
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND include_meta_data = '{{ include_meta_data }}'
+AND include_revisions = '{{ include_revisions }}'
 AND space = '{{ space }}'
 ;
 ```
@@ -265,7 +275,7 @@ INSERT INTO google.apigee.sharedflows (
 data__contentType,
 data__data,
 data__extensions,
-organizationsId,
+organizations_id,
 action,
 name,
 space
@@ -274,7 +284,7 @@ SELECT
 '{{ contentType }}',
 '{{ data }}',
 '{{ extensions }}',
-'{{ organizationsId }}',
+'{{ organizations_id }}',
 '{{ action }}',
 '{{ name }}',
 '{{ space }}'
@@ -301,8 +311,8 @@ type
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: sharedflows
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the sharedflows resource.
     - name: contentType
       value: "{{ contentType }}"
@@ -342,8 +352,8 @@ Deletes a shared flow and all it's revisions. The shared flow must be undeployed
 
 ```sql
 DELETE FROM google.apigee.sharedflows
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND sharedflowsId = '{{ sharedflowsId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND sharedflows_id = '{{ sharedflows_id }}' --required
 ;
 ```
 </TabItem>
@@ -351,6 +361,8 @@ AND sharedflowsId = '{{ sharedflowsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="organizations_sharedflows_move"

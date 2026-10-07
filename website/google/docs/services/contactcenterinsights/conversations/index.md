@@ -317,84 +317,84 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-conversationsId"><code>conversationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-conversations_id"><code>conversations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-view"><code>view</code></a></td>
     <td>Gets a conversation.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-view"><code>view</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-view"><code>view</code></a></td>
     <td>Lists conversations.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-conversationId"><code>conversationId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-conversation_id"><code>conversation_id</code></a></td>
     <td>Creates a conversation. Note that this method does not support audio transcription or redaction. Use `conversations.upload` instead.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-conversationsId"><code>conversationsId</code></a></td>
-    <td><a href="#parameter-allowMissing"><code>allowMissing</code></a>, <a href="#parameter-conversationAutoLabelingUpdateConfig.allowAutoLabelingUpdate"><code>conversationAutoLabelingUpdateConfig.allowAutoLabelingUpdate</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-conversations_id"><code>conversations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-allow_missing"><code>allow_missing</code></a>, <a href="#parameter-conversation_auto_labeling_update_config.allow_auto_labeling_update"><code>conversation_auto_labeling_update_config.allow_auto_labeling_update</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a conversation.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-conversationsId"><code>conversationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-conversations_id"><code>conversations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-force"><code>force</code></a></td>
     <td>Deletes a conversation.</td>
 </tr>
 <tr>
     <td><a href="#bulk_delete"><CopyableCode code="bulk_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes multiple conversations in a single request.</td>
 </tr>
 <tr>
     <td><a href="#bulk_analyze"><CopyableCode code="bulk_analyze" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Analyzes multiple conversations in a single request.</td>
 </tr>
 <tr>
     <td><a href="#calculate_stats"><CopyableCode code="calculate_stats" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a></td>
-    <td></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a></td>
     <td>Gets conversation statistics.</td>
 </tr>
 <tr>
     <td><a href="#generate_signed_audio"><CopyableCode code="generate_signed_audio" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-conversationsId"><code>conversationsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-conversationsId"><code>conversationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the signed URI for the audio for the given conversation.</td>
 </tr>
 <tr>
     <td><a href="#ingest"><CopyableCode code="ingest" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Imports conversations and processes them according to the user's configuration.</td>
 </tr>
 <tr>
     <td><a href="#sample"><CopyableCode code="sample" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Samples conversations based on user configuration and handles the sampled conversations for different use cases.</td>
 </tr>
 <tr>
     <td><a href="#upload"><CopyableCode code="upload" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Create a long-running conversation upload operation. This method differs from `CreateConversation` by allowing audio transcription and optional DLP redaction.</td>
 </tr>
@@ -419,35 +419,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-datasetsId">
-    <td><CopyableCode code="datasetsId" /></td>
+<tr id="parameter-conversations_id">
+    <td><CopyableCode code="conversations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: conversationsId)</td>
 </tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-allowMissing">
-    <td><CopyableCode code="allowMissing" /></td>
+<tr id="parameter-allow_missing">
+    <td><CopyableCode code="allow_missing" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: allowMissing)</td>
 </tr>
-<tr id="parameter-conversationAutoLabelingUpdateConfig.allowAutoLabelingUpdate">
-    <td><CopyableCode code="conversationAutoLabelingUpdateConfig.allowAutoLabelingUpdate" /></td>
+<tr id="parameter-conversation_auto_labeling_update_config.allow_auto_labeling_update">
+    <td><CopyableCode code="conversation_auto_labeling_update_config.allow_auto_labeling_update" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: conversationAutoLabelingUpdateConfig.allowAutoLabelingUpdate)</td>
 </tr>
-<tr id="parameter-conversationId">
-    <td><CopyableCode code="conversationId" /></td>
+<tr id="parameter-conversation_id">
+    <td><CopyableCode code="conversation_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: conversationId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
@@ -459,25 +464,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>boolean</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 <tr id="parameter-view">
     <td><CopyableCode code="view" /></td>
@@ -526,10 +531,9 @@ ttl,
 turnCount,
 updateTime
 FROM google.contactcenterinsights.conversations
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND datasetsId = '{{ datasetsId }}' -- required
-AND conversationsId = '{{ conversationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND conversations_id = '{{ conversations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND view = '{{ view }}'
 ;
 ```
@@ -564,13 +568,12 @@ ttl,
 turnCount,
 updateTime
 FROM google.contactcenterinsights.conversations
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND datasetsId = '{{ datasetsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 AND view = '{{ view }}'
 ;
 ```
@@ -606,9 +609,9 @@ data__obfuscatedUserId,
 data__qualityMetadata,
 data__startTime,
 data__ttl,
+locations_id,
 projectsId,
-locationsId,
-conversationId
+conversation_id
 )
 SELECT 
 '{{ agentId }}',
@@ -624,9 +627,9 @@ SELECT
 '{{ qualityMetadata }}',
 '{{ startTime }}',
 '{{ ttl }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ conversationId }}'
+'{{ conversation_id }}'
 RETURNING
 name,
 agentId,
@@ -659,11 +662,11 @@ updateTime
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: conversations
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the conversations resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the conversations resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the conversations resource.
     - name: agentId
       value: "{{ agentId }}"
@@ -765,8 +768,8 @@ updateTime
       value: "{{ ttl }}"
       description: |
         Input only. The TTL for this resource. If specified, then this TTL will be used to calculate the expire time.
-    - name: conversationId
-      value: "{{ conversationId }}"
+    - name: conversation_id
+      value: "{{ conversation_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -802,12 +805,12 @@ data__qualityMetadata = '{{ qualityMetadata }}',
 data__startTime = '{{ startTime }}',
 data__ttl = '{{ ttl }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND conversationsId = '{{ conversationsId }}' --required
-AND allowMissing = {{ allowMissing}}
-AND conversationAutoLabelingUpdateConfig.allowAutoLabelingUpdate = {{ conversationAutoLabelingUpdateConfig.allowAutoLabelingUpdate}}
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND conversations_id = '{{ conversations_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND allow_missing = {{ allow_missing}}
+AND conversation_auto_labeling_update_config.allow_auto_labeling_update = {{ conversation_auto_labeling_update_config.allow_auto_labeling_update}}
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 agentId,
@@ -852,10 +855,9 @@ Deletes a conversation.
 
 ```sql
 DELETE FROM google.contactcenterinsights.conversations
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND datasetsId = '{{ datasetsId }}' --required
-AND conversationsId = '{{ conversationsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND conversations_id = '{{ conversations_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 AND force = '{{ force }}'
 ;
 ```
@@ -866,9 +868,8 @@ Deletes multiple conversations in a single request.
 
 ```sql
 DELETE FROM google.contactcenterinsights.conversations
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND datasetsId = '{{ datasetsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -876,6 +877,8 @@ AND datasetsId = '{{ datasetsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="bulk_analyze"
@@ -894,8 +897,8 @@ Analyzes multiple conversations in a single request.
 
 ```sql
 EXEC google.contactcenterinsights.conversations.bulk_analyze 
-@projectsId='{{ projectsId }}' --required, 
-@locationsId='{{ locationsId }}' --required 
+@locationsId='{{ locationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "analysisPercentage": {{ analysisPercentage }}, 
@@ -913,13 +916,9 @@ Gets conversation statistics.
 
 ```sql
 EXEC google.contactcenterinsights.conversations.calculate_stats 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@datasetsId='{{ datasetsId }}' --required 
-@@json=
-'{
-"filter": "{{ filter }}"
-}'
+@projectsId='{{ projectsId }}' --required, 
+@filter='{{ filter }}'
 ;
 ```
 </TabItem>
@@ -929,10 +928,9 @@ Gets the signed URI for the audio for the given conversation.
 
 ```sql
 EXEC google.contactcenterinsights.conversations.generate_signed_audio 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@datasetsId='{{ datasetsId }}' --required, 
-@conversationsId='{{ conversationsId }}' --required
+@conversationsId='{{ conversationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -942,9 +940,8 @@ Imports conversations and processes them according to the user's configuration.
 
 ```sql
 EXEC google.contactcenterinsights.conversations.ingest 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@datasetsId='{{ datasetsId }}' --required 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "conversationConfig": "{{ conversationConfig }}", 
@@ -964,9 +961,8 @@ Samples conversations based on user configuration and handles the sampled conver
 
 ```sql
 EXEC google.contactcenterinsights.conversations.sample 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@datasetsId='{{ datasetsId }}' --required 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "destinationDataset": "{{ destinationDataset }}", 
@@ -982,8 +978,8 @@ Create a long-running conversation upload operation. This method differs from `C
 
 ```sql
 EXEC google.contactcenterinsights.conversations.upload 
-@projectsId='{{ projectsId }}' --required, 
-@locationsId='{{ locationsId }}' --required 
+@locationsId='{{ locationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "conversation": "{{ conversation }}", 

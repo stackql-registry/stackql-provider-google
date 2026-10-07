@@ -93,20 +93,20 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-parent"><code>parent</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-parent"><code>parent</code></a></td>
     <td>Lists the TagBindings for the given Google Cloud resource, as specified with `parent`. NOTE: The `parent` field is expected to be a full resource name: https://cloud.google.com/apis/design/resource_names#full_resource_name</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td></td>
-    <td><a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Creates a TagBinding between a TagValue and a Google Cloud resource.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-tagBindingsId"><code>tagBindingsId</code></a></td>
+    <td><a href="#parameter-tag_bindings_id"><code>tag_bindings_id</code></a></td>
     <td></td>
     <td>Deletes a TagBinding.</td>
 </tr>
@@ -126,30 +126,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-tagBindingsId">
-    <td><CopyableCode code="tagBindingsId" /></td>
+<tr id="parameter-tag_bindings_id">
+    <td><CopyableCode code="tag_bindings_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: tagBindingsId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 <tr id="parameter-parent">
     <td><CopyableCode code="parent" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-validateOnly">
-    <td><CopyableCode code="validateOnly" /></td>
+<tr id="parameter-validate_only">
+    <td><CopyableCode code="validate_only" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: validateOnly)</td>
 </tr>
 </tbody>
 </table>
@@ -173,8 +173,8 @@ parent,
 tagValue,
 tagValueNamespacedName
 FROM google.cloudresourcemanager.tag_bindings
-WHERE pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 AND parent = '{{ parent }}'
 ;
 ```
@@ -200,13 +200,13 @@ INSERT INTO google.cloudresourcemanager.tag_bindings (
 data__parent,
 data__tagValue,
 data__tagValueNamespacedName,
-validateOnly
+validate_only
 )
 SELECT 
 '{{ parent }}',
 '{{ tagValue }}',
 '{{ tagValueNamespacedName }}',
-'{{ validateOnly }}'
+'{{ validate_only }}'
 RETURNING
 name,
 done,
@@ -233,8 +233,8 @@ response
       value: "{{ tagValueNamespacedName }}"
       description: |
         The namespaced name for the TagValue of the TagBinding. Must be in the format \`{parent_id}/{tag_key_short_name}/{short_name}\`. For methods that support TagValue namespaced name, only one of tag_value_namespaced_name or tag_value may be filled. Requests with both fields will be rejected.
-    - name: validateOnly
-      value: {{ validateOnly }}
+    - name: validate_only
+      value: {{ validate_only }}
 `}</CodeBlock>
 
 </TabItem>
@@ -255,7 +255,7 @@ Deletes a TagBinding.
 
 ```sql
 DELETE FROM google.cloudresourcemanager.tag_bindings
-WHERE tagBindingsId = '{{ tagBindingsId }}' --required
+WHERE tag_bindings_id = '{{ tag_bindings_id }}' --required
 ;
 ```
 </TabItem>

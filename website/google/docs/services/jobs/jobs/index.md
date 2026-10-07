@@ -387,70 +387,70 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-tenantsId"><code>tenantsId</code></a>, <a href="#parameter-jobsId"><code>jobsId</code></a></td>
+    <td><a href="#parameter-tenants_id"><code>tenants_id</code></a>, <a href="#parameter-jobs_id"><code>jobs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Retrieves the specified job, whose status is OPEN or recently EXPIRED within the last 90 days.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-tenantsId"><code>tenantsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-jobView"><code>jobView</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-tenants_id"><code>tenants_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-job_view"><code>job_view</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists jobs by filter.</td>
 </tr>
 <tr>
     <td><a href="#batch_create"><CopyableCode code="batch_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-tenantsId"><code>tenantsId</code></a></td>
+    <td><a href="#parameter-tenants_id"><code>tenants_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Begins executing a batch create jobs operation.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-tenantsId"><code>tenantsId</code></a></td>
+    <td><a href="#parameter-tenants_id"><code>tenants_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates a new job. Typically, the job becomes searchable within 10 seconds, but it may take up to 5 minutes.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-tenantsId"><code>tenantsId</code></a>, <a href="#parameter-jobsId"><code>jobsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-tenants_id"><code>tenants_id</code></a>, <a href="#parameter-jobs_id"><code>jobs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates specified job. Typically, updated contents become visible in search results within 10 seconds, but it may take up to 5 minutes.</td>
 </tr>
 <tr>
     <td><a href="#batch_update"><CopyableCode code="batch_update" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-tenantsId"><code>tenantsId</code></a></td>
+    <td><a href="#parameter-tenants_id"><code>tenants_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Begins executing a batch update jobs operation.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-tenantsId"><code>tenantsId</code></a>, <a href="#parameter-jobsId"><code>jobsId</code></a></td>
+    <td><a href="#parameter-tenants_id"><code>tenants_id</code></a>, <a href="#parameter-jobs_id"><code>jobs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes the specified job. Typically, the job becomes unsearchable within 10 seconds, but it may take up to 5 minutes.</td>
 </tr>
 <tr>
     <td><a href="#batch_delete"><CopyableCode code="batch_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-tenantsId"><code>tenantsId</code></a></td>
+    <td><a href="#parameter-tenants_id"><code>tenants_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Begins executing a batch delete jobs operation.</td>
 </tr>
 <tr>
     <td><a href="#search"><CopyableCode code="search" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-tenantsId"><code>tenantsId</code></a></td>
+    <td><a href="#parameter-tenantsId"><code>tenantsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Searches for jobs using the provided SearchJobsRequest. This call constrains the visibility of jobs present in the database, and only returns jobs that the caller has permission to search against.</td>
 </tr>
 <tr>
     <td><a href="#search_for_alert"><CopyableCode code="search_for_alert" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-tenantsId"><code>tenantsId</code></a></td>
+    <td><a href="#parameter-tenantsId"><code>tenantsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Searches for jobs using the provided SearchJobsRequest. This API call is intended for the use case of targeting passive job seekers (for example, job seekers who have signed up to receive email alerts about potential job opportunities), it has different algorithmic adjustments that are designed to specifically target passive job seekers. This call constrains the visibility of jobs present in the database, and only returns jobs the caller has permission to search against.</td>
 </tr>
@@ -470,45 +470,50 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-jobsId">
-    <td><CopyableCode code="jobsId" /></td>
+<tr id="parameter-jobs_id">
+    <td><CopyableCode code="jobs_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: jobsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-tenantsId">
     <td><CopyableCode code="tenantsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-tenants_id">
+    <td><CopyableCode code="tenants_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: tenantsId)</td>
+</tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-jobView">
-    <td><CopyableCode code="jobView" /></td>
+<tr id="parameter-job_view">
+    <td><CopyableCode code="job_view" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: jobView)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -559,9 +564,9 @@ responsibilities,
 title,
 visibility
 FROM google.jobs.jobs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND tenantsId = '{{ tenantsId }}' -- required
-AND jobsId = '{{ jobsId }}' -- required
+WHERE tenants_id = '{{ tenants_id }}' -- required
+AND jobs_id = '{{ jobs_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -602,12 +607,12 @@ responsibilities,
 title,
 visibility
 FROM google.jobs.jobs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND tenantsId = '{{ tenantsId }}' -- required
+WHERE tenants_id = '{{ tenants_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND jobView = '{{ jobView }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND job_view = '{{ job_view }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -631,13 +636,13 @@ Begins executing a batch create jobs operation.
 ```sql
 INSERT INTO google.jobs.jobs (
 data__jobs,
-projectsId,
-tenantsId
+tenants_id,
+projectsId
 )
 SELECT 
 '{{ jobs }}',
-'{{ projectsId }}',
-'{{ tenantsId }}'
+'{{ tenants_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 done,
@@ -679,8 +684,8 @@ data__requisitionId,
 data__responsibilities,
 data__title,
 data__visibility,
-projectsId,
-tenantsId
+tenants_id,
+projectsId
 )
 SELECT 
 '{{ addresses }}',
@@ -709,8 +714,8 @@ SELECT
 '{{ responsibilities }}',
 '{{ title }}',
 '{{ visibility }}',
-'{{ projectsId }}',
-'{{ tenantsId }}'
+'{{ tenants_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 addresses,
@@ -750,11 +755,11 @@ visibility
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: jobs
   props:
+    - name: tenants_id
+      value: "{{ tenants_id }}"
+      description: Required parameter for the jobs resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the jobs resource.
-    - name: tenantsId
-      value: "{{ tenantsId }}"
       description: Required parameter for the jobs resource.
     - name: jobs
       description: |
@@ -1058,10 +1063,10 @@ data__responsibilities = '{{ responsibilities }}',
 data__title = '{{ title }}',
 data__visibility = '{{ visibility }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND tenantsId = '{{ tenantsId }}' --required
-AND jobsId = '{{ jobsId }}' --required
-AND updateMask = '{{ updateMask}}'
+tenants_id = '{{ tenants_id }}' --required
+AND jobs_id = '{{ jobs_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 addresses,
@@ -1105,8 +1110,8 @@ SET
 data__jobs = '{{ jobs }}',
 data__updateMask = '{{ updateMask }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND tenantsId = '{{ tenantsId }}' --required
+tenants_id = '{{ tenants_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 RETURNING
 name,
 done,
@@ -1133,9 +1138,9 @@ Deletes the specified job. Typically, the job becomes unsearchable within 10 sec
 
 ```sql
 DELETE FROM google.jobs.jobs
-WHERE projectsId = '{{ projectsId }}' --required
-AND tenantsId = '{{ tenantsId }}' --required
-AND jobsId = '{{ jobsId }}' --required
+WHERE tenants_id = '{{ tenants_id }}' --required
+AND jobs_id = '{{ jobs_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -1145,8 +1150,8 @@ Begins executing a batch delete jobs operation.
 
 ```sql
 DELETE FROM google.jobs.jobs
-WHERE projectsId = '{{ projectsId }}' --required
-AND tenantsId = '{{ tenantsId }}' --required
+WHERE tenants_id = '{{ tenants_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -1154,6 +1159,8 @@ AND tenantsId = '{{ tenantsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="search"
@@ -1168,8 +1175,8 @@ Searches for jobs using the provided SearchJobsRequest. This call constrains the
 
 ```sql
 EXEC google.jobs.jobs.search 
-@projectsId='{{ projectsId }}' --required, 
-@tenantsId='{{ tenantsId }}' --required 
+@tenantsId='{{ tenantsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "customRankingInfo": "{{ customRankingInfo }}", 
@@ -1197,8 +1204,8 @@ Searches for jobs using the provided SearchJobsRequest. This API call is intende
 
 ```sql
 EXEC google.jobs.jobs.search_for_alert 
-@projectsId='{{ projectsId }}' --required, 
-@tenantsId='{{ tenantsId }}' --required 
+@tenantsId='{{ tenantsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "customRankingInfo": "{{ customRankingInfo }}", 

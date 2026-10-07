@@ -117,21 +117,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-customerKey"><code>customerKey</code></a></td>
+    <td><a href="#parameter-customer_key"><code>customer_key</code></a></td>
     <td></td>
     <td>Retrieves a customer.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-customerKey"><code>customerKey</code></a></td>
+    <td><a href="#parameter-customer_key"><code>customer_key</code></a></td>
     <td></td>
     <td>Patches a customer.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-customerKey"><code>customerKey</code></a></td>
+    <td><a href="#parameter-customer_key"><code>customer_key</code></a></td>
     <td></td>
     <td>Updates a customer.</td>
 </tr>
@@ -151,10 +151,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-customerKey">
-    <td><CopyableCode code="customerKey" /></td>
+<tr id="parameter-customer_key">
+    <td><CopyableCode code="customer_key" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: customerKey)</td>
 </tr>
 </tbody>
 </table>
@@ -183,7 +183,7 @@ language,
 phoneNumber,
 postalAddress
 FROM googleadmin.directory.customers
-WHERE customerKey = '{{ customerKey }}' -- required
+WHERE customer_key = '{{ customer_key }}' -- required
 ;
 ```
 </TabItem>
@@ -205,17 +205,17 @@ Patches a customer.
 ```sql
 UPDATE googleadmin.directory.customers
 SET 
-data__kind = '{{ kind }}',
+data__alternateEmail = '{{ alternateEmail }}',
+data__customerCreationTime = '{{ customerCreationTime }}',
 data__customerDomain = '{{ customerDomain }}',
 data__etag = '{{ etag }}',
-data__customerCreationTime = '{{ customerCreationTime }}',
-data__postalAddress = '{{ postalAddress }}',
-data__phoneNumber = '{{ phoneNumber }}',
 data__id = '{{ id }}',
+data__kind = '{{ kind }}',
 data__language = '{{ language }}',
-data__alternateEmail = '{{ alternateEmail }}'
+data__phoneNumber = '{{ phoneNumber }}',
+data__postalAddress = '{{ postalAddress }}'
 WHERE 
-customerKey = '{{ customerKey }}' --required
+customer_key = '{{ customer_key }}' --required
 RETURNING
 id,
 alternateEmail,
@@ -246,17 +246,17 @@ Updates a customer.
 ```sql
 REPLACE googleadmin.directory.customers
 SET 
-data__kind = '{{ kind }}',
+data__alternateEmail = '{{ alternateEmail }}',
+data__customerCreationTime = '{{ customerCreationTime }}',
 data__customerDomain = '{{ customerDomain }}',
 data__etag = '{{ etag }}',
-data__customerCreationTime = '{{ customerCreationTime }}',
-data__postalAddress = '{{ postalAddress }}',
-data__phoneNumber = '{{ phoneNumber }}',
 data__id = '{{ id }}',
+data__kind = '{{ kind }}',
 data__language = '{{ language }}',
-data__alternateEmail = '{{ alternateEmail }}'
+data__phoneNumber = '{{ phoneNumber }}',
+data__postalAddress = '{{ postalAddress }}'
 WHERE 
-customerKey = '{{ customerKey }}' --required
+customer_key = '{{ customer_key }}' --required
 RETURNING
 id,
 alternateEmail,

@@ -53,14 +53,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#add_group_migration"><CopyableCode code="add_group_migration" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-groupsId"><code>groupsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-groups_id"><code>groups_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Adds a MigratingVm to a Group.</td>
 </tr>
 <tr>
     <td><a href="#remove_group_migration"><CopyableCode code="remove_group_migration" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-groupsId"><code>groupsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-groups_id"><code>groups_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Removes a MigratingVm from a Group.</td>
 </tr>
@@ -80,20 +80,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-groupsId">
-    <td><CopyableCode code="groupsId" /></td>
+<tr id="parameter-groups_id">
+    <td><CopyableCode code="groups_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: groupsId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 </tbody>
 </table>
@@ -114,15 +114,15 @@ Adds a MigratingVm to a Group.
 ```sql
 INSERT INTO google.vmmigration.groups_group_migration (
 data__migratingVm,
-projectsId,
-locationsId,
-groupsId
+locations_id,
+groups_id,
+projectsId
 )
 SELECT 
 '{{ migratingVm }}',
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ groupsId }}'
+'{{ locations_id }}',
+'{{ groups_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 done,
@@ -137,14 +137,14 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: groups_group_migration
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the groups_group_migration resource.
+    - name: groups_id
+      value: "{{ groups_id }}"
+      description: Required parameter for the groups_group_migration resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the groups_group_migration resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the groups_group_migration resource.
-    - name: groupsId
-      value: "{{ groupsId }}"
       description: Required parameter for the groups_group_migration resource.
     - name: migratingVm
       value: "{{ migratingVm }}"
@@ -170,9 +170,9 @@ Removes a MigratingVm from a Group.
 
 ```sql
 DELETE FROM google.vmmigration.groups_group_migration
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND groupsId = '{{ groupsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND groups_id = '{{ groups_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

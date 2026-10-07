@@ -197,28 +197,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-sourcesId"><code>sourcesId</code></a>, <a href="#parameter-migratingVmsId"><code>migratingVmsId</code></a>, <a href="#parameter-cutoverJobsId"><code>cutoverJobsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-sources_id"><code>sources_id</code></a>, <a href="#parameter-migrating_vms_id"><code>migrating_vms_id</code></a>, <a href="#parameter-cutover_jobs_id"><code>cutover_jobs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets details of a single CutoverJob.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-sourcesId"><code>sourcesId</code></a>, <a href="#parameter-migratingVmsId"><code>migratingVmsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-sources_id"><code>sources_id</code></a>, <a href="#parameter-migrating_vms_id"><code>migrating_vms_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists the CutoverJobs of a migrating VM. Only 25 most recent CutoverJobs are listed.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-sourcesId"><code>sourcesId</code></a>, <a href="#parameter-migratingVmsId"><code>migratingVmsId</code></a></td>
-    <td><a href="#parameter-cutoverJobId"><code>cutoverJobId</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-sources_id"><code>sources_id</code></a>, <a href="#parameter-migrating_vms_id"><code>migrating_vms_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-cutover_job_id"><code>cutover_job_id</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Initiates a Cutover of a specific migrating VM. The returned LRO is completed when the cutover job resource is created and the job is initiated.</td>
 </tr>
 <tr>
     <td><a href="#cancel"><CopyableCode code="cancel" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-sourcesId"><code>sourcesId</code></a>, <a href="#parameter-migratingVmsId"><code>migratingVmsId</code></a>, <a href="#parameter-cutoverJobsId"><code>cutoverJobsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-sourcesId"><code>sourcesId</code></a>, <a href="#parameter-migratingVmsId"><code>migratingVmsId</code></a>, <a href="#parameter-cutoverJobsId"><code>cutoverJobsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Initiates the cancellation of a running cutover job.</td>
 </tr>
@@ -243,55 +243,75 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-cutover_jobs_id">
+    <td><CopyableCode code="cutover_jobs_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: cutoverJobsId)</td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-migratingVmsId">
     <td><CopyableCode code="migratingVmsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-migrating_vms_id">
+    <td><CopyableCode code="migrating_vms_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: migratingVmsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-sourcesId">
     <td><CopyableCode code="sourcesId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-cutoverJobId">
-    <td><CopyableCode code="cutoverJobId" /></td>
+<tr id="parameter-sources_id">
+    <td><CopyableCode code="sources_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: sourcesId)</td>
+</tr>
+<tr id="parameter-cutover_job_id">
+    <td><CopyableCode code="cutover_job_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: cutoverJobId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
 </tbody>
 </table>
@@ -323,11 +343,11 @@ stateMessage,
 stateTime,
 steps
 FROM google.vmmigration.cutover_jobs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND sourcesId = '{{ sourcesId }}' -- required
-AND migratingVmsId = '{{ migratingVmsId }}' -- required
-AND cutoverJobsId = '{{ cutoverJobsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND sources_id = '{{ sources_id }}' -- required
+AND migrating_vms_id = '{{ migrating_vms_id }}' -- required
+AND cutover_jobs_id = '{{ cutover_jobs_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -349,14 +369,14 @@ stateMessage,
 stateTime,
 steps
 FROM google.vmmigration.cutover_jobs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND sourcesId = '{{ sourcesId }}' -- required
-AND migratingVmsId = '{{ migratingVmsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND sources_id = '{{ sources_id }}' -- required
+AND migrating_vms_id = '{{ migrating_vms_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -378,20 +398,20 @@ Initiates a Cutover of a specific migrating VM. The returned LRO is completed wh
 
 ```sql
 INSERT INTO google.vmmigration.cutover_jobs (
+locations_id,
+sources_id,
+migrating_vms_id,
 projectsId,
-locationsId,
-sourcesId,
-migratingVmsId,
-cutoverJobId,
-requestId
+cutover_job_id,
+request_id
 )
 SELECT 
+'{{ locations_id }}',
+'{{ sources_id }}',
+'{{ migrating_vms_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ sourcesId }}',
-'{{ migratingVmsId }}',
-'{{ cutoverJobId }}',
-'{{ requestId }}'
+'{{ cutover_job_id }}',
+'{{ request_id }}'
 RETURNING
 name,
 done,
@@ -406,22 +426,22 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: cutover_jobs
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the cutover_jobs resource.
+    - name: sources_id
+      value: "{{ sources_id }}"
+      description: Required parameter for the cutover_jobs resource.
+    - name: migrating_vms_id
+      value: "{{ migrating_vms_id }}"
+      description: Required parameter for the cutover_jobs resource.
     - name: projectsId
       value: "{{ projectsId }}"
       description: Required parameter for the cutover_jobs resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the cutover_jobs resource.
-    - name: sourcesId
-      value: "{{ sourcesId }}"
-      description: Required parameter for the cutover_jobs resource.
-    - name: migratingVmsId
-      value: "{{ migratingVmsId }}"
-      description: Required parameter for the cutover_jobs resource.
-    - name: cutoverJobId
-      value: "{{ cutoverJobId }}"
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: cutover_job_id
+      value: "{{ cutover_job_id }}"
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -429,6 +449,8 @@ response
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="cancel"
@@ -442,11 +464,11 @@ Initiates the cancellation of a running cutover job.
 
 ```sql
 EXEC google.vmmigration.cutover_jobs.cancel 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @sourcesId='{{ sourcesId }}' --required, 
 @migratingVmsId='{{ migratingVmsId }}' --required, 
-@cutoverJobsId='{{ cutoverJobsId }}' --required
+@cutoverJobsId='{{ cutoverJobsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>

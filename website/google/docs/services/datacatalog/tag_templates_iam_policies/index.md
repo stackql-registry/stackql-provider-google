@@ -87,21 +87,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_tag_templates_get_iam_policy"><CopyableCode code="projects_locations_tag_templates_get_iam_policy" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-tagTemplatesId"><code>tagTemplatesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-tag_templates_id"><code>tag_templates_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the access control policy for a resource. May return: * A`NOT_FOUND` error if the resource doesn't exist or you don't have the permission to view it. * An empty policy if the resource exists but doesn't have a set policy. Supported resources are: - Tag templates - Entry groups Note: This method doesn't get policies from Google Cloud Platform resources ingested into Data Catalog. To call this method, you must have the following Google IAM permissions: - `datacatalog.tagTemplates.getIamPolicy` to get policies on tag templates. - `datacatalog.entryGroups.getIamPolicy` to get policies on entry groups.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_tag_templates_set_iam_policy"><CopyableCode code="projects_locations_tag_templates_set_iam_policy" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-tagTemplatesId"><code>tagTemplatesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-tag_templates_id"><code>tag_templates_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Sets an access control policy for a resource. Replaces any existing policy. Supported resources are: - Tag templates - Entry groups Note: This method sets policies only within Data Catalog and can't be used to manage policies in BigQuery, Pub/Sub, Dataproc Metastore, and any external Google Cloud Platform resources synced with the Data Catalog. To call this method, you must have the following Google IAM permissions: - `datacatalog.tagTemplates.setIamPolicy` to set policies on tag templates. - `datacatalog.entryGroups.setIamPolicy` to set policies on entry groups.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_tag_templates_test_iam_permissions"><CopyableCode code="projects_locations_tag_templates_test_iam_permissions" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-tagTemplatesId"><code>tagTemplatesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-tagTemplatesId"><code>tagTemplatesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets your permissions on a resource. Returns an empty set of permissions if the resource doesn't exist. Supported resources are: - Tag templates - Entry groups Note: This method gets policies only within Data Catalog and can't be used to get policies from BigQuery, Pub/Sub, Dataproc Metastore, and any external Google Cloud Platform resources ingested into Data Catalog. No Google IAM permissions are required to call this method.</td>
 </tr>
@@ -126,15 +126,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-tagTemplatesId">
     <td><CopyableCode code="tagTemplatesId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-tag_templates_id">
+    <td><CopyableCode code="tag_templates_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: tagTemplatesId)</td>
 </tr>
 </tbody>
 </table>
@@ -157,9 +167,9 @@ condition,
 members,
 role
 FROM google.datacatalog.tag_templates_iam_policies
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND tagTemplatesId = '{{ tagTemplatesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND tag_templates_id = '{{ tag_templates_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -183,9 +193,9 @@ REPLACE google.datacatalog.tag_templates_iam_policies
 SET 
 data__policy = '{{ policy }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND tagTemplatesId = '{{ tagTemplatesId }}' --required
+locations_id = '{{ locations_id }}' --required
+AND tag_templates_id = '{{ tag_templates_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 RETURNING
 bindings,
 etag,
@@ -196,6 +206,8 @@ version;
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_locations_tag_templates_test_iam_permissions"
@@ -209,9 +221,9 @@ Gets your permissions on a resource. Returns an empty set of permissions if the 
 
 ```sql
 EXEC google.datacatalog.tag_templates_iam_policies.projects_locations_tag_templates_test_iam_permissions 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@tagTemplatesId='{{ tagTemplatesId }}' --required 
+@tagTemplatesId='{{ tagTemplatesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "permissions": "{{ permissions }}"

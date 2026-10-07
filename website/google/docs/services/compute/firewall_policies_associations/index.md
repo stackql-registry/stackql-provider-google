@@ -122,7 +122,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_association"><CopyableCode code="get_association" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-firewallPolicy"><code>firewallPolicy</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-firewall_policy"><code>firewall_policy</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-name"><code>name</code></a></td>
     <td>Gets an association with the specified name.</td>
 </tr>
@@ -130,22 +130,22 @@ The following methods are available for this resource:
     <td><a href="#list_associations"><CopyableCode code="list_associations" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
-    <td><a href="#parameter-includeInheritedPolicies"><code>includeInheritedPolicies</code></a>, <a href="#parameter-targetResource"><code>targetResource</code></a></td>
+    <td><a href="#parameter-include_inherited_policies"><code>include_inherited_policies</code></a>, <a href="#parameter-target_resource"><code>target_resource</code></a></td>
     <td>Lists associations of a specified target, i.e., organization or folder.</td>
 </tr>
 <tr>
     <td><a href="#add_association"><CopyableCode code="add_association" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-firewallPolicy"><code>firewallPolicy</code></a></td>
-    <td><a href="#parameter-replaceExistingAssociation"><code>replaceExistingAssociation</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
-    <td>Inserts an association for the specified firewall policy.</td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-firewall_policy"><code>firewall_policy</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-replace_existing_association"><code>replace_existing_association</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
+    <td>Inserts an association for the specified network firewall policy.</td>
 </tr>
 <tr>
     <td><a href="#remove_association"><CopyableCode code="remove_association" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-firewallPolicy"><code>firewallPolicy</code></a></td>
-    <td><a href="#parameter-name"><code>name</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
-    <td>Removes an association for the specified firewall policy.</td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-firewall_policy"><code>firewall_policy</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-name"><code>name</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
+    <td>Removes an association for the specified network firewall policy.</td>
 </tr>
 </tbody>
 </table>
@@ -163,40 +163,45 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-firewallPolicy">
-    <td><CopyableCode code="firewallPolicy" /></td>
+<tr id="parameter-firewall_policy">
+    <td><CopyableCode code="firewall_policy" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: firewallPolicy)</td>
 </tr>
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
+</tr>
+<tr id="parameter-region">
+    <td><CopyableCode code="region" /></td>
+    <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-includeInheritedPolicies">
-    <td><CopyableCode code="includeInheritedPolicies" /></td>
+<tr id="parameter-include_inherited_policies">
+    <td><CopyableCode code="include_inherited_policies" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: includeInheritedPolicies)</td>
 </tr>
 <tr id="parameter-name">
     <td><CopyableCode code="name" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-replaceExistingAssociation">
-    <td><CopyableCode code="replaceExistingAssociation" /></td>
+<tr id="parameter-replace_existing_association">
+    <td><CopyableCode code="replace_existing_association" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: replaceExistingAssociation)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-targetResource">
-    <td><CopyableCode code="targetResource" /></td>
+<tr id="parameter-target_resource">
+    <td><CopyableCode code="target_resource" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: targetResource)</td>
 </tr>
 </tbody>
 </table>
@@ -222,8 +227,9 @@ displayName,
 firewallPolicyId,
 shortName
 FROM google.compute.firewall_policies_associations
-WHERE project = '{{ project }}' -- required
-AND firewallPolicy = '{{ firewallPolicy }}' -- required
+WHERE region = '{{ region }}' -- required
+AND firewall_policy = '{{ firewall_policy }}' -- required
+AND project = '{{ project }}' -- required
 AND name = '{{ name }}'
 ;
 ```
@@ -237,8 +243,8 @@ SELECT
 associations,
 kind
 FROM google.compute.firewall_policies_associations
-WHERE includeInheritedPolicies = '{{ includeInheritedPolicies }}'
-AND targetResource = '{{ targetResource }}'
+WHERE include_inherited_policies = '{{ include_inherited_policies }}'
+AND target_resource = '{{ target_resource }}'
 ;
 ```
 </TabItem>
@@ -256,26 +262,28 @@ AND targetResource = '{{ targetResource }}'
 >
 <TabItem value="add_association">
 
-Inserts an association for the specified firewall policy.
+Inserts an association for the specified network firewall policy.
 
 ```sql
 INSERT INTO google.compute.firewall_policies_associations (
 data__attachmentTarget,
 data__displayName,
 data__name,
+region,
+firewall_policy,
 project,
-firewallPolicy,
-replaceExistingAssociation,
-requestId
+replace_existing_association,
+request_id
 )
 SELECT 
 '{{ attachmentTarget }}',
 '{{ displayName }}',
 '{{ name }}',
+'{{ region }}',
+'{{ firewall_policy }}',
 '{{ project }}',
-'{{ firewallPolicy }}',
-'{{ replaceExistingAssociation }}',
-'{{ requestId }}'
+'{{ replace_existing_association }}',
+'{{ request_id }}'
 RETURNING
 id,
 name,
@@ -284,6 +292,7 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -312,11 +321,14 @@ zone
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: firewall_policies_associations
   props:
+    - name: region
+      value: "{{ region }}"
+      description: Required parameter for the firewall_policies_associations resource.
+    - name: firewall_policy
+      value: "{{ firewall_policy }}"
+      description: Required parameter for the firewall_policies_associations resource.
     - name: project
       value: "{{ project }}"
-      description: Required parameter for the firewall_policies_associations resource.
-    - name: firewallPolicy
-      value: "{{ firewallPolicy }}"
       description: Required parameter for the firewall_policies_associations resource.
     - name: attachmentTarget
       value: "{{ attachmentTarget }}"
@@ -331,10 +343,10 @@ zone
       value: "{{ name }}"
       description: |
         The name for an association.
-    - name: replaceExistingAssociation
-      value: {{ replaceExistingAssociation }}
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: replace_existing_association
+      value: {{ replace_existing_association }}
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -351,14 +363,15 @@ zone
 >
 <TabItem value="remove_association">
 
-Removes an association for the specified firewall policy.
+Removes an association for the specified network firewall policy.
 
 ```sql
 DELETE FROM google.compute.firewall_policies_associations
-WHERE project = '{{ project }}' --required
-AND firewallPolicy = '{{ firewallPolicy }}' --required
+WHERE region = '{{ region }}' --required
+AND firewall_policy = '{{ firewall_policy }}' --required
+AND project = '{{ project }}' --required
 AND name = '{{ name }}'
-AND requestId = '{{ requestId }}'
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>

@@ -77,21 +77,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_catalogs_event_stores_prediction_api_key_registrations_list"><CopyableCode code="projects_locations_catalogs_event_stores_prediction_api_key_registrations_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-eventStoresId"><code>eventStoresId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-catalogs_id"><code>catalogs_id</code></a>, <a href="#parameter-event_stores_id"><code>event_stores_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>List the registered apiKeys for use with predict method.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_catalogs_event_stores_prediction_api_key_registrations_create"><CopyableCode code="projects_locations_catalogs_event_stores_prediction_api_key_registrations_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-eventStoresId"><code>eventStoresId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-catalogs_id"><code>catalogs_id</code></a>, <a href="#parameter-event_stores_id"><code>event_stores_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Register an API key for use with predict method.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_catalogs_event_stores_prediction_api_key_registrations_delete"><CopyableCode code="projects_locations_catalogs_event_stores_prediction_api_key_registrations_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-eventStoresId"><code>eventStoresId</code></a>, <a href="#parameter-predictionApiKeyRegistrationsId"><code>predictionApiKeyRegistrationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-catalogs_id"><code>catalogs_id</code></a>, <a href="#parameter-event_stores_id"><code>event_stores_id</code></a>, <a href="#parameter-prediction_api_key_registrations_id"><code>prediction_api_key_registrations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Unregister an apiKey from using for predict method.</td>
 </tr>
@@ -111,40 +111,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-catalogsId">
-    <td><CopyableCode code="catalogsId" /></td>
+<tr id="parameter-catalogs_id">
+    <td><CopyableCode code="catalogs_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: catalogsId)</td>
 </tr>
-<tr id="parameter-eventStoresId">
-    <td><CopyableCode code="eventStoresId" /></td>
+<tr id="parameter-event_stores_id">
+    <td><CopyableCode code="event_stores_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: eventStoresId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
-<tr id="parameter-predictionApiKeyRegistrationsId">
-    <td><CopyableCode code="predictionApiKeyRegistrationsId" /></td>
+<tr id="parameter-prediction_api_key_registrations_id">
+    <td><CopyableCode code="prediction_api_key_registrations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: predictionApiKeyRegistrationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -165,12 +165,12 @@ List the registered apiKeys for use with predict method.
 SELECT
 apiKey
 FROM google.recommendationengine.prediction_api_key_registrations
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND catalogsId = '{{ catalogsId }}' -- required
-AND eventStoresId = '{{ eventStoresId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND catalogs_id = '{{ catalogs_id }}' -- required
+AND event_stores_id = '{{ event_stores_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -193,17 +193,17 @@ Register an API key for use with predict method.
 ```sql
 INSERT INTO google.recommendationengine.prediction_api_key_registrations (
 data__predictionApiKeyRegistration,
-projectsId,
-locationsId,
-catalogsId,
-eventStoresId
+locations_id,
+catalogs_id,
+event_stores_id,
+projectsId
 )
 SELECT 
 '{{ predictionApiKeyRegistration }}',
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ catalogsId }}',
-'{{ eventStoresId }}'
+'{{ locations_id }}',
+'{{ catalogs_id }}',
+'{{ event_stores_id }}',
+'{{ projectsId }}'
 RETURNING
 apiKey
 ;
@@ -214,17 +214,17 @@ apiKey
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: prediction_api_key_registrations
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the prediction_api_key_registrations resource.
+    - name: catalogs_id
+      value: "{{ catalogs_id }}"
+      description: Required parameter for the prediction_api_key_registrations resource.
+    - name: event_stores_id
+      value: "{{ event_stores_id }}"
+      description: Required parameter for the prediction_api_key_registrations resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the prediction_api_key_registrations resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the prediction_api_key_registrations resource.
-    - name: catalogsId
-      value: "{{ catalogsId }}"
-      description: Required parameter for the prediction_api_key_registrations resource.
-    - name: eventStoresId
-      value: "{{ eventStoresId }}"
       description: Required parameter for the prediction_api_key_registrations resource.
     - name: predictionApiKeyRegistration
       description: |
@@ -251,11 +251,11 @@ Unregister an apiKey from using for predict method.
 
 ```sql
 DELETE FROM google.recommendationengine.prediction_api_key_registrations
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND catalogsId = '{{ catalogsId }}' --required
-AND eventStoresId = '{{ eventStoresId }}' --required
-AND predictionApiKeyRegistrationsId = '{{ predictionApiKeyRegistrationsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND catalogs_id = '{{ catalogs_id }}' --required
+AND event_stores_id = '{{ event_stores_id }}' --required
+AND prediction_api_key_registrations_id = '{{ prediction_api_key_registrations_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

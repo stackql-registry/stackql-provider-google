@@ -172,7 +172,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-targetSslProxy"><code>targetSslProxy</code></a></td>
+    <td><a href="#parameter-target_ssl_proxy"><code>target_ssl_proxy</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td></td>
     <td>Returns the specified TargetSslProxy resource.</td>
 </tr>
@@ -180,55 +180,55 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-project"><code>project</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a></td>
     <td>Retrieves the list of TargetSslProxy resources<br />available to the specified project.</td>
 </tr>
 <tr>
     <td><a href="#insert"><CopyableCode code="insert" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-project"><code>project</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Creates a TargetSslProxy resource in the specified project using<br />the data included in the request.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-targetSslProxy"><code>targetSslProxy</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-target_ssl_proxy"><code>target_ssl_proxy</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes the specified TargetSslProxy resource.</td>
 </tr>
 <tr>
     <td><a href="#set_backend_service"><CopyableCode code="set_backend_service" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-targetSslProxy"><code>targetSslProxy</code></a></td>
+    <td><a href="#parameter-targetSslProxy"><code>targetSslProxy</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Changes the BackendService for TargetSslProxy.</td>
 </tr>
 <tr>
     <td><a href="#set_certificate_map"><CopyableCode code="set_certificate_map" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-targetSslProxy"><code>targetSslProxy</code></a></td>
+    <td><a href="#parameter-targetSslProxy"><code>targetSslProxy</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Changes the Certificate Map for TargetSslProxy.</td>
 </tr>
 <tr>
     <td><a href="#set_proxy_header"><CopyableCode code="set_proxy_header" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-targetSslProxy"><code>targetSslProxy</code></a></td>
+    <td><a href="#parameter-targetSslProxy"><code>targetSslProxy</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Changes the ProxyHeaderType for TargetSslProxy.</td>
 </tr>
 <tr>
     <td><a href="#set_ssl_certificates"><CopyableCode code="set_ssl_certificates" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-targetSslProxy"><code>targetSslProxy</code></a></td>
+    <td><a href="#parameter-targetSslProxy"><code>targetSslProxy</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Changes SslCertificates for TargetSslProxy.</td>
 </tr>
 <tr>
     <td><a href="#set_ssl_policy"><CopyableCode code="set_ssl_policy" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-targetSslProxy"><code>targetSslProxy</code></a></td>
+    <td><a href="#parameter-targetSslProxy"><code>targetSslProxy</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Sets the SSL policy for TargetSslProxy. The SSL policy specifies the<br />server-side support for SSL features. This affects connections between<br />clients and the load balancer. They do not affect the<br />connection between the load balancer and the backends.</td>
 </tr>
@@ -251,42 +251,52 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-targetSslProxy">
     <td><CopyableCode code="targetSslProxy" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-target_ssl_proxy">
+    <td><CopyableCode code="target_ssl_proxy" /></td>
+    <td><code>string</code></td>
+    <td> (wire: targetSslProxy)</td>
+</tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
     <td><code>integer (uint32)</code></td>
-    <td></td>
+    <td> (wire: maxResults)</td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 <tr id="parameter-requestId">
     <td><CopyableCode code="requestId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-returnPartialSuccess">
-    <td><CopyableCode code="returnPartialSuccess" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: requestId)</td>
+</tr>
+<tr id="parameter-return_partial_success">
+    <td><CopyableCode code="return_partial_success" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: returnPartialSuccess)</td>
 </tr>
 </tbody>
 </table>
@@ -318,8 +328,8 @@ service,
 sslCertificates,
 sslPolicy
 FROM google.compute.target_ssl_proxies
-WHERE project = '{{ project }}' -- required
-AND targetSslProxy = '{{ targetSslProxy }}' -- required
+WHERE target_ssl_proxy = '{{ target_ssl_proxy }}' -- required
+AND project = '{{ project }}' -- required
 ;
 ```
 </TabItem>
@@ -338,10 +348,10 @@ warning
 FROM google.compute.target_ssl_proxies
 WHERE project = '{{ project }}' -- required
 AND filter = '{{ filter }}'
-AND maxResults = '{{ maxResults }}'
-AND orderBy = '{{ orderBy }}'
-AND pageToken = '{{ pageToken }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
+AND max_results = '{{ max_results }}'
+AND order_by = '{{ order_by }}'
+AND page_token = '{{ page_token }}'
+AND return_partial_success = '{{ return_partial_success }}'
 ;
 ```
 </TabItem>
@@ -373,7 +383,7 @@ data__service,
 data__sslCertificates,
 data__sslPolicy,
 project,
-requestId
+request_id
 )
 SELECT 
 '{{ certificateMap }}',
@@ -386,7 +396,7 @@ SELECT
 '{{ sslCertificates }}',
 '{{ sslPolicy }}',
 '{{ project }}',
-'{{ requestId }}'
+'{{ request_id }}'
 RETURNING
 id,
 name,
@@ -395,6 +405,7 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -484,8 +495,8 @@ zone
         URL of SslPolicy resource that will be associated with the TargetSslProxy
         resource. If not set, the TargetSslProxy resource will not have any
         SSL policy configured.
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -506,9 +517,9 @@ Deletes the specified TargetSslProxy resource.
 
 ```sql
 DELETE FROM google.compute.target_ssl_proxies
-WHERE project = '{{ project }}' --required
-AND targetSslProxy = '{{ targetSslProxy }}' --required
-AND requestId = '{{ requestId }}'
+WHERE target_ssl_proxy = '{{ target_ssl_proxy }}' --required
+AND project = '{{ project }}' --required
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>
@@ -516,6 +527,8 @@ AND requestId = '{{ requestId }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="set_backend_service"
@@ -533,8 +546,8 @@ Changes the BackendService for TargetSslProxy.
 
 ```sql
 EXEC google.compute.target_ssl_proxies.set_backend_service 
-@project='{{ project }}' --required, 
 @targetSslProxy='{{ targetSslProxy }}' --required, 
+@project='{{ project }}' --required, 
 @requestId='{{ requestId }}' 
 @@json=
 '{
@@ -549,8 +562,8 @@ Changes the Certificate Map for TargetSslProxy.
 
 ```sql
 EXEC google.compute.target_ssl_proxies.set_certificate_map 
-@project='{{ project }}' --required, 
 @targetSslProxy='{{ targetSslProxy }}' --required, 
+@project='{{ project }}' --required, 
 @requestId='{{ requestId }}' 
 @@json=
 '{
@@ -565,8 +578,8 @@ Changes the ProxyHeaderType for TargetSslProxy.
 
 ```sql
 EXEC google.compute.target_ssl_proxies.set_proxy_header 
-@project='{{ project }}' --required, 
 @targetSslProxy='{{ targetSslProxy }}' --required, 
+@project='{{ project }}' --required, 
 @requestId='{{ requestId }}' 
 @@json=
 '{
@@ -581,8 +594,8 @@ Changes SslCertificates for TargetSslProxy.
 
 ```sql
 EXEC google.compute.target_ssl_proxies.set_ssl_certificates 
-@project='{{ project }}' --required, 
 @targetSslProxy='{{ targetSslProxy }}' --required, 
+@project='{{ project }}' --required, 
 @requestId='{{ requestId }}' 
 @@json=
 '{
@@ -597,8 +610,8 @@ Sets the SSL policy for TargetSslProxy. The SSL policy specifies the<br />server
 
 ```sql
 EXEC google.compute.target_ssl_proxies.set_ssl_policy 
-@project='{{ project }}' --required, 
 @targetSslProxy='{{ targetSslProxy }}' --required, 
+@project='{{ project }}' --required, 
 @requestId='{{ requestId }}' 
 @@json=
 '{

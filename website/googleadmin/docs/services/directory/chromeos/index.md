@@ -58,18 +58,18 @@ The following methods are available for this resource:
     <td>Changes the status of a batch of ChromeOS devices. For more information about changing a ChromeOS device state [Repair, repurpose, or retire ChromeOS devices](https://support.google.com/chrome/a/answer/3523633).</td>
 </tr>
 <tr>
+    <td><a href="#count_chrome_os_devices"><CopyableCode code="count_chrome_os_devices" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-customerId"><code>customerId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-includeChildOrgunits"><code>includeChildOrgunits</code></a>, <a href="#parameter-orgUnitPath"><code>orgUnitPath</code></a></td>
+    <td>Counts ChromeOS devices matching the request.</td>
+</tr>
+<tr>
     <td><a href="#issue_command"><CopyableCode code="issue_command" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-customerId"><code>customerId</code></a>, <a href="#parameter-deviceId"><code>deviceId</code></a></td>
     <td></td>
     <td>Issues a command for the device to execute.</td>
-</tr>
-<tr>
-    <td><a href="#count_chrome_os_devices"><CopyableCode code="count_chrome_os_devices" /></a></td>
-    <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-customerId"><code>customerId</code></a></td>
-    <td><a href="#parameter-includeChildOrgunits"><code>includeChildOrgunits</code></a>, <a href="#parameter-orgUnitPath"><code>orgUnitPath</code></a>, <a href="#parameter-filter"><code>filter</code></a></td>
-    <td>Counts ChromeOS devices matching the request.</td>
 </tr>
 </tbody>
 </table>
@@ -117,12 +117,14 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
     defaultValue="batch_change_status"
     values={[
         { label: 'batch_change_status', value: 'batch_change_status' },
-        { label: 'issue_command', value: 'issue_command' },
-        { label: 'count_chrome_os_devices', value: 'count_chrome_os_devices' }
+        { label: 'count_chrome_os_devices', value: 'count_chrome_os_devices' },
+        { label: 'issue_command', value: 'issue_command' }
     ]}
 >
 <TabItem value="batch_change_status">
@@ -134,10 +136,23 @@ EXEC googleadmin.directory.chromeos.batch_change_status
 @customerId='{{ customerId }}' --required 
 @@json=
 '{
-"deviceIds": "{{ deviceIds }}", 
+"changeChromeOsDeviceStatusAction": "{{ changeChromeOsDeviceStatusAction }}", 
 "deprovisionReason": "{{ deprovisionReason }}", 
-"changeChromeOsDeviceStatusAction": "{{ changeChromeOsDeviceStatusAction }}"
+"deviceIds": "{{ deviceIds }}"
 }'
+;
+```
+</TabItem>
+<TabItem value="count_chrome_os_devices">
+
+Counts ChromeOS devices matching the request.
+
+```sql
+EXEC googleadmin.directory.chromeos.count_chrome_os_devices 
+@customerId='{{ customerId }}' --required, 
+@filter='{{ filter }}', 
+@includeChildOrgunits={{ includeChildOrgunits }}, 
+@orgUnitPath='{{ orgUnitPath }}'
 ;
 ```
 </TabItem>
@@ -154,19 +169,6 @@ EXEC googleadmin.directory.chromeos.issue_command
 "commandType": "{{ commandType }}", 
 "payload": "{{ payload }}"
 }'
-;
-```
-</TabItem>
-<TabItem value="count_chrome_os_devices">
-
-Counts ChromeOS devices matching the request.
-
-```sql
-EXEC googleadmin.directory.chromeos.count_chrome_os_devices 
-@customerId='{{ customerId }}' --required, 
-@includeChildOrgunits={{ includeChildOrgunits }}, 
-@orgUnitPath='{{ orgUnitPath }}', 
-@filter='{{ filter }}'
 ;
 ```
 </TabItem>

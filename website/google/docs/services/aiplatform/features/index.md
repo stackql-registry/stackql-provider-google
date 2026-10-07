@@ -197,42 +197,42 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-featurestoresId"><code>featurestoresId</code></a>, <a href="#parameter-entityTypesId"><code>entityTypesId</code></a>, <a href="#parameter-featuresId"><code>featuresId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-feature_groups_id"><code>feature_groups_id</code></a>, <a href="#parameter-features_id"><code>features_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets details of a single Feature.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-featurestoresId"><code>featurestoresId</code></a>, <a href="#parameter-entityTypesId"><code>entityTypesId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-latestStatsCount"><code>latestStatsCount</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-readMask"><code>readMask</code></a></td>
-    <td>Lists Features in a given EntityType.</td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-feature_groups_id"><code>feature_groups_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-latest_stats_count"><code>latest_stats_count</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-read_mask"><code>read_mask</code></a></td>
+    <td>Lists Features in a given FeatureGroup.</td>
 </tr>
 <tr>
     <td><a href="#batch_create"><CopyableCode code="batch_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-featurestoresId"><code>featurestoresId</code></a>, <a href="#parameter-entityTypesId"><code>entityTypesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-feature_groups_id"><code>feature_groups_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
-    <td>Creates a batch of Features in a given EntityType.</td>
+    <td>Creates a batch of Features in a given FeatureGroup.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-featurestoresId"><code>featurestoresId</code></a>, <a href="#parameter-entityTypesId"><code>entityTypesId</code></a></td>
-    <td><a href="#parameter-featureId"><code>featureId</code></a></td>
-    <td>Creates a new Feature in a given EntityType.</td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-feature_groups_id"><code>feature_groups_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-feature_id"><code>feature_id</code></a></td>
+    <td>Creates a new Feature in a given FeatureGroup.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-featurestoresId"><code>featurestoresId</code></a>, <a href="#parameter-entityTypesId"><code>entityTypesId</code></a>, <a href="#parameter-featuresId"><code>featuresId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-feature_groups_id"><code>feature_groups_id</code></a>, <a href="#parameter-features_id"><code>features_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the parameters of a single Feature.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-featurestoresId"><code>featurestoresId</code></a>, <a href="#parameter-entityTypesId"><code>entityTypesId</code></a>, <a href="#parameter-featuresId"><code>featuresId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-feature_groups_id"><code>feature_groups_id</code></a>, <a href="#parameter-features_id"><code>features_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a single Feature.</td>
 </tr>
@@ -252,70 +252,65 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-entityTypesId">
-    <td><CopyableCode code="entityTypesId" /></td>
+<tr id="parameter-feature_groups_id">
+    <td><CopyableCode code="feature_groups_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: featureGroupsId)</td>
 </tr>
-<tr id="parameter-featuresId">
-    <td><CopyableCode code="featuresId" /></td>
+<tr id="parameter-features_id">
+    <td><CopyableCode code="features_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: featuresId)</td>
 </tr>
-<tr id="parameter-featurestoresId">
-    <td><CopyableCode code="featurestoresId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
-</tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
-    <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-featureId">
-    <td><CopyableCode code="featureId" /></td>
+<tr id="parameter-feature_id">
+    <td><CopyableCode code="feature_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: featureId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-latestStatsCount">
-    <td><CopyableCode code="latestStatsCount" /></td>
+<tr id="parameter-latest_stats_count">
+    <td><CopyableCode code="latest_stats_count" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: latestStatsCount)</td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-readMask">
-    <td><CopyableCode code="readMask" /></td>
+<tr id="parameter-read_mask">
+    <td><CopyableCode code="read_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: readMask)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -347,17 +342,16 @@ updateTime,
 valueType,
 versionColumnName
 FROM google.aiplatform.features
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND featurestoresId = '{{ featurestoresId }}' -- required
-AND entityTypesId = '{{ entityTypesId }}' -- required
-AND featuresId = '{{ featuresId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND feature_groups_id = '{{ feature_groups_id }}' -- required
+AND features_id = '{{ features_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
 <TabItem value="list">
 
-Lists Features in a given EntityType.
+Lists Features in a given FeatureGroup.
 
 ```sql
 SELECT
@@ -373,16 +367,15 @@ updateTime,
 valueType,
 versionColumnName
 FROM google.aiplatform.features
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND featurestoresId = '{{ featurestoresId }}' -- required
-AND entityTypesId = '{{ entityTypesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND feature_groups_id = '{{ feature_groups_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND latestStatsCount = '{{ latestStatsCount }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND readMask = '{{ readMask }}'
+AND latest_stats_count = '{{ latest_stats_count }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND read_mask = '{{ read_mask }}'
 ;
 ```
 </TabItem>
@@ -401,22 +394,20 @@ AND readMask = '{{ readMask }}'
 >
 <TabItem value="batch_create">
 
-Creates a batch of Features in a given EntityType.
+Creates a batch of Features in a given FeatureGroup.
 
 ```sql
 INSERT INTO google.aiplatform.features (
 data__requests,
-projectsId,
-locationsId,
-featurestoresId,
-entityTypesId
+locations_id,
+feature_groups_id,
+projectsId
 )
 SELECT 
 '{{ requests }}',
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ featurestoresId }}',
-'{{ entityTypesId }}'
+'{{ locations_id }}',
+'{{ feature_groups_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 done,
@@ -428,7 +419,7 @@ response
 </TabItem>
 <TabItem value="create">
 
-Creates a new Feature in a given EntityType.
+Creates a new Feature in a given FeatureGroup.
 
 ```sql
 INSERT INTO google.aiplatform.features (
@@ -440,11 +431,10 @@ data__name,
 data__pointOfContact,
 data__valueType,
 data__versionColumnName,
+locations_id,
+feature_groups_id,
 projectsId,
-locationsId,
-featurestoresId,
-entityTypesId,
-featureId
+feature_id
 )
 SELECT 
 '{{ description }}',
@@ -455,11 +445,10 @@ SELECT
 '{{ pointOfContact }}',
 '{{ valueType }}',
 '{{ versionColumnName }}',
+'{{ locations_id }}',
+'{{ feature_groups_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ featurestoresId }}',
-'{{ entityTypesId }}',
-'{{ featureId }}'
+'{{ feature_id }}'
 RETURNING
 name,
 done,
@@ -474,17 +463,14 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: features
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the features resource.
+    - name: feature_groups_id
+      value: "{{ feature_groups_id }}"
+      description: Required parameter for the features resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the features resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the features resource.
-    - name: featurestoresId
-      value: "{{ featurestoresId }}"
-      description: Required parameter for the features resource.
-    - name: entityTypesId
-      value: "{{ entityTypesId }}"
       description: Required parameter for the features resource.
     - name: requests
       description: |
@@ -546,8 +532,8 @@ response
       value: "{{ versionColumnName }}"
       description: |
         Only applicable for Vertex AI Feature Store. The name of the BigQuery Table/View column hosting data for this version. If no value is provided, will use feature_id.
-    - name: featureId
-      value: "{{ featureId }}"
+    - name: feature_id
+      value: "{{ feature_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -578,24 +564,17 @@ data__pointOfContact = '{{ pointOfContact }}',
 data__valueType = '{{ valueType }}',
 data__versionColumnName = '{{ versionColumnName }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND featurestoresId = '{{ featurestoresId }}' --required
-AND entityTypesId = '{{ entityTypesId }}' --required
-AND featuresId = '{{ featuresId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND feature_groups_id = '{{ feature_groups_id }}' --required
+AND features_id = '{{ features_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
-createTime,
-description,
-disableMonitoring,
-etag,
-labels,
-monitoringStatsAnomalies,
-pointOfContact,
-updateTime,
-valueType,
-versionColumnName;
+done,
+error,
+metadata,
+response;
 ```
 </TabItem>
 </Tabs>
@@ -615,11 +594,10 @@ Deletes a single Feature.
 
 ```sql
 DELETE FROM google.aiplatform.features
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND featurestoresId = '{{ featurestoresId }}' --required
-AND entityTypesId = '{{ entityTypesId }}' --required
-AND featuresId = '{{ featuresId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND feature_groups_id = '{{ feature_groups_id }}' --required
+AND features_id = '{{ features_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

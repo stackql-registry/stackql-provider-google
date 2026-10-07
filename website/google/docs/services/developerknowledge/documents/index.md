@@ -137,7 +137,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-documentsId"><code>documentsId</code></a></td>
+    <td><a href="#parameter-documents_id"><code>documents_id</code></a></td>
     <td><a href="#parameter-view"><code>view</code></a></td>
     <td>Retrieves a single document with its full Markdown content.</td>
 </tr>
@@ -171,10 +171,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-documentsId">
-    <td><CopyableCode code="documentsId" /></td>
+<tr id="parameter-documents_id">
+    <td><CopyableCode code="documents_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: documentsId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
@@ -234,7 +234,7 @@ updateTime,
 uri,
 view
 FROM google.developerknowledge.documents
-WHERE documentsId = '{{ documentsId }}' -- required
+WHERE documents_id = '{{ documents_id }}' -- required
 AND view = '{{ view }}'
 ;
 ```
@@ -256,6 +256,8 @@ AND view = '{{ view }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="search_document_chunks"

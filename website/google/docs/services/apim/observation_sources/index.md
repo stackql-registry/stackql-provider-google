@@ -137,28 +137,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-observationSourcesId"><code>observationSourcesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-observation_sources_id"><code>observation_sources_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>GetObservationSource retrieves a single ObservationSource by name.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>ListObservationSources gets all ObservationSources for a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-observationSourceId"><code>observationSourceId</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-observation_source_id"><code>observation_source_id</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>CreateObservationSource creates a new ObservationSource but does not affect any deployed infrastructure. It is a configuration that can be used in an Observation Job to collect data about APIs running in user's dataplane.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-observationSourcesId"><code>observationSourcesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-observation_sources_id"><code>observation_sources_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>DeleteObservationSource deletes an observation source. This method will fail if the observation source is currently being used by any ObservationJob, even if not enabled.</td>
 </tr>
@@ -178,40 +178,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
-<tr id="parameter-observationSourcesId">
-    <td><CopyableCode code="observationSourcesId" /></td>
+<tr id="parameter-observation_sources_id">
+    <td><CopyableCode code="observation_sources_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: observationSourcesId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-observationSourceId">
-    <td><CopyableCode code="observationSourceId" /></td>
+<tr id="parameter-observation_source_id">
+    <td><CopyableCode code="observation_source_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: observationSourceId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
 </tbody>
 </table>
@@ -237,9 +237,9 @@ gclbObservationSource,
 state,
 updateTime
 FROM google.apim.observation_sources
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND observationSourcesId = '{{ observationSourcesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND observation_sources_id = '{{ observation_sources_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -255,10 +255,10 @@ gclbObservationSource,
 state,
 updateTime
 FROM google.apim.observation_sources
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -282,18 +282,18 @@ CreateObservationSource creates a new ObservationSource but does not affect any 
 INSERT INTO google.apim.observation_sources (
 data__gclbObservationSource,
 data__name,
+locations_id,
 projectsId,
-locationsId,
-observationSourceId,
-requestId
+observation_source_id,
+request_id
 )
 SELECT 
 '{{ gclbObservationSource }}',
 '{{ name }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ observationSourceId }}',
-'{{ requestId }}'
+'{{ observation_source_id }}',
+'{{ request_id }}'
 RETURNING
 name,
 done,
@@ -308,11 +308,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: observation_sources
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the observation_sources resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the observation_sources resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the observation_sources resource.
     - name: gclbObservationSource
       description: |
@@ -325,10 +325,10 @@ response
       value: "{{ name }}"
       description: |
         Identifier. name of resource For MVP, each region can only have 1 source.
-    - name: observationSourceId
-      value: "{{ observationSourceId }}"
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: observation_source_id
+      value: "{{ observation_source_id }}"
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -349,9 +349,9 @@ DeleteObservationSource deletes an observation source. This method will fail if 
 
 ```sql
 DELETE FROM google.apim.observation_sources
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND observationSourcesId = '{{ observationSourcesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND observation_sources_id = '{{ observation_sources_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

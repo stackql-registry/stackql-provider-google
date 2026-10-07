@@ -462,119 +462,119 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-instanceGroupManager"><code>instanceGroupManager</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-instance_group_manager"><code>instance_group_manager</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td></td>
     <td>Returns all of the details about the specified managed instance group.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-region"><code>region</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a></td>
     <td>Retrieves the list of managed instance groups that are contained<br />within the specified region.</td>
 </tr>
 <tr>
     <td><a href="#aggregated_list"><CopyableCode code="aggregated_list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-project"><code>project</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-includeAllScopes"><code>includeAllScopes</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a>, <a href="#parameter-serviceProjectNumber"><code>serviceProjectNumber</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-include_all_scopes"><code>include_all_scopes</code></a>, <a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a>, <a href="#parameter-service_project_number"><code>service_project_number</code></a></td>
     <td>Retrieves the list of managed instance groups and groups them by zone.<br /><br />To prevent failure, Google recommends that you set the<br />`returnPartialSuccess` parameter to `true`.</td>
 </tr>
 <tr>
     <td><a href="#insert"><CopyableCode code="insert" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-region"><code>region</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Creates a managed instance group using the information that you specify<br />in the request. After the group is created, instances in the group are<br />created using the specified instance template.<br />This operation is marked as DONE when the group is created<br />even if the instances in the group have not yet been created. You must<br />separately verify the status of the individual instances with thelistmanagedinstances<br />method.<br /><br />A regional managed instance group can contain up to 2000 instances.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-instanceGroupManager"><code>instanceGroupManager</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-instance_group_manager"><code>instance_group_manager</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Updates a managed instance group using the information that you specify<br />in the request.<br />This operation is marked as DONE when the group is patched<br />even if the instances in the group are still in the process of being<br />patched. You must separately verify the status of the individual instances<br />with the listmanagedinstances<br />method. This method supportsPATCH<br />semantics and uses theJSON merge<br />patch format and processing rules.<br /><br />If you update your group to specify a new template or instance<br />configuration, it's possible that your intended specification for each VM<br />in the group is different from the current state of that VM. To learn how<br />to apply an updated configuration to the VMs in a MIG, seeUpdating instances in<br />a MIG.</td>
 </tr>
 <tr>
     <td><a href="#patch_per_instance_configs"><CopyableCode code="patch_per_instance_configs" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-instanceGroupManager"><code>instanceGroupManager</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-instance_group_manager"><code>instance_group_manager</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Inserts or patches per-instance configurations for the managed instance<br />group. perInstanceConfig.name serves as a key used to<br />distinguish whether to perform insert or patch.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-instanceGroupManager"><code>instanceGroupManager</code></a></td>
-    <td><a href="#parameter-noGracefulShutdown"><code>noGracefulShutdown</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-instance_group_manager"><code>instance_group_manager</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-no_graceful_shutdown"><code>no_graceful_shutdown</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes the specified managed instance group and all of the instances<br />in that group.</td>
 </tr>
 <tr>
     <td><a href="#abandon_instances"><CopyableCode code="abandon_instances" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-instanceGroupManager"><code>instanceGroupManager</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-instanceGroupManager"><code>instanceGroupManager</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Flags the specified instances to be immediately removed from the managed<br />instance group. Abandoning an instance does not delete the<br />instance, but it does remove the instance from any target pools that are<br />applied by the managed instance group. This method reduces thetargetSize of the managed instance group by the<br />number of instances that you abandon. This operation is marked asDONE when the action is scheduled even if the instances have<br />not yet been removed from the group. You must separately verify the<br />status of the abandoning action with thelistmanagedinstances<br />method.<br /><br />If the group is part of a backend<br />service that has enabled<br />connection draining, it can take up to 60 seconds after the connection<br />draining duration has elapsed before the VM instance is removed or deleted.<br /><br />You can specify a maximum of 1000 instances with this method per request.</td>
 </tr>
 <tr>
     <td><a href="#apply_updates_to_instances"><CopyableCode code="apply_updates_to_instances" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-instanceGroupManager"><code>instanceGroupManager</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-instanceGroupManager"><code>instanceGroupManager</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td></td>
     <td>Apply updates to selected instances the managed instance group.</td>
 </tr>
 <tr>
     <td><a href="#recreate_instances"><CopyableCode code="recreate_instances" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-instanceGroupManager"><code>instanceGroupManager</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-instanceGroupManager"><code>instanceGroupManager</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-noGracefulShutdown"><code>noGracefulShutdown</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Flags the specified VM instances in the managed instance group to be<br />immediately recreated. Each instance is recreated using the group's current<br />configuration. This operation is marked as DONE when the flag<br />is set even if the instances have not yet been recreated. You must<br />separately verify the status of each instance by checking itscurrentAction field; for more information, see Checking<br />the status of managed instances.<br /><br />If the group is part of a backend<br />service that has enabled<br />connection draining, it can take up to 60 seconds after the connection<br />draining duration has elapsed before the VM instance is removed or deleted.<br /><br />You can specify a maximum of 1000 instances with this method per request.</td>
 </tr>
 <tr>
     <td><a href="#resize"><CopyableCode code="resize" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-instanceGroupManager"><code>instanceGroupManager</code></a>, <a href="#parameter-size"><code>size</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-instanceGroupManager"><code>instanceGroupManager</code></a>, <a href="#parameter-size"><code>size</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Changes the intended size of the managed instance group. If you increase<br />the size, the group creates new instances using the current instance<br />template. If you decrease the size, the group deletes one or more<br />instances.<br /><br />The resize operation is marked DONE if theresize request is successful. The underlying actions take<br />additional time. You must separately verify the status of thecreating or deleting actions with thelistmanagedinstances<br />method.<br /><br />If the group is part of a backend<br />service that has enabled<br />connection draining, it can take up to 60 seconds after the connection<br />draining duration has elapsed before the VM instance is removed or deleted.</td>
 </tr>
 <tr>
     <td><a href="#resume_instances"><CopyableCode code="resume_instances" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-instanceGroupManager"><code>instanceGroupManager</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-instanceGroupManager"><code>instanceGroupManager</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Flags the specified instances in the managed instance group to be<br />resumed. This method increases thetargetSize and decreases the targetSuspendedSize<br />of the managed instance group by the number of instances that you resume.<br />The resumeInstances operation is marked DONE if<br />the resumeInstances request is successful. The underlying<br />actions take additional time. You must separately verify the status of theRESUMING action with thelistmanagedinstances<br />method.<br /><br />In this request, you can only specify instances that are suspended. For<br />example, if an instance was previously suspended using the suspendInstances<br />method, it can be resumed using the resumeInstances method.<br /><br />If a health check is attached to the managed instance group, the specified<br />instances will be verified as healthy after they are resumed.<br /><br />You can specify a maximum of 1000 instances with this method per request.</td>
 </tr>
 <tr>
     <td><a href="#set_instance_template"><CopyableCode code="set_instance_template" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-instanceGroupManager"><code>instanceGroupManager</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-instanceGroupManager"><code>instanceGroupManager</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Sets the instance template to use when creating new instances or recreating<br />instances in this group. Existing instances are not affected.</td>
 </tr>
 <tr>
     <td><a href="#set_target_pools"><CopyableCode code="set_target_pools" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-instanceGroupManager"><code>instanceGroupManager</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-instanceGroupManager"><code>instanceGroupManager</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Modifies the target pools to which all new instances in this group are<br />assigned. Existing instances in the group are not affected.</td>
 </tr>
 <tr>
     <td><a href="#start_instances"><CopyableCode code="start_instances" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-instanceGroupManager"><code>instanceGroupManager</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-instanceGroupManager"><code>instanceGroupManager</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Flags the specified instances in the managed instance group to be<br />started. This method increases thetargetSize and decreases the targetStoppedSize<br />of the managed instance group by the number of instances that you start.<br />The startInstances operation is marked DONE if<br />the startInstances request is successful. The underlying<br />actions take additional time. You must separately verify the status of theSTARTING action with thelistmanagedinstances<br />method.<br /><br />In this request, you can only specify instances that are stopped. For<br />example, if an instance was previously stopped using the stopInstances<br />method, it can be started using the startInstances method.<br /><br />If a health check is attached to the managed instance group, the specified<br />instances will be verified as healthy after they are started.<br /><br />You can specify a maximum of 1000 instances with this method per request.</td>
 </tr>
 <tr>
     <td><a href="#stop_instances"><CopyableCode code="stop_instances" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-instanceGroupManager"><code>instanceGroupManager</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-instanceGroupManager"><code>instanceGroupManager</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-noGracefulShutdown"><code>noGracefulShutdown</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Flags the specified instances in the managed instance group to be<br />immediately stopped. You can only specify instances that are running in<br />this request. This method reduces thetargetSize and increases the targetStoppedSize<br />of the managed instance group by the number of instances that you stop.<br />The stopInstances operation is marked DONE if<br />the stopInstances request is successful. The underlying<br />actions take additional time. You must separately verify the status of theSTOPPING action with thelistmanagedinstances<br />method.<br /><br />If the standbyPolicy.initialDelaySec field is set, the group<br />delays stopping the instances until initialDelaySec have<br />passed from instance.creationTimestamp (that is, when the<br />instance was created). This delay gives your application time to<br />set itself up and initialize on the instance. If more thaninitialDelaySec seconds have passed sinceinstance.creationTimestamp when this method is called, there<br />will be zero delay.<br /><br />If the group is part of a backend<br />service that has enabled<br />connection draining, it can take up to 60 seconds after the connection<br />draining duration has elapsed before the VM instance is stopped.<br /><br />Stopped instances can be started using the startInstances<br />method.<br /><br />You can specify a maximum of 1000 instances with this method per request.</td>
 </tr>
 <tr>
     <td><a href="#suspend_instances"><CopyableCode code="suspend_instances" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-instanceGroupManager"><code>instanceGroupManager</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-instanceGroupManager"><code>instanceGroupManager</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Flags the specified instances in the managed instance group to be<br />immediately suspended. You can only specify instances that are running in<br />this request. This method reduces thetargetSize and increases the targetSuspendedSize<br />of the managed instance group by the number of instances that you suspend.<br />The suspendInstances operation is marked DONE if<br />the suspendInstances request is successful. The underlying<br />actions take additional time. You must separately verify the status of theSUSPENDING action with thelistmanagedinstances<br />method.<br /><br />If the standbyPolicy.initialDelaySec field is set, the group<br />delays suspension of the instances until initialDelaySec have<br />passed from instance.creationTimestamp (that is, when the<br />instance was created). This delay gives your application time to<br />set itself up and initialize on the instance. If more thaninitialDelaySec seconds have passed sinceinstance.creationTimestamp when this method is called, there<br />will be zero delay.<br /><br />If the group is part of a backend<br />service that has enabled<br />connection draining, it can take up to 60 seconds after the connection<br />draining duration has elapsed before the VM instance is suspended.<br /><br />Suspended instances can be resumed using the resumeInstances<br />method.<br /><br />You can specify a maximum of 1000 instances with this method per request.</td>
 </tr>
@@ -599,10 +599,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-instance_group_manager">
+    <td><CopyableCode code="instance_group_manager" /></td>
+    <td><code>string</code></td>
+    <td> (wire: instanceGroupManager)</td>
+</tr>
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-region">
     <td><CopyableCode code="region" /></td>
@@ -619,45 +624,55 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-includeAllScopes">
-    <td><CopyableCode code="includeAllScopes" /></td>
+<tr id="parameter-include_all_scopes">
+    <td><CopyableCode code="include_all_scopes" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: includeAllScopes)</td>
 </tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
     <td><code>integer (uint32)</code></td>
-    <td></td>
+    <td> (wire: maxResults)</td>
 </tr>
 <tr id="parameter-noGracefulShutdown">
     <td><CopyableCode code="noGracefulShutdown" /></td>
     <td><code>boolean</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
-    <td><code>string</code></td>
-    <td></td>
+<tr id="parameter-no_graceful_shutdown">
+    <td><CopyableCode code="no_graceful_shutdown" /></td>
+    <td><code>boolean</code></td>
+    <td> (wire: noGracefulShutdown)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
+</tr>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
+    <td><code>string</code></td>
+    <td> (wire: pageToken)</td>
 </tr>
 <tr id="parameter-requestId">
     <td><CopyableCode code="requestId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-returnPartialSuccess">
-    <td><CopyableCode code="returnPartialSuccess" /></td>
-    <td><code>boolean</code></td>
-    <td></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-serviceProjectNumber">
-    <td><CopyableCode code="serviceProjectNumber" /></td>
+<tr id="parameter-return_partial_success">
+    <td><CopyableCode code="return_partial_success" /></td>
+    <td><code>boolean</code></td>
+    <td> (wire: returnPartialSuccess)</td>
+</tr>
+<tr id="parameter-service_project_number">
+    <td><CopyableCode code="service_project_number" /></td>
     <td><code>string (int64)</code></td>
-    <td></td>
+    <td> (wire: serviceProjectNumber)</td>
 </tr>
 </tbody>
 </table>
@@ -712,9 +727,9 @@ updatePolicy,
 versions,
 zone
 FROM google.compute.instance_group_managers
-WHERE project = '{{ project }}' -- required
-AND region = '{{ region }}' -- required
-AND instanceGroupManager = '{{ instanceGroupManager }}' -- required
+WHERE region = '{{ region }}' -- required
+AND instance_group_manager = '{{ instance_group_manager }}' -- required
+AND project = '{{ project }}' -- required
 ;
 ```
 </TabItem>
@@ -731,13 +746,13 @@ nextPageToken,
 selfLink,
 warning
 FROM google.compute.instance_group_managers
-WHERE project = '{{ project }}' -- required
-AND region = '{{ region }}' -- required
+WHERE region = '{{ region }}' -- required
+AND project = '{{ project }}' -- required
 AND filter = '{{ filter }}'
-AND maxResults = '{{ maxResults }}'
-AND orderBy = '{{ orderBy }}'
-AND pageToken = '{{ pageToken }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
+AND max_results = '{{ max_results }}'
+AND order_by = '{{ order_by }}'
+AND page_token = '{{ page_token }}'
+AND return_partial_success = '{{ return_partial_success }}'
 ;
 ```
 </TabItem>
@@ -783,12 +798,12 @@ zone
 FROM google.compute.instance_group_managers
 WHERE project = '{{ project }}' -- required
 AND filter = '{{ filter }}'
-AND includeAllScopes = '{{ includeAllScopes }}'
-AND maxResults = '{{ maxResults }}'
-AND orderBy = '{{ orderBy }}'
-AND pageToken = '{{ pageToken }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
-AND serviceProjectNumber = '{{ serviceProjectNumber }}'
+AND include_all_scopes = '{{ include_all_scopes }}'
+AND max_results = '{{ max_results }}'
+AND order_by = '{{ order_by }}'
+AND page_token = '{{ page_token }}'
+AND return_partial_success = '{{ return_partial_success }}'
+AND service_project_number = '{{ service_project_number }}'
 ;
 ```
 </TabItem>
@@ -832,9 +847,9 @@ data__targetStoppedSize,
 data__targetSuspendedSize,
 data__updatePolicy,
 data__versions,
-project,
 region,
-requestId
+project,
+request_id
 )
 SELECT 
 '{{ allInstancesConfig }}',
@@ -859,9 +874,9 @@ SELECT
 {{ targetSuspendedSize }},
 '{{ updatePolicy }}',
 '{{ versions }}',
-'{{ project }}',
 '{{ region }}',
-'{{ requestId }}'
+'{{ project }}',
+'{{ request_id }}'
 RETURNING
 id,
 name,
@@ -870,6 +885,7 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -898,11 +914,11 @@ zone
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: instance_group_managers
   props:
-    - name: project
-      value: "{{ project }}"
-      description: Required parameter for the instance_group_managers resource.
     - name: region
       value: "{{ region }}"
+      description: Required parameter for the instance_group_managers resource.
+    - name: project
+      value: "{{ project }}"
       description: Required parameter for the instance_group_managers resource.
     - name: allInstancesConfig
       description: |
@@ -1088,8 +1104,8 @@ zone
             calculated: {{ calculated }}
             fixed: {{ fixed }}
             percent: {{ percent }}
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -1135,10 +1151,10 @@ data__targetSuspendedSize = {{ targetSuspendedSize }},
 data__updatePolicy = '{{ updatePolicy }}',
 data__versions = '{{ versions }}'
 WHERE 
-project = '{{ project }}' --required
-AND region = '{{ region }}' --required
-AND instanceGroupManager = '{{ instanceGroupManager }}' --required
-AND requestId = '{{ requestId}}'
+region = '{{ region }}' --required
+AND instance_group_manager = '{{ instance_group_manager }}' --required
+AND project = '{{ project }}' --required
+AND request_id = '{{ request_id}}'
 RETURNING
 id,
 name,
@@ -1147,6 +1163,7 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -1178,10 +1195,10 @@ UPDATE google.compute.instance_group_managers
 SET 
 data__perInstanceConfigs = '{{ perInstanceConfigs }}'
 WHERE 
-project = '{{ project }}' --required
-AND region = '{{ region }}' --required
-AND instanceGroupManager = '{{ instanceGroupManager }}' --required
-AND requestId = '{{ requestId}}'
+region = '{{ region }}' --required
+AND instance_group_manager = '{{ instance_group_manager }}' --required
+AND project = '{{ project }}' --required
+AND request_id = '{{ request_id}}'
 RETURNING
 id,
 name,
@@ -1190,6 +1207,7 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -1229,11 +1247,11 @@ Deletes the specified managed instance group and all of the instances<br />in th
 
 ```sql
 DELETE FROM google.compute.instance_group_managers
-WHERE project = '{{ project }}' --required
-AND region = '{{ region }}' --required
-AND instanceGroupManager = '{{ instanceGroupManager }}' --required
-AND noGracefulShutdown = '{{ noGracefulShutdown }}'
-AND requestId = '{{ requestId }}'
+WHERE region = '{{ region }}' --required
+AND instance_group_manager = '{{ instance_group_manager }}' --required
+AND project = '{{ project }}' --required
+AND no_graceful_shutdown = '{{ no_graceful_shutdown }}'
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>
@@ -1241,6 +1259,8 @@ AND requestId = '{{ requestId }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="abandon_instances"
@@ -1263,9 +1283,9 @@ Flags the specified instances to be immediately removed from the managed<br />in
 
 ```sql
 EXEC google.compute.instance_group_managers.abandon_instances 
-@project='{{ project }}' --required, 
 @region='{{ region }}' --required, 
 @instanceGroupManager='{{ instanceGroupManager }}' --required, 
+@project='{{ project }}' --required, 
 @requestId='{{ requestId }}' 
 @@json=
 '{
@@ -1280,9 +1300,9 @@ Apply updates to selected instances the managed instance group.
 
 ```sql
 EXEC google.compute.instance_group_managers.apply_updates_to_instances 
-@project='{{ project }}' --required, 
 @region='{{ region }}' --required, 
-@instanceGroupManager='{{ instanceGroupManager }}' --required 
+@instanceGroupManager='{{ instanceGroupManager }}' --required, 
+@project='{{ project }}' --required 
 @@json=
 '{
 "allInstances": {{ allInstances }}, 
@@ -1299,9 +1319,9 @@ Flags the specified VM instances in the managed instance group to be<br />immedi
 
 ```sql
 EXEC google.compute.instance_group_managers.recreate_instances 
-@project='{{ project }}' --required, 
 @region='{{ region }}' --required, 
 @instanceGroupManager='{{ instanceGroupManager }}' --required, 
+@project='{{ project }}' --required, 
 @noGracefulShutdown={{ noGracefulShutdown }}, 
 @requestId='{{ requestId }}' 
 @@json=
@@ -1317,10 +1337,10 @@ Changes the intended size of the managed instance group. If you increase<br />th
 
 ```sql
 EXEC google.compute.instance_group_managers.resize 
-@project='{{ project }}' --required, 
 @region='{{ region }}' --required, 
 @instanceGroupManager='{{ instanceGroupManager }}' --required, 
 @size='{{ size }}' --required, 
+@project='{{ project }}' --required, 
 @requestId='{{ requestId }}'
 ;
 ```
@@ -1331,9 +1351,9 @@ Flags the specified instances in the managed instance group to be<br />resumed. 
 
 ```sql
 EXEC google.compute.instance_group_managers.resume_instances 
-@project='{{ project }}' --required, 
 @region='{{ region }}' --required, 
 @instanceGroupManager='{{ instanceGroupManager }}' --required, 
+@project='{{ project }}' --required, 
 @requestId='{{ requestId }}' 
 @@json=
 '{
@@ -1348,9 +1368,9 @@ Sets the instance template to use when creating new instances or recreating<br /
 
 ```sql
 EXEC google.compute.instance_group_managers.set_instance_template 
-@project='{{ project }}' --required, 
 @region='{{ region }}' --required, 
 @instanceGroupManager='{{ instanceGroupManager }}' --required, 
+@project='{{ project }}' --required, 
 @requestId='{{ requestId }}' 
 @@json=
 '{
@@ -1365,9 +1385,9 @@ Modifies the target pools to which all new instances in this group are<br />assi
 
 ```sql
 EXEC google.compute.instance_group_managers.set_target_pools 
-@project='{{ project }}' --required, 
 @region='{{ region }}' --required, 
 @instanceGroupManager='{{ instanceGroupManager }}' --required, 
+@project='{{ project }}' --required, 
 @requestId='{{ requestId }}' 
 @@json=
 '{
@@ -1383,9 +1403,9 @@ Flags the specified instances in the managed instance group to be<br />started. 
 
 ```sql
 EXEC google.compute.instance_group_managers.start_instances 
-@project='{{ project }}' --required, 
 @region='{{ region }}' --required, 
 @instanceGroupManager='{{ instanceGroupManager }}' --required, 
+@project='{{ project }}' --required, 
 @requestId='{{ requestId }}' 
 @@json=
 '{
@@ -1400,9 +1420,9 @@ Flags the specified instances in the managed instance group to be<br />immediate
 
 ```sql
 EXEC google.compute.instance_group_managers.stop_instances 
-@project='{{ project }}' --required, 
 @region='{{ region }}' --required, 
 @instanceGroupManager='{{ instanceGroupManager }}' --required, 
+@project='{{ project }}' --required, 
 @noGracefulShutdown={{ noGracefulShutdown }}, 
 @requestId='{{ requestId }}' 
 @@json=
@@ -1419,9 +1439,9 @@ Flags the specified instances in the managed instance group to be<br />immediate
 
 ```sql
 EXEC google.compute.instance_group_managers.suspend_instances 
-@project='{{ project }}' --required, 
 @region='{{ region }}' --required, 
 @instanceGroupManager='{{ instanceGroupManager }}' --required, 
+@project='{{ project }}' --required, 
 @requestId='{{ requestId }}' 
 @@json=
 '{

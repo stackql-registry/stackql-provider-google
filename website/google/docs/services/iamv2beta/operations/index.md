@@ -97,7 +97,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-policiesId"><code>policiesId</code></a>, <a href="#parameter-policiesId1"><code>policiesId1</code></a>, <a href="#parameter-policiesId2"><code>policiesId2</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a></td>
+    <td><a href="#parameter-policies_id"><code>policies_id</code></a>, <a href="#parameter-policies_id_1"><code>policies_id_1</code></a>, <a href="#parameter-policies_id_2"><code>policies_id_2</code></a>, <a href="#parameter-operations_id"><code>operations_id</code></a></td>
     <td></td>
     <td>Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.</td>
 </tr>
@@ -117,25 +117,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-operationsId">
-    <td><CopyableCode code="operationsId" /></td>
+<tr id="parameter-operations_id">
+    <td><CopyableCode code="operations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: operationsId)</td>
 </tr>
-<tr id="parameter-policiesId">
-    <td><CopyableCode code="policiesId" /></td>
+<tr id="parameter-policies_id">
+    <td><CopyableCode code="policies_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: policiesId)</td>
 </tr>
-<tr id="parameter-policiesId1">
-    <td><CopyableCode code="policiesId1" /></td>
+<tr id="parameter-policies_id_1">
+    <td><CopyableCode code="policies_id_1" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: policiesId1)</td>
 </tr>
-<tr id="parameter-policiesId2">
-    <td><CopyableCode code="policiesId2" /></td>
+<tr id="parameter-policies_id_2">
+    <td><CopyableCode code="policies_id_2" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: policiesId2)</td>
 </tr>
 </tbody>
 </table>
@@ -160,10 +160,10 @@ error,
 metadata,
 response
 FROM google.iamv2beta.operations
-WHERE policiesId = '{{ policiesId }}' -- required
-AND policiesId1 = '{{ policiesId1 }}' -- required
-AND policiesId2 = '{{ policiesId2 }}' -- required
-AND operationsId = '{{ operationsId }}' -- required
+WHERE policies_id = '{{ policies_id }}' -- required
+AND policies_id_1 = '{{ policies_id_1 }}' -- required
+AND policies_id_2 = '{{ policies_id_2 }}' -- required
+AND operations_id = '{{ operations_id }}' -- required
 ;
 ```
 </TabItem>

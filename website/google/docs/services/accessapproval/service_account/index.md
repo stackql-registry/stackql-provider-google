@@ -132,21 +132,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#folders_get_service_account"><CopyableCode code="folders_get_service_account" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a></td>
     <td></td>
     <td>Retrieves the service account that is used by Access Approval to access KMS keys for signing approved approval requests.</td>
 </tr>
 <tr>
     <td><a href="#organizations_get_service_account"><CopyableCode code="organizations_get_service_account" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
     <td></td>
     <td>Retrieves the service account that is used by Access Approval to access KMS keys for signing approved approval requests.</td>
 </tr>
 <tr>
     <td><a href="#projects_get_service_account"><CopyableCode code="projects_get_service_account" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a></td>
     <td></td>
     <td>Retrieves the service account that is used by Access Approval to access KMS keys for signing approved approval requests.</td>
 </tr>
@@ -166,20 +166,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-foldersId">
-    <td><CopyableCode code="foldersId" /></td>
+<tr id="parameter-folders_id">
+    <td><CopyableCode code="folders_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: foldersId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
 </tr>
 </tbody>
 </table>
@@ -203,7 +203,7 @@ SELECT
 name,
 accountEmail
 FROM google.accessapproval.service_account
-WHERE foldersId = '{{ foldersId }}' -- required
+WHERE folders_id = '{{ folders_id }}' -- required
 ;
 ```
 </TabItem>
@@ -216,7 +216,7 @@ SELECT
 name,
 accountEmail
 FROM google.accessapproval.service_account
-WHERE organizationsId = '{{ organizationsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
 ;
 ```
 </TabItem>
@@ -229,7 +229,7 @@ SELECT
 name,
 accountEmail
 FROM google.accessapproval.service_account
-WHERE projectsId = '{{ projectsId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
 ;
 ```
 </TabItem>

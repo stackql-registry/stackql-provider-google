@@ -177,7 +177,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-roleAssignmentId"><code>roleAssignmentId</code></a></td>
+    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-role_assignment_id"><code>role_assignment_id</code></a></td>
     <td></td>
     <td>Retrieves a role assignment.</td>
 </tr>
@@ -185,7 +185,7 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-customer"><code>customer</code></a></td>
-    <td><a href="#parameter-userKey"><code>userKey</code></a>, <a href="#parameter-includeIndirectRoleAssignments"><code>includeIndirectRoleAssignments</code></a>, <a href="#parameter-roleId"><code>roleId</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a></td>
+    <td><a href="#parameter-include_indirect_role_assignments"><code>include_indirect_role_assignments</code></a>, <a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-role_id"><code>role_id</code></a>, <a href="#parameter-user_key"><code>user_key</code></a></td>
     <td>Retrieves a paginated list of all roleAssignments.</td>
 </tr>
 <tr>
@@ -198,7 +198,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-roleAssignmentId"><code>roleAssignmentId</code></a></td>
+    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-role_assignment_id"><code>role_assignment_id</code></a></td>
     <td></td>
     <td>Deletes a role assignment.</td>
 </tr>
@@ -223,35 +223,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-roleAssignmentId">
-    <td><CopyableCode code="roleAssignmentId" /></td>
+<tr id="parameter-role_assignment_id">
+    <td><CopyableCode code="role_assignment_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: roleAssignmentId)</td>
 </tr>
-<tr id="parameter-includeIndirectRoleAssignments">
-    <td><CopyableCode code="includeIndirectRoleAssignments" /></td>
+<tr id="parameter-include_indirect_role_assignments">
+    <td><CopyableCode code="include_indirect_role_assignments" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: includeIndirectRoleAssignments)</td>
 </tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: maxResults)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-roleId">
-    <td><CopyableCode code="roleId" /></td>
+<tr id="parameter-role_id">
+    <td><CopyableCode code="role_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: roleId)</td>
 </tr>
-<tr id="parameter-userKey">
-    <td><CopyableCode code="userKey" /></td>
+<tr id="parameter-user_key">
+    <td><CopyableCode code="user_key" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: userKey)</td>
 </tr>
 </tbody>
 </table>
@@ -282,7 +282,7 @@ roleId,
 scopeType
 FROM googleadmin.directory.role_assignments
 WHERE customer = '{{ customer }}' -- required
-AND roleAssignmentId = '{{ roleAssignmentId }}' -- required
+AND role_assignment_id = '{{ role_assignment_id }}' -- required
 ;
 ```
 </TabItem>
@@ -303,11 +303,11 @@ roleId,
 scopeType
 FROM googleadmin.directory.role_assignments
 WHERE customer = '{{ customer }}' -- required
-AND userKey = '{{ userKey }}'
-AND includeIndirectRoleAssignments = '{{ includeIndirectRoleAssignments }}'
-AND roleId = '{{ roleId }}'
-AND pageToken = '{{ pageToken }}'
-AND maxResults = '{{ maxResults }}'
+AND include_indirect_role_assignments = '{{ include_indirect_role_assignments }}'
+AND max_results = '{{ max_results }}'
+AND page_token = '{{ page_token }}'
+AND role_id = '{{ role_id }}'
+AND user_key = '{{ user_key }}'
 ;
 ```
 </TabItem>
@@ -329,25 +329,25 @@ Creates a role assignment.
 
 ```sql
 INSERT INTO googleadmin.directory.role_assignments (
-data__condition,
-data__roleId,
-data__scopeType,
-data__etag,
 data__assignedTo,
-data__roleAssignmentId,
+data__condition,
+data__etag,
 data__kind,
 data__orgUnitId,
+data__roleAssignmentId,
+data__roleId,
+data__scopeType,
 customer
 )
 SELECT 
-'{{ condition }}',
-'{{ roleId }}',
-'{{ scopeType }}',
-'{{ etag }}',
 '{{ assignedTo }}',
-'{{ roleAssignmentId }}',
+'{{ condition }}',
+'{{ etag }}',
 '{{ kind }}',
 '{{ orgUnitId }}',
+'{{ roleAssignmentId }}',
+'{{ roleId }}',
+'{{ scopeType }}',
 '{{ customer }}'
 RETURNING
 assignedTo,
@@ -370,30 +370,18 @@ scopeType
     - name: customer
       value: "{{ customer }}"
       description: Required parameter for the role_assignments resource.
-    - name: condition
-      value: "{{ condition }}"
-      description: |
-        Optional. The condition associated with this role assignment. Note: Feature is available to Enterprise Standard, Enterprise Plus, Google Workspace for Education Plus and Cloud Identity Premium customers. A \`RoleAssignment\` with the \`condition\` field set will only take effect when the resource being accessed meets the condition. If \`condition\` is empty, the role (\`role_id\`) is applied to the actor (\`assigned_to\`) at the scope (\`scope_type\`) unconditionally. Currently, the following conditions are supported: - To make the \`RoleAssignment\` only applicable to [Security Groups](https://cloud.google.com/identity/docs/groups#group_types): \`api.getAttribute('cloudidentity.googleapis.com/groups.labels', []).hasAny(['groups.security']) && resource.type == 'cloudidentity.googleapis.com/Group'\` - To make the \`RoleAssignment\` not applicable to [Security Groups](https://cloud.google.com/identity/docs/groups#group_types): \`!api.getAttribute('cloudidentity.googleapis.com/groups.labels', []).hasAny(['groups.security']) && resource.type == 'cloudidentity.googleapis.com/Group'\` Currently, the condition strings have to be verbatim and they only work with the following [pre-built administrator roles](https://support.google.com/a/answer/2405986): - Groups Editor - Groups Reader The condition follows [Cloud IAM condition syntax](https://cloud.google.com/iam/docs/conditions-overview). - To make the \`RoleAssignment\` not applicable to [Locked Groups](https://cloud.google.com/identity/docs/groups#group_types): \`!api.getAttribute('cloudidentity.googleapis.com/groups.labels', []).hasAny(['groups.locked']) && resource.type == 'cloudidentity.googleapis.com/Group'\` This condition can also be used in conjunction with a Security-related condition.
-    - name: roleId
-      value: "{{ roleId }}"
-      description: |
-        The ID of the role that is assigned.
-    - name: scopeType
-      value: "{{ scopeType }}"
-      description: |
-        The scope in which this role is assigned.
-    - name: etag
-      value: "{{ etag }}"
-      description: |
-        ETag of the resource.
     - name: assignedTo
       value: "{{ assignedTo }}"
       description: |
         The unique ID of the entity this role is assigned to—either the \`user_id\` of a user, the \`group_id\` of a group, or the \`uniqueId\` of a service account as defined in [Identity and Access Management (IAM)](https://cloud.google.com/iam/docs/reference/rest/v1/projects.serviceAccounts).
-    - name: roleAssignmentId
-      value: "{{ roleAssignmentId }}"
+    - name: condition
+      value: "{{ condition }}"
       description: |
-        ID of this roleAssignment.
+        Optional. The condition associated with this role assignment. Note: Feature is available to Enterprise Standard, Enterprise Plus, Google Workspace for Education Plus and Cloud Identity Premium customers. A \`RoleAssignment\` with the \`condition\` field set will only take effect when the resource being accessed meets the condition. If \`condition\` is empty, the role (\`role_id\`) is applied to the actor (\`assigned_to\`) at the scope (\`scope_type\`) unconditionally. Currently, the following conditions are supported: - To make the \`RoleAssignment\` only applicable to [Security Groups](https://cloud.google.com/identity/docs/groups#group_types): \`api.getAttribute('cloudidentity.googleapis.com/groups.labels', []).hasAny(['groups.security']) && resource.type == 'cloudidentity.googleapis.com/Group'\` - To make the \`RoleAssignment\` not applicable to [Security Groups](https://cloud.google.com/identity/docs/groups#group_types): \`!api.getAttribute('cloudidentity.googleapis.com/groups.labels', []).hasAny(['groups.security']) && resource.type == 'cloudidentity.googleapis.com/Group'\` Currently, the condition strings have to be verbatim and they only work with the following [pre-built administrator roles](https://support.google.com/a/answer/2405986): - Groups Editor - Groups Reader The condition follows [Cloud IAM condition syntax](https://cloud.google.com/iam/docs/conditions-overview). - To make the \`RoleAssignment\` not applicable to [Locked Groups](https://cloud.google.com/identity/docs/groups#group_types): \`!api.getAttribute('cloudidentity.googleapis.com/groups.labels', []).hasAny(['groups.locked']) && resource.type == 'cloudidentity.googleapis.com/Group'\` This condition can also be used in conjunction with a Security-related condition.
+    - name: etag
+      value: "{{ etag }}"
+      description: |
+        ETag of the resource.
     - name: kind
       value: "{{ kind }}"
       description: |
@@ -403,6 +391,18 @@ scopeType
       value: "{{ orgUnitId }}"
       description: |
         If the role is restricted to an organization unit, this contains the ID for the organization unit the exercise of this role is restricted to.
+    - name: roleAssignmentId
+      value: "{{ roleAssignmentId }}"
+      description: |
+        ID of this roleAssignment.
+    - name: roleId
+      value: "{{ roleId }}"
+      description: |
+        The ID of the role that is assigned.
+    - name: scopeType
+      value: "{{ scopeType }}"
+      description: |
+        The scope in which this role is assigned.
 `}</CodeBlock>
 
 </TabItem>
@@ -424,7 +424,7 @@ Deletes a role assignment.
 ```sql
 DELETE FROM googleadmin.directory.role_assignments
 WHERE customer = '{{ customer }}' --required
-AND roleAssignmentId = '{{ roleAssignmentId }}' --required
+AND role_assignment_id = '{{ role_assignment_id }}' --required
 ;
 ```
 </TabItem>

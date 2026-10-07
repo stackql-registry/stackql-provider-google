@@ -227,98 +227,98 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-fhirStoresId"><code>fhirStoresId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-datasets_id"><code>datasets_id</code></a>, <a href="#parameter-fhir_stores_id"><code>fhir_stores_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the configuration of the specified FHIR store.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-datasets_id"><code>datasets_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists the FHIR stores in the given dataset.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a></td>
-    <td><a href="#parameter-fhirStoreId"><code>fhirStoreId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-datasets_id"><code>datasets_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-fhir_store_id"><code>fhir_store_id</code></a></td>
     <td>Creates a new FHIR store within the parent dataset.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-fhirStoresId"><code>fhirStoresId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-datasets_id"><code>datasets_id</code></a>, <a href="#parameter-fhir_stores_id"><code>fhir_stores_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the configuration of the specified FHIR store.</td>
 </tr>
 <tr>
     <td><a href="#bulk_delete"><CopyableCode code="bulk_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-fhirStoresId"><code>fhirStoresId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-datasets_id"><code>datasets_id</code></a>, <a href="#parameter-fhir_stores_id"><code>fhir_stores_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Bulk deletes the FHIR resources from the given FHIR store. This method returns an Operation that can be used to track the progress of the deletion by calling GetOperation. The success and secondary_success counters correspond to the deleted current version and historical versions, respectively.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-fhirStoresId"><code>fhirStoresId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-datasets_id"><code>datasets_id</code></a>, <a href="#parameter-fhir_stores_id"><code>fhir_stores_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes the specified FHIR store and removes all resources within it.</td>
 </tr>
 <tr>
     <td><a href="#apply_admin_consents"><CopyableCode code="apply_admin_consents" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-fhirStoresId"><code>fhirStoresId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-fhirStoresId"><code>fhirStoresId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Applies the admin Consent resources for the FHIR store and reindexes the underlying resources in the FHIR store according to the aggregate consents. This method also updates the `consent_config.enforced_admin_consents` field of the FhirStore unless `validate_only=true` in ApplyAdminConsentsRequest. Any admin Consent resource change after this operation execution (including deletion) requires you to call ApplyAdminConsents again for the change to take effect. This method returns an Operation that can be used to track the progress of the resources that were reindexed, by calling GetOperation. Upon completion, the ApplyAdminConsentsResponse additionally contains the number of resources that were reindexed. If at least one Consent resource contains an error or fails be be enforced for any reason, the method returns an error instead of an Operation. No resources will be reindexed and the `consent_config.enforced_admin_consents` field will be unchanged. To enforce a consent check for data access, `consent_config.access_enforced` must be set to true for the FhirStore. FHIR Consent is not supported in DSTU2 or R5.</td>
 </tr>
 <tr>
     <td><a href="#apply_consents"><CopyableCode code="apply_consents" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-fhirStoresId"><code>fhirStoresId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-fhirStoresId"><code>fhirStoresId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Apply the Consent resources for the FHIR store and reindex the underlying resources in the FHIR store according to the aggregate consent. The aggregate consent of the patient in scope in this request replaces any previous call of this method. Any Consent resource change after this operation execution (including deletion) requires you to call ApplyConsents again to have effect. This method returns an Operation that can be used to track the progress of the consent resources that were processed by calling GetOperation. Upon completion, the ApplyConsentsResponse additionally contains the number of resources that was reindexed. Errors are logged to Cloud Logging (see [Viewing error logs in Cloud Logging](https://cloud.google.com/healthcare/docs/how-tos/logging)). To enforce consent check for data access, `consent_config.access_enforced` must be set to true for the FhirStore. FHIR Consent is not supported in DSTU2 or R5.</td>
 </tr>
 <tr>
     <td><a href="#bulk-export-group"><CopyableCode code="bulk-export-group" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-fhirStoresId"><code>fhirStoresId</code></a>, <a href="#parameter-GroupId"><code>GroupId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-fhirStoresId"><code>fhirStoresId</code></a>, <a href="#parameter-GroupId"><code>GroupId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-_since"><code>_since</code></a>, <a href="#parameter-_type"><code>_type</code></a>, <a href="#parameter-organizeOutputBy"><code>organizeOutputBy</code></a>, <a href="#parameter-outputFormat"><code>outputFormat</code></a></td>
     <td>Bulk exports a Group resource and resources in the member field, including related resources for each Patient member. The export for each Patient is identical to a GetPatientEverything request. Implements the FHIR implementation guide [$export group of patients](https://build.fhir.org/ig/HL7/bulk-data/export.html#endpoint---group-of-patients). The following headers must be set in the request: * `Accept`: specifies the format of the `OperationOutcome` response. Only `application/fhir+json` is supported. * `Prefer`: specifies whether the response is immediate or asynchronous. Must be to `respond-async` because only asynchronous responses are supported. Specify the destination for the server to write result files by setting the Cloud Storage location bulk_export_gcs_destination on the FHIR store. URI of an existing Cloud Storage directory where the server writes result files, in the format gs://&#123;bucket-id&#125;/&#123;path/to/destination/dir&#125;. If there is no trailing slash, the service appends one when composing the object path. The user is responsible for creating the Cloud Storage bucket referenced. Supports the following query parameters: * `_type`: string of comma-delimited FHIR resource types. If provided, only resources of the specified type(s) are exported. * `_since`: if provided, only resources updated after the specified time are exported. * `_outputFormat`: optional, specify ndjson to export data in NDJSON format. Exported file names use the format: &#123;export_id&#125;&#95;&#123;resource_type&#125;.ndjson. * `organizeOutputBy`: resource type to organize the output by. Required and must be set to `Patient`. When specified, output files are organized by instances of the specified resource type, including the resource, referenced resources, and resources that contain references to that resource. On success, the `Content-Location` header of response is set to a URL that you can use to query the status of the export. The URL is in the format `projects/&#123;project_id&#125;/locations/&#123;location_id&#125;/datasets/&#123;dataset_id&#125;/fhirStores/&#123;fhir_store_id&#125;/operations/&#123;export_id&#125;`. See get-fhir-operation-status for more information. Errors generated by the FHIR store contain a JSON-encoded `OperationOutcome` resource describing the reason for the error.</td>
 </tr>
 <tr>
     <td><a href="#deidentify"><CopyableCode code="deidentify" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-fhirStoresId"><code>fhirStoresId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-fhirStoresId"><code>fhirStoresId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>De-identifies data from the source store and writes it to the destination store. The metadata field type is OperationMetadata. If the request is successful, the response field type is DeidentifyFhirStoreSummary. If errors occur, error is set. Error details are also logged to Cloud Logging (see [Viewing error logs in Cloud Logging](https://cloud.google.com/healthcare/docs/how-tos/logging)).</td>
 </tr>
 <tr>
     <td><a href="#explain_data_access"><CopyableCode code="explain_data_access" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-fhirStoresId"><code>fhirStoresId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-fhirStoresId"><code>fhirStoresId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-resourceId"><code>resourceId</code></a></td>
     <td>Explains all the permitted/denied actor, purpose and environment for a given resource. FHIR Consent is not supported in DSTU2 or R5.</td>
 </tr>
 <tr>
     <td><a href="#export"><CopyableCode code="export" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-fhirStoresId"><code>fhirStoresId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-fhirStoresId"><code>fhirStoresId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Export resources from the FHIR store to the specified destination. This method returns an Operation that can be used to track the status of the export by calling GetOperation. To improve performance, it is recommended to make the `type` filter as specific as possible, including only the resource types that are absolutely needed. This minimizes the size of the initial dataset to be processed and is the most effective way to improve performance. While post-filters like `_since` are useful for refining results, they do not speed up the initial data retrieval phase, which is primarily governed by the `type` filter. Immediate fatal errors appear in the error field, errors are also logged to Cloud Logging (see [Viewing error logs in Cloud Logging](https://cloud.google.com/healthcare/docs/how-tos/logging)). Otherwise, when the operation finishes, a detailed response of type ExportResourcesResponse is returned in the response field. The metadata field type for this operation is OperationMetadata.</td>
 </tr>
 <tr>
     <td><a href="#import"><CopyableCode code="import" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-fhirStoresId"><code>fhirStoresId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-fhirStoresId"><code>fhirStoresId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Imports resources to the FHIR store by loading data from the specified sources. This method is optimized to load large quantities of data using import semantics that ignore some FHIR store configuration options and are not suitable for all use cases. It is primarily intended to load data into an empty FHIR store that is not being used by other clients. In cases where this method is not appropriate, consider using ExecuteBundle to load data. Every resource in the input must contain a client-supplied ID. Each resource is stored using the supplied ID regardless of the enable_update_create setting on the FHIR store. It is strongly advised not to include or encode any sensitive data such as patient identifiers in client-specified resource IDs. Those IDs are part of the FHIR resource path recorded in Cloud Audit Logs and Cloud Pub/Sub notifications. Those IDs can also be contained in reference fields within other resources. The import process does not enforce referential integrity, regardless of the disable_referential_integrity setting on the FHIR store. This allows the import of resources with arbitrary interdependencies without considering grouping or ordering, but if the input data contains invalid references or if some resources fail to be imported, the FHIR store might be left in a state that violates referential integrity. The import process does not trigger Pub/Sub notification or BigQuery streaming update, regardless of how those are configured on the FHIR store. If a resource with the specified ID already exists, the most recent version of the resource is overwritten without creating a new historical version, regardless of the disable_resource_versioning setting on the FHIR store. If transient failures occur during the import, it's possible that successfully imported resources will be overwritten more than once. The import operation is idempotent unless the input data contains multiple valid resources with the same ID but different contents. In that case, after the import completes, the store contains exactly one resource with that ID but there is no ordering guarantee on which version of the contents it will have. The operation result counters do not count duplicate IDs as an error and count one success for each resource in the input, which might result in a success count larger than the number of resources in the FHIR store. This often occurs when importing data organized in bundles produced by Patient-everything where each bundle contains its own copy of a resource such as Practitioner that might be referred to by many patients. If some resources fail to import, for example due to parsing errors, successfully imported resources are not rolled back. The location and format of the input data is specified by the parameters in ImportResourcesRequest. Note that if no format is specified, this method assumes the `BUNDLE` format. When using the `BUNDLE` format this method ignores the `Bundle.type` field, except that `history` bundles are rejected, and does not apply any of the bundle processing semantics for batch or transaction bundles. Unlike in ExecuteBundle, transaction bundles are not executed as a single transaction and bundle-internal references are not rewritten. The bundle is treated as a collection of resources to be written as provided in `Bundle.entry.resource`, ignoring `Bundle.entry.request`. As an example, this allows the import of `searchset` bundles produced by a FHIR search or Patient-everything operation. This method returns an Operation that can be used to track the status of the import by calling GetOperation. Immediate fatal errors appear in the error field, errors are also logged to Cloud Logging (see [Viewing error logs in Cloud Logging](https://cloud.google.com/healthcare/docs/how-tos/logging)). Otherwise, when the operation finishes, a detailed response of type ImportResourcesResponse is returned in the response field. The metadata field type for this operation is OperationMetadata.</td>
 </tr>
 <tr>
     <td><a href="#rollback"><CopyableCode code="rollback" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-fhirStoresId"><code>fhirStoresId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-fhirStoresId"><code>fhirStoresId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Rolls back resources from the FHIR store to the specified time. This method returns an Operation that can be used to track the status of the rollback by calling GetOperation. Immediate fatal errors appear in the error field, errors are also logged to Cloud Logging (see [Viewing error logs in Cloud Logging](https://cloud.google.com/healthcare/docs/how-tos/logging)). Otherwise, when the operation finishes, a detailed response of type RollbackFhirResourcesResponse is returned in the response field. The metadata field type for this operation is OperationMetadata.</td>
 </tr>
@@ -348,20 +348,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-datasets_id">
+    <td><CopyableCode code="datasets_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: datasetsId)</td>
+</tr>
 <tr id="parameter-fhirStoresId">
     <td><CopyableCode code="fhirStoresId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-fhir_stores_id">
+    <td><CopyableCode code="fhir_stores_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: fhirStoresId)</td>
 </tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-_since">
     <td><CopyableCode code="_since" /></td>
@@ -373,10 +388,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-fhirStoreId">
-    <td><CopyableCode code="fhirStoreId" /></td>
+<tr id="parameter-fhir_store_id">
+    <td><CopyableCode code="fhir_store_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: fhirStoreId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
@@ -393,25 +408,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 <tr id="parameter-resourceId">
     <td><CopyableCode code="resourceId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -446,10 +461,10 @@ streamConfigs,
 validationConfig,
 version
 FROM google.healthcare.fhir_stores
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND datasetsId = '{{ datasetsId }}' -- required
-AND fhirStoresId = '{{ fhirStoresId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND datasets_id = '{{ datasets_id }}' -- required
+AND fhir_stores_id = '{{ fhir_stores_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -474,12 +489,12 @@ streamConfigs,
 validationConfig,
 version
 FROM google.healthcare.fhir_stores
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND datasetsId = '{{ datasetsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND datasets_id = '{{ datasets_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -515,10 +530,10 @@ data__notificationConfigs,
 data__streamConfigs,
 data__validationConfig,
 data__version,
+locations_id,
+datasets_id,
 projectsId,
-locationsId,
-datasetsId,
-fhirStoreId
+fhir_store_id
 )
 SELECT 
 '{{ bulkExportGcsDestination }}',
@@ -535,10 +550,10 @@ SELECT
 '{{ streamConfigs }}',
 '{{ validationConfig }}',
 '{{ version }}',
+'{{ locations_id }}',
+'{{ datasets_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ datasetsId }}',
-'{{ fhirStoreId }}'
+'{{ fhir_store_id }}'
 RETURNING
 name,
 bulkExportGcsDestination,
@@ -562,14 +577,14 @@ version
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: fhir_stores
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the fhir_stores resource.
+    - name: datasets_id
+      value: "{{ datasets_id }}"
+      description: Required parameter for the fhir_stores resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the fhir_stores resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the fhir_stores resource.
-    - name: datasetsId
-      value: "{{ datasetsId }}"
       description: Required parameter for the fhir_stores resource.
     - name: bulkExportGcsDestination
       description: |
@@ -706,8 +721,8 @@ version
       description: |
         Required. Immutable. The FHIR specification version that this FHIR store supports natively. This field is immutable after store creation. Requests are rejected if they contain FHIR resources of a different version. Version is required for every FHIR store.
       valid_values: ['VERSION_UNSPECIFIED', 'DSTU2', 'STU3', 'R4', 'R5']
-    - name: fhirStoreId
-      value: "{{ fhirStoreId }}"
+    - name: fhir_store_id
+      value: "{{ fhir_store_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -744,11 +759,11 @@ data__streamConfigs = '{{ streamConfigs }}',
 data__validationConfig = '{{ validationConfig }}',
 data__version = '{{ version }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND datasetsId = '{{ datasetsId }}' --required
-AND fhirStoresId = '{{ fhirStoresId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND datasets_id = '{{ datasets_id }}' --required
+AND fhir_stores_id = '{{ fhir_stores_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 bulkExportGcsDestination,
@@ -784,10 +799,10 @@ Bulk deletes the FHIR resources from the given FHIR store. This method returns a
 
 ```sql
 DELETE FROM google.healthcare.fhir_stores
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND datasetsId = '{{ datasetsId }}' --required
-AND fhirStoresId = '{{ fhirStoresId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND datasets_id = '{{ datasets_id }}' --required
+AND fhir_stores_id = '{{ fhir_stores_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -797,10 +812,10 @@ Deletes the specified FHIR store and removes all resources within it.
 
 ```sql
 DELETE FROM google.healthcare.fhir_stores
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND datasetsId = '{{ datasetsId }}' --required
-AND fhirStoresId = '{{ fhirStoresId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND datasets_id = '{{ datasets_id }}' --required
+AND fhir_stores_id = '{{ fhir_stores_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -808,6 +823,8 @@ AND fhirStoresId = '{{ fhirStoresId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="apply_admin_consents"
@@ -828,10 +845,10 @@ Applies the admin Consent resources for the FHIR store and reindexes the underly
 
 ```sql
 EXEC google.healthcare.fhir_stores.apply_admin_consents 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @datasetsId='{{ datasetsId }}' --required, 
-@fhirStoresId='{{ fhirStoresId }}' --required 
+@fhirStoresId='{{ fhirStoresId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "newConsentsList": "{{ newConsentsList }}", 
@@ -846,10 +863,10 @@ Apply the Consent resources for the FHIR store and reindex the underlying resour
 
 ```sql
 EXEC google.healthcare.fhir_stores.apply_consents 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @datasetsId='{{ datasetsId }}' --required, 
-@fhirStoresId='{{ fhirStoresId }}' --required 
+@fhirStoresId='{{ fhirStoresId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "patientScope": "{{ patientScope }}", 
@@ -865,11 +882,11 @@ Bulk exports a Group resource and resources in the member field, including relat
 
 ```sql
 EXEC google.healthcare.fhir_stores.bulk-export-group 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @datasetsId='{{ datasetsId }}' --required, 
 @fhirStoresId='{{ fhirStoresId }}' --required, 
 @GroupId='{{ GroupId }}' --required, 
+@projectsId='{{ projectsId }}' --required, 
 @_since='{{ _since }}', 
 @_type='{{ _type }}', 
 @organizeOutputBy='{{ organizeOutputBy }}', 
@@ -883,10 +900,10 @@ De-identifies data from the source store and writes it to the destination store.
 
 ```sql
 EXEC google.healthcare.fhir_stores.deidentify 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @datasetsId='{{ datasetsId }}' --required, 
-@fhirStoresId='{{ fhirStoresId }}' --required 
+@fhirStoresId='{{ fhirStoresId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "config": "{{ config }}", 
@@ -904,10 +921,10 @@ Explains all the permitted/denied actor, purpose and environment for a given res
 
 ```sql
 EXEC google.healthcare.fhir_stores.explain_data_access 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @datasetsId='{{ datasetsId }}' --required, 
 @fhirStoresId='{{ fhirStoresId }}' --required, 
+@projectsId='{{ projectsId }}' --required, 
 @resourceId='{{ resourceId }}'
 ;
 ```
@@ -918,10 +935,10 @@ Export resources from the FHIR store to the specified destination. This method r
 
 ```sql
 EXEC google.healthcare.fhir_stores.export 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @datasetsId='{{ datasetsId }}' --required, 
-@fhirStoresId='{{ fhirStoresId }}' --required 
+@fhirStoresId='{{ fhirStoresId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "_since": "{{ _since }}", 
@@ -938,10 +955,10 @@ Imports resources to the FHIR store by loading data from the specified sources. 
 
 ```sql
 EXEC google.healthcare.fhir_stores.import 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @datasetsId='{{ datasetsId }}' --required, 
-@fhirStoresId='{{ fhirStoresId }}' --required 
+@fhirStoresId='{{ fhirStoresId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "contentStructure": "{{ contentStructure }}", 
@@ -956,10 +973,10 @@ Rolls back resources from the FHIR store to the specified time. This method retu
 
 ```sql
 EXEC google.healthcare.fhir_stores.rollback 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @datasetsId='{{ datasetsId }}' --required, 
-@fhirStoresId='{{ fhirStoresId }}' --required 
+@fhirStoresId='{{ fhirStoresId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "changeType": "{{ changeType }}", 

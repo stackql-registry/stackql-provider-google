@@ -53,7 +53,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#add_version"><CopyableCode code="add_version" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-secretsId"><code>secretsId</code></a></td>
+    <td><a href="#parameter-secrets_id"><code>secrets_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates a new SecretVersion containing secret data and attaches it to an existing Secret.</td>
 </tr>
@@ -76,12 +76,12 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-secretsId">
-    <td><CopyableCode code="secretsId" /></td>
+<tr id="parameter-secrets_id">
+    <td><CopyableCode code="secrets_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: secretsId)</td>
 </tr>
 </tbody>
 </table>
@@ -102,13 +102,13 @@ Creates a new SecretVersion containing secret data and attaches it to an existin
 ```sql
 INSERT INTO google.secretmanager.secrets_version (
 data__payload,
-projectsId,
-secretsId
+secrets_id,
+projectsId
 )
 SELECT 
 '{{ payload }}',
-'{{ projectsId }}',
-'{{ secretsId }}'
+'{{ secrets_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 clientSpecifiedPayloadChecksum,
@@ -127,11 +127,11 @@ state
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: secrets_version
   props:
+    - name: secrets_id
+      value: "{{ secrets_id }}"
+      description: Required parameter for the secrets_version resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the secrets_version resource.
-    - name: secretsId
-      value: "{{ secretsId }}"
       description: Required parameter for the secrets_version resource.
     - name: payload
       description: |

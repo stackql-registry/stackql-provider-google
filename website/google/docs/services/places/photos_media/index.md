@@ -82,8 +82,8 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_media"><CopyableCode code="get_media" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-placesId"><code>placesId</code></a>, <a href="#parameter-photosId"><code>photosId</code></a></td>
-    <td><a href="#parameter-maxHeightPx"><code>maxHeightPx</code></a>, <a href="#parameter-maxWidthPx"><code>maxWidthPx</code></a>, <a href="#parameter-skipHttpRedirect"><code>skipHttpRedirect</code></a></td>
+    <td><a href="#parameter-places_id"><code>places_id</code></a>, <a href="#parameter-photos_id"><code>photos_id</code></a></td>
+    <td><a href="#parameter-max_height_px"><code>max_height_px</code></a>, <a href="#parameter-max_width_px"><code>max_width_px</code></a>, <a href="#parameter-skip_http_redirect"><code>skip_http_redirect</code></a></td>
     <td>Get a photo media with a photo reference string.</td>
 </tr>
 </tbody>
@@ -102,30 +102,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-photosId">
-    <td><CopyableCode code="photosId" /></td>
+<tr id="parameter-photos_id">
+    <td><CopyableCode code="photos_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: photosId)</td>
 </tr>
-<tr id="parameter-placesId">
-    <td><CopyableCode code="placesId" /></td>
+<tr id="parameter-places_id">
+    <td><CopyableCode code="places_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: placesId)</td>
 </tr>
-<tr id="parameter-maxHeightPx">
-    <td><CopyableCode code="maxHeightPx" /></td>
+<tr id="parameter-max_height_px">
+    <td><CopyableCode code="max_height_px" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: maxHeightPx)</td>
 </tr>
-<tr id="parameter-maxWidthPx">
-    <td><CopyableCode code="maxWidthPx" /></td>
+<tr id="parameter-max_width_px">
+    <td><CopyableCode code="max_width_px" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: maxWidthPx)</td>
 </tr>
-<tr id="parameter-skipHttpRedirect">
-    <td><CopyableCode code="skipHttpRedirect" /></td>
+<tr id="parameter-skip_http_redirect">
+    <td><CopyableCode code="skip_http_redirect" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: skipHttpRedirect)</td>
 </tr>
 </tbody>
 </table>
@@ -147,11 +147,11 @@ SELECT
 name,
 photoUri
 FROM google.places.photos_media
-WHERE placesId = '{{ placesId }}' -- required
-AND photosId = '{{ photosId }}' -- required
-AND maxHeightPx = '{{ maxHeightPx }}'
-AND maxWidthPx = '{{ maxWidthPx }}'
-AND skipHttpRedirect = '{{ skipHttpRedirect }}'
+WHERE places_id = '{{ places_id }}' -- required
+AND photos_id = '{{ photos_id }}' -- required
+AND max_height_px = '{{ max_height_px }}'
+AND max_width_px = '{{ max_width_px }}'
+AND skip_http_redirect = '{{ skip_http_redirect }}'
 ;
 ```
 </TabItem>

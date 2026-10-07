@@ -167,35 +167,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_security_feedback_get"><CopyableCode code="organizations_security_feedback_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-securityFeedbackId"><code>securityFeedbackId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-security_feedback_id"><code>security_feedback_id</code></a></td>
     <td></td>
     <td>Gets a specific customer feedback report.</td>
 </tr>
 <tr>
     <td><a href="#organizations_security_feedback_list"><CopyableCode code="organizations_security_feedback_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all feedback reports which have already been submitted.</td>
 </tr>
 <tr>
     <td><a href="#organizations_security_feedback_create"><CopyableCode code="organizations_security_feedback_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
-    <td><a href="#parameter-securityFeedbackId"><code>securityFeedbackId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
+    <td><a href="#parameter-security_feedback_id"><code>security_feedback_id</code></a></td>
     <td>Creates a new report containing customer feedback.</td>
 </tr>
 <tr>
     <td><a href="#organizations_security_feedback_patch"><CopyableCode code="organizations_security_feedback_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-securityFeedbackId"><code>securityFeedbackId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-security_feedback_id"><code>security_feedback_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a specific feedback report.</td>
 </tr>
 <tr>
     <td><a href="#organizations_security_feedback_delete"><CopyableCode code="organizations_security_feedback_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-securityFeedbackId"><code>securityFeedbackId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-security_feedback_id"><code>security_feedback_id</code></a></td>
     <td></td>
     <td>Deletes a specific feedback report. Used for "undo" of a feedback submission.</td>
 </tr>
@@ -215,35 +215,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
-<tr id="parameter-securityFeedbackId">
-    <td><CopyableCode code="securityFeedbackId" /></td>
+<tr id="parameter-security_feedback_id">
+    <td><CopyableCode code="security_feedback_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: securityFeedbackId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-securityFeedbackId">
-    <td><CopyableCode code="securityFeedbackId" /></td>
+<tr id="parameter-security_feedback_id">
+    <td><CopyableCode code="security_feedback_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: securityFeedbackId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -272,8 +272,8 @@ feedbackType,
 reason,
 updateTime
 FROM google.apigee.security_feedback
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND securityFeedbackId = '{{ securityFeedbackId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND security_feedback_id = '{{ security_feedback_id }}' -- required
 ;
 ```
 </TabItem>
@@ -292,9 +292,9 @@ feedbackType,
 reason,
 updateTime
 FROM google.apigee.security_feedback
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -321,8 +321,8 @@ data__displayName,
 data__feedbackContexts,
 data__feedbackType,
 data__reason,
-organizationsId,
-securityFeedbackId
+organizations_id,
+security_feedback_id
 )
 SELECT 
 '{{ comment }}',
@@ -330,8 +330,8 @@ SELECT
 '{{ feedbackContexts }}',
 '{{ feedbackType }}',
 '{{ reason }}',
-'{{ organizationsId }}',
-'{{ securityFeedbackId }}'
+'{{ organizations_id }}',
+'{{ security_feedback_id }}'
 RETURNING
 name,
 comment,
@@ -349,8 +349,8 @@ updateTime
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: security_feedback
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the security_feedback resource.
     - name: comment
       value: "{{ comment }}"
@@ -376,8 +376,8 @@ updateTime
       description: |
         Optional. The reason for the feedback.
       valid_values: ['REASON_UNSPECIFIED', 'INTERNAL_SYSTEM', 'NON_RISK_CLIENT', 'NAT', 'PENETRATION_TEST', 'OTHER']
-    - name: securityFeedbackId
-      value: "{{ securityFeedbackId }}"
+    - name: security_feedback_id
+      value: "{{ security_feedback_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -405,9 +405,9 @@ data__feedbackContexts = '{{ feedbackContexts }}',
 data__feedbackType = '{{ feedbackType }}',
 data__reason = '{{ reason }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND securityFeedbackId = '{{ securityFeedbackId }}' --required
-AND updateMask = '{{ updateMask}}'
+organizations_id = '{{ organizations_id }}' --required
+AND security_feedback_id = '{{ security_feedback_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 comment,
@@ -436,8 +436,8 @@ Deletes a specific feedback report. Used for "undo" of a feedback submission.
 
 ```sql
 DELETE FROM google.apigee.security_feedback
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND securityFeedbackId = '{{ securityFeedbackId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND security_feedback_id = '{{ security_feedback_id }}' --required
 ;
 ```
 </TabItem>

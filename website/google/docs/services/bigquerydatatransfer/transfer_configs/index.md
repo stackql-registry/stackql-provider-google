@@ -557,21 +557,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_transfer_configs_get"><CopyableCode code="projects_locations_transfer_configs_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-transferConfigsId"><code>transferConfigsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-transfer_configs_id"><code>transfer_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Returns information about a data transfer config.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_transfer_configs_list"><CopyableCode code="projects_locations_transfer_configs_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-dataSourceIds"><code>dataSourceIds</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-data_source_ids"><code>data_source_ids</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Returns information about all transfer configs owned by a project in the specified location.</td>
 </tr>
 <tr>
     <td><a href="#projects_transfer_configs_get"><CopyableCode code="projects_transfer_configs_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-transferConfigsId"><code>transferConfigsId</code></a></td>
+    <td><a href="#parameter-transfer_configs_id"><code>transfer_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Returns information about a data transfer config.</td>
 </tr>
@@ -579,76 +579,76 @@ The following methods are available for this resource:
     <td><a href="#projects_transfer_configs_list"><CopyableCode code="projects_transfer_configs_list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td><a href="#parameter-dataSourceIds"><code>dataSourceIds</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-data_source_ids"><code>data_source_ids</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Returns information about all transfer configs owned by a project in the specified location.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_transfer_configs_create"><CopyableCode code="projects_locations_transfer_configs_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-authorizationCode"><code>authorizationCode</code></a>, <a href="#parameter-serviceAccountName"><code>serviceAccountName</code></a>, <a href="#parameter-versionInfo"><code>versionInfo</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-authorization_code"><code>authorization_code</code></a>, <a href="#parameter-service_account_name"><code>service_account_name</code></a>, <a href="#parameter-version_info"><code>version_info</code></a></td>
     <td>Creates a new data transfer configuration.</td>
 </tr>
 <tr>
     <td><a href="#projects_transfer_configs_create"><CopyableCode code="projects_transfer_configs_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td><a href="#parameter-authorizationCode"><code>authorizationCode</code></a>, <a href="#parameter-serviceAccountName"><code>serviceAccountName</code></a>, <a href="#parameter-versionInfo"><code>versionInfo</code></a></td>
+    <td><a href="#parameter-authorization_code"><code>authorization_code</code></a>, <a href="#parameter-service_account_name"><code>service_account_name</code></a>, <a href="#parameter-version_info"><code>version_info</code></a></td>
     <td>Creates a new data transfer configuration.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_transfer_configs_patch"><CopyableCode code="projects_locations_transfer_configs_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-transferConfigsId"><code>transferConfigsId</code></a></td>
-    <td><a href="#parameter-authorizationCode"><code>authorizationCode</code></a>, <a href="#parameter-serviceAccountName"><code>serviceAccountName</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a>, <a href="#parameter-versionInfo"><code>versionInfo</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-transfer_configs_id"><code>transfer_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-authorization_code"><code>authorization_code</code></a>, <a href="#parameter-service_account_name"><code>service_account_name</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a>, <a href="#parameter-version_info"><code>version_info</code></a></td>
     <td>Updates a data transfer configuration. All fields must be set, even if they are not updated.</td>
 </tr>
 <tr>
     <td><a href="#projects_transfer_configs_patch"><CopyableCode code="projects_transfer_configs_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-transferConfigsId"><code>transferConfigsId</code></a></td>
-    <td><a href="#parameter-authorizationCode"><code>authorizationCode</code></a>, <a href="#parameter-serviceAccountName"><code>serviceAccountName</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a>, <a href="#parameter-versionInfo"><code>versionInfo</code></a></td>
+    <td><a href="#parameter-transfer_configs_id"><code>transfer_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-authorization_code"><code>authorization_code</code></a>, <a href="#parameter-service_account_name"><code>service_account_name</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a>, <a href="#parameter-version_info"><code>version_info</code></a></td>
     <td>Updates a data transfer configuration. All fields must be set, even if they are not updated.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_transfer_configs_delete"><CopyableCode code="projects_locations_transfer_configs_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-transferConfigsId"><code>transferConfigsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-transfer_configs_id"><code>transfer_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a data transfer configuration, including any associated transfer runs and logs.</td>
 </tr>
 <tr>
     <td><a href="#projects_transfer_configs_delete"><CopyableCode code="projects_transfer_configs_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-transferConfigsId"><code>transferConfigsId</code></a></td>
+    <td><a href="#parameter-transfer_configs_id"><code>transfer_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a data transfer configuration, including any associated transfer runs and logs.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_transfer_configs_schedule_runs"><CopyableCode code="projects_locations_transfer_configs_schedule_runs" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-transferConfigsId"><code>transferConfigsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-transferConfigsId"><code>transferConfigsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates transfer runs for a time range [start_time, end_time]. For each date - or whatever granularity the data source supports - in the range, one transfer run is created. Note that runs are created per UTC time in the time range. DEPRECATED: use StartManualTransferRuns instead.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_transfer_configs_start_manual_runs"><CopyableCode code="projects_locations_transfer_configs_start_manual_runs" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-transferConfigsId"><code>transferConfigsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-transferConfigsId"><code>transferConfigsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Manually initiates transfer runs. You can schedule these runs in two ways: 1. For a specific point in time using the 'requested_run_time' parameter. 2. For a period between 'start_time' (inclusive) and 'end_time' (exclusive). If scheduling a single run, it is set to execute immediately (schedule_time equals the current time). When scheduling multiple runs within a time range, the first run starts now, and subsequent runs are delayed by 15 seconds each.</td>
 </tr>
 <tr>
     <td><a href="#projects_transfer_configs_schedule_runs"><CopyableCode code="projects_transfer_configs_schedule_runs" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-transferConfigsId"><code>transferConfigsId</code></a></td>
+    <td><a href="#parameter-transferConfigsId"><code>transferConfigsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates transfer runs for a time range [start_time, end_time]. For each date - or whatever granularity the data source supports - in the range, one transfer run is created. Note that runs are created per UTC time in the time range. DEPRECATED: use StartManualTransferRuns instead.</td>
 </tr>
 <tr>
     <td><a href="#projects_transfer_configs_start_manual_runs"><CopyableCode code="projects_transfer_configs_start_manual_runs" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-transferConfigsId"><code>transferConfigsId</code></a></td>
+    <td><a href="#parameter-transferConfigsId"><code>transferConfigsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Manually initiates transfer runs. You can schedule these runs in two ways: 1. For a specific point in time using the 'requested_run_time' parameter. 2. For a period between 'start_time' (inclusive) and 'end_time' (exclusive). If scheduling a single run, it is set to execute immediately (schedule_time equals the current time). When scheduling multiple runs within a time range, the first run starts now, and subsequent runs are delayed by 15 seconds each.</td>
 </tr>
@@ -673,50 +673,60 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-transferConfigsId">
     <td><CopyableCode code="transferConfigsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-authorizationCode">
-    <td><CopyableCode code="authorizationCode" /></td>
+<tr id="parameter-transfer_configs_id">
+    <td><CopyableCode code="transfer_configs_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: transferConfigsId)</td>
 </tr>
-<tr id="parameter-dataSourceIds">
-    <td><CopyableCode code="dataSourceIds" /></td>
+<tr id="parameter-authorization_code">
+    <td><CopyableCode code="authorization_code" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: authorizationCode)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-data_source_ids">
+    <td><CopyableCode code="data_source_ids" /></td>
+    <td><code>string</code></td>
+    <td> (wire: dataSourceIds)</td>
+</tr>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-serviceAccountName">
-    <td><CopyableCode code="serviceAccountName" /></td>
+<tr id="parameter-service_account_name">
+    <td><CopyableCode code="service_account_name" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: serviceAccountName)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
-<tr id="parameter-versionInfo">
-    <td><CopyableCode code="versionInfo" /></td>
+<tr id="parameter-version_info">
+    <td><CopyableCode code="version_info" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: versionInfo)</td>
 </tr>
 </tbody>
 </table>
@@ -761,9 +771,9 @@ state,
 updateTime,
 userId
 FROM google.bigquerydatatransfer.transfer_configs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND transferConfigsId = '{{ transferConfigsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND transfer_configs_id = '{{ transfer_configs_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -796,11 +806,11 @@ state,
 updateTime,
 userId
 FROM google.bigquerydatatransfer.transfer_configs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND dataSourceIds = '{{ dataSourceIds }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND data_source_ids = '{{ data_source_ids }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -833,8 +843,8 @@ state,
 updateTime,
 userId
 FROM google.bigquerydatatransfer.transfer_configs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND transferConfigsId = '{{ transferConfigsId }}' -- required
+WHERE transfer_configs_id = '{{ transfer_configs_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -868,9 +878,9 @@ updateTime,
 userId
 FROM google.bigquerydatatransfer.transfer_configs
 WHERE projectsId = '{{ projectsId }}' -- required
-AND dataSourceIds = '{{ dataSourceIds }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND data_source_ids = '{{ data_source_ids }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -909,11 +919,11 @@ data__schedule,
 data__scheduleOptions,
 data__scheduleOptionsV2,
 data__userId,
+locations_id,
 projectsId,
-locationsId,
-authorizationCode,
-serviceAccountName,
-versionInfo
+authorization_code,
+service_account_name,
+version_info
 )
 SELECT 
 {{ dataRefreshWindowDays }},
@@ -932,11 +942,11 @@ SELECT
 '{{ scheduleOptions }}',
 '{{ scheduleOptionsV2 }}',
 '{{ userId }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ authorizationCode }}',
-'{{ serviceAccountName }}',
-'{{ versionInfo }}'
+'{{ authorization_code }}',
+'{{ service_account_name }}',
+'{{ version_info }}'
 RETURNING
 name,
 dataRefreshWindowDays,
@@ -986,9 +996,9 @@ data__scheduleOptions,
 data__scheduleOptionsV2,
 data__userId,
 projectsId,
-authorizationCode,
-serviceAccountName,
-versionInfo
+authorization_code,
+service_account_name,
+version_info
 )
 SELECT 
 {{ dataRefreshWindowDays }},
@@ -1008,9 +1018,9 @@ SELECT
 '{{ scheduleOptionsV2 }}',
 '{{ userId }}',
 '{{ projectsId }}',
-'{{ authorizationCode }}',
-'{{ serviceAccountName }}',
-'{{ versionInfo }}'
+'{{ authorization_code }}',
+'{{ service_account_name }}',
+'{{ version_info }}'
 RETURNING
 name,
 dataRefreshWindowDays,
@@ -1042,11 +1052,11 @@ userId
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: transfer_configs
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the transfer_configs resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the transfer_configs resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the transfer_configs resource.
     - name: dataRefreshWindowDays
       value: {{ dataRefreshWindowDays }}
@@ -1127,12 +1137,12 @@ userId
       value: "{{ userId }}"
       description: |
         Deprecated. Unique ID of the user on whose behalf transfer is done.
-    - name: authorizationCode
-      value: "{{ authorizationCode }}"
-    - name: serviceAccountName
-      value: "{{ serviceAccountName }}"
-    - name: versionInfo
-      value: "{{ versionInfo }}"
+    - name: authorization_code
+      value: "{{ authorization_code }}"
+    - name: service_account_name
+      value: "{{ service_account_name }}"
+    - name: version_info
+      value: "{{ version_info }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -1172,13 +1182,13 @@ data__scheduleOptions = '{{ scheduleOptions }}',
 data__scheduleOptionsV2 = '{{ scheduleOptionsV2 }}',
 data__userId = '{{ userId }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND transferConfigsId = '{{ transferConfigsId }}' --required
-AND authorizationCode = '{{ authorizationCode}}'
-AND serviceAccountName = '{{ serviceAccountName}}'
-AND updateMask = '{{ updateMask}}'
-AND versionInfo = '{{ versionInfo}}'
+locations_id = '{{ locations_id }}' --required
+AND transfer_configs_id = '{{ transfer_configs_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND authorization_code = '{{ authorization_code}}'
+AND service_account_name = '{{ service_account_name}}'
+AND update_mask = '{{ update_mask}}'
+AND version_info = '{{ version_info}}'
 RETURNING
 name,
 dataRefreshWindowDays,
@@ -1228,12 +1238,12 @@ data__scheduleOptions = '{{ scheduleOptions }}',
 data__scheduleOptionsV2 = '{{ scheduleOptionsV2 }}',
 data__userId = '{{ userId }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND transferConfigsId = '{{ transferConfigsId }}' --required
-AND authorizationCode = '{{ authorizationCode}}'
-AND serviceAccountName = '{{ serviceAccountName}}'
-AND updateMask = '{{ updateMask}}'
-AND versionInfo = '{{ versionInfo}}'
+transfer_configs_id = '{{ transfer_configs_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND authorization_code = '{{ authorization_code}}'
+AND service_account_name = '{{ service_account_name}}'
+AND update_mask = '{{ update_mask}}'
+AND version_info = '{{ version_info}}'
 RETURNING
 name,
 dataRefreshWindowDays,
@@ -1277,9 +1287,9 @@ Deletes a data transfer configuration, including any associated transfer runs an
 
 ```sql
 DELETE FROM google.bigquerydatatransfer.transfer_configs
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND transferConfigsId = '{{ transferConfigsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND transfer_configs_id = '{{ transfer_configs_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -1289,8 +1299,8 @@ Deletes a data transfer configuration, including any associated transfer runs an
 
 ```sql
 DELETE FROM google.bigquerydatatransfer.transfer_configs
-WHERE projectsId = '{{ projectsId }}' --required
-AND transferConfigsId = '{{ transferConfigsId }}' --required
+WHERE transfer_configs_id = '{{ transfer_configs_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -1298,6 +1308,8 @@ AND transferConfigsId = '{{ transferConfigsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_locations_transfer_configs_schedule_runs"
@@ -1314,9 +1326,9 @@ Creates transfer runs for a time range [start_time, end_time]. For each date - o
 
 ```sql
 EXEC google.bigquerydatatransfer.transfer_configs.projects_locations_transfer_configs_schedule_runs 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@transferConfigsId='{{ transferConfigsId }}' --required 
+@transferConfigsId='{{ transferConfigsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "endTime": "{{ endTime }}", 
@@ -1331,9 +1343,9 @@ Manually initiates transfer runs. You can schedule these runs in two ways: 1. Fo
 
 ```sql
 EXEC google.bigquerydatatransfer.transfer_configs.projects_locations_transfer_configs_start_manual_runs 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@transferConfigsId='{{ transferConfigsId }}' --required 
+@transferConfigsId='{{ transferConfigsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "requestedRunTime": "{{ requestedRunTime }}", 
@@ -1348,8 +1360,8 @@ Creates transfer runs for a time range [start_time, end_time]. For each date - o
 
 ```sql
 EXEC google.bigquerydatatransfer.transfer_configs.projects_transfer_configs_schedule_runs 
-@projectsId='{{ projectsId }}' --required, 
-@transferConfigsId='{{ transferConfigsId }}' --required 
+@transferConfigsId='{{ transferConfigsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "endTime": "{{ endTime }}", 
@@ -1364,8 +1376,8 @@ Manually initiates transfer runs. You can schedule these runs in two ways: 1. Fo
 
 ```sql
 EXEC google.bigquerydatatransfer.transfer_configs.projects_transfer_configs_start_manual_runs 
-@projectsId='{{ projectsId }}' --required, 
-@transferConfigsId='{{ transferConfigsId }}' --required 
+@transferConfigsId='{{ transferConfigsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "requestedRunTime": "{{ requestedRunTime }}", 

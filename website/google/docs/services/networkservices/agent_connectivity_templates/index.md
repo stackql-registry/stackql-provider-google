@@ -197,35 +197,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentConnectivityTemplatesId"><code>agentConnectivityTemplatesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-agent_connectivity_templates_id"><code>agent_connectivity_templates_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets details of a single AgentConnectivityTemplate.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a></td>
     <td>Lists AgentConnectivityTemplates in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-agentConnectivityTemplateId"><code>agentConnectivityTemplateId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-agent_connectivity_template_id"><code>agent_connectivity_template_id</code></a></td>
     <td>Creates a new AgentConnectivityTemplate in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentConnectivityTemplatesId"><code>agentConnectivityTemplatesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-agent_connectivity_templates_id"><code>agent_connectivity_templates_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the parameters of a single AgentConnectivityTemplate.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentConnectivityTemplatesId"><code>agentConnectivityTemplatesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-agent_connectivity_templates_id"><code>agent_connectivity_templates_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-etag"><code>etag</code></a></td>
     <td>Deletes a single AgentConnectivityTemplate.</td>
 </tr>
@@ -245,50 +245,50 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-agentConnectivityTemplatesId">
-    <td><CopyableCode code="agentConnectivityTemplatesId" /></td>
+<tr id="parameter-agent_connectivity_templates_id">
+    <td><CopyableCode code="agent_connectivity_templates_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: agentConnectivityTemplatesId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-agentConnectivityTemplateId">
-    <td><CopyableCode code="agentConnectivityTemplateId" /></td>
+<tr id="parameter-agent_connectivity_template_id">
+    <td><CopyableCode code="agent_connectivity_template_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: agentConnectivityTemplateId)</td>
 </tr>
 <tr id="parameter-etag">
     <td><CopyableCode code="etag" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-returnPartialSuccess">
-    <td><CopyableCode code="returnPartialSuccess" /></td>
+<tr id="parameter-return_partial_success">
+    <td><CopyableCode code="return_partial_success" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: returnPartialSuccess)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -320,9 +320,9 @@ etag,
 labels,
 updateTime
 FROM google.networkservices.agent_connectivity_templates
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND agentConnectivityTemplatesId = '{{ agentConnectivityTemplatesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND agent_connectivity_templates_id = '{{ agent_connectivity_templates_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -344,11 +344,11 @@ etag,
 labels,
 updateTime
 FROM google.networkservices.agent_connectivity_templates
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND return_partial_success = '{{ return_partial_success }}'
 ;
 ```
 </TabItem>
@@ -379,9 +379,9 @@ data__egressNetworkConfig,
 data__etag,
 data__labels,
 data__name,
+locations_id,
 projectsId,
-locationsId,
-agentConnectivityTemplateId
+agent_connectivity_template_id
 )
 SELECT 
 '{{ accessPath }}',
@@ -393,9 +393,9 @@ SELECT
 '{{ etag }}',
 '{{ labels }}',
 '{{ name }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ agentConnectivityTemplateId }}'
+'{{ agent_connectivity_template_id }}'
 RETURNING
 name,
 done,
@@ -410,11 +410,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: agent_connectivity_templates
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the agent_connectivity_templates resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the agent_connectivity_templates resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the agent_connectivity_templates resource.
     - name: accessPath
       value: "{{ accessPath }}"
@@ -462,8 +462,8 @@ response
       value: "{{ name }}"
       description: |
         Identifier. Name of the AgentConnectivityTemplate resource. It matches pattern \`projects/*/locations/*/agentConnectivityTemplates/\`.
-    - name: agentConnectivityTemplateId
-      value: "{{ agentConnectivityTemplateId }}"
+    - name: agent_connectivity_template_id
+      value: "{{ agent_connectivity_template_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -495,10 +495,10 @@ data__etag = '{{ etag }}',
 data__labels = '{{ labels }}',
 data__name = '{{ name }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND agentConnectivityTemplatesId = '{{ agentConnectivityTemplatesId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND agent_connectivity_templates_id = '{{ agent_connectivity_templates_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -524,9 +524,9 @@ Deletes a single AgentConnectivityTemplate.
 
 ```sql
 DELETE FROM google.networkservices.agent_connectivity_templates
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND agentConnectivityTemplatesId = '{{ agentConnectivityTemplatesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND agent_connectivity_templates_id = '{{ agent_connectivity_templates_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 AND etag = '{{ etag }}'
 ;
 ```

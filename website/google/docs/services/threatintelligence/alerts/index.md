@@ -247,7 +247,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-alertsId"><code>alertsId</code></a></td>
+    <td><a href="#parameter-alerts_id"><code>alerts_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Get an alert by name.</td>
 </tr>
@@ -255,20 +255,20 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Get a list of alerts that meet the filter criteria.</td>
 </tr>
 <tr>
     <td><a href="#benign"><CopyableCode code="benign" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-alertsId"><code>alertsId</code></a></td>
+    <td><a href="#parameter-alertsId"><code>alertsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Marks an alert as benign - BENIGN.</td>
 </tr>
 <tr>
     <td><a href="#duplicate"><CopyableCode code="duplicate" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-alertsId"><code>alertsId</code></a></td>
+    <td><a href="#parameter-alertsId"><code>alertsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Marks an alert as a duplicate of another alert. - DUPLICATE.</td>
 </tr>
@@ -282,49 +282,49 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#escalate"><CopyableCode code="escalate" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-alertsId"><code>alertsId</code></a></td>
+    <td><a href="#parameter-alertsId"><code>alertsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Marks an alert as escalated - ESCALATED.</td>
 </tr>
 <tr>
     <td><a href="#false_positive"><CopyableCode code="false_positive" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-alertsId"><code>alertsId</code></a></td>
+    <td><a href="#parameter-alertsId"><code>alertsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Marks an alert as a false positive - FALSE_POSITIVE.</td>
 </tr>
 <tr>
     <td><a href="#not_actionable"><CopyableCode code="not_actionable" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-alertsId"><code>alertsId</code></a></td>
+    <td><a href="#parameter-alertsId"><code>alertsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Marks an alert as not actionable - NOT_ACTIONABLE.</td>
 </tr>
 <tr>
     <td><a href="#read"><CopyableCode code="read" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-alertsId"><code>alertsId</code></a></td>
+    <td><a href="#parameter-alertsId"><code>alertsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Marks an alert as read - READ.</td>
 </tr>
 <tr>
     <td><a href="#resolve"><CopyableCode code="resolve" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-alertsId"><code>alertsId</code></a></td>
+    <td><a href="#parameter-alertsId"><code>alertsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Marks an alert to closed state - RESOLVED.</td>
 </tr>
 <tr>
     <td><a href="#track_externally"><CopyableCode code="track_externally" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-alertsId"><code>alertsId</code></a></td>
+    <td><a href="#parameter-alertsId"><code>alertsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Marks an alert as tracked externally - TRACKED_EXTERNALLY.</td>
 </tr>
 <tr>
     <td><a href="#triage"><CopyableCode code="triage" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-alertsId"><code>alertsId</code></a></td>
+    <td><a href="#parameter-alertsId"><code>alertsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Marks an alert as triaged - TRIAGED.</td>
 </tr>
@@ -349,30 +349,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-alerts_id">
+    <td><CopyableCode code="alerts_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: alertsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -409,8 +414,8 @@ relevanceAnalysis,
 severityAnalysis,
 state
 FROM google.threatintelligence.alerts
-WHERE projectsId = '{{ projectsId }}' -- required
-AND alertsId = '{{ alertsId }}' -- required
+WHERE alerts_id = '{{ alerts_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -439,9 +444,9 @@ state
 FROM google.threatintelligence.alerts
 WHERE projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -449,6 +454,8 @@ AND pageToken = '{{ pageToken }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="benign"
@@ -471,8 +478,8 @@ Marks an alert as benign - BENIGN.
 
 ```sql
 EXEC google.threatintelligence.alerts.benign 
-@projectsId='{{ projectsId }}' --required, 
-@alertsId='{{ alertsId }}' --required
+@alertsId='{{ alertsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -482,8 +489,8 @@ Marks an alert as a duplicate of another alert. - DUPLICATE.
 
 ```sql
 EXEC google.threatintelligence.alerts.duplicate 
-@projectsId='{{ projectsId }}' --required, 
-@alertsId='{{ alertsId }}' --required 
+@alertsId='{{ alertsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "duplicateOf": "{{ duplicateOf }}"
@@ -508,8 +515,8 @@ Marks an alert as escalated - ESCALATED.
 
 ```sql
 EXEC google.threatintelligence.alerts.escalate 
-@projectsId='{{ projectsId }}' --required, 
-@alertsId='{{ alertsId }}' --required
+@alertsId='{{ alertsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -519,8 +526,8 @@ Marks an alert as a false positive - FALSE_POSITIVE.
 
 ```sql
 EXEC google.threatintelligence.alerts.false_positive 
-@projectsId='{{ projectsId }}' --required, 
-@alertsId='{{ alertsId }}' --required
+@alertsId='{{ alertsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -530,8 +537,8 @@ Marks an alert as not actionable - NOT_ACTIONABLE.
 
 ```sql
 EXEC google.threatintelligence.alerts.not_actionable 
-@projectsId='{{ projectsId }}' --required, 
-@alertsId='{{ alertsId }}' --required
+@alertsId='{{ alertsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -541,8 +548,8 @@ Marks an alert as read - READ.
 
 ```sql
 EXEC google.threatintelligence.alerts.read 
-@projectsId='{{ projectsId }}' --required, 
-@alertsId='{{ alertsId }}' --required
+@alertsId='{{ alertsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -552,8 +559,8 @@ Marks an alert to closed state - RESOLVED.
 
 ```sql
 EXEC google.threatintelligence.alerts.resolve 
-@projectsId='{{ projectsId }}' --required, 
-@alertsId='{{ alertsId }}' --required
+@alertsId='{{ alertsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -563,8 +570,8 @@ Marks an alert as tracked externally - TRACKED_EXTERNALLY.
 
 ```sql
 EXEC google.threatintelligence.alerts.track_externally 
-@projectsId='{{ projectsId }}' --required, 
-@alertsId='{{ alertsId }}' --required
+@alertsId='{{ alertsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -574,8 +581,8 @@ Marks an alert as triaged - TRIAGED.
 
 ```sql
 EXEC google.threatintelligence.alerts.triage 
-@projectsId='{{ projectsId }}' --required, 
-@alertsId='{{ alertsId }}' --required
+@alertsId='{{ alertsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>

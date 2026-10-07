@@ -193,7 +193,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="type" /></td>
     <td><code>string</code></td>
-    <td>The type of the entry. For details, see [`EntryType`](https://cloud.google.com/data-catalog/docs/reference/rest/v1/projects.locations.entryGroups.entries#entrytype). (ENTRY_TYPE_UNSPECIFIED, TABLE, MODEL, DATA_STREAM, FILESET, CLUSTER, DATABASE, DATA_SOURCE_CONNECTION, ROUTINE, LAKE, ZONE, SERVICE, DATABASE_SCHEMA, DASHBOARD, EXPLORE, LOOK, FEATURE_ONLINE_STORE, FEATURE_VIEW, FEATURE_GROUP, GRAPH)</td>
+    <td>The type of the entry. For details, see [`EntryType`](https://cloud.google.com/data-catalog/docs/reference/rest/v1/projects.locations.entryGroups.entries#entrytype). (ENTRY_TYPE_UNSPECIFIED, TABLE, MODEL, DATA_STREAM, FILESET, CLUSTER, DATABASE, DATA_SOURCE_CONNECTION, ROUTINE, LAKE, ZONE, SERVICE, DATABASE_SCHEMA, DASHBOARD, EXPLORE, LOOK, FEATURE_ONLINE_STORE, FEATURE_VIEW, FEATURE_GROUP, GRAPH, NODE, EDGE)</td>
 </tr>
 <tr>
     <td><CopyableCode code="usageSignal" /></td>
@@ -367,7 +367,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="type" /></td>
     <td><code>string</code></td>
-    <td>The type of the entry. For details, see [`EntryType`](https://cloud.google.com/data-catalog/docs/reference/rest/v1/projects.locations.entryGroups.entries#entrytype). (ENTRY_TYPE_UNSPECIFIED, TABLE, MODEL, DATA_STREAM, FILESET, CLUSTER, DATABASE, DATA_SOURCE_CONNECTION, ROUTINE, LAKE, ZONE, SERVICE, DATABASE_SCHEMA, DASHBOARD, EXPLORE, LOOK, FEATURE_ONLINE_STORE, FEATURE_VIEW, FEATURE_GROUP, GRAPH)</td>
+    <td>The type of the entry. For details, see [`EntryType`](https://cloud.google.com/data-catalog/docs/reference/rest/v1/projects.locations.entryGroups.entries#entrytype). (ENTRY_TYPE_UNSPECIFIED, TABLE, MODEL, DATA_STREAM, FILESET, CLUSTER, DATABASE, DATA_SOURCE_CONNECTION, ROUTINE, LAKE, ZONE, SERVICE, DATABASE_SCHEMA, DASHBOARD, EXPLORE, LOOK, FEATURE_ONLINE_STORE, FEATURE_VIEW, FEATURE_GROUP, GRAPH, NODE, EDGE)</td>
 </tr>
 <tr>
     <td><CopyableCode code="usageSignal" /></td>
@@ -407,35 +407,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_entry_groups_entries_get"><CopyableCode code="projects_locations_entry_groups_entries_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-entryGroupsId"><code>entryGroupsId</code></a>, <a href="#parameter-entriesId"><code>entriesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-entry_groups_id"><code>entry_groups_id</code></a>, <a href="#parameter-entries_id"><code>entries_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets an entry.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_entry_groups_entries_list"><CopyableCode code="projects_locations_entry_groups_entries_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-entryGroupsId"><code>entryGroupsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-readMask"><code>readMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-entry_groups_id"><code>entry_groups_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-read_mask"><code>read_mask</code></a></td>
     <td>Lists entries. Note: Currently, this method can list only custom entries. To get a list of both custom and automatically created entries, use SearchCatalog.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_entry_groups_entries_create"><CopyableCode code="projects_locations_entry_groups_entries_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-entryGroupsId"><code>entryGroupsId</code></a></td>
-    <td><a href="#parameter-entryId"><code>entryId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-entry_groups_id"><code>entry_groups_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-entry_id"><code>entry_id</code></a></td>
     <td>Creates an entry. You can create entries only with 'FILESET', 'CLUSTER', 'DATA_STREAM', or custom types. Data Catalog automatically creates entries with other types during metadata ingestion from integrated systems. You must enable the Data Catalog API in the project identified by the `parent` parameter. For more information, see [Data Catalog resource project](https://cloud.google.com/data-catalog/docs/concepts/resource-project). An entry group can have a maximum of 100,000 entries.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_entry_groups_entries_patch"><CopyableCode code="projects_locations_entry_groups_entries_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-entryGroupsId"><code>entryGroupsId</code></a>, <a href="#parameter-entriesId"><code>entriesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-entry_groups_id"><code>entry_groups_id</code></a>, <a href="#parameter-entries_id"><code>entries_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates an existing entry. You must enable the Data Catalog API in the project identified by the `entry.name` parameter. For more information, see [Data Catalog resource project](https://cloud.google.com/data-catalog/docs/concepts/resource-project).</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_entry_groups_entries_delete"><CopyableCode code="projects_locations_entry_groups_entries_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-entryGroupsId"><code>entryGroupsId</code></a>, <a href="#parameter-entriesId"><code>entriesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-entry_groups_id"><code>entry_groups_id</code></a>, <a href="#parameter-entries_id"><code>entries_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes an existing entry. You can delete only the entries created by the CreateEntry method. You must enable the Data Catalog API in the project identified by the `name` parameter. For more information, see [Data Catalog resource project](https://cloud.google.com/data-catalog/docs/concepts/resource-project).</td>
 </tr>
@@ -449,35 +449,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_entry_groups_entries_import"><CopyableCode code="projects_locations_entry_groups_entries_import" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-entryGroupsId"><code>entryGroupsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-entryGroupsId"><code>entryGroupsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Imports entries from a source, such as data previously dumped into a Cloud Storage bucket, into Data Catalog. Import of entries is a sync operation that reconciles the state of the third-party system with the Data Catalog. `ImportEntries` accepts source data snapshots of a third-party system. Snapshot should be delivered as a .wire or base65-encoded .txt file containing a sequence of Protocol Buffer messages of DumpItem type. `ImportEntries` returns a long-running operation resource that can be queried with Operations.GetOperation to return ImportEntriesMetadata and an ImportEntriesResponse message.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_entry_groups_entries_modify_entry_contacts"><CopyableCode code="projects_locations_entry_groups_entries_modify_entry_contacts" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-entryGroupsId"><code>entryGroupsId</code></a>, <a href="#parameter-entriesId"><code>entriesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-entryGroupsId"><code>entryGroupsId</code></a>, <a href="#parameter-entriesId"><code>entriesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Modifies contacts, part of the business context of an Entry. To call this method, you must have the `datacatalog.entries.updateContacts` IAM permission on the corresponding project.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_entry_groups_entries_modify_entry_overview"><CopyableCode code="projects_locations_entry_groups_entries_modify_entry_overview" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-entryGroupsId"><code>entryGroupsId</code></a>, <a href="#parameter-entriesId"><code>entriesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-entryGroupsId"><code>entryGroupsId</code></a>, <a href="#parameter-entriesId"><code>entriesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Modifies entry overview, part of the business context of an Entry. To call this method, you must have the `datacatalog.entries.updateOverview` IAM permission on the corresponding project.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_entry_groups_entries_star"><CopyableCode code="projects_locations_entry_groups_entries_star" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-entryGroupsId"><code>entryGroupsId</code></a>, <a href="#parameter-entriesId"><code>entriesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-entryGroupsId"><code>entryGroupsId</code></a>, <a href="#parameter-entriesId"><code>entriesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Marks an Entry as starred by the current user. Starring information is private to each user.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_entry_groups_entries_unstar"><CopyableCode code="projects_locations_entry_groups_entries_unstar" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-entryGroupsId"><code>entryGroupsId</code></a>, <a href="#parameter-entriesId"><code>entriesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-entryGroupsId"><code>entryGroupsId</code></a>, <a href="#parameter-entriesId"><code>entriesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Marks an Entry as NOT starred by the current user. Starring information is private to each user.</td>
 </tr>
@@ -502,25 +502,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-entries_id">
+    <td><CopyableCode code="entries_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: entriesId)</td>
+</tr>
 <tr id="parameter-entryGroupsId">
     <td><CopyableCode code="entryGroupsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-entry_groups_id">
+    <td><CopyableCode code="entry_groups_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: entryGroupsId)</td>
 </tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-entryId">
-    <td><CopyableCode code="entryId" /></td>
+<tr id="parameter-entry_id">
+    <td><CopyableCode code="entry_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: entryId)</td>
 </tr>
 <tr id="parameter-fullyQualifiedName">
     <td><CopyableCode code="fullyQualifiedName" /></td>
@@ -537,35 +552,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-readMask">
-    <td><CopyableCode code="readMask" /></td>
+<tr id="parameter-read_mask">
+    <td><CopyableCode code="read_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: readMask)</td>
 </tr>
 <tr id="parameter-sqlResource">
     <td><CopyableCode code="sqlResource" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -618,10 +633,10 @@ usageSignal,
 userSpecifiedSystem,
 userSpecifiedType
 FROM google.datacatalog.entries
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND entryGroupsId = '{{ entryGroupsId }}' -- required
-AND entriesId = '{{ entriesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND entry_groups_id = '{{ entry_groups_id }}' -- required
+AND entries_id = '{{ entries_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -664,12 +679,12 @@ usageSignal,
 userSpecifiedSystem,
 userSpecifiedType
 FROM google.datacatalog.entries
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND entryGroupsId = '{{ entryGroupsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND readMask = '{{ readMask }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND entry_groups_id = '{{ entry_groups_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND read_mask = '{{ read_mask }}'
 ;
 ```
 </TabItem>
@@ -717,10 +732,10 @@ data__type,
 data__usageSignal,
 data__userSpecifiedSystem,
 data__userSpecifiedType,
+locations_id,
+entry_groups_id,
 projectsId,
-locationsId,
-entryGroupsId,
-entryId
+entry_id
 )
 SELECT 
 '{{ businessContext }}',
@@ -749,10 +764,10 @@ SELECT
 '{{ usageSignal }}',
 '{{ userSpecifiedSystem }}',
 '{{ userSpecifiedType }}',
+'{{ locations_id }}',
+'{{ entry_groups_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ entryGroupsId }}',
-'{{ entryId }}'
+'{{ entry_id }}'
 RETURNING
 name,
 bigqueryDateShardedSpec,
@@ -794,14 +809,14 @@ userSpecifiedType
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: entries
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the entries resource.
+    - name: entry_groups_id
+      value: "{{ entry_groups_id }}"
+      description: Required parameter for the entries resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the entries resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the entries resource.
-    - name: entryGroupsId
-      value: "{{ entryGroupsId }}"
       description: Required parameter for the entries resource.
     - name: businessContext
       description: |
@@ -1065,7 +1080,7 @@ userSpecifiedType
       value: "{{ type }}"
       description: |
         The type of the entry. For details, see [\`EntryType\`](#entrytype).
-      valid_values: ['ENTRY_TYPE_UNSPECIFIED', 'TABLE', 'MODEL', 'DATA_STREAM', 'FILESET', 'CLUSTER', 'DATABASE', 'DATA_SOURCE_CONNECTION', 'ROUTINE', 'LAKE', 'ZONE', 'SERVICE', 'DATABASE_SCHEMA', 'DASHBOARD', 'EXPLORE', 'LOOK', 'FEATURE_ONLINE_STORE', 'FEATURE_VIEW', 'FEATURE_GROUP', 'GRAPH']
+      valid_values: ['ENTRY_TYPE_UNSPECIFIED', 'TABLE', 'MODEL', 'DATA_STREAM', 'FILESET', 'CLUSTER', 'DATABASE', 'DATA_SOURCE_CONNECTION', 'ROUTINE', 'LAKE', 'ZONE', 'SERVICE', 'DATABASE_SCHEMA', 'DASHBOARD', 'EXPLORE', 'LOOK', 'FEATURE_ONLINE_STORE', 'FEATURE_VIEW', 'FEATURE_GROUP', 'GRAPH', 'NODE', 'EDGE']
     - name: usageSignal
       description: |
         Resource usage statistics.
@@ -1082,8 +1097,8 @@ userSpecifiedType
       value: "{{ userSpecifiedType }}"
       description: |
         Custom entry type that doesn't match any of the values allowed for input and listed in the \`EntryType\` enum. When creating an entry, first check the type values in the enum. If there are no appropriate types for the new entry, provide a custom value, for example, \`my_special_type\`. The \`user_specified_type\` string has the following limitations: * Is case insensitive. * Must begin with a letter or underscore. * Can only contain letters, numbers, and underscores. * Must be at least 1 character and at most 64 characters long.
-    - name: entryId
-      value: "{{ entryId }}"
+    - name: entry_id
+      value: "{{ entry_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -1132,11 +1147,11 @@ data__usageSignal = '{{ usageSignal }}',
 data__userSpecifiedSystem = '{{ userSpecifiedSystem }}',
 data__userSpecifiedType = '{{ userSpecifiedType }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND entryGroupsId = '{{ entryGroupsId }}' --required
-AND entriesId = '{{ entriesId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND entry_groups_id = '{{ entry_groups_id }}' --required
+AND entries_id = '{{ entries_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 bigqueryDateShardedSpec,
@@ -1189,10 +1204,10 @@ Deletes an existing entry. You can delete only the entries created by the Create
 
 ```sql
 DELETE FROM google.datacatalog.entries
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND entryGroupsId = '{{ entryGroupsId }}' --required
-AND entriesId = '{{ entriesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND entry_groups_id = '{{ entry_groups_id }}' --required
+AND entries_id = '{{ entries_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -1200,6 +1215,8 @@ AND entriesId = '{{ entriesId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="entries_lookup"
@@ -1232,9 +1249,9 @@ Imports entries from a source, such as data previously dumped into a Cloud Stora
 
 ```sql
 EXEC google.datacatalog.entries.projects_locations_entry_groups_entries_import 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@entryGroupsId='{{ entryGroupsId }}' --required 
+@entryGroupsId='{{ entryGroupsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "gcsBucketPath": "{{ gcsBucketPath }}", 
@@ -1249,10 +1266,10 @@ Modifies contacts, part of the business context of an Entry. To call this method
 
 ```sql
 EXEC google.datacatalog.entries.projects_locations_entry_groups_entries_modify_entry_contacts 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @entryGroupsId='{{ entryGroupsId }}' --required, 
-@entriesId='{{ entriesId }}' --required 
+@entriesId='{{ entriesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "contacts": "{{ contacts }}"
@@ -1266,10 +1283,10 @@ Modifies entry overview, part of the business context of an Entry. To call this 
 
 ```sql
 EXEC google.datacatalog.entries.projects_locations_entry_groups_entries_modify_entry_overview 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @entryGroupsId='{{ entryGroupsId }}' --required, 
-@entriesId='{{ entriesId }}' --required 
+@entriesId='{{ entriesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "entryOverview": "{{ entryOverview }}"
@@ -1283,10 +1300,10 @@ Marks an Entry as starred by the current user. Starring information is private t
 
 ```sql
 EXEC google.datacatalog.entries.projects_locations_entry_groups_entries_star 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @entryGroupsId='{{ entryGroupsId }}' --required, 
-@entriesId='{{ entriesId }}' --required
+@entriesId='{{ entriesId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -1296,10 +1313,10 @@ Marks an Entry as NOT starred by the current user. Starring information is priva
 
 ```sql
 EXEC google.datacatalog.entries.projects_locations_entry_groups_entries_unstar 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @entryGroupsId='{{ entryGroupsId }}' --required, 
-@entriesId='{{ entriesId }}' --required
+@entriesId='{{ entriesId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>

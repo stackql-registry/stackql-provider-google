@@ -92,14 +92,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-groupsId"><code>groupsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-groups_id"><code>groups_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Get the specified group.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-groupsId"><code>groupsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-groups_id"><code>groups_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Replace the data for the specified group. Fails if the group does not exist.</td>
 </tr>
@@ -119,15 +119,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-groupsId">
-    <td><CopyableCode code="groupsId" /></td>
+<tr id="parameter-groups_id">
+    <td><CopyableCode code="groups_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: groupsId)</td>
+</tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 </tbody>
 </table>
@@ -151,8 +156,9 @@ groupId,
 resolutionStatus,
 trackingIssues
 FROM google.clouderrorreporting.groups
-WHERE projectsId = '{{ projectsId }}' -- required
-AND groupsId = '{{ groupsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND groups_id = '{{ groups_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -179,8 +185,9 @@ data__name = '{{ name }}',
 data__resolutionStatus = '{{ resolutionStatus }}',
 data__trackingIssues = '{{ trackingIssues }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND groupsId = '{{ groupsId }}' --required
+locations_id = '{{ locations_id }}' --required
+AND groups_id = '{{ groups_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 RETURNING
 name,
 groupId,

@@ -612,245 +612,245 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td></td>
     <td>Returns the specified Instance resource.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a></td>
     <td>Retrieves the list of instances contained within<br />the specified zone.</td>
 </tr>
 <tr>
     <td><a href="#aggregated_list"><CopyableCode code="aggregated_list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-project"><code>project</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-includeAllScopes"><code>includeAllScopes</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a>, <a href="#parameter-serviceProjectNumber"><code>serviceProjectNumber</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-include_all_scopes"><code>include_all_scopes</code></a>, <a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a>, <a href="#parameter-service_project_number"><code>service_project_number</code></a></td>
     <td>Retrieves an aggregated list of all of the instances in your project<br />across all regions and zones.<br /><br />The performance of this method degrades when a filter is specified on a<br />project that has a very large number of instances.<br /><br />To prevent failure, Google recommends that you set the<br />`returnPartialSuccess` parameter to `true`.</td>
 </tr>
 <tr>
     <td><a href="#insert"><CopyableCode code="insert" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-sourceInstanceTemplate"><code>sourceInstanceTemplate</code></a>, <a href="#parameter-sourceMachineImage"><code>sourceMachineImage</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-source_instance_template"><code>source_instance_template</code></a>, <a href="#parameter-source_machine_image"><code>source_machine_image</code></a></td>
     <td>Creates an instance resource in the specified project using the data<br />included in the request.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
-    <td><a href="#parameter-discardLocalSsd"><code>discardLocalSsd</code></a>, <a href="#parameter-minimalAction"><code>minimalAction</code></a>, <a href="#parameter-mostDisruptiveAllowedAction"><code>mostDisruptiveAllowedAction</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-discard_local_ssd"><code>discard_local_ssd</code></a>, <a href="#parameter-minimal_action"><code>minimal_action</code></a>, <a href="#parameter-most_disruptive_allowed_action"><code>most_disruptive_allowed_action</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Updates an instance only if the necessary resources are available. This<br />method can update only a specific set of instance properties. See<br />Updating a running instance for a list of updatable instance<br />properties.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
-    <td><a href="#parameter-noGracefulShutdown"><code>noGracefulShutdown</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-no_graceful_shutdown"><code>no_graceful_shutdown</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes the specified Instance resource. For more information, seeDeleting<br />an instance.</td>
 </tr>
 <tr>
     <td><a href="#attach_disk"><CopyableCode code="attach_disk" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-forceAttach"><code>forceAttach</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Attaches an existing Disk resource to an instance. You must first<br />create the disk before you can attach it. It is not possible to create<br />and attach a disk at the same time. For more information, readAdding a<br />persistent disk to your instance.</td>
 </tr>
 <tr>
     <td><a href="#bulk_insert"><CopyableCode code="bulk_insert" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-region"><code>region</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Creates multiple instances in a given region. Count specifies the number of<br />instances to create.</td>
 </tr>
 <tr>
     <td><a href="#detach_disk"><CopyableCode code="detach_disk" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-deviceName"><code>deviceName</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-deviceName"><code>deviceName</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Detaches a disk from an instance.</td>
 </tr>
 <tr>
     <td><a href="#perform_maintenance"><CopyableCode code="perform_maintenance" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Perform a manual maintenance on the instance.</td>
 </tr>
 <tr>
     <td><a href="#report_host_as_faulty"><CopyableCode code="report_host_as_faulty" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Mark the host as faulty and try to restart the instance on a new host.</td>
 </tr>
 <tr>
     <td><a href="#reset"><CopyableCode code="reset" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Performs a reset on the instance. This is a hard reset. The VM<br />does not do a graceful shutdown. For more information, seeResetting<br />an instance.</td>
 </tr>
 <tr>
     <td><a href="#resume"><CopyableCode code="resume" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Resumes an instance that was suspended using theinstances().suspend<br />method.</td>
 </tr>
 <tr>
     <td><a href="#send_diagnostic_interrupt"><CopyableCode code="send_diagnostic_interrupt" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td></td>
     <td>Sends diagnostic interrupt to the instance.</td>
 </tr>
 <tr>
     <td><a href="#set_deletion_protection"><CopyableCode code="set_deletion_protection" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-resource"><code>resource</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-resource"><code>resource</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-deletionProtection"><code>deletionProtection</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Sets deletion protection on the instance.</td>
 </tr>
 <tr>
     <td><a href="#set_disk_auto_delete"><CopyableCode code="set_disk_auto_delete" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-autoDelete"><code>autoDelete</code></a>, <a href="#parameter-deviceName"><code>deviceName</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-autoDelete"><code>autoDelete</code></a>, <a href="#parameter-deviceName"><code>deviceName</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Sets the auto-delete flag for a disk attached to an instance.</td>
 </tr>
 <tr>
     <td><a href="#set_labels"><CopyableCode code="set_labels" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Sets labels on an instance.  To learn more about labels, read theLabeling<br />Resources documentation.</td>
 </tr>
 <tr>
     <td><a href="#set_machine_resources"><CopyableCode code="set_machine_resources" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Changes the number and/or type of accelerator for a stopped instance to the<br />values specified in the request.</td>
 </tr>
 <tr>
     <td><a href="#set_machine_type"><CopyableCode code="set_machine_type" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Changes the machine type for a stopped instance to the machine<br />type specified in the request.</td>
 </tr>
 <tr>
     <td><a href="#set_metadata"><CopyableCode code="set_metadata" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Sets metadata for the specified instance to the data included<br />in the request.</td>
 </tr>
 <tr>
     <td><a href="#set_min_cpu_platform"><CopyableCode code="set_min_cpu_platform" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Changes the minimum CPU platform that this instance should use.<br />This method can only<br />be called on a stopped instance. For more information, readSpecifying a<br />Minimum CPU Platform.</td>
 </tr>
 <tr>
     <td><a href="#set_name"><CopyableCode code="set_name" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Sets name of an instance.</td>
 </tr>
 <tr>
     <td><a href="#set_scheduling"><CopyableCode code="set_scheduling" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Sets an instance's scheduling options. You can only call this method on astopped instance,<br />that is, a VM instance that is in a `TERMINATED` state. SeeInstance Life<br />Cycle for more information on the possible instance states.<br />For more information about setting scheduling options for a VM, seeSet<br />VM host maintenance policy.</td>
 </tr>
 <tr>
     <td><a href="#set_security_policy"><CopyableCode code="set_security_policy" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Sets the Google Cloud Armor security policy for the specified instance.<br />For more information, seeGoogle<br />Cloud Armor Overview</td>
 </tr>
 <tr>
     <td><a href="#set_service_account"><CopyableCode code="set_service_account" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Sets the service account on the instance. For more information,<br />readChanging<br />the service account and access scopes for an instance.</td>
 </tr>
 <tr>
     <td><a href="#set_shielded_instance_integrity_policy"><CopyableCode code="set_shielded_instance_integrity_policy" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Sets the Shielded Instance integrity policy for an instance. You can<br />only use this method on a running instance. This method<br />supports PATCH semantics and uses the JSON merge<br />patch format and processing rules.</td>
 </tr>
 <tr>
     <td><a href="#set_tags"><CopyableCode code="set_tags" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Sets network tags<br />for the specified instance to the data included in the request.</td>
 </tr>
 <tr>
     <td><a href="#simulate_maintenance_event"><CopyableCode code="simulate_maintenance_event" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-withExtendedNotifications"><code>withExtendedNotifications</code></a></td>
     <td>Simulates a host maintenance event on a VM. For more information, see<br />Simulate a host maintenance event.</td>
 </tr>
 <tr>
     <td><a href="#start"><CopyableCode code="start" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Starts an instance that was stopped using theinstances().stop<br />method. For more information, seeRestart an<br />instance.</td>
 </tr>
 <tr>
     <td><a href="#start_with_encryption_key"><CopyableCode code="start_with_encryption_key" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Starts an instance that was stopped using theinstances().stop<br />method. For more information, seeRestart an<br />instance.</td>
 </tr>
 <tr>
     <td><a href="#stop"><CopyableCode code="stop" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-discardLocalSsd"><code>discardLocalSsd</code></a>, <a href="#parameter-noGracefulShutdown"><code>noGracefulShutdown</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Stops a running instance, shutting it down cleanly, and allows<br />you to restart the instance at a later time. Stopped instances do not incur<br />VM usage charges while they are stopped. However, resources that the VM is<br />using, such as persistent disks and static IP addresses, will continue to<br />be charged until they are deleted. For more information, seeStopping<br />an instance.</td>
 </tr>
 <tr>
     <td><a href="#suspend"><CopyableCode code="suspend" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-discardLocalSsd"><code>discardLocalSsd</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>This method suspends a running instance, saving its state to persistent<br />storage, and allows you to resume the instance at a later time. Suspended<br />instances have no compute costs (cores or RAM), and incur only storage<br />charges for the saved VM memory and localSSD data. Any charged resources<br />the virtual machine was using, such as persistent disks and static IP<br />addresses, will continue to be charged while the instance is suspended.<br />For more information, see<br />Suspending and resuming an instance.</td>
 </tr>
 <tr>
     <td><a href="#update_display_device"><CopyableCode code="update_display_device" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Updates the Display config for a VM instance. You can<br />only use this method on a stopped VM instance. This method supportsPATCH<br />semantics and uses theJSON merge<br />patch format and processing rules.</td>
 </tr>
 <tr>
     <td><a href="#update_network_interface"><CopyableCode code="update_network_interface" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-networkInterface"><code>networkInterface</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-networkInterface"><code>networkInterface</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Updates an instance's network interface. This method can only update an<br />interface's alias IP range and attached network. See Modifying<br />alias IP ranges for an existing instance for instructions on<br />changing alias IP ranges. See Migrating<br />a VM between networks for instructions on migrating an interface.<br />This method follows PATCH semantics.</td>
 </tr>
 <tr>
     <td><a href="#update_shielded_instance_config"><CopyableCode code="update_shielded_instance_config" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Updates the Shielded Instance config for an instance. You can<br />only use this method on a stopped instance. This method supportsPATCH<br />semantics and uses theJSON merge<br />patch format and processing rules.</td>
 </tr>
@@ -893,7 +893,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-region">
     <td><CopyableCode code="region" /></td>
@@ -920,6 +920,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>boolean</code></td>
     <td></td>
 </tr>
+<tr id="parameter-discard_local_ssd">
+    <td><CopyableCode code="discard_local_ssd" /></td>
+    <td><code>boolean</code></td>
+    <td> (wire: discardLocalSsd)</td>
+</tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
@@ -930,65 +935,75 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>boolean</code></td>
     <td></td>
 </tr>
-<tr id="parameter-includeAllScopes">
-    <td><CopyableCode code="includeAllScopes" /></td>
+<tr id="parameter-include_all_scopes">
+    <td><CopyableCode code="include_all_scopes" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: includeAllScopes)</td>
 </tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
     <td><code>integer (uint32)</code></td>
-    <td></td>
+    <td> (wire: maxResults)</td>
 </tr>
-<tr id="parameter-minimalAction">
-    <td><CopyableCode code="minimalAction" /></td>
+<tr id="parameter-minimal_action">
+    <td><CopyableCode code="minimal_action" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: minimalAction)</td>
 </tr>
-<tr id="parameter-mostDisruptiveAllowedAction">
-    <td><CopyableCode code="mostDisruptiveAllowedAction" /></td>
+<tr id="parameter-most_disruptive_allowed_action">
+    <td><CopyableCode code="most_disruptive_allowed_action" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: mostDisruptiveAllowedAction)</td>
 </tr>
 <tr id="parameter-noGracefulShutdown">
     <td><CopyableCode code="noGracefulShutdown" /></td>
     <td><code>boolean</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
-    <td><code>string</code></td>
-    <td></td>
+<tr id="parameter-no_graceful_shutdown">
+    <td><CopyableCode code="no_graceful_shutdown" /></td>
+    <td><code>boolean</code></td>
+    <td> (wire: noGracefulShutdown)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
+</tr>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
+    <td><code>string</code></td>
+    <td> (wire: pageToken)</td>
 </tr>
 <tr id="parameter-requestId">
     <td><CopyableCode code="requestId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-returnPartialSuccess">
-    <td><CopyableCode code="returnPartialSuccess" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: requestId)</td>
+</tr>
+<tr id="parameter-return_partial_success">
+    <td><CopyableCode code="return_partial_success" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: returnPartialSuccess)</td>
 </tr>
-<tr id="parameter-serviceProjectNumber">
-    <td><CopyableCode code="serviceProjectNumber" /></td>
+<tr id="parameter-service_project_number">
+    <td><CopyableCode code="service_project_number" /></td>
     <td><code>string (int64)</code></td>
-    <td></td>
+    <td> (wire: serviceProjectNumber)</td>
 </tr>
-<tr id="parameter-sourceInstanceTemplate">
-    <td><CopyableCode code="sourceInstanceTemplate" /></td>
+<tr id="parameter-source_instance_template">
+    <td><CopyableCode code="source_instance_template" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: sourceInstanceTemplate)</td>
 </tr>
-<tr id="parameter-sourceMachineImage">
-    <td><CopyableCode code="sourceMachineImage" /></td>
+<tr id="parameter-source_machine_image">
+    <td><CopyableCode code="source_machine_image" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: sourceMachineImage)</td>
 </tr>
 <tr id="parameter-withExtendedNotifications">
     <td><CopyableCode code="withExtendedNotifications" /></td>
@@ -1063,9 +1078,9 @@ tags,
 workloadIdentityConfig,
 zone
 FROM google.compute.instances
-WHERE project = '{{ project }}' -- required
-AND zone = '{{ zone }}' -- required
+WHERE zone = '{{ zone }}' -- required
 AND instance = '{{ instance }}' -- required
+AND project = '{{ project }}' -- required
 ;
 ```
 </TabItem>
@@ -1082,13 +1097,13 @@ nextPageToken,
 selfLink,
 warning
 FROM google.compute.instances
-WHERE project = '{{ project }}' -- required
-AND zone = '{{ zone }}' -- required
+WHERE zone = '{{ zone }}' -- required
+AND project = '{{ project }}' -- required
 AND filter = '{{ filter }}'
-AND maxResults = '{{ maxResults }}'
-AND orderBy = '{{ orderBy }}'
-AND pageToken = '{{ pageToken }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
+AND max_results = '{{ max_results }}'
+AND order_by = '{{ order_by }}'
+AND page_token = '{{ page_token }}'
+AND return_partial_success = '{{ return_partial_success }}'
 ;
 ```
 </TabItem>
@@ -1149,12 +1164,12 @@ zone
 FROM google.compute.instances
 WHERE project = '{{ project }}' -- required
 AND filter = '{{ filter }}'
-AND includeAllScopes = '{{ includeAllScopes }}'
-AND maxResults = '{{ maxResults }}'
-AND orderBy = '{{ orderBy }}'
-AND pageToken = '{{ pageToken }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
-AND serviceProjectNumber = '{{ serviceProjectNumber }}'
+AND include_all_scopes = '{{ include_all_scopes }}'
+AND max_results = '{{ max_results }}'
+AND order_by = '{{ order_by }}'
+AND page_token = '{{ page_token }}'
+AND return_partial_success = '{{ return_partial_success }}'
+AND service_project_number = '{{ service_project_number }}'
 ;
 ```
 </TabItem>
@@ -1209,11 +1224,11 @@ data__sourceMachineImage,
 data__sourceMachineImageEncryptionKey,
 data__tags,
 data__workloadIdentityConfig,
-project,
 zone,
-requestId,
-sourceInstanceTemplate,
-sourceMachineImage
+project,
+request_id,
+source_instance_template,
+source_machine_image
 )
 SELECT 
 '{{ advancedMachineFeatures }}',
@@ -1249,11 +1264,11 @@ SELECT
 '{{ sourceMachineImageEncryptionKey }}',
 '{{ tags }}',
 '{{ workloadIdentityConfig }}',
-'{{ project }}',
 '{{ zone }}',
-'{{ requestId }}',
-'{{ sourceInstanceTemplate }}',
-'{{ sourceMachineImage }}'
+'{{ project }}',
+'{{ request_id }}',
+'{{ source_instance_template }}',
+'{{ source_machine_image }}'
 RETURNING
 id,
 name,
@@ -1262,6 +1277,7 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -1290,11 +1306,11 @@ zone
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: instances
   props:
-    - name: project
-      value: "{{ project }}"
-      description: Required parameter for the instances resource.
     - name: zone
       value: "{{ zone }}"
+      description: Required parameter for the instances resource.
+    - name: project
+      value: "{{ project }}"
       description: Required parameter for the instances resource.
     - name: advancedMachineFeatures
       description: |
@@ -1666,12 +1682,12 @@ zone
       value:
         identity: "{{ identity }}"
         identityCertificateEnabled: {{ identityCertificateEnabled }}
-    - name: requestId
-      value: "{{ requestId }}"
-    - name: sourceInstanceTemplate
-      value: "{{ sourceInstanceTemplate }}"
-    - name: sourceMachineImage
-      value: "{{ sourceMachineImage }}"
+    - name: request_id
+      value: "{{ request_id }}"
+    - name: source_instance_template
+      value: "{{ source_instance_template }}"
+    - name: source_machine_image
+      value: "{{ source_machine_image }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -1727,13 +1743,13 @@ data__sourceMachineImageEncryptionKey = '{{ sourceMachineImageEncryptionKey }}',
 data__tags = '{{ tags }}',
 data__workloadIdentityConfig = '{{ workloadIdentityConfig }}'
 WHERE 
-project = '{{ project }}' --required
-AND zone = '{{ zone }}' --required
+zone = '{{ zone }}' --required
 AND instance = '{{ instance }}' --required
-AND discardLocalSsd = {{ discardLocalSsd}}
-AND minimalAction = '{{ minimalAction}}'
-AND mostDisruptiveAllowedAction = '{{ mostDisruptiveAllowedAction}}'
-AND requestId = '{{ requestId}}'
+AND project = '{{ project }}' --required
+AND discard_local_ssd = {{ discard_local_ssd}}
+AND minimal_action = '{{ minimal_action}}'
+AND most_disruptive_allowed_action = '{{ most_disruptive_allowed_action}}'
+AND request_id = '{{ request_id}}'
 RETURNING
 id,
 name,
@@ -1742,6 +1758,7 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -1781,11 +1798,11 @@ Deletes the specified Instance resource. For more information, seeDeleting<br />
 
 ```sql
 DELETE FROM google.compute.instances
-WHERE project = '{{ project }}' --required
-AND zone = '{{ zone }}' --required
+WHERE zone = '{{ zone }}' --required
 AND instance = '{{ instance }}' --required
-AND noGracefulShutdown = '{{ noGracefulShutdown }}'
-AND requestId = '{{ requestId }}'
+AND project = '{{ project }}' --required
+AND no_graceful_shutdown = '{{ no_graceful_shutdown }}'
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>
@@ -1793,6 +1810,8 @@ AND requestId = '{{ requestId }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="attach_disk"
@@ -1834,9 +1853,9 @@ Attaches an existing Disk resource to an instance. You must first<br />create th
 
 ```sql
 EXEC google.compute.instances.attach_disk 
-@project='{{ project }}' --required, 
 @zone='{{ zone }}' --required, 
 @instance='{{ instance }}' --required, 
+@project='{{ project }}' --required, 
 @forceAttach={{ forceAttach }}, 
 @requestId='{{ requestId }}' 
 @@json=
@@ -1863,8 +1882,8 @@ Creates multiple instances in a given region. Count specifies the number of<br /
 
 ```sql
 EXEC google.compute.instances.bulk_insert 
-@project='{{ project }}' --required, 
 @region='{{ region }}' --required, 
+@project='{{ project }}' --required, 
 @requestId='{{ requestId }}' 
 @@json=
 '{
@@ -1886,10 +1905,10 @@ Detaches a disk from an instance.
 
 ```sql
 EXEC google.compute.instances.detach_disk 
-@project='{{ project }}' --required, 
 @zone='{{ zone }}' --required, 
 @instance='{{ instance }}' --required, 
 @deviceName='{{ deviceName }}' --required, 
+@project='{{ project }}' --required, 
 @requestId='{{ requestId }}'
 ;
 ```
@@ -1900,9 +1919,9 @@ Perform a manual maintenance on the instance.
 
 ```sql
 EXEC google.compute.instances.perform_maintenance 
-@project='{{ project }}' --required, 
 @zone='{{ zone }}' --required, 
 @instance='{{ instance }}' --required, 
+@project='{{ project }}' --required, 
 @requestId='{{ requestId }}'
 ;
 ```
@@ -1913,9 +1932,9 @@ Mark the host as faulty and try to restart the instance on a new host.
 
 ```sql
 EXEC google.compute.instances.report_host_as_faulty 
-@project='{{ project }}' --required, 
 @zone='{{ zone }}' --required, 
 @instance='{{ instance }}' --required, 
+@project='{{ project }}' --required, 
 @requestId='{{ requestId }}' 
 @@json=
 '{
@@ -1931,9 +1950,9 @@ Performs a reset on the instance. This is a hard reset. The VM<br />does not do 
 
 ```sql
 EXEC google.compute.instances.reset 
-@project='{{ project }}' --required, 
 @zone='{{ zone }}' --required, 
 @instance='{{ instance }}' --required, 
+@project='{{ project }}' --required, 
 @requestId='{{ requestId }}'
 ;
 ```
@@ -1944,9 +1963,9 @@ Resumes an instance that was suspended using theinstances().suspend<br />method.
 
 ```sql
 EXEC google.compute.instances.resume 
-@project='{{ project }}' --required, 
 @zone='{{ zone }}' --required, 
 @instance='{{ instance }}' --required, 
+@project='{{ project }}' --required, 
 @requestId='{{ requestId }}'
 ;
 ```
@@ -1957,9 +1976,9 @@ Sends diagnostic interrupt to the instance.
 
 ```sql
 EXEC google.compute.instances.send_diagnostic_interrupt 
-@project='{{ project }}' --required, 
 @zone='{{ zone }}' --required, 
-@instance='{{ instance }}' --required
+@instance='{{ instance }}' --required, 
+@project='{{ project }}' --required
 ;
 ```
 </TabItem>
@@ -1969,9 +1988,9 @@ Sets deletion protection on the instance.
 
 ```sql
 EXEC google.compute.instances.set_deletion_protection 
-@project='{{ project }}' --required, 
 @zone='{{ zone }}' --required, 
 @resource='{{ resource }}' --required, 
+@project='{{ project }}' --required, 
 @deletionProtection={{ deletionProtection }}, 
 @requestId='{{ requestId }}'
 ;
@@ -1983,11 +2002,11 @@ Sets the auto-delete flag for a disk attached to an instance.
 
 ```sql
 EXEC google.compute.instances.set_disk_auto_delete 
-@project='{{ project }}' --required, 
 @zone='{{ zone }}' --required, 
 @instance='{{ instance }}' --required, 
 @autoDelete='{{ autoDelete }}' --required, 
 @deviceName='{{ deviceName }}' --required, 
+@project='{{ project }}' --required, 
 @requestId='{{ requestId }}'
 ;
 ```
@@ -1998,9 +2017,9 @@ Sets labels on an instance.  To learn more about labels, read theLabeling<br />R
 
 ```sql
 EXEC google.compute.instances.set_labels 
-@project='{{ project }}' --required, 
 @zone='{{ zone }}' --required, 
 @instance='{{ instance }}' --required, 
+@project='{{ project }}' --required, 
 @requestId='{{ requestId }}' 
 @@json=
 '{
@@ -2016,9 +2035,9 @@ Changes the number and/or type of accelerator for a stopped instance to the<br /
 
 ```sql
 EXEC google.compute.instances.set_machine_resources 
-@project='{{ project }}' --required, 
 @zone='{{ zone }}' --required, 
 @instance='{{ instance }}' --required, 
+@project='{{ project }}' --required, 
 @requestId='{{ requestId }}' 
 @@json=
 '{
@@ -2033,9 +2052,9 @@ Changes the machine type for a stopped instance to the machine<br />type specifi
 
 ```sql
 EXEC google.compute.instances.set_machine_type 
-@project='{{ project }}' --required, 
 @zone='{{ zone }}' --required, 
 @instance='{{ instance }}' --required, 
+@project='{{ project }}' --required, 
 @requestId='{{ requestId }}' 
 @@json=
 '{
@@ -2050,9 +2069,9 @@ Sets metadata for the specified instance to the data included<br />in the reques
 
 ```sql
 EXEC google.compute.instances.set_metadata 
-@project='{{ project }}' --required, 
 @zone='{{ zone }}' --required, 
 @instance='{{ instance }}' --required, 
+@project='{{ project }}' --required, 
 @requestId='{{ requestId }}' 
 @@json=
 '{
@@ -2068,9 +2087,9 @@ Changes the minimum CPU platform that this instance should use.<br />This method
 
 ```sql
 EXEC google.compute.instances.set_min_cpu_platform 
-@project='{{ project }}' --required, 
 @zone='{{ zone }}' --required, 
 @instance='{{ instance }}' --required, 
+@project='{{ project }}' --required, 
 @requestId='{{ requestId }}' 
 @@json=
 '{
@@ -2085,9 +2104,9 @@ Sets name of an instance.
 
 ```sql
 EXEC google.compute.instances.set_name 
-@project='{{ project }}' --required, 
 @zone='{{ zone }}' --required, 
 @instance='{{ instance }}' --required, 
+@project='{{ project }}' --required, 
 @requestId='{{ requestId }}' 
 @@json=
 '{
@@ -2103,9 +2122,9 @@ Sets an instance's scheduling options. You can only call this method on astopped
 
 ```sql
 EXEC google.compute.instances.set_scheduling 
-@project='{{ project }}' --required, 
 @zone='{{ zone }}' --required, 
 @instance='{{ instance }}' --required, 
+@project='{{ project }}' --required, 
 @requestId='{{ requestId }}' 
 @@json=
 '{
@@ -2136,9 +2155,9 @@ Sets the Google Cloud Armor security policy for the specified instance.<br />For
 
 ```sql
 EXEC google.compute.instances.set_security_policy 
-@project='{{ project }}' --required, 
 @zone='{{ zone }}' --required, 
 @instance='{{ instance }}' --required, 
+@project='{{ project }}' --required, 
 @requestId='{{ requestId }}' 
 @@json=
 '{
@@ -2154,9 +2173,9 @@ Sets the service account on the instance. For more information,<br />readChangin
 
 ```sql
 EXEC google.compute.instances.set_service_account 
-@project='{{ project }}' --required, 
 @zone='{{ zone }}' --required, 
 @instance='{{ instance }}' --required, 
+@project='{{ project }}' --required, 
 @requestId='{{ requestId }}' 
 @@json=
 '{
@@ -2172,9 +2191,9 @@ Sets the Shielded Instance integrity policy for an instance. You can<br />only u
 
 ```sql
 EXEC google.compute.instances.set_shielded_instance_integrity_policy 
-@project='{{ project }}' --required, 
 @zone='{{ zone }}' --required, 
 @instance='{{ instance }}' --required, 
+@project='{{ project }}' --required, 
 @requestId='{{ requestId }}' 
 @@json=
 '{
@@ -2189,9 +2208,9 @@ Sets network tags<br />for the specified instance to the data included in the re
 
 ```sql
 EXEC google.compute.instances.set_tags 
-@project='{{ project }}' --required, 
 @zone='{{ zone }}' --required, 
 @instance='{{ instance }}' --required, 
+@project='{{ project }}' --required, 
 @requestId='{{ requestId }}' 
 @@json=
 '{
@@ -2207,9 +2226,9 @@ Simulates a host maintenance event on a VM. For more information, see<br />Simul
 
 ```sql
 EXEC google.compute.instances.simulate_maintenance_event 
-@project='{{ project }}' --required, 
 @zone='{{ zone }}' --required, 
 @instance='{{ instance }}' --required, 
+@project='{{ project }}' --required, 
 @requestId='{{ requestId }}', 
 @withExtendedNotifications={{ withExtendedNotifications }}
 ;
@@ -2221,9 +2240,9 @@ Starts an instance that was stopped using theinstances().stop<br />method. For m
 
 ```sql
 EXEC google.compute.instances.start 
-@project='{{ project }}' --required, 
 @zone='{{ zone }}' --required, 
 @instance='{{ instance }}' --required, 
+@project='{{ project }}' --required, 
 @requestId='{{ requestId }}'
 ;
 ```
@@ -2234,9 +2253,9 @@ Starts an instance that was stopped using theinstances().stop<br />method. For m
 
 ```sql
 EXEC google.compute.instances.start_with_encryption_key 
-@project='{{ project }}' --required, 
 @zone='{{ zone }}' --required, 
 @instance='{{ instance }}' --required, 
+@project='{{ project }}' --required, 
 @requestId='{{ requestId }}' 
 @@json=
 '{
@@ -2251,9 +2270,9 @@ Stops a running instance, shutting it down cleanly, and allows<br />you to resta
 
 ```sql
 EXEC google.compute.instances.stop 
-@project='{{ project }}' --required, 
 @zone='{{ zone }}' --required, 
 @instance='{{ instance }}' --required, 
+@project='{{ project }}' --required, 
 @discardLocalSsd={{ discardLocalSsd }}, 
 @noGracefulShutdown={{ noGracefulShutdown }}, 
 @requestId='{{ requestId }}'
@@ -2266,9 +2285,9 @@ This method suspends a running instance, saving its state to persistent<br />sto
 
 ```sql
 EXEC google.compute.instances.suspend 
-@project='{{ project }}' --required, 
 @zone='{{ zone }}' --required, 
 @instance='{{ instance }}' --required, 
+@project='{{ project }}' --required, 
 @discardLocalSsd={{ discardLocalSsd }}, 
 @requestId='{{ requestId }}'
 ;
@@ -2280,9 +2299,9 @@ Updates the Display config for a VM instance. You can<br />only use this method 
 
 ```sql
 EXEC google.compute.instances.update_display_device 
-@project='{{ project }}' --required, 
 @zone='{{ zone }}' --required, 
 @instance='{{ instance }}' --required, 
+@project='{{ project }}' --required, 
 @requestId='{{ requestId }}' 
 @@json=
 '{
@@ -2297,10 +2316,10 @@ Updates an instance's network interface. This method can only update an<br />int
 
 ```sql
 EXEC google.compute.instances.update_network_interface 
-@project='{{ project }}' --required, 
 @zone='{{ zone }}' --required, 
 @instance='{{ instance }}' --required, 
 @networkInterface='{{ networkInterface }}' --required, 
+@project='{{ project }}' --required, 
 @requestId='{{ requestId }}' 
 @@json=
 '{
@@ -2334,9 +2353,9 @@ Updates the Shielded Instance config for an instance. You can<br />only use this
 
 ```sql
 EXEC google.compute.instances.update_shielded_instance_config 
-@project='{{ project }}' --required, 
 @zone='{{ zone }}' --required, 
 @instance='{{ instance }}' --required, 
+@project='{{ project }}' --required, 
 @requestId='{{ requestId }}' 
 @@json=
 '{

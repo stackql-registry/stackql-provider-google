@@ -147,42 +147,42 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-datasetId"><code>datasetId</code></a>, <a href="#parameter-tableId"><code>tableId</code></a>, <a href="#parameter-policyId"><code>policyId</code></a></td>
+    <td><a href="#parameter-dataset_id"><code>dataset_id</code></a>, <a href="#parameter-table_id"><code>table_id</code></a>, <a href="#parameter-policy_id"><code>policy_id</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
     <td></td>
     <td>Gets the specified row access policy by policy ID. # IAM Permissions Requires the `bigquery.rowAccessPolicies.get` permission on the table.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-datasetId"><code>datasetId</code></a>, <a href="#parameter-tableId"><code>tableId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-dataset_id"><code>dataset_id</code></a>, <a href="#parameter-table_id"><code>table_id</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all row access policies on the specified table. # IAM Permissions Requires the `bigquery.rowAccessPolicies.list` permission on the table.</td>
 </tr>
 <tr>
     <td><a href="#insert"><CopyableCode code="insert" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-datasetId"><code>datasetId</code></a>, <a href="#parameter-tableId"><code>tableId</code></a></td>
+    <td><a href="#parameter-dataset_id"><code>dataset_id</code></a>, <a href="#parameter-table_id"><code>table_id</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
     <td></td>
     <td>Creates a row access policy. # IAM Permissions Requires the following IAM permission(s) on the table: - `bigquery.rowAccessPolicies.create` - `bigquery.rowAccessPolicies.setIamPolicy` - `bigquery.tables.getData`</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-datasetId"><code>datasetId</code></a>, <a href="#parameter-tableId"><code>tableId</code></a>, <a href="#parameter-policyId"><code>policyId</code></a></td>
+    <td><a href="#parameter-dataset_id"><code>dataset_id</code></a>, <a href="#parameter-table_id"><code>table_id</code></a>, <a href="#parameter-policy_id"><code>policy_id</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
     <td></td>
     <td>Updates a row access policy. # IAM Permissions Requires the following IAM permission(s) on the table: - `bigquery.rowAccessPolicies.update` - `bigquery.rowAccessPolicies.setIamPolicy` - `bigquery.tables.getData`</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-datasetId"><code>datasetId</code></a>, <a href="#parameter-tableId"><code>tableId</code></a>, <a href="#parameter-policyId"><code>policyId</code></a></td>
+    <td><a href="#parameter-dataset_id"><code>dataset_id</code></a>, <a href="#parameter-table_id"><code>table_id</code></a>, <a href="#parameter-policy_id"><code>policy_id</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
     <td><a href="#parameter-force"><code>force</code></a></td>
     <td>Deletes a row access policy. # IAM Permissions Requires the following IAM permission(s) on the table: - `bigquery.rowAccessPolicies.delete` - `bigquery.rowAccessPolicies.setIamPolicy`</td>
 </tr>
 <tr>
     <td><a href="#batch_delete"><CopyableCode code="batch_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-datasetId"><code>datasetId</code></a>, <a href="#parameter-tableId"><code>tableId</code></a></td>
+    <td><a href="#parameter-dataset_id"><code>dataset_id</code></a>, <a href="#parameter-table_id"><code>table_id</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
     <td></td>
     <td>Deletes provided row access policies. # IAM Permissions Requires the following IAM permission(s) on the table: - `bigquery.rowAccessPolicies.delete` - `bigquery.rowAccessPolicies.setIamPolicy`</td>
 </tr>
@@ -202,40 +202,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-datasetId">
-    <td><CopyableCode code="datasetId" /></td>
+<tr id="parameter-dataset_id">
+    <td><CopyableCode code="dataset_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: datasetId)</td>
 </tr>
-<tr id="parameter-policyId">
-    <td><CopyableCode code="policyId" /></td>
+<tr id="parameter-policy_id">
+    <td><CopyableCode code="policy_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: policyId)</td>
 </tr>
 <tr id="parameter-projectId">
     <td><CopyableCode code="projectId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-tableId">
-    <td><CopyableCode code="tableId" /></td>
+<tr id="parameter-table_id">
+    <td><CopyableCode code="table_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: tableId)</td>
 </tr>
 <tr id="parameter-force">
     <td><CopyableCode code="force" /></td>
     <td><code>boolean</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -262,10 +262,10 @@ grantees,
 lastModifiedTime,
 rowAccessPolicyReference
 FROM google.bigquery.row_access_policies
-WHERE projectId = '{{ projectId }}' -- required
-AND datasetId = '{{ datasetId }}' -- required
-AND tableId = '{{ tableId }}' -- required
-AND policyId = '{{ policyId }}' -- required
+WHERE dataset_id = '{{ dataset_id }}' -- required
+AND table_id = '{{ table_id }}' -- required
+AND policy_id = '{{ policy_id }}' -- required
+AND projectId = '{{ projectId }}' -- required
 ;
 ```
 </TabItem>
@@ -282,11 +282,11 @@ grantees,
 lastModifiedTime,
 rowAccessPolicyReference
 FROM google.bigquery.row_access_policies
-WHERE projectId = '{{ projectId }}' -- required
-AND datasetId = '{{ datasetId }}' -- required
-AND tableId = '{{ tableId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE dataset_id = '{{ dataset_id }}' -- required
+AND table_id = '{{ table_id }}' -- required
+AND projectId = '{{ projectId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -311,17 +311,17 @@ INSERT INTO google.bigquery.row_access_policies (
 data__filterPredicate,
 data__grantees,
 data__rowAccessPolicyReference,
-projectId,
-datasetId,
-tableId
+dataset_id,
+table_id,
+projectId
 )
 SELECT 
 '{{ filterPredicate }}',
 '{{ grantees }}',
 '{{ rowAccessPolicyReference }}',
-'{{ projectId }}',
-'{{ datasetId }}',
-'{{ tableId }}'
+'{{ dataset_id }}',
+'{{ table_id }}',
+'{{ projectId }}'
 RETURNING
 creationTime,
 etag,
@@ -337,14 +337,14 @@ rowAccessPolicyReference
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: row_access_policies
   props:
+    - name: dataset_id
+      value: "{{ dataset_id }}"
+      description: Required parameter for the row_access_policies resource.
+    - name: table_id
+      value: "{{ table_id }}"
+      description: Required parameter for the row_access_policies resource.
     - name: projectId
       value: "{{ projectId }}"
-      description: Required parameter for the row_access_policies resource.
-    - name: datasetId
-      value: "{{ datasetId }}"
-      description: Required parameter for the row_access_policies resource.
-    - name: tableId
-      value: "{{ tableId }}"
       description: Required parameter for the row_access_policies resource.
     - name: filterPredicate
       value: "{{ filterPredicate }}"
@@ -388,10 +388,10 @@ data__filterPredicate = '{{ filterPredicate }}',
 data__grantees = '{{ grantees }}',
 data__rowAccessPolicyReference = '{{ rowAccessPolicyReference }}'
 WHERE 
-projectId = '{{ projectId }}' --required
-AND datasetId = '{{ datasetId }}' --required
-AND tableId = '{{ tableId }}' --required
-AND policyId = '{{ policyId }}' --required
+dataset_id = '{{ dataset_id }}' --required
+AND table_id = '{{ table_id }}' --required
+AND policy_id = '{{ policy_id }}' --required
+AND projectId = '{{ projectId }}' --required
 RETURNING
 creationTime,
 etag,
@@ -419,10 +419,10 @@ Deletes a row access policy. # IAM Permissions Requires the following IAM permis
 
 ```sql
 DELETE FROM google.bigquery.row_access_policies
-WHERE projectId = '{{ projectId }}' --required
-AND datasetId = '{{ datasetId }}' --required
-AND tableId = '{{ tableId }}' --required
-AND policyId = '{{ policyId }}' --required
+WHERE dataset_id = '{{ dataset_id }}' --required
+AND table_id = '{{ table_id }}' --required
+AND policy_id = '{{ policy_id }}' --required
+AND projectId = '{{ projectId }}' --required
 AND force = '{{ force }}'
 ;
 ```
@@ -433,9 +433,9 @@ Deletes provided row access policies. # IAM Permissions Requires the following I
 
 ```sql
 DELETE FROM google.bigquery.row_access_policies
-WHERE projectId = '{{ projectId }}' --required
-AND datasetId = '{{ datasetId }}' --required
-AND tableId = '{{ tableId }}' --required
+WHERE dataset_id = '{{ dataset_id }}' --required
+AND table_id = '{{ table_id }}' --required
+AND projectId = '{{ projectId }}' --required
 ;
 ```
 </TabItem>

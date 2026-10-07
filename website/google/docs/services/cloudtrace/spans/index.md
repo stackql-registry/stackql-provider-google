@@ -53,7 +53,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#create_span"><CopyableCode code="create_span" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-tracesId"><code>tracesId</code></a>, <a href="#parameter-spansId"><code>spansId</code></a></td>
+    <td><a href="#parameter-traces_id"><code>traces_id</code></a>, <a href="#parameter-spans_id"><code>spans_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates a new span. If a span ID already exists, an additional copy of the span will be stored.</td>
 </tr>
@@ -76,17 +76,17 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-spansId">
-    <td><CopyableCode code="spansId" /></td>
+<tr id="parameter-spans_id">
+    <td><CopyableCode code="spans_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: spansId)</td>
 </tr>
-<tr id="parameter-tracesId">
-    <td><CopyableCode code="tracesId" /></td>
+<tr id="parameter-traces_id">
+    <td><CopyableCode code="traces_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: tracesId)</td>
 </tr>
 </tbody>
 </table>
@@ -120,9 +120,9 @@ data__stackTrace,
 data__startTime,
 data__status,
 data__timeEvents,
-projectsId,
-tracesId,
-spansId
+traces_id,
+spans_id,
+projectsId
 )
 SELECT 
 '{{ attributes }}',
@@ -139,9 +139,9 @@ SELECT
 '{{ startTime }}',
 '{{ status }}',
 '{{ timeEvents }}',
-'{{ projectsId }}',
-'{{ tracesId }}',
-'{{ spansId }}'
+'{{ traces_id }}',
+'{{ spans_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 attributes,
@@ -165,14 +165,14 @@ timeEvents
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: spans
   props:
+    - name: traces_id
+      value: "{{ traces_id }}"
+      description: Required parameter for the spans resource.
+    - name: spans_id
+      value: "{{ spans_id }}"
+      description: Required parameter for the spans resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the spans resource.
-    - name: tracesId
-      value: "{{ tracesId }}"
-      description: Required parameter for the spans resource.
-    - name: spansId
-      value: "{{ spansId }}"
       description: Required parameter for the spans resource.
     - name: attributes
       description: |

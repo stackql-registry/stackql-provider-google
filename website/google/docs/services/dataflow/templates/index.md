@@ -127,21 +127,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_templates_get"><CopyableCode code="projects_locations_templates_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-location"><code>location</code></a></td>
-    <td><a href="#parameter-gcsPath"><code>gcsPath</code></a>, <a href="#parameter-view"><code>view</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
+    <td><a href="#parameter-gcs_path"><code>gcs_path</code></a>, <a href="#parameter-view"><code>view</code></a></td>
     <td>Get the template associated with a template. To get the template, we recommend using `projects.locations.templates.get` with a [regional endpoint] (https://cloud.google.com/dataflow/docs/concepts/regional-endpoints). Using `projects.templates.get` is not recommended, because only templates that are running in `us-central1` are retrieved. # IAM Permissions Requires the `resourcemanager.projects.get` permission on the project.</td>
 </tr>
 <tr>
     <td><a href="#projects_templates_get"><CopyableCode code="projects_templates_get" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-projectId"><code>projectId</code></a></td>
-    <td><a href="#parameter-gcsPath"><code>gcsPath</code></a>, <a href="#parameter-location"><code>location</code></a>, <a href="#parameter-view"><code>view</code></a></td>
+    <td><a href="#parameter-gcs_path"><code>gcs_path</code></a>, <a href="#parameter-location"><code>location</code></a>, <a href="#parameter-view"><code>view</code></a></td>
     <td>Get the template associated with a template. To get the template, we recommend using `projects.locations.templates.get` with a [regional endpoint] (https://cloud.google.com/dataflow/docs/concepts/regional-endpoints). Using `projects.templates.get` is not recommended, because only templates that are running in `us-central1` are retrieved. # IAM Permissions Requires the `resourcemanager.projects.get` permission on the project.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_templates_create"><CopyableCode code="projects_locations_templates_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-location"><code>location</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
     <td></td>
     <td>Creates a Cloud Dataflow job from a template. Do not enter confidential information when you supply string values using the API. To create a job, we recommend using `projects.locations.templates.create` with a [regional endpoint] (https://cloud.google.com/dataflow/docs/concepts/regional-endpoints). Using `projects.templates.create` is not recommended, because your job will always start in `us-central1`. # IAM Permissions Requires the following IAM permission(s) on the project: - `dataflow.jobs.create` - `resourcemanager.projects.get`</td>
 </tr>
@@ -155,7 +155,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_templates_launch"><CopyableCode code="projects_locations_templates_launch" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-location"><code>location</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
     <td><a href="#parameter-dynamicTemplate.gcsPath"><code>dynamicTemplate.gcsPath</code></a>, <a href="#parameter-dynamicTemplate.stagingLocation"><code>dynamicTemplate.stagingLocation</code></a>, <a href="#parameter-gcsPath"><code>gcsPath</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
     <td>Launches a template. To launch a template, we recommend using `projects.locations.templates.launch` with a [regional endpoint] (https://cloud.google.com/dataflow/docs/concepts/regional-endpoints). Using `projects.templates.launch` is not recommended, because jobs launched from the template will always start in `us-central1`. # IAM Permissions Requires the following IAM permission(s) on the project: - `dataflow.jobs.create` - `resourcemanager.projects.get`</td>
 </tr>
@@ -190,7 +190,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-projectId">
     <td><CopyableCode code="projectId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-dynamicTemplate.gcsPath">
     <td><CopyableCode code="dynamicTemplate.gcsPath" /></td>
@@ -206,6 +206,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><CopyableCode code="gcsPath" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-gcs_path">
+    <td><CopyableCode code="gcs_path" /></td>
+    <td><code>string</code></td>
+    <td> (wire: gcsPath)</td>
 </tr>
 <tr id="parameter-location">
     <td><CopyableCode code="location" /></td>
@@ -245,9 +250,9 @@ runtimeMetadata,
 status,
 templateType
 FROM google.dataflow.templates
-WHERE projectId = '{{ projectId }}' -- required
-AND location = '{{ location }}' -- required
-AND gcsPath = '{{ gcsPath }}'
+WHERE location = '{{ location }}' -- required
+AND projectId = '{{ projectId }}' -- required
+AND gcs_path = '{{ gcs_path }}'
 AND view = '{{ view }}'
 ;
 ```
@@ -264,7 +269,7 @@ status,
 templateType
 FROM google.dataflow.templates
 WHERE projectId = '{{ projectId }}' -- required
-AND gcsPath = '{{ gcsPath }}'
+AND gcs_path = '{{ gcs_path }}'
 AND location = '{{ location }}'
 AND view = '{{ view }}'
 ;
@@ -294,8 +299,8 @@ data__gcsPath,
 data__jobName,
 data__location,
 data__parameters,
-projectId,
-location
+location,
+projectId
 )
 SELECT 
 '{{ environment }}',
@@ -303,8 +308,8 @@ SELECT
 '{{ jobName }}',
 '{{ location }}',
 '{{ parameters }}',
-'{{ projectId }}',
-'{{ location }}'
+'{{ location }}',
+'{{ projectId }}'
 RETURNING
 id,
 name,
@@ -396,11 +401,11 @@ type
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: templates
   props:
-    - name: projectId
-      value: "{{ projectId }}"
-      description: Required parameter for the templates resource.
     - name: location
       value: "{{ location }}"
+      description: Required parameter for the templates resource.
+    - name: projectId
+      value: "{{ projectId }}"
       description: Required parameter for the templates resource.
     - name: environment
       description: |
@@ -451,6 +456,8 @@ type
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
     defaultValue="projects_locations_templates_launch"
     values={[
@@ -464,8 +471,8 @@ Launches a template. To launch a template, we recommend using `projects.location
 
 ```sql
 EXEC google.dataflow.templates.projects_locations_templates_launch 
-@projectId='{{ projectId }}' --required, 
 @location='{{ location }}' --required, 
+@projectId='{{ projectId }}' --required, 
 @dynamicTemplate.gcsPath='{{ dynamicTemplate.gcsPath }}', 
 @dynamicTemplate.stagingLocation='{{ dynamicTemplate.stagingLocation }}', 
 @gcsPath='{{ gcsPath }}', 

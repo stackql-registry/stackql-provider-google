@@ -107,35 +107,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#admin_projects_locations_reservations_get"><CopyableCode code="admin_projects_locations_reservations_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-reservationsId"><code>reservationsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-reservations_id"><code>reservations_id</code></a></td>
     <td></td>
     <td>Returns the reservation configuration.</td>
 </tr>
 <tr>
     <td><a href="#admin_projects_locations_reservations_list"><CopyableCode code="admin_projects_locations_reservations_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Returns the list of reservations for the given project.</td>
 </tr>
 <tr>
     <td><a href="#admin_projects_locations_reservations_create"><CopyableCode code="admin_projects_locations_reservations_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-reservationId"><code>reservationId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
+    <td><a href="#parameter-reservation_id"><code>reservation_id</code></a></td>
     <td>Creates a new reservation.</td>
 </tr>
 <tr>
     <td><a href="#admin_projects_locations_reservations_patch"><CopyableCode code="admin_projects_locations_reservations_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-reservationsId"><code>reservationsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-reservations_id"><code>reservations_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates properties of the specified reservation.</td>
 </tr>
 <tr>
     <td><a href="#admin_projects_locations_reservations_delete"><CopyableCode code="admin_projects_locations_reservations_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-reservationsId"><code>reservationsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-reservations_id"><code>reservations_id</code></a></td>
     <td></td>
     <td>Deletes the specified reservation.</td>
 </tr>
@@ -155,40 +155,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
 </tr>
-<tr id="parameter-reservationsId">
-    <td><CopyableCode code="reservationsId" /></td>
+<tr id="parameter-reservations_id">
+    <td><CopyableCode code="reservations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: reservationsId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-reservationId">
-    <td><CopyableCode code="reservationId" /></td>
+<tr id="parameter-reservation_id">
+    <td><CopyableCode code="reservation_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: reservationId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -211,9 +211,9 @@ SELECT
 name,
 throughputCapacity
 FROM google.pubsublite.reservations
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND reservationsId = '{{ reservationsId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND reservations_id = '{{ reservations_id }}' -- required
 ;
 ```
 </TabItem>
@@ -226,10 +226,10 @@ SELECT
 name,
 throughputCapacity
 FROM google.pubsublite.reservations
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE projects_id = '{{ projects_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -253,16 +253,16 @@ Creates a new reservation.
 INSERT INTO google.pubsublite.reservations (
 data__name,
 data__throughputCapacity,
-projectsId,
-locationsId,
-reservationId
+projects_id,
+locations_id,
+reservation_id
 )
 SELECT 
 '{{ name }}',
 '{{ throughputCapacity }}',
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ reservationId }}'
+'{{ projects_id }}',
+'{{ locations_id }}',
+'{{ reservation_id }}'
 RETURNING
 name,
 throughputCapacity
@@ -274,11 +274,11 @@ throughputCapacity
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: reservations
   props:
-    - name: projectsId
-      value: "{{ projectsId }}"
+    - name: projects_id
+      value: "{{ projects_id }}"
       description: Required parameter for the reservations resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
+    - name: locations_id
+      value: "{{ locations_id }}"
       description: Required parameter for the reservations resource.
     - name: name
       value: "{{ name }}"
@@ -288,8 +288,8 @@ throughputCapacity
       value: "{{ throughputCapacity }}"
       description: |
         The reserved throughput capacity. Every unit of throughput capacity is equivalent to 1 MiB/s of published messages or 2 MiB/s of subscribed messages. Any topics which are declared as using capacity from a Reservation will consume resources from this reservation instead of being charged individually.
-    - name: reservationId
-      value: "{{ reservationId }}"
+    - name: reservation_id
+      value: "{{ reservation_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -314,10 +314,10 @@ SET
 data__name = '{{ name }}',
 data__throughputCapacity = '{{ throughputCapacity }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND reservationsId = '{{ reservationsId }}' --required
-AND updateMask = '{{ updateMask}}'
+projects_id = '{{ projects_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND reservations_id = '{{ reservations_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 throughputCapacity;
@@ -340,9 +340,9 @@ Deletes the specified reservation.
 
 ```sql
 DELETE FROM google.pubsublite.reservations
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND reservationsId = '{{ reservationsId }}' --required
+WHERE projects_id = '{{ projects_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND reservations_id = '{{ reservations_id }}' --required
 ;
 ```
 </TabItem>

@@ -82,9 +82,9 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_allowed_locations"><CopyableCode code="get_allowed_locations" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workforcePoolsId"><code>workforcePoolsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workload_identity_pools_id"><code>workload_identity_pools_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
-    <td>Returns the trust boundary info for a given workforce pool.</td>
+    <td>Returns the trust boundary info for a given workload identity pool.</td>
 </tr>
 </tbody>
 </table>
@@ -102,15 +102,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
-<tr id="parameter-workforcePoolsId">
-    <td><CopyableCode code="workforcePoolsId" /></td>
+<tr id="parameter-projectsId">
+    <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
+</tr>
+<tr id="parameter-workload_identity_pools_id">
+    <td><CopyableCode code="workload_identity_pools_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: workloadIdentityPoolsId)</td>
 </tr>
 </tbody>
 </table>
@@ -125,15 +130,16 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_allowed_locations">
 
-Returns the trust boundary info for a given workforce pool.
+Returns the trust boundary info for a given workload identity pool.
 
 ```sql
 SELECT
 encodedLocations,
 locations
 FROM google.iamcredentials.allowed_locations
-WHERE locationsId = '{{ locationsId }}' -- required
-AND workforcePoolsId = '{{ workforcePoolsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND workload_identity_pools_id = '{{ workload_identity_pools_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>

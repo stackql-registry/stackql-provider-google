@@ -92,7 +92,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_resource_post"><CopyableCode code="get_resource_post" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectionsId"><code>connectionsId</code></a>, <a href="#parameter-resourcesId"><code>resourcesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-connections_id"><code>connections_id</code></a>, <a href="#parameter-resources_id"><code>resources_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a specific resource with POST.</td>
 </tr>
@@ -112,25 +112,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-connectionsId">
-    <td><CopyableCode code="connectionsId" /></td>
+<tr id="parameter-connections_id">
+    <td><CopyableCode code="connections_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: connectionsId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-resourcesId">
-    <td><CopyableCode code="resourcesId" /></td>
+<tr id="parameter-resources_id">
+    <td><CopyableCode code="resources_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: resourcesId)</td>
 </tr>
 </tbody>
 </table>
@@ -154,10 +154,10 @@ data,
 metadata,
 mimeType
 FROM google.connectors.resources_resource_post
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND connectionsId = '{{ connectionsId }}' -- required
-AND resourcesId = '{{ resourcesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND connections_id = '{{ connections_id }}' -- required
+AND resources_id = '{{ resources_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>

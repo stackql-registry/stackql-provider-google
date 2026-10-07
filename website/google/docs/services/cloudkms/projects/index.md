@@ -53,21 +53,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#show_effective_autokey_config"><CopyableCode code="show_effective_autokey_config" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
-    <td>Returns the effective Cloud KMS Autokey configuration for a given project or folder.</td>
+    <td></td>
+    <td>Returns the effective Cloud KMS Autokey configuration for a given project or folder. Note on permissions: - If called on a project (`projects/&#123;project&#125;`), requires `cloudkms.projects.showEffectiveAutokeyConfig`. - If called on a folder (`folders/&#123;folder&#125;`), requires `cloudkms.folders.showEffectiveAutokeyConfig`.</td>
 </tr>
 <tr>
     <td><a href="#show_effective_key_access_justifications_enrollment_config"><CopyableCode code="show_effective_key_access_justifications_enrollment_config" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td></td>
     <td></td>
     <td>Returns the KeyAccessJustificationsEnrollmentConfig of the resource closest to the given project in hierarchy.</td>
 </tr>
 <tr>
     <td><a href="#show_effective_key_access_justifications_policy_config"><CopyableCode code="show_effective_key_access_justifications_policy_config" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td></td>
     <td></td>
     <td>Returns the KeyAccessJustificationsPolicyConfig of the resource closest to the given project in hierarchy.</td>
 </tr>
@@ -87,15 +87,12 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
-    <td><code>string</code></td>
-    <td></td>
-</tr>
 </tbody>
 </table>
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="show_effective_autokey_config"
@@ -107,11 +104,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="show_effective_autokey_config">
 
-Returns the effective Cloud KMS Autokey configuration for a given project or folder.
+Returns the effective Cloud KMS Autokey configuration for a given project or folder. Note on permissions: - If called on a project (`projects/&#123;project&#125;`), requires `cloudkms.projects.showEffectiveAutokeyConfig`. - If called on a folder (`folders/&#123;folder&#125;`), requires `cloudkms.folders.showEffectiveAutokeyConfig`.
 
 ```sql
 EXEC google.cloudkms.projects.show_effective_autokey_config 
-@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -121,7 +117,6 @@ Returns the KeyAccessJustificationsEnrollmentConfig of the resource closest to t
 
 ```sql
 EXEC google.cloudkms.projects.show_effective_key_access_justifications_enrollment_config 
-@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -131,7 +126,6 @@ Returns the KeyAccessJustificationsPolicyConfig of the resource closest to the g
 
 ```sql
 EXEC google.cloudkms.projects.show_effective_key_access_justifications_policy_config 
-@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>

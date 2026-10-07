@@ -53,28 +53,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#generate_access_token"><CopyableCode code="generate_access_token" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-serviceAccountsId"><code>serviceAccountsId</code></a></td>
+    <td><a href="#parameter-serviceAccountsId"><code>serviceAccountsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Generates an OAuth 2.0 access token for a service account.</td>
 </tr>
 <tr>
     <td><a href="#generate_id_token"><CopyableCode code="generate_id_token" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-serviceAccountsId"><code>serviceAccountsId</code></a></td>
+    <td><a href="#parameter-serviceAccountsId"><code>serviceAccountsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Generates an OpenID Connect ID token for a service account.</td>
 </tr>
 <tr>
     <td><a href="#sign_blob"><CopyableCode code="sign_blob" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-serviceAccountsId"><code>serviceAccountsId</code></a></td>
+    <td><a href="#parameter-serviceAccountsId"><code>serviceAccountsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Signs a blob using a service account's system-managed private key.</td>
 </tr>
 <tr>
     <td><a href="#sign_jwt"><CopyableCode code="sign_jwt" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-serviceAccountsId"><code>serviceAccountsId</code></a></td>
+    <td><a href="#parameter-serviceAccountsId"><code>serviceAccountsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Signs a JWT using a service account's system-managed private key.</td>
 </tr>
@@ -97,7 +97,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-serviceAccountsId">
     <td><CopyableCode code="serviceAccountsId" /></td>
@@ -108,6 +108,8 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 </table>
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="generate_access_token"
@@ -124,8 +126,8 @@ Generates an OAuth 2.0 access token for a service account.
 
 ```sql
 EXEC google.iamcredentials.service_accounts.generate_access_token 
-@projectsId='{{ projectsId }}' --required, 
-@serviceAccountsId='{{ serviceAccountsId }}' --required 
+@serviceAccountsId='{{ serviceAccountsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "delegates": "{{ delegates }}", 
@@ -141,8 +143,8 @@ Generates an OpenID Connect ID token for a service account.
 
 ```sql
 EXEC google.iamcredentials.service_accounts.generate_id_token 
-@projectsId='{{ projectsId }}' --required, 
-@serviceAccountsId='{{ serviceAccountsId }}' --required 
+@serviceAccountsId='{{ serviceAccountsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "audience": "{{ audience }}", 
@@ -159,8 +161,8 @@ Signs a blob using a service account's system-managed private key.
 
 ```sql
 EXEC google.iamcredentials.service_accounts.sign_blob 
-@projectsId='{{ projectsId }}' --required, 
-@serviceAccountsId='{{ serviceAccountsId }}' --required 
+@serviceAccountsId='{{ serviceAccountsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "delegates": "{{ delegates }}", 
@@ -175,8 +177,8 @@ Signs a JWT using a service account's system-managed private key.
 
 ```sql
 EXEC google.iamcredentials.service_accounts.sign_jwt 
-@projectsId='{{ projectsId }}' --required, 
-@serviceAccountsId='{{ serviceAccountsId }}' --required 
+@serviceAccountsId='{{ serviceAccountsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "delegates": "{{ delegates }}", 

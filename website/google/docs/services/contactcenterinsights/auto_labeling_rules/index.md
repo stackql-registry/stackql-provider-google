@@ -177,42 +177,42 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-autoLabelingRulesId"><code>autoLabelingRulesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-auto_labeling_rules_id"><code>auto_labeling_rules_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets an auto labeling rule.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists auto labeling rules.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-autoLabelingRuleId"><code>autoLabelingRuleId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-auto_labeling_rule_id"><code>auto_labeling_rule_id</code></a></td>
     <td>Creates an auto labeling rule.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-autoLabelingRulesId"><code>autoLabelingRulesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-auto_labeling_rules_id"><code>auto_labeling_rules_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates an auto labeling rule.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-autoLabelingRulesId"><code>autoLabelingRulesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-auto_labeling_rules_id"><code>auto_labeling_rules_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes an auto labeling rule.</td>
 </tr>
 <tr>
     <td><a href="#test"><CopyableCode code="test" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Tests auto labeling rules against a conversation.</td>
 </tr>
@@ -232,40 +232,45 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-autoLabelingRulesId">
-    <td><CopyableCode code="autoLabelingRulesId" /></td>
+<tr id="parameter-auto_labeling_rules_id">
+    <td><CopyableCode code="auto_labeling_rules_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: autoLabelingRulesId)</td>
 </tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-autoLabelingRuleId">
-    <td><CopyableCode code="autoLabelingRuleId" /></td>
+<tr id="parameter-auto_labeling_rule_id">
+    <td><CopyableCode code="auto_labeling_rule_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: autoLabelingRuleId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -295,9 +300,9 @@ labelKey,
 labelKeyType,
 updateTime
 FROM google.contactcenterinsights.auto_labeling_rules
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND autoLabelingRulesId = '{{ autoLabelingRulesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND auto_labeling_rules_id = '{{ auto_labeling_rules_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -317,10 +322,10 @@ labelKey,
 labelKeyType,
 updateTime
 FROM google.contactcenterinsights.auto_labeling_rules
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -349,9 +354,9 @@ data__displayName,
 data__labelKey,
 data__labelKeyType,
 data__name,
+locations_id,
 projectsId,
-locationsId,
-autoLabelingRuleId
+auto_labeling_rule_id
 )
 SELECT 
 {{ active }},
@@ -361,9 +366,9 @@ SELECT
 '{{ labelKey }}',
 '{{ labelKeyType }}',
 '{{ name }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ autoLabelingRuleId }}'
+'{{ auto_labeling_rule_id }}'
 RETURNING
 name,
 active,
@@ -382,11 +387,11 @@ updateTime
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: auto_labeling_rules
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the auto_labeling_rules resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the auto_labeling_rules resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the auto_labeling_rules resource.
     - name: active
       value: {{ active }}
@@ -419,8 +424,8 @@ updateTime
       value: "{{ name }}"
       description: |
         Identifier. The resource name of the auto-labeling rule. Format: projects/{project}/locations/{location}/autoLabelingRules/{auto_labeling_rule}
-    - name: autoLabelingRuleId
-      value: "{{ autoLabelingRuleId }}"
+    - name: auto_labeling_rule_id
+      value: "{{ auto_labeling_rule_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -450,10 +455,10 @@ data__labelKey = '{{ labelKey }}',
 data__labelKeyType = '{{ labelKeyType }}',
 data__name = '{{ name }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND autoLabelingRulesId = '{{ autoLabelingRulesId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND auto_labeling_rules_id = '{{ auto_labeling_rules_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 active,
@@ -483,9 +488,9 @@ Deletes an auto labeling rule.
 
 ```sql
 DELETE FROM google.contactcenterinsights.auto_labeling_rules
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND autoLabelingRulesId = '{{ autoLabelingRulesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND auto_labeling_rules_id = '{{ auto_labeling_rules_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -493,6 +498,8 @@ AND autoLabelingRulesId = '{{ autoLabelingRulesId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="test"
@@ -506,8 +513,8 @@ Tests auto labeling rules against a conversation.
 
 ```sql
 EXEC google.contactcenterinsights.auto_labeling_rules.test 
-@projectsId='{{ projectsId }}' --required, 
-@locationsId='{{ locationsId }}' --required 
+@locationsId='{{ locationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "autoLabelingRule": "{{ autoLabelingRule }}", 

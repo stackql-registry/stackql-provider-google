@@ -127,21 +127,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_rule"><CopyableCode code="get_rule" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-securityPolicy"><code>securityPolicy</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-security_policy"><code>security_policy</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-priority"><code>priority</code></a></td>
     <td>Gets a rule at the specified priority.</td>
 </tr>
 <tr>
     <td><a href="#add_rule"><CopyableCode code="add_rule" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-securityPolicy"><code>securityPolicy</code></a></td>
-    <td><a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-security_policy"><code>security_policy</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Inserts a rule into a security policy.</td>
 </tr>
 <tr>
     <td><a href="#remove_rule"><CopyableCode code="remove_rule" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-securityPolicy"><code>securityPolicy</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-security_policy"><code>security_policy</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-priority"><code>priority</code></a></td>
     <td>Deletes a rule at the specified priority.</td>
 </tr>
@@ -164,22 +164,27 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-securityPolicy">
-    <td><CopyableCode code="securityPolicy" /></td>
+<tr id="parameter-region">
+    <td><CopyableCode code="region" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-security_policy">
+    <td><CopyableCode code="security_policy" /></td>
+    <td><code>string</code></td>
+    <td> (wire: securityPolicy)</td>
 </tr>
 <tr id="parameter-priority">
     <td><CopyableCode code="priority" /></td>
     <td><code>integer (int32)</code></td>
     <td></td>
 </tr>
-<tr id="parameter-validateOnly">
-    <td><CopyableCode code="validateOnly" /></td>
+<tr id="parameter-validate_only">
+    <td><CopyableCode code="validate_only" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: validateOnly)</td>
 </tr>
 </tbody>
 </table>
@@ -210,8 +215,9 @@ priority,
 rateLimitOptions,
 redirectOptions
 FROM google.compute.security_policies_rule
-WHERE project = '{{ project }}' -- required
-AND securityPolicy = '{{ securityPolicy }}' -- required
+WHERE region = '{{ region }}' -- required
+AND security_policy = '{{ security_policy }}' -- required
+AND project = '{{ project }}' -- required
 AND priority = '{{ priority }}'
 ;
 ```
@@ -244,9 +250,10 @@ data__preview,
 data__priority,
 data__rateLimitOptions,
 data__redirectOptions,
+region,
+security_policy,
 project,
-securityPolicy,
-validateOnly
+validate_only
 )
 SELECT 
 '{{ action }}',
@@ -259,9 +266,10 @@ SELECT
 {{ priority }},
 '{{ rateLimitOptions }}',
 '{{ redirectOptions }}',
+'{{ region }}',
+'{{ security_policy }}',
 '{{ project }}',
-'{{ securityPolicy }}',
-'{{ validateOnly }}'
+'{{ validate_only }}'
 RETURNING
 id,
 name,
@@ -270,6 +278,7 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -298,11 +307,14 @@ zone
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: security_policies_rule
   props:
+    - name: region
+      value: "{{ region }}"
+      description: Required parameter for the security_policies_rule resource.
+    - name: security_policy
+      value: "{{ security_policy }}"
+      description: Required parameter for the security_policies_rule resource.
     - name: project
       value: "{{ project }}"
-      description: Required parameter for the security_policies_rule resource.
-    - name: securityPolicy
-      value: "{{ securityPolicy }}"
       description: Required parameter for the security_policies_rule resource.
     - name: action
       value: "{{ action }}"
@@ -469,8 +481,8 @@ zone
       value:
         target: "{{ target }}"
         type: "{{ type }}"
-    - name: validateOnly
-      value: {{ validateOnly }}
+    - name: validate_only
+      value: {{ validate_only }}
 `}</CodeBlock>
 
 </TabItem>
@@ -491,8 +503,9 @@ Deletes a rule at the specified priority.
 
 ```sql
 DELETE FROM google.compute.security_policies_rule
-WHERE project = '{{ project }}' --required
-AND securityPolicy = '{{ securityPolicy }}' --required
+WHERE region = '{{ region }}' --required
+AND security_policy = '{{ security_policy }}' --required
+AND project = '{{ project }}' --required
 AND priority = '{{ priority }}'
 ;
 ```

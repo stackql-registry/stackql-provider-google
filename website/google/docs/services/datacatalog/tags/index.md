@@ -147,63 +147,63 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_entry_groups_entries_tags_list"><CopyableCode code="projects_locations_entry_groups_entries_tags_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-entryGroupsId"><code>entryGroupsId</code></a>, <a href="#parameter-entriesId"><code>entriesId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-entry_groups_id"><code>entry_groups_id</code></a>, <a href="#parameter-entries_id"><code>entries_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists tags assigned to an Entry. The columns in the response are lowercased.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_entry_groups_tags_list"><CopyableCode code="projects_locations_entry_groups_tags_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-entryGroupsId"><code>entryGroupsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-entry_groups_id"><code>entry_groups_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists tags assigned to an Entry. The columns in the response are lowercased.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_entry_groups_entries_tags_create"><CopyableCode code="projects_locations_entry_groups_entries_tags_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-entryGroupsId"><code>entryGroupsId</code></a>, <a href="#parameter-entriesId"><code>entriesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-entry_groups_id"><code>entry_groups_id</code></a>, <a href="#parameter-entries_id"><code>entries_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates a tag and assigns it to: * An Entry if the method name is `projects.locations.entryGroups.entries.tags.create`. * Or EntryGroupif the method name is `projects.locations.entryGroups.tags.create`. Note: The project identified by the `parent` parameter for the [tag] (https://cloud.google.com/data-catalog/docs/reference/rest/v1/projects.locations.entryGroups.entries.tags/create#path-parameters) and the [tag template] (https://cloud.google.com/data-catalog/docs/reference/rest/v1/projects.locations.tagTemplates/create#path-parameters) used to create the tag must be in the same organization.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_entry_groups_tags_create"><CopyableCode code="projects_locations_entry_groups_tags_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-entryGroupsId"><code>entryGroupsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-entry_groups_id"><code>entry_groups_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates a tag and assigns it to: * An Entry if the method name is `projects.locations.entryGroups.entries.tags.create`. * Or EntryGroupif the method name is `projects.locations.entryGroups.tags.create`. Note: The project identified by the `parent` parameter for the [tag] (https://cloud.google.com/data-catalog/docs/reference/rest/v1/projects.locations.entryGroups.entries.tags/create#path-parameters) and the [tag template] (https://cloud.google.com/data-catalog/docs/reference/rest/v1/projects.locations.tagTemplates/create#path-parameters) used to create the tag must be in the same organization.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_entry_groups_entries_tags_patch"><CopyableCode code="projects_locations_entry_groups_entries_tags_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-entryGroupsId"><code>entryGroupsId</code></a>, <a href="#parameter-entriesId"><code>entriesId</code></a>, <a href="#parameter-tagsId"><code>tagsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-entry_groups_id"><code>entry_groups_id</code></a>, <a href="#parameter-entries_id"><code>entries_id</code></a>, <a href="#parameter-tags_id"><code>tags_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates an existing tag.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_entry_groups_tags_patch"><CopyableCode code="projects_locations_entry_groups_tags_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-entryGroupsId"><code>entryGroupsId</code></a>, <a href="#parameter-tagsId"><code>tagsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-entry_groups_id"><code>entry_groups_id</code></a>, <a href="#parameter-tags_id"><code>tags_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates an existing tag.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_entry_groups_entries_tags_delete"><CopyableCode code="projects_locations_entry_groups_entries_tags_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-entryGroupsId"><code>entryGroupsId</code></a>, <a href="#parameter-entriesId"><code>entriesId</code></a>, <a href="#parameter-tagsId"><code>tagsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-entry_groups_id"><code>entry_groups_id</code></a>, <a href="#parameter-entries_id"><code>entries_id</code></a>, <a href="#parameter-tags_id"><code>tags_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a tag.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_entry_groups_tags_delete"><CopyableCode code="projects_locations_entry_groups_tags_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-entryGroupsId"><code>entryGroupsId</code></a>, <a href="#parameter-tagsId"><code>tagsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-entry_groups_id"><code>entry_groups_id</code></a>, <a href="#parameter-tags_id"><code>tags_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a tag.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_entry_groups_entries_tags_reconcile"><CopyableCode code="projects_locations_entry_groups_entries_tags_reconcile" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-entryGroupsId"><code>entryGroupsId</code></a>, <a href="#parameter-entriesId"><code>entriesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-entryGroupsId"><code>entryGroupsId</code></a>, <a href="#parameter-entriesId"><code>entriesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>`ReconcileTags` creates or updates a list of tags on the entry. If the ReconcileTagsRequest.force_delete_missing parameter is set, the operation deletes tags not included in the input tag list. `ReconcileTags` returns a long-running operation resource that can be queried with Operations.GetOperation to return ReconcileTagsMetadata and a ReconcileTagsResponse message. Note: SearchCatalog might return stale search results for up to 24 hours after the `ReconcileTags` operation completes.</td>
 </tr>
@@ -228,40 +228,55 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-entries_id">
+    <td><CopyableCode code="entries_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: entriesId)</td>
+</tr>
 <tr id="parameter-entryGroupsId">
     <td><CopyableCode code="entryGroupsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-entry_groups_id">
+    <td><CopyableCode code="entry_groups_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: entryGroupsId)</td>
 </tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-tagsId">
-    <td><CopyableCode code="tagsId" /></td>
+<tr id="parameter-tags_id">
+    <td><CopyableCode code="tags_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: tagsId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -288,12 +303,12 @@ fields,
 template,
 templateDisplayName
 FROM google.datacatalog.tags
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND entryGroupsId = '{{ entryGroupsId }}' -- required
-AND entriesId = '{{ entriesId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND entry_groups_id = '{{ entry_groups_id }}' -- required
+AND entries_id = '{{ entries_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -310,11 +325,11 @@ fields,
 template,
 templateDisplayName
 FROM google.datacatalog.tags
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND entryGroupsId = '{{ entryGroupsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND entry_groups_id = '{{ entry_groups_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -341,20 +356,20 @@ data__column,
 data__fields,
 data__name,
 data__template,
-projectsId,
-locationsId,
-entryGroupsId,
-entriesId
+locations_id,
+entry_groups_id,
+entries_id,
+projectsId
 )
 SELECT 
 '{{ column }}',
 '{{ fields }}',
 '{{ name }}',
 '{{ template }}',
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ entryGroupsId }}',
-'{{ entriesId }}'
+'{{ locations_id }}',
+'{{ entry_groups_id }}',
+'{{ entries_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 column,
@@ -375,18 +390,18 @@ data__column,
 data__fields,
 data__name,
 data__template,
-projectsId,
-locationsId,
-entryGroupsId
+locations_id,
+entry_groups_id,
+projectsId
 )
 SELECT 
 '{{ column }}',
 '{{ fields }}',
 '{{ name }}',
 '{{ template }}',
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ entryGroupsId }}'
+'{{ locations_id }}',
+'{{ entry_groups_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 column,
@@ -402,17 +417,17 @@ templateDisplayName
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: tags
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the tags resource.
+    - name: entry_groups_id
+      value: "{{ entry_groups_id }}"
+      description: Required parameter for the tags resource.
+    - name: entries_id
+      value: "{{ entries_id }}"
+      description: Required parameter for the tags resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the tags resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the tags resource.
-    - name: entryGroupsId
-      value: "{{ entryGroupsId }}"
-      description: Required parameter for the tags resource.
-    - name: entriesId
-      value: "{{ entriesId }}"
       description: Required parameter for the tags resource.
     - name: column
       value: "{{ column }}"
@@ -457,12 +472,12 @@ data__fields = '{{ fields }}',
 data__name = '{{ name }}',
 data__template = '{{ template }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND entryGroupsId = '{{ entryGroupsId }}' --required
-AND entriesId = '{{ entriesId }}' --required
-AND tagsId = '{{ tagsId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND entry_groups_id = '{{ entry_groups_id }}' --required
+AND entries_id = '{{ entries_id }}' --required
+AND tags_id = '{{ tags_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 column,
@@ -484,11 +499,11 @@ data__fields = '{{ fields }}',
 data__name = '{{ name }}',
 data__template = '{{ template }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND entryGroupsId = '{{ entryGroupsId }}' --required
-AND tagsId = '{{ tagsId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND entry_groups_id = '{{ entry_groups_id }}' --required
+AND tags_id = '{{ tags_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 column,
@@ -516,11 +531,11 @@ Deletes a tag.
 
 ```sql
 DELETE FROM google.datacatalog.tags
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND entryGroupsId = '{{ entryGroupsId }}' --required
-AND entriesId = '{{ entriesId }}' --required
-AND tagsId = '{{ tagsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND entry_groups_id = '{{ entry_groups_id }}' --required
+AND entries_id = '{{ entries_id }}' --required
+AND tags_id = '{{ tags_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -530,10 +545,10 @@ Deletes a tag.
 
 ```sql
 DELETE FROM google.datacatalog.tags
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND entryGroupsId = '{{ entryGroupsId }}' --required
-AND tagsId = '{{ tagsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND entry_groups_id = '{{ entry_groups_id }}' --required
+AND tags_id = '{{ tags_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -541,6 +556,8 @@ AND tagsId = '{{ tagsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_locations_entry_groups_entries_tags_reconcile"
@@ -554,10 +571,10 @@ AND tagsId = '{{ tagsId }}' --required
 
 ```sql
 EXEC google.datacatalog.tags.projects_locations_entry_groups_entries_tags_reconcile 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @entryGroupsId='{{ entryGroupsId }}' --required, 
-@entriesId='{{ entriesId }}' --required 
+@entriesId='{{ entriesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "forceDeleteMissing": {{ forceDeleteMissing }}, 

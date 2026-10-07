@@ -137,49 +137,49 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-qaScorecardsId"><code>qaScorecardsId</code></a>, <a href="#parameter-revisionsId"><code>revisionsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-qa_scorecards_id"><code>qa_scorecards_id</code></a>, <a href="#parameter-revisions_id"><code>revisions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a QaScorecardRevision.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-qaScorecardsId"><code>qaScorecardsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-qaScorecardSources"><code>qaScorecardSources</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-qa_scorecards_id"><code>qa_scorecards_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-qa_scorecard_sources"><code>qa_scorecard_sources</code></a></td>
     <td>Lists all revisions under the parent QaScorecard.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-qaScorecardsId"><code>qaScorecardsId</code></a></td>
-    <td><a href="#parameter-qaScorecardRevisionId"><code>qaScorecardRevisionId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-qa_scorecards_id"><code>qa_scorecards_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-qa_scorecard_revision_id"><code>qa_scorecard_revision_id</code></a></td>
     <td>Creates a QaScorecardRevision.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-qaScorecardsId"><code>qaScorecardsId</code></a>, <a href="#parameter-revisionsId"><code>revisionsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-qa_scorecards_id"><code>qa_scorecards_id</code></a>, <a href="#parameter-revisions_id"><code>revisions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-force"><code>force</code></a></td>
     <td>Deletes a QaScorecardRevision.</td>
 </tr>
 <tr>
     <td><a href="#deploy"><CopyableCode code="deploy" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-qaScorecardsId"><code>qaScorecardsId</code></a>, <a href="#parameter-revisionsId"><code>revisionsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-qaScorecardsId"><code>qaScorecardsId</code></a>, <a href="#parameter-revisionsId"><code>revisionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deploy a QaScorecardRevision.</td>
 </tr>
 <tr>
     <td><a href="#tune_qa_scorecard_revision"><CopyableCode code="tune_qa_scorecard_revision" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-qaScorecardsId"><code>qaScorecardsId</code></a>, <a href="#parameter-revisionsId"><code>revisionsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-qaScorecardsId"><code>qaScorecardsId</code></a>, <a href="#parameter-revisionsId"><code>revisionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Fine tune one or more QaModels.</td>
 </tr>
 <tr>
     <td><a href="#undeploy"><CopyableCode code="undeploy" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-qaScorecardsId"><code>qaScorecardsId</code></a>, <a href="#parameter-revisionsId"><code>revisionsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-qaScorecardsId"><code>qaScorecardsId</code></a>, <a href="#parameter-revisionsId"><code>revisionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Undeploy a QaScorecardRevision.</td>
 </tr>
@@ -204,20 +204,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-qaScorecardsId">
     <td><CopyableCode code="qaScorecardsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-qa_scorecards_id">
+    <td><CopyableCode code="qa_scorecards_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: qaScorecardsId)</td>
+</tr>
 <tr id="parameter-revisionsId">
     <td><CopyableCode code="revisionsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-revisions_id">
+    <td><CopyableCode code="revisions_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: revisionsId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
@@ -229,25 +244,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>boolean</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-qaScorecardRevisionId">
-    <td><CopyableCode code="qaScorecardRevisionId" /></td>
+<tr id="parameter-qa_scorecard_revision_id">
+    <td><CopyableCode code="qa_scorecard_revision_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: qaScorecardRevisionId)</td>
 </tr>
-<tr id="parameter-qaScorecardSources">
-    <td><CopyableCode code="qaScorecardSources" /></td>
+<tr id="parameter-qa_scorecard_sources">
+    <td><CopyableCode code="qa_scorecard_sources" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: qaScorecardSources)</td>
 </tr>
 </tbody>
 </table>
@@ -273,10 +288,10 @@ createTime,
 snapshot,
 state
 FROM google.contactcenterinsights.revisions
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND qaScorecardsId = '{{ qaScorecardsId }}' -- required
-AND revisionsId = '{{ revisionsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND qa_scorecards_id = '{{ qa_scorecards_id }}' -- required
+AND revisions_id = '{{ revisions_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -292,13 +307,13 @@ createTime,
 snapshot,
 state
 FROM google.contactcenterinsights.revisions
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND qaScorecardsId = '{{ qaScorecardsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND qa_scorecards_id = '{{ qa_scorecards_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND qaScorecardSources = '{{ qaScorecardSources }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND qa_scorecard_sources = '{{ qa_scorecard_sources }}'
 ;
 ```
 </TabItem>
@@ -322,18 +337,18 @@ Creates a QaScorecardRevision.
 INSERT INTO google.contactcenterinsights.revisions (
 data__name,
 data__snapshot,
+locations_id,
+qa_scorecards_id,
 projectsId,
-locationsId,
-qaScorecardsId,
-qaScorecardRevisionId
+qa_scorecard_revision_id
 )
 SELECT 
 '{{ name }}',
 '{{ snapshot }}',
+'{{ locations_id }}',
+'{{ qa_scorecards_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ qaScorecardsId }}',
-'{{ qaScorecardRevisionId }}'
+'{{ qa_scorecard_revision_id }}'
 RETURNING
 name,
 alternateIds,
@@ -348,14 +363,14 @@ state
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: revisions
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the revisions resource.
+    - name: qa_scorecards_id
+      value: "{{ qa_scorecards_id }}"
+      description: Required parameter for the revisions resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the revisions resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the revisions resource.
-    - name: qaScorecardsId
-      value: "{{ qaScorecardsId }}"
       description: Required parameter for the revisions resource.
     - name: name
       value: "{{ name }}"
@@ -372,8 +387,8 @@ state
         name: "{{ name }}"
         source: "{{ source }}"
         updateTime: "{{ updateTime }}"
-    - name: qaScorecardRevisionId
-      value: "{{ qaScorecardRevisionId }}"
+    - name: qa_scorecard_revision_id
+      value: "{{ qa_scorecard_revision_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -394,10 +409,10 @@ Deletes a QaScorecardRevision.
 
 ```sql
 DELETE FROM google.contactcenterinsights.revisions
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND qaScorecardsId = '{{ qaScorecardsId }}' --required
-AND revisionsId = '{{ revisionsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND qa_scorecards_id = '{{ qa_scorecards_id }}' --required
+AND revisions_id = '{{ revisions_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 AND force = '{{ force }}'
 ;
 ```
@@ -406,6 +421,8 @@ AND force = '{{ force }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="deploy"
@@ -421,10 +438,10 @@ Deploy a QaScorecardRevision.
 
 ```sql
 EXEC google.contactcenterinsights.revisions.deploy 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @qaScorecardsId='{{ qaScorecardsId }}' --required, 
-@revisionsId='{{ revisionsId }}' --required
+@revisionsId='{{ revisionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -434,10 +451,10 @@ Fine tune one or more QaModels.
 
 ```sql
 EXEC google.contactcenterinsights.revisions.tune_qa_scorecard_revision 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @qaScorecardsId='{{ qaScorecardsId }}' --required, 
-@revisionsId='{{ revisionsId }}' --required 
+@revisionsId='{{ revisionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "filter": "{{ filter }}", 
@@ -452,10 +469,10 @@ Undeploy a QaScorecardRevision.
 
 ```sql
 EXEC google.contactcenterinsights.revisions.undeploy 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @qaScorecardsId='{{ qaScorecardsId }}' --required, 
-@revisionsId='{{ revisionsId }}' --required
+@revisionsId='{{ revisionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>

@@ -53,7 +53,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#add_auth_token"><CopyableCode code="add_auth_token" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a>, <a href="#parameter-tokenAuthUsersId"><code>tokenAuthUsersId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-clusters_id"><code>clusters_id</code></a>, <a href="#parameter-token_auth_users_id"><code>token_auth_users_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Adds a auth token for a user of a token based auth enabled cluster.</td>
 </tr>
@@ -73,25 +73,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-clustersId">
-    <td><CopyableCode code="clustersId" /></td>
+<tr id="parameter-clusters_id">
+    <td><CopyableCode code="clusters_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: clustersId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-tokenAuthUsersId">
-    <td><CopyableCode code="tokenAuthUsersId" /></td>
+<tr id="parameter-token_auth_users_id">
+    <td><CopyableCode code="token_auth_users_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: tokenAuthUsersId)</td>
 </tr>
 </tbody>
 </table>
@@ -112,17 +112,17 @@ Adds a auth token for a user of a token based auth enabled cluster.
 ```sql
 INSERT INTO google.redis.token_auth_users_auth_token (
 data__authToken,
-projectsId,
-locationsId,
-clustersId,
-tokenAuthUsersId
+locations_id,
+clusters_id,
+token_auth_users_id,
+projectsId
 )
 SELECT 
 '{{ authToken }}',
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ clustersId }}',
-'{{ tokenAuthUsersId }}'
+'{{ locations_id }}',
+'{{ clusters_id }}',
+'{{ token_auth_users_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 done,
@@ -137,17 +137,17 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: token_auth_users_auth_token
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the token_auth_users_auth_token resource.
+    - name: clusters_id
+      value: "{{ clusters_id }}"
+      description: Required parameter for the token_auth_users_auth_token resource.
+    - name: token_auth_users_id
+      value: "{{ token_auth_users_id }}"
+      description: Required parameter for the token_auth_users_auth_token resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the token_auth_users_auth_token resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the token_auth_users_auth_token resource.
-    - name: clustersId
-      value: "{{ clustersId }}"
-      description: Required parameter for the token_auth_users_auth_token resource.
-    - name: tokenAuthUsersId
-      value: "{{ tokenAuthUsersId }}"
       description: Required parameter for the token_auth_users_auth_token resource.
     - name: authToken
       description: |

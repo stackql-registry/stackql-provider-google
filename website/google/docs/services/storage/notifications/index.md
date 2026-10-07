@@ -143,28 +143,28 @@ The following methods are available for this resource:
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-bucket"><code>bucket</code></a>, <a href="#parameter-notification"><code>notification</code></a></td>
-    <td><a href="#parameter-userProject"><code>userProject</code></a></td>
+    <td><a href="#parameter-user_project"><code>user_project</code></a></td>
     <td>View a notification configuration.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-bucket"><code>bucket</code></a></td>
-    <td><a href="#parameter-userProject"><code>userProject</code></a></td>
+    <td><a href="#parameter-user_project"><code>user_project</code></a></td>
     <td>Retrieves a list of notification subscriptions for a given bucket.</td>
 </tr>
 <tr>
     <td><a href="#insert"><CopyableCode code="insert" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-bucket"><code>bucket</code></a></td>
-    <td><a href="#parameter-userProject"><code>userProject</code></a></td>
+    <td><a href="#parameter-user_project"><code>user_project</code></a></td>
     <td>Creates a notification subscription for a given bucket.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-bucket"><code>bucket</code></a>, <a href="#parameter-notification"><code>notification</code></a></td>
-    <td><a href="#parameter-userProject"><code>userProject</code></a></td>
+    <td><a href="#parameter-user_project"><code>user_project</code></a></td>
     <td>Permanently deletes a notification subscription.</td>
 </tr>
 </tbody>
@@ -193,10 +193,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-userProject">
-    <td><CopyableCode code="userProject" /></td>
+<tr id="parameter-user_project">
+    <td><CopyableCode code="user_project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: userProject)</td>
 </tr>
 </tbody>
 </table>
@@ -228,7 +228,7 @@ topic
 FROM google.storage.notifications
 WHERE bucket = '{{ bucket }}' -- required
 AND notification = '{{ notification }}' -- required
-AND userProject = '{{ userProject }}'
+AND user_project = '{{ user_project }}'
 ;
 ```
 </TabItem>
@@ -242,7 +242,7 @@ items,
 kind
 FROM google.storage.notifications
 WHERE bucket = '{{ bucket }}' -- required
-AND userProject = '{{ userProject }}'
+AND user_project = '{{ user_project }}'
 ;
 ```
 </TabItem>
@@ -274,7 +274,7 @@ data__payload_format,
 data__selfLink,
 data__topic,
 bucket,
-userProject
+user_project
 )
 SELECT 
 '{{ custom_attributes }}',
@@ -287,7 +287,7 @@ SELECT
 '{{ selfLink }}',
 '{{ topic }}',
 '{{ bucket }}',
-'{{ userProject }}'
+'{{ user_project }}'
 RETURNING
 id,
 custom_attributes,
@@ -348,8 +348,8 @@ topic
       value: "{{ topic }}"
       description: |
         The Cloud PubSub topic to which this subscription publishes. Formatted as: '//pubsub.googleapis.com/projects/{project-identifier}/topics/{my-topic}'
-    - name: userProject
-      value: "{{ userProject }}"
+    - name: user_project
+      value: "{{ user_project }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -372,7 +372,7 @@ Permanently deletes a notification subscription.
 DELETE FROM google.storage.notifications
 WHERE bucket = '{{ bucket }}' --required
 AND notification = '{{ notification }}' --required
-AND userProject = '{{ userProject }}'
+AND user_project = '{{ user_project }}'
 ;
 ```
 </TabItem>

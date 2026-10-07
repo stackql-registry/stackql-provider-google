@@ -163,42 +163,42 @@ The following methods are available for this resource:
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-bucket"><code>bucket</code></a>, <a href="#parameter-entity"><code>entity</code></a></td>
-    <td><a href="#parameter-userProject"><code>userProject</code></a></td>
+    <td><a href="#parameter-user_project"><code>user_project</code></a></td>
     <td>Returns the default object ACL entry for the specified entity on the specified bucket.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-bucket"><code>bucket</code></a></td>
-    <td><a href="#parameter-ifMetagenerationMatch"><code>ifMetagenerationMatch</code></a>, <a href="#parameter-ifMetagenerationNotMatch"><code>ifMetagenerationNotMatch</code></a>, <a href="#parameter-userProject"><code>userProject</code></a></td>
+    <td><a href="#parameter-if_metageneration_match"><code>if_metageneration_match</code></a>, <a href="#parameter-if_metageneration_not_match"><code>if_metageneration_not_match</code></a>, <a href="#parameter-user_project"><code>user_project</code></a></td>
     <td>Retrieves default object ACL entries on the specified bucket.</td>
 </tr>
 <tr>
     <td><a href="#insert"><CopyableCode code="insert" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-bucket"><code>bucket</code></a></td>
-    <td><a href="#parameter-userProject"><code>userProject</code></a></td>
+    <td><a href="#parameter-user_project"><code>user_project</code></a></td>
     <td>Creates a new default object ACL entry on the specified bucket.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-bucket"><code>bucket</code></a>, <a href="#parameter-entity"><code>entity</code></a></td>
-    <td><a href="#parameter-userProject"><code>userProject</code></a></td>
+    <td><a href="#parameter-user_project"><code>user_project</code></a></td>
     <td>Patches a default object ACL entry on the specified bucket.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-bucket"><code>bucket</code></a>, <a href="#parameter-entity"><code>entity</code></a></td>
-    <td><a href="#parameter-userProject"><code>userProject</code></a></td>
+    <td><a href="#parameter-user_project"><code>user_project</code></a></td>
     <td>Updates a default object ACL entry on the specified bucket.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-bucket"><code>bucket</code></a>, <a href="#parameter-entity"><code>entity</code></a></td>
-    <td><a href="#parameter-userProject"><code>userProject</code></a></td>
+    <td><a href="#parameter-user_project"><code>user_project</code></a></td>
     <td>Permanently deletes the default object ACL entry for the specified entity on the specified bucket.</td>
 </tr>
 </tbody>
@@ -227,20 +227,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-ifMetagenerationMatch">
-    <td><CopyableCode code="ifMetagenerationMatch" /></td>
+<tr id="parameter-if_metageneration_match">
+    <td><CopyableCode code="if_metageneration_match" /></td>
     <td><code>string (int64)</code></td>
-    <td></td>
+    <td> (wire: ifMetagenerationMatch)</td>
 </tr>
-<tr id="parameter-ifMetagenerationNotMatch">
-    <td><CopyableCode code="ifMetagenerationNotMatch" /></td>
+<tr id="parameter-if_metageneration_not_match">
+    <td><CopyableCode code="if_metageneration_not_match" /></td>
     <td><code>string (int64)</code></td>
-    <td></td>
+    <td> (wire: ifMetagenerationNotMatch)</td>
 </tr>
-<tr id="parameter-userProject">
-    <td><CopyableCode code="userProject" /></td>
+<tr id="parameter-user_project">
+    <td><CopyableCode code="user_project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: userProject)</td>
 </tr>
 </tbody>
 </table>
@@ -276,7 +276,7 @@ selfLink
 FROM google.storage.default_object_access_controls
 WHERE bucket = '{{ bucket }}' -- required
 AND entity = '{{ entity }}' -- required
-AND userProject = '{{ userProject }}'
+AND user_project = '{{ user_project }}'
 ;
 ```
 </TabItem>
@@ -290,9 +290,9 @@ items,
 kind
 FROM google.storage.default_object_access_controls
 WHERE bucket = '{{ bucket }}' -- required
-AND ifMetagenerationMatch = '{{ ifMetagenerationMatch }}'
-AND ifMetagenerationNotMatch = '{{ ifMetagenerationNotMatch }}'
-AND userProject = '{{ userProject }}'
+AND if_metageneration_match = '{{ if_metageneration_match }}'
+AND if_metageneration_not_match = '{{ if_metageneration_not_match }}'
+AND user_project = '{{ user_project }}'
 ;
 ```
 </TabItem>
@@ -328,7 +328,7 @@ data__projectTeam,
 data__role,
 data__selfLink,
 bucket,
-userProject
+user_project
 )
 SELECT 
 '{{ bucket }}',
@@ -345,7 +345,7 @@ SELECT
 '{{ role }}',
 '{{ selfLink }}',
 '{{ bucket }}',
-'{{ userProject }}'
+'{{ user_project }}'
 RETURNING
 id,
 bucket,
@@ -437,8 +437,8 @@ selfLink
       value: "{{ selfLink }}"
       description: |
         The link to this access-control entry.
-    - name: userProject
-      value: "{{ userProject }}"
+    - name: user_project
+      value: "{{ user_project }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -476,7 +476,7 @@ data__selfLink = '{{ selfLink }}'
 WHERE 
 bucket = '{{ bucket }}' --required
 AND entity = '{{ entity }}' --required
-AND userProject = '{{ userProject}}'
+AND user_project = '{{ user_project}}'
 RETURNING
 id,
 bucket,
@@ -527,7 +527,7 @@ data__selfLink = '{{ selfLink }}'
 WHERE 
 bucket = '{{ bucket }}' --required
 AND entity = '{{ entity }}' --required
-AND userProject = '{{ userProject}}'
+AND user_project = '{{ user_project}}'
 RETURNING
 id,
 bucket,
@@ -563,7 +563,7 @@ Permanently deletes the default object ACL entry for the specified entity on the
 DELETE FROM google.storage.default_object_access_controls
 WHERE bucket = '{{ bucket }}' --required
 AND entity = '{{ entity }}' --required
-AND userProject = '{{ userProject }}'
+AND user_project = '{{ user_project }}'
 ;
 ```
 </TabItem>

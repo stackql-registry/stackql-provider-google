@@ -197,7 +197,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_topics_get"><CopyableCode code="projects_topics_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-topicsId"><code>topicsId</code></a></td>
+    <td><a href="#parameter-topics_id"><code>topics_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the configuration of a topic.</td>
 </tr>
@@ -205,34 +205,34 @@ The following methods are available for this resource:
     <td><a href="#projects_topics_list"><CopyableCode code="projects_topics_list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists matching topics.</td>
 </tr>
 <tr>
     <td><a href="#projects_topics_patch"><CopyableCode code="projects_topics_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-topicsId"><code>topicsId</code></a></td>
+    <td><a href="#parameter-topics_id"><code>topics_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Updates an existing topic by updating the fields specified in the update mask. Note that certain properties of a topic are not modifiable.</td>
 </tr>
 <tr>
     <td><a href="#projects_topics_delete"><CopyableCode code="projects_topics_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-topicsId"><code>topicsId</code></a></td>
+    <td><a href="#parameter-topics_id"><code>topics_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes the topic with the given name. Returns `NOT_FOUND` if the topic does not exist. After a topic is deleted, a new topic may be created with the same name; this is an entirely new topic with none of the old configuration or subscriptions. Existing subscriptions to this topic are not deleted, but their `topic` field is set to `_deleted-topic_`.</td>
 </tr>
 <tr>
     <td><a href="#projects_topics_create"><CopyableCode code="projects_topics_create" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-topicsId"><code>topicsId</code></a></td>
+    <td><a href="#parameter-topicsId"><code>topicsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates the given topic with the given name. See the [resource name rules] (https://cloud.google.com/pubsub/docs/pubsub-basics#resource_names).</td>
 </tr>
 <tr>
     <td><a href="#projects_topics_publish"><CopyableCode code="projects_topics_publish" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-topicsId"><code>topicsId</code></a></td>
+    <td><a href="#parameter-topicsId"><code>topicsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Adds one or more messages to the topic. Returns `NOT_FOUND` if the topic does not exist.</td>
 </tr>
@@ -255,22 +255,27 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-topicsId">
     <td><CopyableCode code="topicsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
-    <td><code>integer (int32)</code></td>
-    <td></td>
-</tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-topics_id">
+    <td><CopyableCode code="topics_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: topicsId)</td>
+</tr>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
+    <td><code>integer (int32)</code></td>
+    <td> (wire: pageSize)</td>
+</tr>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
+    <td><code>string</code></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -302,8 +307,8 @@ schemaSettings,
 state,
 tags
 FROM google.pubsub.topics
-WHERE projectsId = '{{ projectsId }}' -- required
-AND topicsId = '{{ topicsId }}' -- required
+WHERE topics_id = '{{ topics_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -326,8 +331,8 @@ state,
 tags
 FROM google.pubsub.topics
 WHERE projectsId = '{{ projectsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -352,8 +357,8 @@ SET
 data__topic = '{{ topic }}',
 data__updateMask = '{{ updateMask }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND topicsId = '{{ topicsId }}' --required
+topics_id = '{{ topics_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 RETURNING
 name,
 ingestionDataSourceSettings,
@@ -385,8 +390,8 @@ Deletes the topic with the given name. Returns `NOT_FOUND` if the topic does not
 
 ```sql
 DELETE FROM google.pubsub.topics
-WHERE projectsId = '{{ projectsId }}' --required
-AND topicsId = '{{ topicsId }}' --required
+WHERE topics_id = '{{ topics_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -394,6 +399,8 @@ AND topicsId = '{{ topicsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_topics_create"
@@ -408,8 +415,8 @@ Creates the given topic with the given name. See the [resource name rules] (http
 
 ```sql
 EXEC google.pubsub.topics.projects_topics_create 
-@projectsId='{{ projectsId }}' --required, 
-@topicsId='{{ topicsId }}' --required 
+@topicsId='{{ topicsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "ingestionDataSourceSettings": "{{ ingestionDataSourceSettings }}", 
@@ -432,8 +439,8 @@ Adds one or more messages to the topic. Returns `NOT_FOUND` if the topic does no
 
 ```sql
 EXEC google.pubsub.topics.projects_topics_publish 
-@projectsId='{{ projectsId }}' --required, 
-@topicsId='{{ topicsId }}' --required 
+@topicsId='{{ topicsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "messages": "{{ messages }}"

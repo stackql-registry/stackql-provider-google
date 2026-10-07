@@ -147,29 +147,29 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-odbNetworksId"><code>odbNetworksId</code></a>, <a href="#parameter-odbSubnetsId"><code>odbSubnetsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-odb_networks_id"><code>odb_networks_id</code></a>, <a href="#parameter-odb_subnets_id"><code>odb_subnets_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets details of a single ODB Subnet.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-odbNetworksId"><code>odbNetworksId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-odb_networks_id"><code>odb_networks_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all the ODB Subnets in a given ODB Network.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-odbNetworksId"><code>odbNetworksId</code></a></td>
-    <td><a href="#parameter-odbSubnetId"><code>odbSubnetId</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-odb_networks_id"><code>odb_networks_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-odb_subnet_id"><code>odb_subnet_id</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Creates a new ODB Subnet in a given ODB Network.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-odbNetworksId"><code>odbNetworksId</code></a>, <a href="#parameter-odbSubnetsId"><code>odbSubnetsId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-odb_networks_id"><code>odb_networks_id</code></a>, <a href="#parameter-odb_subnets_id"><code>odb_subnets_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes a single ODB Subnet.</td>
 </tr>
 </tbody>
@@ -188,55 +188,55 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
-<tr id="parameter-odbNetworksId">
-    <td><CopyableCode code="odbNetworksId" /></td>
+<tr id="parameter-odb_networks_id">
+    <td><CopyableCode code="odb_networks_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: odbNetworksId)</td>
 </tr>
-<tr id="parameter-odbSubnetsId">
-    <td><CopyableCode code="odbSubnetsId" /></td>
+<tr id="parameter-odb_subnets_id">
+    <td><CopyableCode code="odb_subnets_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: odbSubnetsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-odbSubnetId">
-    <td><CopyableCode code="odbSubnetId" /></td>
+<tr id="parameter-odb_subnet_id">
+    <td><CopyableCode code="odb_subnet_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: odbSubnetId)</td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
 </tbody>
 </table>
@@ -263,10 +263,10 @@ labels,
 purpose,
 state
 FROM google.oracledatabase.odb_subnets
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND odbNetworksId = '{{ odbNetworksId }}' -- required
-AND odbSubnetsId = '{{ odbSubnetsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND odb_networks_id = '{{ odb_networks_id }}' -- required
+AND odb_subnets_id = '{{ odb_subnets_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -283,13 +283,13 @@ labels,
 purpose,
 state
 FROM google.oracledatabase.odb_subnets
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND odbNetworksId = '{{ odbNetworksId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND odb_networks_id = '{{ odb_networks_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -315,22 +315,22 @@ data__cidrRange,
 data__labels,
 data__name,
 data__purpose,
+locations_id,
+odb_networks_id,
 projectsId,
-locationsId,
-odbNetworksId,
-odbSubnetId,
-requestId
+odb_subnet_id,
+request_id
 )
 SELECT 
 '{{ cidrRange }}',
 '{{ labels }}',
 '{{ name }}',
 '{{ purpose }}',
+'{{ locations_id }}',
+'{{ odb_networks_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ odbNetworksId }}',
-'{{ odbSubnetId }}',
-'{{ requestId }}'
+'{{ odb_subnet_id }}',
+'{{ request_id }}'
 RETURNING
 name,
 done,
@@ -345,14 +345,14 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: odb_subnets
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the odb_subnets resource.
+    - name: odb_networks_id
+      value: "{{ odb_networks_id }}"
+      description: Required parameter for the odb_subnets resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the odb_subnets resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the odb_subnets resource.
-    - name: odbNetworksId
-      value: "{{ odbNetworksId }}"
       description: Required parameter for the odb_subnets resource.
     - name: cidrRange
       value: "{{ cidrRange }}"
@@ -371,10 +371,10 @@ response
       description: |
         Required. Purpose of the subnet.
       valid_values: ['PURPOSE_UNSPECIFIED', 'CLIENT_SUBNET', 'BACKUP_SUBNET']
-    - name: odbSubnetId
-      value: "{{ odbSubnetId }}"
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: odb_subnet_id
+      value: "{{ odb_subnet_id }}"
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -395,11 +395,11 @@ Deletes a single ODB Subnet.
 
 ```sql
 DELETE FROM google.oracledatabase.odb_subnets
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND odbNetworksId = '{{ odbNetworksId }}' --required
-AND odbSubnetsId = '{{ odbSubnetsId }}' --required
-AND requestId = '{{ requestId }}'
+WHERE locations_id = '{{ locations_id }}' --required
+AND odb_networks_id = '{{ odb_networks_id }}' --required
+AND odb_subnets_id = '{{ odb_subnets_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>

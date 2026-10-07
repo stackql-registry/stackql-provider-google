@@ -60,7 +60,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#annotate"><CopyableCode code="annotate" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-assessmentsId"><code>assessmentsId</code></a></td>
+    <td><a href="#parameter-assessmentsId"><code>assessmentsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Annotates a previously created Assessment to provide additional information on whether the event turned out to be authentic or fraudulent.</td>
 </tr>
@@ -88,7 +88,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 </tbody>
 </table>
@@ -254,6 +254,8 @@ tokenProperties
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
     defaultValue="annotate"
     values={[
@@ -266,8 +268,8 @@ Annotates a previously created Assessment to provide additional information on w
 
 ```sql
 EXEC google.recaptchaenterprise.assessments.annotate 
-@projectsId='{{ projectsId }}' --required, 
-@assessmentsId='{{ assessmentsId }}' --required 
+@assessmentsId='{{ assessmentsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "accountId": "{{ accountId }}", 

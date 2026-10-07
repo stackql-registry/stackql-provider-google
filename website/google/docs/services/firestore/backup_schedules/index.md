@@ -122,35 +122,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a>, <a href="#parameter-backupSchedulesId"><code>backupSchedulesId</code></a></td>
+    <td><a href="#parameter-databases_id"><code>databases_id</code></a>, <a href="#parameter-backup_schedules_id"><code>backup_schedules_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets information about a backup schedule.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a></td>
+    <td><a href="#parameter-databases_id"><code>databases_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>List backup schedules.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a></td>
+    <td><a href="#parameter-databases_id"><code>databases_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates a backup schedule on a database. At most two backup schedules can be configured on a database, one daily backup schedule and one weekly backup schedule.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a>, <a href="#parameter-backupSchedulesId"><code>backupSchedulesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-databases_id"><code>databases_id</code></a>, <a href="#parameter-backup_schedules_id"><code>backup_schedules_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a backup schedule.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a>, <a href="#parameter-backupSchedulesId"><code>backupSchedulesId</code></a></td>
+    <td><a href="#parameter-databases_id"><code>databases_id</code></a>, <a href="#parameter-backup_schedules_id"><code>backup_schedules_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a backup schedule.</td>
 </tr>
@@ -170,25 +170,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-backupSchedulesId">
-    <td><CopyableCode code="backupSchedulesId" /></td>
+<tr id="parameter-backup_schedules_id">
+    <td><CopyableCode code="backup_schedules_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: backupSchedulesId)</td>
 </tr>
-<tr id="parameter-databasesId">
-    <td><CopyableCode code="databasesId" /></td>
+<tr id="parameter-databases_id">
+    <td><CopyableCode code="databases_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: databasesId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -215,9 +215,9 @@ retention,
 updateTime,
 weeklyRecurrence
 FROM google.firestore.backup_schedules
-WHERE projectsId = '{{ projectsId }}' -- required
-AND databasesId = '{{ databasesId }}' -- required
-AND backupSchedulesId = '{{ backupSchedulesId }}' -- required
+WHERE databases_id = '{{ databases_id }}' -- required
+AND backup_schedules_id = '{{ backup_schedules_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -229,8 +229,8 @@ List backup schedules.
 SELECT
 backupSchedules
 FROM google.firestore.backup_schedules
-WHERE projectsId = '{{ projectsId }}' -- required
-AND databasesId = '{{ databasesId }}' -- required
+WHERE databases_id = '{{ databases_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -255,15 +255,15 @@ INSERT INTO google.firestore.backup_schedules (
 data__dailyRecurrence,
 data__retention,
 data__weeklyRecurrence,
-projectsId,
-databasesId
+databases_id,
+projectsId
 )
 SELECT 
 '{{ dailyRecurrence }}',
 '{{ retention }}',
 '{{ weeklyRecurrence }}',
-'{{ projectsId }}',
-'{{ databasesId }}'
+'{{ databases_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 createTime,
@@ -279,11 +279,11 @@ weeklyRecurrence
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: backup_schedules
   props:
+    - name: databases_id
+      value: "{{ databases_id }}"
+      description: Required parameter for the backup_schedules resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the backup_schedules resource.
-    - name: databasesId
-      value: "{{ databasesId }}"
       description: Required parameter for the backup_schedules resource.
     - name: dailyRecurrence
       value: "{{ dailyRecurrence }}"
@@ -323,10 +323,10 @@ data__dailyRecurrence = '{{ dailyRecurrence }}',
 data__retention = '{{ retention }}',
 data__weeklyRecurrence = '{{ weeklyRecurrence }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND databasesId = '{{ databasesId }}' --required
-AND backupSchedulesId = '{{ backupSchedulesId }}' --required
-AND updateMask = '{{ updateMask}}'
+databases_id = '{{ databases_id }}' --required
+AND backup_schedules_id = '{{ backup_schedules_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 createTime,
@@ -353,9 +353,9 @@ Deletes a backup schedule.
 
 ```sql
 DELETE FROM google.firestore.backup_schedules
-WHERE projectsId = '{{ projectsId }}' --required
-AND databasesId = '{{ databasesId }}' --required
-AND backupSchedulesId = '{{ backupSchedulesId }}' --required
+WHERE databases_id = '{{ databases_id }}' --required
+AND backup_schedules_id = '{{ backup_schedules_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

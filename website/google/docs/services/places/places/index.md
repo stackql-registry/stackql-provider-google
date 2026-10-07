@@ -472,8 +472,8 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-placesId"><code>placesId</code></a></td>
-    <td><a href="#parameter-languageCode"><code>languageCode</code></a>, <a href="#parameter-regionCode"><code>regionCode</code></a>, <a href="#parameter-sessionToken"><code>sessionToken</code></a></td>
+    <td><a href="#parameter-places_id"><code>places_id</code></a></td>
+    <td><a href="#parameter-language_code"><code>language_code</code></a>, <a href="#parameter-region_code"><code>region_code</code></a>, <a href="#parameter-session_token"><code>session_token</code></a></td>
     <td>Get the details of a place based on its resource name, which is a string in the `places/&#123;place_id&#125;` format.</td>
 </tr>
 <tr>
@@ -513,25 +513,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-placesId">
-    <td><CopyableCode code="placesId" /></td>
+<tr id="parameter-places_id">
+    <td><CopyableCode code="places_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: placesId)</td>
 </tr>
-<tr id="parameter-languageCode">
-    <td><CopyableCode code="languageCode" /></td>
+<tr id="parameter-language_code">
+    <td><CopyableCode code="language_code" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: languageCode)</td>
 </tr>
-<tr id="parameter-regionCode">
-    <td><CopyableCode code="regionCode" /></td>
+<tr id="parameter-region_code">
+    <td><CopyableCode code="region_code" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: regionCode)</td>
 </tr>
-<tr id="parameter-sessionToken">
-    <td><CopyableCode code="sessionToken" /></td>
+<tr id="parameter-session_token">
+    <td><CopyableCode code="session_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: sessionToken)</td>
 </tr>
 </tbody>
 </table>
@@ -631,10 +631,10 @@ utcOffsetMinutes,
 viewport,
 websiteUri
 FROM google.places.places
-WHERE placesId = '{{ placesId }}' -- required
-AND languageCode = '{{ languageCode }}'
-AND regionCode = '{{ regionCode }}'
-AND sessionToken = '{{ sessionToken }}'
+WHERE places_id = '{{ places_id }}' -- required
+AND language_code = '{{ language_code }}'
+AND region_code = '{{ region_code }}'
+AND session_token = '{{ session_token }}'
 ;
 ```
 </TabItem>
@@ -642,6 +642,8 @@ AND sessionToken = '{{ sessionToken }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="autocomplete"

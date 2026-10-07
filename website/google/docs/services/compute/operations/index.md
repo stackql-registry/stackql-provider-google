@@ -86,6 +86,11 @@ The following fields are returned by `SELECT` queries:
     <td>[Output Only] If errors are generated during processing of the operation, this field will be populated.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="getHealthOperationMetadata" /></td>
+    <td><code>object</code></td>
+    <td>Output only. Metadata for GetHealth operations. (id: GetHealthOperationMetadata)</td>
+</tr>
+<tr>
     <td><CopyableCode code="getVersionOperationMetadata" /></td>
     <td><code>object</code></td>
     <td> (id: GetVersionOperationMetadata)</td>
@@ -252,28 +257,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-operation"><code>operation</code></a></td>
-    <td></td>
-    <td>Retrieves the specified region-specific Operations resource.</td>
+    <td><a href="#parameter-operation"><code>operation</code></a></td>
+    <td><a href="#parameter-parent_id"><code>parent_id</code></a></td>
+    <td>Retrieves the specified Operations resource. Gets a list of operations<br />by making a `list()` request.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-region"><code>region</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a></td>
-    <td>Retrieves a list of Operation resources contained within<br />the specified region.</td>
+    <td></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-parent_id"><code>parent_id</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a></td>
+    <td>Retrieves a list of Operation resources contained within the specified<br />organization.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-operation"><code>operation</code></a></td>
-    <td></td>
-    <td>Deletes the specified region-specific Operations resource.</td>
+    <td><a href="#parameter-operation"><code>operation</code></a></td>
+    <td><a href="#parameter-parent_id"><code>parent_id</code></a></td>
+    <td>Deletes the specified Operations resource.</td>
 </tr>
 <tr>
     <td><a href="#wait"><CopyableCode code="wait" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-operation"><code>operation</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-operation"><code>operation</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td></td>
     <td>Waits for the specified Operation resource to return as `DONE`<br />or for the request to approach the 2 minute deadline, and retrieves the<br />specified Operation resource. This method differs from the<br />`GET` method in that it waits for no more than the default<br />deadline (2 minutes) and then returns the current state of the operation,<br />which might be `DONE` or still in progress.<br /><br />This method is called on a best-effort basis. Specifically:<br />   <br />   <br />    - In uncommon cases, when the server is overloaded, the request might<br />    return before the default deadline is reached, or might return after zero<br />    seconds.<br />   - If the default deadline is reached, there is no guarantee that the<br />    operation is actually done when the method returns. Be prepared to retry<br />    if the operation is not `DONE`.</td>
 </tr>
@@ -301,7 +306,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-region">
     <td><CopyableCode code="region" /></td>
@@ -313,25 +318,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
     <td><code>integer (uint32)</code></td>
-    <td></td>
+    <td> (wire: maxResults)</td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-returnPartialSuccess">
-    <td><CopyableCode code="returnPartialSuccess" /></td>
+<tr id="parameter-parent_id">
+    <td><CopyableCode code="parent_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: parentId)</td>
+</tr>
+<tr id="parameter-return_partial_success">
+    <td><CopyableCode code="return_partial_success" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: returnPartialSuccess)</td>
 </tr>
 </tbody>
 </table>
@@ -347,7 +357,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Retrieves the specified region-specific Operations resource.
+Retrieves the specified Operations resource. Gets a list of operations<br />by making a `list()` request.
 
 ```sql
 SELECT
@@ -358,6 +368,7 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -379,15 +390,14 @@ user,
 warnings,
 zone
 FROM google.compute.operations
-WHERE project = '{{ project }}' -- required
-AND region = '{{ region }}' -- required
-AND operation = '{{ operation }}' -- required
+WHERE operation = '{{ operation }}' -- required
+AND parent_id = '{{ parent_id }}'
 ;
 ```
 </TabItem>
 <TabItem value="list">
 
-Retrieves a list of Operation resources contained within<br />the specified region.
+Retrieves a list of Operation resources contained within the specified<br />organization.
 
 ```sql
 SELECT
@@ -398,13 +408,12 @@ nextPageToken,
 selfLink,
 warning
 FROM google.compute.operations
-WHERE project = '{{ project }}' -- required
-AND region = '{{ region }}' -- required
-AND filter = '{{ filter }}'
-AND maxResults = '{{ maxResults }}'
-AND orderBy = '{{ orderBy }}'
-AND pageToken = '{{ pageToken }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
+WHERE filter = '{{ filter }}'
+AND max_results = '{{ max_results }}'
+AND order_by = '{{ order_by }}'
+AND page_token = '{{ page_token }}'
+AND parent_id = '{{ parent_id }}'
+AND return_partial_success = '{{ return_partial_success }}'
 ;
 ```
 </TabItem>
@@ -421,13 +430,12 @@ AND returnPartialSuccess = '{{ returnPartialSuccess }}'
 >
 <TabItem value="delete">
 
-Deletes the specified region-specific Operations resource.
+Deletes the specified Operations resource.
 
 ```sql
 DELETE FROM google.compute.operations
-WHERE project = '{{ project }}' --required
-AND region = '{{ region }}' --required
-AND operation = '{{ operation }}' --required
+WHERE operation = '{{ operation }}' --required
+AND parent_id = '{{ parent_id }}'
 ;
 ```
 </TabItem>
@@ -435,6 +443,8 @@ AND operation = '{{ operation }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="wait"
@@ -448,9 +458,9 @@ Waits for the specified Operation resource to return as `DONE`<br />or for the r
 
 ```sql
 EXEC google.compute.operations.wait 
-@project='{{ project }}' --required, 
 @region='{{ region }}' --required, 
-@operation='{{ operation }}' --required
+@operation='{{ operation }}' --required, 
+@project='{{ project }}' --required
 ;
 ```
 </TabItem>

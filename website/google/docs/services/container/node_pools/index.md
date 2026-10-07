@@ -377,105 +377,105 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_clusters_node_pools_get"><CopyableCode code="projects_locations_clusters_node_pools_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a>, <a href="#parameter-nodePoolsId"><code>nodePoolsId</code></a></td>
-    <td><a href="#parameter-clusterId"><code>clusterId</code></a>, <a href="#parameter-nodePoolId"><code>nodePoolId</code></a>, <a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-zone"><code>zone</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-clusters_id"><code>clusters_id</code></a>, <a href="#parameter-node_pools_id"><code>node_pools_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-cluster_id"><code>cluster_id</code></a>, <a href="#parameter-node_pool_id"><code>node_pool_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-zone"><code>zone</code></a></td>
     <td>Retrieves the requested node pool.</td>
 </tr>
 <tr>
     <td><a href="#projects_zones_clusters_node_pools_get"><CopyableCode code="projects_zones_clusters_node_pools_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-clusterId"><code>clusterId</code></a>, <a href="#parameter-nodePoolId"><code>nodePoolId</code></a></td>
+    <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-cluster_id"><code>cluster_id</code></a>, <a href="#parameter-node_pool_id"><code>node_pool_id</code></a></td>
     <td><a href="#parameter-name"><code>name</code></a></td>
     <td>Retrieves the requested node pool.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_clusters_node_pools_list"><CopyableCode code="projects_locations_clusters_node_pools_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a></td>
-    <td><a href="#parameter-clusterId"><code>clusterId</code></a>, <a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-zone"><code>zone</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-clusters_id"><code>clusters_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-cluster_id"><code>cluster_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-zone"><code>zone</code></a></td>
     <td>Lists the node pools for a cluster.</td>
 </tr>
 <tr>
     <td><a href="#projects_zones_clusters_node_pools_list"><CopyableCode code="projects_zones_clusters_node_pools_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-clusterId"><code>clusterId</code></a></td>
+    <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-cluster_id"><code>cluster_id</code></a></td>
     <td><a href="#parameter-parent"><code>parent</code></a></td>
     <td>Lists the node pools for a cluster.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_clusters_node_pools_create"><CopyableCode code="projects_locations_clusters_node_pools_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-clusters_id"><code>clusters_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates a node pool for a cluster.</td>
 </tr>
 <tr>
     <td><a href="#projects_zones_clusters_node_pools_create"><CopyableCode code="projects_zones_clusters_node_pools_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-clusterId"><code>clusterId</code></a></td>
+    <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-cluster_id"><code>cluster_id</code></a></td>
     <td></td>
     <td>Creates a node pool for a cluster.</td>
 </tr>
 <tr>
     <td><a href="#projects_zones_clusters_node_pools_update"><CopyableCode code="projects_zones_clusters_node_pools_update" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-clusterId"><code>clusterId</code></a>, <a href="#parameter-nodePoolId"><code>nodePoolId</code></a></td>
+    <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-cluster_id"><code>cluster_id</code></a>, <a href="#parameter-node_pool_id"><code>node_pool_id</code></a></td>
     <td></td>
     <td>Updates the version and/or image type for the specified node pool.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_clusters_node_pools_update"><CopyableCode code="projects_locations_clusters_node_pools_update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a>, <a href="#parameter-nodePoolsId"><code>nodePoolsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-clusters_id"><code>clusters_id</code></a>, <a href="#parameter-node_pools_id"><code>node_pools_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Updates the version and/or image type for the specified node pool.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_clusters_node_pools_delete"><CopyableCode code="projects_locations_clusters_node_pools_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a>, <a href="#parameter-nodePoolsId"><code>nodePoolsId</code></a></td>
-    <td><a href="#parameter-clusterId"><code>clusterId</code></a>, <a href="#parameter-nodePoolId"><code>nodePoolId</code></a>, <a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-zone"><code>zone</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-clusters_id"><code>clusters_id</code></a>, <a href="#parameter-node_pools_id"><code>node_pools_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-cluster_id"><code>cluster_id</code></a>, <a href="#parameter-node_pool_id"><code>node_pool_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-zone"><code>zone</code></a></td>
     <td>Deletes a node pool from a cluster.</td>
 </tr>
 <tr>
     <td><a href="#projects_zones_clusters_node_pools_delete"><CopyableCode code="projects_zones_clusters_node_pools_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-clusterId"><code>clusterId</code></a>, <a href="#parameter-nodePoolId"><code>nodePoolId</code></a></td>
+    <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-cluster_id"><code>cluster_id</code></a>, <a href="#parameter-node_pool_id"><code>node_pool_id</code></a></td>
     <td><a href="#parameter-name"><code>name</code></a></td>
     <td>Deletes a node pool from a cluster.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_clusters_node_pools_complete_upgrade"><CopyableCode code="projects_locations_clusters_node_pools_complete_upgrade" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a>, <a href="#parameter-nodePoolsId"><code>nodePoolsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a>, <a href="#parameter-nodePoolsId"><code>nodePoolsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>CompleteNodePoolUpgrade will signal an on-going node pool upgrade to complete.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_clusters_node_pools_rollback"><CopyableCode code="projects_locations_clusters_node_pools_rollback" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a>, <a href="#parameter-nodePoolsId"><code>nodePoolsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a>, <a href="#parameter-nodePoolsId"><code>nodePoolsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Rolls back a previously Aborted or Failed NodePool upgrade. This makes no changes if the last upgrade successfully completed.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_clusters_node_pools_set_autoscaling"><CopyableCode code="projects_locations_clusters_node_pools_set_autoscaling" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a>, <a href="#parameter-nodePoolsId"><code>nodePoolsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a>, <a href="#parameter-nodePoolsId"><code>nodePoolsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Sets the autoscaling settings for the specified node pool.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_clusters_node_pools_set_management"><CopyableCode code="projects_locations_clusters_node_pools_set_management" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a>, <a href="#parameter-nodePoolsId"><code>nodePoolsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a>, <a href="#parameter-nodePoolsId"><code>nodePoolsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Sets the NodeManagement options for a node pool.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_clusters_node_pools_set_size"><CopyableCode code="projects_locations_clusters_node_pools_set_size" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a>, <a href="#parameter-nodePoolsId"><code>nodePoolsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a>, <a href="#parameter-nodePoolsId"><code>nodePoolsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Sets the size for a specific node pool. The new size will be used for all replicas, including future replicas created by modifying NodePool.locations.</td>
 </tr>
@@ -528,15 +528,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-cluster_id">
+    <td><CopyableCode code="cluster_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: clusterId)</td>
+</tr>
 <tr id="parameter-clustersId">
     <td><CopyableCode code="clustersId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-clusters_id">
+    <td><CopyableCode code="clusters_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: clustersId)</td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-nodePoolId">
     <td><CopyableCode code="nodePoolId" /></td>
@@ -548,45 +563,60 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-node_pool_id">
+    <td><CopyableCode code="node_pool_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: nodePoolId)</td>
+</tr>
+<tr id="parameter-node_pools_id">
+    <td><CopyableCode code="node_pools_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: nodePoolsId)</td>
+</tr>
 <tr id="parameter-projectId">
     <td><CopyableCode code="projectId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-project_id">
+    <td><CopyableCode code="project_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: projectId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-zone">
     <td><CopyableCode code="zone" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-clusterId">
-    <td><CopyableCode code="clusterId" /></td>
+<tr id="parameter-cluster_id">
+    <td><CopyableCode code="cluster_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: clusterId)</td>
 </tr>
 <tr id="parameter-name">
     <td><CopyableCode code="name" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-nodePoolId">
-    <td><CopyableCode code="nodePoolId" /></td>
+<tr id="parameter-node_pool_id">
+    <td><CopyableCode code="node_pool_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: nodePoolId)</td>
 </tr>
 <tr id="parameter-parent">
     <td><CopyableCode code="parent" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-projectId">
-    <td><CopyableCode code="projectId" /></td>
+<tr id="parameter-project_id">
+    <td><CopyableCode code="project_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectId)</td>
 </tr>
 <tr id="parameter-zone">
     <td><CopyableCode code="zone" /></td>
@@ -639,13 +669,13 @@ updateInfo,
 upgradeSettings,
 version
 FROM google.container.node_pools
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND clustersId = '{{ clustersId }}' -- required
-AND nodePoolsId = '{{ nodePoolsId }}' -- required
-AND clusterId = '{{ clusterId }}'
-AND nodePoolId = '{{ nodePoolId }}'
-AND projectId = '{{ projectId }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND clusters_id = '{{ clusters_id }}' -- required
+AND node_pools_id = '{{ node_pools_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND cluster_id = '{{ cluster_id }}'
+AND node_pool_id = '{{ node_pool_id }}'
+AND project_id = '{{ project_id }}'
 AND zone = '{{ zone }}'
 ;
 ```
@@ -682,10 +712,10 @@ updateInfo,
 upgradeSettings,
 version
 FROM google.container.node_pools
-WHERE projectId = '{{ projectId }}' -- required
+WHERE project_id = '{{ project_id }}' -- required
 AND zone = '{{ zone }}' -- required
-AND clusterId = '{{ clusterId }}' -- required
-AND nodePoolId = '{{ nodePoolId }}' -- required
+AND cluster_id = '{{ cluster_id }}' -- required
+AND node_pool_id = '{{ node_pool_id }}' -- required
 AND name = '{{ name }}'
 ;
 ```
@@ -698,11 +728,11 @@ Lists the node pools for a cluster.
 SELECT
 nodePools
 FROM google.container.node_pools
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND clustersId = '{{ clustersId }}' -- required
-AND clusterId = '{{ clusterId }}'
-AND projectId = '{{ projectId }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND clusters_id = '{{ clusters_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND cluster_id = '{{ cluster_id }}'
+AND project_id = '{{ project_id }}'
 AND zone = '{{ zone }}'
 ;
 ```
@@ -715,9 +745,9 @@ Lists the node pools for a cluster.
 SELECT
 nodePools
 FROM google.container.node_pools
-WHERE projectId = '{{ projectId }}' -- required
+WHERE project_id = '{{ project_id }}' -- required
 AND zone = '{{ zone }}' -- required
-AND clusterId = '{{ clusterId }}' -- required
+AND cluster_id = '{{ cluster_id }}' -- required
 AND parent = '{{ parent }}'
 ;
 ```
@@ -746,9 +776,9 @@ data__nodePool,
 data__parent,
 data__projectId,
 data__zone,
-projectsId,
-locationsId,
-clustersId
+locations_id,
+clusters_id,
+projectsId
 )
 SELECT 
 '{{ clusterId }}',
@@ -756,9 +786,9 @@ SELECT
 '{{ parent }}',
 '{{ projectId }}',
 '{{ zone }}',
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ clustersId }}'
+'{{ locations_id }}',
+'{{ clusters_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 clusterConditions,
@@ -789,9 +819,9 @@ data__nodePool,
 data__parent,
 data__projectId,
 data__zone,
-projectId,
+project_id,
 zone,
-clusterId
+cluster_id
 )
 SELECT 
 '{{ clusterId }}',
@@ -799,9 +829,9 @@ SELECT
 '{{ parent }}',
 '{{ projectId }}',
 '{{ zone }}',
-'{{ projectId }}',
+'{{ project_id }}',
 '{{ zone }}',
-'{{ clusterId }}'
+'{{ cluster_id }}'
 RETURNING
 name,
 clusterConditions,
@@ -826,23 +856,23 @@ zone
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: node_pools
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the node_pools resource.
+    - name: clusters_id
+      value: "{{ clusters_id }}"
+      description: Required parameter for the node_pools resource.
     - name: projectsId
       value: "{{ projectsId }}"
       description: Required parameter for the node_pools resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the node_pools resource.
-    - name: clustersId
-      value: "{{ clustersId }}"
-      description: Required parameter for the node_pools resource.
-    - name: projectId
-      value: "{{ projectId }}"
+    - name: project_id
+      value: "{{ project_id }}"
       description: Required parameter for the node_pools resource.
     - name: zone
       value: "{{ zone }}"
       description: Required parameter for the node_pools resource.
-    - name: clusterId
-      value: "{{ clusterId }}"
+    - name: cluster_id
+      value: "{{ cluster_id }}"
       description: Required parameter for the node_pools resource.
     - name: clusterId
       value: "{{ clusterId }}"
@@ -1220,10 +1250,10 @@ data__windowsNodeConfig = '{{ windowsNodeConfig }}',
 data__workloadMetadataConfig = '{{ workloadMetadataConfig }}',
 data__zone = '{{ zone }}'
 WHERE 
-projectId = '{{ projectId }}' --required
+project_id = '{{ project_id }}' --required
 AND zone = '{{ zone }}' --required
-AND clusterId = '{{ clusterId }}' --required
-AND nodePoolId = '{{ nodePoolId }}' --required
+AND cluster_id = '{{ cluster_id }}' --required
+AND node_pool_id = '{{ node_pool_id }}' --required
 RETURNING
 name,
 clusterConditions,
@@ -1302,10 +1332,10 @@ data__windowsNodeConfig = '{{ windowsNodeConfig }}',
 data__workloadMetadataConfig = '{{ workloadMetadataConfig }}',
 data__zone = '{{ zone }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND clustersId = '{{ clustersId }}' --required
-AND nodePoolsId = '{{ nodePoolsId }}' --required
+locations_id = '{{ locations_id }}' --required
+AND clusters_id = '{{ clusters_id }}' --required
+AND node_pools_id = '{{ node_pools_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 RETURNING
 name,
 clusterConditions,
@@ -1342,13 +1372,13 @@ Deletes a node pool from a cluster.
 
 ```sql
 DELETE FROM google.container.node_pools
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND clustersId = '{{ clustersId }}' --required
-AND nodePoolsId = '{{ nodePoolsId }}' --required
-AND clusterId = '{{ clusterId }}'
-AND nodePoolId = '{{ nodePoolId }}'
-AND projectId = '{{ projectId }}'
+WHERE locations_id = '{{ locations_id }}' --required
+AND clusters_id = '{{ clusters_id }}' --required
+AND node_pools_id = '{{ node_pools_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND cluster_id = '{{ cluster_id }}'
+AND node_pool_id = '{{ node_pool_id }}'
+AND project_id = '{{ project_id }}'
 AND zone = '{{ zone }}'
 ;
 ```
@@ -1359,10 +1389,10 @@ Deletes a node pool from a cluster.
 
 ```sql
 DELETE FROM google.container.node_pools
-WHERE projectId = '{{ projectId }}' --required
+WHERE project_id = '{{ project_id }}' --required
 AND zone = '{{ zone }}' --required
-AND clusterId = '{{ clusterId }}' --required
-AND nodePoolId = '{{ nodePoolId }}' --required
+AND cluster_id = '{{ cluster_id }}' --required
+AND node_pool_id = '{{ node_pool_id }}' --required
 AND name = '{{ name }}'
 ;
 ```
@@ -1371,6 +1401,8 @@ AND name = '{{ name }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_locations_clusters_node_pools_complete_upgrade"
@@ -1392,10 +1424,10 @@ CompleteNodePoolUpgrade will signal an on-going node pool upgrade to complete.
 
 ```sql
 EXEC google.container.node_pools.projects_locations_clusters_node_pools_complete_upgrade 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @clustersId='{{ clustersId }}' --required, 
-@nodePoolsId='{{ nodePoolsId }}' --required
+@nodePoolsId='{{ nodePoolsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -1405,10 +1437,10 @@ Rolls back a previously Aborted or Failed NodePool upgrade. This makes no change
 
 ```sql
 EXEC google.container.node_pools.projects_locations_clusters_node_pools_rollback 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @clustersId='{{ clustersId }}' --required, 
-@nodePoolsId='{{ nodePoolsId }}' --required 
+@nodePoolsId='{{ nodePoolsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "clusterId": "{{ clusterId }}", 
@@ -1427,10 +1459,10 @@ Sets the autoscaling settings for the specified node pool.
 
 ```sql
 EXEC google.container.node_pools.projects_locations_clusters_node_pools_set_autoscaling 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @clustersId='{{ clustersId }}' --required, 
-@nodePoolsId='{{ nodePoolsId }}' --required 
+@nodePoolsId='{{ nodePoolsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "autoscaling": "{{ autoscaling }}", 
@@ -1449,10 +1481,10 @@ Sets the NodeManagement options for a node pool.
 
 ```sql
 EXEC google.container.node_pools.projects_locations_clusters_node_pools_set_management 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @clustersId='{{ clustersId }}' --required, 
-@nodePoolsId='{{ nodePoolsId }}' --required 
+@nodePoolsId='{{ nodePoolsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "clusterId": "{{ clusterId }}", 
@@ -1471,10 +1503,10 @@ Sets the size for a specific node pool. The new size will be used for all replic
 
 ```sql
 EXEC google.container.node_pools.projects_locations_clusters_node_pools_set_size 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @clustersId='{{ clustersId }}' --required, 
-@nodePoolsId='{{ nodePoolsId }}' --required 
+@nodePoolsId='{{ nodePoolsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "clusterId": "{{ clusterId }}", 

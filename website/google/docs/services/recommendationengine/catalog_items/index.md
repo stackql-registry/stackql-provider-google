@@ -177,42 +177,42 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_catalogs_catalog_items_get"><CopyableCode code="projects_locations_catalogs_catalog_items_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-catalogItemsId"><code>catalogItemsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-catalogs_id"><code>catalogs_id</code></a>, <a href="#parameter-catalog_items_id"><code>catalog_items_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a specific catalog item.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_catalogs_catalog_items_list"><CopyableCode code="projects_locations_catalogs_catalog_items_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-catalogs_id"><code>catalogs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Gets a list of catalog items.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_catalogs_catalog_items_create"><CopyableCode code="projects_locations_catalogs_catalog_items_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-catalogs_id"><code>catalogs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates a catalog item.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_catalogs_catalog_items_patch"><CopyableCode code="projects_locations_catalogs_catalog_items_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-catalogItemsId"><code>catalogItemsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-catalogs_id"><code>catalogs_id</code></a>, <a href="#parameter-catalog_items_id"><code>catalog_items_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a catalog item. Partial updating is supported. Non-existing items will be created.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_catalogs_catalog_items_delete"><CopyableCode code="projects_locations_catalogs_catalog_items_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-catalogItemsId"><code>catalogItemsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-catalogs_id"><code>catalogs_id</code></a>, <a href="#parameter-catalog_items_id"><code>catalog_items_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a catalog item.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_catalogs_catalog_items_import"><CopyableCode code="projects_locations_catalogs_catalog_items_import" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Bulk import of multiple catalog items. Request processing may be synchronous. No partial updating supported. Non-existing items will be created. Operation.response is of type ImportResponse. Note that it is possible for a subset of the items to be successfully updated.</td>
 </tr>
@@ -232,45 +232,55 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-catalogItemsId">
-    <td><CopyableCode code="catalogItemsId" /></td>
+<tr id="parameter-catalog_items_id">
+    <td><CopyableCode code="catalog_items_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: catalogItemsId)</td>
 </tr>
 <tr id="parameter-catalogsId">
     <td><CopyableCode code="catalogsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-catalogs_id">
+    <td><CopyableCode code="catalogs_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: catalogsId)</td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -300,10 +310,10 @@ productMetadata,
 tags,
 title
 FROM google.recommendationengine.catalog_items
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND catalogsId = '{{ catalogsId }}' -- required
-AND catalogItemsId = '{{ catalogItemsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND catalogs_id = '{{ catalogs_id }}' -- required
+AND catalog_items_id = '{{ catalog_items_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -323,12 +333,12 @@ productMetadata,
 tags,
 title
 FROM google.recommendationengine.catalog_items
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND catalogsId = '{{ catalogsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND catalogs_id = '{{ catalogs_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -359,9 +369,9 @@ data__languageCode,
 data__productMetadata,
 data__tags,
 data__title,
-projectsId,
-locationsId,
-catalogsId
+locations_id,
+catalogs_id,
+projectsId
 )
 SELECT 
 '{{ categoryHierarchies }}',
@@ -373,9 +383,9 @@ SELECT
 '{{ productMetadata }}',
 '{{ tags }}',
 '{{ title }}',
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ catalogsId }}'
+'{{ locations_id }}',
+'{{ catalogs_id }}',
+'{{ projectsId }}'
 RETURNING
 id,
 categoryHierarchies,
@@ -394,14 +404,14 @@ title
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: catalog_items
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the catalog_items resource.
+    - name: catalogs_id
+      value: "{{ catalogs_id }}"
+      description: Required parameter for the catalog_items resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the catalog_items resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the catalog_items resource.
-    - name: catalogsId
-      value: "{{ catalogsId }}"
       description: Required parameter for the catalog_items resource.
     - name: categoryHierarchies
       description: |
@@ -489,11 +499,11 @@ data__productMetadata = '{{ productMetadata }}',
 data__tags = '{{ tags }}',
 data__title = '{{ title }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND catalogsId = '{{ catalogsId }}' --required
-AND catalogItemsId = '{{ catalogItemsId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND catalogs_id = '{{ catalogs_id }}' --required
+AND catalog_items_id = '{{ catalog_items_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 id,
 categoryHierarchies,
@@ -523,10 +533,10 @@ Deletes a catalog item.
 
 ```sql
 DELETE FROM google.recommendationengine.catalog_items
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND catalogsId = '{{ catalogsId }}' --required
-AND catalogItemsId = '{{ catalogItemsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND catalogs_id = '{{ catalogs_id }}' --required
+AND catalog_items_id = '{{ catalog_items_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -534,6 +544,8 @@ AND catalogItemsId = '{{ catalogItemsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_locations_catalogs_catalog_items_import"
@@ -547,9 +559,9 @@ Bulk import of multiple catalog items. Request processing may be synchronous. No
 
 ```sql
 EXEC google.recommendationengine.catalog_items.projects_locations_catalogs_catalog_items_import 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@catalogsId='{{ catalogsId }}' --required 
+@catalogsId='{{ catalogsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "errorsConfig": "{{ errorsConfig }}", 

@@ -377,21 +377,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-serviceName"><code>serviceName</code></a>, <a href="#parameter-configId"><code>configId</code></a></td>
+    <td><a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-config_id"><code>config_id</code></a></td>
     <td><a href="#parameter-view"><code>view</code></a></td>
     <td>Gets a service configuration (version) for a managed service.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-serviceName"><code>serviceName</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-service_name"><code>service_name</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists the history of the service configuration for a managed service, from the newest to the oldest.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-serviceName"><code>serviceName</code></a></td>
+    <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Creates a new service configuration (version) for a managed service. This method only stores the service configuration. To roll out the service configuration to backend systems please call CreateServiceRollout. Only the 100 most recent service configurations and ones referenced by existing rollouts are kept for each service. The rest will be deleted eventually.</td>
 </tr>
@@ -418,25 +418,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-configId">
-    <td><CopyableCode code="configId" /></td>
+<tr id="parameter-config_id">
+    <td><CopyableCode code="config_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: configId)</td>
 </tr>
 <tr id="parameter-serviceName">
     <td><CopyableCode code="serviceName" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
-    <td><code>integer (int32)</code></td>
-    <td></td>
-</tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-service_name">
+    <td><CopyableCode code="service_name" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: serviceName)</td>
+</tr>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
+    <td><code>integer (int32)</code></td>
+    <td> (wire: pageSize)</td>
+</tr>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
+    <td><code>string</code></td>
+    <td> (wire: pageToken)</td>
 </tr>
 <tr id="parameter-view">
     <td><CopyableCode code="view" /></td>
@@ -491,8 +496,8 @@ title,
 types,
 usage
 FROM google.servicemanagement.configs
-WHERE serviceName = '{{ serviceName }}' -- required
-AND configId = '{{ configId }}' -- required
+WHERE service_name = '{{ service_name }}' -- required
+AND config_id = '{{ config_id }}' -- required
 AND view = '{{ view }}'
 ;
 ```
@@ -533,9 +538,9 @@ title,
 types,
 usage
 FROM google.servicemanagement.configs
-WHERE serviceName = '{{ serviceName }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE service_name = '{{ service_name }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -586,7 +591,7 @@ data__systemTypes,
 data__title,
 data__types,
 data__usage,
-serviceName
+service_name
 )
 SELECT 
 '{{ apis }}',
@@ -618,7 +623,7 @@ SELECT
 '{{ title }}',
 '{{ types }}',
 '{{ usage }}',
-'{{ serviceName }}'
+'{{ service_name }}'
 RETURNING
 id,
 name,
@@ -657,8 +662,8 @@ usage
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: configs
   props:
-    - name: serviceName
-      value: "{{ serviceName }}"
+    - name: service_name
+      value: "{{ service_name }}"
       description: Required parameter for the configs resource.
     - name: apis
       description: |
@@ -1080,6 +1085,8 @@ usage
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="submit"

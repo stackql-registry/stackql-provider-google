@@ -92,14 +92,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-groupId"><code>groupId</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-serviceFilter.resourceType"><code>serviceFilter.resourceType</code></a>, <a href="#parameter-serviceFilter.service"><code>serviceFilter.service</code></a>, <a href="#parameter-serviceFilter.version"><code>serviceFilter.version</code></a>, <a href="#parameter-timeRange.period"><code>timeRange.period</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-group_id"><code>group_id</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-service_filter.resource_type"><code>service_filter.resource_type</code></a>, <a href="#parameter-service_filter.service"><code>service_filter.service</code></a>, <a href="#parameter-service_filter.version"><code>service_filter.version</code></a>, <a href="#parameter-time_range.period"><code>time_range.period</code></a></td>
     <td>Lists the specified events.</td>
 </tr>
 <tr>
     <td><a href="#delete_events"><CopyableCode code="delete_events" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes all error events of a given project.</td>
 </tr>
@@ -126,50 +126,50 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-groupId">
-    <td><CopyableCode code="groupId" /></td>
+<tr id="parameter-group_id">
+    <td><CopyableCode code="group_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: groupId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-serviceFilter.resourceType">
-    <td><CopyableCode code="serviceFilter.resourceType" /></td>
+<tr id="parameter-service_filter.resource_type">
+    <td><CopyableCode code="service_filter.resource_type" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: serviceFilter.resourceType)</td>
 </tr>
-<tr id="parameter-serviceFilter.service">
-    <td><CopyableCode code="serviceFilter.service" /></td>
+<tr id="parameter-service_filter.service">
+    <td><CopyableCode code="service_filter.service" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: serviceFilter.service)</td>
 </tr>
-<tr id="parameter-serviceFilter.version">
-    <td><CopyableCode code="serviceFilter.version" /></td>
+<tr id="parameter-service_filter.version">
+    <td><CopyableCode code="service_filter.version" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: serviceFilter.version)</td>
 </tr>
-<tr id="parameter-timeRange.period">
-    <td><CopyableCode code="timeRange.period" /></td>
+<tr id="parameter-time_range.period">
+    <td><CopyableCode code="time_range.period" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: timeRange.period)</td>
 </tr>
 </tbody>
 </table>
@@ -193,15 +193,15 @@ eventTime,
 message,
 serviceContext
 FROM google.clouderrorreporting.events
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND groupId = '{{ groupId }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND serviceFilter.resourceType = '{{ serviceFilter.resourceType }}'
-AND serviceFilter.service = '{{ serviceFilter.service }}'
-AND serviceFilter.version = '{{ serviceFilter.version }}'
-AND timeRange.period = '{{ timeRange.period }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND group_id = '{{ group_id }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND service_filter.resource_type = '{{ service_filter.resource_type }}'
+AND service_filter.service = '{{ service_filter.service }}'
+AND service_filter.version = '{{ service_filter.version }}'
+AND time_range.period = '{{ time_range.period }}'
 ;
 ```
 </TabItem>
@@ -222,8 +222,8 @@ Deletes all error events of a given project.
 
 ```sql
 DELETE FROM google.clouderrorreporting.events
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -231,6 +231,8 @@ AND locationsId = '{{ locationsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="report"

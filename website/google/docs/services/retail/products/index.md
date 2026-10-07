@@ -427,56 +427,56 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_catalogs_branches_products_get"><CopyableCode code="projects_locations_catalogs_branches_products_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-branchesId"><code>branchesId</code></a>, <a href="#parameter-productsId"><code>productsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-catalogs_id"><code>catalogs_id</code></a>, <a href="#parameter-branches_id"><code>branches_id</code></a>, <a href="#parameter-products_id"><code>products_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a Product.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_catalogs_branches_products_list"><CopyableCode code="projects_locations_catalogs_branches_products_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-branchesId"><code>branchesId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-readMask"><code>readMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-catalogs_id"><code>catalogs_id</code></a>, <a href="#parameter-branches_id"><code>branches_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-read_mask"><code>read_mask</code></a></td>
     <td>Gets a list of Products.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_catalogs_branches_products_create"><CopyableCode code="projects_locations_catalogs_branches_products_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-branchesId"><code>branchesId</code></a></td>
-    <td><a href="#parameter-productId"><code>productId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-catalogs_id"><code>catalogs_id</code></a>, <a href="#parameter-branches_id"><code>branches_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-product_id"><code>product_id</code></a></td>
     <td>Creates a Product.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_catalogs_branches_products_patch"><CopyableCode code="projects_locations_catalogs_branches_products_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-branchesId"><code>branchesId</code></a>, <a href="#parameter-productsId"><code>productsId</code></a></td>
-    <td><a href="#parameter-allowMissing"><code>allowMissing</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-catalogs_id"><code>catalogs_id</code></a>, <a href="#parameter-branches_id"><code>branches_id</code></a>, <a href="#parameter-products_id"><code>products_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-allow_missing"><code>allow_missing</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a Product.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_catalogs_branches_products_delete"><CopyableCode code="projects_locations_catalogs_branches_products_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-branchesId"><code>branchesId</code></a>, <a href="#parameter-productsId"><code>productsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-catalogs_id"><code>catalogs_id</code></a>, <a href="#parameter-branches_id"><code>branches_id</code></a>, <a href="#parameter-products_id"><code>products_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a Product.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_catalogs_branches_products_import"><CopyableCode code="projects_locations_catalogs_branches_products_import" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-branchesId"><code>branchesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-branchesId"><code>branchesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Bulk import of multiple Products. Request processing may be synchronous. Non-existing items are created. Note that it is possible for a subset of the Products to be successfully updated.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_catalogs_branches_products_purge"><CopyableCode code="projects_locations_catalogs_branches_products_purge" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-branchesId"><code>branchesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-branchesId"><code>branchesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Permanently deletes all selected Products under a branch. This process is asynchronous. If the request is valid, the removal will be enqueued and processed offline. Depending on the number of Products, this operation could take hours to complete. Before the operation completes, some Products may still be returned by ProductService.GetProduct or ProductService.ListProducts. Depending on the number of Products, this operation could take hours to complete. To get a sample of Products that would be deleted, set PurgeProductsRequest.force to false.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_catalogs_branches_products_set_inventory"><CopyableCode code="projects_locations_catalogs_branches_products_set_inventory" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-branchesId"><code>branchesId</code></a>, <a href="#parameter-productsId"><code>productsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-branchesId"><code>branchesId</code></a>, <a href="#parameter-productsId"><code>productsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Updates inventory information for a Product while respecting the last update timestamps of each inventory field. This process is asynchronous and does not require the Product to exist before updating fulfillment information. If the request is valid, the update is enqueued and processed downstream. As a consequence, when a response is returned, updates are not immediately manifested in the Product queried by ProductService.GetProduct or ProductService.ListProducts. When inventory is updated with ProductService.CreateProduct and ProductService.UpdateProduct, the specified inventory field value(s) overwrite any existing value(s) while ignoring the last update time for this field. Furthermore, the last update times for the specified inventory fields are overwritten by the times of the ProductService.CreateProduct or ProductService.UpdateProduct request. If no inventory fields are set in CreateProductRequest.product, then any pre-existing inventory information for this product is used. If no inventory fields are set in SetInventoryRequest.set_mask, then any existing inventory information is preserved. Pre-existing inventory information can only be updated with ProductService.SetInventory, ProductService.AddFulfillmentPlaces, and ProductService.RemoveFulfillmentPlaces. The returned Operations is obsolete after one day, and the GetOperation API returns `NOT_FOUND` afterwards. If conflicting updates are issued, the Operations associated with the stale updates are not marked as done until they are obsolete.</td>
 </tr>
@@ -501,60 +501,80 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-branches_id">
+    <td><CopyableCode code="branches_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: branchesId)</td>
+</tr>
 <tr id="parameter-catalogsId">
     <td><CopyableCode code="catalogsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-catalogs_id">
+    <td><CopyableCode code="catalogs_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: catalogsId)</td>
 </tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-productsId">
     <td><CopyableCode code="productsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-products_id">
+    <td><CopyableCode code="products_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: productsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-allowMissing">
-    <td><CopyableCode code="allowMissing" /></td>
+<tr id="parameter-allow_missing">
+    <td><CopyableCode code="allow_missing" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: allowMissing)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-productId">
-    <td><CopyableCode code="productId" /></td>
+<tr id="parameter-product_id">
+    <td><CopyableCode code="product_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: productId)</td>
 </tr>
-<tr id="parameter-readMask">
-    <td><CopyableCode code="readMask" /></td>
+<tr id="parameter-read_mask">
+    <td><CopyableCode code="read_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: readMask)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -609,11 +629,11 @@ type,
 uri,
 variants
 FROM google.retail.products
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND catalogsId = '{{ catalogsId }}' -- required
-AND branchesId = '{{ branchesId }}' -- required
-AND productsId = '{{ productsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND catalogs_id = '{{ catalogs_id }}' -- required
+AND branches_id = '{{ branches_id }}' -- required
+AND products_id = '{{ products_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -658,14 +678,14 @@ type,
 uri,
 variants
 FROM google.retail.products
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND catalogsId = '{{ catalogsId }}' -- required
-AND branchesId = '{{ branchesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND catalogs_id = '{{ catalogs_id }}' -- required
+AND branches_id = '{{ branches_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND readMask = '{{ readMask }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND read_mask = '{{ read_mask }}'
 ;
 ```
 </TabItem>
@@ -719,11 +739,11 @@ data__title,
 data__ttl,
 data__type,
 data__uri,
+locations_id,
+catalogs_id,
+branches_id,
 projectsId,
-locationsId,
-catalogsId,
-branchesId,
-productId
+product_id
 )
 SELECT 
 '{{ attributes }}',
@@ -758,11 +778,11 @@ SELECT
 '{{ ttl }}',
 '{{ type }}',
 '{{ uri }}',
+'{{ locations_id }}',
+'{{ catalogs_id }}',
+'{{ branches_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ catalogsId }}',
-'{{ branchesId }}',
-'{{ productId }}'
+'{{ product_id }}'
 RETURNING
 id,
 name,
@@ -806,17 +826,17 @@ variants
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: products
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the products resource.
+    - name: catalogs_id
+      value: "{{ catalogs_id }}"
+      description: Required parameter for the products resource.
+    - name: branches_id
+      value: "{{ branches_id }}"
+      description: Required parameter for the products resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the products resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the products resource.
-    - name: catalogsId
-      value: "{{ catalogsId }}"
-      description: Required parameter for the products resource.
-    - name: branchesId
-      value: "{{ branchesId }}"
       description: Required parameter for the products resource.
     - name: attributes
       value: "{{ attributes }}"
@@ -991,8 +1011,8 @@ variants
       value: "{{ uri }}"
       description: |
         Canonical URL directly linking to the product detail page. It is strongly recommended to provide a valid uri for the product, otherwise the service performance could be significantly degraded. This field must be a UTF-8 encoded string with a length limit of 5,000 characters. Otherwise, an INVALID_ARGUMENT error is returned. Corresponding properties: Google Merchant Center property [link](https://support.google.com/merchants/answer/6324416). Schema.org property [Offer.url](https://schema.org/url).
-    - name: productId
-      value: "{{ productId }}"
+    - name: product_id
+      value: "{{ product_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -1047,13 +1067,13 @@ data__ttl = '{{ ttl }}',
 data__type = '{{ type }}',
 data__uri = '{{ uri }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND catalogsId = '{{ catalogsId }}' --required
-AND branchesId = '{{ branchesId }}' --required
-AND productsId = '{{ productsId }}' --required
-AND allowMissing = {{ allowMissing}}
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND catalogs_id = '{{ catalogs_id }}' --required
+AND branches_id = '{{ branches_id }}' --required
+AND products_id = '{{ products_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND allow_missing = {{ allow_missing}}
+AND update_mask = '{{ update_mask}}'
 RETURNING
 id,
 name,
@@ -1108,11 +1128,11 @@ Deletes a Product.
 
 ```sql
 DELETE FROM google.retail.products
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND catalogsId = '{{ catalogsId }}' --required
-AND branchesId = '{{ branchesId }}' --required
-AND productsId = '{{ productsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND catalogs_id = '{{ catalogs_id }}' --required
+AND branches_id = '{{ branches_id }}' --required
+AND products_id = '{{ products_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -1120,6 +1140,8 @@ AND productsId = '{{ productsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_locations_catalogs_branches_products_import"
@@ -1135,10 +1157,10 @@ Bulk import of multiple Products. Request processing may be synchronous. Non-exi
 
 ```sql
 EXEC google.retail.products.projects_locations_catalogs_branches_products_import 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @catalogsId='{{ catalogsId }}' --required, 
-@branchesId='{{ branchesId }}' --required 
+@branchesId='{{ branchesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "errorsConfig": "{{ errorsConfig }}", 
@@ -1157,10 +1179,10 @@ Permanently deletes all selected Products under a branch. This process is asynch
 
 ```sql
 EXEC google.retail.products.projects_locations_catalogs_branches_products_purge 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @catalogsId='{{ catalogsId }}' --required, 
-@branchesId='{{ branchesId }}' --required 
+@branchesId='{{ branchesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "filter": "{{ filter }}", 
@@ -1175,11 +1197,11 @@ Updates inventory information for a Product while respecting the last update tim
 
 ```sql
 EXEC google.retail.products.projects_locations_catalogs_branches_products_set_inventory 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @catalogsId='{{ catalogsId }}' --required, 
 @branchesId='{{ branchesId }}' --required, 
-@productsId='{{ productsId }}' --required 
+@productsId='{{ productsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "allowMissing": {{ allowMissing }}, 

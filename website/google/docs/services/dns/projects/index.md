@@ -93,7 +93,7 @@ The following methods are available for this resource:
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-project"><code>project</code></a></td>
-    <td><a href="#parameter-clientOperationId"><code>clientOperationId</code></a></td>
+    <td><a href="#parameter-client_operation_id"><code>client_operation_id</code></a></td>
     <td>Fetches the representation of an existing Project.</td>
 </tr>
 </tbody>
@@ -117,10 +117,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-clientOperationId">
-    <td><CopyableCode code="clientOperationId" /></td>
+<tr id="parameter-client_operation_id">
+    <td><CopyableCode code="client_operation_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: clientOperationId)</td>
 </tr>
 </tbody>
 </table>
@@ -145,7 +145,7 @@ number,
 quota
 FROM google.dns.projects
 WHERE project = '{{ project }}' -- required
-AND clientOperationId = '{{ clientOperationId }}'
+AND client_operation_id = '{{ client_operation_id }}'
 ;
 ```
 </TabItem>

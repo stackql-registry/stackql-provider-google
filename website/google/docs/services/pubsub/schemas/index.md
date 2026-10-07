@@ -137,7 +137,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_schemas_get"><CopyableCode code="projects_schemas_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-schemasId"><code>schemasId</code></a></td>
+    <td><a href="#parameter-schemas_id"><code>schemas_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-view"><code>view</code></a></td>
     <td>Gets a schema.</td>
 </tr>
@@ -145,34 +145,34 @@ The following methods are available for this resource:
     <td><a href="#projects_schemas_list"><CopyableCode code="projects_schemas_list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-view"><code>view</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-view"><code>view</code></a></td>
     <td>Lists schemas in a project.</td>
 </tr>
 <tr>
     <td><a href="#projects_schemas_create"><CopyableCode code="projects_schemas_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td><a href="#parameter-schemaId"><code>schemaId</code></a></td>
+    <td><a href="#parameter-schema_id"><code>schema_id</code></a></td>
     <td>Creates a schema.</td>
 </tr>
 <tr>
     <td><a href="#projects_schemas_delete"><CopyableCode code="projects_schemas_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-schemasId"><code>schemasId</code></a></td>
+    <td><a href="#parameter-schemas_id"><code>schemas_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a schema.</td>
 </tr>
 <tr>
     <td><a href="#projects_schemas_commit"><CopyableCode code="projects_schemas_commit" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-schemasId"><code>schemasId</code></a></td>
+    <td><a href="#parameter-schemasId"><code>schemasId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Commits a new schema revision to an existing schema.</td>
 </tr>
 <tr>
     <td><a href="#projects_schemas_rollback"><CopyableCode code="projects_schemas_rollback" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-schemasId"><code>schemasId</code></a></td>
+    <td><a href="#parameter-schemasId"><code>schemasId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates a new schema revision that is a copy of the provided revision_id.</td>
 </tr>
@@ -209,27 +209,32 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-schemasId">
     <td><CopyableCode code="schemasId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-schemas_id">
+    <td><CopyableCode code="schemas_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: schemasId)</td>
+</tr>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-schemaId">
-    <td><CopyableCode code="schemaId" /></td>
+<tr id="parameter-schema_id">
+    <td><CopyableCode code="schema_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: schemaId)</td>
 </tr>
 <tr id="parameter-view">
     <td><CopyableCode code="view" /></td>
@@ -260,8 +265,8 @@ revisionCreateTime,
 revisionId,
 type
 FROM google.pubsub.schemas
-WHERE projectsId = '{{ projectsId }}' -- required
-AND schemasId = '{{ schemasId }}' -- required
+WHERE schemas_id = '{{ schemas_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND view = '{{ view }}'
 ;
 ```
@@ -279,8 +284,8 @@ revisionId,
 type
 FROM google.pubsub.schemas
 WHERE projectsId = '{{ projectsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 AND view = '{{ view }}'
 ;
 ```
@@ -307,14 +312,14 @@ data__definition,
 data__name,
 data__type,
 projectsId,
-schemaId
+schema_id
 )
 SELECT 
 '{{ definition }}',
 '{{ name }}',
 '{{ type }}',
 '{{ projectsId }}',
-'{{ schemaId }}'
+'{{ schema_id }}'
 RETURNING
 name,
 definition,
@@ -345,8 +350,8 @@ type
       description: |
         The type of the schema definition.
       valid_values: ['TYPE_UNSPECIFIED', 'PROTOCOL_BUFFER', 'AVRO']
-    - name: schemaId
-      value: "{{ schemaId }}"
+    - name: schema_id
+      value: "{{ schema_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -367,8 +372,8 @@ Deletes a schema.
 
 ```sql
 DELETE FROM google.pubsub.schemas
-WHERE projectsId = '{{ projectsId }}' --required
-AND schemasId = '{{ schemasId }}' --required
+WHERE schemas_id = '{{ schemas_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -376,6 +381,8 @@ AND schemasId = '{{ schemasId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_schemas_commit"
@@ -392,8 +399,8 @@ Commits a new schema revision to an existing schema.
 
 ```sql
 EXEC google.pubsub.schemas.projects_schemas_commit 
-@projectsId='{{ projectsId }}' --required, 
-@schemasId='{{ schemasId }}' --required 
+@schemasId='{{ schemasId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "schema": "{{ schema }}"
@@ -407,8 +414,8 @@ Creates a new schema revision that is a copy of the provided revision_id.
 
 ```sql
 EXEC google.pubsub.schemas.projects_schemas_rollback 
-@projectsId='{{ projectsId }}' --required, 
-@schemasId='{{ schemasId }}' --required 
+@schemasId='{{ schemasId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "revisionId": "{{ revisionId }}"

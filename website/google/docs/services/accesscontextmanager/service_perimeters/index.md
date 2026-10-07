@@ -167,42 +167,42 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-accessPoliciesId"><code>accessPoliciesId</code></a>, <a href="#parameter-servicePerimetersId"><code>servicePerimetersId</code></a></td>
-    <td></td>
+    <td><a href="#parameter-access_policies_id"><code>access_policies_id</code></a>, <a href="#parameter-service_perimeters_id"><code>service_perimeters_id</code></a></td>
+    <td><a href="#parameter-deleted_principal_syntax"><code>deleted_principal_syntax</code></a></td>
     <td>Gets a service perimeter based on the resource name.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-accessPoliciesId"><code>accessPoliciesId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-access_policies_id"><code>access_policies_id</code></a></td>
+    <td><a href="#parameter-deleted_principal_syntax"><code>deleted_principal_syntax</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all service perimeters for an access policy.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-accessPoliciesId"><code>accessPoliciesId</code></a></td>
+    <td><a href="#parameter-access_policies_id"><code>access_policies_id</code></a></td>
     <td></td>
     <td>Creates a service perimeter. The long-running operation from this RPC has a successful status after the service perimeter propagates to long-lasting storage. If a service perimeter contains errors, an error response is returned for the first error encountered.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-accessPoliciesId"><code>accessPoliciesId</code></a>, <a href="#parameter-servicePerimetersId"><code>servicePerimetersId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-access_policies_id"><code>access_policies_id</code></a>, <a href="#parameter-service_perimeters_id"><code>service_perimeters_id</code></a></td>
+    <td><a href="#parameter-deleted_principal_syntax"><code>deleted_principal_syntax</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a service perimeter. The long-running operation from this RPC has a successful status after the service perimeter propagates to long-lasting storage. If a service perimeter contains errors, an error response is returned for the first error encountered.</td>
 </tr>
 <tr>
     <td><a href="#replace_all"><CopyableCode code="replace_all" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-accessPoliciesId"><code>accessPoliciesId</code></a></td>
+    <td><a href="#parameter-access_policies_id"><code>access_policies_id</code></a></td>
     <td></td>
     <td>Replace all existing service perimeters in an access policy with the service perimeters provided. This is done atomically. The long-running operation from this RPC has a successful status after all replacements propagate to long-lasting storage. Replacements containing errors result in an error response for the first error encountered. Upon an error, replacements are cancelled and existing service perimeters are not affected. The Operation.response field contains ReplaceServicePerimetersResponse.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-accessPoliciesId"><code>accessPoliciesId</code></a>, <a href="#parameter-servicePerimetersId"><code>servicePerimetersId</code></a></td>
+    <td><a href="#parameter-access_policies_id"><code>access_policies_id</code></a>, <a href="#parameter-service_perimeters_id"><code>service_perimeters_id</code></a></td>
     <td></td>
     <td>Deletes a service perimeter based on the resource name. The long-running operation from this RPC has a successful status after the service perimeter is removed from long-lasting storage.</td>
 </tr>
@@ -234,25 +234,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-servicePerimetersId">
-    <td><CopyableCode code="servicePerimetersId" /></td>
+<tr id="parameter-access_policies_id">
+    <td><CopyableCode code="access_policies_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: accessPoliciesId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-service_perimeters_id">
+    <td><CopyableCode code="service_perimeters_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: servicePerimetersId)</td>
+</tr>
+<tr id="parameter-deleted_principal_syntax">
+    <td><CopyableCode code="deleted_principal_syntax" /></td>
+    <td><code>string</code></td>
+    <td> (wire: deletedPrincipalSyntax)</td>
+</tr>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -281,8 +291,9 @@ status,
 title,
 useExplicitDryRunSpec
 FROM google.accesscontextmanager.service_perimeters
-WHERE accessPoliciesId = '{{ accessPoliciesId }}' -- required
-AND servicePerimetersId = '{{ servicePerimetersId }}' -- required
+WHERE access_policies_id = '{{ access_policies_id }}' -- required
+AND service_perimeters_id = '{{ service_perimeters_id }}' -- required
+AND deleted_principal_syntax = '{{ deleted_principal_syntax }}'
 ;
 ```
 </TabItem>
@@ -301,9 +312,10 @@ status,
 title,
 useExplicitDryRunSpec
 FROM google.accesscontextmanager.service_perimeters
-WHERE accessPoliciesId = '{{ accessPoliciesId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE access_policies_id = '{{ access_policies_id }}' -- required
+AND deleted_principal_syntax = '{{ deleted_principal_syntax }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -333,7 +345,7 @@ data__spec,
 data__status,
 data__title,
 data__useExplicitDryRunSpec,
-accessPoliciesId
+access_policies_id
 )
 SELECT 
 '{{ description }}',
@@ -344,7 +356,7 @@ SELECT
 '{{ status }}',
 '{{ title }}',
 {{ useExplicitDryRunSpec }},
-'{{ accessPoliciesId }}'
+'{{ access_policies_id }}'
 RETURNING
 name,
 done,
@@ -359,8 +371,8 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: service_perimeters
   props:
-    - name: accessPoliciesId
-      value: "{{ accessPoliciesId }}"
+    - name: access_policies_id
+      value: "{{ access_policies_id }}"
       description: Required parameter for the service_perimeters resource.
     - name: description
       value: "{{ description }}"
@@ -539,9 +551,10 @@ data__status = '{{ status }}',
 data__title = '{{ title }}',
 data__useExplicitDryRunSpec = {{ useExplicitDryRunSpec }}
 WHERE 
-accessPoliciesId = '{{ accessPoliciesId }}' --required
-AND servicePerimetersId = '{{ servicePerimetersId }}' --required
-AND updateMask = '{{ updateMask}}'
+access_policies_id = '{{ access_policies_id }}' --required
+AND service_perimeters_id = '{{ service_perimeters_id }}' --required
+AND deleted_principal_syntax = '{{ deleted_principal_syntax}}'
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -571,7 +584,7 @@ SET
 data__etag = '{{ etag }}',
 data__servicePerimeters = '{{ servicePerimeters }}'
 WHERE 
-accessPoliciesId = '{{ accessPoliciesId }}' --required
+access_policies_id = '{{ access_policies_id }}' --required
 RETURNING
 name,
 done,
@@ -597,8 +610,8 @@ Deletes a service perimeter based on the resource name. The long-running operati
 
 ```sql
 DELETE FROM google.accesscontextmanager.service_perimeters
-WHERE accessPoliciesId = '{{ accessPoliciesId }}' --required
-AND servicePerimetersId = '{{ servicePerimetersId }}' --required
+WHERE access_policies_id = '{{ access_policies_id }}' --required
+AND service_perimeters_id = '{{ service_perimeters_id }}' --required
 ;
 ```
 </TabItem>
@@ -606,6 +619,8 @@ AND servicePerimetersId = '{{ servicePerimetersId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="commit"

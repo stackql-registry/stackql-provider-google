@@ -87,14 +87,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_iam_policy"><CopyableCode code="get_iam_policy" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-servicesId"><code>servicesId</code></a>, <a href="#parameter-consumersId"><code>consumersId</code></a></td>
+    <td><a href="#parameter-services_id"><code>services_id</code></a>, <a href="#parameter-consumers_id"><code>consumers_id</code></a></td>
     <td></td>
     <td>Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.</td>
 </tr>
 <tr>
     <td><a href="#set_iam_policy"><CopyableCode code="set_iam_policy" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-servicesId"><code>servicesId</code></a>, <a href="#parameter-consumersId"><code>consumersId</code></a></td>
+    <td><a href="#parameter-services_id"><code>services_id</code></a>, <a href="#parameter-consumers_id"><code>consumers_id</code></a></td>
     <td></td>
     <td>Sets the access control policy on the specified resource. Replaces any existing policy. Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors.</td>
 </tr>
@@ -126,10 +126,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-consumers_id">
+    <td><CopyableCode code="consumers_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: consumersId)</td>
+</tr>
 <tr id="parameter-servicesId">
     <td><CopyableCode code="servicesId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-services_id">
+    <td><CopyableCode code="services_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: servicesId)</td>
 </tr>
 </tbody>
 </table>
@@ -152,8 +162,8 @@ condition,
 members,
 role
 FROM google.servicemanagement.consumers_iam_policies
-WHERE servicesId = '{{ servicesId }}' -- required
-AND consumersId = '{{ consumersId }}' -- required
+WHERE services_id = '{{ services_id }}' -- required
+AND consumers_id = '{{ consumers_id }}' -- required
 ;
 ```
 </TabItem>
@@ -178,8 +188,8 @@ SET
 data__policy = '{{ policy }}',
 data__updateMask = '{{ updateMask }}'
 WHERE 
-servicesId = '{{ servicesId }}' --required
-AND consumersId = '{{ consumersId }}' --required
+services_id = '{{ services_id }}' --required
+AND consumers_id = '{{ consumers_id }}' --required
 RETURNING
 auditConfigs,
 bindings,
@@ -191,6 +201,8 @@ version;
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="test_iam_permissions"

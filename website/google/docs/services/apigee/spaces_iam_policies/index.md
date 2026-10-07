@@ -87,14 +87,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_spaces_get_iam_policy"><CopyableCode code="organizations_spaces_get_iam_policy" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-spacesId"><code>spacesId</code></a></td>
-    <td><a href="#parameter-options.requestedPolicyVersion"><code>options.requestedPolicyVersion</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-spaces_id"><code>spaces_id</code></a></td>
+    <td><a href="#parameter-options.requested_policy_version"><code>options.requested_policy_version</code></a></td>
     <td>Callers must have apigee.spaces.getIamPolicy.</td>
 </tr>
 <tr>
     <td><a href="#organizations_spaces_set_iam_policy"><CopyableCode code="organizations_spaces_set_iam_policy" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-spacesId"><code>spacesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-spaces_id"><code>spaces_id</code></a></td>
     <td></td>
     <td>IAM META APIs Callers must have apigee.spaces.setIamPolicy.</td>
 </tr>
@@ -126,15 +126,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: organizationsId)</td>
+</tr>
 <tr id="parameter-spacesId">
     <td><CopyableCode code="spacesId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-options.requestedPolicyVersion">
-    <td><CopyableCode code="options.requestedPolicyVersion" /></td>
+<tr id="parameter-spaces_id">
+    <td><CopyableCode code="spaces_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: spacesId)</td>
+</tr>
+<tr id="parameter-options.requested_policy_version">
+    <td><CopyableCode code="options.requested_policy_version" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: options.requestedPolicyVersion)</td>
 </tr>
 </tbody>
 </table>
@@ -157,9 +167,9 @@ condition,
 members,
 role
 FROM google.apigee.spaces_iam_policies
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND spacesId = '{{ spacesId }}' -- required
-AND options.requestedPolicyVersion = '{{ options.requestedPolicyVersion }}'
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND spaces_id = '{{ spaces_id }}' -- required
+AND options.requested_policy_version = '{{ options.requested_policy_version }}'
 ;
 ```
 </TabItem>
@@ -184,8 +194,8 @@ SET
 data__policy = '{{ policy }}',
 data__updateMask = '{{ updateMask }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND spacesId = '{{ spacesId }}' --required
+organizations_id = '{{ organizations_id }}' --required
+AND spaces_id = '{{ spaces_id }}' --required
 RETURNING
 auditConfigs,
 bindings,
@@ -197,6 +207,8 @@ version;
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="organizations_spaces_test_iam_permissions"

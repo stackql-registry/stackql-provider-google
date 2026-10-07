@@ -468,42 +468,42 @@ The following methods are available for this resource:
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-bucket"><code>bucket</code></a></td>
-    <td><a href="#parameter-generation"><code>generation</code></a>, <a href="#parameter-ifMetagenerationMatch"><code>ifMetagenerationMatch</code></a>, <a href="#parameter-ifMetagenerationNotMatch"><code>ifMetagenerationNotMatch</code></a>, <a href="#parameter-projection"><code>projection</code></a>, <a href="#parameter-softDeleted"><code>softDeleted</code></a>, <a href="#parameter-userProject"><code>userProject</code></a></td>
+    <td><a href="#parameter-generation"><code>generation</code></a>, <a href="#parameter-if_metageneration_match"><code>if_metageneration_match</code></a>, <a href="#parameter-if_metageneration_not_match"><code>if_metageneration_not_match</code></a>, <a href="#parameter-projection"><code>projection</code></a>, <a href="#parameter-soft_deleted"><code>soft_deleted</code></a>, <a href="#parameter-user_project"><code>user_project</code></a></td>
     <td>Returns metadata for the specified bucket.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-project"><code>project</code></a></td>
-    <td><a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-prefix"><code>prefix</code></a>, <a href="#parameter-projection"><code>projection</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a>, <a href="#parameter-softDeleted"><code>softDeleted</code></a>, <a href="#parameter-userProject"><code>userProject</code></a></td>
+    <td><a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-prefix"><code>prefix</code></a>, <a href="#parameter-projection"><code>projection</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a>, <a href="#parameter-soft_deleted"><code>soft_deleted</code></a>, <a href="#parameter-user_project"><code>user_project</code></a></td>
     <td>Retrieves a list of buckets for a given project.</td>
 </tr>
 <tr>
     <td><a href="#insert"><CopyableCode code="insert" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-project"><code>project</code></a></td>
-    <td><a href="#parameter-enableObjectRetention"><code>enableObjectRetention</code></a>, <a href="#parameter-predefinedAcl"><code>predefinedAcl</code></a>, <a href="#parameter-predefinedDefaultObjectAcl"><code>predefinedDefaultObjectAcl</code></a>, <a href="#parameter-projection"><code>projection</code></a>, <a href="#parameter-userProject"><code>userProject</code></a></td>
+    <td><a href="#parameter-enable_object_retention"><code>enable_object_retention</code></a>, <a href="#parameter-predefined_acl"><code>predefined_acl</code></a>, <a href="#parameter-predefined_default_object_acl"><code>predefined_default_object_acl</code></a>, <a href="#parameter-projection"><code>projection</code></a>, <a href="#parameter-user_project"><code>user_project</code></a></td>
     <td>Creates a new bucket.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-bucket"><code>bucket</code></a></td>
-    <td><a href="#parameter-ifMetagenerationMatch"><code>ifMetagenerationMatch</code></a>, <a href="#parameter-ifMetagenerationNotMatch"><code>ifMetagenerationNotMatch</code></a>, <a href="#parameter-predefinedAcl"><code>predefinedAcl</code></a>, <a href="#parameter-predefinedDefaultObjectAcl"><code>predefinedDefaultObjectAcl</code></a>, <a href="#parameter-projection"><code>projection</code></a>, <a href="#parameter-userProject"><code>userProject</code></a></td>
+    <td><a href="#parameter-if_metageneration_match"><code>if_metageneration_match</code></a>, <a href="#parameter-if_metageneration_not_match"><code>if_metageneration_not_match</code></a>, <a href="#parameter-predefined_acl"><code>predefined_acl</code></a>, <a href="#parameter-predefined_default_object_acl"><code>predefined_default_object_acl</code></a>, <a href="#parameter-projection"><code>projection</code></a>, <a href="#parameter-user_project"><code>user_project</code></a></td>
     <td>Patches a bucket. Changes to the bucket will be readable immediately after writing, but configuration changes may take time to propagate.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-bucket"><code>bucket</code></a></td>
-    <td><a href="#parameter-ifMetagenerationMatch"><code>ifMetagenerationMatch</code></a>, <a href="#parameter-ifMetagenerationNotMatch"><code>ifMetagenerationNotMatch</code></a>, <a href="#parameter-predefinedAcl"><code>predefinedAcl</code></a>, <a href="#parameter-predefinedDefaultObjectAcl"><code>predefinedDefaultObjectAcl</code></a>, <a href="#parameter-projection"><code>projection</code></a>, <a href="#parameter-userProject"><code>userProject</code></a></td>
+    <td><a href="#parameter-if_metageneration_match"><code>if_metageneration_match</code></a>, <a href="#parameter-if_metageneration_not_match"><code>if_metageneration_not_match</code></a>, <a href="#parameter-predefined_acl"><code>predefined_acl</code></a>, <a href="#parameter-predefined_default_object_acl"><code>predefined_default_object_acl</code></a>, <a href="#parameter-projection"><code>projection</code></a>, <a href="#parameter-user_project"><code>user_project</code></a></td>
     <td>Updates a bucket. Changes to the bucket will be readable immediately after writing, but configuration changes may take time to propagate.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-bucket"><code>bucket</code></a></td>
-    <td><a href="#parameter-ifMetagenerationMatch"><code>ifMetagenerationMatch</code></a>, <a href="#parameter-ifMetagenerationNotMatch"><code>ifMetagenerationNotMatch</code></a>, <a href="#parameter-userProject"><code>userProject</code></a></td>
+    <td><a href="#parameter-if_metageneration_match"><code>if_metageneration_match</code></a>, <a href="#parameter-if_metageneration_not_match"><code>if_metageneration_not_match</code></a>, <a href="#parameter-user_project"><code>user_project</code></a></td>
     <td>Deletes an empty bucket. Deletions are permanent unless soft delete is enabled on the bucket.</td>
 </tr>
 <tr>
@@ -563,45 +563,45 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-enableObjectRetention">
-    <td><CopyableCode code="enableObjectRetention" /></td>
+<tr id="parameter-enable_object_retention">
+    <td><CopyableCode code="enable_object_retention" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: enableObjectRetention)</td>
 </tr>
 <tr id="parameter-generation">
     <td><CopyableCode code="generation" /></td>
     <td><code>string (int64)</code></td>
     <td></td>
 </tr>
-<tr id="parameter-ifMetagenerationMatch">
-    <td><CopyableCode code="ifMetagenerationMatch" /></td>
+<tr id="parameter-if_metageneration_match">
+    <td><CopyableCode code="if_metageneration_match" /></td>
     <td><code>string (int64)</code></td>
-    <td></td>
+    <td> (wire: ifMetagenerationMatch)</td>
 </tr>
-<tr id="parameter-ifMetagenerationNotMatch">
-    <td><CopyableCode code="ifMetagenerationNotMatch" /></td>
+<tr id="parameter-if_metageneration_not_match">
+    <td><CopyableCode code="if_metageneration_not_match" /></td>
     <td><code>string (int64)</code></td>
-    <td></td>
+    <td> (wire: ifMetagenerationNotMatch)</td>
 </tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
     <td><code>integer (uint32)</code></td>
-    <td></td>
+    <td> (wire: maxResults)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-predefinedAcl">
-    <td><CopyableCode code="predefinedAcl" /></td>
+<tr id="parameter-predefined_acl">
+    <td><CopyableCode code="predefined_acl" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: predefinedAcl)</td>
 </tr>
-<tr id="parameter-predefinedDefaultObjectAcl">
-    <td><CopyableCode code="predefinedDefaultObjectAcl" /></td>
+<tr id="parameter-predefined_default_object_acl">
+    <td><CopyableCode code="predefined_default_object_acl" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: predefinedDefaultObjectAcl)</td>
 </tr>
 <tr id="parameter-prefix">
     <td><CopyableCode code="prefix" /></td>
@@ -613,20 +613,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-returnPartialSuccess">
-    <td><CopyableCode code="returnPartialSuccess" /></td>
+<tr id="parameter-return_partial_success">
+    <td><CopyableCode code="return_partial_success" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: returnPartialSuccess)</td>
 </tr>
-<tr id="parameter-softDeleted">
-    <td><CopyableCode code="softDeleted" /></td>
+<tr id="parameter-soft_deleted">
+    <td><CopyableCode code="soft_deleted" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: softDeleted)</td>
 </tr>
 <tr id="parameter-userProject">
     <td><CopyableCode code="userProject" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-user_project">
+    <td><CopyableCode code="user_project" /></td>
+    <td><code>string</code></td>
+    <td> (wire: userProject)</td>
 </tr>
 </tbody>
 </table>
@@ -687,11 +692,11 @@ website
 FROM google.storage.buckets
 WHERE bucket = '{{ bucket }}' -- required
 AND generation = '{{ generation }}'
-AND ifMetagenerationMatch = '{{ ifMetagenerationMatch }}'
-AND ifMetagenerationNotMatch = '{{ ifMetagenerationNotMatch }}'
+AND if_metageneration_match = '{{ if_metageneration_match }}'
+AND if_metageneration_not_match = '{{ if_metageneration_not_match }}'
 AND projection = '{{ projection }}'
-AND softDeleted = '{{ softDeleted }}'
-AND userProject = '{{ userProject }}'
+AND soft_deleted = '{{ soft_deleted }}'
+AND user_project = '{{ user_project }}'
 ;
 ```
 </TabItem>
@@ -741,13 +746,13 @@ versioning,
 website
 FROM google.storage.buckets
 WHERE project = '{{ project }}' -- required
-AND maxResults = '{{ maxResults }}'
-AND pageToken = '{{ pageToken }}'
+AND max_results = '{{ max_results }}'
+AND page_token = '{{ page_token }}'
 AND prefix = '{{ prefix }}'
 AND projection = '{{ projection }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
-AND softDeleted = '{{ softDeleted }}'
-AND userProject = '{{ userProject }}'
+AND return_partial_success = '{{ return_partial_success }}'
+AND soft_deleted = '{{ soft_deleted }}'
+AND user_project = '{{ user_project }}'
 ;
 ```
 </TabItem>
@@ -808,11 +813,11 @@ data__updated,
 data__versioning,
 data__website,
 project,
-enableObjectRetention,
-predefinedAcl,
-predefinedDefaultObjectAcl,
+enable_object_retention,
+predefined_acl,
+predefined_default_object_acl,
 projection,
-userProject
+user_project
 )
 SELECT 
 '{{ acl }}',
@@ -854,11 +859,11 @@ SELECT
 '{{ versioning }}',
 '{{ website }}',
 '{{ project }}',
-'{{ enableObjectRetention }}',
-'{{ predefinedAcl }}',
-'{{ predefinedDefaultObjectAcl }}',
+'{{ enable_object_retention }}',
+'{{ predefined_acl }}',
+'{{ predefined_default_object_acl }}',
 '{{ projection }}',
-'{{ userProject }}'
+'{{ user_project }}'
 RETURNING
 id,
 name,
@@ -1163,16 +1168,16 @@ website
       value:
         mainPageSuffix: "{{ mainPageSuffix }}"
         notFoundPage: "{{ notFoundPage }}"
-    - name: enableObjectRetention
-      value: {{ enableObjectRetention }}
-    - name: predefinedAcl
-      value: "{{ predefinedAcl }}"
-    - name: predefinedDefaultObjectAcl
-      value: "{{ predefinedDefaultObjectAcl }}"
+    - name: enable_object_retention
+      value: {{ enable_object_retention }}
+    - name: predefined_acl
+      value: "{{ predefined_acl }}"
+    - name: predefined_default_object_acl
+      value: "{{ predefined_default_object_acl }}"
     - name: projection
       value: "{{ projection }}"
-    - name: userProject
-      value: "{{ userProject }}"
+    - name: user_project
+      value: "{{ user_project }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -1234,12 +1239,12 @@ data__versioning = '{{ versioning }}',
 data__website = '{{ website }}'
 WHERE 
 bucket = '{{ bucket }}' --required
-AND ifMetagenerationMatch = '{{ ifMetagenerationMatch}}'
-AND ifMetagenerationNotMatch = '{{ ifMetagenerationNotMatch}}'
-AND predefinedAcl = '{{ predefinedAcl}}'
-AND predefinedDefaultObjectAcl = '{{ predefinedDefaultObjectAcl}}'
+AND if_metageneration_match = '{{ if_metageneration_match}}'
+AND if_metageneration_not_match = '{{ if_metageneration_not_match}}'
+AND predefined_acl = '{{ predefined_acl}}'
+AND predefined_default_object_acl = '{{ predefined_default_object_acl}}'
 AND projection = '{{ projection}}'
-AND userProject = '{{ userProject}}'
+AND user_project = '{{ user_project}}'
 RETURNING
 id,
 name,
@@ -1339,12 +1344,12 @@ data__versioning = '{{ versioning }}',
 data__website = '{{ website }}'
 WHERE 
 bucket = '{{ bucket }}' --required
-AND ifMetagenerationMatch = '{{ ifMetagenerationMatch}}'
-AND ifMetagenerationNotMatch = '{{ ifMetagenerationNotMatch}}'
-AND predefinedAcl = '{{ predefinedAcl}}'
-AND predefinedDefaultObjectAcl = '{{ predefinedDefaultObjectAcl}}'
+AND if_metageneration_match = '{{ if_metageneration_match}}'
+AND if_metageneration_not_match = '{{ if_metageneration_not_match}}'
+AND predefined_acl = '{{ predefined_acl}}'
+AND predefined_default_object_acl = '{{ predefined_default_object_acl}}'
 AND projection = '{{ projection}}'
-AND userProject = '{{ userProject}}'
+AND user_project = '{{ user_project}}'
 RETURNING
 id,
 name,
@@ -1404,9 +1409,9 @@ Deletes an empty bucket. Deletions are permanent unless soft delete is enabled o
 ```sql
 DELETE FROM google.storage.buckets
 WHERE bucket = '{{ bucket }}' --required
-AND ifMetagenerationMatch = '{{ ifMetagenerationMatch }}'
-AND ifMetagenerationNotMatch = '{{ ifMetagenerationNotMatch }}'
-AND userProject = '{{ userProject }}'
+AND if_metageneration_match = '{{ if_metageneration_match }}'
+AND if_metageneration_not_match = '{{ if_metageneration_not_match }}'
+AND user_project = '{{ user_project }}'
 ;
 ```
 </TabItem>
@@ -1414,6 +1419,8 @@ AND userProject = '{{ userProject }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="lock_retention_policy"

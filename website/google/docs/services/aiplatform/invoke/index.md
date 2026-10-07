@@ -53,7 +53,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#invoke"><CopyableCode code="invoke" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-endpointsId"><code>endpointsId</code></a>, <a href="#parameter-deployedModelId"><code>deployedModelId</code></a>, <a href="#parameter-invokeId"><code>invokeId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-endpointsId"><code>endpointsId</code></a>, <a href="#parameter-deployedModelId"><code>deployedModelId</code></a>, <a href="#parameter-invokeId"><code>invokeId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Forwards arbitrary HTTP requests for both streaming and non-streaming cases. To use this method, invoke_route_prefix must be set to allow the paths that will be specified in the request.</td>
 </tr>
@@ -96,12 +96,14 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 </tbody>
 </table>
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="invoke"
@@ -115,11 +117,11 @@ Forwards arbitrary HTTP requests for both streaming and non-streaming cases. To 
 
 ```sql
 EXEC google.aiplatform.invoke.invoke 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @endpointsId='{{ endpointsId }}' --required, 
 @deployedModelId='{{ deployedModelId }}' --required, 
-@invokeId='{{ invokeId }}' --required 
+@invokeId='{{ invokeId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "deployedModelId": "{{ deployedModelId }}", 

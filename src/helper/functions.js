@@ -10,6 +10,13 @@ import {
   mediaUploadMethods,
   mediaMethodEntryOverrides,
 } from '../config/media.js';
+import {
+  projectEnvVar,
+  projectPrefixPattern,
+  minProjectPathCoverage,
+  minProjectPaths,
+  projectVariableDescription,
+} from '../config/projectscope.js';
 import { isParamRequired } from './reqparams.js';
 
 /*
@@ -423,6 +430,41 @@ export function generateStackQLResources(provider, openapiDoc, service, debug) {
               // query parameters (e.g. storage.buckets.insert 'project'), verified by
               // the smoke test. The published provider has no such config.
 
+              // request.nativeCasing gives every declared parameter (path, query,
+              // header) a snake_case alias at resolution time. any-sdk
+              // (GetParametersIncludingNativeCasing) matches the wire name first and
+              // never lets a snake alias clobber a real wire parameter, so existing
+              // camelCase queries cannot regress. Emitted on every method: it is a
+              // no-op where the wire names are already lowercase.
+              //
+              // Request BODY fields are NOT re-cased - `data__` keys keep the API's
+              // native casing. A snake body key is currently accepted and forwarded
+              // verbatim, which Google silently ignores, so do not present snake body
+              // keys as supported anywhere (pinned by the smoke test).
+              //
+              // A method with a JSON requestBody must carry mediaType alongside
+              // nativeCasing: it is what request schema resolution (and therefore
+              // SHOW INSERT and body marshalling) keys off.
+              //
+              // On a body-less method the block is metadata only, which is safe
+              // everywhere EXCEPT under EXEC: stackql's EXEC analyzer treats a missing
+              // request body schema as fatal as soon as a request block exists at all
+              // (primitivegenerator/statement_analyzer.go: `if err != nil && reqExists`),
+              // so the statement fails with `no request body for operation` before it
+              // reaches the wire. The HTTP verb is irrelevant - live-verified against an
+              // otherwise identical registry, body-less GET->exec (healthcare fhir
+              // binary-read), DELETE->exec (apigee deleteData) and POST->exec
+              // (compute.instances.stop) all fail, while GET->select, DELETE->delete,
+              // POST->select and POST->insert all dispatch normally. So a body-less
+              // method gets a request block unless its SQL verb is EXEC; those keep
+              // wire-cased parameters only.
+              const isExecMethod = !sqlVerb || sqlVerb === 'exec';
+              if (operationObj.requestBody) {
+                  methodEntry.request = { mediaType: 'application/json', nativeCasing: 'camel' };
+              } else if (!isExecMethod) {
+                  methodEntry.request = { nativeCasing: 'camel' };
+              }
+
               objectKey ? methodEntry.response.objectKey = objectKey : null;
 
               // synthesised media methods carry their own request/response
@@ -619,4 +661,119 @@ export function processParameters(inputParams) {
       };
     }
     return [paramsObj, paramsRefList];
+}
+/*
+*  project-scoped server hoist (googleapis.com only - see config/projectscope.js)
+*
+*  Lifts the dominant `projects/{...}` path prefix into the document-level
+*  server URL as a variable carrying x-stackQL-envVar: GOOGLE_PROJECT, so the
+*  project resolves from the environment instead of being required in every
+*  WHERE clause. Paths that do not sit under that prefix keep their full key
+*  and get a path-level `servers` override back to the unscoped base.
+*
+*  Runs after generateStackQLResources so sqlVerb routing precedence (which is
+*  ordered by path parameter count) is computed on the original paths and is
+*  unchanged by the hoist; the operation $refs are rewritten here to follow.
+*/
+export function applyProjectScopedServer(openApiDoc, service, debug) {
+  const baseUrl = openApiDoc['servers'] && openApiDoc['servers'][0] && openApiDoc['servers'][0]['url'];
+  if (!baseUrl) {
+    return openApiDoc;
+  }
+
+  const pathKeys = Object.keys(openApiDoc['paths']);
+  const prefixCounts = {};
+  const prefixParams = {};
+  for (const pathKey of pathKeys) {
+    const match = projectPrefixPattern.exec(pathKey);
+    if (match) {
+      prefixCounts[match[1]] = (prefixCounts[match[1]] || 0) + 1;
+      prefixParams[match[1]] = match[2];
+    }
+  }
+
+  // most paths wins; ties break lexicographically so the choice does not
+  // depend on the (nondeterministic) discovery doc key order
+  const prefix = Object.keys(prefixCounts).sort((a, b) => prefixCounts[b] - prefixCounts[a] || a.localeCompare(b))[0];
+  if (!prefix) {
+    return openApiDoc;
+  }
+  const count = prefixCounts[prefix];
+  const coverage = count / pathKeys.length;
+  if (coverage < minProjectPathCoverage || (count < minProjectPaths && count < pathKeys.length)) {
+    debug ? logger.debug(`${service}: not project scoping, ${prefix} covers ${count}/${pathKeys.length} paths`) : null;
+    return openApiDoc;
+  }
+  const paramName = prefixParams[prefix];
+
+  const newPaths = {};
+  const refRewrites = {};
+  let rebased = 0;
+  let pinned = 0;
+  for (const pathKey of pathKeys) {
+    const pathItem = openApiDoc['paths'][pathKey];
+    // a path equal to the prefix (e.g. compute /projects/{project}) cannot be
+    // rebased - it would leave an empty key
+    if (!pathKey.startsWith(`${prefix}/`)) {
+      pathItem['servers'] = [{ url: baseUrl }];
+      newPaths[pathKey] = pathItem;
+      pinned++;
+      continue;
+    }
+    const newPathKey = pathKey.slice(prefix.length);
+    if (newPathKey in newPaths || (newPathKey !== pathKey && newPathKey in openApiDoc['paths'])) {
+      throw new Error(`${service}: project scope rebase collides on ${pathKey} -> ${newPathKey}`);
+    }
+    for (const verb of Object.keys(pathItem)) {
+      if (verb === 'parameters' || verb === 'servers') {
+        continue;
+      }
+      const params = pathItem[verb]['parameters'];
+      if (!params) {
+        continue;
+      }
+      const kept = params.filter((p) => !(p['in'] === 'path' && p['name'] === paramName));
+      if (kept.length === params.length) {
+        throw new Error(`${service}: ${pathKey} is under ${prefix} but ${verb} has no ${paramName} path parameter`);
+      }
+      if (kept.length > 0) {
+        pathItem[verb]['parameters'] = kept;
+      } else {
+        delete pathItem[verb]['parameters'];
+      }
+    }
+    newPaths[newPathKey] = pathItem;
+    refRewrites[`#/paths/${pathKey.replace(/\//g, '~1')}/`] = `#/paths/${newPathKey.replace(/\//g, '~1')}/`;
+    rebased++;
+  }
+
+  openApiDoc['paths'] = newPaths;
+  openApiDoc['servers'] = [{
+    url: `${baseUrl}${prefix}`,
+    variables: {
+      [paramName]: {
+        description: projectVariableDescription(paramName),
+        'x-stackQL-envVar': projectEnvVar,
+      },
+    },
+  }];
+
+  // follow the path keys in the resource method operation refs
+  const resources = openApiDoc['components']['x-stackQL-resources'] || {};
+  for (const resource of Object.values(resources)) {
+    for (const method of Object.values(resource['methods'] || {})) {
+      const ref = method['operation'] && method['operation']['$ref'];
+      if (!ref) {
+        continue;
+      }
+      const verbIdx = ref.lastIndexOf('/');
+      const rewrite = refRewrites[ref.slice(0, verbIdx + 1)];
+      if (rewrite) {
+        method['operation']['$ref'] = `${rewrite}${ref.slice(verbIdx + 1)}`;
+      }
+    }
+  }
+
+  logger.info(`${service}: project scoped on ${paramName} (${rebased} paths rebased, ${pinned} pinned to ${baseUrl})`);
+  return openApiDoc;
 }

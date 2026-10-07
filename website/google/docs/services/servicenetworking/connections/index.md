@@ -77,22 +77,22 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-servicesId"><code>servicesId</code></a></td>
+    <td><a href="#parameter-services_id"><code>services_id</code></a></td>
     <td><a href="#parameter-network"><code>network</code></a></td>
     <td>List the private connections that are configured in a service consumer's VPC network.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-servicesId"><code>servicesId</code></a></td>
+    <td><a href="#parameter-services_id"><code>services_id</code></a></td>
     <td></td>
     <td>Creates a private connection that establishes a VPC Network Peering connection to a VPC network in the service producer's organization. The administrator of the service consumer's VPC network invokes this method. The administrator must assign one or more allocated IP ranges for provisioning subnetworks in the service producer's VPC network. This connection is used for all supported services in the service producer's organization, so it only needs to be invoked once.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-servicesId"><code>servicesId</code></a>, <a href="#parameter-connectionsId"><code>connectionsId</code></a></td>
-    <td><a href="#parameter-force"><code>force</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-services_id"><code>services_id</code></a>, <a href="#parameter-connections_id"><code>connections_id</code></a></td>
+    <td><a href="#parameter-force"><code>force</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the allocated ranges that are assigned to a connection.</td>
 </tr>
 </tbody>
@@ -111,15 +111,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-connectionsId">
-    <td><CopyableCode code="connectionsId" /></td>
+<tr id="parameter-connections_id">
+    <td><CopyableCode code="connections_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: connectionsId)</td>
 </tr>
-<tr id="parameter-servicesId">
-    <td><CopyableCode code="servicesId" /></td>
+<tr id="parameter-services_id">
+    <td><CopyableCode code="services_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: servicesId)</td>
 </tr>
 <tr id="parameter-force">
     <td><CopyableCode code="force" /></td>
@@ -131,10 +131,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -155,7 +155,7 @@ List the private connections that are configured in a service consumer's VPC net
 SELECT
 connections
 FROM google.servicenetworking.connections
-WHERE servicesId = '{{ servicesId }}' -- required
+WHERE services_id = '{{ services_id }}' -- required
 AND network = '{{ network }}'
 ;
 ```
@@ -180,12 +180,12 @@ Creates a private connection that establishes a VPC Network Peering connection t
 INSERT INTO google.servicenetworking.connections (
 data__network,
 data__reservedPeeringRanges,
-servicesId
+services_id
 )
 SELECT 
 '{{ network }}',
 '{{ reservedPeeringRanges }}',
-'{{ servicesId }}'
+'{{ services_id }}'
 RETURNING
 name,
 done,
@@ -200,8 +200,8 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: connections
   props:
-    - name: servicesId
-      value: "{{ servicesId }}"
+    - name: services_id
+      value: "{{ services_id }}"
       description: Required parameter for the connections resource.
     - name: network
       value: "{{ network }}"
@@ -236,10 +236,10 @@ SET
 data__network = '{{ network }}',
 data__reservedPeeringRanges = '{{ reservedPeeringRanges }}'
 WHERE 
-servicesId = '{{ servicesId }}' --required
-AND connectionsId = '{{ connectionsId }}' --required
+services_id = '{{ services_id }}' --required
+AND connections_id = '{{ connections_id }}' --required
 AND force = {{ force}}
-AND updateMask = '{{ updateMask}}'
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,

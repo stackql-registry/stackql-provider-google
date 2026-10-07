@@ -197,44 +197,44 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-firewallPolicy"><code>firewallPolicy</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-firewall_policy"><code>firewall_policy</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td></td>
     <td>Returns the specified network firewall policy.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a></td>
-    <td>Lists all the policies that have been configured for the specified project.</td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a></td>
+    <td>Lists all the network firewall policies that have been configured<br />for the specified project in the given region.</td>
 </tr>
 <tr>
     <td><a href="#insert"><CopyableCode code="insert" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-project"><code>project</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
-    <td>Creates a new policy in the specified project using the data included in<br />the request.</td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
+    <td>Creates a new network firewall policy in the specified project and region.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-firewallPolicy"><code>firewallPolicy</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
-    <td>Patches the specified policy with the data included in the request.</td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-firewall_policy"><code>firewall_policy</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
+    <td>Patches the specified network firewall policy.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-firewallPolicy"><code>firewallPolicy</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
-    <td>Deletes the specified policy.</td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-firewall_policy"><code>firewall_policy</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
+    <td>Deletes the specified network firewall policy.</td>
 </tr>
 <tr>
     <td><a href="#clone_rules"><CopyableCode code="clone_rules" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-firewallPolicy"><code>firewallPolicy</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-firewallPolicy"><code>firewallPolicy</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-sourceFirewallPolicy"><code>sourceFirewallPolicy</code></a></td>
-    <td>Copies rules to the specified firewall policy.</td>
+    <td>Copies rules to the specified network firewall policy.</td>
 </tr>
 <tr>
     <td><a href="#move"><CopyableCode code="move" /></a></td>
@@ -264,8 +264,18 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-firewall_policy">
+    <td><CopyableCode code="firewall_policy" /></td>
+    <td><code>string</code></td>
+    <td> (wire: firewallPolicy)</td>
+</tr>
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
+    <td><code>string</code></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
+</tr>
+<tr id="parameter-region">
+    <td><CopyableCode code="region" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
@@ -274,20 +284,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
     <td><code>integer (uint32)</code></td>
-    <td></td>
+    <td> (wire: maxResults)</td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 <tr id="parameter-parentId">
     <td><CopyableCode code="parentId" /></td>
@@ -299,10 +309,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-returnPartialSuccess">
-    <td><CopyableCode code="returnPartialSuccess" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: requestId)</td>
+</tr>
+<tr id="parameter-return_partial_success">
+    <td><CopyableCode code="return_partial_success" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: returnPartialSuccess)</td>
 </tr>
 <tr id="parameter-sourceFirewallPolicy">
     <td><CopyableCode code="sourceFirewallPolicy" /></td>
@@ -345,14 +360,15 @@ selfLink,
 selfLinkWithId,
 shortName
 FROM google.compute.firewall_policies
-WHERE project = '{{ project }}' -- required
-AND firewallPolicy = '{{ firewallPolicy }}' -- required
+WHERE region = '{{ region }}' -- required
+AND firewall_policy = '{{ firewall_policy }}' -- required
+AND project = '{{ project }}' -- required
 ;
 ```
 </TabItem>
 <TabItem value="list">
 
-Lists all the policies that have been configured for the specified project.
+Lists all the network firewall policies that have been configured<br />for the specified project in the given region.
 
 ```sql
 SELECT
@@ -362,12 +378,13 @@ kind,
 nextPageToken,
 warning
 FROM google.compute.firewall_policies
-WHERE project = '{{ project }}' -- required
+WHERE region = '{{ region }}' -- required
+AND project = '{{ project }}' -- required
 AND filter = '{{ filter }}'
-AND maxResults = '{{ maxResults }}'
-AND orderBy = '{{ orderBy }}'
-AND pageToken = '{{ pageToken }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
+AND max_results = '{{ max_results }}'
+AND order_by = '{{ order_by }}'
+AND page_token = '{{ page_token }}'
+AND return_partial_success = '{{ return_partial_success }}'
 ;
 ```
 </TabItem>
@@ -385,7 +402,7 @@ AND returnPartialSuccess = '{{ returnPartialSuccess }}'
 >
 <TabItem value="insert">
 
-Creates a new policy in the specified project using the data included in<br />the request.
+Creates a new network firewall policy in the specified project and region.
 
 ```sql
 INSERT INTO google.compute.firewall_policies (
@@ -400,8 +417,9 @@ data__policyType,
 data__rules,
 data__selfLink,
 data__shortName,
+region,
 project,
-requestId
+request_id
 )
 SELECT 
 '{{ associations }}',
@@ -415,8 +433,9 @@ SELECT
 '{{ rules }}',
 '{{ selfLink }}',
 '{{ shortName }}',
+'{{ region }}',
 '{{ project }}',
-'{{ requestId }}'
+'{{ request_id }}'
 RETURNING
 id,
 name,
@@ -425,6 +444,7 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -453,6 +473,9 @@ zone
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: firewall_policies
   props:
+    - name: region
+      value: "{{ region }}"
+      description: Required parameter for the firewall_policies resource.
     - name: project
       value: "{{ project }}"
       description: Required parameter for the firewall_policies resource.
@@ -639,8 +662,8 @@ zone
         character must be a lowercase letter, and all following characters must
         be a dash, lowercase letter, or digit, except the last character, which
         cannot be a dash.
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -657,7 +680,7 @@ zone
 >
 <TabItem value="patch">
 
-Patches the specified policy with the data included in the request.
+Patches the specified network firewall policy.
 
 ```sql
 UPDATE google.compute.firewall_policies
@@ -674,9 +697,10 @@ data__rules = '{{ rules }}',
 data__selfLink = '{{ selfLink }}',
 data__shortName = '{{ shortName }}'
 WHERE 
-project = '{{ project }}' --required
-AND firewallPolicy = '{{ firewallPolicy }}' --required
-AND requestId = '{{ requestId}}'
+region = '{{ region }}' --required
+AND firewall_policy = '{{ firewall_policy }}' --required
+AND project = '{{ project }}' --required
+AND request_id = '{{ request_id}}'
 RETURNING
 id,
 name,
@@ -685,6 +709,7 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -720,13 +745,14 @@ zone;
 >
 <TabItem value="delete">
 
-Deletes the specified policy.
+Deletes the specified network firewall policy.
 
 ```sql
 DELETE FROM google.compute.firewall_policies
-WHERE project = '{{ project }}' --required
-AND firewallPolicy = '{{ firewallPolicy }}' --required
-AND requestId = '{{ requestId }}'
+WHERE region = '{{ region }}' --required
+AND firewall_policy = '{{ firewall_policy }}' --required
+AND project = '{{ project }}' --required
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>
@@ -734,6 +760,8 @@ AND requestId = '{{ requestId }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="clone_rules"
@@ -744,12 +772,13 @@ AND requestId = '{{ requestId }}'
 >
 <TabItem value="clone_rules">
 
-Copies rules to the specified firewall policy.
+Copies rules to the specified network firewall policy.
 
 ```sql
 EXEC google.compute.firewall_policies.clone_rules 
-@project='{{ project }}' --required, 
+@region='{{ region }}' --required, 
 @firewallPolicy='{{ firewallPolicy }}' --required, 
+@project='{{ project }}' --required, 
 @requestId='{{ requestId }}', 
 @sourceFirewallPolicy='{{ sourceFirewallPolicy }}'
 ;

@@ -687,147 +687,147 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#customers_deployments_devices_list"><CopyableCode code="customers_deployments_devices_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-customersId"><code>customersId</code></a>, <a href="#parameter-deploymentsId"><code>deploymentsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-customers_id"><code>customers_id</code></a>, <a href="#parameter-deployments_id"><code>deployments_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists devices under a node or customer.</td>
 </tr>
 <tr>
     <td><a href="#customers_devices_get"><CopyableCode code="customers_devices_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-customersId"><code>customersId</code></a>, <a href="#parameter-devicesId"><code>devicesId</code></a></td>
+    <td><a href="#parameter-customers_id"><code>customers_id</code></a>, <a href="#parameter-devices_id"><code>devices_id</code></a></td>
     <td></td>
     <td>Gets details about a device.</td>
 </tr>
 <tr>
     <td><a href="#customers_nodes_devices_list"><CopyableCode code="customers_nodes_devices_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-customersId"><code>customersId</code></a>, <a href="#parameter-nodesId"><code>nodesId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-customers_id"><code>customers_id</code></a>, <a href="#parameter-nodes_id"><code>nodes_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists devices under a node or customer.</td>
 </tr>
 <tr>
     <td><a href="#deployments_devices_get"><CopyableCode code="deployments_devices_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-deploymentsId"><code>deploymentsId</code></a>, <a href="#parameter-devicesId"><code>devicesId</code></a></td>
+    <td><a href="#parameter-deployments_id"><code>deployments_id</code></a>, <a href="#parameter-devices_id"><code>devices_id</code></a></td>
     <td></td>
     <td>Gets details about a device.</td>
 </tr>
 <tr>
     <td><a href="#nodes_deployments_devices_list"><CopyableCode code="nodes_deployments_devices_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-nodesId"><code>nodesId</code></a>, <a href="#parameter-deploymentsId"><code>deploymentsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-nodes_id"><code>nodes_id</code></a>, <a href="#parameter-deployments_id"><code>deployments_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists devices under a node or customer.</td>
 </tr>
 <tr>
     <td><a href="#nodes_devices_get"><CopyableCode code="nodes_devices_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-nodesId"><code>nodesId</code></a>, <a href="#parameter-devicesId"><code>devicesId</code></a></td>
+    <td><a href="#parameter-nodes_id"><code>nodes_id</code></a>, <a href="#parameter-devices_id"><code>devices_id</code></a></td>
     <td></td>
     <td>Gets details about a device.</td>
 </tr>
 <tr>
     <td><a href="#nodes_nodes_devices_list"><CopyableCode code="nodes_nodes_devices_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-nodesId"><code>nodesId</code></a>, <a href="#parameter-nodesId1"><code>nodesId1</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-nodes_id"><code>nodes_id</code></a>, <a href="#parameter-nodes_id_1"><code>nodes_id_1</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists devices under a node or customer.</td>
 </tr>
 <tr>
     <td><a href="#customers_devices_list"><CopyableCode code="customers_devices_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-customersId"><code>customersId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-customers_id"><code>customers_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists devices under a node or customer.</td>
 </tr>
 <tr>
     <td><a href="#nodes_devices_list"><CopyableCode code="nodes_devices_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-nodesId"><code>nodesId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-nodes_id"><code>nodes_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists devices under a node or customer.</td>
 </tr>
 <tr>
     <td><a href="#customers_deployments_devices_create"><CopyableCode code="customers_deployments_devices_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-customersId"><code>customersId</code></a>, <a href="#parameter-deploymentsId"><code>deploymentsId</code></a></td>
+    <td><a href="#parameter-customers_id"><code>customers_id</code></a>, <a href="#parameter-deployments_id"><code>deployments_id</code></a></td>
     <td></td>
     <td>Creates a device under a node or customer.</td>
 </tr>
 <tr>
     <td><a href="#customers_nodes_devices_create"><CopyableCode code="customers_nodes_devices_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-customersId"><code>customersId</code></a>, <a href="#parameter-nodesId"><code>nodesId</code></a></td>
+    <td><a href="#parameter-customers_id"><code>customers_id</code></a>, <a href="#parameter-nodes_id"><code>nodes_id</code></a></td>
     <td></td>
     <td>Creates a device under a node or customer.</td>
 </tr>
 <tr>
     <td><a href="#nodes_deployments_devices_create"><CopyableCode code="nodes_deployments_devices_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-nodesId"><code>nodesId</code></a>, <a href="#parameter-deploymentsId"><code>deploymentsId</code></a></td>
+    <td><a href="#parameter-nodes_id"><code>nodes_id</code></a>, <a href="#parameter-deployments_id"><code>deployments_id</code></a></td>
     <td></td>
     <td>Creates a device under a node or customer.</td>
 </tr>
 <tr>
     <td><a href="#nodes_nodes_devices_create"><CopyableCode code="nodes_nodes_devices_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-nodesId"><code>nodesId</code></a>, <a href="#parameter-nodesId1"><code>nodesId1</code></a></td>
+    <td><a href="#parameter-nodes_id"><code>nodes_id</code></a>, <a href="#parameter-nodes_id_1"><code>nodes_id_1</code></a></td>
     <td></td>
     <td>Creates a device under a node or customer.</td>
 </tr>
 <tr>
     <td><a href="#customers_devices_create"><CopyableCode code="customers_devices_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-customersId"><code>customersId</code></a></td>
+    <td><a href="#parameter-customers_id"><code>customers_id</code></a></td>
     <td></td>
     <td>Creates a device under a node or customer.</td>
 </tr>
 <tr>
     <td><a href="#nodes_devices_create"><CopyableCode code="nodes_devices_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-nodesId"><code>nodesId</code></a></td>
+    <td><a href="#parameter-nodes_id"><code>nodes_id</code></a></td>
     <td></td>
     <td>Creates a device under a node or customer.</td>
 </tr>
 <tr>
     <td><a href="#customers_devices_patch"><CopyableCode code="customers_devices_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-customersId"><code>customersId</code></a>, <a href="#parameter-devicesId"><code>devicesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-customers_id"><code>customers_id</code></a>, <a href="#parameter-devices_id"><code>devices_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a device.</td>
 </tr>
 <tr>
     <td><a href="#deployments_devices_patch"><CopyableCode code="deployments_devices_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-deploymentsId"><code>deploymentsId</code></a>, <a href="#parameter-devicesId"><code>devicesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-deployments_id"><code>deployments_id</code></a>, <a href="#parameter-devices_id"><code>devices_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a device.</td>
 </tr>
 <tr>
     <td><a href="#nodes_devices_patch"><CopyableCode code="nodes_devices_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-nodesId"><code>nodesId</code></a>, <a href="#parameter-devicesId"><code>devicesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-nodes_id"><code>nodes_id</code></a>, <a href="#parameter-devices_id"><code>devices_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a device.</td>
 </tr>
 <tr>
     <td><a href="#customers_devices_delete"><CopyableCode code="customers_devices_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-customersId"><code>customersId</code></a>, <a href="#parameter-devicesId"><code>devicesId</code></a></td>
+    <td><a href="#parameter-customers_id"><code>customers_id</code></a>, <a href="#parameter-devices_id"><code>devices_id</code></a></td>
     <td></td>
     <td>Deletes a device.</td>
 </tr>
 <tr>
     <td><a href="#deployments_devices_delete"><CopyableCode code="deployments_devices_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-deploymentsId"><code>deploymentsId</code></a>, <a href="#parameter-devicesId"><code>devicesId</code></a></td>
+    <td><a href="#parameter-deployments_id"><code>deployments_id</code></a>, <a href="#parameter-devices_id"><code>devices_id</code></a></td>
     <td></td>
     <td>Deletes a device.</td>
 </tr>
 <tr>
     <td><a href="#nodes_devices_delete"><CopyableCode code="nodes_devices_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-nodesId"><code>nodesId</code></a>, <a href="#parameter-devicesId"><code>devicesId</code></a></td>
+    <td><a href="#parameter-nodes_id"><code>nodes_id</code></a>, <a href="#parameter-devices_id"><code>devices_id</code></a></td>
     <td></td>
     <td>Deletes a device.</td>
 </tr>
@@ -894,45 +894,65 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-customers_id">
+    <td><CopyableCode code="customers_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: customersId)</td>
+</tr>
 <tr id="parameter-deploymentsId">
     <td><CopyableCode code="deploymentsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-deployments_id">
+    <td><CopyableCode code="deployments_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: deploymentsId)</td>
 </tr>
 <tr id="parameter-devicesId">
     <td><CopyableCode code="devicesId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-devices_id">
+    <td><CopyableCode code="devices_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: devicesId)</td>
+</tr>
 <tr id="parameter-nodesId">
     <td><CopyableCode code="nodesId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-nodesId1">
-    <td><CopyableCode code="nodesId1" /></td>
+<tr id="parameter-nodes_id">
+    <td><CopyableCode code="nodes_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: nodesId)</td>
+</tr>
+<tr id="parameter-nodes_id_1">
+    <td><CopyableCode code="nodes_id_1" /></td>
+    <td><code>string</code></td>
+    <td> (wire: nodesId1)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -971,11 +991,11 @@ preloadedConfig,
 serialNumber,
 state
 FROM google.sasportal.devices
-WHERE customersId = '{{ customersId }}' -- required
-AND deploymentsId = '{{ deploymentsId }}' -- required
+WHERE customers_id = '{{ customers_id }}' -- required
+AND deployments_id = '{{ deployments_id }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -997,8 +1017,8 @@ preloadedConfig,
 serialNumber,
 state
 FROM google.sasportal.devices
-WHERE customersId = '{{ customersId }}' -- required
-AND devicesId = '{{ devicesId }}' -- required
+WHERE customers_id = '{{ customers_id }}' -- required
+AND devices_id = '{{ devices_id }}' -- required
 ;
 ```
 </TabItem>
@@ -1020,11 +1040,11 @@ preloadedConfig,
 serialNumber,
 state
 FROM google.sasportal.devices
-WHERE customersId = '{{ customersId }}' -- required
-AND nodesId = '{{ nodesId }}' -- required
+WHERE customers_id = '{{ customers_id }}' -- required
+AND nodes_id = '{{ nodes_id }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -1046,8 +1066,8 @@ preloadedConfig,
 serialNumber,
 state
 FROM google.sasportal.devices
-WHERE deploymentsId = '{{ deploymentsId }}' -- required
-AND devicesId = '{{ devicesId }}' -- required
+WHERE deployments_id = '{{ deployments_id }}' -- required
+AND devices_id = '{{ devices_id }}' -- required
 ;
 ```
 </TabItem>
@@ -1069,11 +1089,11 @@ preloadedConfig,
 serialNumber,
 state
 FROM google.sasportal.devices
-WHERE nodesId = '{{ nodesId }}' -- required
-AND deploymentsId = '{{ deploymentsId }}' -- required
+WHERE nodes_id = '{{ nodes_id }}' -- required
+AND deployments_id = '{{ deployments_id }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -1095,8 +1115,8 @@ preloadedConfig,
 serialNumber,
 state
 FROM google.sasportal.devices
-WHERE nodesId = '{{ nodesId }}' -- required
-AND devicesId = '{{ devicesId }}' -- required
+WHERE nodes_id = '{{ nodes_id }}' -- required
+AND devices_id = '{{ devices_id }}' -- required
 ;
 ```
 </TabItem>
@@ -1118,11 +1138,11 @@ preloadedConfig,
 serialNumber,
 state
 FROM google.sasportal.devices
-WHERE nodesId = '{{ nodesId }}' -- required
-AND nodesId1 = '{{ nodesId1 }}' -- required
+WHERE nodes_id = '{{ nodes_id }}' -- required
+AND nodes_id_1 = '{{ nodes_id_1 }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -1144,10 +1164,10 @@ preloadedConfig,
 serialNumber,
 state
 FROM google.sasportal.devices
-WHERE customersId = '{{ customersId }}' -- required
+WHERE customers_id = '{{ customers_id }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -1169,10 +1189,10 @@ preloadedConfig,
 serialNumber,
 state
 FROM google.sasportal.devices
-WHERE nodesId = '{{ nodesId }}' -- required
+WHERE nodes_id = '{{ nodes_id }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -1209,8 +1229,8 @@ data__name,
 data__preloadedConfig,
 data__serialNumber,
 data__state,
-customersId,
-deploymentsId
+customers_id,
+deployments_id
 )
 SELECT 
 '{{ activeConfig }}',
@@ -1223,8 +1243,8 @@ SELECT
 '{{ preloadedConfig }}',
 '{{ serialNumber }}',
 '{{ state }}',
-'{{ customersId }}',
-'{{ deploymentsId }}'
+'{{ customers_id }}',
+'{{ deployments_id }}'
 RETURNING
 name,
 activeConfig,
@@ -1256,8 +1276,8 @@ data__name,
 data__preloadedConfig,
 data__serialNumber,
 data__state,
-customersId,
-nodesId
+customers_id,
+nodes_id
 )
 SELECT 
 '{{ activeConfig }}',
@@ -1270,8 +1290,8 @@ SELECT
 '{{ preloadedConfig }}',
 '{{ serialNumber }}',
 '{{ state }}',
-'{{ customersId }}',
-'{{ nodesId }}'
+'{{ customers_id }}',
+'{{ nodes_id }}'
 RETURNING
 name,
 activeConfig,
@@ -1303,8 +1323,8 @@ data__name,
 data__preloadedConfig,
 data__serialNumber,
 data__state,
-nodesId,
-deploymentsId
+nodes_id,
+deployments_id
 )
 SELECT 
 '{{ activeConfig }}',
@@ -1317,8 +1337,8 @@ SELECT
 '{{ preloadedConfig }}',
 '{{ serialNumber }}',
 '{{ state }}',
-'{{ nodesId }}',
-'{{ deploymentsId }}'
+'{{ nodes_id }}',
+'{{ deployments_id }}'
 RETURNING
 name,
 activeConfig,
@@ -1350,8 +1370,8 @@ data__name,
 data__preloadedConfig,
 data__serialNumber,
 data__state,
-nodesId,
-nodesId1
+nodes_id,
+nodes_id_1
 )
 SELECT 
 '{{ activeConfig }}',
@@ -1364,8 +1384,8 @@ SELECT
 '{{ preloadedConfig }}',
 '{{ serialNumber }}',
 '{{ state }}',
-'{{ nodesId }}',
-'{{ nodesId1 }}'
+'{{ nodes_id }}',
+'{{ nodes_id_1 }}'
 RETURNING
 name,
 activeConfig,
@@ -1397,7 +1417,7 @@ data__name,
 data__preloadedConfig,
 data__serialNumber,
 data__state,
-customersId
+customers_id
 )
 SELECT 
 '{{ activeConfig }}',
@@ -1410,7 +1430,7 @@ SELECT
 '{{ preloadedConfig }}',
 '{{ serialNumber }}',
 '{{ state }}',
-'{{ customersId }}'
+'{{ customers_id }}'
 RETURNING
 name,
 activeConfig,
@@ -1442,7 +1462,7 @@ data__name,
 data__preloadedConfig,
 data__serialNumber,
 data__state,
-nodesId
+nodes_id
 )
 SELECT 
 '{{ activeConfig }}',
@@ -1455,7 +1475,7 @@ SELECT
 '{{ preloadedConfig }}',
 '{{ serialNumber }}',
 '{{ state }}',
-'{{ nodesId }}'
+'{{ nodes_id }}'
 RETURNING
 name,
 activeConfig,
@@ -1476,17 +1496,17 @@ state
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: devices
   props:
-    - name: customersId
-      value: "{{ customersId }}"
+    - name: customers_id
+      value: "{{ customers_id }}"
       description: Required parameter for the devices resource.
-    - name: deploymentsId
-      value: "{{ deploymentsId }}"
+    - name: deployments_id
+      value: "{{ deployments_id }}"
       description: Required parameter for the devices resource.
-    - name: nodesId
-      value: "{{ nodesId }}"
+    - name: nodes_id
+      value: "{{ nodes_id }}"
       description: Required parameter for the devices resource.
-    - name: nodesId1
-      value: "{{ nodesId1 }}"
+    - name: nodes_id_1
+      value: "{{ nodes_id_1 }}"
       description: Required parameter for the devices resource.
     - name: activeConfig
       description: |
@@ -1650,9 +1670,9 @@ data__preloadedConfig = '{{ preloadedConfig }}',
 data__serialNumber = '{{ serialNumber }}',
 data__state = '{{ state }}'
 WHERE 
-customersId = '{{ customersId }}' --required
-AND devicesId = '{{ devicesId }}' --required
-AND updateMask = '{{ updateMask}}'
+customers_id = '{{ customers_id }}' --required
+AND devices_id = '{{ devices_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 activeConfig,
@@ -1685,9 +1705,9 @@ data__preloadedConfig = '{{ preloadedConfig }}',
 data__serialNumber = '{{ serialNumber }}',
 data__state = '{{ state }}'
 WHERE 
-deploymentsId = '{{ deploymentsId }}' --required
-AND devicesId = '{{ devicesId }}' --required
-AND updateMask = '{{ updateMask}}'
+deployments_id = '{{ deployments_id }}' --required
+AND devices_id = '{{ devices_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 activeConfig,
@@ -1720,9 +1740,9 @@ data__preloadedConfig = '{{ preloadedConfig }}',
 data__serialNumber = '{{ serialNumber }}',
 data__state = '{{ state }}'
 WHERE 
-nodesId = '{{ nodesId }}' --required
-AND devicesId = '{{ devicesId }}' --required
-AND updateMask = '{{ updateMask}}'
+nodes_id = '{{ nodes_id }}' --required
+AND devices_id = '{{ devices_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 activeConfig,
@@ -1756,8 +1776,8 @@ Deletes a device.
 
 ```sql
 DELETE FROM google.sasportal.devices
-WHERE customersId = '{{ customersId }}' --required
-AND devicesId = '{{ devicesId }}' --required
+WHERE customers_id = '{{ customers_id }}' --required
+AND devices_id = '{{ devices_id }}' --required
 ;
 ```
 </TabItem>
@@ -1767,8 +1787,8 @@ Deletes a device.
 
 ```sql
 DELETE FROM google.sasportal.devices
-WHERE deploymentsId = '{{ deploymentsId }}' --required
-AND devicesId = '{{ devicesId }}' --required
+WHERE deployments_id = '{{ deployments_id }}' --required
+AND devices_id = '{{ devices_id }}' --required
 ;
 ```
 </TabItem>
@@ -1778,8 +1798,8 @@ Deletes a device.
 
 ```sql
 DELETE FROM google.sasportal.devices
-WHERE nodesId = '{{ nodesId }}' --required
-AND devicesId = '{{ devicesId }}' --required
+WHERE nodes_id = '{{ nodes_id }}' --required
+AND devices_id = '{{ devices_id }}' --required
 ;
 ```
 </TabItem>
@@ -1787,6 +1807,8 @@ AND devicesId = '{{ devicesId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="customers_devices_move"

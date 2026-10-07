@@ -177,35 +177,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-applicationsId"><code>applicationsId</code></a>, <a href="#parameter-authorizedCertificatesId"><code>authorizedCertificatesId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-applications_id"><code>applications_id</code></a>, <a href="#parameter-authorized_certificates_id"><code>authorized_certificates_id</code></a></td>
     <td><a href="#parameter-view"><code>view</code></a></td>
     <td>Gets the specified SSL certificate.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-applicationsId"><code>applicationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-view"><code>view</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-applications_id"><code>applications_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-view"><code>view</code></a></td>
     <td>Lists all SSL certificates the user is authorized to administer.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-applicationsId"><code>applicationsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-applications_id"><code>applications_id</code></a></td>
     <td></td>
     <td>Uploads the specified SSL certificate.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-applicationsId"><code>applicationsId</code></a>, <a href="#parameter-authorizedCertificatesId"><code>authorizedCertificatesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-applications_id"><code>applications_id</code></a>, <a href="#parameter-authorized_certificates_id"><code>authorized_certificates_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the specified SSL certificate. To renew a certificate and maintain its existing domain mappings, update certificate_data with a new certificate. The new certificate must be applicable to the same domains as the original certificate. The certificate display_name may also be updated.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-applicationsId"><code>applicationsId</code></a>, <a href="#parameter-authorizedCertificatesId"><code>authorizedCertificatesId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-applications_id"><code>applications_id</code></a>, <a href="#parameter-authorized_certificates_id"><code>authorized_certificates_id</code></a></td>
     <td></td>
     <td>Deletes the specified SSL certificate.</td>
 </tr>
@@ -225,40 +225,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-applicationsId">
-    <td><CopyableCode code="applicationsId" /></td>
+<tr id="parameter-applications_id">
+    <td><CopyableCode code="applications_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: applicationsId)</td>
 </tr>
-<tr id="parameter-authorizedCertificatesId">
-    <td><CopyableCode code="authorizedCertificatesId" /></td>
+<tr id="parameter-authorized_certificates_id">
+    <td><CopyableCode code="authorized_certificates_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: authorizedCertificatesId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 <tr id="parameter-view">
     <td><CopyableCode code="view" /></td>
@@ -293,10 +293,10 @@ expireTime,
 managedCertificate,
 visibleDomainMappings
 FROM google.appengine.authorized_certificates
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND applicationsId = '{{ applicationsId }}' -- required
-AND authorizedCertificatesId = '{{ authorizedCertificatesId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND applications_id = '{{ applications_id }}' -- required
+AND authorized_certificates_id = '{{ authorized_certificates_id }}' -- required
 AND view = '{{ view }}'
 ;
 ```
@@ -317,11 +317,11 @@ expireTime,
 managedCertificate,
 visibleDomainMappings
 FROM google.appengine.authorized_certificates
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND applicationsId = '{{ applicationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE projects_id = '{{ projects_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND applications_id = '{{ applications_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 AND view = '{{ view }}'
 ;
 ```
@@ -349,9 +349,9 @@ data__displayName,
 data__domainMappingsCount,
 data__expireTime,
 data__managedCertificate,
-projectsId,
-locationsId,
-applicationsId
+projects_id,
+locations_id,
+applications_id
 )
 SELECT 
 '{{ certificateRawData }}',
@@ -359,9 +359,9 @@ SELECT
 {{ domainMappingsCount }},
 '{{ expireTime }}',
 '{{ managedCertificate }}',
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ applicationsId }}'
+'{{ projects_id }}',
+'{{ locations_id }}',
+'{{ applications_id }}'
 RETURNING
 id,
 name,
@@ -380,14 +380,14 @@ visibleDomainMappings
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: authorized_certificates
   props:
-    - name: projectsId
-      value: "{{ projectsId }}"
+    - name: projects_id
+      value: "{{ projects_id }}"
       description: Required parameter for the authorized_certificates resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
+    - name: locations_id
+      value: "{{ locations_id }}"
       description: Required parameter for the authorized_certificates resource.
-    - name: applicationsId
-      value: "{{ applicationsId }}"
+    - name: applications_id
+      value: "{{ applications_id }}"
       description: Required parameter for the authorized_certificates resource.
     - name: certificateRawData
       description: |
@@ -440,11 +440,11 @@ data__domainMappingsCount = {{ domainMappingsCount }},
 data__expireTime = '{{ expireTime }}',
 data__managedCertificate = '{{ managedCertificate }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND applicationsId = '{{ applicationsId }}' --required
-AND authorizedCertificatesId = '{{ authorizedCertificatesId }}' --required
-AND updateMask = '{{ updateMask}}'
+projects_id = '{{ projects_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND applications_id = '{{ applications_id }}' --required
+AND authorized_certificates_id = '{{ authorized_certificates_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 id,
 name,
@@ -474,10 +474,10 @@ Deletes the specified SSL certificate.
 
 ```sql
 DELETE FROM google.appengine.authorized_certificates
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND applicationsId = '{{ applicationsId }}' --required
-AND authorizedCertificatesId = '{{ authorizedCertificatesId }}' --required
+WHERE projects_id = '{{ projects_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND applications_id = '{{ applications_id }}' --required
+AND authorized_certificates_id = '{{ authorized_certificates_id }}' --required
 ;
 ```
 </TabItem>

@@ -87,7 +87,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_host_security_reports_get_result"><CopyableCode code="organizations_host_security_reports_get_result" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-hostSecurityReportsId"><code>hostSecurityReportsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-host_security_reports_id"><code>host_security_reports_id</code></a></td>
     <td></td>
     <td>After the query is completed, use this API to retrieve the results. If the request succeeds, and there is a non-zero result set, the result is downloaded to the client as a zipped JSON file. The name of the downloaded file will be: OfflineQueryResult-.zip Example: `OfflineQueryResult-9cfc0d85-0f30-46d6-ae6f-318d0cb961bd.zip`</td>
 </tr>
@@ -107,15 +107,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-hostSecurityReportsId">
-    <td><CopyableCode code="hostSecurityReportsId" /></td>
+<tr id="parameter-host_security_reports_id">
+    <td><CopyableCode code="host_security_reports_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: hostSecurityReportsId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
 </tbody>
 </table>
@@ -138,8 +138,8 @@ contentType,
 data,
 extensions
 FROM google.apigee.host_security_reports_result
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND hostSecurityReportsId = '{{ hostSecurityReportsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND host_security_reports_id = '{{ host_security_reports_id }}' -- required
 ;
 ```
 </TabItem>

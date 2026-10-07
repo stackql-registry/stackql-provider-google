@@ -207,7 +207,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-rollout"><code>rollout</code></a></td>
+    <td><a href="#parameter-rollout"><code>rollout</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td></td>
     <td>Gets details of a single project-scoped Rollout.</td>
 </tr>
@@ -215,41 +215,41 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-project"><code>project</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a></td>
     <td>Lists Rollouts in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-rollout"><code>rollout</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-rollout"><code>rollout</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes a Rollout.</td>
 </tr>
 <tr>
     <td><a href="#advance"><CopyableCode code="advance" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-rollout"><code>rollout</code></a></td>
+    <td><a href="#parameter-rollout"><code>rollout</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-currentWaveNumber"><code>currentWaveNumber</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Advances a Rollout to the next wave, or completes it if no waves remain.</td>
 </tr>
 <tr>
     <td><a href="#cancel"><CopyableCode code="cancel" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-rollout"><code>rollout</code></a></td>
+    <td><a href="#parameter-rollout"><code>rollout</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-rollback"><code>rollback</code></a></td>
     <td>Cancels a Rollout.</td>
 </tr>
 <tr>
     <td><a href="#pause"><CopyableCode code="pause" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-rollout"><code>rollout</code></a></td>
+    <td><a href="#parameter-rollout"><code>rollout</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-etag"><code>etag</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Pauses a Rollout.</td>
 </tr>
 <tr>
     <td><a href="#resume"><CopyableCode code="resume" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-rollout"><code>rollout</code></a></td>
+    <td><a href="#parameter-rollout"><code>rollout</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-etag"><code>etag</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Resumes a Rollout.</td>
 </tr>
@@ -272,7 +272,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-rollout">
     <td><CopyableCode code="rollout" /></td>
@@ -294,30 +294,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
     <td><code>integer (uint32)</code></td>
-    <td></td>
+    <td> (wire: maxResults)</td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 <tr id="parameter-requestId">
     <td><CopyableCode code="requestId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-returnPartialSuccess">
-    <td><CopyableCode code="returnPartialSuccess" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: requestId)</td>
+</tr>
+<tr id="parameter-return_partial_success">
+    <td><CopyableCode code="return_partial_success" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: returnPartialSuccess)</td>
 </tr>
 <tr id="parameter-rollback">
     <td><CopyableCode code="rollback" /></td>
@@ -360,8 +365,8 @@ selfLinkWithId,
 state,
 waveDetails
 FROM google.compute.rollouts
-WHERE project = '{{ project }}' -- required
-AND rollout = '{{ rollout }}' -- required
+WHERE rollout = '{{ rollout }}' -- required
+AND project = '{{ project }}' -- required
 ;
 ```
 </TabItem>
@@ -381,10 +386,10 @@ warning
 FROM google.compute.rollouts
 WHERE project = '{{ project }}' -- required
 AND filter = '{{ filter }}'
-AND maxResults = '{{ maxResults }}'
-AND orderBy = '{{ orderBy }}'
-AND pageToken = '{{ pageToken }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
+AND max_results = '{{ max_results }}'
+AND order_by = '{{ order_by }}'
+AND page_token = '{{ page_token }}'
+AND return_partial_success = '{{ return_partial_success }}'
 ;
 ```
 </TabItem>
@@ -405,9 +410,9 @@ Deletes a Rollout.
 
 ```sql
 DELETE FROM google.compute.rollouts
-WHERE project = '{{ project }}' --required
-AND rollout = '{{ rollout }}' --required
-AND requestId = '{{ requestId }}'
+WHERE rollout = '{{ rollout }}' --required
+AND project = '{{ project }}' --required
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>
@@ -415,6 +420,8 @@ AND requestId = '{{ requestId }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="advance"
@@ -431,8 +438,8 @@ Advances a Rollout to the next wave, or completes it if no waves remain.
 
 ```sql
 EXEC google.compute.rollouts.advance 
-@project='{{ project }}' --required, 
 @rollout='{{ rollout }}' --required, 
+@project='{{ project }}' --required, 
 @currentWaveNumber='{{ currentWaveNumber }}', 
 @requestId='{{ requestId }}'
 ;
@@ -444,8 +451,8 @@ Cancels a Rollout.
 
 ```sql
 EXEC google.compute.rollouts.cancel 
-@project='{{ project }}' --required, 
 @rollout='{{ rollout }}' --required, 
+@project='{{ project }}' --required, 
 @requestId='{{ requestId }}', 
 @rollback={{ rollback }}
 ;
@@ -457,8 +464,8 @@ Pauses a Rollout.
 
 ```sql
 EXEC google.compute.rollouts.pause 
-@project='{{ project }}' --required, 
 @rollout='{{ rollout }}' --required, 
+@project='{{ project }}' --required, 
 @etag='{{ etag }}', 
 @requestId='{{ requestId }}'
 ;
@@ -470,8 +477,8 @@ Resumes a Rollout.
 
 ```sql
 EXEC google.compute.rollouts.resume 
-@project='{{ project }}' --required, 
 @rollout='{{ rollout }}' --required, 
+@project='{{ project }}' --required, 
 @etag='{{ etag }}', 
 @requestId='{{ requestId }}'
 ;

@@ -77,7 +77,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_user_stores_license_configs_usage_stats_list"><CopyableCode code="projects_locations_user_stores_license_configs_usage_stats_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-userStoresId"><code>userStoresId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-user_stores_id"><code>user_stores_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Lists all the LicenseConfigUsageStatss associated with the project.</td>
 </tr>
@@ -97,20 +97,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-userStoresId">
-    <td><CopyableCode code="userStoresId" /></td>
+<tr id="parameter-user_stores_id">
+    <td><CopyableCode code="user_stores_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: userStoresId)</td>
 </tr>
 </tbody>
 </table>
@@ -131,9 +131,9 @@ Lists all the LicenseConfigUsageStatss associated with the project.
 SELECT
 licenseConfigUsageStats
 FROM google.discoveryengine.license_configs_usage_stats
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND userStoresId = '{{ userStoresId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND user_stores_id = '{{ user_stores_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>

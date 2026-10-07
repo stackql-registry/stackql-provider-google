@@ -53,7 +53,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#bulk_analyze"><CopyableCode code="bulk_analyze" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-conversationsId"><code>conversationsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-conversationsId"><code>conversationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Analyzes multiple conversations in a single request.</td>
 </tr>
@@ -86,12 +86,14 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 </tbody>
 </table>
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="bulk_analyze"
@@ -105,9 +107,9 @@ Analyzes multiple conversations in a single request.
 
 ```sql
 EXEC google.contactcenterinsights.segments.bulk_analyze 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@conversationsId='{{ conversationsId }}' --required 
+@conversationsId='{{ conversationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "analysisPercentage": {{ analysisPercentage }}, 

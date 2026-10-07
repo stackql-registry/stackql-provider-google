@@ -109,7 +109,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="networkEndpointType" /></td>
     <td><code>string</code></td>
-    <td>Type of network endpoints in this network endpoint group. Can be one ofGCE_VM_IP, GCE_VM_IP_PORT,NON_GCP_PRIVATE_IP_PORT, INTERNET_FQDN_PORT,INTERNET_IP_PORT, SERVERLESS,PRIVATE_SERVICE_CONNECT, GCE_VM_IP_PORTMAP. (GCE_VM_IP, GCE_VM_IP_PORT, GCE_VM_IP_PORTMAP, INTERNET_FQDN_PORT, INTERNET_IP_PORT, NON_GCP_PRIVATE_IP_PORT, PRIVATE_SERVICE_CONNECT, SERVERLESS)</td>
+    <td>Type of network endpoints in this network endpoint group. Can be one ofGCE_VM_IP, GCE_VM_IP_PORT,NON_GCP_PRIVATE_IP_PORT, INTERNET_FQDN_PORT,INTERNET_IP_PORT, SERVERLESS,PRIVATE_SERVICE_CONNECT, GCE_VM_IP_PORTMAP. (GCE_VM_IP, GCE_VM_IP_DEDICATED_BACKEND, GCE_VM_IP_PORT, GCE_VM_IP_PORTMAP, INTERNET_FQDN_PORT, INTERNET_IP_PORT, NON_GCP_PRIVATE_IP_PORT, PRIVATE_SERVICE_CONNECT, SERVERLESS)</td>
 </tr>
 <tr>
     <td><CopyableCode code="pscData" /></td>
@@ -262,7 +262,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="networkEndpointType" /></td>
     <td><code>string</code></td>
-    <td>Type of network endpoints in this network endpoint group. Can be one ofGCE_VM_IP, GCE_VM_IP_PORT,NON_GCP_PRIVATE_IP_PORT, INTERNET_FQDN_PORT,INTERNET_IP_PORT, SERVERLESS,PRIVATE_SERVICE_CONNECT, GCE_VM_IP_PORTMAP. (GCE_VM_IP, GCE_VM_IP_PORT, GCE_VM_IP_PORTMAP, INTERNET_FQDN_PORT, INTERNET_IP_PORT, NON_GCP_PRIVATE_IP_PORT, PRIVATE_SERVICE_CONNECT, SERVERLESS)</td>
+    <td>Type of network endpoints in this network endpoint group. Can be one ofGCE_VM_IP, GCE_VM_IP_PORT,NON_GCP_PRIVATE_IP_PORT, INTERNET_FQDN_PORT,INTERNET_IP_PORT, SERVERLESS,PRIVATE_SERVICE_CONNECT, GCE_VM_IP_PORTMAP. (GCE_VM_IP, GCE_VM_IP_DEDICATED_BACKEND, GCE_VM_IP_PORT, GCE_VM_IP_PORTMAP, INTERNET_FQDN_PORT, INTERNET_IP_PORT, NON_GCP_PRIVATE_IP_PORT, PRIVATE_SERVICE_CONNECT, SERVERLESS)</td>
 </tr>
 <tr>
     <td><CopyableCode code="pscData" /></td>
@@ -322,51 +322,51 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-networkEndpointGroup"><code>networkEndpointGroup</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-network_endpoint_group"><code>network_endpoint_group</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td></td>
     <td>Returns the specified network endpoint group.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a></td>
-    <td>Retrieves the list of network endpoint groups that are located in the<br />specified project.</td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a></td>
+    <td>Retrieves the list of network endpoint groups that are located in the<br />specified project and zone.</td>
 </tr>
 <tr>
     <td><a href="#aggregated_list"><CopyableCode code="aggregated_list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-project"><code>project</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-includeAllScopes"><code>includeAllScopes</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a>, <a href="#parameter-serviceProjectNumber"><code>serviceProjectNumber</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-include_all_scopes"><code>include_all_scopes</code></a>, <a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a>, <a href="#parameter-service_project_number"><code>service_project_number</code></a></td>
     <td>Retrieves the list of network endpoint groups and sorts them by zone.<br /><br />To prevent failure, Google recommends that you set the<br />`returnPartialSuccess` parameter to `true`.</td>
 </tr>
 <tr>
     <td><a href="#insert"><CopyableCode code="insert" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-project"><code>project</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Creates a network endpoint group in the specified project using the<br />parameters that are included in the request.<br /><br />Note: Use the following APIs to manage network endpoint groups:<br />   <br />   - <br />   To manage NEGs with zonal scope (such as zonal NEGs, hybrid connectivity<br />   NEGs): zonal<br />   API<br />   - <br />   To manage NEGs with regional scope (such as regional internet NEGs,<br />   serverless NEGs, Private Service Connect NEGs): regional<br />   API<br />   - <br />   To manage NEGs with global scope (such as global internet NEGs):global<br />   API</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-networkEndpointGroup"><code>networkEndpointGroup</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
-    <td>Deletes the specified network endpoint group.Note that the NEG cannot be<br />deleted if there are backend services referencing it.</td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-network_endpoint_group"><code>network_endpoint_group</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
+    <td>Deletes the specified network endpoint group. The network endpoints in the<br />NEG and the VM instances they belong to are not terminated when the NEG is<br />deleted. Note that the NEG cannot be deleted if there are backend services<br />referencing it.</td>
 </tr>
 <tr>
     <td><a href="#attach_network_endpoints"><CopyableCode code="attach_network_endpoints" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-networkEndpointGroup"><code>networkEndpointGroup</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-networkEndpointGroup"><code>networkEndpointGroup</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-requestId"><code>requestId</code></a></td>
-    <td>Attach a network endpoint to the specified network endpoint group.</td>
+    <td>Attach a list of network endpoints to the specified network endpoint group.</td>
 </tr>
 <tr>
     <td><a href="#detach_network_endpoints"><CopyableCode code="detach_network_endpoints" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-networkEndpointGroup"><code>networkEndpointGroup</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-networkEndpointGroup"><code>networkEndpointGroup</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-requestId"><code>requestId</code></a></td>
-    <td>Detach the network endpoint from the specified network endpoint group.</td>
+    <td>Detach a list of network endpoints from the specified network endpoint<br />group.</td>
 </tr>
 </tbody>
 </table>
@@ -389,8 +389,18 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-network_endpoint_group">
+    <td><CopyableCode code="network_endpoint_group" /></td>
+    <td><code>string</code></td>
+    <td> (wire: networkEndpointGroup)</td>
+</tr>
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
+    <td><code>string</code></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
+</tr>
+<tr id="parameter-zone">
+    <td><CopyableCode code="zone" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
@@ -399,40 +409,45 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-includeAllScopes">
-    <td><CopyableCode code="includeAllScopes" /></td>
+<tr id="parameter-include_all_scopes">
+    <td><CopyableCode code="include_all_scopes" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: includeAllScopes)</td>
 </tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
     <td><code>integer (uint32)</code></td>
-    <td></td>
+    <td> (wire: maxResults)</td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 <tr id="parameter-requestId">
     <td><CopyableCode code="requestId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-returnPartialSuccess">
-    <td><CopyableCode code="returnPartialSuccess" /></td>
-    <td><code>boolean</code></td>
-    <td></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-serviceProjectNumber">
-    <td><CopyableCode code="serviceProjectNumber" /></td>
+<tr id="parameter-return_partial_success">
+    <td><CopyableCode code="return_partial_success" /></td>
+    <td><code>boolean</code></td>
+    <td> (wire: returnPartialSuccess)</td>
+</tr>
+<tr id="parameter-service_project_number">
+    <td><CopyableCode code="service_project_number" /></td>
     <td><code>string (int64)</code></td>
-    <td></td>
+    <td> (wire: serviceProjectNumber)</td>
 </tr>
 </tbody>
 </table>
@@ -473,14 +488,15 @@ size,
 subnetwork,
 zone
 FROM google.compute.network_endpoint_groups
-WHERE project = '{{ project }}' -- required
-AND networkEndpointGroup = '{{ networkEndpointGroup }}' -- required
+WHERE zone = '{{ zone }}' -- required
+AND network_endpoint_group = '{{ network_endpoint_group }}' -- required
+AND project = '{{ project }}' -- required
 ;
 ```
 </TabItem>
 <TabItem value="list">
 
-Retrieves the list of network endpoint groups that are located in the<br />specified project.
+Retrieves the list of network endpoint groups that are located in the<br />specified project and zone.
 
 ```sql
 SELECT
@@ -491,12 +507,13 @@ nextPageToken,
 selfLink,
 warning
 FROM google.compute.network_endpoint_groups
-WHERE project = '{{ project }}' -- required
+WHERE zone = '{{ zone }}' -- required
+AND project = '{{ project }}' -- required
 AND filter = '{{ filter }}'
-AND maxResults = '{{ maxResults }}'
-AND orderBy = '{{ orderBy }}'
-AND pageToken = '{{ pageToken }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
+AND max_results = '{{ max_results }}'
+AND order_by = '{{ order_by }}'
+AND page_token = '{{ page_token }}'
+AND return_partial_success = '{{ return_partial_success }}'
 ;
 ```
 </TabItem>
@@ -528,12 +545,12 @@ zone
 FROM google.compute.network_endpoint_groups
 WHERE project = '{{ project }}' -- required
 AND filter = '{{ filter }}'
-AND includeAllScopes = '{{ includeAllScopes }}'
-AND maxResults = '{{ maxResults }}'
-AND orderBy = '{{ orderBy }}'
-AND pageToken = '{{ pageToken }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
-AND serviceProjectNumber = '{{ serviceProjectNumber }}'
+AND include_all_scopes = '{{ include_all_scopes }}'
+AND max_results = '{{ max_results }}'
+AND order_by = '{{ order_by }}'
+AND page_token = '{{ page_token }}'
+AND return_partial_success = '{{ return_partial_success }}'
+AND service_project_number = '{{ service_project_number }}'
 ;
 ```
 </TabItem>
@@ -567,8 +584,9 @@ data__networkEndpointType,
 data__pscData,
 data__pscTargetService,
 data__subnetwork,
+zone,
 project,
-requestId
+request_id
 )
 SELECT 
 '{{ annotations }}',
@@ -583,8 +601,9 @@ SELECT
 '{{ pscData }}',
 '{{ pscTargetService }}',
 '{{ subnetwork }}',
+'{{ zone }}',
 '{{ project }}',
-'{{ requestId }}'
+'{{ request_id }}'
 RETURNING
 id,
 name,
@@ -593,6 +612,7 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -621,6 +641,9 @@ zone
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: network_endpoint_groups
   props:
+    - name: zone
+      value: "{{ zone }}"
+      description: Required parameter for the network_endpoint_groups resource.
     - name: project
       value: "{{ project }}"
       description: Required parameter for the network_endpoint_groups resource.
@@ -683,7 +706,7 @@ zone
       value: "{{ networkEndpointType }}"
       description: |
         Type of network endpoints in this network endpoint group. Can be one ofGCE_VM_IP, GCE_VM_IP_PORT,NON_GCP_PRIVATE_IP_PORT, INTERNET_FQDN_PORT,INTERNET_IP_PORT, SERVERLESS,PRIVATE_SERVICE_CONNECT, GCE_VM_IP_PORTMAP.
-      valid_values: ['GCE_VM_IP', 'GCE_VM_IP_PORT', 'GCE_VM_IP_PORTMAP', 'INTERNET_FQDN_PORT', 'INTERNET_IP_PORT', 'NON_GCP_PRIVATE_IP_PORT', 'PRIVATE_SERVICE_CONNECT', 'SERVERLESS']
+      valid_values: ['GCE_VM_IP', 'GCE_VM_IP_DEDICATED_BACKEND', 'GCE_VM_IP_PORT', 'GCE_VM_IP_PORTMAP', 'INTERNET_FQDN_PORT', 'INTERNET_IP_PORT', 'NON_GCP_PRIVATE_IP_PORT', 'PRIVATE_SERVICE_CONNECT', 'SERVERLESS']
     - name: pscData
       description: |
         Optional. Only valid when networkEndpointType isPRIVATE_SERVICE_CONNECT.
@@ -704,8 +727,8 @@ zone
       description: |
         Optional URL of the subnetwork to which all network endpoints in the NEG
         belong.
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -722,13 +745,14 @@ zone
 >
 <TabItem value="delete">
 
-Deletes the specified network endpoint group.Note that the NEG cannot be<br />deleted if there are backend services referencing it.
+Deletes the specified network endpoint group. The network endpoints in the<br />NEG and the VM instances they belong to are not terminated when the NEG is<br />deleted. Note that the NEG cannot be deleted if there are backend services<br />referencing it.
 
 ```sql
 DELETE FROM google.compute.network_endpoint_groups
-WHERE project = '{{ project }}' --required
-AND networkEndpointGroup = '{{ networkEndpointGroup }}' --required
-AND requestId = '{{ requestId }}'
+WHERE zone = '{{ zone }}' --required
+AND network_endpoint_group = '{{ network_endpoint_group }}' --required
+AND project = '{{ project }}' --required
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>
@@ -736,6 +760,8 @@ AND requestId = '{{ requestId }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="attach_network_endpoints"
@@ -746,12 +772,13 @@ AND requestId = '{{ requestId }}'
 >
 <TabItem value="attach_network_endpoints">
 
-Attach a network endpoint to the specified network endpoint group.
+Attach a list of network endpoints to the specified network endpoint group.
 
 ```sql
 EXEC google.compute.network_endpoint_groups.attach_network_endpoints 
-@project='{{ project }}' --required, 
+@zone='{{ zone }}' --required, 
 @networkEndpointGroup='{{ networkEndpointGroup }}' --required, 
+@project='{{ project }}' --required, 
 @requestId='{{ requestId }}' 
 @@json=
 '{
@@ -762,12 +789,13 @@ EXEC google.compute.network_endpoint_groups.attach_network_endpoints
 </TabItem>
 <TabItem value="detach_network_endpoints">
 
-Detach the network endpoint from the specified network endpoint group.
+Detach a list of network endpoints from the specified network endpoint<br />group.
 
 ```sql
 EXEC google.compute.network_endpoint_groups.detach_network_endpoints 
-@project='{{ project }}' --required, 
+@zone='{{ zone }}' --required, 
 @networkEndpointGroup='{{ networkEndpointGroup }}' --required, 
+@project='{{ project }}' --required, 
 @requestId='{{ requestId }}' 
 @@json=
 '{

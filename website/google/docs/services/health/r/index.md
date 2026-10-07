@@ -87,7 +87,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-externalShlId"><code>externalShlId</code></a>, <a href="#parameter-resourceToken"><code>resourceToken</code></a></td>
+    <td><a href="#parameter-external_shl_id"><code>external_shl_id</code></a>, <a href="#parameter-resource_token"><code>resource_token</code></a></td>
     <td></td>
     <td>Forward a resource request for a given SHL</td>
 </tr>
@@ -107,15 +107,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-externalShlId">
-    <td><CopyableCode code="externalShlId" /></td>
+<tr id="parameter-external_shl_id">
+    <td><CopyableCode code="external_shl_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: externalShlId)</td>
 </tr>
-<tr id="parameter-resourceToken">
-    <td><CopyableCode code="resourceToken" /></td>
+<tr id="parameter-resource_token">
+    <td><CopyableCode code="resource_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: resourceToken)</td>
 </tr>
 </tbody>
 </table>
@@ -138,8 +138,8 @@ contentType,
 data,
 extensions
 FROM google.health.r
-WHERE externalShlId = '{{ externalShlId }}' -- required
-AND resourceToken = '{{ resourceToken }}' -- required
+WHERE external_shl_id = '{{ external_shl_id }}' -- required
+AND resource_token = '{{ resource_token }}' -- required
 ;
 ```
 </TabItem>

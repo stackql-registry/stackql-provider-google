@@ -197,42 +197,42 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-queuesId"><code>queuesId</code></a>, <a href="#parameter-tasksId"><code>tasksId</code></a></td>
-    <td><a href="#parameter-responseView"><code>responseView</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-queues_id"><code>queues_id</code></a>, <a href="#parameter-tasks_id"><code>tasks_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-response_view"><code>response_view</code></a></td>
     <td>Gets a task. After a task is successfully executed or has exhausted its retry attempts, the task is deleted. A `GetTask` request for a deleted task returns a `NOT_FOUND` error.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-queuesId"><code>queuesId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-responseView"><code>responseView</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-queues_id"><code>queues_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-response_view"><code>response_view</code></a></td>
     <td>Lists the tasks in a queue. By default, only the BASIC view is retrieved due to performance considerations; response_view controls the subset of information which is returned. The tasks may be returned in any order. The ordering may change at any time.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-queuesId"><code>queuesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-queues_id"><code>queues_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates a task and adds it to a queue. Tasks cannot be updated after creation; there is no UpdateTask command. * The maximum task size is 100KB.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-queuesId"><code>queuesId</code></a>, <a href="#parameter-tasksId"><code>tasksId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-queues_id"><code>queues_id</code></a>, <a href="#parameter-tasks_id"><code>tasks_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a task. A task can be deleted if it is scheduled or dispatched. A task cannot be deleted if it has executed successfully or permanently failed.</td>
 </tr>
 <tr>
     <td><a href="#buffer"><CopyableCode code="buffer" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-queuesId"><code>queuesId</code></a>, <a href="#parameter-taskId"><code>taskId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-queuesId"><code>queuesId</code></a>, <a href="#parameter-taskId"><code>taskId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates and buffers a new task without the need to explicitly define a Task message. The queue must have HTTP target. To create the task with a custom ID, use the following format and set TASK_ID to your desired ID: projects/PROJECT_ID/locations/LOCATION_ID/queues/QUEUE_ID/tasks/TASK_ID:buffer To create the task with an automatically generated ID, use the following format: projects/PROJECT_ID/locations/LOCATION_ID/queues/QUEUE_ID/tasks:buffer.</td>
 </tr>
 <tr>
     <td><a href="#run"><CopyableCode code="run" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-queuesId"><code>queuesId</code></a>, <a href="#parameter-tasksId"><code>tasksId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-queuesId"><code>queuesId</code></a>, <a href="#parameter-tasksId"><code>tasksId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Forces a task to run now. When this method is called, Cloud Tasks will dispatch the task, even if the task is already running, the queue has reached its RateLimits or is PAUSED. This command is meant to be used for manual debugging. For example, RunTask can be used to retry a failed task after a fix has been made or to manually force a task to be dispatched now. If Cloud Tasks receives a successful response from the task's target, then the task will be deleted; otherwise the task's schedule_time will be reset to the time that RunTask was called plus the retry delay specified in the queue's RetryConfig. RunTask returns NOT_FOUND when it is called on a task that has already succeeded or permanently failed.</td>
 </tr>
@@ -257,15 +257,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-queuesId">
     <td><CopyableCode code="queuesId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-queues_id">
+    <td><CopyableCode code="queues_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: queuesId)</td>
 </tr>
 <tr id="parameter-taskId">
     <td><CopyableCode code="taskId" /></td>
@@ -277,20 +287,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-tasks_id">
+    <td><CopyableCode code="tasks_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: tasksId)</td>
+</tr>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-responseView">
-    <td><CopyableCode code="responseView" /></td>
+<tr id="parameter-response_view">
+    <td><CopyableCode code="response_view" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: responseView)</td>
 </tr>
 </tbody>
 </table>
@@ -322,11 +337,11 @@ responseCount,
 scheduleTime,
 view
 FROM google.cloudtasks.tasks
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND queuesId = '{{ queuesId }}' -- required
-AND tasksId = '{{ tasksId }}' -- required
-AND responseView = '{{ responseView }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND queues_id = '{{ queues_id }}' -- required
+AND tasks_id = '{{ tasks_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND response_view = '{{ response_view }}'
 ;
 ```
 </TabItem>
@@ -348,12 +363,12 @@ responseCount,
 scheduleTime,
 view
 FROM google.cloudtasks.tasks
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND queuesId = '{{ queuesId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND responseView = '{{ responseView }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND queues_id = '{{ queues_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND response_view = '{{ response_view }}'
 ;
 ```
 </TabItem>
@@ -377,16 +392,16 @@ Creates a task and adds it to a queue. Tasks cannot be updated after creation; t
 INSERT INTO google.cloudtasks.tasks (
 data__responseView,
 data__task,
-projectsId,
-locationsId,
-queuesId
+locations_id,
+queues_id,
+projectsId
 )
 SELECT 
 '{{ responseView }}',
 '{{ task }}',
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ queuesId }}'
+'{{ locations_id }}',
+'{{ queues_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 appEngineHttpRequest,
@@ -407,14 +422,14 @@ view
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: tasks
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the tasks resource.
+    - name: queues_id
+      value: "{{ queues_id }}"
+      description: Required parameter for the tasks resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the tasks resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the tasks resource.
-    - name: queuesId
-      value: "{{ queuesId }}"
       description: Required parameter for the tasks resource.
     - name: responseView
       value: "{{ responseView }}"
@@ -489,10 +504,10 @@ Deletes a task. A task can be deleted if it is scheduled or dispatched. A task c
 
 ```sql
 DELETE FROM google.cloudtasks.tasks
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND queuesId = '{{ queuesId }}' --required
-AND tasksId = '{{ tasksId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND queues_id = '{{ queues_id }}' --required
+AND tasks_id = '{{ tasks_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -500,6 +515,8 @@ AND tasksId = '{{ tasksId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="buffer"
@@ -514,10 +531,10 @@ Creates and buffers a new task without the need to explicitly define a Task mess
 
 ```sql
 EXEC google.cloudtasks.tasks.buffer 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @queuesId='{{ queuesId }}' --required, 
-@taskId='{{ taskId }}' --required 
+@taskId='{{ taskId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "body": "{{ body }}"
@@ -531,10 +548,10 @@ Forces a task to run now. When this method is called, Cloud Tasks will dispatch 
 
 ```sql
 EXEC google.cloudtasks.tasks.run 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @queuesId='{{ queuesId }}' --required, 
-@tasksId='{{ tasksId }}' --required 
+@tasksId='{{ tasksId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "responseView": "{{ responseView }}"

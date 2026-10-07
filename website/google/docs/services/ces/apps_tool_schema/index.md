@@ -53,7 +53,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#retrieve_tool_schema"><CopyableCode code="retrieve_tool_schema" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Retrieve the schema of the given tool. The schema is computed on the fly for the given instance of the tool.</td>
 </tr>
@@ -86,12 +86,14 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 </tbody>
 </table>
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="retrieve_tool_schema"
@@ -105,9 +107,9 @@ Retrieve the schema of the given tool. The schema is computed on the fly for the
 
 ```sql
 EXEC google.ces.apps_tool_schema.retrieve_tool_schema 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@appsId='{{ appsId }}' --required 
+@appsId='{{ appsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "tool": "{{ tool }}", 

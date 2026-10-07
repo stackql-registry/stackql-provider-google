@@ -192,42 +192,42 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-conversationsId"><code>conversationsId</code></a>, <a href="#parameter-feedbackLabelsId"><code>feedbackLabelsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-conversations_id"><code>conversations_id</code></a>, <a href="#parameter-feedback_labels_id"><code>feedback_labels_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Get feedback label.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-conversationsId"><code>conversationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-conversations_id"><code>conversations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>List feedback labels.</td>
 </tr>
 <tr>
     <td><a href="#list_all_feedback_labels"><CopyableCode code="list_all_feedback_labels" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>List all feedback labels by project number.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-conversationsId"><code>conversationsId</code></a></td>
-    <td><a href="#parameter-feedbackLabelId"><code>feedbackLabelId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-conversations_id"><code>conversations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-feedback_label_id"><code>feedback_label_id</code></a></td>
     <td>Create feedback label.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-conversationsId"><code>conversationsId</code></a>, <a href="#parameter-feedbackLabelsId"><code>feedbackLabelsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-conversations_id"><code>conversations_id</code></a>, <a href="#parameter-feedback_labels_id"><code>feedback_labels_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Update feedback label.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-conversationsId"><code>conversationsId</code></a>, <a href="#parameter-feedbackLabelsId"><code>feedbackLabelsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-conversations_id"><code>conversations_id</code></a>, <a href="#parameter-feedback_labels_id"><code>feedback_labels_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Delete feedback label.</td>
 </tr>
@@ -247,55 +247,50 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-conversationsId">
-    <td><CopyableCode code="conversationsId" /></td>
+<tr id="parameter-conversations_id">
+    <td><CopyableCode code="conversations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: conversationsId)</td>
 </tr>
-<tr id="parameter-datasetsId">
-    <td><CopyableCode code="datasetsId" /></td>
+<tr id="parameter-feedback_labels_id">
+    <td><CopyableCode code="feedback_labels_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: feedbackLabelsId)</td>
 </tr>
-<tr id="parameter-feedbackLabelsId">
-    <td><CopyableCode code="feedbackLabelsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
-</tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
-    <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-feedbackLabelId">
-    <td><CopyableCode code="feedbackLabelId" /></td>
+<tr id="parameter-feedback_label_id">
+    <td><CopyableCode code="feedback_label_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: feedbackLabelId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -323,11 +318,10 @@ labeledResource,
 qaAnswerLabel,
 updateTime
 FROM google.contactcenterinsights.feedback_labels
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND datasetsId = '{{ datasetsId }}' -- required
-AND conversationsId = '{{ conversationsId }}' -- required
-AND feedbackLabelsId = '{{ feedbackLabelsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND conversations_id = '{{ conversations_id }}' -- required
+AND feedback_labels_id = '{{ feedback_labels_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -344,13 +338,12 @@ labeledResource,
 qaAnswerLabel,
 updateTime
 FROM google.contactcenterinsights.feedback_labels
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND datasetsId = '{{ datasetsId }}' -- required
-AND conversationsId = '{{ conversationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND conversations_id = '{{ conversations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -367,11 +360,11 @@ labeledResource,
 qaAnswerLabel,
 updateTime
 FROM google.contactcenterinsights.feedback_labels
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -397,22 +390,20 @@ data__label,
 data__labeledResource,
 data__name,
 data__qaAnswerLabel,
+locations_id,
+conversations_id,
 projectsId,
-locationsId,
-datasetsId,
-conversationsId,
-feedbackLabelId
+feedback_label_id
 )
 SELECT 
 '{{ label }}',
 '{{ labeledResource }}',
 '{{ name }}',
 '{{ qaAnswerLabel }}',
+'{{ locations_id }}',
+'{{ conversations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ datasetsId }}',
-'{{ conversationsId }}',
-'{{ feedbackLabelId }}'
+'{{ feedback_label_id }}'
 RETURNING
 name,
 createTime,
@@ -428,17 +419,14 @@ updateTime
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: feedback_labels
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the feedback_labels resource.
+    - name: conversations_id
+      value: "{{ conversations_id }}"
+      description: Required parameter for the feedback_labels resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the feedback_labels resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the feedback_labels resource.
-    - name: datasetsId
-      value: "{{ datasetsId }}"
-      description: Required parameter for the feedback_labels resource.
-    - name: conversationsId
-      value: "{{ conversationsId }}"
       description: Required parameter for the feedback_labels resource.
     - name: label
       value: "{{ label }}"
@@ -465,8 +453,8 @@ updateTime
         score: {{ score }}
         skipValue: {{ skipValue }}
         strValue: "{{ strValue }}"
-    - name: feedbackLabelId
-      value: "{{ feedbackLabelId }}"
+    - name: feedback_label_id
+      value: "{{ feedback_label_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -493,12 +481,11 @@ data__labeledResource = '{{ labeledResource }}',
 data__name = '{{ name }}',
 data__qaAnswerLabel = '{{ qaAnswerLabel }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND datasetsId = '{{ datasetsId }}' --required
-AND conversationsId = '{{ conversationsId }}' --required
-AND feedbackLabelsId = '{{ feedbackLabelsId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND conversations_id = '{{ conversations_id }}' --required
+AND feedback_labels_id = '{{ feedback_labels_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 createTime,
@@ -525,11 +512,10 @@ Delete feedback label.
 
 ```sql
 DELETE FROM google.contactcenterinsights.feedback_labels
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND datasetsId = '{{ datasetsId }}' --required
-AND conversationsId = '{{ conversationsId }}' --required
-AND feedbackLabelsId = '{{ feedbackLabelsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND conversations_id = '{{ conversations_id }}' --required
+AND feedback_labels_id = '{{ feedback_labels_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

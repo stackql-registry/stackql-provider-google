@@ -53,28 +53,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_collections_data_stores_suggestion_deny_list_entries_import"><CopyableCode code="projects_locations_collections_data_stores_suggestion_deny_list_entries_import" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Imports all SuggestionDenyListEntry for a DataStore.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_data_stores_suggestion_deny_list_entries_purge"><CopyableCode code="projects_locations_collections_data_stores_suggestion_deny_list_entries_purge" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Permanently deletes all SuggestionDenyListEntry for a DataStore.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_stores_suggestion_deny_list_entries_import"><CopyableCode code="projects_locations_data_stores_suggestion_deny_list_entries_import" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Imports all SuggestionDenyListEntry for a DataStore.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_stores_suggestion_deny_list_entries_purge"><CopyableCode code="projects_locations_data_stores_suggestion_deny_list_entries_purge" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Permanently deletes all SuggestionDenyListEntry for a DataStore.</td>
 </tr>
@@ -112,12 +112,14 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 </tbody>
 </table>
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_locations_collections_data_stores_suggestion_deny_list_entries_import"
@@ -134,10 +136,10 @@ Imports all SuggestionDenyListEntry for a DataStore.
 
 ```sql
 EXEC google.discoveryengine.suggestion_deny_list_entries.projects_locations_collections_data_stores_suggestion_deny_list_entries_import 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @collectionsId='{{ collectionsId }}' --required, 
-@dataStoresId='{{ dataStoresId }}' --required 
+@dataStoresId='{{ dataStoresId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "gcsSource": "{{ gcsSource }}", 
@@ -152,10 +154,10 @@ Permanently deletes all SuggestionDenyListEntry for a DataStore.
 
 ```sql
 EXEC google.discoveryengine.suggestion_deny_list_entries.projects_locations_collections_data_stores_suggestion_deny_list_entries_purge 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @collectionsId='{{ collectionsId }}' --required, 
-@dataStoresId='{{ dataStoresId }}' --required
+@dataStoresId='{{ dataStoresId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -165,9 +167,9 @@ Imports all SuggestionDenyListEntry for a DataStore.
 
 ```sql
 EXEC google.discoveryengine.suggestion_deny_list_entries.projects_locations_data_stores_suggestion_deny_list_entries_import 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@dataStoresId='{{ dataStoresId }}' --required 
+@dataStoresId='{{ dataStoresId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "gcsSource": "{{ gcsSource }}", 
@@ -182,9 +184,9 @@ Permanently deletes all SuggestionDenyListEntry for a DataStore.
 
 ```sql
 EXEC google.discoveryengine.suggestion_deny_list_entries.projects_locations_data_stores_suggestion_deny_list_entries_purge 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@dataStoresId='{{ dataStoresId }}' --required
+@dataStoresId='{{ dataStoresId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>

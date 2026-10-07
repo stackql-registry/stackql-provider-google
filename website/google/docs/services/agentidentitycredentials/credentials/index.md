@@ -53,14 +53,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#finalize"><CopyableCode code="finalize" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-authProvidersId"><code>authProvidersId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-authProvidersId"><code>authProvidersId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Finalizes the credentials after a successful consent flow.</td>
 </tr>
 <tr>
     <td><a href="#retrieve"><CopyableCode code="retrieve" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-authProvidersId"><code>authProvidersId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-authProvidersId"><code>authProvidersId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Retrieves authorization credentials for an auth provider, or indicates what action needs to be taken to obtain credentials. If the `token` field in the response is populated, credential retrieval was successful. If one of the fields in the `result` oneof is populated, further action is required to obtain credentials, such as redirecting the user for consent. View comments on `RetrieveCredentialsResponse` for more information.</td>
 </tr>
@@ -93,12 +93,14 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 </tbody>
 </table>
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="finalize"
@@ -113,9 +115,9 @@ Finalizes the credentials after a successful consent flow.
 
 ```sql
 EXEC google.agentidentitycredentials.credentials.finalize 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@authProvidersId='{{ authProvidersId }}' --required 
+@authProvidersId='{{ authProvidersId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "consentNonce": "{{ consentNonce }}", 
@@ -131,9 +133,9 @@ Retrieves authorization credentials for an auth provider, or indicates what acti
 
 ```sql
 EXEC google.agentidentitycredentials.credentials.retrieve 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@authProvidersId='{{ authProvidersId }}' --required 
+@authProvidersId='{{ authProvidersId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "continueUri": "{{ continueUri }}", 

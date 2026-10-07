@@ -77,7 +77,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#admin_projects_locations_topics_get_partitions"><CopyableCode code="admin_projects_locations_topics_get_partitions" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-topicsId"><code>topicsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-topics_id"><code>topics_id</code></a></td>
     <td></td>
     <td>Returns the partition information for the requested topic.</td>
 </tr>
@@ -97,20 +97,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
 </tr>
-<tr id="parameter-topicsId">
-    <td><CopyableCode code="topicsId" /></td>
+<tr id="parameter-topics_id">
+    <td><CopyableCode code="topics_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: topicsId)</td>
 </tr>
 </tbody>
 </table>
@@ -131,9 +131,9 @@ Returns the partition information for the requested topic.
 SELECT
 partitionCount
 FROM google.pubsublite.topics_partitions
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND topicsId = '{{ topicsId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND topics_id = '{{ topics_id }}' -- required
 ;
 ```
 </TabItem>

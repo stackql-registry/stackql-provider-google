@@ -147,28 +147,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_endpoint_attachments_get"><CopyableCode code="organizations_endpoint_attachments_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-endpointAttachmentsId"><code>endpointAttachmentsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-endpoint_attachments_id"><code>endpoint_attachments_id</code></a></td>
     <td></td>
     <td>Gets the endpoint attachment.</td>
 </tr>
 <tr>
     <td><a href="#organizations_endpoint_attachments_list"><CopyableCode code="organizations_endpoint_attachments_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists the endpoint attachments in an organization.</td>
 </tr>
 <tr>
     <td><a href="#organizations_endpoint_attachments_create"><CopyableCode code="organizations_endpoint_attachments_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
-    <td><a href="#parameter-endpointAttachmentId"><code>endpointAttachmentId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
+    <td><a href="#parameter-endpoint_attachment_id"><code>endpoint_attachment_id</code></a></td>
     <td>Creates an endpoint attachment. **Note:** Not supported for Apigee hybrid.</td>
 </tr>
 <tr>
     <td><a href="#organizations_endpoint_attachments_delete"><CopyableCode code="organizations_endpoint_attachments_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-endpointAttachmentsId"><code>endpointAttachmentsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-endpoint_attachments_id"><code>endpoint_attachments_id</code></a></td>
     <td></td>
     <td>Deletes an endpoint attachment.</td>
 </tr>
@@ -188,30 +188,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-endpointAttachmentsId">
-    <td><CopyableCode code="endpointAttachmentsId" /></td>
+<tr id="parameter-endpoint_attachments_id">
+    <td><CopyableCode code="endpoint_attachments_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: endpointAttachmentsId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
-<tr id="parameter-endpointAttachmentId">
-    <td><CopyableCode code="endpointAttachmentId" /></td>
+<tr id="parameter-endpoint_attachment_id">
+    <td><CopyableCode code="endpoint_attachment_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: endpointAttachmentId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -238,8 +238,8 @@ location,
 serviceAttachment,
 state
 FROM google.apigee.endpoint_attachments
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND endpointAttachmentsId = '{{ endpointAttachmentsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND endpoint_attachments_id = '{{ endpoint_attachments_id }}' -- required
 ;
 ```
 </TabItem>
@@ -256,9 +256,9 @@ location,
 serviceAttachment,
 state
 FROM google.apigee.endpoint_attachments
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -283,15 +283,15 @@ INSERT INTO google.apigee.endpoint_attachments (
 data__location,
 data__name,
 data__serviceAttachment,
-organizationsId,
-endpointAttachmentId
+organizations_id,
+endpoint_attachment_id
 )
 SELECT 
 '{{ location }}',
 '{{ name }}',
 '{{ serviceAttachment }}',
-'{{ organizationsId }}',
-'{{ endpointAttachmentId }}'
+'{{ organizations_id }}',
+'{{ endpoint_attachment_id }}'
 RETURNING
 name,
 done,
@@ -306,8 +306,8 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: endpoint_attachments
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the endpoint_attachments resource.
     - name: location
       value: "{{ location }}"
@@ -321,8 +321,8 @@ response
       value: "{{ serviceAttachment }}"
       description: |
         Format: projects/*/regions/*/serviceAttachments/*
-    - name: endpointAttachmentId
-      value: "{{ endpointAttachmentId }}"
+    - name: endpoint_attachment_id
+      value: "{{ endpoint_attachment_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -343,8 +343,8 @@ Deletes an endpoint attachment.
 
 ```sql
 DELETE FROM google.apigee.endpoint_attachments
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND endpointAttachmentsId = '{{ endpointAttachmentsId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND endpoint_attachments_id = '{{ endpoint_attachments_id }}' --required
 ;
 ```
 </TabItem>

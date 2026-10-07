@@ -13,6 +13,7 @@ import {
     populatePaths,
     addMediaMethods,
     generateStackQLResources,
+    applyProjectScopedServer,
 } from '../helper/functions.js';
 import {
     providerConfig
@@ -174,6 +175,15 @@ async function processService(provider, serviceName, serviceData, serviceDir, de
         pathsToRemove.forEach(path => {
             delete openApiDoc['paths'][path];
         });
+
+        // hoist the dominant projects/{...} path prefix into the server URL as
+        // a GOOGLE_PROJECT-resolved variable (googleapis.com only - see
+        // config/projectscope.js). Runs last so path parameter counts, and so
+        // the sqlVerb routing precedence derived from them, are unaffected
+        if (provider === 'googleapis.com') {
+            debug ? logger.debug('applying project scoped server..') : null;
+            openApiDoc = applyProjectScopedServer(openApiDoc, serviceName, debug);
+        }
 
         // write out openapi doc as yaml - sortKeys makes output reproducible:
         // discovery docs are served with nondeterministic JSON key order, so

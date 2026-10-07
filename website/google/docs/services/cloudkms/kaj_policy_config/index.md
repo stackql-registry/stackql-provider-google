@@ -87,15 +87,15 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_kaj_policy_config"><CopyableCode code="get_kaj_policy_config" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
     <td></td>
     <td>Gets the KeyAccessJustificationsPolicyConfig for a given organization, folder, or project.</td>
 </tr>
 <tr>
     <td><a href="#update_kaj_policy_config"><CopyableCode code="update_kaj_policy_config" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the KeyAccessJustificationsPolicyConfig for a given organization, folder, or project.</td>
 </tr>
 </tbody>
@@ -114,15 +114,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-foldersId">
-    <td><CopyableCode code="foldersId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -145,7 +145,7 @@ name,
 defaultKeyAccessJustificationPolicy,
 defaultPolicyAvailable
 FROM google.cloudkms.kaj_policy_config
-WHERE foldersId = '{{ foldersId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
 ;
 ```
 </TabItem>
@@ -170,8 +170,8 @@ SET
 data__defaultKeyAccessJustificationPolicy = '{{ defaultKeyAccessJustificationPolicy }}',
 data__name = '{{ name }}'
 WHERE 
-foldersId = '{{ foldersId }}' --required
-AND updateMask = '{{ updateMask}}'
+organizations_id = '{{ organizations_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 defaultKeyAccessJustificationPolicy,

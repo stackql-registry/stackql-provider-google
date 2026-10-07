@@ -87,28 +87,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-subscribersId"><code>subscribersId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-subscribers_id"><code>subscribers_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all active subscriptions for a given subscriber. This can be filtered, for example, by user or data type.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-subscribersId"><code>subscribersId</code></a></td>
-    <td><a href="#parameter-subscriptionId"><code>subscriptionId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-subscribers_id"><code>subscribers_id</code></a></td>
+    <td><a href="#parameter-subscription_id"><code>subscription_id</code></a></td>
     <td>Creates a subscription for a specific user to a specific subscriber. This method requires the subscriber to have a `SubscriptionCreatePolicy` set to `MANUAL` for the given data types.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-subscribersId"><code>subscribersId</code></a>, <a href="#parameter-subscriptionsId"><code>subscriptionsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-subscribers_id"><code>subscribers_id</code></a>, <a href="#parameter-subscriptions_id"><code>subscriptions_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the data types for an existing user subscription.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-subscribersId"><code>subscribersId</code></a>, <a href="#parameter-subscriptionsId"><code>subscriptionsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-subscribers_id"><code>subscribers_id</code></a>, <a href="#parameter-subscriptions_id"><code>subscriptions_id</code></a></td>
     <td></td>
     <td>Deletes a specific user subscription, stopping notifications for this user to this subscriber.</td>
 </tr>
@@ -128,45 +128,45 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
 </tr>
-<tr id="parameter-subscribersId">
-    <td><CopyableCode code="subscribersId" /></td>
+<tr id="parameter-subscribers_id">
+    <td><CopyableCode code="subscribers_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: subscribersId)</td>
 </tr>
-<tr id="parameter-subscriptionsId">
-    <td><CopyableCode code="subscriptionsId" /></td>
+<tr id="parameter-subscriptions_id">
+    <td><CopyableCode code="subscriptions_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: subscriptionsId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-subscriptionId">
-    <td><CopyableCode code="subscriptionId" /></td>
+<tr id="parameter-subscription_id">
+    <td><CopyableCode code="subscription_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: subscriptionId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -189,11 +189,11 @@ name,
 dataTypes,
 user
 FROM google.health.subscriptions
-WHERE projectsId = '{{ projectsId }}' -- required
-AND subscribersId = '{{ subscribersId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND subscribers_id = '{{ subscribers_id }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -217,16 +217,16 @@ Creates a subscription for a specific user to a specific subscriber. This method
 INSERT INTO google.health.subscriptions (
 data__dataTypes,
 data__user,
-projectsId,
-subscribersId,
-subscriptionId
+projects_id,
+subscribers_id,
+subscription_id
 )
 SELECT 
 '{{ dataTypes }}',
 '{{ user }}',
-'{{ projectsId }}',
-'{{ subscribersId }}',
-'{{ subscriptionId }}'
+'{{ projects_id }}',
+'{{ subscribers_id }}',
+'{{ subscription_id }}'
 RETURNING
 name,
 dataTypes,
@@ -239,11 +239,11 @@ user
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: subscriptions
   props:
-    - name: projectsId
-      value: "{{ projectsId }}"
+    - name: projects_id
+      value: "{{ projects_id }}"
       description: Required parameter for the subscriptions resource.
-    - name: subscribersId
-      value: "{{ subscribersId }}"
+    - name: subscribers_id
+      value: "{{ subscribers_id }}"
       description: Required parameter for the subscriptions resource.
     - name: dataTypes
       value:
@@ -254,8 +254,8 @@ user
       value: "{{ user }}"
       description: |
         Required. Immutable. The resource name of the user for whom this subscription is active. Format: \`users/{user}\` where \`{user}\` is the public \`healthUserId\` as returned by the \`GetIdentity\` action in the profile PAPI (see \`google.devicesandservices.health.v4main.HealthProfileService.GetIdentity\`).
-    - name: subscriptionId
-      value: "{{ subscriptionId }}"
+    - name: subscription_id
+      value: "{{ subscription_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -281,10 +281,10 @@ data__dataTypes = '{{ dataTypes }}',
 data__name = '{{ name }}',
 data__user = '{{ user }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND subscribersId = '{{ subscribersId }}' --required
-AND subscriptionsId = '{{ subscriptionsId }}' --required
-AND updateMask = '{{ updateMask}}'
+projects_id = '{{ projects_id }}' --required
+AND subscribers_id = '{{ subscribers_id }}' --required
+AND subscriptions_id = '{{ subscriptions_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 dataTypes,
@@ -308,9 +308,9 @@ Deletes a specific user subscription, stopping notifications for this user to th
 
 ```sql
 DELETE FROM google.health.subscriptions
-WHERE projectsId = '{{ projectsId }}' --required
-AND subscribersId = '{{ subscribersId }}' --required
-AND subscriptionsId = '{{ subscriptionsId }}' --required
+WHERE projects_id = '{{ projects_id }}' --required
+AND subscribers_id = '{{ subscribers_id }}' --required
+AND subscriptions_id = '{{ subscriptions_id }}' --required
 ;
 ```
 </TabItem>

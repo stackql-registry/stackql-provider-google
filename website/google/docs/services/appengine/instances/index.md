@@ -257,21 +257,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-appsId"><code>appsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a>, <a href="#parameter-versionsId"><code>versionsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
+    <td><a href="#parameter-apps_id"><code>apps_id</code></a>, <a href="#parameter-services_id"><code>services_id</code></a>, <a href="#parameter-versions_id"><code>versions_id</code></a>, <a href="#parameter-instances_id"><code>instances_id</code></a></td>
     <td></td>
     <td>Gets instance information.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-appsId"><code>appsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a>, <a href="#parameter-versionsId"><code>versionsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-apps_id"><code>apps_id</code></a>, <a href="#parameter-services_id"><code>services_id</code></a>, <a href="#parameter-versions_id"><code>versions_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists the instances of a version.Tip: To aggregate details about instances over time, see the Stackdriver Monitoring API (https://cloud.google.com/monitoring/api/ref_v3/rest/v3/projects.timeSeries/list).</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-applicationsId"><code>applicationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a>, <a href="#parameter-versionsId"><code>versionsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-applications_id"><code>applications_id</code></a>, <a href="#parameter-services_id"><code>services_id</code></a>, <a href="#parameter-versions_id"><code>versions_id</code></a>, <a href="#parameter-instances_id"><code>instances_id</code></a></td>
     <td></td>
     <td>Stops a running instance.The instance might be automatically recreated based on the scaling settings of the version. For more information, see "How Instances are Managed" (standard environment (https://cloud.google.com/appengine/docs/standard/python/how-instances-are-managed) | flexible environment (https://cloud.google.com/appengine/docs/flexible/python/how-instances-are-managed)).To ensure that instances are not re-created and avoid getting billed, you can stop all instances within the target version by changing the serving status of the version to STOPPED with the apps.services.versions.patch (https://cloud.google.com/appengine/docs/admin-api/reference/rest/v1/apps.services.versions/patch) method.</td>
 </tr>
@@ -303,45 +303,75 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-appsId">
-    <td><CopyableCode code="appsId" /></td>
+<tr id="parameter-applications_id">
+    <td><CopyableCode code="applications_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: applicationsId)</td>
+</tr>
+<tr id="parameter-apps_id">
+    <td><CopyableCode code="apps_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: appsId)</td>
 </tr>
 <tr id="parameter-instancesId">
     <td><CopyableCode code="instancesId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-instances_id">
+    <td><CopyableCode code="instances_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: instancesId)</td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: projectsId)</td>
+</tr>
 <tr id="parameter-servicesId">
     <td><CopyableCode code="servicesId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-services_id">
+    <td><CopyableCode code="services_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: servicesId)</td>
 </tr>
 <tr id="parameter-versionsId">
     <td><CopyableCode code="versionsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
-    <td><code>integer (int32)</code></td>
-    <td></td>
-</tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-versions_id">
+    <td><CopyableCode code="versions_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: versionsId)</td>
+</tr>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
+    <td><code>integer (int32)</code></td>
+    <td> (wire: pageSize)</td>
+</tr>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
+    <td><code>string</code></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -379,10 +409,10 @@ vmName,
 vmStatus,
 vmZoneName
 FROM google.appengine.instances
-WHERE appsId = '{{ appsId }}' -- required
-AND servicesId = '{{ servicesId }}' -- required
-AND versionsId = '{{ versionsId }}' -- required
-AND instancesId = '{{ instancesId }}' -- required
+WHERE apps_id = '{{ apps_id }}' -- required
+AND services_id = '{{ services_id }}' -- required
+AND versions_id = '{{ versions_id }}' -- required
+AND instances_id = '{{ instances_id }}' -- required
 ;
 ```
 </TabItem>
@@ -410,11 +440,11 @@ vmName,
 vmStatus,
 vmZoneName
 FROM google.appengine.instances
-WHERE appsId = '{{ appsId }}' -- required
-AND servicesId = '{{ servicesId }}' -- required
-AND versionsId = '{{ versionsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE apps_id = '{{ apps_id }}' -- required
+AND services_id = '{{ services_id }}' -- required
+AND versions_id = '{{ versions_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -435,12 +465,12 @@ Stops a running instance.The instance might be automatically recreated based on 
 
 ```sql
 DELETE FROM google.appengine.instances
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND applicationsId = '{{ applicationsId }}' --required
-AND servicesId = '{{ servicesId }}' --required
-AND versionsId = '{{ versionsId }}' --required
-AND instancesId = '{{ instancesId }}' --required
+WHERE projects_id = '{{ projects_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND applications_id = '{{ applications_id }}' --required
+AND services_id = '{{ services_id }}' --required
+AND versions_id = '{{ versions_id }}' --required
+AND instances_id = '{{ instances_id }}' --required
 ;
 ```
 </TabItem>
@@ -448,6 +478,8 @@ AND instancesId = '{{ instancesId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="debug"

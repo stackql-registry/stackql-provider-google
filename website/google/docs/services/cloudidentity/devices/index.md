@@ -407,7 +407,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-devicesId"><code>devicesId</code></a></td>
+    <td><a href="#parameter-devices_id"><code>devices_id</code></a></td>
     <td><a href="#parameter-customer"><code>customer</code></a></td>
     <td>Retrieves the specified device.</td>
 </tr>
@@ -415,7 +415,7 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
-    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-view"><code>view</code></a></td>
+    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-view"><code>view</code></a></td>
     <td>Lists/Searches devices.</td>
 </tr>
 <tr>
@@ -428,7 +428,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-devicesId"><code>devicesId</code></a></td>
+    <td><a href="#parameter-devices_id"><code>devices_id</code></a></td>
     <td><a href="#parameter-customer"><code>customer</code></a></td>
     <td>Deletes the specified device.</td>
 </tr>
@@ -467,6 +467,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-devices_id">
+    <td><CopyableCode code="devices_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: devicesId)</td>
+</tr>
 <tr id="parameter-customer">
     <td><CopyableCode code="customer" /></td>
     <td><code>string</code></td>
@@ -477,20 +482,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 <tr id="parameter-view">
     <td><CopyableCode code="view" /></td>
@@ -548,7 +553,7 @@ serialNumber,
 unifiedDeviceId,
 wifiMacAddresses
 FROM google.cloudidentity.devices
-WHERE devicesId = '{{ devicesId }}' -- required
+WHERE devices_id = '{{ devices_id }}' -- required
 AND customer = '{{ customer }}'
 ;
 ```
@@ -594,9 +599,9 @@ wifiMacAddresses
 FROM google.cloudidentity.devices
 WHERE customer = '{{ customer }}'
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 AND view = '{{ view }}'
 ;
 ```
@@ -696,7 +701,7 @@ Deletes the specified device.
 
 ```sql
 DELETE FROM google.cloudidentity.devices
-WHERE devicesId = '{{ devicesId }}' --required
+WHERE devices_id = '{{ devices_id }}' --required
 AND customer = '{{ customer }}'
 ;
 ```
@@ -705,6 +710,8 @@ AND customer = '{{ customer }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="cancel_wipe"

@@ -53,14 +53,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_catalogs_branches_products_add_fulfillment_places"><CopyableCode code="projects_locations_catalogs_branches_products_add_fulfillment_places" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-branchesId"><code>branchesId</code></a>, <a href="#parameter-productsId"><code>productsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-catalogs_id"><code>catalogs_id</code></a>, <a href="#parameter-branches_id"><code>branches_id</code></a>, <a href="#parameter-products_id"><code>products_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>We recommend that you use the ProductService.AddLocalInventories method instead of the ProductService.AddFulfillmentPlaces method. ProductService.AddLocalInventories achieves the same results but provides more fine-grained control over ingesting local inventory data. Incrementally adds place IDs to Product.fulfillment_info.place_ids. This process is asynchronous and does not require the Product to exist before updating fulfillment information. If the request is valid, the update will be enqueued and processed downstream. As a consequence, when a response is returned, the added place IDs are not immediately manifested in the Product queried by ProductService.GetProduct or ProductService.ListProducts. The returned Operations will be obsolete after 1 day, and GetOperation API will return NOT_FOUND afterwards. If conflicting updates are issued, the Operations associated with the stale updates will not be marked as done until being obsolete.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_catalogs_branches_products_remove_fulfillment_places"><CopyableCode code="projects_locations_catalogs_branches_products_remove_fulfillment_places" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-branchesId"><code>branchesId</code></a>, <a href="#parameter-productsId"><code>productsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-catalogs_id"><code>catalogs_id</code></a>, <a href="#parameter-branches_id"><code>branches_id</code></a>, <a href="#parameter-products_id"><code>products_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>We recommend that you use the ProductService.RemoveLocalInventories method instead of the ProductService.RemoveFulfillmentPlaces method. ProductService.RemoveLocalInventories achieves the same results but provides more fine-grained control over ingesting local inventory data. Incrementally removes place IDs from a Product.fulfillment_info.place_ids. This process is asynchronous and does not require the Product to exist before updating fulfillment information. If the request is valid, the update will be enqueued and processed downstream. As a consequence, when a response is returned, the removed place IDs are not immediately manifested in the Product queried by ProductService.GetProduct or ProductService.ListProducts. The returned Operations will be obsolete after 1 day, and GetOperation API will return NOT_FOUND afterwards. If conflicting updates are issued, the Operations associated with the stale updates will not be marked as done until being obsolete.</td>
 </tr>
@@ -80,30 +80,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-branchesId">
-    <td><CopyableCode code="branchesId" /></td>
+<tr id="parameter-branches_id">
+    <td><CopyableCode code="branches_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: branchesId)</td>
 </tr>
-<tr id="parameter-catalogsId">
-    <td><CopyableCode code="catalogsId" /></td>
+<tr id="parameter-catalogs_id">
+    <td><CopyableCode code="catalogs_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: catalogsId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
-<tr id="parameter-productsId">
-    <td><CopyableCode code="productsId" /></td>
+<tr id="parameter-products_id">
+    <td><CopyableCode code="products_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: productsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 </tbody>
 </table>
@@ -127,22 +127,22 @@ data__addTime,
 data__allowMissing,
 data__placeIds,
 data__type,
-projectsId,
-locationsId,
-catalogsId,
-branchesId,
-productsId
+locations_id,
+catalogs_id,
+branches_id,
+products_id,
+projectsId
 )
 SELECT 
 '{{ addTime }}',
 {{ allowMissing }},
 '{{ placeIds }}',
 '{{ type }}',
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ catalogsId }}',
-'{{ branchesId }}',
-'{{ productsId }}'
+'{{ locations_id }}',
+'{{ catalogs_id }}',
+'{{ branches_id }}',
+'{{ products_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 done,
@@ -157,20 +157,20 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: products_fulfillment_places
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the products_fulfillment_places resource.
+    - name: catalogs_id
+      value: "{{ catalogs_id }}"
+      description: Required parameter for the products_fulfillment_places resource.
+    - name: branches_id
+      value: "{{ branches_id }}"
+      description: Required parameter for the products_fulfillment_places resource.
+    - name: products_id
+      value: "{{ products_id }}"
+      description: Required parameter for the products_fulfillment_places resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the products_fulfillment_places resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the products_fulfillment_places resource.
-    - name: catalogsId
-      value: "{{ catalogsId }}"
-      description: Required parameter for the products_fulfillment_places resource.
-    - name: branchesId
-      value: "{{ branchesId }}"
-      description: Required parameter for the products_fulfillment_places resource.
-    - name: productsId
-      value: "{{ productsId }}"
       description: Required parameter for the products_fulfillment_places resource.
     - name: addTime
       value: "{{ addTime }}"
@@ -209,11 +209,11 @@ We recommend that you use the ProductService.RemoveLocalInventories method inste
 
 ```sql
 DELETE FROM google.retail.products_fulfillment_places
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND catalogsId = '{{ catalogsId }}' --required
-AND branchesId = '{{ branchesId }}' --required
-AND productsId = '{{ productsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND catalogs_id = '{{ catalogs_id }}' --required
+AND branches_id = '{{ branches_id }}' --required
+AND products_id = '{{ products_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

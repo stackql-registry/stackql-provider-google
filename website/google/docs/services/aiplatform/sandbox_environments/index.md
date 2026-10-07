@@ -103,7 +103,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="state" /></td>
     <td><code>string</code></td>
-    <td>Output only. The runtime state of the SandboxEnvironment. (STATE_UNSPECIFIED, STATE_PROVISIONING, STATE_RUNNING, STATE_DEPROVISIONING, STATE_TERMINATED, STATE_DELETED)</td>
+    <td>Output only. The runtime state of the SandboxEnvironment. (STATE_UNSPECIFIED, STATE_PROVISIONING, STATE_RUNNING, STATE_DEPROVISIONING, STATE_TERMINATED, STATE_DELETED, STATE_STOPPING)</td>
 </tr>
 <tr>
     <td><CopyableCode code="ttl" /></td>
@@ -182,7 +182,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="state" /></td>
     <td><code>string</code></td>
-    <td>Output only. The runtime state of the SandboxEnvironment. (STATE_UNSPECIFIED, STATE_PROVISIONING, STATE_RUNNING, STATE_DEPROVISIONING, STATE_TERMINATED, STATE_DELETED)</td>
+    <td>Output only. The runtime state of the SandboxEnvironment. (STATE_UNSPECIFIED, STATE_PROVISIONING, STATE_RUNNING, STATE_DEPROVISIONING, STATE_TERMINATED, STATE_DELETED, STATE_STOPPING)</td>
 </tr>
 <tr>
     <td><CopyableCode code="ttl" /></td>
@@ -217,56 +217,63 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-reasoningEnginesId"><code>reasoningEnginesId</code></a>, <a href="#parameter-sandboxEnvironmentsId"><code>sandboxEnvironmentsId</code></a></td>
+    <td><a href="#parameter-reasoning_engines_id"><code>reasoning_engines_id</code></a>, <a href="#parameter-sandbox_environments_id"><code>sandbox_environments_id</code></a></td>
     <td></td>
     <td>Gets details of the specific SandboxEnvironment.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-reasoningEnginesId"><code>reasoningEnginesId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-reasoning_engines_id"><code>reasoning_engines_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists SandboxEnvironments in a given reasoning engine.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-reasoningEnginesId"><code>reasoningEnginesId</code></a></td>
+    <td><a href="#parameter-reasoning_engines_id"><code>reasoning_engines_id</code></a></td>
     <td></td>
     <td>Creates a SandboxEnvironment in a given reasoning engine.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-reasoningEnginesId"><code>reasoningEnginesId</code></a>, <a href="#parameter-sandboxEnvironmentsId"><code>sandboxEnvironmentsId</code></a></td>
+    <td><a href="#parameter-reasoning_engines_id"><code>reasoning_engines_id</code></a>, <a href="#parameter-sandbox_environments_id"><code>sandbox_environments_id</code></a></td>
     <td></td>
     <td>Deletes the specific SandboxEnvironment.</td>
 </tr>
 <tr>
+    <td><a href="#authorize_access"><CopyableCode code="authorize_access" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-reasoningEnginesId"><code>reasoningEnginesId</code></a>, <a href="#parameter-sandboxEnvironmentsId"><code>sandboxEnvironmentsId</code></a></td>
+    <td></td>
+    <td>Checks whether the caller is authorized to access the sandbox environment. Authorization is performed entirely by the API infrastructure from the `method_policy` below; the handler is a no-op. A successful response means the caller holds `sandboxEnvironments.execute` on the named sandbox. Used by the sandbox data-plane proxy, which forwards the caller's credential and proxies traffic only on success.</td>
+</tr>
+<tr>
     <td><a href="#execute"><CopyableCode code="execute" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-reasoningEnginesId"><code>reasoningEnginesId</code></a>, <a href="#parameter-sandboxEnvironmentsId"><code>sandboxEnvironmentsId</code></a></td>
+    <td><a href="#parameter-reasoningEnginesId"><code>reasoningEnginesId</code></a>, <a href="#parameter-sandboxEnvironmentsId"><code>sandboxEnvironmentsId</code></a></td>
     <td></td>
     <td>Executes using a sandbox environment.</td>
 </tr>
 <tr>
     <td><a href="#pause"><CopyableCode code="pause" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-reasoningEnginesId"><code>reasoningEnginesId</code></a>, <a href="#parameter-sandboxEnvironmentsId"><code>sandboxEnvironmentsId</code></a></td>
+    <td><a href="#parameter-reasoningEnginesId"><code>reasoningEnginesId</code></a>, <a href="#parameter-sandboxEnvironmentsId"><code>sandboxEnvironmentsId</code></a></td>
     <td></td>
     <td>Pauses the specific SandboxEnvironment.</td>
 </tr>
 <tr>
     <td><a href="#resume"><CopyableCode code="resume" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-reasoningEnginesId"><code>reasoningEnginesId</code></a>, <a href="#parameter-sandboxEnvironmentsId"><code>sandboxEnvironmentsId</code></a></td>
+    <td><a href="#parameter-reasoningEnginesId"><code>reasoningEnginesId</code></a>, <a href="#parameter-sandboxEnvironmentsId"><code>sandboxEnvironmentsId</code></a></td>
     <td></td>
     <td>Resumes the specific SandboxEnvironment.</td>
 </tr>
 <tr>
     <td><a href="#snapshot"><CopyableCode code="snapshot" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-reasoningEnginesId"><code>reasoningEnginesId</code></a>, <a href="#parameter-sandboxEnvironmentsId"><code>sandboxEnvironmentsId</code></a></td>
+    <td><a href="#parameter-reasoningEnginesId"><code>reasoningEnginesId</code></a>, <a href="#parameter-sandboxEnvironmentsId"><code>sandboxEnvironmentsId</code></a></td>
     <td></td>
     <td>Snapshots the specific SandboxEnvironment resource and creates a SandboxEnvironmentSnapshot resource.</td>
 </tr>
@@ -286,40 +293,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
-    <td><code>string</code></td>
-    <td></td>
-</tr>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
-    <td><code>string</code></td>
-    <td></td>
-</tr>
 <tr id="parameter-reasoningEnginesId">
     <td><CopyableCode code="reasoningEnginesId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-reasoning_engines_id">
+    <td><CopyableCode code="reasoning_engines_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: reasoningEnginesId)</td>
 </tr>
 <tr id="parameter-sandboxEnvironmentsId">
     <td><CopyableCode code="sandboxEnvironmentsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-sandbox_environments_id">
+    <td><CopyableCode code="sandbox_environments_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: sandboxEnvironmentsId)</td>
+</tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -353,10 +360,8 @@ state,
 ttl,
 updateTime
 FROM google.aiplatform.sandbox_environments
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND reasoningEnginesId = '{{ reasoningEnginesId }}' -- required
-AND sandboxEnvironmentsId = '{{ sandboxEnvironmentsId }}' -- required
+WHERE reasoning_engines_id = '{{ reasoning_engines_id }}' -- required
+AND sandbox_environments_id = '{{ sandbox_environments_id }}' -- required
 ;
 ```
 </TabItem>
@@ -380,12 +385,10 @@ state,
 ttl,
 updateTime
 FROM google.aiplatform.sandbox_environments
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND reasoningEnginesId = '{{ reasoningEnginesId }}' -- required
+WHERE reasoning_engines_id = '{{ reasoning_engines_id }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -415,9 +418,7 @@ data__sandboxEnvironmentSnapshot,
 data__sandboxEnvironmentTemplate,
 data__spec,
 data__ttl,
-projectsId,
-locationsId,
-reasoningEnginesId
+reasoning_engines_id
 )
 SELECT 
 '{{ displayName }}',
@@ -428,9 +429,7 @@ SELECT
 '{{ sandboxEnvironmentTemplate }}',
 '{{ spec }}',
 '{{ ttl }}',
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ reasoningEnginesId }}'
+'{{ reasoning_engines_id }}'
 RETURNING
 name,
 done,
@@ -445,14 +444,8 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: sandbox_environments
   props:
-    - name: projectsId
-      value: "{{ projectsId }}"
-      description: Required parameter for the sandbox_environments resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the sandbox_environments resource.
-    - name: reasoningEnginesId
-      value: "{{ reasoningEnginesId }}"
+    - name: reasoning_engines_id
+      value: "{{ reasoning_engines_id }}"
       description: Required parameter for the sandbox_environments resource.
     - name: displayName
       value: "{{ displayName }}"
@@ -485,6 +478,7 @@ response
         codeExecutionEnvironment:
           codeLanguage: "{{ codeLanguage }}"
           machineConfig: "{{ machineConfig }}"
+        shellEnvironment: "{{ shellEnvironment }}"
     - name: ttl
       value: "{{ ttl }}"
       description: |
@@ -509,10 +503,8 @@ Deletes the specific SandboxEnvironment.
 
 ```sql
 DELETE FROM google.aiplatform.sandbox_environments
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND reasoningEnginesId = '{{ reasoningEnginesId }}' --required
-AND sandboxEnvironmentsId = '{{ sandboxEnvironmentsId }}' --required
+WHERE reasoning_engines_id = '{{ reasoning_engines_id }}' --required
+AND sandbox_environments_id = '{{ sandbox_environments_id }}' --required
 ;
 ```
 </TabItem>
@@ -521,23 +513,35 @@ AND sandboxEnvironmentsId = '{{ sandboxEnvironmentsId }}' --required
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
-    defaultValue="execute"
+    defaultValue="authorize_access"
     values={[
+        { label: 'authorize_access', value: 'authorize_access' },
         { label: 'execute', value: 'execute' },
         { label: 'pause', value: 'pause' },
         { label: 'resume', value: 'resume' },
         { label: 'snapshot', value: 'snapshot' }
     ]}
 >
+<TabItem value="authorize_access">
+
+Checks whether the caller is authorized to access the sandbox environment. Authorization is performed entirely by the API infrastructure from the `method_policy` below; the handler is a no-op. A successful response means the caller holds `sandboxEnvironments.execute` on the named sandbox. Used by the sandbox data-plane proxy, which forwards the caller's credential and proxies traffic only on success.
+
+```sql
+EXEC google.aiplatform.sandbox_environments.authorize_access 
+@reasoningEnginesId='{{ reasoningEnginesId }}' --required, 
+@sandboxEnvironmentsId='{{ sandboxEnvironmentsId }}' --required 
+;
+```
+</TabItem>
 <TabItem value="execute">
 
 Executes using a sandbox environment.
 
 ```sql
 EXEC google.aiplatform.sandbox_environments.execute 
-@projectsId='{{ projectsId }}' --required, 
-@locationsId='{{ locationsId }}' --required, 
 @reasoningEnginesId='{{ reasoningEnginesId }}' --required, 
 @sandboxEnvironmentsId='{{ sandboxEnvironmentsId }}' --required 
 @@json=
@@ -553,10 +557,8 @@ Pauses the specific SandboxEnvironment.
 
 ```sql
 EXEC google.aiplatform.sandbox_environments.pause 
-@projectsId='{{ projectsId }}' --required, 
-@locationsId='{{ locationsId }}' --required, 
 @reasoningEnginesId='{{ reasoningEnginesId }}' --required, 
-@sandboxEnvironmentsId='{{ sandboxEnvironmentsId }}' --required
+@sandboxEnvironmentsId='{{ sandboxEnvironmentsId }}' --required 
 ;
 ```
 </TabItem>
@@ -566,10 +568,8 @@ Resumes the specific SandboxEnvironment.
 
 ```sql
 EXEC google.aiplatform.sandbox_environments.resume 
-@projectsId='{{ projectsId }}' --required, 
-@locationsId='{{ locationsId }}' --required, 
 @reasoningEnginesId='{{ reasoningEnginesId }}' --required, 
-@sandboxEnvironmentsId='{{ sandboxEnvironmentsId }}' --required
+@sandboxEnvironmentsId='{{ sandboxEnvironmentsId }}' --required 
 ;
 ```
 </TabItem>
@@ -579,8 +579,6 @@ Snapshots the specific SandboxEnvironment resource and creates a SandboxEnvironm
 
 ```sql
 EXEC google.aiplatform.sandbox_environments.snapshot 
-@projectsId='{{ projectsId }}' --required, 
-@locationsId='{{ locationsId }}' --required, 
 @reasoningEnginesId='{{ reasoningEnginesId }}' --required, 
 @sandboxEnvironmentsId='{{ sandboxEnvironmentsId }}' --required 
 @@json=

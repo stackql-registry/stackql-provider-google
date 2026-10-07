@@ -167,35 +167,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_entry_groups_entries_get"><CopyableCode code="projects_locations_entry_groups_entries_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-entryGroupsId"><code>entryGroupsId</code></a>, <a href="#parameter-entriesId"><code>entriesId</code></a></td>
-    <td><a href="#parameter-aspectTypes"><code>aspectTypes</code></a>, <a href="#parameter-paths"><code>paths</code></a>, <a href="#parameter-view"><code>view</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-entry_groups_id"><code>entry_groups_id</code></a>, <a href="#parameter-entries_id"><code>entries_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-aspect_types"><code>aspect_types</code></a>, <a href="#parameter-paths"><code>paths</code></a>, <a href="#parameter-view"><code>view</code></a></td>
     <td>Gets an Entry.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_entry_groups_entries_list"><CopyableCode code="projects_locations_entry_groups_entries_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-entryGroupsId"><code>entryGroupsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-entry_groups_id"><code>entry_groups_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists Entries within an EntryGroup.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_entry_groups_entries_create"><CopyableCode code="projects_locations_entry_groups_entries_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-entryGroupsId"><code>entryGroupsId</code></a></td>
-    <td><a href="#parameter-entryId"><code>entryId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-entry_groups_id"><code>entry_groups_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-entry_id"><code>entry_id</code></a></td>
     <td>Creates an Entry.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_entry_groups_entries_patch"><CopyableCode code="projects_locations_entry_groups_entries_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-entryGroupsId"><code>entryGroupsId</code></a>, <a href="#parameter-entriesId"><code>entriesId</code></a></td>
-    <td><a href="#parameter-allowMissing"><code>allowMissing</code></a>, <a href="#parameter-aspectKeys"><code>aspectKeys</code></a>, <a href="#parameter-deleteMissingAspects"><code>deleteMissingAspects</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-entry_groups_id"><code>entry_groups_id</code></a>, <a href="#parameter-entries_id"><code>entries_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-allow_missing"><code>allow_missing</code></a>, <a href="#parameter-aspect_keys"><code>aspect_keys</code></a>, <a href="#parameter-delete_missing_aspects"><code>delete_missing_aspects</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates an Entry.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_entry_groups_entries_delete"><CopyableCode code="projects_locations_entry_groups_entries_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-entryGroupsId"><code>entryGroupsId</code></a>, <a href="#parameter-entriesId"><code>entriesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-entry_groups_id"><code>entry_groups_id</code></a>, <a href="#parameter-entries_id"><code>entries_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes an Entry.</td>
 </tr>
@@ -215,75 +215,75 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-entriesId">
-    <td><CopyableCode code="entriesId" /></td>
+<tr id="parameter-entries_id">
+    <td><CopyableCode code="entries_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: entriesId)</td>
 </tr>
-<tr id="parameter-entryGroupsId">
-    <td><CopyableCode code="entryGroupsId" /></td>
+<tr id="parameter-entry_groups_id">
+    <td><CopyableCode code="entry_groups_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: entryGroupsId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-allowMissing">
-    <td><CopyableCode code="allowMissing" /></td>
+<tr id="parameter-allow_missing">
+    <td><CopyableCode code="allow_missing" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: allowMissing)</td>
 </tr>
-<tr id="parameter-aspectKeys">
-    <td><CopyableCode code="aspectKeys" /></td>
+<tr id="parameter-aspect_keys">
+    <td><CopyableCode code="aspect_keys" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: aspectKeys)</td>
 </tr>
-<tr id="parameter-aspectTypes">
-    <td><CopyableCode code="aspectTypes" /></td>
+<tr id="parameter-aspect_types">
+    <td><CopyableCode code="aspect_types" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: aspectTypes)</td>
 </tr>
-<tr id="parameter-deleteMissingAspects">
-    <td><CopyableCode code="deleteMissingAspects" /></td>
+<tr id="parameter-delete_missing_aspects">
+    <td><CopyableCode code="delete_missing_aspects" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: deleteMissingAspects)</td>
 </tr>
-<tr id="parameter-entryId">
-    <td><CopyableCode code="entryId" /></td>
+<tr id="parameter-entry_id">
+    <td><CopyableCode code="entry_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: entryId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 <tr id="parameter-paths">
     <td><CopyableCode code="paths" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 <tr id="parameter-view">
     <td><CopyableCode code="view" /></td>
@@ -317,11 +317,11 @@ fullyQualifiedName,
 parentEntry,
 updateTime
 FROM google.dataplex.entries
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND entryGroupsId = '{{ entryGroupsId }}' -- required
-AND entriesId = '{{ entriesId }}' -- required
-AND aspectTypes = '{{ aspectTypes }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND entry_groups_id = '{{ entry_groups_id }}' -- required
+AND entries_id = '{{ entries_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND aspect_types = '{{ aspect_types }}'
 AND paths = '{{ paths }}'
 AND view = '{{ view }}'
 ;
@@ -342,12 +342,12 @@ fullyQualifiedName,
 parentEntry,
 updateTime
 FROM google.dataplex.entries
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND entryGroupsId = '{{ entryGroupsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND entry_groups_id = '{{ entry_groups_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -375,10 +375,10 @@ data__entryType,
 data__fullyQualifiedName,
 data__name,
 data__parentEntry,
+locations_id,
+entry_groups_id,
 projectsId,
-locationsId,
-entryGroupsId,
-entryId
+entry_id
 )
 SELECT 
 '{{ aspects }}',
@@ -387,10 +387,10 @@ SELECT
 '{{ fullyQualifiedName }}',
 '{{ name }}',
 '{{ parentEntry }}',
+'{{ locations_id }}',
+'{{ entry_groups_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ entryGroupsId }}',
-'{{ entryId }}'
+'{{ entry_id }}'
 RETURNING
 name,
 aspects,
@@ -408,14 +408,14 @@ updateTime
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: entries
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the entries resource.
+    - name: entry_groups_id
+      value: "{{ entry_groups_id }}"
+      description: Required parameter for the entries resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the entries resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the entries resource.
-    - name: entryGroupsId
-      value: "{{ entryGroupsId }}"
       description: Required parameter for the entries resource.
     - name: aspects
       value: "{{ aspects }}"
@@ -453,8 +453,8 @@ updateTime
       value: "{{ parentEntry }}"
       description: |
         Optional. Immutable. The resource name of the parent entry, in the format projects/{project_id_or_number}/locations/{location_id}/entryGroups/{entry_group_id}/entries/{entry_id}.
-    - name: entryId
-      value: "{{ entryId }}"
+    - name: entry_id
+      value: "{{ entry_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -483,14 +483,14 @@ data__fullyQualifiedName = '{{ fullyQualifiedName }}',
 data__name = '{{ name }}',
 data__parentEntry = '{{ parentEntry }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND entryGroupsId = '{{ entryGroupsId }}' --required
-AND entriesId = '{{ entriesId }}' --required
-AND allowMissing = {{ allowMissing}}
-AND aspectKeys = '{{ aspectKeys}}'
-AND deleteMissingAspects = {{ deleteMissingAspects}}
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND entry_groups_id = '{{ entry_groups_id }}' --required
+AND entries_id = '{{ entries_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND allow_missing = {{ allow_missing}}
+AND aspect_keys = '{{ aspect_keys}}'
+AND delete_missing_aspects = {{ delete_missing_aspects}}
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 aspects,
@@ -519,10 +519,10 @@ Deletes an Entry.
 
 ```sql
 DELETE FROM google.dataplex.entries
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND entryGroupsId = '{{ entryGroupsId }}' --required
-AND entriesId = '{{ entriesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND entry_groups_id = '{{ entry_groups_id }}' --required
+AND entries_id = '{{ entries_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

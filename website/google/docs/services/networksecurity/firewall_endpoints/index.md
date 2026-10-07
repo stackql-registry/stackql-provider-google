@@ -377,71 +377,71 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_locations_firewall_endpoints_get"><CopyableCode code="organizations_locations_firewall_endpoints_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-firewallEndpointsId"><code>firewallEndpointsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-firewall_endpoints_id"><code>firewall_endpoints_id</code></a></td>
     <td></td>
     <td>Gets details of a single org Endpoint.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_firewall_endpoints_get"><CopyableCode code="projects_locations_firewall_endpoints_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-firewallEndpointsId"><code>firewallEndpointsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-firewall_endpoints_id"><code>firewall_endpoints_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets details of a single project Endpoint.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_firewall_endpoints_list"><CopyableCode code="organizations_locations_firewall_endpoints_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists FirewallEndpoints in a given organization and location.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_firewall_endpoints_list"><CopyableCode code="projects_locations_firewall_endpoints_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists FirewallEndpoints in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_firewall_endpoints_create"><CopyableCode code="organizations_locations_firewall_endpoints_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-firewallEndpointId"><code>firewallEndpointId</code></a>, <a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
+    <td><a href="#parameter-firewall_endpoint_id"><code>firewall_endpoint_id</code></a>, <a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Creates a new FirewallEndpoint in a given organization and location.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_firewall_endpoints_create"><CopyableCode code="projects_locations_firewall_endpoints_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-firewallEndpointId"><code>firewallEndpointId</code></a>, <a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-firewall_endpoint_id"><code>firewall_endpoint_id</code></a>, <a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Creates a new FirewallEndpoint in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_firewall_endpoints_patch"><CopyableCode code="organizations_locations_firewall_endpoints_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-firewallEndpointsId"><code>firewallEndpointsId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-firewall_endpoints_id"><code>firewall_endpoints_id</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Update a single org Endpoint.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_firewall_endpoints_patch"><CopyableCode code="projects_locations_firewall_endpoints_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-firewallEndpointsId"><code>firewallEndpointsId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-firewall_endpoints_id"><code>firewall_endpoints_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Update a single project Endpoint.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_firewall_endpoints_delete"><CopyableCode code="organizations_locations_firewall_endpoints_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-firewallEndpointsId"><code>firewallEndpointsId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-firewall_endpoints_id"><code>firewall_endpoints_id</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes a single org Endpoint.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_firewall_endpoints_delete"><CopyableCode code="projects_locations_firewall_endpoints_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-firewallEndpointsId"><code>firewallEndpointsId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-firewall_endpoints_id"><code>firewall_endpoints_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes a single project Endpoint.</td>
 </tr>
 </tbody>
@@ -460,65 +460,65 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-firewallEndpointsId">
-    <td><CopyableCode code="firewallEndpointsId" /></td>
+<tr id="parameter-firewall_endpoints_id">
+    <td><CopyableCode code="firewall_endpoints_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: firewallEndpointsId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-firewallEndpointId">
-    <td><CopyableCode code="firewallEndpointId" /></td>
+<tr id="parameter-firewall_endpoint_id">
+    <td><CopyableCode code="firewall_endpoint_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: firewallEndpointId)</td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
-<tr id="parameter-validateOnly">
-    <td><CopyableCode code="validateOnly" /></td>
+<tr id="parameter-validate_only">
+    <td><CopyableCode code="validate_only" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: validateOnly)</td>
 </tr>
 </tbody>
 </table>
@@ -554,9 +554,9 @@ satisfiesPzs,
 state,
 updateTime
 FROM google.networksecurity.firewall_endpoints
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND firewallEndpointsId = '{{ firewallEndpointsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND firewall_endpoints_id = '{{ firewall_endpoints_id }}' -- required
 ;
 ```
 </TabItem>
@@ -580,9 +580,9 @@ satisfiesPzs,
 state,
 updateTime
 FROM google.networksecurity.firewall_endpoints
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND firewallEndpointsId = '{{ firewallEndpointsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND firewall_endpoints_id = '{{ firewall_endpoints_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -606,12 +606,12 @@ satisfiesPzs,
 state,
 updateTime
 FROM google.networksecurity.firewall_endpoints
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -635,12 +635,12 @@ satisfiesPzs,
 state,
 updateTime
 FROM google.networksecurity.firewall_endpoints
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -668,11 +668,11 @@ data__description,
 data__endpointSettings,
 data__labels,
 data__name,
-organizationsId,
-locationsId,
-firewallEndpointId,
-requestId,
-validateOnly
+organizations_id,
+locations_id,
+firewall_endpoint_id,
+request_id,
+validate_only
 )
 SELECT 
 '{{ billingProjectId }}',
@@ -680,11 +680,11 @@ SELECT
 '{{ endpointSettings }}',
 '{{ labels }}',
 '{{ name }}',
-'{{ organizationsId }}',
-'{{ locationsId }}',
-'{{ firewallEndpointId }}',
-'{{ requestId }}',
-'{{ validateOnly }}'
+'{{ organizations_id }}',
+'{{ locations_id }}',
+'{{ firewall_endpoint_id }}',
+'{{ request_id }}',
+'{{ validate_only }}'
 RETURNING
 name,
 done,
@@ -705,11 +705,11 @@ data__description,
 data__endpointSettings,
 data__labels,
 data__name,
+locations_id,
 projectsId,
-locationsId,
-firewallEndpointId,
-requestId,
-validateOnly
+firewall_endpoint_id,
+request_id,
+validate_only
 )
 SELECT 
 '{{ billingProjectId }}',
@@ -717,11 +717,11 @@ SELECT
 '{{ endpointSettings }}',
 '{{ labels }}',
 '{{ name }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ firewallEndpointId }}',
-'{{ requestId }}',
-'{{ validateOnly }}'
+'{{ firewall_endpoint_id }}',
+'{{ request_id }}',
+'{{ validate_only }}'
 RETURNING
 name,
 done,
@@ -736,11 +736,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: firewall_endpoints
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the firewall_endpoints resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
+    - name: locations_id
+      value: "{{ locations_id }}"
       description: Required parameter for the firewall_endpoints resource.
     - name: projectsId
       value: "{{ projectsId }}"
@@ -766,12 +766,12 @@ response
       value: "{{ name }}"
       description: |
         Immutable. Identifier. Name of resource.
-    - name: firewallEndpointId
-      value: "{{ firewallEndpointId }}"
-    - name: requestId
-      value: "{{ requestId }}"
-    - name: validateOnly
-      value: {{ validateOnly }}
+    - name: firewall_endpoint_id
+      value: "{{ firewall_endpoint_id }}"
+    - name: request_id
+      value: "{{ request_id }}"
+    - name: validate_only
+      value: {{ validate_only }}
 `}</CodeBlock>
 
 </TabItem>
@@ -800,11 +800,11 @@ data__endpointSettings = '{{ endpointSettings }}',
 data__labels = '{{ labels }}',
 data__name = '{{ name }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND firewallEndpointsId = '{{ firewallEndpointsId }}' --required
-AND requestId = '{{ requestId}}'
-AND updateMask = '{{ updateMask}}'
+organizations_id = '{{ organizations_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND firewall_endpoints_id = '{{ firewall_endpoints_id }}' --required
+AND request_id = '{{ request_id}}'
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -826,11 +826,11 @@ data__endpointSettings = '{{ endpointSettings }}',
 data__labels = '{{ labels }}',
 data__name = '{{ name }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND firewallEndpointsId = '{{ firewallEndpointsId }}' --required
-AND requestId = '{{ requestId}}'
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND firewall_endpoints_id = '{{ firewall_endpoints_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id}}'
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -857,10 +857,10 @@ Deletes a single org Endpoint.
 
 ```sql
 DELETE FROM google.networksecurity.firewall_endpoints
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND firewallEndpointsId = '{{ firewallEndpointsId }}' --required
-AND requestId = '{{ requestId }}'
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND firewall_endpoints_id = '{{ firewall_endpoints_id }}' --required
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>
@@ -870,10 +870,10 @@ Deletes a single project Endpoint.
 
 ```sql
 DELETE FROM google.networksecurity.firewall_endpoints
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND firewallEndpointsId = '{{ firewallEndpointsId }}' --required
-AND requestId = '{{ requestId }}'
+WHERE locations_id = '{{ locations_id }}' --required
+AND firewall_endpoints_id = '{{ firewall_endpoints_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>

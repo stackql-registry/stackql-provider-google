@@ -337,98 +337,98 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_collections_data_stores_branches_documents_get"><CopyableCode code="projects_locations_collections_data_stores_branches_documents_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-branchesId"><code>branchesId</code></a>, <a href="#parameter-documentsId"><code>documentsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-data_stores_id"><code>data_stores_id</code></a>, <a href="#parameter-branches_id"><code>branches_id</code></a>, <a href="#parameter-documents_id"><code>documents_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a Document.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_data_stores_branches_documents_list"><CopyableCode code="projects_locations_collections_data_stores_branches_documents_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-branchesId"><code>branchesId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-data_stores_id"><code>data_stores_id</code></a>, <a href="#parameter-branches_id"><code>branches_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Gets a list of Documents.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_stores_branches_documents_get"><CopyableCode code="projects_locations_data_stores_branches_documents_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-branchesId"><code>branchesId</code></a>, <a href="#parameter-documentsId"><code>documentsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_stores_id"><code>data_stores_id</code></a>, <a href="#parameter-branches_id"><code>branches_id</code></a>, <a href="#parameter-documents_id"><code>documents_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a Document.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_stores_branches_documents_list"><CopyableCode code="projects_locations_data_stores_branches_documents_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-branchesId"><code>branchesId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_stores_id"><code>data_stores_id</code></a>, <a href="#parameter-branches_id"><code>branches_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Gets a list of Documents.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_data_stores_branches_documents_create"><CopyableCode code="projects_locations_collections_data_stores_branches_documents_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-branchesId"><code>branchesId</code></a></td>
-    <td><a href="#parameter-documentId"><code>documentId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-data_stores_id"><code>data_stores_id</code></a>, <a href="#parameter-branches_id"><code>branches_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-document_id"><code>document_id</code></a></td>
     <td>Creates a Document.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_stores_branches_documents_create"><CopyableCode code="projects_locations_data_stores_branches_documents_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-branchesId"><code>branchesId</code></a></td>
-    <td><a href="#parameter-documentId"><code>documentId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_stores_id"><code>data_stores_id</code></a>, <a href="#parameter-branches_id"><code>branches_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-document_id"><code>document_id</code></a></td>
     <td>Creates a Document.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_data_stores_branches_documents_patch"><CopyableCode code="projects_locations_collections_data_stores_branches_documents_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-branchesId"><code>branchesId</code></a>, <a href="#parameter-documentsId"><code>documentsId</code></a></td>
-    <td><a href="#parameter-allowMissing"><code>allowMissing</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-data_stores_id"><code>data_stores_id</code></a>, <a href="#parameter-branches_id"><code>branches_id</code></a>, <a href="#parameter-documents_id"><code>documents_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-allow_missing"><code>allow_missing</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a Document.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_stores_branches_documents_patch"><CopyableCode code="projects_locations_data_stores_branches_documents_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-branchesId"><code>branchesId</code></a>, <a href="#parameter-documentsId"><code>documentsId</code></a></td>
-    <td><a href="#parameter-allowMissing"><code>allowMissing</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_stores_id"><code>data_stores_id</code></a>, <a href="#parameter-branches_id"><code>branches_id</code></a>, <a href="#parameter-documents_id"><code>documents_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-allow_missing"><code>allow_missing</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a Document.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_data_stores_branches_documents_delete"><CopyableCode code="projects_locations_collections_data_stores_branches_documents_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-branchesId"><code>branchesId</code></a>, <a href="#parameter-documentsId"><code>documentsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-data_stores_id"><code>data_stores_id</code></a>, <a href="#parameter-branches_id"><code>branches_id</code></a>, <a href="#parameter-documents_id"><code>documents_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a Document.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_stores_branches_documents_delete"><CopyableCode code="projects_locations_data_stores_branches_documents_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-branchesId"><code>branchesId</code></a>, <a href="#parameter-documentsId"><code>documentsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_stores_id"><code>data_stores_id</code></a>, <a href="#parameter-branches_id"><code>branches_id</code></a>, <a href="#parameter-documents_id"><code>documents_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a Document.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_data_stores_branches_documents_import"><CopyableCode code="projects_locations_collections_data_stores_branches_documents_import" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-branchesId"><code>branchesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-branchesId"><code>branchesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Bulk import of multiple Documents. Request processing may be synchronous. Non-existing items are created. Note: It is possible for a subset of the Documents to be successfully updated.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_data_stores_branches_documents_purge"><CopyableCode code="projects_locations_collections_data_stores_branches_documents_purge" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-branchesId"><code>branchesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-branchesId"><code>branchesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Permanently deletes all selected Documents in a branch. This process is asynchronous. Depending on the number of Documents to be deleted, this operation can take hours to complete. Before the delete operation completes, some Documents might still be returned by DocumentService.GetDocument or DocumentService.ListDocuments. To get a list of the Documents to be deleted, set PurgeDocumentsRequest.force to false.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_stores_branches_documents_import"><CopyableCode code="projects_locations_data_stores_branches_documents_import" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-branchesId"><code>branchesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-branchesId"><code>branchesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Bulk import of multiple Documents. Request processing may be synchronous. Non-existing items are created. Note: It is possible for a subset of the Documents to be successfully updated.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_stores_branches_documents_purge"><CopyableCode code="projects_locations_data_stores_branches_documents_purge" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-branchesId"><code>branchesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-branchesId"><code>branchesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Permanently deletes all selected Documents in a branch. This process is asynchronous. Depending on the number of Documents to be deleted, this operation can take hours to complete. Before the delete operation completes, some Documents might still be returned by DocumentService.GetDocument or DocumentService.ListDocuments. To get a list of the Documents to be deleted, set PurgeDocumentsRequest.force to false.</td>
 </tr>
@@ -453,55 +453,75 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-branches_id">
+    <td><CopyableCode code="branches_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: branchesId)</td>
+</tr>
 <tr id="parameter-collectionsId">
     <td><CopyableCode code="collectionsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-collections_id">
+    <td><CopyableCode code="collections_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: collectionsId)</td>
 </tr>
 <tr id="parameter-dataStoresId">
     <td><CopyableCode code="dataStoresId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-documentsId">
-    <td><CopyableCode code="documentsId" /></td>
+<tr id="parameter-data_stores_id">
+    <td><CopyableCode code="data_stores_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: dataStoresId)</td>
+</tr>
+<tr id="parameter-documents_id">
+    <td><CopyableCode code="documents_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: documentsId)</td>
 </tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-allowMissing">
-    <td><CopyableCode code="allowMissing" /></td>
+<tr id="parameter-allow_missing">
+    <td><CopyableCode code="allow_missing" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: allowMissing)</td>
 </tr>
-<tr id="parameter-documentId">
-    <td><CopyableCode code="documentId" /></td>
+<tr id="parameter-document_id">
+    <td><CopyableCode code="document_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: documentId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -535,12 +555,12 @@ parentDocumentId,
 schemaId,
 structData
 FROM google.discoveryengine.documents
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND collectionsId = '{{ collectionsId }}' -- required
-AND dataStoresId = '{{ dataStoresId }}' -- required
-AND branchesId = '{{ branchesId }}' -- required
-AND documentsId = '{{ documentsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND collections_id = '{{ collections_id }}' -- required
+AND data_stores_id = '{{ data_stores_id }}' -- required
+AND branches_id = '{{ branches_id }}' -- required
+AND documents_id = '{{ documents_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -562,13 +582,13 @@ parentDocumentId,
 schemaId,
 structData
 FROM google.discoveryengine.documents
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND collectionsId = '{{ collectionsId }}' -- required
-AND dataStoresId = '{{ dataStoresId }}' -- required
-AND branchesId = '{{ branchesId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND collections_id = '{{ collections_id }}' -- required
+AND data_stores_id = '{{ data_stores_id }}' -- required
+AND branches_id = '{{ branches_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -590,11 +610,11 @@ parentDocumentId,
 schemaId,
 structData
 FROM google.discoveryengine.documents
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND dataStoresId = '{{ dataStoresId }}' -- required
-AND branchesId = '{{ branchesId }}' -- required
-AND documentsId = '{{ documentsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND data_stores_id = '{{ data_stores_id }}' -- required
+AND branches_id = '{{ branches_id }}' -- required
+AND documents_id = '{{ documents_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -616,12 +636,12 @@ parentDocumentId,
 schemaId,
 structData
 FROM google.discoveryengine.documents
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND dataStoresId = '{{ dataStoresId }}' -- required
-AND branchesId = '{{ branchesId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND data_stores_id = '{{ data_stores_id }}' -- required
+AND branches_id = '{{ branches_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -652,12 +672,12 @@ data__name,
 data__parentDocumentId,
 data__schemaId,
 data__structData,
+locations_id,
+collections_id,
+data_stores_id,
+branches_id,
 projectsId,
-locationsId,
-collectionsId,
-dataStoresId,
-branchesId,
-documentId
+document_id
 )
 SELECT 
 '{{ aclInfo }}',
@@ -668,12 +688,12 @@ SELECT
 '{{ parentDocumentId }}',
 '{{ schemaId }}',
 '{{ structData }}',
+'{{ locations_id }}',
+'{{ collections_id }}',
+'{{ data_stores_id }}',
+'{{ branches_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ collectionsId }}',
-'{{ dataStoresId }}',
-'{{ branchesId }}',
-'{{ documentId }}'
+'{{ document_id }}'
 RETURNING
 id,
 name,
@@ -703,11 +723,11 @@ data__name,
 data__parentDocumentId,
 data__schemaId,
 data__structData,
+locations_id,
+data_stores_id,
+branches_id,
 projectsId,
-locationsId,
-dataStoresId,
-branchesId,
-documentId
+document_id
 )
 SELECT 
 '{{ aclInfo }}',
@@ -718,11 +738,11 @@ SELECT
 '{{ parentDocumentId }}',
 '{{ schemaId }}',
 '{{ structData }}',
+'{{ locations_id }}',
+'{{ data_stores_id }}',
+'{{ branches_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ dataStoresId }}',
-'{{ branchesId }}',
-'{{ documentId }}'
+'{{ document_id }}'
 RETURNING
 id,
 name,
@@ -743,20 +763,20 @@ structData
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: documents
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the documents resource.
+    - name: collections_id
+      value: "{{ collections_id }}"
+      description: Required parameter for the documents resource.
+    - name: data_stores_id
+      value: "{{ data_stores_id }}"
+      description: Required parameter for the documents resource.
+    - name: branches_id
+      value: "{{ branches_id }}"
+      description: Required parameter for the documents resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the documents resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the documents resource.
-    - name: collectionsId
-      value: "{{ collectionsId }}"
-      description: Required parameter for the documents resource.
-    - name: dataStoresId
-      value: "{{ dataStoresId }}"
-      description: Required parameter for the documents resource.
-    - name: branchesId
-      value: "{{ branchesId }}"
       description: Required parameter for the documents resource.
     - name: aclInfo
       description: |
@@ -796,8 +816,8 @@ structData
       value: "{{ structData }}"
       description: |
         The structured JSON data for the document. It should conform to the registered Schema or an \`INVALID_ARGUMENT\` error is thrown.
-    - name: documentId
-      value: "{{ documentId }}"
+    - name: document_id
+      value: "{{ document_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -829,14 +849,14 @@ data__parentDocumentId = '{{ parentDocumentId }}',
 data__schemaId = '{{ schemaId }}',
 data__structData = '{{ structData }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND collectionsId = '{{ collectionsId }}' --required
-AND dataStoresId = '{{ dataStoresId }}' --required
-AND branchesId = '{{ branchesId }}' --required
-AND documentsId = '{{ documentsId }}' --required
-AND allowMissing = {{ allowMissing}}
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND collections_id = '{{ collections_id }}' --required
+AND data_stores_id = '{{ data_stores_id }}' --required
+AND branches_id = '{{ branches_id }}' --required
+AND documents_id = '{{ documents_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND allow_missing = {{ allow_missing}}
+AND update_mask = '{{ update_mask}}'
 RETURNING
 id,
 name,
@@ -867,13 +887,13 @@ data__parentDocumentId = '{{ parentDocumentId }}',
 data__schemaId = '{{ schemaId }}',
 data__structData = '{{ structData }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND dataStoresId = '{{ dataStoresId }}' --required
-AND branchesId = '{{ branchesId }}' --required
-AND documentsId = '{{ documentsId }}' --required
-AND allowMissing = {{ allowMissing}}
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND data_stores_id = '{{ data_stores_id }}' --required
+AND branches_id = '{{ branches_id }}' --required
+AND documents_id = '{{ documents_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND allow_missing = {{ allow_missing}}
+AND update_mask = '{{ update_mask}}'
 RETURNING
 id,
 name,
@@ -906,12 +926,12 @@ Deletes a Document.
 
 ```sql
 DELETE FROM google.discoveryengine.documents
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND collectionsId = '{{ collectionsId }}' --required
-AND dataStoresId = '{{ dataStoresId }}' --required
-AND branchesId = '{{ branchesId }}' --required
-AND documentsId = '{{ documentsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND collections_id = '{{ collections_id }}' --required
+AND data_stores_id = '{{ data_stores_id }}' --required
+AND branches_id = '{{ branches_id }}' --required
+AND documents_id = '{{ documents_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -921,11 +941,11 @@ Deletes a Document.
 
 ```sql
 DELETE FROM google.discoveryengine.documents
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND dataStoresId = '{{ dataStoresId }}' --required
-AND branchesId = '{{ branchesId }}' --required
-AND documentsId = '{{ documentsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND data_stores_id = '{{ data_stores_id }}' --required
+AND branches_id = '{{ branches_id }}' --required
+AND documents_id = '{{ documents_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -933,6 +953,8 @@ AND documentsId = '{{ documentsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_locations_collections_data_stores_branches_documents_import"
@@ -949,11 +971,11 @@ Bulk import of multiple Documents. Request processing may be synchronous. Non-ex
 
 ```sql
 EXEC google.discoveryengine.documents.projects_locations_collections_data_stores_branches_documents_import 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @collectionsId='{{ collectionsId }}' --required, 
 @dataStoresId='{{ dataStoresId }}' --required, 
-@branchesId='{{ branchesId }}' --required 
+@branchesId='{{ branchesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "alloyDbSource": "{{ alloyDbSource }}", 
@@ -981,11 +1003,11 @@ Permanently deletes all selected Documents in a branch. This process is asynchro
 
 ```sql
 EXEC google.discoveryengine.documents.projects_locations_collections_data_stores_branches_documents_purge 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @collectionsId='{{ collectionsId }}' --required, 
 @dataStoresId='{{ dataStoresId }}' --required, 
-@branchesId='{{ branchesId }}' --required 
+@branchesId='{{ branchesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "errorConfig": "{{ errorConfig }}", 
@@ -1003,10 +1025,10 @@ Bulk import of multiple Documents. Request processing may be synchronous. Non-ex
 
 ```sql
 EXEC google.discoveryengine.documents.projects_locations_data_stores_branches_documents_import 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @dataStoresId='{{ dataStoresId }}' --required, 
-@branchesId='{{ branchesId }}' --required 
+@branchesId='{{ branchesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "alloyDbSource": "{{ alloyDbSource }}", 
@@ -1034,10 +1056,10 @@ Permanently deletes all selected Documents in a branch. This process is asynchro
 
 ```sql
 EXEC google.discoveryengine.documents.projects_locations_data_stores_branches_documents_purge 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @dataStoresId='{{ dataStoresId }}' --required, 
-@branchesId='{{ branchesId }}' --required 
+@branchesId='{{ branchesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "errorConfig": "{{ errorConfig }}", 

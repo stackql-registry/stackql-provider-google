@@ -137,43 +137,43 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-responsePolicy"><code>responsePolicy</code></a>, <a href="#parameter-responsePolicyRule"><code>responsePolicyRule</code></a></td>
-    <td><a href="#parameter-clientOperationId"><code>clientOperationId</code></a></td>
+    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-response_policy"><code>response_policy</code></a>, <a href="#parameter-response_policy_rule"><code>response_policy_rule</code></a></td>
+    <td><a href="#parameter-client_operation_id"><code>client_operation_id</code></a></td>
     <td>Fetches the representation of an existing Response Policy Rule.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-responsePolicy"><code>responsePolicy</code></a></td>
-    <td><a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-response_policy"><code>response_policy</code></a></td>
+    <td><a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Enumerates all Response Policy Rules associated with a project.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-responsePolicy"><code>responsePolicy</code></a></td>
-    <td><a href="#parameter-clientOperationId"><code>clientOperationId</code></a></td>
+    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-response_policy"><code>response_policy</code></a></td>
+    <td><a href="#parameter-client_operation_id"><code>client_operation_id</code></a></td>
     <td>Creates a new Response Policy Rule.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-responsePolicy"><code>responsePolicy</code></a>, <a href="#parameter-responsePolicyRule"><code>responsePolicyRule</code></a></td>
-    <td><a href="#parameter-clientOperationId"><code>clientOperationId</code></a></td>
+    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-response_policy"><code>response_policy</code></a>, <a href="#parameter-response_policy_rule"><code>response_policy_rule</code></a></td>
+    <td><a href="#parameter-client_operation_id"><code>client_operation_id</code></a></td>
     <td>Applies a partial update to an existing Response Policy Rule.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-responsePolicy"><code>responsePolicy</code></a>, <a href="#parameter-responsePolicyRule"><code>responsePolicyRule</code></a></td>
-    <td><a href="#parameter-clientOperationId"><code>clientOperationId</code></a></td>
+    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-response_policy"><code>response_policy</code></a>, <a href="#parameter-response_policy_rule"><code>response_policy_rule</code></a></td>
+    <td><a href="#parameter-client_operation_id"><code>client_operation_id</code></a></td>
     <td>Updates an existing Response Policy Rule.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-responsePolicy"><code>responsePolicy</code></a>, <a href="#parameter-responsePolicyRule"><code>responsePolicyRule</code></a></td>
-    <td><a href="#parameter-clientOperationId"><code>clientOperationId</code></a></td>
+    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-response_policy"><code>response_policy</code></a>, <a href="#parameter-response_policy_rule"><code>response_policy_rule</code></a></td>
+    <td><a href="#parameter-client_operation_id"><code>client_operation_id</code></a></td>
     <td>Deletes a previously created Response Policy Rule.</td>
 </tr>
 </tbody>
@@ -197,30 +197,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-responsePolicy">
-    <td><CopyableCode code="responsePolicy" /></td>
+<tr id="parameter-response_policy">
+    <td><CopyableCode code="response_policy" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: responsePolicy)</td>
 </tr>
-<tr id="parameter-responsePolicyRule">
-    <td><CopyableCode code="responsePolicyRule" /></td>
+<tr id="parameter-response_policy_rule">
+    <td><CopyableCode code="response_policy_rule" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: responsePolicyRule)</td>
 </tr>
-<tr id="parameter-clientOperationId">
-    <td><CopyableCode code="clientOperationId" /></td>
+<tr id="parameter-client_operation_id">
+    <td><CopyableCode code="client_operation_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: clientOperationId)</td>
 </tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: maxResults)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -247,9 +247,9 @@ localData,
 ruleName
 FROM google.dns.response_policy_rules
 WHERE project = '{{ project }}' -- required
-AND responsePolicy = '{{ responsePolicy }}' -- required
-AND responsePolicyRule = '{{ responsePolicyRule }}' -- required
-AND clientOperationId = '{{ clientOperationId }}'
+AND response_policy = '{{ response_policy }}' -- required
+AND response_policy_rule = '{{ response_policy_rule }}' -- required
+AND client_operation_id = '{{ client_operation_id }}'
 ;
 ```
 </TabItem>
@@ -266,9 +266,9 @@ localData,
 ruleName
 FROM google.dns.response_policy_rules
 WHERE project = '{{ project }}' -- required
-AND responsePolicy = '{{ responsePolicy }}' -- required
-AND maxResults = '{{ maxResults }}'
-AND pageToken = '{{ pageToken }}'
+AND response_policy = '{{ response_policy }}' -- required
+AND max_results = '{{ max_results }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -296,8 +296,8 @@ data__kind,
 data__localData,
 data__ruleName,
 project,
-responsePolicy,
-clientOperationId
+response_policy,
+client_operation_id
 )
 SELECT 
 '{{ behavior }}',
@@ -306,8 +306,8 @@ SELECT
 '{{ localData }}',
 '{{ ruleName }}',
 '{{ project }}',
-'{{ responsePolicy }}',
-'{{ clientOperationId }}'
+'{{ response_policy }}',
+'{{ client_operation_id }}'
 RETURNING
 behavior,
 dnsName,
@@ -325,8 +325,8 @@ ruleName
     - name: project
       value: "{{ project }}"
       description: Required parameter for the response_policy_rules resource.
-    - name: responsePolicy
-      value: "{{ responsePolicy }}"
+    - name: response_policy
+      value: "{{ response_policy }}"
       description: Required parameter for the response_policy_rules resource.
     - name: behavior
       value: "{{ behavior }}"
@@ -389,8 +389,8 @@ ruleName
       value: "{{ ruleName }}"
       description: |
         An identifier for this rule. Must be unique with the ResponsePolicy.
-    - name: clientOperationId
-      value: "{{ clientOperationId }}"
+    - name: client_operation_id
+      value: "{{ client_operation_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -419,9 +419,9 @@ data__localData = '{{ localData }}',
 data__ruleName = '{{ ruleName }}'
 WHERE 
 project = '{{ project }}' --required
-AND responsePolicy = '{{ responsePolicy }}' --required
-AND responsePolicyRule = '{{ responsePolicyRule }}' --required
-AND clientOperationId = '{{ clientOperationId}}'
+AND response_policy = '{{ response_policy }}' --required
+AND response_policy_rule = '{{ response_policy_rule }}' --required
+AND client_operation_id = '{{ client_operation_id}}'
 RETURNING
 responsePolicyRule;
 ```
@@ -451,9 +451,9 @@ data__localData = '{{ localData }}',
 data__ruleName = '{{ ruleName }}'
 WHERE 
 project = '{{ project }}' --required
-AND responsePolicy = '{{ responsePolicy }}' --required
-AND responsePolicyRule = '{{ responsePolicyRule }}' --required
-AND clientOperationId = '{{ clientOperationId}}'
+AND response_policy = '{{ response_policy }}' --required
+AND response_policy_rule = '{{ response_policy_rule }}' --required
+AND client_operation_id = '{{ client_operation_id}}'
 RETURNING
 responsePolicyRule;
 ```
@@ -476,9 +476,9 @@ Deletes a previously created Response Policy Rule.
 ```sql
 DELETE FROM google.dns.response_policy_rules
 WHERE project = '{{ project }}' --required
-AND responsePolicy = '{{ responsePolicy }}' --required
-AND responsePolicyRule = '{{ responsePolicyRule }}' --required
-AND clientOperationId = '{{ clientOperationId }}'
+AND response_policy = '{{ response_policy }}' --required
+AND response_policy_rule = '{{ response_policy_rule }}' --required
+AND client_operation_id = '{{ client_operation_id }}'
 ;
 ```
 </TabItem>

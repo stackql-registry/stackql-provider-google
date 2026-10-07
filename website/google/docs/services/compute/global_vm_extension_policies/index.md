@@ -207,7 +207,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-globalVmExtensionPolicy"><code>globalVmExtensionPolicy</code></a></td>
+    <td><a href="#parameter-global_vm_extension_policy"><code>global_vm_extension_policy</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td></td>
     <td>Gets details of a global VM extension policy.</td>
 </tr>
@@ -215,35 +215,35 @@ The following methods are available for this resource:
     <td><a href="#aggregated_list"><CopyableCode code="aggregated_list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-project"><code>project</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-includeAllScopes"><code>includeAllScopes</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a>, <a href="#parameter-serviceProjectNumber"><code>serviceProjectNumber</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-include_all_scopes"><code>include_all_scopes</code></a>, <a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a>, <a href="#parameter-service_project_number"><code>service_project_number</code></a></td>
     <td>Retrieves the list of all VM Extension Policy resources<br />available to the specified project.<br /><br />To prevent failure, it's recommended that you set the<br />`returnPartialSuccess` parameter to `true`.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-project"><code>project</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a></td>
     <td>Lists global VM extension policies.</td>
 </tr>
 <tr>
     <td><a href="#insert"><CopyableCode code="insert" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-project"><code>project</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Creates a new project level GlobalVmExtensionPolicy.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-globalVmExtensionPolicy"><code>globalVmExtensionPolicy</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-global_vm_extension_policy"><code>global_vm_extension_policy</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Updates a global VM extension policy.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-globalVmExtensionPolicy"><code>globalVmExtensionPolicy</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-global_vm_extension_policy"><code>global_vm_extension_policy</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Purge scoped resources (zonal policies) from a global VM extension<br />policy, and then delete the global VM extension policy. Purge of the scoped<br />resources is a pre-condition of the global VM extension policy deletion.<br />The deletion of the global VM extension policy happens after the purge<br />rollout is done, so it's not a part of the LRO. It's an automatic process<br />that triggers in the backend.</td>
 </tr>
 </tbody>
@@ -262,55 +262,55 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-globalVmExtensionPolicy">
-    <td><CopyableCode code="globalVmExtensionPolicy" /></td>
+<tr id="parameter-global_vm_extension_policy">
+    <td><CopyableCode code="global_vm_extension_policy" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: globalVmExtensionPolicy)</td>
 </tr>
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-includeAllScopes">
-    <td><CopyableCode code="includeAllScopes" /></td>
+<tr id="parameter-include_all_scopes">
+    <td><CopyableCode code="include_all_scopes" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: includeAllScopes)</td>
 </tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
     <td><code>integer (uint32)</code></td>
-    <td></td>
+    <td> (wire: maxResults)</td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-returnPartialSuccess">
-    <td><CopyableCode code="returnPartialSuccess" /></td>
+<tr id="parameter-return_partial_success">
+    <td><CopyableCode code="return_partial_success" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: returnPartialSuccess)</td>
 </tr>
-<tr id="parameter-serviceProjectNumber">
-    <td><CopyableCode code="serviceProjectNumber" /></td>
+<tr id="parameter-service_project_number">
+    <td><CopyableCode code="service_project_number" /></td>
     <td><code>string (int64)</code></td>
-    <td></td>
+    <td> (wire: serviceProjectNumber)</td>
 </tr>
 </tbody>
 </table>
@@ -345,8 +345,8 @@ selfLink,
 selfLinkWithId,
 updateTimestamp
 FROM google.compute.global_vm_extension_policies
-WHERE project = '{{ project }}' -- required
-AND globalVmExtensionPolicy = '{{ globalVmExtensionPolicy }}' -- required
+WHERE global_vm_extension_policy = '{{ global_vm_extension_policy }}' -- required
+AND project = '{{ project }}' -- required
 ;
 ```
 </TabItem>
@@ -360,12 +360,12 @@ SELECT
 FROM google.compute.global_vm_extension_policies
 WHERE project = '{{ project }}' -- required
 AND filter = '{{ filter }}'
-AND includeAllScopes = '{{ includeAllScopes }}'
-AND maxResults = '{{ maxResults }}'
-AND orderBy = '{{ orderBy }}'
-AND pageToken = '{{ pageToken }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
-AND serviceProjectNumber = '{{ serviceProjectNumber }}'
+AND include_all_scopes = '{{ include_all_scopes }}'
+AND max_results = '{{ max_results }}'
+AND order_by = '{{ order_by }}'
+AND page_token = '{{ page_token }}'
+AND return_partial_success = '{{ return_partial_success }}'
+AND service_project_number = '{{ service_project_number }}'
 ;
 ```
 </TabItem>
@@ -386,10 +386,10 @@ warning
 FROM google.compute.global_vm_extension_policies
 WHERE project = '{{ project }}' -- required
 AND filter = '{{ filter }}'
-AND maxResults = '{{ maxResults }}'
-AND orderBy = '{{ orderBy }}'
-AND pageToken = '{{ pageToken }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
+AND max_results = '{{ max_results }}'
+AND order_by = '{{ order_by }}'
+AND page_token = '{{ page_token }}'
+AND return_partial_success = '{{ return_partial_success }}'
 ;
 ```
 </TabItem>
@@ -418,7 +418,7 @@ data__name,
 data__priority,
 data__rolloutOperation,
 project,
-requestId
+request_id
 )
 SELECT 
 '{{ description }}',
@@ -428,7 +428,7 @@ SELECT
 {{ priority }},
 '{{ rolloutOperation }}',
 '{{ project }}',
-'{{ requestId }}'
+'{{ request_id }}'
 RETURNING
 id,
 name,
@@ -437,6 +437,7 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -522,8 +523,8 @@ zone
             rollout: "{{ rollout }}"
             rolloutPlan: "{{ rolloutPlan }}"
             state: "{{ state }}"
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -552,9 +553,9 @@ data__name = '{{ name }}',
 data__priority = {{ priority }},
 data__rolloutOperation = '{{ rolloutOperation }}'
 WHERE 
-project = '{{ project }}' --required
-AND globalVmExtensionPolicy = '{{ globalVmExtensionPolicy }}' --required
-AND requestId = '{{ requestId}}'
+global_vm_extension_policy = '{{ global_vm_extension_policy }}' --required
+AND project = '{{ project }}' --required
+AND request_id = '{{ request_id}}'
 RETURNING
 id,
 name,
@@ -563,6 +564,7 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -602,9 +604,9 @@ Purge scoped resources (zonal policies) from a global VM extension<br />policy, 
 
 ```sql
 DELETE FROM google.compute.global_vm_extension_policies
-WHERE project = '{{ project }}' --required
-AND globalVmExtensionPolicy = '{{ globalVmExtensionPolicy }}' --required
-AND requestId = '{{ requestId }}'
+WHERE global_vm_extension_policy = '{{ global_vm_extension_policy }}' --required
+AND project = '{{ project }}' --required
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>

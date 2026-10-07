@@ -307,84 +307,84 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-endpointsId"><code>endpointsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-endpoints_id"><code>endpoints_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets an Endpoint.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-gdcZone"><code>gdcZone</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-readMask"><code>readMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-gdc_zone"><code>gdc_zone</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-read_mask"><code>read_mask</code></a></td>
     <td>Lists Endpoints in a Location.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-endpointId"><code>endpointId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-endpoint_id"><code>endpoint_id</code></a></td>
     <td>Creates an Endpoint.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-endpointsId"><code>endpointsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-endpoints_id"><code>endpoints_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates an Endpoint.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-endpointsId"><code>endpointsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-endpoints_id"><code>endpoints_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Updates an Endpoint with a long running operation.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-endpointsId"><code>endpointsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-endpoints_id"><code>endpoints_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes an Endpoint.</td>
 </tr>
 <tr>
     <td><a href="#compute_tokens"><CopyableCode code="compute_tokens" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-endpointsId"><code>endpointsId</code></a></td>
+    <td><a href="#parameter-endpointsId"><code>endpointsId</code></a></td>
     <td></td>
     <td>Return a list of tokens based on the input text.</td>
 </tr>
 <tr>
     <td><a href="#count_tokens"><CopyableCode code="count_tokens" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-endpointsId"><code>endpointsId</code></a></td>
+    <td><a href="#parameter-endpointsId"><code>endpointsId</code></a></td>
     <td></td>
     <td>Perform a token counting.</td>
 </tr>
 <tr>
     <td><a href="#deploy_model"><CopyableCode code="deploy_model" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-endpointsId"><code>endpointsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-endpointsId"><code>endpointsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deploys a Model into this Endpoint, creating a DeployedModel within it.</td>
 </tr>
 <tr>
     <td><a href="#direct_predict"><CopyableCode code="direct_predict" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-endpointsId"><code>endpointsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-endpointsId"><code>endpointsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Perform an unary online prediction request to a gRPC model server for Vertex first-party products and frameworks.</td>
 </tr>
 <tr>
     <td><a href="#direct_raw_predict"><CopyableCode code="direct_raw_predict" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-endpointsId"><code>endpointsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-endpointsId"><code>endpointsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Perform an unary online prediction request to a gRPC model server for custom containers.</td>
 </tr>
 <tr>
     <td><a href="#explain"><CopyableCode code="explain" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-endpointsId"><code>endpointsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-endpointsId"><code>endpointsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Perform an online explanation. If deployed_model_id is specified, the corresponding DeployModel must have explanation_spec populated. If deployed_model_id is not specified, all DeployedModels must have explanation_spec populated.</td>
 </tr>
@@ -398,63 +398,63 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#generate_content"><CopyableCode code="generate_content" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-endpointsId"><code>endpointsId</code></a></td>
+    <td><a href="#parameter-endpointsId"><code>endpointsId</code></a></td>
     <td></td>
     <td>Generate content with multimodal inputs.</td>
 </tr>
 <tr>
     <td><a href="#mutate_deployed_model"><CopyableCode code="mutate_deployed_model" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-endpointsId"><code>endpointsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-endpointsId"><code>endpointsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Updates an existing deployed model. Updatable fields include `min_replica_count`, `max_replica_count`, `required_replica_count`, `autoscaling_metric_specs`, `disable_container_logging` (v1 only), and `enable_container_logging` (v1beta1 only).</td>
 </tr>
 <tr>
     <td><a href="#predict"><CopyableCode code="predict" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-endpointsId"><code>endpointsId</code></a></td>
+    <td><a href="#parameter-endpointsId"><code>endpointsId</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#predict_long_running"><CopyableCode code="predict_long_running" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-endpointsId"><code>endpointsId</code></a></td>
+    <td><a href="#parameter-endpointsId"><code>endpointsId</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#raw_predict"><CopyableCode code="raw_predict" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-endpointsId"><code>endpointsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-endpointsId"><code>endpointsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Perform an online prediction with an arbitrary HTTP payload. The response includes the following HTTP headers: * `X-Vertex-AI-Endpoint-Id`: ID of the Endpoint that served this prediction. * `X-Vertex-AI-Deployed-Model-Id`: ID of the Endpoint's DeployedModel that served this prediction.</td>
 </tr>
 <tr>
     <td><a href="#server_streaming_predict"><CopyableCode code="server_streaming_predict" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-endpointsId"><code>endpointsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-endpointsId"><code>endpointsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Perform a server-side streaming online prediction request for Vertex LLM streaming.</td>
 </tr>
 <tr>
     <td><a href="#stream_generate_content"><CopyableCode code="stream_generate_content" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-endpointsId"><code>endpointsId</code></a></td>
+    <td><a href="#parameter-endpointsId"><code>endpointsId</code></a></td>
     <td></td>
     <td>Generate content with multimodal inputs with streaming support.</td>
 </tr>
 <tr>
     <td><a href="#stream_raw_predict"><CopyableCode code="stream_raw_predict" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-endpointsId"><code>endpointsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-endpointsId"><code>endpointsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Perform a streaming online prediction with an arbitrary HTTP payload.</td>
 </tr>
 <tr>
     <td><a href="#undeploy_model"><CopyableCode code="undeploy_model" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-endpointsId"><code>endpointsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-endpointsId"><code>endpointsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Undeploys a Model from an Endpoint, removing a DeployedModel from it, and freeing all resources it's using.</td>
 </tr>
@@ -479,55 +479,65 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-endpoints_id">
+    <td><CopyableCode code="endpoints_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: endpointsId)</td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-endpointId">
-    <td><CopyableCode code="endpointId" /></td>
+<tr id="parameter-endpoint_id">
+    <td><CopyableCode code="endpoint_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: endpointId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-gdcZone">
-    <td><CopyableCode code="gdcZone" /></td>
+<tr id="parameter-gdc_zone">
+    <td><CopyableCode code="gdc_zone" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: gdcZone)</td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-readMask">
-    <td><CopyableCode code="readMask" /></td>
+<tr id="parameter-read_mask">
+    <td><CopyableCode code="read_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: readMask)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -570,9 +580,9 @@ satisfiesPzs,
 trafficSplit,
 updateTime
 FROM google.aiplatform.endpoints
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND endpointsId = '{{ endpointsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND endpoints_id = '{{ endpoints_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -605,14 +615,14 @@ satisfiesPzs,
 trafficSplit,
 updateTime
 FROM google.aiplatform.endpoints
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND gdcZone = '{{ gdcZone }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND readMask = '{{ readMask }}'
+AND gdc_zone = '{{ gdc_zone }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND read_mask = '{{ read_mask }}'
 ;
 ```
 </TabItem>
@@ -649,9 +659,9 @@ data__network,
 data__predictRequestResponseLoggingConfig,
 data__privateServiceConnectConfig,
 data__trafficSplit,
+locations_id,
 projectsId,
-locationsId,
-endpointId
+endpoint_id
 )
 SELECT 
 '{{ clientConnectionConfig }}',
@@ -669,9 +679,9 @@ SELECT
 '{{ predictRequestResponseLoggingConfig }}',
 '{{ privateServiceConnectConfig }}',
 '{{ trafficSplit }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ endpointId }}'
+'{{ endpoint_id }}'
 RETURNING
 name,
 done,
@@ -686,11 +696,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: endpoints
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the endpoints resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the endpoints resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the endpoints resource.
     - name: clientConnectionConfig
       description: |
@@ -772,8 +782,8 @@ response
       value: "{{ trafficSplit }}"
       description: |
         A map from a DeployedModel's ID to the percentage of this Endpoint's traffic that should be forwarded to that DeployedModel. If a DeployedModel's ID is not listed in this map, then it receives no traffic. The traffic percentage values must add up to 100, or map must be empty if the Endpoint is to not accept any traffic at a moment.
-    - name: endpointId
-      value: "{{ endpointId }}"
+    - name: endpoint_id
+      value: "{{ endpoint_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -812,10 +822,10 @@ data__predictRequestResponseLoggingConfig = '{{ predictRequestResponseLoggingCon
 data__privateServiceConnectConfig = '{{ privateServiceConnectConfig }}',
 data__trafficSplit = '{{ trafficSplit }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND endpointsId = '{{ endpointsId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND endpoints_id = '{{ endpoints_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 clientConnectionConfig,
@@ -850,9 +860,9 @@ UPDATE google.aiplatform.endpoints
 SET 
 data__endpoint = '{{ endpoint }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND endpointsId = '{{ endpointsId }}' --required
+locations_id = '{{ locations_id }}' --required
+AND endpoints_id = '{{ endpoints_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 RETURNING
 name,
 done,
@@ -878,9 +888,9 @@ Deletes an Endpoint.
 
 ```sql
 DELETE FROM google.aiplatform.endpoints
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND endpointsId = '{{ endpointsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND endpoints_id = '{{ endpoints_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -888,6 +898,8 @@ AND endpointsId = '{{ endpointsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="compute_tokens"
@@ -916,8 +928,6 @@ Return a list of tokens based on the input text.
 
 ```sql
 EXEC google.aiplatform.endpoints.compute_tokens 
-@projectsId='{{ projectsId }}' --required, 
-@locationsId='{{ locationsId }}' --required, 
 @endpointsId='{{ endpointsId }}' --required 
 @@json=
 '{
@@ -934,8 +944,6 @@ Perform a token counting.
 
 ```sql
 EXEC google.aiplatform.endpoints.count_tokens 
-@projectsId='{{ projectsId }}' --required, 
-@locationsId='{{ locationsId }}' --required, 
 @endpointsId='{{ endpointsId }}' --required 
 @@json=
 '{
@@ -955,9 +963,9 @@ Deploys a Model into this Endpoint, creating a DeployedModel within it.
 
 ```sql
 EXEC google.aiplatform.endpoints.deploy_model 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@endpointsId='{{ endpointsId }}' --required 
+@endpointsId='{{ endpointsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "deployedModel": "{{ deployedModel }}", 
@@ -972,9 +980,9 @@ Perform an unary online prediction request to a gRPC model server for Vertex fir
 
 ```sql
 EXEC google.aiplatform.endpoints.direct_predict 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@endpointsId='{{ endpointsId }}' --required 
+@endpointsId='{{ endpointsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "inputs": "{{ inputs }}", 
@@ -989,9 +997,9 @@ Perform an unary online prediction request to a gRPC model server for custom con
 
 ```sql
 EXEC google.aiplatform.endpoints.direct_raw_predict 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@endpointsId='{{ endpointsId }}' --required 
+@endpointsId='{{ endpointsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "input": "{{ input }}", 
@@ -1006,9 +1014,9 @@ Perform an online explanation. If deployed_model_id is specified, the correspond
 
 ```sql
 EXEC google.aiplatform.endpoints.explain 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@endpointsId='{{ endpointsId }}' --required 
+@endpointsId='{{ endpointsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "deployedModelId": "{{ deployedModelId }}", 
@@ -1039,8 +1047,6 @@ Generate content with multimodal inputs.
 
 ```sql
 EXEC google.aiplatform.endpoints.generate_content 
-@projectsId='{{ projectsId }}' --required, 
-@locationsId='{{ locationsId }}' --required, 
 @endpointsId='{{ endpointsId }}' --required 
 @@json=
 '{
@@ -1063,9 +1069,9 @@ Updates an existing deployed model. Updatable fields include `min_replica_count`
 
 ```sql
 EXEC google.aiplatform.endpoints.mutate_deployed_model 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@endpointsId='{{ endpointsId }}' --required 
+@endpointsId='{{ endpointsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "deployedModel": "{{ deployedModel }}", 
@@ -1080,8 +1086,6 @@ Successful response
 
 ```sql
 EXEC google.aiplatform.endpoints.predict 
-@projectsId='{{ projectsId }}' --required, 
-@locationsId='{{ locationsId }}' --required, 
 @endpointsId='{{ endpointsId }}' --required 
 @@json=
 '{
@@ -1098,8 +1102,6 @@ Successful response
 
 ```sql
 EXEC google.aiplatform.endpoints.predict_long_running 
-@projectsId='{{ projectsId }}' --required, 
-@locationsId='{{ locationsId }}' --required, 
 @endpointsId='{{ endpointsId }}' --required 
 @@json=
 '{
@@ -1116,9 +1118,9 @@ Perform an online prediction with an arbitrary HTTP payload. The response includ
 
 ```sql
 EXEC google.aiplatform.endpoints.raw_predict 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@endpointsId='{{ endpointsId }}' --required 
+@endpointsId='{{ endpointsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "httpBody": "{{ httpBody }}"
@@ -1132,9 +1134,9 @@ Perform a server-side streaming online prediction request for Vertex LLM streami
 
 ```sql
 EXEC google.aiplatform.endpoints.server_streaming_predict 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@endpointsId='{{ endpointsId }}' --required 
+@endpointsId='{{ endpointsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "inputs": "{{ inputs }}", 
@@ -1149,8 +1151,6 @@ Generate content with multimodal inputs with streaming support.
 
 ```sql
 EXEC google.aiplatform.endpoints.stream_generate_content 
-@projectsId='{{ projectsId }}' --required, 
-@locationsId='{{ locationsId }}' --required, 
 @endpointsId='{{ endpointsId }}' --required 
 @@json=
 '{
@@ -1173,9 +1173,9 @@ Perform a streaming online prediction with an arbitrary HTTP payload.
 
 ```sql
 EXEC google.aiplatform.endpoints.stream_raw_predict 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@endpointsId='{{ endpointsId }}' --required 
+@endpointsId='{{ endpointsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "httpBody": "{{ httpBody }}"
@@ -1189,9 +1189,9 @@ Undeploys a Model from an Endpoint, removing a DeployedModel from it, and freein
 
 ```sql
 EXEC google.aiplatform.endpoints.undeploy_model 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@endpointsId='{{ endpointsId }}' --required 
+@endpointsId='{{ endpointsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "deployedModelId": "{{ deployedModelId }}", 

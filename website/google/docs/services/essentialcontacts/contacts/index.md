@@ -327,105 +327,105 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#folders_contacts_get"><CopyableCode code="folders_contacts_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-contactsId"><code>contactsId</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-contacts_id"><code>contacts_id</code></a></td>
     <td></td>
     <td>Gets a single contact.</td>
 </tr>
 <tr>
     <td><a href="#organizations_contacts_get"><CopyableCode code="organizations_contacts_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-contactsId"><code>contactsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-contacts_id"><code>contacts_id</code></a></td>
     <td></td>
     <td>Gets a single contact.</td>
 </tr>
 <tr>
     <td><a href="#projects_contacts_get"><CopyableCode code="projects_contacts_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-contactsId"><code>contactsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-contacts_id"><code>contacts_id</code></a></td>
     <td></td>
     <td>Gets a single contact.</td>
 </tr>
 <tr>
     <td><a href="#folders_contacts_list"><CopyableCode code="folders_contacts_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists the contacts that have been set on a resource.</td>
 </tr>
 <tr>
     <td><a href="#organizations_contacts_list"><CopyableCode code="organizations_contacts_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists the contacts that have been set on a resource.</td>
 </tr>
 <tr>
     <td><a href="#projects_contacts_list"><CopyableCode code="projects_contacts_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists the contacts that have been set on a resource.</td>
 </tr>
 <tr>
     <td><a href="#folders_contacts_create"><CopyableCode code="folders_contacts_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a></td>
     <td></td>
     <td>Adds a new contact for a resource.</td>
 </tr>
 <tr>
     <td><a href="#organizations_contacts_create"><CopyableCode code="organizations_contacts_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
     <td></td>
     <td>Adds a new contact for a resource.</td>
 </tr>
 <tr>
     <td><a href="#projects_contacts_create"><CopyableCode code="projects_contacts_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a></td>
     <td></td>
     <td>Adds a new contact for a resource.</td>
 </tr>
 <tr>
     <td><a href="#folders_contacts_patch"><CopyableCode code="folders_contacts_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-contactsId"><code>contactsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-contacts_id"><code>contacts_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a contact. Note: A contact's email address cannot be changed.</td>
 </tr>
 <tr>
     <td><a href="#organizations_contacts_patch"><CopyableCode code="organizations_contacts_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-contactsId"><code>contactsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-contacts_id"><code>contacts_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a contact. Note: A contact's email address cannot be changed.</td>
 </tr>
 <tr>
     <td><a href="#projects_contacts_patch"><CopyableCode code="projects_contacts_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-contactsId"><code>contactsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-contacts_id"><code>contacts_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a contact. Note: A contact's email address cannot be changed.</td>
 </tr>
 <tr>
     <td><a href="#folders_contacts_delete"><CopyableCode code="folders_contacts_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-contactsId"><code>contactsId</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-contacts_id"><code>contacts_id</code></a></td>
     <td></td>
     <td>Deletes a contact.</td>
 </tr>
 <tr>
     <td><a href="#organizations_contacts_delete"><CopyableCode code="organizations_contacts_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-contactsId"><code>contactsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-contacts_id"><code>contacts_id</code></a></td>
     <td></td>
     <td>Deletes a contact.</td>
 </tr>
 <tr>
     <td><a href="#projects_contacts_delete"><CopyableCode code="projects_contacts_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-contactsId"><code>contactsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-contacts_id"><code>contacts_id</code></a></td>
     <td></td>
     <td>Deletes a contact.</td>
 </tr>
@@ -487,25 +487,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-contactsId">
-    <td><CopyableCode code="contactsId" /></td>
+<tr id="parameter-contacts_id">
+    <td><CopyableCode code="contacts_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: contactsId)</td>
 </tr>
 <tr id="parameter-foldersId">
     <td><CopyableCode code="foldersId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-folders_id">
+    <td><CopyableCode code="folders_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: foldersId)</td>
+</tr>
 <tr id="parameter-organizationsId">
     <td><CopyableCode code="organizationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: organizationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: projectsId)</td>
 </tr>
 <tr id="parameter-notificationCategories">
     <td><CopyableCode code="notificationCategories" /></td>
@@ -522,10 +537,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
+    <td><code>integer (int32)</code></td>
+    <td> (wire: pageSize)</td>
+</tr>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
+    <td><code>string</code></td>
+    <td> (wire: pageToken)</td>
+</tr>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -556,8 +581,8 @@ notificationCategorySubscriptions,
 validateTime,
 validationState
 FROM google.essentialcontacts.contacts
-WHERE foldersId = '{{ foldersId }}' -- required
-AND contactsId = '{{ contactsId }}' -- required
+WHERE folders_id = '{{ folders_id }}' -- required
+AND contacts_id = '{{ contacts_id }}' -- required
 ;
 ```
 </TabItem>
@@ -574,8 +599,8 @@ notificationCategorySubscriptions,
 validateTime,
 validationState
 FROM google.essentialcontacts.contacts
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND contactsId = '{{ contactsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND contacts_id = '{{ contacts_id }}' -- required
 ;
 ```
 </TabItem>
@@ -592,8 +617,8 @@ notificationCategorySubscriptions,
 validateTime,
 validationState
 FROM google.essentialcontacts.contacts
-WHERE projectsId = '{{ projectsId }}' -- required
-AND contactsId = '{{ contactsId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND contacts_id = '{{ contacts_id }}' -- required
 ;
 ```
 </TabItem>
@@ -610,9 +635,9 @@ notificationCategorySubscriptions,
 validateTime,
 validationState
 FROM google.essentialcontacts.contacts
-WHERE foldersId = '{{ foldersId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE folders_id = '{{ folders_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -629,9 +654,9 @@ notificationCategorySubscriptions,
 validateTime,
 validationState
 FROM google.essentialcontacts.contacts
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -648,9 +673,9 @@ notificationCategorySubscriptions,
 validateTime,
 validationState
 FROM google.essentialcontacts.contacts
-WHERE projectsId = '{{ projectsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE projects_id = '{{ projects_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -677,13 +702,13 @@ INSERT INTO google.essentialcontacts.contacts (
 data__email,
 data__languageTag,
 data__notificationCategorySubscriptions,
-foldersId
+folders_id
 )
 SELECT 
 '{{ email }}',
 '{{ languageTag }}',
 '{{ notificationCategorySubscriptions }}',
-'{{ foldersId }}'
+'{{ folders_id }}'
 RETURNING
 name,
 email,
@@ -703,13 +728,13 @@ INSERT INTO google.essentialcontacts.contacts (
 data__email,
 data__languageTag,
 data__notificationCategorySubscriptions,
-organizationsId
+organizations_id
 )
 SELECT 
 '{{ email }}',
 '{{ languageTag }}',
 '{{ notificationCategorySubscriptions }}',
-'{{ organizationsId }}'
+'{{ organizations_id }}'
 RETURNING
 name,
 email,
@@ -729,13 +754,13 @@ INSERT INTO google.essentialcontacts.contacts (
 data__email,
 data__languageTag,
 data__notificationCategorySubscriptions,
-projectsId
+projects_id
 )
 SELECT 
 '{{ email }}',
 '{{ languageTag }}',
 '{{ notificationCategorySubscriptions }}',
-'{{ projectsId }}'
+'{{ projects_id }}'
 RETURNING
 name,
 email,
@@ -751,14 +776,14 @@ validationState
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: contacts
   props:
-    - name: foldersId
-      value: "{{ foldersId }}"
+    - name: folders_id
+      value: "{{ folders_id }}"
       description: Required parameter for the contacts resource.
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the contacts resource.
-    - name: projectsId
-      value: "{{ projectsId }}"
+    - name: projects_id
+      value: "{{ projects_id }}"
       description: Required parameter for the contacts resource.
     - name: email
       value: "{{ email }}"
@@ -800,9 +825,9 @@ data__email = '{{ email }}',
 data__languageTag = '{{ languageTag }}',
 data__notificationCategorySubscriptions = '{{ notificationCategorySubscriptions }}'
 WHERE 
-foldersId = '{{ foldersId }}' --required
-AND contactsId = '{{ contactsId }}' --required
-AND updateMask = '{{ updateMask}}'
+folders_id = '{{ folders_id }}' --required
+AND contacts_id = '{{ contacts_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 email,
@@ -823,9 +848,9 @@ data__email = '{{ email }}',
 data__languageTag = '{{ languageTag }}',
 data__notificationCategorySubscriptions = '{{ notificationCategorySubscriptions }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND contactsId = '{{ contactsId }}' --required
-AND updateMask = '{{ updateMask}}'
+organizations_id = '{{ organizations_id }}' --required
+AND contacts_id = '{{ contacts_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 email,
@@ -846,9 +871,9 @@ data__email = '{{ email }}',
 data__languageTag = '{{ languageTag }}',
 data__notificationCategorySubscriptions = '{{ notificationCategorySubscriptions }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND contactsId = '{{ contactsId }}' --required
-AND updateMask = '{{ updateMask}}'
+projects_id = '{{ projects_id }}' --required
+AND contacts_id = '{{ contacts_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 email,
@@ -877,8 +902,8 @@ Deletes a contact.
 
 ```sql
 DELETE FROM google.essentialcontacts.contacts
-WHERE foldersId = '{{ foldersId }}' --required
-AND contactsId = '{{ contactsId }}' --required
+WHERE folders_id = '{{ folders_id }}' --required
+AND contacts_id = '{{ contacts_id }}' --required
 ;
 ```
 </TabItem>
@@ -888,8 +913,8 @@ Deletes a contact.
 
 ```sql
 DELETE FROM google.essentialcontacts.contacts
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND contactsId = '{{ contactsId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND contacts_id = '{{ contacts_id }}' --required
 ;
 ```
 </TabItem>
@@ -899,8 +924,8 @@ Deletes a contact.
 
 ```sql
 DELETE FROM google.essentialcontacts.contacts
-WHERE projectsId = '{{ projectsId }}' --required
-AND contactsId = '{{ contactsId }}' --required
+WHERE projects_id = '{{ projects_id }}' --required
+AND contacts_id = '{{ contacts_id }}' --required
 ;
 ```
 </TabItem>
@@ -908,6 +933,8 @@ AND contactsId = '{{ contactsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="folders_contacts_compute"

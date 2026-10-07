@@ -112,35 +112,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-apiHubInstancesId"><code>apiHubInstancesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-api_hub_instances_id"><code>api_hub_instances_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets details of a single API Hub instance.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-apiHubInstanceId"><code>apiHubInstanceId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-api_hub_instance_id"><code>api_hub_instance_id</code></a></td>
     <td>Provisions instance resources for the API Hub.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-apiHubInstancesId"><code>apiHubInstancesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-api_hub_instances_id"><code>api_hub_instances_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Update an Api Hub instance. The following fields in the ApiHubInstance can be updated: * disable_search * vertex_location * agent_registry_sync_config The update_mask should be used to specify the fields being updated.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-apiHubInstancesId"><code>apiHubInstancesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-api_hub_instances_id"><code>api_hub_instances_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes the API hub instance. Deleting the API hub instance will also result in the removal of all associated runtime project attachments and the host project registration.</td>
 </tr>
 <tr>
     <td><a href="#lookup"><CopyableCode code="lookup" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Looks up an Api Hub instance in a given Google Cloud project. There will always be only one Api Hub instance for a Google Cloud project across all locations.</td>
 </tr>
@@ -160,30 +160,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-apiHubInstancesId">
-    <td><CopyableCode code="apiHubInstancesId" /></td>
+<tr id="parameter-api_hub_instances_id">
+    <td><CopyableCode code="api_hub_instances_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: apiHubInstancesId)</td>
 </tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-apiHubInstanceId">
-    <td><CopyableCode code="apiHubInstanceId" /></td>
+<tr id="parameter-api_hub_instance_id">
+    <td><CopyableCode code="api_hub_instance_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: apiHubInstanceId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -211,9 +216,9 @@ state,
 stateMessage,
 updateTime
 FROM google.apihub.api_hub_instances
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND apiHubInstancesId = '{{ apiHubInstancesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND api_hub_instances_id = '{{ api_hub_instances_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -239,18 +244,18 @@ data__config,
 data__description,
 data__labels,
 data__name,
+locations_id,
 projectsId,
-locationsId,
-apiHubInstanceId
+api_hub_instance_id
 )
 SELECT 
 '{{ config }}',
 '{{ description }}',
 '{{ labels }}',
 '{{ name }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ apiHubInstanceId }}'
+'{{ api_hub_instance_id }}'
 RETURNING
 name,
 done,
@@ -265,11 +270,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: api_hub_instances
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the api_hub_instances resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the api_hub_instances resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the api_hub_instances resource.
     - name: config
       description: |
@@ -293,8 +298,8 @@ response
       value: "{{ name }}"
       description: |
         Identifier. Format: \`projects/{project}/locations/{location}/apiHubInstances/{apiHubInstance}\`.
-    - name: apiHubInstanceId
-      value: "{{ apiHubInstanceId }}"
+    - name: api_hub_instance_id
+      value: "{{ api_hub_instance_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -321,10 +326,10 @@ data__description = '{{ description }}',
 data__labels = '{{ labels }}',
 data__name = '{{ name }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND apiHubInstancesId = '{{ apiHubInstancesId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND api_hub_instances_id = '{{ api_hub_instances_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -350,9 +355,9 @@ Deletes the API hub instance. Deleting the API hub instance will also result in 
 
 ```sql
 DELETE FROM google.apihub.api_hub_instances
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND apiHubInstancesId = '{{ apiHubInstancesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND api_hub_instances_id = '{{ api_hub_instances_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -360,6 +365,8 @@ AND apiHubInstancesId = '{{ apiHubInstancesId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="lookup"
@@ -373,8 +380,8 @@ Looks up an Api Hub instance in a given Google Cloud project. There will always 
 
 ```sql
 EXEC google.apihub.api_hub_instances.lookup 
-@projectsId='{{ projectsId }}' --required, 
-@locationsId='{{ locationsId }}' --required
+@locationsId='{{ locationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>

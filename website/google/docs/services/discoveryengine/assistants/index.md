@@ -187,42 +187,42 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_collections_engines_assistants_get"><CopyableCode code="projects_locations_collections_engines_assistants_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-enginesId"><code>enginesId</code></a>, <a href="#parameter-assistantsId"><code>assistantsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-engines_id"><code>engines_id</code></a>, <a href="#parameter-assistants_id"><code>assistants_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets an Assistant.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_engines_assistants_list"><CopyableCode code="projects_locations_collections_engines_assistants_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-enginesId"><code>enginesId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-engines_id"><code>engines_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all Assistants under an Engine.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_engines_assistants_create"><CopyableCode code="projects_locations_collections_engines_assistants_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-enginesId"><code>enginesId</code></a></td>
-    <td><a href="#parameter-assistantId"><code>assistantId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-engines_id"><code>engines_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-assistant_id"><code>assistant_id</code></a></td>
     <td>Creates an Assistant.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_engines_assistants_patch"><CopyableCode code="projects_locations_collections_engines_assistants_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-enginesId"><code>enginesId</code></a>, <a href="#parameter-assistantsId"><code>assistantsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-engines_id"><code>engines_id</code></a>, <a href="#parameter-assistants_id"><code>assistants_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates an Assistant</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_engines_assistants_delete"><CopyableCode code="projects_locations_collections_engines_assistants_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-enginesId"><code>enginesId</code></a>, <a href="#parameter-assistantsId"><code>assistantsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-engines_id"><code>engines_id</code></a>, <a href="#parameter-assistants_id"><code>assistants_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes an Assistant.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_engines_assistants_stream_assist"><CopyableCode code="projects_locations_collections_engines_assistants_stream_assist" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-enginesId"><code>enginesId</code></a>, <a href="#parameter-assistantsId"><code>assistantsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-enginesId"><code>enginesId</code></a>, <a href="#parameter-assistantsId"><code>assistantsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Assists the user with a query in a streaming fashion.</td>
 </tr>
@@ -247,45 +247,65 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-assistants_id">
+    <td><CopyableCode code="assistants_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: assistantsId)</td>
+</tr>
 <tr id="parameter-collectionsId">
     <td><CopyableCode code="collectionsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-collections_id">
+    <td><CopyableCode code="collections_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: collectionsId)</td>
 </tr>
 <tr id="parameter-enginesId">
     <td><CopyableCode code="enginesId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-engines_id">
+    <td><CopyableCode code="engines_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: enginesId)</td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-assistantId">
-    <td><CopyableCode code="assistantId" /></td>
+<tr id="parameter-assistant_id">
+    <td><CopyableCode code="assistant_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: assistantId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -316,11 +336,11 @@ generationConfig,
 updateTime,
 webGroundingType
 FROM google.discoveryengine.assistants
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND collectionsId = '{{ collectionsId }}' -- required
-AND enginesId = '{{ enginesId }}' -- required
-AND assistantsId = '{{ assistantsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND collections_id = '{{ collections_id }}' -- required
+AND engines_id = '{{ engines_id }}' -- required
+AND assistants_id = '{{ assistants_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -341,12 +361,12 @@ generationConfig,
 updateTime,
 webGroundingType
 FROM google.discoveryengine.assistants
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND collectionsId = '{{ collectionsId }}' -- required
-AND enginesId = '{{ enginesId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND collections_id = '{{ collections_id }}' -- required
+AND engines_id = '{{ engines_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -376,11 +396,11 @@ data__enabledTools,
 data__generationConfig,
 data__name,
 data__webGroundingType,
+locations_id,
+collections_id,
+engines_id,
 projectsId,
-locationsId,
-collectionsId,
-enginesId,
-assistantId
+assistant_id
 )
 SELECT 
 '{{ customerPolicy }}',
@@ -391,11 +411,11 @@ SELECT
 '{{ generationConfig }}',
 '{{ name }}',
 '{{ webGroundingType }}',
+'{{ locations_id }}',
+'{{ collections_id }}',
+'{{ engines_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ collectionsId }}',
-'{{ enginesId }}',
-'{{ assistantId }}'
+'{{ assistant_id }}'
 RETURNING
 name,
 createTime,
@@ -415,17 +435,17 @@ webGroundingType
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: assistants
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the assistants resource.
+    - name: collections_id
+      value: "{{ collections_id }}"
+      description: Required parameter for the assistants resource.
+    - name: engines_id
+      value: "{{ engines_id }}"
+      description: Required parameter for the assistants resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the assistants resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the assistants resource.
-    - name: collectionsId
-      value: "{{ collectionsId }}"
-      description: Required parameter for the assistants resource.
-    - name: enginesId
-      value: "{{ enginesId }}"
       description: Required parameter for the assistants resource.
     - name: customerPolicy
       description: |
@@ -474,8 +494,8 @@ webGroundingType
       description: |
         Optional. The type of web grounding to use.
       valid_values: ['WEB_GROUNDING_TYPE_UNSPECIFIED', 'WEB_GROUNDING_TYPE_DISABLED', 'WEB_GROUNDING_TYPE_GOOGLE_SEARCH', 'WEB_GROUNDING_TYPE_ENTERPRISE_WEB_SEARCH']
-    - name: assistantId
-      value: "{{ assistantId }}"
+    - name: assistant_id
+      value: "{{ assistant_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -506,12 +526,12 @@ data__generationConfig = '{{ generationConfig }}',
 data__name = '{{ name }}',
 data__webGroundingType = '{{ webGroundingType }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND collectionsId = '{{ collectionsId }}' --required
-AND enginesId = '{{ enginesId }}' --required
-AND assistantsId = '{{ assistantsId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND collections_id = '{{ collections_id }}' --required
+AND engines_id = '{{ engines_id }}' --required
+AND assistants_id = '{{ assistants_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 createTime,
@@ -542,11 +562,11 @@ Deletes an Assistant.
 
 ```sql
 DELETE FROM google.discoveryengine.assistants
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND collectionsId = '{{ collectionsId }}' --required
-AND enginesId = '{{ enginesId }}' --required
-AND assistantsId = '{{ assistantsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND collections_id = '{{ collections_id }}' --required
+AND engines_id = '{{ engines_id }}' --required
+AND assistants_id = '{{ assistants_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -554,6 +574,8 @@ AND assistantsId = '{{ assistantsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_locations_collections_engines_assistants_stream_assist"
@@ -567,13 +589,14 @@ Assists the user with a query in a streaming fashion.
 
 ```sql
 EXEC google.discoveryengine.assistants.projects_locations_collections_engines_assistants_stream_assist 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @collectionsId='{{ collectionsId }}' --required, 
 @enginesId='{{ enginesId }}' --required, 
-@assistantsId='{{ assistantsId }}' --required 
+@assistantsId='{{ assistantsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
+"agentsSpec": "{{ agentsSpec }}", 
 "generationSpec": "{{ generationSpec }}", 
 "query": "{{ query }}", 
 "session": "{{ session }}", 

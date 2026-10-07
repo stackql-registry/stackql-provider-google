@@ -177,49 +177,49 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_app_connectors_get"><CopyableCode code="projects_locations_app_connectors_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-appConnectorsId"><code>appConnectorsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-app_connectors_id"><code>app_connectors_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets details of a single AppConnector.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_app_connectors_list"><CopyableCode code="projects_locations_app_connectors_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists AppConnectors in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_app_connectors_create"><CopyableCode code="projects_locations_app_connectors_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-appConnectorId"><code>appConnectorId</code></a>, <a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-app_connector_id"><code>app_connector_id</code></a>, <a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Creates a new AppConnector in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_app_connectors_patch"><CopyableCode code="projects_locations_app_connectors_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-appConnectorsId"><code>appConnectorsId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-app_connectors_id"><code>app_connectors_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Updates the parameters of a single AppConnector.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_app_connectors_delete"><CopyableCode code="projects_locations_app_connectors_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-appConnectorsId"><code>appConnectorsId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-app_connectors_id"><code>app_connectors_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Deletes a single AppConnector.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_app_connectors_report_status"><CopyableCode code="projects_locations_app_connectors_report_status" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-appConnectorsId"><code>appConnectorsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-appConnectorsId"><code>appConnectorsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Report status for a given connector.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_app_connectors_resolve_instance_config"><CopyableCode code="projects_locations_app_connectors_resolve_instance_config" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-appConnectorsId"><code>appConnectorsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-appConnectorsId"><code>appConnectorsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets instance configuration for a given AppConnector. An internal method called by a AppConnector to get its container config.</td>
 </tr>
@@ -244,55 +244,65 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-app_connectors_id">
+    <td><CopyableCode code="app_connectors_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: appConnectorsId)</td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-appConnectorId">
-    <td><CopyableCode code="appConnectorId" /></td>
+<tr id="parameter-app_connector_id">
+    <td><CopyableCode code="app_connector_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: appConnectorId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
-<tr id="parameter-validateOnly">
-    <td><CopyableCode code="validateOnly" /></td>
+<tr id="parameter-validate_only">
+    <td><CopyableCode code="validate_only" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: validateOnly)</td>
 </tr>
 </tbody>
 </table>
@@ -322,9 +332,9 @@ state,
 uid,
 updateTime
 FROM google.beyondcorp.app_connectors
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND appConnectorsId = '{{ appConnectorsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND app_connectors_id = '{{ app_connectors_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -344,12 +354,12 @@ state,
 uid,
 updateTime
 FROM google.beyondcorp.app_connectors
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -376,11 +386,11 @@ data__labels,
 data__name,
 data__principalInfo,
 data__resourceInfo,
+locations_id,
 projectsId,
-locationsId,
-appConnectorId,
-requestId,
-validateOnly
+app_connector_id,
+request_id,
+validate_only
 )
 SELECT 
 '{{ displayName }}',
@@ -388,11 +398,11 @@ SELECT
 '{{ name }}',
 '{{ principalInfo }}',
 '{{ resourceInfo }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ appConnectorId }}',
-'{{ requestId }}',
-'{{ validateOnly }}'
+'{{ app_connector_id }}',
+'{{ request_id }}',
+'{{ validate_only }}'
 RETURNING
 name,
 done,
@@ -407,11 +417,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: app_connectors
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the app_connectors resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the app_connectors resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the app_connectors resource.
     - name: displayName
       value: "{{ displayName }}"
@@ -445,12 +455,12 @@ response
             sub: "{{ sub }}"
             time: "{{ time }}"
         time: "{{ time }}"
-    - name: appConnectorId
-      value: "{{ appConnectorId }}"
-    - name: requestId
-      value: "{{ requestId }}"
-    - name: validateOnly
-      value: {{ validateOnly }}
+    - name: app_connector_id
+      value: "{{ app_connector_id }}"
+    - name: request_id
+      value: "{{ request_id }}"
+    - name: validate_only
+      value: {{ validate_only }}
 `}</CodeBlock>
 
 </TabItem>
@@ -478,12 +488,12 @@ data__name = '{{ name }}',
 data__principalInfo = '{{ principalInfo }}',
 data__resourceInfo = '{{ resourceInfo }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND appConnectorsId = '{{ appConnectorsId }}' --required
-AND requestId = '{{ requestId}}'
-AND updateMask = '{{ updateMask}}'
-AND validateOnly = {{ validateOnly}}
+locations_id = '{{ locations_id }}' --required
+AND app_connectors_id = '{{ app_connectors_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id}}'
+AND update_mask = '{{ update_mask}}'
+AND validate_only = {{ validate_only}}
 RETURNING
 name,
 done,
@@ -509,11 +519,11 @@ Deletes a single AppConnector.
 
 ```sql
 DELETE FROM google.beyondcorp.app_connectors
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND appConnectorsId = '{{ appConnectorsId }}' --required
-AND requestId = '{{ requestId }}'
-AND validateOnly = '{{ validateOnly }}'
+WHERE locations_id = '{{ locations_id }}' --required
+AND app_connectors_id = '{{ app_connectors_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id }}'
+AND validate_only = '{{ validate_only }}'
 ;
 ```
 </TabItem>
@@ -521,6 +531,8 @@ AND validateOnly = '{{ validateOnly }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_locations_app_connectors_report_status"
@@ -535,9 +547,9 @@ Report status for a given connector.
 
 ```sql
 EXEC google.beyondcorp.app_connectors.projects_locations_app_connectors_report_status 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@appConnectorsId='{{ appConnectorsId }}' --required 
+@appConnectorsId='{{ appConnectorsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "requestId": "{{ requestId }}", 
@@ -553,9 +565,9 @@ Gets instance configuration for a given AppConnector. An internal method called 
 
 ```sql
 EXEC google.beyondcorp.app_connectors.projects_locations_app_connectors_resolve_instance_config 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@appConnectorsId='{{ appConnectorsId }}' --required
+@appConnectorsId='{{ appConnectorsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>

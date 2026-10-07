@@ -77,7 +77,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-scanConfigsId"><code>scanConfigsId</code></a>, <a href="#parameter-scanRunsId"><code>scanRunsId</code></a></td>
+    <td><a href="#parameter-scan_configs_id"><code>scan_configs_id</code></a>, <a href="#parameter-scan_runs_id"><code>scan_runs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>List all FindingTypeStats under a given ScanRun.</td>
 </tr>
@@ -100,17 +100,17 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-scanConfigsId">
-    <td><CopyableCode code="scanConfigsId" /></td>
+<tr id="parameter-scan_configs_id">
+    <td><CopyableCode code="scan_configs_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: scanConfigsId)</td>
 </tr>
-<tr id="parameter-scanRunsId">
-    <td><CopyableCode code="scanRunsId" /></td>
+<tr id="parameter-scan_runs_id">
+    <td><CopyableCode code="scan_runs_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: scanRunsId)</td>
 </tr>
 </tbody>
 </table>
@@ -131,9 +131,9 @@ List all FindingTypeStats under a given ScanRun.
 SELECT
 findingTypeStats
 FROM google.websecurityscanner.finding_type_stats
-WHERE projectsId = '{{ projectsId }}' -- required
-AND scanConfigsId = '{{ scanConfigsId }}' -- required
-AND scanRunsId = '{{ scanRunsId }}' -- required
+WHERE scan_configs_id = '{{ scan_configs_id }}' -- required
+AND scan_runs_id = '{{ scan_runs_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>

@@ -87,7 +87,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_get_config"><CopyableCode code="projects_get_config" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td></td>
     <td></td>
     <td>Get the service account information associated with your project. You need this information in order to grant the service account permissions for the Google Cloud Storage location where you put your model training code for training the model with Google Cloud Machine Learning.</td>
 </tr>
@@ -107,11 +107,6 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
-    <td><code>string</code></td>
-    <td></td>
-</tr>
 </tbody>
 </table>
 
@@ -133,7 +128,6 @@ config,
 serviceAccount,
 serviceAccountProject
 FROM google.ml.config
-WHERE projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>

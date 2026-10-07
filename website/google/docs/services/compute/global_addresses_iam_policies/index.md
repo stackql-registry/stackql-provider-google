@@ -53,7 +53,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#test_iam_permissions"><CopyableCode code="test_iam_permissions" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-resource"><code>resource</code></a></td>
+    <td><a href="#parameter-resource"><code>resource</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td></td>
     <td>Returns permissions that a caller has on the specified resource.</td>
 </tr>
@@ -76,7 +76,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-resource">
     <td><CopyableCode code="resource" /></td>
@@ -87,6 +87,8 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 </table>
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="test_iam_permissions"
@@ -100,8 +102,8 @@ Returns permissions that a caller has on the specified resource.
 
 ```sql
 EXEC google.compute.global_addresses_iam_policies.test_iam_permissions 
-@project='{{ project }}' --required, 
-@resource='{{ resource }}' --required 
+@resource='{{ resource }}' --required, 
+@project='{{ project }}' --required 
 @@json=
 '{
 "permissions": "{{ permissions }}"

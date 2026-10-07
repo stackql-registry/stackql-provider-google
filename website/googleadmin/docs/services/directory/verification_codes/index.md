@@ -87,7 +87,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-userKey"><code>userKey</code></a></td>
+    <td><a href="#parameter-user_key"><code>user_key</code></a></td>
     <td></td>
     <td>Returns the current set of valid backup verification codes for the specified user.</td>
 </tr>
@@ -126,6 +126,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-user_key">
+    <td><CopyableCode code="user_key" /></td>
+    <td><code>string</code></td>
+    <td> (wire: userKey)</td>
+</tr>
 </tbody>
 </table>
 
@@ -147,7 +152,7 @@ etag,
 items,
 kind
 FROM googleadmin.directory.verification_codes
-WHERE userKey = '{{ userKey }}' -- required
+WHERE user_key = '{{ user_key }}' -- required
 ;
 ```
 </TabItem>
@@ -155,6 +160,8 @@ WHERE userKey = '{{ userKey }}' -- required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="generate"

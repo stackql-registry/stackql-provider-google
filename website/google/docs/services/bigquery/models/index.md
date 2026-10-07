@@ -297,28 +297,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-datasetId"><code>datasetId</code></a>, <a href="#parameter-modelId"><code>modelId</code></a></td>
+    <td><a href="#parameter-dataset_id"><code>dataset_id</code></a>, <a href="#parameter-model_id"><code>model_id</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
     <td></td>
     <td>Gets the specified model resource by model ID. # IAM Permissions Requires the `bigquery.models.getMetadata` permission on the model.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-datasetId"><code>datasetId</code></a></td>
-    <td><a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-dataset_id"><code>dataset_id</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
+    <td><a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all models in the specified dataset. Requires the READER dataset role. After retrieving the list of models, you can get information about a particular model by calling the models.get method. # IAM Permissions Requires the `bigquery.models.list` permission on the dataset.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-datasetId"><code>datasetId</code></a>, <a href="#parameter-modelId"><code>modelId</code></a></td>
+    <td><a href="#parameter-dataset_id"><code>dataset_id</code></a>, <a href="#parameter-model_id"><code>model_id</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
     <td></td>
     <td>Patch specific fields in the specified model. # IAM Permissions Requires the `bigquery.models.updateMetadata` permission on the model.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-datasetId"><code>datasetId</code></a>, <a href="#parameter-modelId"><code>modelId</code></a></td>
+    <td><a href="#parameter-dataset_id"><code>dataset_id</code></a>, <a href="#parameter-model_id"><code>model_id</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
     <td></td>
     <td>Deletes the model specified by modelId from the dataset. # IAM Permissions Requires the `bigquery.models.delete` permission on the model.</td>
 </tr>
@@ -338,30 +338,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-datasetId">
-    <td><CopyableCode code="datasetId" /></td>
+<tr id="parameter-dataset_id">
+    <td><CopyableCode code="dataset_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: datasetId)</td>
 </tr>
-<tr id="parameter-modelId">
-    <td><CopyableCode code="modelId" /></td>
+<tr id="parameter-model_id">
+    <td><CopyableCode code="model_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: modelId)</td>
 </tr>
 <tr id="parameter-projectId">
     <td><CopyableCode code="projectId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
     <td><code>integer (uint32)</code></td>
-    <td></td>
+    <td> (wire: maxResults)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -403,9 +403,9 @@ remoteModelInfo,
 trainingRuns,
 transformColumns
 FROM google.bigquery.models
-WHERE projectId = '{{ projectId }}' -- required
-AND datasetId = '{{ datasetId }}' -- required
-AND modelId = '{{ modelId }}' -- required
+WHERE dataset_id = '{{ dataset_id }}' -- required
+AND model_id = '{{ model_id }}' -- required
+AND projectId = '{{ projectId }}' -- required
 ;
 ```
 </TabItem>
@@ -437,10 +437,10 @@ remoteModelInfo,
 trainingRuns,
 transformColumns
 FROM google.bigquery.models
-WHERE projectId = '{{ projectId }}' -- required
-AND datasetId = '{{ datasetId }}' -- required
-AND maxResults = '{{ maxResults }}'
-AND pageToken = '{{ pageToken }}'
+WHERE dataset_id = '{{ dataset_id }}' -- required
+AND projectId = '{{ projectId }}' -- required
+AND max_results = '{{ max_results }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -471,9 +471,9 @@ data__labels = '{{ labels }}',
 data__modelReference = '{{ modelReference }}',
 data__trainingRuns = '{{ trainingRuns }}'
 WHERE 
-projectId = '{{ projectId }}' --required
-AND datasetId = '{{ datasetId }}' --required
-AND modelId = '{{ modelId }}' --required
+dataset_id = '{{ dataset_id }}' --required
+AND model_id = '{{ model_id }}' --required
+AND projectId = '{{ projectId }}' --required
 RETURNING
 bestTrialId,
 creationTime,
@@ -515,9 +515,9 @@ Deletes the model specified by modelId from the dataset. # IAM Permissions Requi
 
 ```sql
 DELETE FROM google.bigquery.models
-WHERE projectId = '{{ projectId }}' --required
-AND datasetId = '{{ datasetId }}' --required
-AND modelId = '{{ modelId }}' --required
+WHERE dataset_id = '{{ dataset_id }}' --required
+AND model_id = '{{ model_id }}' --required
+AND projectId = '{{ projectId }}' --required
 ;
 ```
 </TabItem>

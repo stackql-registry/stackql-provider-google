@@ -117,7 +117,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#list_runtimes"><CopyableCode code="list_runtimes" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-appsId"><code>appsId</code></a></td>
+    <td><a href="#parameter-apps_id"><code>apps_id</code></a></td>
     <td><a href="#parameter-environment"><code>environment</code></a></td>
     <td>Lists all the available runtimes for the application.</td>
 </tr>
@@ -137,10 +137,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-appsId">
-    <td><CopyableCode code="appsId" /></td>
+<tr id="parameter-apps_id">
+    <td><CopyableCode code="apps_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: appsId)</td>
 </tr>
 <tr id="parameter-environment">
     <td><CopyableCode code="environment" /></td>
@@ -174,7 +174,7 @@ stage,
 supportedOperatingSystems,
 warnings
 FROM google.appengine.runtimes
-WHERE appsId = '{{ appsId }}' -- required
+WHERE apps_id = '{{ apps_id }}' -- required
 AND environment = '{{ environment }}'
 ;
 ```

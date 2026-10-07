@@ -142,56 +142,56 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_studies_trials_get"><CopyableCode code="projects_locations_studies_trials_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-studiesId"><code>studiesId</code></a>, <a href="#parameter-trialsId"><code>trialsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-studies_id"><code>studies_id</code></a>, <a href="#parameter-trials_id"><code>trials_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a trial.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_studies_trials_list"><CopyableCode code="projects_locations_studies_trials_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-studiesId"><code>studiesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-studies_id"><code>studies_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Lists the trials associated with a study.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_studies_trials_create"><CopyableCode code="projects_locations_studies_trials_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-studiesId"><code>studiesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-studies_id"><code>studies_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Adds a user provided trial to a study.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_studies_trials_delete"><CopyableCode code="projects_locations_studies_trials_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-studiesId"><code>studiesId</code></a>, <a href="#parameter-trialsId"><code>trialsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-studies_id"><code>studies_id</code></a>, <a href="#parameter-trials_id"><code>trials_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a trial.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_studies_trials_check_early_stopping_state"><CopyableCode code="projects_locations_studies_trials_check_early_stopping_state" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-studiesId"><code>studiesId</code></a>, <a href="#parameter-trialsId"><code>trialsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-studiesId"><code>studiesId</code></a>, <a href="#parameter-trialsId"><code>trialsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Checks whether a trial should stop or not. Returns a long-running operation. When the operation is successful, it will contain a CheckTrialEarlyStoppingStateResponse.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_studies_trials_complete"><CopyableCode code="projects_locations_studies_trials_complete" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-studiesId"><code>studiesId</code></a>, <a href="#parameter-trialsId"><code>trialsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-studiesId"><code>studiesId</code></a>, <a href="#parameter-trialsId"><code>trialsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Marks a trial as complete.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_studies_trials_stop"><CopyableCode code="projects_locations_studies_trials_stop" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-studiesId"><code>studiesId</code></a>, <a href="#parameter-trialsId"><code>trialsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-studiesId"><code>studiesId</code></a>, <a href="#parameter-trialsId"><code>trialsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Stops a trial.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_studies_trials_suggest"><CopyableCode code="projects_locations_studies_trials_suggest" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-studiesId"><code>studiesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-studiesId"><code>studiesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Adds one or more trials to a study, with parameter values suggested by AI Platform Vizier. Returns a long-running operation associated with the generation of trial suggestions. When this long-running operation succeeds, it will contain a SuggestTrialsResponse.</td>
 </tr>
@@ -216,20 +216,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-studiesId">
     <td><CopyableCode code="studiesId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-studies_id">
+    <td><CopyableCode code="studies_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: studiesId)</td>
+</tr>
 <tr id="parameter-trialsId">
     <td><CopyableCode code="trialsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-trials_id">
+    <td><CopyableCode code="trials_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: trialsId)</td>
 </tr>
 </tbody>
 </table>
@@ -260,10 +275,10 @@ startTime,
 state,
 trialInfeasible
 FROM google.ml.trials
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND studiesId = '{{ studiesId }}' -- required
-AND trialsId = '{{ trialsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND studies_id = '{{ studies_id }}' -- required
+AND trials_id = '{{ trials_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -275,9 +290,9 @@ Lists the trials associated with a study.
 SELECT
 trials
 FROM google.ml.trials
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND studiesId = '{{ studiesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND studies_id = '{{ studies_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -303,18 +318,18 @@ data__finalMeasurement,
 data__measurements,
 data__parameters,
 data__state,
-projectsId,
-locationsId,
-studiesId
+locations_id,
+studies_id,
+projectsId
 )
 SELECT 
 '{{ finalMeasurement }}',
 '{{ measurements }}',
 '{{ parameters }}',
 '{{ state }}',
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ studiesId }}'
+'{{ locations_id }}',
+'{{ studies_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 clientId,
@@ -334,14 +349,14 @@ trialInfeasible
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: trials
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the trials resource.
+    - name: studies_id
+      value: "{{ studies_id }}"
+      description: Required parameter for the trials resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the trials resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the trials resource.
-    - name: studiesId
-      value: "{{ studiesId }}"
       description: Required parameter for the trials resource.
     - name: finalMeasurement
       description: |
@@ -392,10 +407,10 @@ Deletes a trial.
 
 ```sql
 DELETE FROM google.ml.trials
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND studiesId = '{{ studiesId }}' --required
-AND trialsId = '{{ trialsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND studies_id = '{{ studies_id }}' --required
+AND trials_id = '{{ trials_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -403,6 +418,8 @@ AND trialsId = '{{ trialsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_locations_studies_trials_check_early_stopping_state"
@@ -419,10 +436,10 @@ Checks whether a trial should stop or not. Returns a long-running operation. Whe
 
 ```sql
 EXEC google.ml.trials.projects_locations_studies_trials_check_early_stopping_state 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @studiesId='{{ studiesId }}' --required, 
-@trialsId='{{ trialsId }}' --required
+@trialsId='{{ trialsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -432,10 +449,10 @@ Marks a trial as complete.
 
 ```sql
 EXEC google.ml.trials.projects_locations_studies_trials_complete 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @studiesId='{{ studiesId }}' --required, 
-@trialsId='{{ trialsId }}' --required 
+@trialsId='{{ trialsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "finalMeasurement": "{{ finalMeasurement }}", 
@@ -451,10 +468,10 @@ Stops a trial.
 
 ```sql
 EXEC google.ml.trials.projects_locations_studies_trials_stop 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @studiesId='{{ studiesId }}' --required, 
-@trialsId='{{ trialsId }}' --required
+@trialsId='{{ trialsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -464,9 +481,9 @@ Adds one or more trials to a study, with parameter values suggested by AI Platfo
 
 ```sql
 EXEC google.ml.trials.projects_locations_studies_trials_suggest 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@studiesId='{{ studiesId }}' --required 
+@studiesId='{{ studiesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "clientId": "{{ clientId }}", 

@@ -252,70 +252,70 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-repositoriesId"><code>repositoriesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-repositories_id"><code>repositories_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Fetches a single Repository.</td>
 </tr>
 <tr>
     <td><a href="#query_directory_contents"><CopyableCode code="query_directory_contents" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-repositoriesId"><code>repositoriesId</code></a></td>
-    <td><a href="#parameter-commitSha"><code>commitSha</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-path"><code>path</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-repositories_id"><code>repositories_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-commit_sha"><code>commit_sha</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-path"><code>path</code></a></td>
     <td>Returns the contents of a given Repository directory. The Repository must not have a value for `git_remote_settings.url`.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists Repositories in a given project and location. **Note:** *This method can return repositories not shown in the [Dataform UI](https://console.cloud.google.com/bigquery/dataform)*.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-repositoryId"><code>repositoryId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-repository_id"><code>repository_id</code></a></td>
     <td>Creates a new Repository in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-repositoriesId"><code>repositoriesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-repositories_id"><code>repositories_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a single Repository. **Note:** *This method does not fully implement [AIP/134](https://google.aip.dev/134). The wildcard entry (\*) is treated as a bad request, and when the `field_mask` is omitted, the request is treated as a full update on all modifiable fields.*</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-repositoriesId"><code>repositoriesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-repositories_id"><code>repositories_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-force"><code>force</code></a></td>
     <td>Deletes a single Repository.</td>
 </tr>
 <tr>
     <td><a href="#commit"><CopyableCode code="commit" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-repositoriesId"><code>repositoriesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-repositoriesId"><code>repositoriesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Applies a Git commit to a Repository. The Repository must not have a value for `git_remote_settings.url`.</td>
 </tr>
 <tr>
     <td><a href="#compute_access_token_status"><CopyableCode code="compute_access_token_status" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-repositoriesId"><code>repositoriesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-repositoriesId"><code>repositoriesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Computes a Repository's Git access token status.</td>
 </tr>
 <tr>
     <td><a href="#move"><CopyableCode code="move" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-repositoriesId"><code>repositoriesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-repositoriesId"><code>repositoriesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Moves a Repository to a new location.</td>
 </tr>
 <tr>
     <td><a href="#read_file"><CopyableCode code="read_file" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-repositoriesId"><code>repositoriesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-repositoriesId"><code>repositoriesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-commitSha"><code>commitSha</code></a>, <a href="#parameter-path"><code>path</code></a></td>
     <td>Returns the contents of a file (inside a Repository). The Repository must not have a value for `git_remote_settings.url`.</td>
 </tr>
@@ -340,20 +340,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-repositoriesId">
     <td><CopyableCode code="repositoriesId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-repositories_id">
+    <td><CopyableCode code="repositories_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: repositoriesId)</td>
+</tr>
 <tr id="parameter-commitSha">
     <td><CopyableCode code="commitSha" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-commit_sha">
+    <td><CopyableCode code="commit_sha" /></td>
+    <td><code>string</code></td>
+    <td> (wire: commitSha)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
@@ -365,35 +380,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>boolean</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 <tr id="parameter-path">
     <td><CopyableCode code="path" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-repositoryId">
-    <td><CopyableCode code="repositoryId" /></td>
+<tr id="parameter-repository_id">
+    <td><CopyableCode code="repository_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: repositoryId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -429,9 +444,9 @@ setAuthenticatedUserAdmin,
 teamFolderName,
 workspaceCompilationOverrides
 FROM google.dataform.repositories
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND repositoriesId = '{{ repositoriesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND repositories_id = '{{ repositories_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -444,12 +459,12 @@ SELECT
 directoryEntries,
 nextPageToken
 FROM google.dataform.repositories
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND repositoriesId = '{{ repositoriesId }}' -- required
-AND commitSha = '{{ commitSha }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND repositories_id = '{{ repositories_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND commit_sha = '{{ commit_sha }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 AND path = '{{ path }}'
 ;
 ```
@@ -475,12 +490,12 @@ setAuthenticatedUserAdmin,
 teamFolderName,
 workspaceCompilationOverrides
 FROM google.dataform.repositories
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -512,9 +527,9 @@ data__npmrcEnvironmentVariablesSecretVersion,
 data__serviceAccount,
 data__setAuthenticatedUserAdmin,
 data__workspaceCompilationOverrides,
+locations_id,
 projectsId,
-locationsId,
-repositoryId
+repository_id
 )
 SELECT 
 '{{ containingFolder }}',
@@ -527,9 +542,9 @@ SELECT
 '{{ serviceAccount }}',
 {{ setAuthenticatedUserAdmin }},
 '{{ workspaceCompilationOverrides }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ repositoryId }}'
+'{{ repository_id }}'
 RETURNING
 name,
 containingFolder,
@@ -553,11 +568,11 @@ workspaceCompilationOverrides
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: repositories
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the repositories resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the repositories resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the repositories resource.
     - name: containingFolder
       value: "{{ containingFolder }}"
@@ -611,8 +626,8 @@ workspaceCompilationOverrides
         defaultDatabase: "{{ defaultDatabase }}"
         schemaSuffix: "{{ schemaSuffix }}"
         tablePrefix: "{{ tablePrefix }}"
-    - name: repositoryId
-      value: "{{ repositoryId }}"
+    - name: repository_id
+      value: "{{ repository_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -645,10 +660,10 @@ data__serviceAccount = '{{ serviceAccount }}',
 data__setAuthenticatedUserAdmin = {{ setAuthenticatedUserAdmin }},
 data__workspaceCompilationOverrides = '{{ workspaceCompilationOverrides }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND repositoriesId = '{{ repositoriesId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND repositories_id = '{{ repositories_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 containingFolder,
@@ -683,9 +698,9 @@ Deletes a single Repository.
 
 ```sql
 DELETE FROM google.dataform.repositories
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND repositoriesId = '{{ repositoriesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND repositories_id = '{{ repositories_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 AND force = '{{ force }}'
 ;
 ```
@@ -694,6 +709,8 @@ AND force = '{{ force }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="commit"
@@ -710,9 +727,9 @@ Applies a Git commit to a Repository. The Repository must not have a value for `
 
 ```sql
 EXEC google.dataform.repositories.commit 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@repositoriesId='{{ repositoriesId }}' --required 
+@repositoriesId='{{ repositoriesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "commitMetadata": "{{ commitMetadata }}", 
@@ -728,9 +745,9 @@ Computes a Repository's Git access token status.
 
 ```sql
 EXEC google.dataform.repositories.compute_access_token_status 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@repositoriesId='{{ repositoriesId }}' --required
+@repositoriesId='{{ repositoriesId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -740,9 +757,9 @@ Moves a Repository to a new location.
 
 ```sql
 EXEC google.dataform.repositories.move 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@repositoriesId='{{ repositoriesId }}' --required 
+@repositoriesId='{{ repositoriesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "destinationContainingFolder": "{{ destinationContainingFolder }}"
@@ -756,9 +773,9 @@ Returns the contents of a file (inside a Repository). The Repository must not ha
 
 ```sql
 EXEC google.dataform.repositories.read_file 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @repositoriesId='{{ repositoriesId }}' --required, 
+@projectsId='{{ projectsId }}' --required, 
 @commitSha='{{ commitSha }}', 
 @path='{{ path }}'
 ;

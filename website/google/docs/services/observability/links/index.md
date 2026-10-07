@@ -127,35 +127,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-bucketsId"><code>bucketsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-linksId"><code>linksId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-buckets_id"><code>buckets_id</code></a>, <a href="#parameter-datasets_id"><code>datasets_id</code></a>, <a href="#parameter-links_id"><code>links_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Get a link.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-bucketsId"><code>bucketsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-buckets_id"><code>buckets_id</code></a>, <a href="#parameter-datasets_id"><code>datasets_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>List links of a dataset.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-bucketsId"><code>bucketsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a></td>
-    <td><a href="#parameter-linkId"><code>linkId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-buckets_id"><code>buckets_id</code></a>, <a href="#parameter-datasets_id"><code>datasets_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-link_id"><code>link_id</code></a></td>
     <td>Create a new link.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-bucketsId"><code>bucketsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-linksId"><code>linksId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-buckets_id"><code>buckets_id</code></a>, <a href="#parameter-datasets_id"><code>datasets_id</code></a>, <a href="#parameter-links_id"><code>links_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Update a link.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-bucketsId"><code>bucketsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-linksId"><code>linksId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-buckets_id"><code>buckets_id</code></a>, <a href="#parameter-datasets_id"><code>datasets_id</code></a>, <a href="#parameter-links_id"><code>links_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Delete a link.</td>
 </tr>
@@ -175,50 +175,50 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-bucketsId">
-    <td><CopyableCode code="bucketsId" /></td>
+<tr id="parameter-buckets_id">
+    <td><CopyableCode code="buckets_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: bucketsId)</td>
 </tr>
-<tr id="parameter-datasetsId">
-    <td><CopyableCode code="datasetsId" /></td>
+<tr id="parameter-datasets_id">
+    <td><CopyableCode code="datasets_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: datasetsId)</td>
 </tr>
-<tr id="parameter-linksId">
-    <td><CopyableCode code="linksId" /></td>
+<tr id="parameter-links_id">
+    <td><CopyableCode code="links_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: linksId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-linkId">
-    <td><CopyableCode code="linkId" /></td>
+<tr id="parameter-link_id">
+    <td><CopyableCode code="link_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: linkId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -243,11 +243,11 @@ createTime,
 description,
 displayName
 FROM google.observability.links
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND bucketsId = '{{ bucketsId }}' -- required
-AND datasetsId = '{{ datasetsId }}' -- required
-AND linksId = '{{ linksId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND buckets_id = '{{ buckets_id }}' -- required
+AND datasets_id = '{{ datasets_id }}' -- required
+AND links_id = '{{ links_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -262,12 +262,12 @@ createTime,
 description,
 displayName
 FROM google.observability.links
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND bucketsId = '{{ bucketsId }}' -- required
-AND datasetsId = '{{ datasetsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND buckets_id = '{{ buckets_id }}' -- required
+AND datasets_id = '{{ datasets_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -292,21 +292,21 @@ INSERT INTO google.observability.links (
 data__description,
 data__displayName,
 data__name,
+locations_id,
+buckets_id,
+datasets_id,
 projectsId,
-locationsId,
-bucketsId,
-datasetsId,
-linkId
+link_id
 )
 SELECT 
 '{{ description }}',
 '{{ displayName }}',
 '{{ name }}',
+'{{ locations_id }}',
+'{{ buckets_id }}',
+'{{ datasets_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ bucketsId }}',
-'{{ datasetsId }}',
-'{{ linkId }}'
+'{{ link_id }}'
 RETURNING
 name,
 done,
@@ -321,17 +321,17 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: links
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the links resource.
+    - name: buckets_id
+      value: "{{ buckets_id }}"
+      description: Required parameter for the links resource.
+    - name: datasets_id
+      value: "{{ datasets_id }}"
+      description: Required parameter for the links resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the links resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the links resource.
-    - name: bucketsId
-      value: "{{ bucketsId }}"
-      description: Required parameter for the links resource.
-    - name: datasetsId
-      value: "{{ datasetsId }}"
       description: Required parameter for the links resource.
     - name: description
       value: "{{ description }}"
@@ -345,8 +345,8 @@ response
       value: "{{ name }}"
       description: |
         Identifier. Name of the link. The format is: projects/[PROJECT_ID]/locations/[LOCATION]/buckets/[BUCKET_ID]/datasets/[DATASET_ID]/links/[LINK_ID]
-    - name: linkId
-      value: "{{ linkId }}"
+    - name: link_id
+      value: "{{ link_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -372,12 +372,12 @@ data__description = '{{ description }}',
 data__displayName = '{{ displayName }}',
 data__name = '{{ name }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND bucketsId = '{{ bucketsId }}' --required
-AND datasetsId = '{{ datasetsId }}' --required
-AND linksId = '{{ linksId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND buckets_id = '{{ buckets_id }}' --required
+AND datasets_id = '{{ datasets_id }}' --required
+AND links_id = '{{ links_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -403,11 +403,11 @@ Delete a link.
 
 ```sql
 DELETE FROM google.observability.links
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND bucketsId = '{{ bucketsId }}' --required
-AND datasetsId = '{{ datasetsId }}' --required
-AND linksId = '{{ linksId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND buckets_id = '{{ buckets_id }}' --required
+AND datasets_id = '{{ datasets_id }}' --required
+AND links_id = '{{ links_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

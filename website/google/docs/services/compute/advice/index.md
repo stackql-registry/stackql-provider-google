@@ -53,7 +53,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#calendar_mode"><CopyableCode code="calendar_mode" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-region"><code>region</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td></td>
     <td>Advise how, where and when to create the requested amount of instances<br />with specified accelerators, within the specified time and location limits.<br />The method recommends creating future reservations for the requested<br />resources.</td>
 </tr>
@@ -76,7 +76,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-region">
     <td><CopyableCode code="region" /></td>
@@ -87,6 +87,8 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 </table>
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="calendar_mode"
@@ -100,8 +102,8 @@ Advise how, where and when to create the requested amount of instances<br />with
 
 ```sql
 EXEC google.compute.advice.calendar_mode 
-@project='{{ project }}' --required, 
-@region='{{ region }}' --required 
+@region='{{ region }}' --required, 
+@project='{{ project }}' --required 
 @@json=
 '{
 "futureResourcesSpecs": "{{ futureResourcesSpecs }}"

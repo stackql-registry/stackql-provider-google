@@ -537,168 +537,168 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_instance_configs_ssd_caches_operations_get"><CopyableCode code="projects_instance_configs_ssd_caches_operations_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instanceConfigsId"><code>instanceConfigsId</code></a>, <a href="#parameter-ssdCachesId"><code>ssdCachesId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a></td>
+    <td><a href="#parameter-instance_configs_id"><code>instance_configs_id</code></a>, <a href="#parameter-ssd_caches_id"><code>ssd_caches_id</code></a>, <a href="#parameter-operations_id"><code>operations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.</td>
 </tr>
 <tr>
     <td><a href="#projects_instances_backups_operations_get"><CopyableCode code="projects_instances_backups_operations_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-backupsId"><code>backupsId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-backups_id"><code>backups_id</code></a>, <a href="#parameter-operations_id"><code>operations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.</td>
 </tr>
 <tr>
     <td><a href="#projects_instances_databases_operations_get"><CopyableCode code="projects_instances_databases_operations_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-databases_id"><code>databases_id</code></a>, <a href="#parameter-operations_id"><code>operations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.</td>
 </tr>
 <tr>
     <td><a href="#projects_instances_instance_partitions_operations_get"><CopyableCode code="projects_instances_instance_partitions_operations_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-instancePartitionsId"><code>instancePartitionsId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-instance_partitions_id"><code>instance_partitions_id</code></a>, <a href="#parameter-operations_id"><code>operations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.</td>
 </tr>
 <tr>
     <td><a href="#projects_instance_configs_operations_get"><CopyableCode code="projects_instance_configs_operations_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instanceConfigsId"><code>instanceConfigsId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a></td>
+    <td><a href="#parameter-instance_configs_id"><code>instance_configs_id</code></a>, <a href="#parameter-operations_id"><code>operations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.</td>
 </tr>
 <tr>
     <td><a href="#projects_instance_configs_ssd_caches_operations_list"><CopyableCode code="projects_instance_configs_ssd_caches_operations_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instanceConfigsId"><code>instanceConfigsId</code></a>, <a href="#parameter-ssdCachesId"><code>ssdCachesId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a></td>
+    <td><a href="#parameter-instance_configs_id"><code>instance_configs_id</code></a>, <a href="#parameter-ssd_caches_id"><code>ssd_caches_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a></td>
     <td>Lists operations that match the specified filter in the request. If the server doesn't support this method, it returns `UNIMPLEMENTED`.</td>
 </tr>
 <tr>
     <td><a href="#projects_instances_backups_operations_list"><CopyableCode code="projects_instances_backups_operations_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-backupsId"><code>backupsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-backups_id"><code>backups_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a></td>
     <td>Lists operations that match the specified filter in the request. If the server doesn't support this method, it returns `UNIMPLEMENTED`.</td>
 </tr>
 <tr>
     <td><a href="#projects_instances_databases_operations_list"><CopyableCode code="projects_instances_databases_operations_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-databases_id"><code>databases_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a></td>
     <td>Lists operations that match the specified filter in the request. If the server doesn't support this method, it returns `UNIMPLEMENTED`.</td>
 </tr>
 <tr>
     <td><a href="#projects_instances_instance_partitions_operations_list"><CopyableCode code="projects_instances_instance_partitions_operations_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-instancePartitionsId"><code>instancePartitionsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-instance_partitions_id"><code>instance_partitions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a></td>
     <td>Lists operations that match the specified filter in the request. If the server doesn't support this method, it returns `UNIMPLEMENTED`.</td>
 </tr>
 <tr>
     <td><a href="#projects_instances_operations_get"><CopyableCode code="projects_instances_operations_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-operations_id"><code>operations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.</td>
 </tr>
 <tr>
     <td><a href="#projects_instance_configs_operations_list"><CopyableCode code="projects_instance_configs_operations_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instanceConfigsId"><code>instanceConfigsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a></td>
+    <td><a href="#parameter-instance_configs_id"><code>instance_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a></td>
     <td>Lists operations that match the specified filter in the request. If the server doesn't support this method, it returns `UNIMPLEMENTED`.</td>
 </tr>
 <tr>
     <td><a href="#projects_instances_operations_list"><CopyableCode code="projects_instances_operations_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a></td>
     <td>Lists operations that match the specified filter in the request. If the server doesn't support this method, it returns `UNIMPLEMENTED`.</td>
 </tr>
 <tr>
     <td><a href="#projects_instance_configs_ssd_caches_operations_delete"><CopyableCode code="projects_instance_configs_ssd_caches_operations_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instanceConfigsId"><code>instanceConfigsId</code></a>, <a href="#parameter-ssdCachesId"><code>ssdCachesId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a></td>
+    <td><a href="#parameter-instance_configs_id"><code>instance_configs_id</code></a>, <a href="#parameter-ssd_caches_id"><code>ssd_caches_id</code></a>, <a href="#parameter-operations_id"><code>operations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a long-running operation. This method indicates that the client is no longer interested in the operation result. It does not cancel the operation. If the server doesn't support this method, it returns `google.rpc.Code.UNIMPLEMENTED`.</td>
 </tr>
 <tr>
     <td><a href="#projects_instances_backups_operations_delete"><CopyableCode code="projects_instances_backups_operations_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-backupsId"><code>backupsId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-backups_id"><code>backups_id</code></a>, <a href="#parameter-operations_id"><code>operations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a long-running operation. This method indicates that the client is no longer interested in the operation result. It does not cancel the operation. If the server doesn't support this method, it returns `google.rpc.Code.UNIMPLEMENTED`.</td>
 </tr>
 <tr>
     <td><a href="#projects_instances_databases_operations_delete"><CopyableCode code="projects_instances_databases_operations_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-databases_id"><code>databases_id</code></a>, <a href="#parameter-operations_id"><code>operations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a long-running operation. This method indicates that the client is no longer interested in the operation result. It does not cancel the operation. If the server doesn't support this method, it returns `google.rpc.Code.UNIMPLEMENTED`.</td>
 </tr>
 <tr>
     <td><a href="#projects_instances_instance_partitions_operations_delete"><CopyableCode code="projects_instances_instance_partitions_operations_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-instancePartitionsId"><code>instancePartitionsId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-instance_partitions_id"><code>instance_partitions_id</code></a>, <a href="#parameter-operations_id"><code>operations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a long-running operation. This method indicates that the client is no longer interested in the operation result. It does not cancel the operation. If the server doesn't support this method, it returns `google.rpc.Code.UNIMPLEMENTED`.</td>
 </tr>
 <tr>
     <td><a href="#projects_instance_configs_operations_delete"><CopyableCode code="projects_instance_configs_operations_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instanceConfigsId"><code>instanceConfigsId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a></td>
+    <td><a href="#parameter-instance_configs_id"><code>instance_configs_id</code></a>, <a href="#parameter-operations_id"><code>operations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a long-running operation. This method indicates that the client is no longer interested in the operation result. It does not cancel the operation. If the server doesn't support this method, it returns `google.rpc.Code.UNIMPLEMENTED`.</td>
 </tr>
 <tr>
     <td><a href="#projects_instances_operations_delete"><CopyableCode code="projects_instances_operations_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-operations_id"><code>operations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a long-running operation. This method indicates that the client is no longer interested in the operation result. It does not cancel the operation. If the server doesn't support this method, it returns `google.rpc.Code.UNIMPLEMENTED`.</td>
 </tr>
 <tr>
     <td><a href="#projects_instance_configs_operations_cancel"><CopyableCode code="projects_instance_configs_operations_cancel" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instanceConfigsId"><code>instanceConfigsId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a></td>
+    <td><a href="#parameter-instanceConfigsId"><code>instanceConfigsId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Starts asynchronous cancellation on a long-running operation. The server makes a best effort to cancel the operation, but success is not guaranteed. If the server doesn't support this method, it returns `google.rpc.Code.UNIMPLEMENTED`. Clients can use Operations.GetOperation or other methods to check whether the cancellation succeeded or whether the operation completed despite cancellation. On successful cancellation, the operation is not deleted; instead, it becomes an operation with an Operation.error value with a google.rpc.Status.code of `1`, corresponding to `Code.CANCELLED`.</td>
 </tr>
 <tr>
     <td><a href="#projects_instance_configs_ssd_caches_operations_cancel"><CopyableCode code="projects_instance_configs_ssd_caches_operations_cancel" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instanceConfigsId"><code>instanceConfigsId</code></a>, <a href="#parameter-ssdCachesId"><code>ssdCachesId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a></td>
+    <td><a href="#parameter-instanceConfigsId"><code>instanceConfigsId</code></a>, <a href="#parameter-ssdCachesId"><code>ssdCachesId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Starts asynchronous cancellation on a long-running operation. The server makes a best effort to cancel the operation, but success is not guaranteed. If the server doesn't support this method, it returns `google.rpc.Code.UNIMPLEMENTED`. Clients can use Operations.GetOperation or other methods to check whether the cancellation succeeded or whether the operation completed despite cancellation. On successful cancellation, the operation is not deleted; instead, it becomes an operation with an Operation.error value with a google.rpc.Status.code of `1`, corresponding to `Code.CANCELLED`.</td>
 </tr>
 <tr>
     <td><a href="#projects_instances_backups_operations_cancel"><CopyableCode code="projects_instances_backups_operations_cancel" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-backupsId"><code>backupsId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a></td>
+    <td><a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-backupsId"><code>backupsId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Starts asynchronous cancellation on a long-running operation. The server makes a best effort to cancel the operation, but success is not guaranteed. If the server doesn't support this method, it returns `google.rpc.Code.UNIMPLEMENTED`. Clients can use Operations.GetOperation or other methods to check whether the cancellation succeeded or whether the operation completed despite cancellation. On successful cancellation, the operation is not deleted; instead, it becomes an operation with an Operation.error value with a google.rpc.Status.code of `1`, corresponding to `Code.CANCELLED`.</td>
 </tr>
 <tr>
     <td><a href="#projects_instances_databases_operations_cancel"><CopyableCode code="projects_instances_databases_operations_cancel" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a></td>
+    <td><a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Starts asynchronous cancellation on a long-running operation. The server makes a best effort to cancel the operation, but success is not guaranteed. If the server doesn't support this method, it returns `google.rpc.Code.UNIMPLEMENTED`. Clients can use Operations.GetOperation or other methods to check whether the cancellation succeeded or whether the operation completed despite cancellation. On successful cancellation, the operation is not deleted; instead, it becomes an operation with an Operation.error value with a google.rpc.Status.code of `1`, corresponding to `Code.CANCELLED`.</td>
 </tr>
 <tr>
     <td><a href="#projects_instances_instance_partitions_operations_cancel"><CopyableCode code="projects_instances_instance_partitions_operations_cancel" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-instancePartitionsId"><code>instancePartitionsId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a></td>
+    <td><a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-instancePartitionsId"><code>instancePartitionsId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Starts asynchronous cancellation on a long-running operation. The server makes a best effort to cancel the operation, but success is not guaranteed. If the server doesn't support this method, it returns `google.rpc.Code.UNIMPLEMENTED`. Clients can use Operations.GetOperation or other methods to check whether the cancellation succeeded or whether the operation completed despite cancellation. On successful cancellation, the operation is not deleted; instead, it becomes an operation with an Operation.error value with a google.rpc.Status.code of `1`, corresponding to `Code.CANCELLED`.</td>
 </tr>
 <tr>
     <td><a href="#projects_instances_operations_cancel"><CopyableCode code="projects_instances_operations_cancel" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a></td>
+    <td><a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Starts asynchronous cancellation on a long-running operation. The server makes a best effort to cancel the operation, but success is not guaranteed. If the server doesn't support this method, it returns `google.rpc.Code.UNIMPLEMENTED`. Clients can use Operations.GetOperation or other methods to check whether the cancellation succeeded or whether the operation completed despite cancellation. On successful cancellation, the operation is not deleted; instead, it becomes an operation with an Operation.error value with a google.rpc.Status.code of `1`, corresponding to `Code.CANCELLED`.</td>
 </tr>
@@ -723,10 +723,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-backups_id">
+    <td><CopyableCode code="backups_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: backupsId)</td>
+</tr>
 <tr id="parameter-databasesId">
     <td><CopyableCode code="databasesId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-databases_id">
+    <td><CopyableCode code="databases_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: databasesId)</td>
 </tr>
 <tr id="parameter-instanceConfigsId">
     <td><CopyableCode code="instanceConfigsId" /></td>
@@ -738,45 +748,70 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-instance_configs_id">
+    <td><CopyableCode code="instance_configs_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: instanceConfigsId)</td>
+</tr>
+<tr id="parameter-instance_partitions_id">
+    <td><CopyableCode code="instance_partitions_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: instancePartitionsId)</td>
+</tr>
 <tr id="parameter-instancesId">
     <td><CopyableCode code="instancesId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-instances_id">
+    <td><CopyableCode code="instances_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: instancesId)</td>
 </tr>
 <tr id="parameter-operationsId">
     <td><CopyableCode code="operationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-operations_id">
+    <td><CopyableCode code="operations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: operationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-ssdCachesId">
     <td><CopyableCode code="ssdCachesId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-ssd_caches_id">
+    <td><CopyableCode code="ssd_caches_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: ssdCachesId)</td>
+</tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-returnPartialSuccess">
-    <td><CopyableCode code="returnPartialSuccess" /></td>
+<tr id="parameter-return_partial_success">
+    <td><CopyableCode code="return_partial_success" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: returnPartialSuccess)</td>
 </tr>
 </tbody>
 </table>
@@ -812,10 +847,10 @@ error,
 metadata,
 response
 FROM google.spanner.operations
-WHERE projectsId = '{{ projectsId }}' -- required
-AND instanceConfigsId = '{{ instanceConfigsId }}' -- required
-AND ssdCachesId = '{{ ssdCachesId }}' -- required
-AND operationsId = '{{ operationsId }}' -- required
+WHERE instance_configs_id = '{{ instance_configs_id }}' -- required
+AND ssd_caches_id = '{{ ssd_caches_id }}' -- required
+AND operations_id = '{{ operations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -831,10 +866,10 @@ error,
 metadata,
 response
 FROM google.spanner.operations
-WHERE projectsId = '{{ projectsId }}' -- required
-AND instancesId = '{{ instancesId }}' -- required
-AND backupsId = '{{ backupsId }}' -- required
-AND operationsId = '{{ operationsId }}' -- required
+WHERE instances_id = '{{ instances_id }}' -- required
+AND backups_id = '{{ backups_id }}' -- required
+AND operations_id = '{{ operations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -850,10 +885,10 @@ error,
 metadata,
 response
 FROM google.spanner.operations
-WHERE projectsId = '{{ projectsId }}' -- required
-AND instancesId = '{{ instancesId }}' -- required
-AND databasesId = '{{ databasesId }}' -- required
-AND operationsId = '{{ operationsId }}' -- required
+WHERE instances_id = '{{ instances_id }}' -- required
+AND databases_id = '{{ databases_id }}' -- required
+AND operations_id = '{{ operations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -869,10 +904,10 @@ error,
 metadata,
 response
 FROM google.spanner.operations
-WHERE projectsId = '{{ projectsId }}' -- required
-AND instancesId = '{{ instancesId }}' -- required
-AND instancePartitionsId = '{{ instancePartitionsId }}' -- required
-AND operationsId = '{{ operationsId }}' -- required
+WHERE instances_id = '{{ instances_id }}' -- required
+AND instance_partitions_id = '{{ instance_partitions_id }}' -- required
+AND operations_id = '{{ operations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -888,9 +923,9 @@ error,
 metadata,
 response
 FROM google.spanner.operations
-WHERE projectsId = '{{ projectsId }}' -- required
-AND instanceConfigsId = '{{ instanceConfigsId }}' -- required
-AND operationsId = '{{ operationsId }}' -- required
+WHERE instance_configs_id = '{{ instance_configs_id }}' -- required
+AND operations_id = '{{ operations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -906,13 +941,13 @@ error,
 metadata,
 response
 FROM google.spanner.operations
-WHERE projectsId = '{{ projectsId }}' -- required
-AND instanceConfigsId = '{{ instanceConfigsId }}' -- required
-AND ssdCachesId = '{{ ssdCachesId }}' -- required
+WHERE instance_configs_id = '{{ instance_configs_id }}' -- required
+AND ssd_caches_id = '{{ ssd_caches_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND return_partial_success = '{{ return_partial_success }}'
 ;
 ```
 </TabItem>
@@ -928,13 +963,13 @@ error,
 metadata,
 response
 FROM google.spanner.operations
-WHERE projectsId = '{{ projectsId }}' -- required
-AND instancesId = '{{ instancesId }}' -- required
-AND backupsId = '{{ backupsId }}' -- required
+WHERE instances_id = '{{ instances_id }}' -- required
+AND backups_id = '{{ backups_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND return_partial_success = '{{ return_partial_success }}'
 ;
 ```
 </TabItem>
@@ -950,13 +985,13 @@ error,
 metadata,
 response
 FROM google.spanner.operations
-WHERE projectsId = '{{ projectsId }}' -- required
-AND instancesId = '{{ instancesId }}' -- required
-AND databasesId = '{{ databasesId }}' -- required
+WHERE instances_id = '{{ instances_id }}' -- required
+AND databases_id = '{{ databases_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND return_partial_success = '{{ return_partial_success }}'
 ;
 ```
 </TabItem>
@@ -972,13 +1007,13 @@ error,
 metadata,
 response
 FROM google.spanner.operations
-WHERE projectsId = '{{ projectsId }}' -- required
-AND instancesId = '{{ instancesId }}' -- required
-AND instancePartitionsId = '{{ instancePartitionsId }}' -- required
+WHERE instances_id = '{{ instances_id }}' -- required
+AND instance_partitions_id = '{{ instance_partitions_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND return_partial_success = '{{ return_partial_success }}'
 ;
 ```
 </TabItem>
@@ -994,9 +1029,9 @@ error,
 metadata,
 response
 FROM google.spanner.operations
-WHERE projectsId = '{{ projectsId }}' -- required
-AND instancesId = '{{ instancesId }}' -- required
-AND operationsId = '{{ operationsId }}' -- required
+WHERE instances_id = '{{ instances_id }}' -- required
+AND operations_id = '{{ operations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -1012,12 +1047,12 @@ error,
 metadata,
 response
 FROM google.spanner.operations
-WHERE projectsId = '{{ projectsId }}' -- required
-AND instanceConfigsId = '{{ instanceConfigsId }}' -- required
+WHERE instance_configs_id = '{{ instance_configs_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND return_partial_success = '{{ return_partial_success }}'
 ;
 ```
 </TabItem>
@@ -1033,12 +1068,12 @@ error,
 metadata,
 response
 FROM google.spanner.operations
-WHERE projectsId = '{{ projectsId }}' -- required
-AND instancesId = '{{ instancesId }}' -- required
+WHERE instances_id = '{{ instances_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND return_partial_success = '{{ return_partial_success }}'
 ;
 ```
 </TabItem>
@@ -1064,10 +1099,10 @@ Deletes a long-running operation. This method indicates that the client is no lo
 
 ```sql
 DELETE FROM google.spanner.operations
-WHERE projectsId = '{{ projectsId }}' --required
-AND instanceConfigsId = '{{ instanceConfigsId }}' --required
-AND ssdCachesId = '{{ ssdCachesId }}' --required
-AND operationsId = '{{ operationsId }}' --required
+WHERE instance_configs_id = '{{ instance_configs_id }}' --required
+AND ssd_caches_id = '{{ ssd_caches_id }}' --required
+AND operations_id = '{{ operations_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -1077,10 +1112,10 @@ Deletes a long-running operation. This method indicates that the client is no lo
 
 ```sql
 DELETE FROM google.spanner.operations
-WHERE projectsId = '{{ projectsId }}' --required
-AND instancesId = '{{ instancesId }}' --required
-AND backupsId = '{{ backupsId }}' --required
-AND operationsId = '{{ operationsId }}' --required
+WHERE instances_id = '{{ instances_id }}' --required
+AND backups_id = '{{ backups_id }}' --required
+AND operations_id = '{{ operations_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -1090,10 +1125,10 @@ Deletes a long-running operation. This method indicates that the client is no lo
 
 ```sql
 DELETE FROM google.spanner.operations
-WHERE projectsId = '{{ projectsId }}' --required
-AND instancesId = '{{ instancesId }}' --required
-AND databasesId = '{{ databasesId }}' --required
-AND operationsId = '{{ operationsId }}' --required
+WHERE instances_id = '{{ instances_id }}' --required
+AND databases_id = '{{ databases_id }}' --required
+AND operations_id = '{{ operations_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -1103,10 +1138,10 @@ Deletes a long-running operation. This method indicates that the client is no lo
 
 ```sql
 DELETE FROM google.spanner.operations
-WHERE projectsId = '{{ projectsId }}' --required
-AND instancesId = '{{ instancesId }}' --required
-AND instancePartitionsId = '{{ instancePartitionsId }}' --required
-AND operationsId = '{{ operationsId }}' --required
+WHERE instances_id = '{{ instances_id }}' --required
+AND instance_partitions_id = '{{ instance_partitions_id }}' --required
+AND operations_id = '{{ operations_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -1116,9 +1151,9 @@ Deletes a long-running operation. This method indicates that the client is no lo
 
 ```sql
 DELETE FROM google.spanner.operations
-WHERE projectsId = '{{ projectsId }}' --required
-AND instanceConfigsId = '{{ instanceConfigsId }}' --required
-AND operationsId = '{{ operationsId }}' --required
+WHERE instance_configs_id = '{{ instance_configs_id }}' --required
+AND operations_id = '{{ operations_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -1128,9 +1163,9 @@ Deletes a long-running operation. This method indicates that the client is no lo
 
 ```sql
 DELETE FROM google.spanner.operations
-WHERE projectsId = '{{ projectsId }}' --required
-AND instancesId = '{{ instancesId }}' --required
-AND operationsId = '{{ operationsId }}' --required
+WHERE instances_id = '{{ instances_id }}' --required
+AND operations_id = '{{ operations_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -1138,6 +1173,8 @@ AND operationsId = '{{ operationsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_instance_configs_operations_cancel"
@@ -1156,9 +1193,9 @@ Starts asynchronous cancellation on a long-running operation. The server makes a
 
 ```sql
 EXEC google.spanner.operations.projects_instance_configs_operations_cancel 
-@projectsId='{{ projectsId }}' --required, 
 @instanceConfigsId='{{ instanceConfigsId }}' --required, 
-@operationsId='{{ operationsId }}' --required
+@operationsId='{{ operationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -1168,10 +1205,10 @@ Starts asynchronous cancellation on a long-running operation. The server makes a
 
 ```sql
 EXEC google.spanner.operations.projects_instance_configs_ssd_caches_operations_cancel 
-@projectsId='{{ projectsId }}' --required, 
 @instanceConfigsId='{{ instanceConfigsId }}' --required, 
 @ssdCachesId='{{ ssdCachesId }}' --required, 
-@operationsId='{{ operationsId }}' --required
+@operationsId='{{ operationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -1181,10 +1218,10 @@ Starts asynchronous cancellation on a long-running operation. The server makes a
 
 ```sql
 EXEC google.spanner.operations.projects_instances_backups_operations_cancel 
-@projectsId='{{ projectsId }}' --required, 
 @instancesId='{{ instancesId }}' --required, 
 @backupsId='{{ backupsId }}' --required, 
-@operationsId='{{ operationsId }}' --required
+@operationsId='{{ operationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -1194,10 +1231,10 @@ Starts asynchronous cancellation on a long-running operation. The server makes a
 
 ```sql
 EXEC google.spanner.operations.projects_instances_databases_operations_cancel 
-@projectsId='{{ projectsId }}' --required, 
 @instancesId='{{ instancesId }}' --required, 
 @databasesId='{{ databasesId }}' --required, 
-@operationsId='{{ operationsId }}' --required
+@operationsId='{{ operationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -1207,10 +1244,10 @@ Starts asynchronous cancellation on a long-running operation. The server makes a
 
 ```sql
 EXEC google.spanner.operations.projects_instances_instance_partitions_operations_cancel 
-@projectsId='{{ projectsId }}' --required, 
 @instancesId='{{ instancesId }}' --required, 
 @instancePartitionsId='{{ instancePartitionsId }}' --required, 
-@operationsId='{{ operationsId }}' --required
+@operationsId='{{ operationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -1220,9 +1257,9 @@ Starts asynchronous cancellation on a long-running operation. The server makes a
 
 ```sql
 EXEC google.spanner.operations.projects_instances_operations_cancel 
-@projectsId='{{ projectsId }}' --required, 
 @instancesId='{{ instancesId }}' --required, 
-@operationsId='{{ operationsId }}' --required
+@operationsId='{{ operationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>

@@ -157,29 +157,29 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a>, <a href="#parameter-metadataImportsId"><code>metadataImportsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-services_id"><code>services_id</code></a>, <a href="#parameter-metadata_imports_id"><code>metadata_imports_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets details of a single import.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-services_id"><code>services_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists imports in a service.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a></td>
-    <td><a href="#parameter-metadataImportId"><code>metadataImportId</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-services_id"><code>services_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-metadata_import_id"><code>metadata_import_id</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Creates a new MetadataImport in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a>, <a href="#parameter-metadataImportsId"><code>metadataImportsId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-services_id"><code>services_id</code></a>, <a href="#parameter-metadata_imports_id"><code>metadata_imports_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a single import. Only the description field of MetadataImport is supported to be updated.</td>
 </tr>
 </tbody>
@@ -198,60 +198,60 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
-<tr id="parameter-metadataImportsId">
-    <td><CopyableCode code="metadataImportsId" /></td>
+<tr id="parameter-metadata_imports_id">
+    <td><CopyableCode code="metadata_imports_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: metadataImportsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-servicesId">
-    <td><CopyableCode code="servicesId" /></td>
+<tr id="parameter-services_id">
+    <td><CopyableCode code="services_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: servicesId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-metadataImportId">
-    <td><CopyableCode code="metadataImportId" /></td>
+<tr id="parameter-metadata_import_id">
+    <td><CopyableCode code="metadata_import_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: metadataImportId)</td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -279,10 +279,10 @@ endTime,
 state,
 updateTime
 FROM google.metastore.metadata_imports
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND servicesId = '{{ servicesId }}' -- required
-AND metadataImportsId = '{{ metadataImportsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND services_id = '{{ services_id }}' -- required
+AND metadata_imports_id = '{{ metadata_imports_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -300,13 +300,13 @@ endTime,
 state,
 updateTime
 FROM google.metastore.metadata_imports
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND servicesId = '{{ servicesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND services_id = '{{ services_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -331,21 +331,21 @@ INSERT INTO google.metastore.metadata_imports (
 data__databaseDump,
 data__description,
 data__name,
+locations_id,
+services_id,
 projectsId,
-locationsId,
-servicesId,
-metadataImportId,
-requestId
+metadata_import_id,
+request_id
 )
 SELECT 
 '{{ databaseDump }}',
 '{{ description }}',
 '{{ name }}',
+'{{ locations_id }}',
+'{{ services_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ servicesId }}',
-'{{ metadataImportId }}',
-'{{ requestId }}'
+'{{ metadata_import_id }}',
+'{{ request_id }}'
 RETURNING
 name,
 done,
@@ -360,14 +360,14 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: metadata_imports
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the metadata_imports resource.
+    - name: services_id
+      value: "{{ services_id }}"
+      description: Required parameter for the metadata_imports resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the metadata_imports resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the metadata_imports resource.
-    - name: servicesId
-      value: "{{ servicesId }}"
       description: Required parameter for the metadata_imports resource.
     - name: databaseDump
       description: |
@@ -385,10 +385,10 @@ response
       value: "{{ name }}"
       description: |
         Immutable. Identifier. The relative resource name of the metadata import, of the form:projects/{project_number}/locations/{location_id}/services/{service_id}/metadataImports/{metadata_import_id}.
-    - name: metadataImportId
-      value: "{{ metadataImportId }}"
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: metadata_import_id
+      value: "{{ metadata_import_id }}"
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -414,12 +414,12 @@ data__databaseDump = '{{ databaseDump }}',
 data__description = '{{ description }}',
 data__name = '{{ name }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND servicesId = '{{ servicesId }}' --required
-AND metadataImportsId = '{{ metadataImportsId }}' --required
-AND requestId = '{{ requestId}}'
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND services_id = '{{ services_id }}' --required
+AND metadata_imports_id = '{{ metadata_imports_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id}}'
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,

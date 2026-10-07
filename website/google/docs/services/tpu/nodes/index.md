@@ -357,49 +357,49 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-nodesId"><code>nodesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-nodes_id"><code>nodes_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the details of a node.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists nodes.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-nodeId"><code>nodeId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-node_id"><code>node_id</code></a></td>
     <td>Creates a node.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-nodesId"><code>nodesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-nodes_id"><code>nodes_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the configurations of a node.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-nodesId"><code>nodesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-nodes_id"><code>nodes_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a node.</td>
 </tr>
 <tr>
     <td><a href="#start"><CopyableCode code="start" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-nodesId"><code>nodesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-nodesId"><code>nodesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Starts a node.</td>
 </tr>
 <tr>
     <td><a href="#stop"><CopyableCode code="stop" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-nodesId"><code>nodesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-nodesId"><code>nodesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Stops a node. This operation is only available with single TPU nodes.</td>
 </tr>
@@ -424,35 +424,45 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-nodesId">
     <td><CopyableCode code="nodesId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-nodes_id">
+    <td><CopyableCode code="nodes_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: nodesId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-nodeId">
-    <td><CopyableCode code="nodeId" /></td>
+<tr id="parameter-node_id">
+    <td><CopyableCode code="node_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: nodeId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -500,9 +510,9 @@ symptoms,
 tags,
 upcomingMaintenance
 FROM google.tpu.nodes
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND nodesId = '{{ nodesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND nodes_id = '{{ nodes_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -540,10 +550,10 @@ symptoms,
 tags,
 upcomingMaintenance
 FROM google.tpu.nodes
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -581,9 +591,9 @@ data__schedulingConfig,
 data__serviceAccount,
 data__shieldedInstanceConfig,
 data__tags,
+locations_id,
 projectsId,
-locationsId,
-nodeId
+node_id
 )
 SELECT 
 '{{ acceleratorConfig }}',
@@ -602,9 +612,9 @@ SELECT
 '{{ serviceAccount }}',
 '{{ shieldedInstanceConfig }}',
 '{{ tags }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ nodeId }}'
+'{{ node_id }}'
 RETURNING
 name,
 done,
@@ -619,11 +629,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: nodes
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the nodes resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the nodes resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the nodes resource.
     - name: acceleratorConfig
       description: |
@@ -714,8 +724,8 @@ response
         - "{{ tags }}"
       description: |
         Tags to apply to the TPU Node. Tags are used to identify valid sources or targets for network firewalls.
-    - name: nodeId
-      value: "{{ nodeId }}"
+    - name: node_id
+      value: "{{ node_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -754,10 +764,10 @@ data__serviceAccount = '{{ serviceAccount }}',
 data__shieldedInstanceConfig = '{{ shieldedInstanceConfig }}',
 data__tags = '{{ tags }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND nodesId = '{{ nodesId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND nodes_id = '{{ nodes_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -783,9 +793,9 @@ Deletes a node.
 
 ```sql
 DELETE FROM google.tpu.nodes
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND nodesId = '{{ nodesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND nodes_id = '{{ nodes_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -793,6 +803,8 @@ AND nodesId = '{{ nodesId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="start"
@@ -807,9 +819,9 @@ Starts a node.
 
 ```sql
 EXEC google.tpu.nodes.start 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@nodesId='{{ nodesId }}' --required
+@nodesId='{{ nodesId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -819,9 +831,9 @@ Stops a node. This operation is only available with single TPU nodes.
 
 ```sql
 EXEC google.tpu.nodes.stop 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@nodesId='{{ nodesId }}' --required
+@nodesId='{{ nodesId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>

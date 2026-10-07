@@ -117,14 +117,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#nodes_nodes_get"><CopyableCode code="nodes_nodes_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-nodesId"><code>nodesId</code></a>, <a href="#parameter-nodesId1"><code>nodesId1</code></a></td>
+    <td><a href="#parameter-nodes_id"><code>nodes_id</code></a>, <a href="#parameter-nodes_id_1"><code>nodes_id_1</code></a></td>
     <td></td>
     <td>Returns a requested node.</td>
 </tr>
 <tr>
     <td><a href="#nodes_get"><CopyableCode code="nodes_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-nodesId"><code>nodesId</code></a></td>
+    <td><a href="#parameter-nodes_id"><code>nodes_id</code></a></td>
     <td></td>
     <td>Returns a requested node.</td>
 </tr>
@@ -144,15 +144,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-nodesId">
-    <td><CopyableCode code="nodesId" /></td>
+<tr id="parameter-nodes_id">
+    <td><CopyableCode code="nodes_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: nodesId)</td>
 </tr>
-<tr id="parameter-nodesId1">
-    <td><CopyableCode code="nodesId1" /></td>
+<tr id="parameter-nodes_id_1">
+    <td><CopyableCode code="nodes_id_1" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: nodesId1)</td>
 </tr>
 </tbody>
 </table>
@@ -176,8 +176,8 @@ name,
 displayName,
 sasUserIds
 FROM google.prod_tt_sasportal.node
-WHERE nodesId = '{{ nodesId }}' -- required
-AND nodesId1 = '{{ nodesId1 }}' -- required
+WHERE nodes_id = '{{ nodes_id }}' -- required
+AND nodes_id_1 = '{{ nodes_id_1 }}' -- required
 ;
 ```
 </TabItem>
@@ -191,7 +191,7 @@ name,
 displayName,
 sasUserIds
 FROM google.prod_tt_sasportal.node
-WHERE nodesId = '{{ nodesId }}' -- required
+WHERE nodes_id = '{{ nodes_id }}' -- required
 ;
 ```
 </TabItem>

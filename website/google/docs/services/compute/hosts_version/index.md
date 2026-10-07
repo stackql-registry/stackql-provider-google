@@ -85,6 +85,11 @@ The following fields are returned by `SELECT` queries:
     <td>[Output Only] If errors are generated during processing of the operation, this field will be populated.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="getHealthOperationMetadata" /></td>
+    <td><code>object</code></td>
+    <td>Output only. Metadata for GetHealth operations. (id: GetHealthOperationMetadata)</td>
+</tr>
+<tr>
     <td><CopyableCode code="getVersionOperationMetadata" /></td>
     <td><code>object</code></td>
     <td> (id: GetVersionOperationMetadata)</td>
@@ -207,8 +212,8 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_version"><CopyableCode code="get_version" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-association"><code>association</code></a>, <a href="#parameter-host"><code>host</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-association"><code>association</code></a>, <a href="#parameter-host"><code>host</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Allows customers to get SBOM versions of a host.</td>
 </tr>
 </tbody>
@@ -240,17 +245,17 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-zone">
     <td><CopyableCode code="zone" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
 </tbody>
 </table>
@@ -276,6 +281,7 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -297,11 +303,11 @@ user,
 warnings,
 zone
 FROM google.compute.hosts_version
-WHERE project = '{{ project }}' -- required
-AND zone = '{{ zone }}' -- required
+WHERE zone = '{{ zone }}' -- required
 AND association = '{{ association }}' -- required
 AND host = '{{ host }}' -- required
-AND requestId = '{{ requestId }}'
+AND project = '{{ project }}' -- required
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>

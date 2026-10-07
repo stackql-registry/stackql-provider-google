@@ -127,35 +127,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workforcePoolsId"><code>workforcePoolsId</code></a>, <a href="#parameter-providersId"><code>providersId</code></a>, <a href="#parameter-scimTenantsId"><code>scimTenantsId</code></a>, <a href="#parameter-tokensId"><code>tokensId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workforce_pools_id"><code>workforce_pools_id</code></a>, <a href="#parameter-providers_id"><code>providers_id</code></a>, <a href="#parameter-scim_tenants_id"><code>scim_tenants_id</code></a>, <a href="#parameter-tokens_id"><code>tokens_id</code></a></td>
     <td></td>
     <td>Gemini Enterprise only. Gets an individual WorkforcePoolProviderScimToken.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workforcePoolsId"><code>workforcePoolsId</code></a>, <a href="#parameter-providersId"><code>providersId</code></a>, <a href="#parameter-scimTenantsId"><code>scimTenantsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-showDeleted"><code>showDeleted</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workforce_pools_id"><code>workforce_pools_id</code></a>, <a href="#parameter-providers_id"><code>providers_id</code></a>, <a href="#parameter-scim_tenants_id"><code>scim_tenants_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-show_deleted"><code>show_deleted</code></a></td>
     <td>Gemini Enterprise only. Lists all non-deleted WorkforcePoolProviderScimTokenss in a WorkforcePoolProviderScimTenant. If `show_deleted` is set to `true`, then deleted SCIM tokens are also listed.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workforcePoolsId"><code>workforcePoolsId</code></a>, <a href="#parameter-providersId"><code>providersId</code></a>, <a href="#parameter-scimTenantsId"><code>scimTenantsId</code></a></td>
-    <td><a href="#parameter-workforcePoolProviderScimTokenId"><code>workforcePoolProviderScimTokenId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workforce_pools_id"><code>workforce_pools_id</code></a>, <a href="#parameter-providers_id"><code>providers_id</code></a>, <a href="#parameter-scim_tenants_id"><code>scim_tenants_id</code></a></td>
+    <td><a href="#parameter-workforce_pool_provider_scim_token_id"><code>workforce_pool_provider_scim_token_id</code></a></td>
     <td>Gemini Enterprise only. Creates a new WorkforcePoolProviderScimToken in a WorkforcePoolProviderScimTenant. You cannot reuse the name of a deleted SCIM token until 30 days after deletion.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workforcePoolsId"><code>workforcePoolsId</code></a>, <a href="#parameter-providersId"><code>providersId</code></a>, <a href="#parameter-scimTenantsId"><code>scimTenantsId</code></a>, <a href="#parameter-tokensId"><code>tokensId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workforce_pools_id"><code>workforce_pools_id</code></a>, <a href="#parameter-providers_id"><code>providers_id</code></a>, <a href="#parameter-scim_tenants_id"><code>scim_tenants_id</code></a>, <a href="#parameter-tokens_id"><code>tokens_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Gemini Enterprise only. Updates an existing WorkforcePoolProviderScimToken.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workforcePoolsId"><code>workforcePoolsId</code></a>, <a href="#parameter-providersId"><code>providersId</code></a>, <a href="#parameter-scimTenantsId"><code>scimTenantsId</code></a>, <a href="#parameter-tokensId"><code>tokensId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workforce_pools_id"><code>workforce_pools_id</code></a>, <a href="#parameter-providers_id"><code>providers_id</code></a>, <a href="#parameter-scim_tenants_id"><code>scim_tenants_id</code></a>, <a href="#parameter-tokens_id"><code>tokens_id</code></a></td>
     <td></td>
     <td>Gemini Enterprise only. Deletes a WorkforcePoolProviderScimToken. You can undelete a SCIM token for 30 days. After 30 days, the SCIM token is permanently deleted. You cannot update deleted SCIM tokens, however, you can view and list them.</td>
 </tr>
@@ -175,55 +175,55 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
-<tr id="parameter-providersId">
-    <td><CopyableCode code="providersId" /></td>
+<tr id="parameter-providers_id">
+    <td><CopyableCode code="providers_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: providersId)</td>
 </tr>
-<tr id="parameter-scimTenantsId">
-    <td><CopyableCode code="scimTenantsId" /></td>
+<tr id="parameter-scim_tenants_id">
+    <td><CopyableCode code="scim_tenants_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: scimTenantsId)</td>
 </tr>
-<tr id="parameter-tokensId">
-    <td><CopyableCode code="tokensId" /></td>
+<tr id="parameter-tokens_id">
+    <td><CopyableCode code="tokens_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: tokensId)</td>
 </tr>
-<tr id="parameter-workforcePoolsId">
-    <td><CopyableCode code="workforcePoolsId" /></td>
+<tr id="parameter-workforce_pools_id">
+    <td><CopyableCode code="workforce_pools_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: workforcePoolsId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-showDeleted">
-    <td><CopyableCode code="showDeleted" /></td>
+<tr id="parameter-show_deleted">
+    <td><CopyableCode code="show_deleted" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: showDeleted)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
-<tr id="parameter-workforcePoolProviderScimTokenId">
-    <td><CopyableCode code="workforcePoolProviderScimTokenId" /></td>
+<tr id="parameter-workforce_pool_provider_scim_token_id">
+    <td><CopyableCode code="workforce_pool_provider_scim_token_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: workforcePoolProviderScimTokenId)</td>
 </tr>
 </tbody>
 </table>
@@ -248,11 +248,11 @@ displayName,
 securityToken,
 state
 FROM google.iam.tokens
-WHERE locationsId = '{{ locationsId }}' -- required
-AND workforcePoolsId = '{{ workforcePoolsId }}' -- required
-AND providersId = '{{ providersId }}' -- required
-AND scimTenantsId = '{{ scimTenantsId }}' -- required
-AND tokensId = '{{ tokensId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND workforce_pools_id = '{{ workforce_pools_id }}' -- required
+AND providers_id = '{{ providers_id }}' -- required
+AND scim_tenants_id = '{{ scim_tenants_id }}' -- required
+AND tokens_id = '{{ tokens_id }}' -- required
 ;
 ```
 </TabItem>
@@ -267,13 +267,13 @@ displayName,
 securityToken,
 state
 FROM google.iam.tokens
-WHERE locationsId = '{{ locationsId }}' -- required
-AND workforcePoolsId = '{{ workforcePoolsId }}' -- required
-AND providersId = '{{ providersId }}' -- required
-AND scimTenantsId = '{{ scimTenantsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND showDeleted = '{{ showDeleted }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND workforce_pools_id = '{{ workforce_pools_id }}' -- required
+AND providers_id = '{{ providers_id }}' -- required
+AND scim_tenants_id = '{{ scim_tenants_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND show_deleted = '{{ show_deleted }}'
 ;
 ```
 </TabItem>
@@ -297,20 +297,20 @@ Gemini Enterprise only. Creates a new WorkforcePoolProviderScimToken in a Workfo
 INSERT INTO google.iam.tokens (
 data__displayName,
 data__name,
-locationsId,
-workforcePoolsId,
-providersId,
-scimTenantsId,
-workforcePoolProviderScimTokenId
+locations_id,
+workforce_pools_id,
+providers_id,
+scim_tenants_id,
+workforce_pool_provider_scim_token_id
 )
 SELECT 
 '{{ displayName }}',
 '{{ name }}',
-'{{ locationsId }}',
-'{{ workforcePoolsId }}',
-'{{ providersId }}',
-'{{ scimTenantsId }}',
-'{{ workforcePoolProviderScimTokenId }}'
+'{{ locations_id }}',
+'{{ workforce_pools_id }}',
+'{{ providers_id }}',
+'{{ scim_tenants_id }}',
+'{{ workforce_pool_provider_scim_token_id }}'
 RETURNING
 name,
 displayName,
@@ -324,17 +324,17 @@ state
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: tokens
   props:
-    - name: locationsId
-      value: "{{ locationsId }}"
+    - name: locations_id
+      value: "{{ locations_id }}"
       description: Required parameter for the tokens resource.
-    - name: workforcePoolsId
-      value: "{{ workforcePoolsId }}"
+    - name: workforce_pools_id
+      value: "{{ workforce_pools_id }}"
       description: Required parameter for the tokens resource.
-    - name: providersId
-      value: "{{ providersId }}"
+    - name: providers_id
+      value: "{{ providers_id }}"
       description: Required parameter for the tokens resource.
-    - name: scimTenantsId
-      value: "{{ scimTenantsId }}"
+    - name: scim_tenants_id
+      value: "{{ scim_tenants_id }}"
       description: Required parameter for the tokens resource.
     - name: displayName
       value: "{{ displayName }}"
@@ -344,8 +344,8 @@ state
       value: "{{ name }}"
       description: |
         Identifier. Gemini Enterprise only. The resource name of the SCIM Token. Format: \`locations/{location}/workforcePools/{workforce_pool}/providers/ {workforce_pool_provider}/scimTenants/{scim_tenant}/tokens/{token}\`
-    - name: workforcePoolProviderScimTokenId
-      value: "{{ workforcePoolProviderScimTokenId }}"
+    - name: workforce_pool_provider_scim_token_id
+      value: "{{ workforce_pool_provider_scim_token_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -370,12 +370,12 @@ SET
 data__displayName = '{{ displayName }}',
 data__name = '{{ name }}'
 WHERE 
-locationsId = '{{ locationsId }}' --required
-AND workforcePoolsId = '{{ workforcePoolsId }}' --required
-AND providersId = '{{ providersId }}' --required
-AND scimTenantsId = '{{ scimTenantsId }}' --required
-AND tokensId = '{{ tokensId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND workforce_pools_id = '{{ workforce_pools_id }}' --required
+AND providers_id = '{{ providers_id }}' --required
+AND scim_tenants_id = '{{ scim_tenants_id }}' --required
+AND tokens_id = '{{ tokens_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 displayName,
@@ -400,11 +400,11 @@ Gemini Enterprise only. Deletes a WorkforcePoolProviderScimToken. You can undele
 
 ```sql
 DELETE FROM google.iam.tokens
-WHERE locationsId = '{{ locationsId }}' --required
-AND workforcePoolsId = '{{ workforcePoolsId }}' --required
-AND providersId = '{{ providersId }}' --required
-AND scimTenantsId = '{{ scimTenantsId }}' --required
-AND tokensId = '{{ tokensId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND workforce_pools_id = '{{ workforce_pools_id }}' --required
+AND providers_id = '{{ providers_id }}' --required
+AND scim_tenants_id = '{{ scim_tenants_id }}' --required
+AND tokens_id = '{{ tokens_id }}' --required
 ;
 ```
 </TabItem>

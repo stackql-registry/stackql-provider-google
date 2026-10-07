@@ -53,21 +53,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_provision"><CopyableCode code="projects_locations_provision" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Provisions the project resource. During the process, related systems will get prepared and initialized. Caller must read the [Terms for data use](https://cloud.google.com/retail/data-use-terms), and optionally specify in request to provide consent to that service terms.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_set_up_data_connector"><CopyableCode code="projects_locations_set_up_data_connector" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates a Collection and sets up the DataConnector for it. To stop a DataConnector after setup, use the CollectionService.DeleteCollection method.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_set_up_data_connector_v2"><CopyableCode code="projects_locations_set_up_data_connector_v2" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-collectionDisplayName"><code>collectionDisplayName</code></a>, <a href="#parameter-collectionId"><code>collectionId</code></a></td>
     <td>Creates a Collection and sets up the DataConnector for it. To stop a DataConnector after setup, use the CollectionService.DeleteCollection method.</td>
 </tr>
@@ -95,7 +95,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-collectionDisplayName">
     <td><CopyableCode code="collectionDisplayName" /></td>
@@ -112,6 +112,8 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
     defaultValue="projects_locations_provision"
     values={[
@@ -126,8 +128,8 @@ Provisions the project resource. During the process, related systems will get pr
 
 ```sql
 EXEC google.discoveryengine.locations.projects_locations_provision 
-@projectsId='{{ projectsId }}' --required, 
-@locationsId='{{ locationsId }}' --required 
+@locationsId='{{ locationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "acceptDataUseTerms": {{ acceptDataUseTerms }}, 
@@ -143,8 +145,8 @@ Creates a Collection and sets up the DataConnector for it. To stop a DataConnect
 
 ```sql
 EXEC google.discoveryengine.locations.projects_locations_set_up_data_connector 
-@projectsId='{{ projectsId }}' --required, 
-@locationsId='{{ locationsId }}' --required 
+@locationsId='{{ locationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "collectionDisplayName": "{{ collectionDisplayName }}", 
@@ -160,8 +162,8 @@ Creates a Collection and sets up the DataConnector for it. To stop a DataConnect
 
 ```sql
 EXEC google.discoveryengine.locations.projects_locations_set_up_data_connector_v2 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required, 
 @collectionDisplayName='{{ collectionDisplayName }}', 
 @collectionId='{{ collectionId }}' 
 @@json=

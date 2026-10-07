@@ -207,91 +207,91 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-conversionWorkspacesId"><code>conversionWorkspacesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-conversion_workspaces_id"><code>conversion_workspaces_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets details of a single conversion workspace.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists conversion workspaces in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-conversionWorkspaceId"><code>conversionWorkspaceId</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-conversion_workspace_id"><code>conversion_workspace_id</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Creates a new conversion workspace in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-conversionWorkspacesId"><code>conversionWorkspacesId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-conversion_workspaces_id"><code>conversion_workspaces_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the parameters of a single conversion workspace.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-conversionWorkspacesId"><code>conversionWorkspacesId</code></a></td>
-    <td><a href="#parameter-force"><code>force</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-conversion_workspaces_id"><code>conversion_workspaces_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-force"><code>force</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes a single conversion workspace.</td>
 </tr>
 <tr>
     <td><a href="#apply"><CopyableCode code="apply" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-conversionWorkspacesId"><code>conversionWorkspacesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-conversionWorkspacesId"><code>conversionWorkspacesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Applies draft tree onto a specific destination database.</td>
 </tr>
 <tr>
     <td><a href="#commit"><CopyableCode code="commit" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-conversionWorkspacesId"><code>conversionWorkspacesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-conversionWorkspacesId"><code>conversionWorkspacesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Marks all the data in the conversion workspace as committed.</td>
 </tr>
 <tr>
     <td><a href="#convert"><CopyableCode code="convert" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-conversionWorkspacesId"><code>conversionWorkspacesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-conversionWorkspacesId"><code>conversionWorkspacesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates a draft tree schema for the destination database.</td>
 </tr>
 <tr>
     <td><a href="#describe_conversion_workspace_revisions"><CopyableCode code="describe_conversion_workspace_revisions" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-conversionWorkspacesId"><code>conversionWorkspacesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-conversionWorkspacesId"><code>conversionWorkspacesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-commitId"><code>commitId</code></a></td>
     <td>Retrieves a list of committed revisions of a specific conversion workspace.</td>
 </tr>
 <tr>
     <td><a href="#describe_database_entities"><CopyableCode code="describe_database_entities" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-conversionWorkspacesId"><code>conversionWorkspacesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-conversionWorkspacesId"><code>conversionWorkspacesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-commitId"><code>commitId</code></a>, <a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-tree"><code>tree</code></a>, <a href="#parameter-uncommitted"><code>uncommitted</code></a>, <a href="#parameter-view"><code>view</code></a></td>
     <td>Describes the database entities tree for a specific conversion workspace and a specific tree type. Database entities are not resources like conversion workspaces or mapping rules, and they can't be created, updated or deleted. Instead, they are simple data objects describing the structure of the client database.</td>
 </tr>
 <tr>
     <td><a href="#rollback"><CopyableCode code="rollback" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-conversionWorkspacesId"><code>conversionWorkspacesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-conversionWorkspacesId"><code>conversionWorkspacesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Rolls back a conversion workspace to the last committed snapshot.</td>
 </tr>
 <tr>
     <td><a href="#search_background_jobs"><CopyableCode code="search_background_jobs" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-conversionWorkspacesId"><code>conversionWorkspacesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-conversionWorkspacesId"><code>conversionWorkspacesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-completedUntilTime"><code>completedUntilTime</code></a>, <a href="#parameter-maxSize"><code>maxSize</code></a>, <a href="#parameter-returnMostRecentPerJobType"><code>returnMostRecentPerJobType</code></a></td>
     <td>Searches/lists the background jobs for a specific conversion workspace. The background jobs are not resources like conversion workspaces or mapping rules, and they can't be created, updated or deleted. Instead, they are a way to expose the data plane jobs log.</td>
 </tr>
 <tr>
     <td><a href="#seed"><CopyableCode code="seed" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-conversionWorkspacesId"><code>conversionWorkspacesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-conversionWorkspacesId"><code>conversionWorkspacesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Imports a snapshot of the source database into the conversion workspace.</td>
 </tr>
@@ -316,15 +316,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-conversion_workspaces_id">
+    <td><CopyableCode code="conversion_workspaces_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: conversionWorkspacesId)</td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-commitId">
     <td><CopyableCode code="commitId" /></td>
@@ -336,10 +346,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string (google-datetime)</code></td>
     <td></td>
 </tr>
-<tr id="parameter-conversionWorkspaceId">
-    <td><CopyableCode code="conversionWorkspaceId" /></td>
+<tr id="parameter-conversion_workspace_id">
+    <td><CopyableCode code="conversion_workspace_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: conversionWorkspaceId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
@@ -366,10 +376,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
+    <td><code>integer (int32)</code></td>
+    <td> (wire: pageSize)</td>
+</tr>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
+</tr>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: requestId)</td>
 </tr>
 <tr id="parameter-returnMostRecentPerJobType">
     <td><CopyableCode code="returnMostRecentPerJobType" /></td>
@@ -386,10 +406,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>boolean</code></td>
     <td></td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 <tr id="parameter-view">
     <td><CopyableCode code="view" /></td>
@@ -427,9 +447,9 @@ source,
 sourceProvider,
 updateTime
 FROM google.datamigration.conversion_workspaces
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND conversionWorkspacesId = '{{ conversionWorkspacesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND conversion_workspaces_id = '{{ conversion_workspaces_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -452,11 +472,11 @@ source,
 sourceProvider,
 updateTime
 FROM google.datamigration.conversion_workspaces
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -485,10 +505,10 @@ data__globalSettings,
 data__name,
 data__source,
 data__sourceProvider,
+locations_id,
 projectsId,
-locationsId,
-conversionWorkspaceId,
-requestId
+conversion_workspace_id,
+request_id
 )
 SELECT 
 '{{ destination }}',
@@ -498,10 +518,10 @@ SELECT
 '{{ name }}',
 '{{ source }}',
 '{{ sourceProvider }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ conversionWorkspaceId }}',
-'{{ requestId }}'
+'{{ conversion_workspace_id }}',
+'{{ request_id }}'
 RETURNING
 name,
 done,
@@ -516,11 +536,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: conversion_workspaces
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the conversion_workspaces resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the conversion_workspaces resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the conversion_workspaces resource.
     - name: destination
       description: |
@@ -556,10 +576,10 @@ response
       description: |
         Optional. The provider for the source database.
       valid_values: ['DATABASE_PROVIDER_UNSPECIFIED', 'CLOUDSQL', 'RDS', 'AURORA', 'ALLOYDB', 'AZURE_DATABASE']
-    - name: conversionWorkspaceId
-      value: "{{ conversionWorkspaceId }}"
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: conversion_workspace_id
+      value: "{{ conversion_workspace_id }}"
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -589,11 +609,11 @@ data__name = '{{ name }}',
 data__source = '{{ source }}',
 data__sourceProvider = '{{ sourceProvider }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND conversionWorkspacesId = '{{ conversionWorkspacesId }}' --required
-AND requestId = '{{ requestId}}'
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND conversion_workspaces_id = '{{ conversion_workspaces_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id}}'
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -619,11 +639,11 @@ Deletes a single conversion workspace.
 
 ```sql
 DELETE FROM google.datamigration.conversion_workspaces
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND conversionWorkspacesId = '{{ conversionWorkspacesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND conversion_workspaces_id = '{{ conversion_workspaces_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 AND force = '{{ force }}'
-AND requestId = '{{ requestId }}'
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>
@@ -631,6 +651,8 @@ AND requestId = '{{ requestId }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="apply"
@@ -651,9 +673,9 @@ Applies draft tree onto a specific destination database.
 
 ```sql
 EXEC google.datamigration.conversion_workspaces.apply 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@conversionWorkspacesId='{{ conversionWorkspacesId }}' --required 
+@conversionWorkspacesId='{{ conversionWorkspacesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "autoCommit": {{ autoCommit }}, 
@@ -670,9 +692,9 @@ Marks all the data in the conversion workspace as committed.
 
 ```sql
 EXEC google.datamigration.conversion_workspaces.commit 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@conversionWorkspacesId='{{ conversionWorkspacesId }}' --required 
+@conversionWorkspacesId='{{ conversionWorkspacesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "commitName": "{{ commitName }}"
@@ -686,9 +708,9 @@ Creates a draft tree schema for the destination database.
 
 ```sql
 EXEC google.datamigration.conversion_workspaces.convert 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@conversionWorkspacesId='{{ conversionWorkspacesId }}' --required 
+@conversionWorkspacesId='{{ conversionWorkspacesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "autoCommit": {{ autoCommit }}, 
@@ -704,9 +726,9 @@ Retrieves a list of committed revisions of a specific conversion workspace.
 
 ```sql
 EXEC google.datamigration.conversion_workspaces.describe_conversion_workspace_revisions 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @conversionWorkspacesId='{{ conversionWorkspacesId }}' --required, 
+@projectsId='{{ projectsId }}' --required, 
 @commitId='{{ commitId }}'
 ;
 ```
@@ -717,9 +739,9 @@ Describes the database entities tree for a specific conversion workspace and a s
 
 ```sql
 EXEC google.datamigration.conversion_workspaces.describe_database_entities 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @conversionWorkspacesId='{{ conversionWorkspacesId }}' --required, 
+@projectsId='{{ projectsId }}' --required, 
 @commitId='{{ commitId }}', 
 @filter='{{ filter }}', 
 @pageSize='{{ pageSize }}', 
@@ -736,9 +758,9 @@ Rolls back a conversion workspace to the last committed snapshot.
 
 ```sql
 EXEC google.datamigration.conversion_workspaces.rollback 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@conversionWorkspacesId='{{ conversionWorkspacesId }}' --required
+@conversionWorkspacesId='{{ conversionWorkspacesId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -748,9 +770,9 @@ Searches/lists the background jobs for a specific conversion workspace. The back
 
 ```sql
 EXEC google.datamigration.conversion_workspaces.search_background_jobs 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @conversionWorkspacesId='{{ conversionWorkspacesId }}' --required, 
+@projectsId='{{ projectsId }}' --required, 
 @completedUntilTime='{{ completedUntilTime }}', 
 @maxSize='{{ maxSize }}', 
 @returnMostRecentPerJobType={{ returnMostRecentPerJobType }}
@@ -763,9 +785,9 @@ Imports a snapshot of the source database into the conversion workspace.
 
 ```sql
 EXEC google.datamigration.conversion_workspaces.seed 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@conversionWorkspacesId='{{ conversionWorkspacesId }}' --required 
+@conversionWorkspacesId='{{ conversionWorkspacesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "autoCommit": {{ autoCommit }}, 

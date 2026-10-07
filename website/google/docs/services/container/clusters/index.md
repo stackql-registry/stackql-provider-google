@@ -1432,168 +1432,168 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_clusters_get"><CopyableCode code="projects_locations_clusters_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a></td>
-    <td><a href="#parameter-clusterId"><code>clusterId</code></a>, <a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-zone"><code>zone</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-clusters_id"><code>clusters_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-cluster_id"><code>cluster_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-zone"><code>zone</code></a></td>
     <td>Gets the details of a specific cluster.</td>
 </tr>
 <tr>
     <td><a href="#projects_zones_clusters_get"><CopyableCode code="projects_zones_clusters_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-clusterId"><code>clusterId</code></a></td>
+    <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-cluster_id"><code>cluster_id</code></a></td>
     <td><a href="#parameter-name"><code>name</code></a></td>
     <td>Gets the details of a specific cluster.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_clusters_list"><CopyableCode code="projects_locations_clusters_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-zone"><code>zone</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-zone"><code>zone</code></a></td>
     <td>Lists all clusters owned by a project in either the specified zone or all zones.</td>
 </tr>
 <tr>
     <td><a href="#projects_zones_clusters_list"><CopyableCode code="projects_zones_clusters_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-zone"><code>zone</code></a></td>
+    <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-zone"><code>zone</code></a></td>
     <td><a href="#parameter-parent"><code>parent</code></a></td>
     <td>Lists all clusters owned by a project in either the specified zone or all zones.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_clusters_create"><CopyableCode code="projects_locations_clusters_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates a cluster, consisting of the specified number and type of Google Compute Engine instances. By default, the cluster is created in the project's [default network](https://cloud.google.com/compute/docs/networks-and-firewalls#networks). One firewall is added for the cluster. After cluster creation, the kubelet creates routes for each node to allow the containers on that node to communicate with all other instances in the cluster. Finally, an entry is added to the project's global metadata indicating which CIDR range the cluster is using.</td>
 </tr>
 <tr>
     <td><a href="#projects_zones_clusters_create"><CopyableCode code="projects_zones_clusters_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-zone"><code>zone</code></a></td>
+    <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-zone"><code>zone</code></a></td>
     <td></td>
     <td>Creates a cluster, consisting of the specified number and type of Google Compute Engine instances. By default, the cluster is created in the project's [default network](https://cloud.google.com/compute/docs/networks-and-firewalls#networks). One firewall is added for the cluster. After cluster creation, the kubelet creates routes for each node to allow the containers on that node to communicate with all other instances in the cluster. Finally, an entry is added to the project's global metadata indicating which CIDR range the cluster is using.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_clusters_update"><CopyableCode code="projects_locations_clusters_update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-clusters_id"><code>clusters_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Updates the settings of a specific cluster.</td>
 </tr>
 <tr>
     <td><a href="#projects_zones_clusters_update"><CopyableCode code="projects_zones_clusters_update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-clusterId"><code>clusterId</code></a></td>
+    <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-cluster_id"><code>cluster_id</code></a></td>
     <td></td>
     <td>Updates the settings of a specific cluster.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_clusters_delete"><CopyableCode code="projects_locations_clusters_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a></td>
-    <td><a href="#parameter-clusterId"><code>clusterId</code></a>, <a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-zone"><code>zone</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-clusters_id"><code>clusters_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-cluster_id"><code>cluster_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-zone"><code>zone</code></a></td>
     <td>Deletes the cluster, including the Kubernetes endpoint and all worker nodes. Firewalls and routes that were configured during cluster creation are also deleted. Other Google Compute Engine resources that might be in use by the cluster, such as load balancer resources, are not deleted if they weren't present when the cluster was initially created.</td>
 </tr>
 <tr>
     <td><a href="#projects_zones_clusters_delete"><CopyableCode code="projects_zones_clusters_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-clusterId"><code>clusterId</code></a></td>
+    <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-cluster_id"><code>cluster_id</code></a></td>
     <td><a href="#parameter-name"><code>name</code></a></td>
     <td>Deletes the cluster, including the Kubernetes endpoint and all worker nodes. Firewalls and routes that were configured during cluster creation are also deleted. Other Google Compute Engine resources that might be in use by the cluster, such as load balancer resources, are not deleted if they weren't present when the cluster was initially created.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_clusters_check_autopilot_compatibility"><CopyableCode code="projects_locations_clusters_check_autopilot_compatibility" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Checks the cluster compatibility with Autopilot mode, and returns a list of compatibility issues.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_clusters_complete_control_plane_upgrade"><CopyableCode code="projects_locations_clusters_complete_control_plane_upgrade" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>CompleteControlPlaneUpgrade completes the rollback-safe upgrade by performing the step two upgrade for a specific cluster.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_clusters_complete_ip_rotation"><CopyableCode code="projects_locations_clusters_complete_ip_rotation" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Completes master IP rotation.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_clusters_set_addons"><CopyableCode code="projects_locations_clusters_set_addons" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Sets the addons for a specific cluster.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_clusters_set_legacy_abac"><CopyableCode code="projects_locations_clusters_set_legacy_abac" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Enables or disables the ABAC authorization mechanism on a cluster.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_clusters_set_locations"><CopyableCode code="projects_locations_clusters_set_locations" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Sets the locations for a specific cluster. Deprecated. Use [projects.locations.clusters.update](https://cloud.google.com/kubernetes-engine/docs/reference/rest/v1/projects.locations.clusters/update) instead.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_clusters_set_logging"><CopyableCode code="projects_locations_clusters_set_logging" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Sets the logging service for a specific cluster.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_clusters_set_maintenance_policy"><CopyableCode code="projects_locations_clusters_set_maintenance_policy" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Sets the maintenance policy for a cluster.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_clusters_set_master_auth"><CopyableCode code="projects_locations_clusters_set_master_auth" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Sets master auth materials. Currently supports changing the admin password or a specific cluster, either via password generation or explicitly setting the password.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_clusters_set_monitoring"><CopyableCode code="projects_locations_clusters_set_monitoring" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Sets the monitoring service for a specific cluster.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_clusters_set_network_policy"><CopyableCode code="projects_locations_clusters_set_network_policy" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Enables or disables Network Policy for a cluster.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_clusters_set_resource_labels"><CopyableCode code="projects_locations_clusters_set_resource_labels" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Sets labels on a cluster.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_clusters_start_ip_rotation"><CopyableCode code="projects_locations_clusters_start_ip_rotation" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Starts master IP rotation.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_clusters_update_master"><CopyableCode code="projects_locations_clusters_update_master" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Updates the master for a specific cluster.</td>
 </tr>
@@ -1607,7 +1607,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_zones_clusters_complete_control_plane_upgrade"><CopyableCode code="projects_zones_clusters_complete_control_plane_upgrade" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-zonesId"><code>zonesId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a></td>
+    <td><a href="#parameter-zonesId"><code>zonesId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>CompleteControlPlaneUpgrade completes the rollback-safe upgrade by performing the step two upgrade for a specific cluster.</td>
 </tr>
@@ -1709,25 +1709,45 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-cluster_id">
+    <td><CopyableCode code="cluster_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: clusterId)</td>
+</tr>
 <tr id="parameter-clustersId">
     <td><CopyableCode code="clustersId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-clusters_id">
+    <td><CopyableCode code="clusters_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: clustersId)</td>
 </tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectId">
     <td><CopyableCode code="projectId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-project_id">
+    <td><CopyableCode code="project_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: projectId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-zone">
     <td><CopyableCode code="zone" /></td>
@@ -1739,10 +1759,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-clusterId">
-    <td><CopyableCode code="clusterId" /></td>
+<tr id="parameter-cluster_id">
+    <td><CopyableCode code="cluster_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: clusterId)</td>
 </tr>
 <tr id="parameter-name">
     <td><CopyableCode code="name" /></td>
@@ -1754,10 +1774,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-projectId">
-    <td><CopyableCode code="projectId" /></td>
+<tr id="parameter-project_id">
+    <td><CopyableCode code="project_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectId)</td>
 </tr>
 <tr id="parameter-zone">
     <td><CopyableCode code="zone" /></td>
@@ -1872,11 +1892,11 @@ verticalPodAutoscaling,
 workloadIdentityConfig,
 zone
 FROM google.container.clusters
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND clustersId = '{{ clustersId }}' -- required
-AND clusterId = '{{ clusterId }}'
-AND projectId = '{{ projectId }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND clusters_id = '{{ clusters_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND cluster_id = '{{ cluster_id }}'
+AND project_id = '{{ project_id }}'
 AND zone = '{{ zone }}'
 ;
 ```
@@ -1975,9 +1995,9 @@ verticalPodAutoscaling,
 workloadIdentityConfig,
 zone
 FROM google.container.clusters
-WHERE projectId = '{{ projectId }}' -- required
+WHERE project_id = '{{ project_id }}' -- required
 AND zone = '{{ zone }}' -- required
-AND clusterId = '{{ clusterId }}' -- required
+AND cluster_id = '{{ cluster_id }}' -- required
 AND name = '{{ name }}'
 ;
 ```
@@ -2076,9 +2096,9 @@ verticalPodAutoscaling,
 workloadIdentityConfig,
 zone
 FROM google.container.clusters
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND projectId = '{{ projectId }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND project_id = '{{ project_id }}'
 AND zone = '{{ zone }}'
 ;
 ```
@@ -2092,7 +2112,7 @@ SELECT
 clusters,
 missingZones
 FROM google.container.clusters
-WHERE projectId = '{{ projectId }}' -- required
+WHERE project_id = '{{ project_id }}' -- required
 AND zone = '{{ zone }}' -- required
 AND parent = '{{ parent }}'
 ;
@@ -2121,16 +2141,16 @@ data__cluster,
 data__parent,
 data__projectId,
 data__zone,
-projectsId,
-locationsId
+locations_id,
+projectsId
 )
 SELECT 
 '{{ cluster }}',
 '{{ parent }}',
 '{{ projectId }}',
 '{{ zone }}',
-'{{ projectsId }}',
-'{{ locationsId }}'
+'{{ locations_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 clusterConditions,
@@ -2160,7 +2180,7 @@ data__cluster,
 data__parent,
 data__projectId,
 data__zone,
-projectId,
+project_id,
 zone
 )
 SELECT 
@@ -2168,7 +2188,7 @@ SELECT
 '{{ parent }}',
 '{{ projectId }}',
 '{{ zone }}',
-'{{ projectId }}',
+'{{ project_id }}',
 '{{ zone }}'
 RETURNING
 name,
@@ -2194,14 +2214,14 @@ zone
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: clusters
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the clusters resource.
     - name: projectsId
       value: "{{ projectsId }}"
       description: Required parameter for the clusters resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the clusters resource.
-    - name: projectId
-      value: "{{ projectId }}"
+    - name: project_id
+      value: "{{ project_id }}"
       description: Required parameter for the clusters resource.
     - name: zone
       value: "{{ zone }}"
@@ -3286,9 +3306,9 @@ data__projectId = '{{ projectId }}',
 data__update = '{{ update }}',
 data__zone = '{{ zone }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND clustersId = '{{ clustersId }}' --required
+locations_id = '{{ locations_id }}' --required
+AND clusters_id = '{{ clusters_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 RETURNING
 name,
 clusterConditions,
@@ -3320,9 +3340,9 @@ data__projectId = '{{ projectId }}',
 data__update = '{{ update }}',
 data__zone = '{{ zone }}'
 WHERE 
-projectId = '{{ projectId }}' --required
+project_id = '{{ project_id }}' --required
 AND zone = '{{ zone }}' --required
-AND clusterId = '{{ clusterId }}' --required
+AND cluster_id = '{{ cluster_id }}' --required
 RETURNING
 name,
 clusterConditions,
@@ -3359,11 +3379,11 @@ Deletes the cluster, including the Kubernetes endpoint and all worker nodes. Fir
 
 ```sql
 DELETE FROM google.container.clusters
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND clustersId = '{{ clustersId }}' --required
-AND clusterId = '{{ clusterId }}'
-AND projectId = '{{ projectId }}'
+WHERE locations_id = '{{ locations_id }}' --required
+AND clusters_id = '{{ clusters_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND cluster_id = '{{ cluster_id }}'
+AND project_id = '{{ project_id }}'
 AND zone = '{{ zone }}'
 ;
 ```
@@ -3374,9 +3394,9 @@ Deletes the cluster, including the Kubernetes endpoint and all worker nodes. Fir
 
 ```sql
 DELETE FROM google.container.clusters
-WHERE projectId = '{{ projectId }}' --required
+WHERE project_id = '{{ project_id }}' --required
 AND zone = '{{ zone }}' --required
-AND clusterId = '{{ clusterId }}' --required
+AND cluster_id = '{{ cluster_id }}' --required
 AND name = '{{ name }}'
 ;
 ```
@@ -3385,6 +3405,8 @@ AND name = '{{ name }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_locations_clusters_check_autopilot_compatibility"
@@ -3424,9 +3446,9 @@ Checks the cluster compatibility with Autopilot mode, and returns a list of comp
 
 ```sql
 EXEC google.container.clusters.projects_locations_clusters_check_autopilot_compatibility 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@clustersId='{{ clustersId }}' --required
+@clustersId='{{ clustersId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -3436,9 +3458,9 @@ CompleteControlPlaneUpgrade completes the rollback-safe upgrade by performing th
 
 ```sql
 EXEC google.container.clusters.projects_locations_clusters_complete_control_plane_upgrade 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@clustersId='{{ clustersId }}' --required 
+@clustersId='{{ clustersId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "version": "{{ version }}"
@@ -3452,9 +3474,9 @@ Completes master IP rotation.
 
 ```sql
 EXEC google.container.clusters.projects_locations_clusters_complete_ip_rotation 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@clustersId='{{ clustersId }}' --required 
+@clustersId='{{ clustersId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "clusterId": "{{ clusterId }}", 
@@ -3471,9 +3493,9 @@ Sets the addons for a specific cluster.
 
 ```sql
 EXEC google.container.clusters.projects_locations_clusters_set_addons 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@clustersId='{{ clustersId }}' --required 
+@clustersId='{{ clustersId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "addonsConfig": "{{ addonsConfig }}", 
@@ -3491,9 +3513,9 @@ Enables or disables the ABAC authorization mechanism on a cluster.
 
 ```sql
 EXEC google.container.clusters.projects_locations_clusters_set_legacy_abac 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@clustersId='{{ clustersId }}' --required 
+@clustersId='{{ clustersId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "clusterId": "{{ clusterId }}", 
@@ -3511,9 +3533,9 @@ Sets the locations for a specific cluster. Deprecated. Use [projects.locations.c
 
 ```sql
 EXEC google.container.clusters.projects_locations_clusters_set_locations 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@clustersId='{{ clustersId }}' --required 
+@clustersId='{{ clustersId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "clusterId": "{{ clusterId }}", 
@@ -3531,9 +3553,9 @@ Sets the logging service for a specific cluster.
 
 ```sql
 EXEC google.container.clusters.projects_locations_clusters_set_logging 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@clustersId='{{ clustersId }}' --required 
+@clustersId='{{ clustersId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "clusterId": "{{ clusterId }}", 
@@ -3551,9 +3573,9 @@ Sets the maintenance policy for a cluster.
 
 ```sql
 EXEC google.container.clusters.projects_locations_clusters_set_maintenance_policy 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@clustersId='{{ clustersId }}' --required 
+@clustersId='{{ clustersId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "clusterId": "{{ clusterId }}", 
@@ -3571,9 +3593,9 @@ Sets master auth materials. Currently supports changing the admin password or a 
 
 ```sql
 EXEC google.container.clusters.projects_locations_clusters_set_master_auth 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@clustersId='{{ clustersId }}' --required 
+@clustersId='{{ clustersId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "action": "{{ action }}", 
@@ -3592,9 +3614,9 @@ Sets the monitoring service for a specific cluster.
 
 ```sql
 EXEC google.container.clusters.projects_locations_clusters_set_monitoring 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@clustersId='{{ clustersId }}' --required 
+@clustersId='{{ clustersId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "clusterId": "{{ clusterId }}", 
@@ -3612,9 +3634,9 @@ Enables or disables Network Policy for a cluster.
 
 ```sql
 EXEC google.container.clusters.projects_locations_clusters_set_network_policy 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@clustersId='{{ clustersId }}' --required 
+@clustersId='{{ clustersId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "clusterId": "{{ clusterId }}", 
@@ -3632,9 +3654,9 @@ Sets labels on a cluster.
 
 ```sql
 EXEC google.container.clusters.projects_locations_clusters_set_resource_labels 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@clustersId='{{ clustersId }}' --required 
+@clustersId='{{ clustersId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "clusterId": "{{ clusterId }}", 
@@ -3653,9 +3675,9 @@ Starts master IP rotation.
 
 ```sql
 EXEC google.container.clusters.projects_locations_clusters_start_ip_rotation 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@clustersId='{{ clustersId }}' --required 
+@clustersId='{{ clustersId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "clusterId": "{{ clusterId }}", 
@@ -3673,9 +3695,9 @@ Updates the master for a specific cluster.
 
 ```sql
 EXEC google.container.clusters.projects_locations_clusters_update_master 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@clustersId='{{ clustersId }}' --required 
+@clustersId='{{ clustersId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "clusterId": "{{ clusterId }}", 
@@ -3713,9 +3735,9 @@ CompleteControlPlaneUpgrade completes the rollback-safe upgrade by performing th
 
 ```sql
 EXEC google.container.clusters.projects_zones_clusters_complete_control_plane_upgrade 
-@projectsId='{{ projectsId }}' --required, 
 @zonesId='{{ zonesId }}' --required, 
-@clustersId='{{ clustersId }}' --required 
+@clustersId='{{ clustersId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "version": "{{ version }}"

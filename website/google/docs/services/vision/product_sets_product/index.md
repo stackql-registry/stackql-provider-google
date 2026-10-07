@@ -53,14 +53,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_product_sets_add_product"><CopyableCode code="projects_locations_product_sets_add_product" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-productSetsId"><code>productSetsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-product_sets_id"><code>product_sets_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Adds a Product to the specified ProductSet. If the Product is already present, no change is made. One Product can be added to at most 100 ProductSets. Possible errors: * Returns NOT_FOUND if the Product or the ProductSet doesn't exist.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_product_sets_remove_product"><CopyableCode code="projects_locations_product_sets_remove_product" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-productSetsId"><code>productSetsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-product_sets_id"><code>product_sets_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Removes a Product from the specified ProductSet.</td>
 </tr>
@@ -80,20 +80,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
-<tr id="parameter-productSetsId">
-    <td><CopyableCode code="productSetsId" /></td>
+<tr id="parameter-product_sets_id">
+    <td><CopyableCode code="product_sets_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: productSetsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 </tbody>
 </table>
@@ -114,15 +114,15 @@ Adds a Product to the specified ProductSet. If the Product is already present, n
 ```sql
 INSERT INTO google.vision.product_sets_product (
 data__product,
-projectsId,
-locationsId,
-productSetsId
+locations_id,
+product_sets_id,
+projectsId
 )
 SELECT 
 '{{ product }}',
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ productSetsId }}'
+'{{ locations_id }}',
+'{{ product_sets_id }}',
+'{{ projectsId }}'
 ;
 ```
 </TabItem>
@@ -131,14 +131,14 @@ SELECT
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: product_sets_product
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the product_sets_product resource.
+    - name: product_sets_id
+      value: "{{ product_sets_id }}"
+      description: Required parameter for the product_sets_product resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the product_sets_product resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the product_sets_product resource.
-    - name: productSetsId
-      value: "{{ productSetsId }}"
       description: Required parameter for the product_sets_product resource.
     - name: product
       value: "{{ product }}"
@@ -164,9 +164,9 @@ Removes a Product from the specified ProductSet.
 
 ```sql
 DELETE FROM google.vision.product_sets_product
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND productSetsId = '{{ productSetsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND product_sets_id = '{{ product_sets_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

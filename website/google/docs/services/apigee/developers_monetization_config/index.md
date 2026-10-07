@@ -77,14 +77,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_developers_get_monetization_config"><CopyableCode code="organizations_developers_get_monetization_config" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-developersId"><code>developersId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-developers_id"><code>developers_id</code></a></td>
     <td></td>
     <td>Gets the monetization configuration for the developer.</td>
 </tr>
 <tr>
     <td><a href="#organizations_developers_update_monetization_config"><CopyableCode code="organizations_developers_update_monetization_config" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-developersId"><code>developersId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-developers_id"><code>developers_id</code></a></td>
     <td></td>
     <td>Updates the monetization configuration for the developer.</td>
 </tr>
@@ -104,15 +104,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-developersId">
-    <td><CopyableCode code="developersId" /></td>
+<tr id="parameter-developers_id">
+    <td><CopyableCode code="developers_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: developersId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
 </tbody>
 </table>
@@ -133,8 +133,8 @@ Gets the monetization configuration for the developer.
 SELECT
 billingType
 FROM google.apigee.developers_monetization_config
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND developersId = '{{ developersId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND developers_id = '{{ developers_id }}' -- required
 ;
 ```
 </TabItem>
@@ -158,8 +158,8 @@ REPLACE google.apigee.developers_monetization_config
 SET 
 data__billingType = '{{ billingType }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND developersId = '{{ developersId }}' --required
+organizations_id = '{{ organizations_id }}' --required
+AND developers_id = '{{ developers_id }}' --required
 RETURNING
 billingType;
 ```

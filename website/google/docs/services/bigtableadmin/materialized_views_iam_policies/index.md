@@ -87,21 +87,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_iam_policy"><CopyableCode code="get_iam_policy" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-materializedViewsId"><code>materializedViewsId</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-materialized_views_id"><code>materialized_views_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the access control policy for an instance resource. Returns an empty policy if an instance exists but does not have a policy set.</td>
 </tr>
 <tr>
     <td><a href="#set_iam_policy"><CopyableCode code="set_iam_policy" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-materializedViewsId"><code>materializedViewsId</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-materialized_views_id"><code>materialized_views_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Sets the access control policy on an instance resource. Replaces any existing policy.</td>
 </tr>
 <tr>
     <td><a href="#test_iam_permissions"><CopyableCode code="test_iam_permissions" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-materializedViewsId"><code>materializedViewsId</code></a></td>
+    <td><a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-materializedViewsId"><code>materializedViewsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Returns permissions that the caller has on the specified instance resource.</td>
 </tr>
@@ -126,15 +126,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-instances_id">
+    <td><CopyableCode code="instances_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: instancesId)</td>
+</tr>
 <tr id="parameter-materializedViewsId">
     <td><CopyableCode code="materializedViewsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-materialized_views_id">
+    <td><CopyableCode code="materialized_views_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: materializedViewsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 </tbody>
 </table>
@@ -157,9 +167,9 @@ condition,
 members,
 role
 FROM google.bigtableadmin.materialized_views_iam_policies
-WHERE projectsId = '{{ projectsId }}' -- required
-AND instancesId = '{{ instancesId }}' -- required
-AND materializedViewsId = '{{ materializedViewsId }}' -- required
+WHERE instances_id = '{{ instances_id }}' -- required
+AND materialized_views_id = '{{ materialized_views_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -184,9 +194,9 @@ SET
 data__policy = '{{ policy }}',
 data__updateMask = '{{ updateMask }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND instancesId = '{{ instancesId }}' --required
-AND materializedViewsId = '{{ materializedViewsId }}' --required
+instances_id = '{{ instances_id }}' --required
+AND materialized_views_id = '{{ materialized_views_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 RETURNING
 auditConfigs,
 bindings,
@@ -198,6 +208,8 @@ version;
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="test_iam_permissions"
@@ -211,9 +223,9 @@ Returns permissions that the caller has on the specified instance resource.
 
 ```sql
 EXEC google.bigtableadmin.materialized_views_iam_policies.test_iam_permissions 
-@projectsId='{{ projectsId }}' --required, 
 @instancesId='{{ instancesId }}' --required, 
-@materializedViewsId='{{ materializedViewsId }}' --required 
+@materializedViewsId='{{ materializedViewsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "permissions": "{{ permissions }}"

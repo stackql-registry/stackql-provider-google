@@ -32,8 +32,42 @@ Creates, updates, deletes, gets or lists a <code>responses</code> resource.
 
 The following fields are returned by `SELECT` queries:
 
-`SELECT` not supported for this resource, use `SHOW METHODS` to view available operations for the resource.
+<Tabs
+    defaultValue="get"
+    values={[
+        { label: 'get', value: 'get' }
+    ]}
+>
+<TabItem value="get">
 
+<table>
+<thead>
+    <tr>
+    <th>Name</th>
+    <th>Datatype</th>
+    <th>Description</th>
+    </tr>
+</thead>
+<tbody>
+<tr>
+    <td><CopyableCode code="contentType" /></td>
+    <td><code>string</code></td>
+    <td>The HTTP Content-Type header value specifying the content type of the body.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="data" /></td>
+    <td><code>string (byte)</code></td>
+    <td>The HTTP request/response body as raw binary.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="extensions" /></td>
+    <td><code>array</code></td>
+    <td>Application specific response metadata. Must be set in the first response for streaming APIs.</td>
+</tr>
+</tbody>
+</table>
+</TabItem>
+</Tabs>
 
 ## Methods
 
@@ -51,9 +85,23 @@ The following methods are available for this resource:
 </thead>
 <tbody>
 <tr>
+    <td><a href="#get"><CopyableCode code="get" /></a></td>
+    <td><CopyableCode code="select" /></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-endpoints_id"><code>endpoints_id</code></a>, <a href="#parameter-responses_id"><code>responses_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td></td>
+    <td>Gets the response from the endpoint.</td>
+</tr>
+<tr>
+    <td><a href="#delete"><CopyableCode code="delete" /></a></td>
+    <td><CopyableCode code="delete" /></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-endpoints_id"><code>endpoints_id</code></a>, <a href="#parameter-responses_id"><code>responses_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td></td>
+    <td>Deletes the response from the endpoint.</td>
+</tr>
+<tr>
     <td><a href="#compact"><CopyableCode code="compact" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-publishersId"><code>publishersId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-publishersId"><code>publishersId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-deployedModelId"><code>deployedModelId</code></a></td>
     <td>Forwards arbitrary HTTP requests for both streaming and non-streaming cases. To use this method, invoke_route_prefix must be set to allow the paths that will be specified in the request.</td>
 </tr>
@@ -73,20 +121,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
+<tr id="parameter-endpoints_id">
+    <td><CopyableCode code="endpoints_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: endpointsId)</td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-publishersId">
     <td><CopyableCode code="publishersId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-responses_id">
+    <td><CopyableCode code="responses_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: responsesId)</td>
 </tr>
 <tr id="parameter-deployedModelId">
     <td><CopyableCode code="deployedModelId" /></td>
@@ -96,7 +159,61 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 </tbody>
 </table>
 
+## `SELECT` examples
+
+<Tabs
+    defaultValue="get"
+    values={[
+        { label: 'get', value: 'get' }
+    ]}
+>
+<TabItem value="get">
+
+Gets the response from the endpoint.
+
+```sql
+SELECT
+contentType,
+data,
+extensions
+FROM google.aiplatform.responses
+WHERE locations_id = '{{ locations_id }}' -- required
+AND endpoints_id = '{{ endpoints_id }}' -- required
+AND responses_id = '{{ responses_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+;
+```
+</TabItem>
+</Tabs>
+
+
+## `DELETE` examples
+
+<Tabs
+    defaultValue="delete"
+    values={[
+        { label: 'delete', value: 'delete' }
+    ]}
+>
+<TabItem value="delete">
+
+Deletes the response from the endpoint.
+
+```sql
+DELETE FROM google.aiplatform.responses
+WHERE locations_id = '{{ locations_id }}' --required
+AND endpoints_id = '{{ endpoints_id }}' --required
+AND responses_id = '{{ responses_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+;
+```
+</TabItem>
+</Tabs>
+
+
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="compact"
@@ -110,9 +227,9 @@ Forwards arbitrary HTTP requests for both streaming and non-streaming cases. To 
 
 ```sql
 EXEC google.aiplatform.responses.compact 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @publishersId='{{ publishersId }}' --required, 
+@projectsId='{{ projectsId }}' --required, 
 @deployedModelId='{{ deployedModelId }}' 
 @@json=
 '{

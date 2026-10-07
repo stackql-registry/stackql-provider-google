@@ -187,70 +187,70 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-reasoningEnginesId"><code>reasoningEnginesId</code></a></td>
+    <td><a href="#parameter-reasoning_engines_id"><code>reasoning_engines_id</code></a></td>
     <td></td>
     <td>Gets a reasoning engine.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-parent"><code>parent</code></a></td>
     <td>Lists reasoning engines in a location.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
     <td></td>
+    <td><a href="#parameter-parent"><code>parent</code></a></td>
     <td>Creates a reasoning engine.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-reasoningEnginesId"><code>reasoningEnginesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-reasoning_engines_id"><code>reasoning_engines_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a reasoning engine.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-reasoningEnginesId"><code>reasoningEnginesId</code></a></td>
+    <td><a href="#parameter-reasoning_engines_id"><code>reasoning_engines_id</code></a></td>
     <td><a href="#parameter-force"><code>force</code></a></td>
     <td>Deletes a reasoning engine.</td>
 </tr>
 <tr>
     <td><a href="#async_query"><CopyableCode code="async_query" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-reasoningEnginesId"><code>reasoningEnginesId</code></a></td>
+    <td><a href="#parameter-reasoningEnginesId"><code>reasoningEnginesId</code></a></td>
     <td></td>
     <td>Async query using a reasoning engine.</td>
 </tr>
 <tr>
     <td><a href="#cancel_async_query"><CopyableCode code="cancel_async_query" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-reasoningEnginesId"><code>reasoningEnginesId</code></a></td>
+    <td><a href="#parameter-reasoningEnginesId"><code>reasoningEnginesId</code></a></td>
     <td></td>
     <td>Cancels an AsyncQueryReasoningEngine operation.</td>
 </tr>
 <tr>
     <td><a href="#execute_code"><CopyableCode code="execute_code" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-reasoningEnginesId"><code>reasoningEnginesId</code></a></td>
+    <td><a href="#parameter-reasoningEnginesId"><code>reasoningEnginesId</code></a></td>
     <td></td>
     <td>Executes code statelessly.</td>
 </tr>
 <tr>
     <td><a href="#query"><CopyableCode code="query" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-reasoningEnginesId"><code>reasoningEnginesId</code></a></td>
+    <td><a href="#parameter-reasoningEnginesId"><code>reasoningEnginesId</code></a></td>
     <td></td>
     <td>Queries using a reasoning engine.</td>
 </tr>
 <tr>
     <td><a href="#stream_query"><CopyableCode code="stream_query" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-reasoningEnginesId"><code>reasoningEnginesId</code></a></td>
+    <td><a href="#parameter-reasoningEnginesId"><code>reasoningEnginesId</code></a></td>
     <td></td>
     <td>Streams queries using a reasoning engine.</td>
 </tr>
@@ -270,20 +270,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
-    <td><code>string</code></td>
-    <td></td>
-</tr>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
-    <td><code>string</code></td>
-    <td></td>
-</tr>
 <tr id="parameter-reasoningEnginesId">
     <td><CopyableCode code="reasoningEnginesId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-reasoning_engines_id">
+    <td><CopyableCode code="reasoning_engines_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: reasoningEnginesId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
@@ -295,20 +290,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>boolean</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
+    <td><code>string</code></td>
+    <td> (wire: pageToken)</td>
+</tr>
+<tr id="parameter-parent">
+    <td><CopyableCode code="parent" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -339,9 +339,7 @@ labels,
 spec,
 updateTime
 FROM google.aiplatform.reasoning_engines
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND reasoningEnginesId = '{{ reasoningEnginesId }}' -- required
+WHERE reasoning_engines_id = '{{ reasoning_engines_id }}' -- required
 ;
 ```
 </TabItem>
@@ -362,11 +360,10 @@ labels,
 spec,
 updateTime
 FROM google.aiplatform.reasoning_engines
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE filter = '{{ filter }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND parent = '{{ parent }}'
 ;
 ```
 </TabItem>
@@ -396,8 +393,7 @@ data__etag,
 data__labels,
 data__name,
 data__spec,
-projectsId,
-locationsId
+parent
 )
 SELECT 
 '{{ contextSpec }}',
@@ -408,8 +404,7 @@ SELECT
 '{{ labels }}',
 '{{ name }}',
 '{{ spec }}',
-'{{ projectsId }}',
-'{{ locationsId }}'
+'{{ parent }}'
 RETURNING
 name,
 done,
@@ -424,12 +419,6 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: reasoning_engines
   props:
-    - name: projectsId
-      value: "{{ projectsId }}"
-      description: Required parameter for the reasoning_engines resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the reasoning_engines resource.
     - name: contextSpec
       description: |
         Optional. Configuration for how Agent Engine sub-resources should manage context.
@@ -555,6 +544,8 @@ response
             entrypointObject: "{{ entrypointObject }}"
             requirementsFile: "{{ requirementsFile }}"
             version: "{{ version }}"
+    - name: parent
+      value: "{{ parent }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -585,10 +576,8 @@ data__labels = '{{ labels }}',
 data__name = '{{ name }}',
 data__spec = '{{ spec }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND reasoningEnginesId = '{{ reasoningEnginesId }}' --required
-AND updateMask = '{{ updateMask}}'
+reasoning_engines_id = '{{ reasoning_engines_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -614,9 +603,7 @@ Deletes a reasoning engine.
 
 ```sql
 DELETE FROM google.aiplatform.reasoning_engines
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND reasoningEnginesId = '{{ reasoningEnginesId }}' --required
+WHERE reasoning_engines_id = '{{ reasoning_engines_id }}' --required
 AND force = '{{ force }}'
 ;
 ```
@@ -625,6 +612,8 @@ AND force = '{{ force }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="async_query"
@@ -642,8 +631,6 @@ Async query using a reasoning engine.
 
 ```sql
 EXEC google.aiplatform.reasoning_engines.async_query 
-@projectsId='{{ projectsId }}' --required, 
-@locationsId='{{ locationsId }}' --required, 
 @reasoningEnginesId='{{ reasoningEnginesId }}' --required 
 @@json=
 '{
@@ -659,8 +646,6 @@ Cancels an AsyncQueryReasoningEngine operation.
 
 ```sql
 EXEC google.aiplatform.reasoning_engines.cancel_async_query 
-@projectsId='{{ projectsId }}' --required, 
-@locationsId='{{ locationsId }}' --required, 
 @reasoningEnginesId='{{ reasoningEnginesId }}' --required 
 @@json=
 '{
@@ -675,8 +660,6 @@ Executes code statelessly.
 
 ```sql
 EXEC google.aiplatform.reasoning_engines.execute_code 
-@projectsId='{{ projectsId }}' --required, 
-@locationsId='{{ locationsId }}' --required, 
 @reasoningEnginesId='{{ reasoningEnginesId }}' --required 
 @@json=
 '{
@@ -691,8 +674,6 @@ Queries using a reasoning engine.
 
 ```sql
 EXEC google.aiplatform.reasoning_engines.query 
-@projectsId='{{ projectsId }}' --required, 
-@locationsId='{{ locationsId }}' --required, 
 @reasoningEnginesId='{{ reasoningEnginesId }}' --required 
 @@json=
 '{
@@ -708,8 +689,6 @@ Streams queries using a reasoning engine.
 
 ```sql
 EXEC google.aiplatform.reasoning_engines.stream_query 
-@projectsId='{{ projectsId }}' --required, 
-@locationsId='{{ locationsId }}' --required, 
 @reasoningEnginesId='{{ reasoningEnginesId }}' --required 
 @@json=
 '{

@@ -53,7 +53,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#retrieve_tools"><CopyableCode code="retrieve_tools" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a>, <a href="#parameter-toolsetsId"><code>toolsetsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a>, <a href="#parameter-toolsetsId"><code>toolsetsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Retrieve the list of tools included in the specified toolset.</td>
 </tr>
@@ -86,7 +86,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-toolsetsId">
     <td><CopyableCode code="toolsetsId" /></td>
@@ -97,6 +97,8 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 </table>
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="retrieve_tools"
@@ -110,10 +112,10 @@ Retrieve the list of tools included in the specified toolset.
 
 ```sql
 EXEC google.ces.toolsets_tools.retrieve_tools 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @appsId='{{ appsId }}' --required, 
-@toolsetsId='{{ toolsetsId }}' --required 
+@toolsetsId='{{ toolsetsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "bypassPersistenceConfig": {{ bypassPersistenceConfig }}, 

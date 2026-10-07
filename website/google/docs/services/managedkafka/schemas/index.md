@@ -87,7 +87,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-schemaRegistriesId"><code>schemaRegistriesId</code></a>, <a href="#parameter-contextsId"><code>contextsId</code></a>, <a href="#parameter-schemasId"><code>schemasId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-schema_registries_id"><code>schema_registries_id</code></a>, <a href="#parameter-contexts_id"><code>contexts_id</code></a>, <a href="#parameter-schemas_id"><code>schemas_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-subject"><code>subject</code></a></td>
     <td>Get the schema for the given schema id.</td>
 </tr>
@@ -107,30 +107,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-contextsId">
-    <td><CopyableCode code="contextsId" /></td>
+<tr id="parameter-contexts_id">
+    <td><CopyableCode code="contexts_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: contextsId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-schemaRegistriesId">
-    <td><CopyableCode code="schemaRegistriesId" /></td>
+<tr id="parameter-schema_registries_id">
+    <td><CopyableCode code="schema_registries_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: schemaRegistriesId)</td>
 </tr>
-<tr id="parameter-schemasId">
-    <td><CopyableCode code="schemasId" /></td>
+<tr id="parameter-schemas_id">
+    <td><CopyableCode code="schemas_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: schemasId)</td>
 </tr>
 <tr id="parameter-subject">
     <td><CopyableCode code="subject" /></td>
@@ -158,11 +158,11 @@ references,
 schema,
 schemaType
 FROM google.managedkafka.schemas
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND schemaRegistriesId = '{{ schemaRegistriesId }}' -- required
-AND contextsId = '{{ contextsId }}' -- required
-AND schemasId = '{{ schemasId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND schema_registries_id = '{{ schema_registries_id }}' -- required
+AND contexts_id = '{{ contexts_id }}' -- required
+AND schemas_id = '{{ schemas_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND subject = '{{ subject }}'
 ;
 ```

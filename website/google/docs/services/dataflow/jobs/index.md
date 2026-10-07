@@ -697,57 +697,57 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_jobs_get"><CopyableCode code="projects_locations_jobs_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-location"><code>location</code></a>, <a href="#parameter-jobId"><code>jobId</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a>, <a href="#parameter-job_id"><code>job_id</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
     <td><a href="#parameter-view"><code>view</code></a></td>
     <td>Gets the state of the specified Cloud Dataflow job. To get the state of a job, we recommend using `projects.locations.jobs.get` with a [regional endpoint] (https://cloud.google.com/dataflow/docs/concepts/regional-endpoints). Using `projects.jobs.get` is not recommended, as you can only get the state of jobs that are running in `us-central1`. # IAM Permissions Requires the `dataflow.jobs.get` permission on the job.</td>
 </tr>
 <tr>
     <td><a href="#projects_jobs_get"><CopyableCode code="projects_jobs_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-jobId"><code>jobId</code></a></td>
+    <td><a href="#parameter-job_id"><code>job_id</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
     <td><a href="#parameter-location"><code>location</code></a>, <a href="#parameter-view"><code>view</code></a></td>
     <td>Gets the state of the specified Cloud Dataflow job. To get the state of a job, we recommend using `projects.locations.jobs.get` with a [regional endpoint] (https://cloud.google.com/dataflow/docs/concepts/regional-endpoints). Using `projects.jobs.get` is not recommended, as you can only get the state of jobs that are running in `us-central1`. # IAM Permissions Requires the `dataflow.jobs.get` permission on the job.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_jobs_list"><CopyableCode code="projects_locations_jobs_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-location"><code>location</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-view"><code>view</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-view"><code>view</code></a></td>
     <td>List the jobs of a project. To list the jobs of a project in a region, we recommend using `projects.locations.jobs.list` with a [regional endpoint] (https://cloud.google.com/dataflow/docs/concepts/regional-endpoints). To list the all jobs across all regions, use `projects.jobs.aggregated`. Using `projects.jobs.list` is not recommended, because you can only get the list of jobs that are running in `us-central1`. `projects.locations.jobs.list` and `projects.jobs.list` support filtering the list of jobs by name. Filtering by name isn't supported by `projects.jobs.aggregated`. # IAM Permissions Requires the `dataflow.jobs.list` permission on the project.</td>
 </tr>
 <tr>
     <td><a href="#projects_jobs_list"><CopyableCode code="projects_jobs_list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-projectId"><code>projectId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-location"><code>location</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-view"><code>view</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-location"><code>location</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-view"><code>view</code></a></td>
     <td>List the jobs of a project. To list the jobs of a project in a region, we recommend using `projects.locations.jobs.list` with a [regional endpoint] (https://cloud.google.com/dataflow/docs/concepts/regional-endpoints). To list the all jobs across all regions, use `projects.jobs.aggregated`. Using `projects.jobs.list` is not recommended, because you can only get the list of jobs that are running in `us-central1`. `projects.locations.jobs.list` and `projects.jobs.list` support filtering the list of jobs by name. Filtering by name isn't supported by `projects.jobs.aggregated`. # IAM Permissions Requires the `dataflow.jobs.list` permission on the project.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_jobs_create"><CopyableCode code="projects_locations_jobs_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-location"><code>location</code></a></td>
-    <td><a href="#parameter-replaceJobId"><code>replaceJobId</code></a>, <a href="#parameter-view"><code>view</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
+    <td><a href="#parameter-replace_job_id"><code>replace_job_id</code></a>, <a href="#parameter-view"><code>view</code></a></td>
     <td>Creates a Dataflow job. To create a job, we recommend using `projects.locations.jobs.create` with a [regional endpoint] (https://cloud.google.com/dataflow/docs/concepts/regional-endpoints). Using `projects.jobs.create` is not recommended, as your job will always start in `us-central1`. Do not enter confidential information when you supply string values using the API. # IAM Permissions 1. Requires the `dataflow.jobs.create` permission on the project. 2. `resourcemanager.projects.get` (Specifically required for regional endpoints to resolve regional resource metadata)</td>
 </tr>
 <tr>
     <td><a href="#projects_jobs_create"><CopyableCode code="projects_jobs_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-projectId"><code>projectId</code></a></td>
-    <td><a href="#parameter-location"><code>location</code></a>, <a href="#parameter-replaceJobId"><code>replaceJobId</code></a>, <a href="#parameter-view"><code>view</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a>, <a href="#parameter-replace_job_id"><code>replace_job_id</code></a>, <a href="#parameter-view"><code>view</code></a></td>
     <td>Creates a Dataflow job. To create a job, we recommend using `projects.locations.jobs.create` with a [regional endpoint] (https://cloud.google.com/dataflow/docs/concepts/regional-endpoints). Using `projects.jobs.create` is not recommended, as your job will always start in `us-central1`. Do not enter confidential information when you supply string values using the API. # IAM Permissions 1. Requires the `dataflow.jobs.create` permission on the project. 2. `resourcemanager.projects.get` (Specifically required for regional endpoints to resolve regional resource metadata)</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_jobs_update"><CopyableCode code="projects_locations_jobs_update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-location"><code>location</code></a>, <a href="#parameter-jobId"><code>jobId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a>, <a href="#parameter-job_id"><code>job_id</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the state of an existing Cloud Dataflow job. To update the state of an existing job, we recommend using `projects.locations.jobs.update` with a [regional endpoint] (https://cloud.google.com/dataflow/docs/concepts/regional-endpoints). Using `projects.jobs.update` is not recommended, as you can only update the state of jobs that are running in `us-central1`. # IAM Permissions 1. Requires the `dataflow.jobs.cancel` permission to cancel a job. 2. Requires the `dataflow.jobs.updateContents` permission to update runtime parameters.</td>
 </tr>
 <tr>
     <td><a href="#projects_jobs_update"><CopyableCode code="projects_jobs_update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-jobId"><code>jobId</code></a></td>
-    <td><a href="#parameter-location"><code>location</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-job_id"><code>job_id</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the state of an existing Cloud Dataflow job. To update the state of an existing job, we recommend using `projects.locations.jobs.update` with a [regional endpoint] (https://cloud.google.com/dataflow/docs/concepts/regional-endpoints). Using `projects.jobs.update` is not recommended, as you can only update the state of jobs that are running in `us-central1`. # IAM Permissions 1. Requires the `dataflow.jobs.cancel` permission to cancel a job. 2. Requires the `dataflow.jobs.updateContents` permission to update runtime parameters.</td>
 </tr>
 <tr>
@@ -760,14 +760,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_jobs_snapshot"><CopyableCode code="projects_jobs_snapshot" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-jobId"><code>jobId</code></a></td>
+    <td><a href="#parameter-jobId"><code>jobId</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
     <td></td>
     <td>Snapshot the state of a streaming job. # IAM Permissions Requires the `dataflow.jobs.snapshot` permission on the job.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_jobs_snapshot"><CopyableCode code="projects_locations_jobs_snapshot" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-location"><code>location</code></a>, <a href="#parameter-jobId"><code>jobId</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a>, <a href="#parameter-jobId"><code>jobId</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
     <td></td>
     <td>Snapshot the state of a streaming job. # IAM Permissions Requires the `dataflow.jobs.snapshot` permission on the job.</td>
 </tr>
@@ -792,6 +792,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-job_id">
+    <td><CopyableCode code="job_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: jobId)</td>
+</tr>
 <tr id="parameter-location">
     <td><CopyableCode code="location" /></td>
     <td><code>string</code></td>
@@ -800,7 +805,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-projectId">
     <td><CopyableCode code="projectId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
@@ -827,15 +832,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-replaceJobId">
-    <td><CopyableCode code="replaceJobId" /></td>
-    <td><code>string</code></td>
-    <td></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
+    <td><code>integer (int32)</code></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
+    <td><code>string</code></td>
+    <td> (wire: pageToken)</td>
+</tr>
+<tr id="parameter-replace_job_id">
+    <td><CopyableCode code="replace_job_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: replaceJobId)</td>
+</tr>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 <tr id="parameter-view">
     <td><CopyableCode code="view" /></td>
@@ -892,9 +907,9 @@ tempFiles,
 transformNameMapping,
 type
 FROM google.dataflow.jobs
-WHERE projectId = '{{ projectId }}' -- required
-AND location = '{{ location }}' -- required
-AND jobId = '{{ jobId }}' -- required
+WHERE location = '{{ location }}' -- required
+AND job_id = '{{ job_id }}' -- required
+AND projectId = '{{ projectId }}' -- required
 AND view = '{{ view }}'
 ;
 ```
@@ -935,8 +950,8 @@ tempFiles,
 transformNameMapping,
 type
 FROM google.dataflow.jobs
-WHERE projectId = '{{ projectId }}' -- required
-AND jobId = '{{ jobId }}' -- required
+WHERE job_id = '{{ job_id }}' -- required
+AND projectId = '{{ projectId }}' -- required
 AND location = '{{ location }}'
 AND view = '{{ view }}'
 ;
@@ -978,12 +993,12 @@ tempFiles,
 transformNameMapping,
 type
 FROM google.dataflow.jobs
-WHERE projectId = '{{ projectId }}' -- required
-AND location = '{{ location }}' -- required
+WHERE location = '{{ location }}' -- required
+AND projectId = '{{ projectId }}' -- required
 AND filter = '{{ filter }}'
 AND name = '{{ name }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 AND view = '{{ view }}'
 ;
 ```
@@ -1028,8 +1043,8 @@ WHERE projectId = '{{ projectId }}' -- required
 AND filter = '{{ filter }}'
 AND location = '{{ location }}'
 AND name = '{{ name }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 AND view = '{{ view }}'
 ;
 ```
@@ -1079,9 +1094,9 @@ data__stepsLocation,
 data__tempFiles,
 data__transformNameMapping,
 data__type,
-projectId,
 location,
-replaceJobId,
+projectId,
+replace_job_id,
 view
 )
 SELECT 
@@ -1111,9 +1126,9 @@ SELECT
 '{{ tempFiles }}',
 '{{ transformNameMapping }}',
 '{{ type }}',
-'{{ projectId }}',
 '{{ location }}',
-'{{ replaceJobId }}',
+'{{ projectId }}',
+'{{ replace_job_id }}',
 '{{ view }}'
 RETURNING
 id,
@@ -1182,7 +1197,7 @@ data__transformNameMapping,
 data__type,
 projectId,
 location,
-replaceJobId,
+replace_job_id,
 view
 )
 SELECT 
@@ -1214,7 +1229,7 @@ SELECT
 '{{ type }}',
 '{{ projectId }}',
 '{{ location }}',
-'{{ replaceJobId }}',
+'{{ replace_job_id }}',
 '{{ view }}'
 RETURNING
 id,
@@ -1254,11 +1269,11 @@ type
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: jobs
   props:
-    - name: projectId
-      value: "{{ projectId }}"
-      description: Required parameter for the jobs resource.
     - name: location
       value: "{{ location }}"
+      description: Required parameter for the jobs resource.
+    - name: projectId
+      value: "{{ projectId }}"
       description: Required parameter for the jobs resource.
     - name: clientRequestId
       value: "{{ clientRequestId }}"
@@ -1531,8 +1546,8 @@ type
       description: |
         Optional. The type of Dataflow job.
       valid_values: ['JOB_TYPE_UNKNOWN', 'JOB_TYPE_BATCH', 'JOB_TYPE_STREAMING']
-    - name: replaceJobId
-      value: "{{ replaceJobId }}"
+    - name: replace_job_id
+      value: "{{ replace_job_id }}"
     - name: view
       value: "{{ view }}"
 `}</CodeBlock>
@@ -1584,10 +1599,10 @@ data__tempFiles = '{{ tempFiles }}',
 data__transformNameMapping = '{{ transformNameMapping }}',
 data__type = '{{ type }}'
 WHERE 
-projectId = '{{ projectId }}' --required
-AND location = '{{ location }}' --required
-AND jobId = '{{ jobId }}' --required
-AND updateMask = '{{ updateMask}}'
+location = '{{ location }}' --required
+AND job_id = '{{ job_id }}' --required
+AND projectId = '{{ projectId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 id,
 name,
@@ -1654,10 +1669,10 @@ data__tempFiles = '{{ tempFiles }}',
 data__transformNameMapping = '{{ transformNameMapping }}',
 data__type = '{{ type }}'
 WHERE 
-projectId = '{{ projectId }}' --required
-AND jobId = '{{ jobId }}' --required
+job_id = '{{ job_id }}' --required
+AND projectId = '{{ projectId }}' --required
 AND location = '{{ location}}'
-AND updateMask = '{{ updateMask}}'
+AND update_mask = '{{ update_mask}}'
 RETURNING
 id,
 name,
@@ -1695,6 +1710,8 @@ type;
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
     defaultValue="projects_jobs_aggregated"
     values={[
@@ -1725,8 +1742,8 @@ Snapshot the state of a streaming job. # IAM Permissions Requires the `dataflow.
 
 ```sql
 EXEC google.dataflow.jobs.projects_jobs_snapshot 
-@projectId='{{ projectId }}' --required, 
-@jobId='{{ jobId }}' --required 
+@jobId='{{ jobId }}' --required, 
+@projectId='{{ projectId }}' --required 
 @@json=
 '{
 "description": "{{ description }}", 
@@ -1743,9 +1760,9 @@ Snapshot the state of a streaming job. # IAM Permissions Requires the `dataflow.
 
 ```sql
 EXEC google.dataflow.jobs.projects_locations_jobs_snapshot 
-@projectId='{{ projectId }}' --required, 
 @location='{{ location }}' --required, 
-@jobId='{{ jobId }}' --required 
+@jobId='{{ jobId }}' --required, 
+@projectId='{{ projectId }}' --required 
 @@json=
 '{
 "description": "{{ description }}", 

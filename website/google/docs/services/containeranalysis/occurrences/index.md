@@ -807,35 +807,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_notes_occurrences_list"><CopyableCode code="projects_locations_notes_occurrences_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-notesId"><code>notesId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-notes_id"><code>notes_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists occurrences referencing the specified note. Provider projects can use this method to get all occurrences across consumer projects referencing the specified note.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_occurrences_get"><CopyableCode code="projects_locations_occurrences_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-occurrencesId"><code>occurrencesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-occurrences_id"><code>occurrences_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the specified occurrence.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_occurrences_list"><CopyableCode code="projects_locations_occurrences_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a></td>
     <td>Lists occurrences for the specified project.</td>
 </tr>
 <tr>
     <td><a href="#projects_notes_occurrences_list"><CopyableCode code="projects_notes_occurrences_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-notesId"><code>notesId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-notes_id"><code>notes_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists occurrences referencing the specified note. Provider projects can use this method to get all occurrences across consumer projects referencing the specified note.</td>
 </tr>
 <tr>
     <td><a href="#projects_occurrences_get"><CopyableCode code="projects_occurrences_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-occurrencesId"><code>occurrencesId</code></a></td>
+    <td><a href="#parameter-occurrences_id"><code>occurrences_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the specified occurrence.</td>
 </tr>
@@ -843,20 +843,20 @@ The following methods are available for this resource:
     <td><a href="#projects_occurrences_list"><CopyableCode code="projects_occurrences_list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a></td>
     <td>Lists occurrences for the specified project.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_occurrences_batch_create"><CopyableCode code="projects_locations_occurrences_batch_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates new occurrences in batch.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_occurrences_create"><CopyableCode code="projects_locations_occurrences_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates a new occurrence.</td>
 </tr>
@@ -877,28 +877,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_occurrences_patch"><CopyableCode code="projects_locations_occurrences_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-occurrencesId"><code>occurrencesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-occurrences_id"><code>occurrences_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the specified occurrence.</td>
 </tr>
 <tr>
     <td><a href="#projects_occurrences_patch"><CopyableCode code="projects_occurrences_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-occurrencesId"><code>occurrencesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-occurrences_id"><code>occurrences_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the specified occurrence.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_occurrences_delete"><CopyableCode code="projects_locations_occurrences_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-occurrencesId"><code>occurrencesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-occurrences_id"><code>occurrences_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes the specified occurrence. For example, use this method to delete an occurrence when the occurrence is no longer applicable for the given resource.</td>
 </tr>
 <tr>
     <td><a href="#projects_occurrences_delete"><CopyableCode code="projects_occurrences_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-occurrencesId"><code>occurrencesId</code></a></td>
+    <td><a href="#parameter-occurrences_id"><code>occurrences_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes the specified occurrence. For example, use this method to delete an occurrence when the occurrence is no longer applicable for the given resource.</td>
 </tr>
@@ -918,50 +918,50 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
-<tr id="parameter-notesId">
-    <td><CopyableCode code="notesId" /></td>
+<tr id="parameter-notes_id">
+    <td><CopyableCode code="notes_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: notesId)</td>
 </tr>
-<tr id="parameter-occurrencesId">
-    <td><CopyableCode code="occurrencesId" /></td>
+<tr id="parameter-occurrences_id">
+    <td><CopyableCode code="occurrences_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: occurrencesId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-returnPartialSuccess">
-    <td><CopyableCode code="returnPartialSuccess" /></td>
+<tr id="parameter-return_partial_success">
+    <td><CopyableCode code="return_partial_success" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: returnPartialSuccess)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -1008,12 +1008,12 @@ updateTime,
 upgrade,
 vulnerability
 FROM google.containeranalysis.occurrences
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND notesId = '{{ notesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND notes_id = '{{ notes_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -1046,9 +1046,9 @@ updateTime,
 upgrade,
 vulnerability
 FROM google.containeranalysis.occurrences
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND occurrencesId = '{{ occurrencesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND occurrences_id = '{{ occurrences_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -1081,12 +1081,12 @@ updateTime,
 upgrade,
 vulnerability
 FROM google.containeranalysis.occurrences
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND return_partial_success = '{{ return_partial_success }}'
 ;
 ```
 </TabItem>
@@ -1119,11 +1119,11 @@ updateTime,
 upgrade,
 vulnerability
 FROM google.containeranalysis.occurrences
-WHERE projectsId = '{{ projectsId }}' -- required
-AND notesId = '{{ notesId }}' -- required
+WHERE notes_id = '{{ notes_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -1156,8 +1156,8 @@ updateTime,
 upgrade,
 vulnerability
 FROM google.containeranalysis.occurrences
-WHERE projectsId = '{{ projectsId }}' -- required
-AND occurrencesId = '{{ occurrencesId }}' -- required
+WHERE occurrences_id = '{{ occurrences_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -1192,9 +1192,9 @@ vulnerability
 FROM google.containeranalysis.occurrences
 WHERE projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND return_partial_success = '{{ return_partial_success }}'
 ;
 ```
 </TabItem>
@@ -1220,13 +1220,13 @@ Creates new occurrences in batch.
 ```sql
 INSERT INTO google.containeranalysis.occurrences (
 data__occurrences,
-projectsId,
-locationsId
+locations_id,
+projectsId
 )
 SELECT 
 '{{ occurrences }}',
-'{{ projectsId }}',
-'{{ locationsId }}'
+'{{ locations_id }}',
+'{{ projectsId }}'
 RETURNING
 occurrences
 ;
@@ -1260,8 +1260,8 @@ data__secret,
 data__updateTime,
 data__upgrade,
 data__vulnerability,
-projectsId,
-locationsId
+locations_id,
+projectsId
 )
 SELECT 
 '{{ advisoryPublishTime }}',
@@ -1286,8 +1286,8 @@ SELECT
 '{{ updateTime }}',
 '{{ upgrade }}',
 '{{ vulnerability }}',
-'{{ projectsId }}',
-'{{ locationsId }}'
+'{{ locations_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 advisoryPublishTime,
@@ -1416,11 +1416,11 @@ vulnerability
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: occurrences
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the occurrences resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the occurrences resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the occurrences resource.
     - name: occurrences
       description: |
@@ -1440,6 +1440,7 @@ vulnerability
             perScannerVerdict:
               maliciousContentLlmResult:
                 maxSeverity: "{{ maxSeverity }}"
+                modelId: "{{ modelId }}"
                 scanStatus: "{{ scanStatus }}"
               maliciousContentStaticResult:
                 maxSeverity: "{{ maxSeverity }}"
@@ -1961,6 +1962,7 @@ vulnerability
         perScannerVerdict:
           maliciousContentLlmResult:
             maxSeverity: "{{ maxSeverity }}"
+            modelId: "{{ modelId }}"
             scanStatus: "{{ scanStatus }}"
           maliciousContentStaticResult:
             maxSeverity: "{{ maxSeverity }}"
@@ -2625,10 +2627,10 @@ data__updateTime = '{{ updateTime }}',
 data__upgrade = '{{ upgrade }}',
 data__vulnerability = '{{ vulnerability }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND occurrencesId = '{{ occurrencesId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND occurrences_id = '{{ occurrences_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 advisoryPublishTime,
@@ -2684,9 +2686,9 @@ data__updateTime = '{{ updateTime }}',
 data__upgrade = '{{ upgrade }}',
 data__vulnerability = '{{ vulnerability }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND occurrencesId = '{{ occurrencesId }}' --required
-AND updateMask = '{{ updateMask}}'
+occurrences_id = '{{ occurrences_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 advisoryPublishTime,
@@ -2730,9 +2732,9 @@ Deletes the specified occurrence. For example, use this method to delete an occu
 
 ```sql
 DELETE FROM google.containeranalysis.occurrences
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND occurrencesId = '{{ occurrencesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND occurrences_id = '{{ occurrences_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -2742,8 +2744,8 @@ Deletes the specified occurrence. For example, use this method to delete an occu
 
 ```sql
 DELETE FROM google.containeranalysis.occurrences
-WHERE projectsId = '{{ projectsId }}' --required
-AND occurrencesId = '{{ occurrencesId }}' --required
+WHERE occurrences_id = '{{ occurrences_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

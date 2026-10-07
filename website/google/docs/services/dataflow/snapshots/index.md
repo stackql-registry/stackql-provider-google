@@ -247,28 +247,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_jobs_snapshots_list"><CopyableCode code="projects_locations_jobs_snapshots_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-location"><code>location</code></a>, <a href="#parameter-jobId"><code>jobId</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a>, <a href="#parameter-job_id"><code>job_id</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
     <td></td>
     <td>Lists snapshots.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_snapshots_get"><CopyableCode code="projects_locations_snapshots_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-location"><code>location</code></a>, <a href="#parameter-snapshotId"><code>snapshotId</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a>, <a href="#parameter-snapshot_id"><code>snapshot_id</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
     <td></td>
     <td>Gets information about a snapshot.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_snapshots_list"><CopyableCode code="projects_locations_snapshots_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-location"><code>location</code></a></td>
-    <td><a href="#parameter-jobId"><code>jobId</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
+    <td><a href="#parameter-job_id"><code>job_id</code></a></td>
     <td>Lists snapshots.</td>
 </tr>
 <tr>
     <td><a href="#projects_snapshots_get"><CopyableCode code="projects_snapshots_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-snapshotId"><code>snapshotId</code></a></td>
+    <td><a href="#parameter-snapshot_id"><code>snapshot_id</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
     <td><a href="#parameter-location"><code>location</code></a></td>
     <td>Gets information about a snapshot.</td>
 </tr>
@@ -276,13 +276,13 @@ The following methods are available for this resource:
     <td><a href="#projects_snapshots_list"><CopyableCode code="projects_snapshots_list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-projectId"><code>projectId</code></a></td>
-    <td><a href="#parameter-jobId"><code>jobId</code></a>, <a href="#parameter-location"><code>location</code></a></td>
+    <td><a href="#parameter-job_id"><code>job_id</code></a>, <a href="#parameter-location"><code>location</code></a></td>
     <td>Lists snapshots.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_snapshots_delete"><CopyableCode code="projects_locations_snapshots_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-location"><code>location</code></a>, <a href="#parameter-snapshotId"><code>snapshotId</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a>, <a href="#parameter-snapshot_id"><code>snapshot_id</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
     <td></td>
     <td>Deletes a snapshot.</td>
 </tr>
@@ -290,7 +290,7 @@ The following methods are available for this resource:
     <td><a href="#projects_delete_snapshots"><CopyableCode code="projects_delete_snapshots" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-projectId"><code>projectId</code></a></td>
-    <td><a href="#parameter-location"><code>location</code></a>, <a href="#parameter-snapshotId"><code>snapshotId</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a>, <a href="#parameter-snapshot_id"><code>snapshot_id</code></a></td>
     <td>Deletes a snapshot.</td>
 </tr>
 </tbody>
@@ -309,10 +309,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-jobId">
-    <td><CopyableCode code="jobId" /></td>
+<tr id="parameter-job_id">
+    <td><CopyableCode code="job_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: jobId)</td>
 </tr>
 <tr id="parameter-location">
     <td><CopyableCode code="location" /></td>
@@ -322,27 +322,27 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-projectId">
     <td><CopyableCode code="projectId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-snapshotId">
-    <td><CopyableCode code="snapshotId" /></td>
+<tr id="parameter-snapshot_id">
+    <td><CopyableCode code="snapshot_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: snapshotId)</td>
 </tr>
-<tr id="parameter-jobId">
-    <td><CopyableCode code="jobId" /></td>
+<tr id="parameter-job_id">
+    <td><CopyableCode code="job_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: jobId)</td>
 </tr>
 <tr id="parameter-location">
     <td><CopyableCode code="location" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-snapshotId">
-    <td><CopyableCode code="snapshotId" /></td>
+<tr id="parameter-snapshot_id">
+    <td><CopyableCode code="snapshot_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: snapshotId)</td>
 </tr>
 </tbody>
 </table>
@@ -367,9 +367,9 @@ Lists snapshots.
 SELECT
 snapshots
 FROM google.dataflow.snapshots
-WHERE projectId = '{{ projectId }}' -- required
-AND location = '{{ location }}' -- required
-AND jobId = '{{ jobId }}' -- required
+WHERE location = '{{ location }}' -- required
+AND job_id = '{{ job_id }}' -- required
+AND projectId = '{{ projectId }}' -- required
 ;
 ```
 </TabItem>
@@ -390,9 +390,9 @@ sourceJobId,
 state,
 ttl
 FROM google.dataflow.snapshots
-WHERE projectId = '{{ projectId }}' -- required
-AND location = '{{ location }}' -- required
-AND snapshotId = '{{ snapshotId }}' -- required
+WHERE location = '{{ location }}' -- required
+AND snapshot_id = '{{ snapshot_id }}' -- required
+AND projectId = '{{ projectId }}' -- required
 ;
 ```
 </TabItem>
@@ -404,9 +404,9 @@ Lists snapshots.
 SELECT
 snapshots
 FROM google.dataflow.snapshots
-WHERE projectId = '{{ projectId }}' -- required
-AND location = '{{ location }}' -- required
-AND jobId = '{{ jobId }}'
+WHERE location = '{{ location }}' -- required
+AND projectId = '{{ projectId }}' -- required
+AND job_id = '{{ job_id }}'
 ;
 ```
 </TabItem>
@@ -427,8 +427,8 @@ sourceJobId,
 state,
 ttl
 FROM google.dataflow.snapshots
-WHERE projectId = '{{ projectId }}' -- required
-AND snapshotId = '{{ snapshotId }}' -- required
+WHERE snapshot_id = '{{ snapshot_id }}' -- required
+AND projectId = '{{ projectId }}' -- required
 AND location = '{{ location }}'
 ;
 ```
@@ -442,7 +442,7 @@ SELECT
 snapshots
 FROM google.dataflow.snapshots
 WHERE projectId = '{{ projectId }}' -- required
-AND jobId = '{{ jobId }}'
+AND job_id = '{{ job_id }}'
 AND location = '{{ location }}'
 ;
 ```
@@ -465,9 +465,9 @@ Deletes a snapshot.
 
 ```sql
 DELETE FROM google.dataflow.snapshots
-WHERE projectId = '{{ projectId }}' --required
-AND location = '{{ location }}' --required
-AND snapshotId = '{{ snapshotId }}' --required
+WHERE location = '{{ location }}' --required
+AND snapshot_id = '{{ snapshot_id }}' --required
+AND projectId = '{{ projectId }}' --required
 ;
 ```
 </TabItem>
@@ -479,7 +479,7 @@ Deletes a snapshot.
 DELETE FROM google.dataflow.snapshots
 WHERE projectId = '{{ projectId }}' --required
 AND location = '{{ location }}'
-AND snapshotId = '{{ snapshotId }}'
+AND snapshot_id = '{{ snapshot_id }}'
 ;
 ```
 </TabItem>

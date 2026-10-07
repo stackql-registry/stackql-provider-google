@@ -187,35 +187,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-policiesId"><code>policiesId</code></a>, <a href="#parameter-policiesId1"><code>policiesId1</code></a>, <a href="#parameter-policiesId2"><code>policiesId2</code></a></td>
+    <td><a href="#parameter-policies_id"><code>policies_id</code></a>, <a href="#parameter-policies_id_1"><code>policies_id_1</code></a>, <a href="#parameter-policies_id_2"><code>policies_id_2</code></a></td>
     <td></td>
     <td>Gets a policy.</td>
 </tr>
 <tr>
     <td><a href="#list_policies"><CopyableCode code="list_policies" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-policiesId"><code>policiesId</code></a>, <a href="#parameter-policiesId1"><code>policiesId1</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-policies_id"><code>policies_id</code></a>, <a href="#parameter-policies_id_1"><code>policies_id_1</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Retrieves the policies of the specified kind that are attached to a resource. The response lists only policy metadata. In particular, policy rules are omitted.</td>
 </tr>
 <tr>
     <td><a href="#create_policy"><CopyableCode code="create_policy" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-policiesId"><code>policiesId</code></a>, <a href="#parameter-policiesId1"><code>policiesId1</code></a></td>
-    <td><a href="#parameter-policyId"><code>policyId</code></a></td>
+    <td><a href="#parameter-policies_id"><code>policies_id</code></a>, <a href="#parameter-policies_id_1"><code>policies_id_1</code></a></td>
+    <td><a href="#parameter-policy_id"><code>policy_id</code></a></td>
     <td>Creates a policy.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-policiesId"><code>policiesId</code></a>, <a href="#parameter-policiesId1"><code>policiesId1</code></a>, <a href="#parameter-policiesId2"><code>policiesId2</code></a></td>
+    <td><a href="#parameter-policies_id"><code>policies_id</code></a>, <a href="#parameter-policies_id_1"><code>policies_id_1</code></a>, <a href="#parameter-policies_id_2"><code>policies_id_2</code></a></td>
     <td></td>
     <td>Updates the specified policy. You can update only the rules and the display name for the policy. To update a policy, you should use a read-modify-write loop: 1. Use GetPolicy to read the current version of the policy. 2. Modify the policy as needed. 3. Use `UpdatePolicy` to write the updated policy. This pattern helps prevent conflicts between concurrent updates.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-policiesId"><code>policiesId</code></a>, <a href="#parameter-policiesId1"><code>policiesId1</code></a>, <a href="#parameter-policiesId2"><code>policiesId2</code></a></td>
+    <td><a href="#parameter-policies_id"><code>policies_id</code></a>, <a href="#parameter-policies_id_1"><code>policies_id_1</code></a>, <a href="#parameter-policies_id_2"><code>policies_id_2</code></a></td>
     <td><a href="#parameter-etag"><code>etag</code></a></td>
     <td>Deletes a policy. This action is permanent.</td>
 </tr>
@@ -235,40 +235,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-policiesId">
-    <td><CopyableCode code="policiesId" /></td>
+<tr id="parameter-policies_id">
+    <td><CopyableCode code="policies_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: policiesId)</td>
 </tr>
-<tr id="parameter-policiesId1">
-    <td><CopyableCode code="policiesId1" /></td>
+<tr id="parameter-policies_id_1">
+    <td><CopyableCode code="policies_id_1" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: policiesId1)</td>
 </tr>
-<tr id="parameter-policiesId2">
-    <td><CopyableCode code="policiesId2" /></td>
+<tr id="parameter-policies_id_2">
+    <td><CopyableCode code="policies_id_2" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: policiesId2)</td>
 </tr>
 <tr id="parameter-etag">
     <td><CopyableCode code="etag" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-policyId">
-    <td><CopyableCode code="policyId" /></td>
+<tr id="parameter-policy_id">
+    <td><CopyableCode code="policy_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: policyId)</td>
 </tr>
 </tbody>
 </table>
@@ -299,9 +299,9 @@ rules,
 uid,
 updateTime
 FROM google.iamv2.policies
-WHERE policiesId = '{{ policiesId }}' -- required
-AND policiesId1 = '{{ policiesId1 }}' -- required
-AND policiesId2 = '{{ policiesId2 }}' -- required
+WHERE policies_id = '{{ policies_id }}' -- required
+AND policies_id_1 = '{{ policies_id_1 }}' -- required
+AND policies_id_2 = '{{ policies_id_2 }}' -- required
 ;
 ```
 </TabItem>
@@ -322,10 +322,10 @@ rules,
 uid,
 updateTime
 FROM google.iamv2.policies
-WHERE policiesId = '{{ policiesId }}' -- required
-AND policiesId1 = '{{ policiesId1 }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE policies_id = '{{ policies_id }}' -- required
+AND policies_id_1 = '{{ policies_id_1 }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -353,9 +353,9 @@ data__etag,
 data__name,
 data__rules,
 data__uid,
-policiesId,
-policiesId1,
-policyId
+policies_id,
+policies_id_1,
+policy_id
 )
 SELECT 
 '{{ annotations }}',
@@ -364,9 +364,9 @@ SELECT
 '{{ name }}',
 '{{ rules }}',
 '{{ uid }}',
-'{{ policiesId }}',
-'{{ policiesId1 }}',
-'{{ policyId }}'
+'{{ policies_id }}',
+'{{ policies_id_1 }}',
+'{{ policy_id }}'
 RETURNING
 name,
 done,
@@ -381,11 +381,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: policies
   props:
-    - name: policiesId
-      value: "{{ policiesId }}"
+    - name: policies_id
+      value: "{{ policies_id }}"
       description: Required parameter for the policies resource.
-    - name: policiesId1
-      value: "{{ policiesId1 }}"
+    - name: policies_id_1
+      value: "{{ policies_id_1 }}"
       description: Required parameter for the policies resource.
     - name: annotations
       value: "{{ annotations }}"
@@ -426,8 +426,8 @@ response
       value: "{{ uid }}"
       description: |
         Immutable. The globally unique ID of the \`Policy\`. Assigned automatically when the \`Policy\` is created.
-    - name: policyId
-      value: "{{ policyId }}"
+    - name: policy_id
+      value: "{{ policy_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -456,9 +456,9 @@ data__name = '{{ name }}',
 data__rules = '{{ rules }}',
 data__uid = '{{ uid }}'
 WHERE 
-policiesId = '{{ policiesId }}' --required
-AND policiesId1 = '{{ policiesId1 }}' --required
-AND policiesId2 = '{{ policiesId2 }}' --required
+policies_id = '{{ policies_id }}' --required
+AND policies_id_1 = '{{ policies_id_1 }}' --required
+AND policies_id_2 = '{{ policies_id_2 }}' --required
 RETURNING
 name,
 done,
@@ -484,9 +484,9 @@ Deletes a policy. This action is permanent.
 
 ```sql
 DELETE FROM google.iamv2.policies
-WHERE policiesId = '{{ policiesId }}' --required
-AND policiesId1 = '{{ policiesId1 }}' --required
-AND policiesId2 = '{{ policiesId2 }}' --required
+WHERE policies_id = '{{ policies_id }}' --required
+AND policies_id_1 = '{{ policies_id_1 }}' --required
+AND policies_id_2 = '{{ policies_id_2 }}' --required
 AND etag = '{{ etag }}'
 ;
 ```

@@ -137,35 +137,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_sites_apicategories_get"><CopyableCode code="organizations_sites_apicategories_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-sitesId"><code>sitesId</code></a>, <a href="#parameter-apicategoriesId"><code>apicategoriesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-sites_id"><code>sites_id</code></a>, <a href="#parameter-apicategories_id"><code>apicategories_id</code></a></td>
     <td></td>
     <td>Gets an API category.</td>
 </tr>
 <tr>
     <td><a href="#organizations_sites_apicategories_list"><CopyableCode code="organizations_sites_apicategories_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-sitesId"><code>sitesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-sites_id"><code>sites_id</code></a></td>
     <td></td>
     <td>Returns the API categories associated with a portal.</td>
 </tr>
 <tr>
     <td><a href="#organizations_sites_apicategories_create"><CopyableCode code="organizations_sites_apicategories_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-sitesId"><code>sitesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-sites_id"><code>sites_id</code></a></td>
     <td></td>
     <td>Creates a new API category.</td>
 </tr>
 <tr>
     <td><a href="#organizations_sites_apicategories_patch"><CopyableCode code="organizations_sites_apicategories_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-sitesId"><code>sitesId</code></a>, <a href="#parameter-apicategoriesId"><code>apicategoriesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-sites_id"><code>sites_id</code></a>, <a href="#parameter-apicategories_id"><code>apicategories_id</code></a></td>
     <td></td>
     <td>Updates an API category.</td>
 </tr>
 <tr>
     <td><a href="#organizations_sites_apicategories_delete"><CopyableCode code="organizations_sites_apicategories_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-sitesId"><code>sitesId</code></a>, <a href="#parameter-apicategoriesId"><code>apicategoriesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-sites_id"><code>sites_id</code></a>, <a href="#parameter-apicategories_id"><code>apicategories_id</code></a></td>
     <td></td>
     <td>Deletes an API category.</td>
 </tr>
@@ -185,20 +185,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-apicategoriesId">
-    <td><CopyableCode code="apicategoriesId" /></td>
+<tr id="parameter-apicategories_id">
+    <td><CopyableCode code="apicategories_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: apicategoriesId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
-<tr id="parameter-sitesId">
-    <td><CopyableCode code="sitesId" /></td>
+<tr id="parameter-sites_id">
+    <td><CopyableCode code="sites_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: sitesId)</td>
 </tr>
 </tbody>
 </table>
@@ -224,9 +224,9 @@ message,
 requestId,
 status
 FROM google.apigee.apicategories
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND sitesId = '{{ sitesId }}' -- required
-AND apicategoriesId = '{{ apicategoriesId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND sites_id = '{{ sites_id }}' -- required
+AND apicategories_id = '{{ apicategories_id }}' -- required
 ;
 ```
 </TabItem>
@@ -242,8 +242,8 @@ message,
 requestId,
 status
 FROM google.apigee.apicategories
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND sitesId = '{{ sitesId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND sites_id = '{{ sites_id }}' -- required
 ;
 ```
 </TabItem>
@@ -269,16 +269,16 @@ data__id,
 data__name,
 data__siteId,
 data__updateTime,
-organizationsId,
-sitesId
+organizations_id,
+sites_id
 )
 SELECT 
 '{{ id }}',
 '{{ name }}',
 '{{ siteId }}',
 '{{ updateTime }}',
-'{{ organizationsId }}',
-'{{ sitesId }}'
+'{{ organizations_id }}',
+'{{ sites_id }}'
 RETURNING
 data,
 errorCode,
@@ -293,11 +293,11 @@ status
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: apicategories
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the apicategories resource.
-    - name: sitesId
-      value: "{{ sitesId }}"
+    - name: sites_id
+      value: "{{ sites_id }}"
       description: Required parameter for the apicategories resource.
     - name: id
       value: "{{ id }}"
@@ -341,9 +341,9 @@ data__name = '{{ name }}',
 data__siteId = '{{ siteId }}',
 data__updateTime = '{{ updateTime }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND sitesId = '{{ sitesId }}' --required
-AND apicategoriesId = '{{ apicategoriesId }}' --required
+organizations_id = '{{ organizations_id }}' --required
+AND sites_id = '{{ sites_id }}' --required
+AND apicategories_id = '{{ apicategories_id }}' --required
 RETURNING
 data,
 errorCode,
@@ -369,9 +369,9 @@ Deletes an API category.
 
 ```sql
 DELETE FROM google.apigee.apicategories
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND sitesId = '{{ sitesId }}' --required
-AND apicategoriesId = '{{ apicategoriesId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND sites_id = '{{ sites_id }}' --required
+AND apicategories_id = '{{ apicategories_id }}' --required
 ;
 ```
 </TabItem>

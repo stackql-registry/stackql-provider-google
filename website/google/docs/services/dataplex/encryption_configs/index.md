@@ -167,35 +167,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_locations_encryption_configs_get"><CopyableCode code="organizations_locations_encryption_configs_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-encryptionConfigsId"><code>encryptionConfigsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-encryption_configs_id"><code>encryption_configs_id</code></a></td>
     <td></td>
     <td>Get an EncryptionConfig.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_encryption_configs_list"><CopyableCode code="organizations_locations_encryption_configs_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>List EncryptionConfigs.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_encryption_configs_create"><CopyableCode code="organizations_locations_encryption_configs_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-encryptionConfigId"><code>encryptionConfigId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
+    <td><a href="#parameter-encryption_config_id"><code>encryption_config_id</code></a></td>
     <td>Create an EncryptionConfig.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_encryption_configs_patch"><CopyableCode code="organizations_locations_encryption_configs_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-encryptionConfigsId"><code>encryptionConfigsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-encryption_configs_id"><code>encryption_configs_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Update an EncryptionConfig.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_encryption_configs_delete"><CopyableCode code="organizations_locations_encryption_configs_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-encryptionConfigsId"><code>encryptionConfigsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-encryption_configs_id"><code>encryption_configs_id</code></a></td>
     <td><a href="#parameter-etag"><code>etag</code></a></td>
     <td>Delete an EncryptionConfig.</td>
 </tr>
@@ -215,25 +215,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-encryptionConfigsId">
-    <td><CopyableCode code="encryptionConfigsId" /></td>
+<tr id="parameter-encryption_configs_id">
+    <td><CopyableCode code="encryption_configs_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: encryptionConfigsId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
-<tr id="parameter-encryptionConfigId">
-    <td><CopyableCode code="encryptionConfigId" /></td>
+<tr id="parameter-encryption_config_id">
+    <td><CopyableCode code="encryption_config_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: encryptionConfigId)</td>
 </tr>
 <tr id="parameter-etag">
     <td><CopyableCode code="etag" /></td>
@@ -245,25 +245,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -292,9 +292,9 @@ failureDetails,
 key,
 updateTime
 FROM google.dataplex.encryption_configs
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND encryptionConfigsId = '{{ encryptionConfigsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND encryption_configs_id = '{{ encryption_configs_id }}' -- required
 ;
 ```
 </TabItem>
@@ -313,12 +313,12 @@ failureDetails,
 key,
 updateTime
 FROM google.dataplex.encryption_configs
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -344,18 +344,18 @@ data__enableMetastoreEncryption,
 data__etag,
 data__key,
 data__name,
-organizationsId,
-locationsId,
-encryptionConfigId
+organizations_id,
+locations_id,
+encryption_config_id
 )
 SELECT 
 {{ enableMetastoreEncryption }},
 '{{ etag }}',
 '{{ key }}',
 '{{ name }}',
-'{{ organizationsId }}',
-'{{ locationsId }}',
-'{{ encryptionConfigId }}'
+'{{ organizations_id }}',
+'{{ locations_id }}',
+'{{ encryption_config_id }}'
 RETURNING
 name,
 done,
@@ -370,11 +370,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: encryption_configs
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the encryption_configs resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
+    - name: locations_id
+      value: "{{ locations_id }}"
       description: Required parameter for the encryption_configs resource.
     - name: enableMetastoreEncryption
       value: {{ enableMetastoreEncryption }}
@@ -392,8 +392,8 @@ response
       value: "{{ name }}"
       description: |
         Identifier. The resource name of the EncryptionConfig. Format: organizations/{organization}/locations/{location}/encryptionConfigs/{encryption_config} Global location is not supported.
-    - name: encryptionConfigId
-      value: "{{ encryptionConfigId }}"
+    - name: encryption_config_id
+      value: "{{ encryption_config_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -420,10 +420,10 @@ data__etag = '{{ etag }}',
 data__key = '{{ key }}',
 data__name = '{{ name }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND encryptionConfigsId = '{{ encryptionConfigsId }}' --required
-AND updateMask = '{{ updateMask}}'
+organizations_id = '{{ organizations_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND encryption_configs_id = '{{ encryption_configs_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -449,9 +449,9 @@ Delete an EncryptionConfig.
 
 ```sql
 DELETE FROM google.dataplex.encryption_configs
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND encryptionConfigsId = '{{ encryptionConfigsId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND encryption_configs_id = '{{ encryption_configs_id }}' --required
 AND etag = '{{ etag }}'
 ;
 ```

@@ -212,7 +212,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-securityPolicy"><code>securityPolicy</code></a></td>
+    <td><a href="#parameter-security_policy"><code>security_policy</code></a></td>
     <td></td>
     <td>List all of the ordered rules present in a single specified policy.<br /><br />Use this API to read Cloud Armor policies. Previously, alpha and beta<br />versions of this API were used to read firewall policies. This usage is now<br />disabled for most organizations. Use firewallPolicies.get instead.</td>
 </tr>
@@ -220,35 +220,35 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-parentId"><code>parentId</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-parent_id"><code>parent_id</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a></td>
     <td>List all the policies that have been configured for the specified<br />organization.<br /><br />Use this API to read Cloud Armor policies. Previously, alpha and beta<br />versions of this API were used to read firewall policies. This usage is now<br />disabled for most organizations. Use firewallPolicies.list instead.</td>
 </tr>
 <tr>
     <td><a href="#insert"><CopyableCode code="insert" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td></td>
-    <td><a href="#parameter-parentId"><code>parentId</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-parent_id"><code>parent_id</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Creates a new policy in the specified organization using the data included<br />in the request.<br /><br />Use this API to add Cloud Armor policies. Previously, alpha and beta<br />versions of this API were used to add firewall policies. This usage is now<br />disabled for most organizations. Use firewallPolicies.insert instead.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-securityPolicy"><code>securityPolicy</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-security_policy"><code>security_policy</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Patches the specified policy with the data included in the request.<br /><br />Use this API to modify Cloud Armor policies. Previously, alpha and beta<br />versions of this API were used to modify firewall policies. This usage is<br />now disabled for most organizations. Use firewallPolicies.patch instead.</td>
 </tr>
 <tr>
     <td><a href="#patch_rule"><CopyableCode code="patch_rule" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-securityPolicy"><code>securityPolicy</code></a></td>
-    <td><a href="#parameter-priority"><code>priority</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-security_policy"><code>security_policy</code></a></td>
+    <td><a href="#parameter-priority"><code>priority</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Patches a rule at the specified priority.<br /><br />Use this API to modify Cloud Armor policies. Previously, alpha and beta<br />versions of this API were used to modify firewall policies. This usage is<br />now disabled for most organizations. Use firewallPolicies.patchRule<br />instead.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-securityPolicy"><code>securityPolicy</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-security_policy"><code>security_policy</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes the specified policy.<br /><br />Use this API to remove Cloud Armor policies. Previously, alpha and beta<br />versions of this API were used to remove firewall policies. This usage is<br />now disabled for most organizations. Use firewallPolicies.delete instead.</td>
 </tr>
 <tr>
@@ -286,30 +286,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-security_policy">
+    <td><CopyableCode code="security_policy" /></td>
+    <td><code>string</code></td>
+    <td> (wire: securityPolicy)</td>
+</tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
     <td><code>integer (uint32)</code></td>
-    <td></td>
+    <td> (wire: maxResults)</td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 <tr id="parameter-parentId">
     <td><CopyableCode code="parentId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-parent_id">
+    <td><CopyableCode code="parent_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: parentId)</td>
 </tr>
 <tr id="parameter-priority">
     <td><CopyableCode code="priority" /></td>
@@ -321,10 +331,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-returnPartialSuccess">
-    <td><CopyableCode code="returnPartialSuccess" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: requestId)</td>
+</tr>
+<tr id="parameter-return_partial_success">
+    <td><CopyableCode code="return_partial_success" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: returnPartialSuccess)</td>
 </tr>
 <tr id="parameter-sourceSecurityPolicy">
     <td><CopyableCode code="sourceSecurityPolicy" /></td>
@@ -370,7 +385,7 @@ shortName,
 type,
 userDefinedFields
 FROM google.compute.organization_security_policies
-WHERE securityPolicy = '{{ securityPolicy }}' -- required
+WHERE security_policy = '{{ security_policy }}' -- required
 ;
 ```
 </TabItem>
@@ -387,11 +402,11 @@ nextPageToken,
 warning
 FROM google.compute.organization_security_policies
 WHERE filter = '{{ filter }}'
-AND maxResults = '{{ maxResults }}'
-AND orderBy = '{{ orderBy }}'
-AND pageToken = '{{ pageToken }}'
-AND parentId = '{{ parentId }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
+AND max_results = '{{ max_results }}'
+AND order_by = '{{ order_by }}'
+AND page_token = '{{ page_token }}'
+AND parent_id = '{{ parent_id }}'
+AND return_partial_success = '{{ return_partial_success }}'
 ;
 ```
 </TabItem>
@@ -427,8 +442,8 @@ data__rules,
 data__shortName,
 data__type,
 data__userDefinedFields,
-parentId,
-requestId
+parent_id,
+request_id
 )
 SELECT 
 '{{ adaptiveProtectionConfig }}',
@@ -445,8 +460,8 @@ SELECT
 '{{ shortName }}',
 '{{ type }}',
 '{{ userDefinedFields }}',
-'{{ parentId }}',
-'{{ requestId }}'
+'{{ parent_id }}',
+'{{ request_id }}'
 RETURNING
 id,
 name,
@@ -455,6 +470,7 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -706,10 +722,10 @@ zone
           name: "{{ name }}"
           offset: {{ offset }}
           size: {{ size }}
-    - name: parentId
-      value: "{{ parentId }}"
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: parent_id
+      value: "{{ parent_id }}"
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -747,8 +763,8 @@ data__shortName = '{{ shortName }}',
 data__type = '{{ type }}',
 data__userDefinedFields = '{{ userDefinedFields }}'
 WHERE 
-securityPolicy = '{{ securityPolicy }}' --required
-AND requestId = '{{ requestId}}'
+security_policy = '{{ security_policy }}' --required
+AND request_id = '{{ request_id}}'
 RETURNING
 id,
 name,
@@ -757,6 +773,7 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -797,9 +814,9 @@ data__priority = {{ priority }},
 data__rateLimitOptions = '{{ rateLimitOptions }}',
 data__redirectOptions = '{{ redirectOptions }}'
 WHERE 
-securityPolicy = '{{ securityPolicy }}' --required
+security_policy = '{{ security_policy }}' --required
 AND priority = '{{ priority}}'
-AND requestId = '{{ requestId}}'
+AND request_id = '{{ request_id}}'
 RETURNING
 id,
 name,
@@ -808,6 +825,7 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -847,8 +865,8 @@ Deletes the specified policy.<br /><br />Use this API to remove Cloud Armor poli
 
 ```sql
 DELETE FROM google.compute.organization_security_policies
-WHERE securityPolicy = '{{ securityPolicy }}' --required
-AND requestId = '{{ requestId }}'
+WHERE security_policy = '{{ security_policy }}' --required
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>
@@ -856,6 +874,8 @@ AND requestId = '{{ requestId }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="copy_rules"

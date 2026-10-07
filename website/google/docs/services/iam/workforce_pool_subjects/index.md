@@ -53,7 +53,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workforcePoolsId"><code>workforcePoolsId</code></a>, <a href="#parameter-subjectsId"><code>subjectsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workforce_pools_id"><code>workforce_pools_id</code></a>, <a href="#parameter-subjects_id"><code>subjects_id</code></a></td>
     <td></td>
     <td>Deletes a WorkforcePoolSubject. Subject must not already be in a deleted state. A WorkforcePoolSubject is automatically created the first time an external credential is exchanged for a Google Cloud credential using a mapped `google.subject` attribute. There is no endpoint to manually create a WorkforcePoolSubject. For 30 days after a WorkforcePoolSubject is deleted, using the same `google.subject` attribute in token exchanges with Google Cloud STS fails. Call UndeleteWorkforcePoolSubject to undelete a WorkforcePoolSubject that has been deleted, within within 30 days of deleting it. After 30 days, the WorkforcePoolSubject is permanently deleted. At this point, a token exchange with Google Cloud STS that uses the same mapped `google.subject` attribute automatically creates a new WorkforcePoolSubject that is unrelated to the previously deleted WorkforcePoolSubject but has the same `google.subject` value.</td>
 </tr>
@@ -85,15 +85,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-subjectsId">
     <td><CopyableCode code="subjectsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-subjects_id">
+    <td><CopyableCode code="subjects_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: subjectsId)</td>
+</tr>
 <tr id="parameter-workforcePoolsId">
     <td><CopyableCode code="workforcePoolsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-workforce_pools_id">
+    <td><CopyableCode code="workforce_pools_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: workforcePoolsId)</td>
 </tr>
 </tbody>
 </table>
@@ -112,9 +127,9 @@ Deletes a WorkforcePoolSubject. Subject must not already be in a deleted state. 
 
 ```sql
 DELETE FROM google.iam.workforce_pool_subjects
-WHERE locationsId = '{{ locationsId }}' --required
-AND workforcePoolsId = '{{ workforcePoolsId }}' --required
-AND subjectsId = '{{ subjectsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND workforce_pools_id = '{{ workforce_pools_id }}' --required
+AND subjects_id = '{{ subjects_id }}' --required
 ;
 ```
 </TabItem>
@@ -122,6 +137,8 @@ AND subjectsId = '{{ subjectsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="undelete"
@@ -137,7 +154,7 @@ Undeletes a WorkforcePoolSubject, as long as it was deleted fewer than 30 days a
 EXEC google.iam.workforce_pool_subjects.undelete 
 @locationsId='{{ locationsId }}' --required, 
 @workforcePoolsId='{{ workforcePoolsId }}' --required, 
-@subjectsId='{{ subjectsId }}' --required
+@subjectsId='{{ subjectsId }}' --required 
 ;
 ```
 </TabItem>

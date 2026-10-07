@@ -92,15 +92,15 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-tagBindingCollectionsId"><code>tagBindingCollectionsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-tag_binding_collections_id"><code>tag_binding_collections_id</code></a></td>
     <td></td>
     <td>Returns tag bindings directly attached to a GCP resource.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-tagBindingCollectionsId"><code>tagBindingCollectionsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-tag_binding_collections_id"><code>tag_binding_collections_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates tag bindings directly attached to a GCP resource. Update_mask can be kept empty or "*".</td>
 </tr>
 </tbody>
@@ -119,20 +119,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
-<tr id="parameter-tagBindingCollectionsId">
-    <td><CopyableCode code="tagBindingCollectionsId" /></td>
+<tr id="parameter-tag_binding_collections_id">
+    <td><CopyableCode code="tag_binding_collections_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: tagBindingCollectionsId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -156,8 +156,8 @@ etag,
 fullResourceName,
 tags
 FROM google.cloudresourcemanager.tag_binding_collections
-WHERE locationsId = '{{ locationsId }}' -- required
-AND tagBindingCollectionsId = '{{ tagBindingCollectionsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND tag_binding_collections_id = '{{ tag_binding_collections_id }}' -- required
 ;
 ```
 </TabItem>
@@ -184,9 +184,9 @@ data__fullResourceName = '{{ fullResourceName }}',
 data__name = '{{ name }}',
 data__tags = '{{ tags }}'
 WHERE 
-locationsId = '{{ locationsId }}' --required
-AND tagBindingCollectionsId = '{{ tagBindingCollectionsId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND tag_binding_collections_id = '{{ tag_binding_collections_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,

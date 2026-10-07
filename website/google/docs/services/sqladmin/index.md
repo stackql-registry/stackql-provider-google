@@ -18,7 +18,7 @@ sqladmin service documentation.
 
 :::info[Service Summary]
 
-total resources: __17__  
+total resources: __18__  
 
 :::
 
@@ -27,15 +27,16 @@ total resources: __17__
 <div class="providerDocColumn">
 <a href="/services/sqladmin/backup_runs/">backup_runs</a><br />
 <a href="/services/sqladmin/backups/">backups</a><br />
+<a href="/services/sqladmin/blue_green_deployments/">blue_green_deployments</a><br />
 <a href="/services/sqladmin/connect/">connect</a><br />
 <a href="/services/sqladmin/databases/">databases</a><br />
 <a href="/services/sqladmin/flags/">flags</a><br />
 <a href="/services/sqladmin/instances/">instances</a><br />
 <a href="/services/sqladmin/instances_disk_shrink_config/">instances_disk_shrink_config</a><br />
-<a href="/services/sqladmin/instances_entra_id_certificate/">instances_entra_id_certificate</a><br />
-<a href="/services/sqladmin/instances_latest_recovery_time/">instances_latest_recovery_time</a>
+<a href="/services/sqladmin/instances_entra_id_certificate/">instances_entra_id_certificate</a>
 </div>
 <div class="providerDocColumn">
+<a href="/services/sqladmin/instances_latest_recovery_time/">instances_latest_recovery_time</a><br />
 <a href="/services/sqladmin/instances_server_ca/">instances_server_ca</a><br />
 <a href="/services/sqladmin/instances_server_cas/">instances_server_cas</a><br />
 <a href="/services/sqladmin/instances_server_certificate/">instances_server_certificate</a><br />

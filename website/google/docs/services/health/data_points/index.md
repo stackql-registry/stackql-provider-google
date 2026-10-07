@@ -527,35 +527,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-usersId"><code>usersId</code></a>, <a href="#parameter-dataTypesId"><code>dataTypesId</code></a>, <a href="#parameter-dataPointsId"><code>dataPointsId</code></a></td>
+    <td><a href="#parameter-users_id"><code>users_id</code></a>, <a href="#parameter-data_types_id"><code>data_types_id</code></a>, <a href="#parameter-data_points_id"><code>data_points_id</code></a></td>
     <td></td>
     <td>Get a single identifyable data point.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-usersId"><code>usersId</code></a>, <a href="#parameter-dataTypesId"><code>dataTypesId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-users_id"><code>users_id</code></a>, <a href="#parameter-data_types_id"><code>data_types_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Query user health and fitness data points.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-usersId"><code>usersId</code></a>, <a href="#parameter-dataTypesId"><code>dataTypesId</code></a></td>
+    <td><a href="#parameter-users_id"><code>users_id</code></a>, <a href="#parameter-data_types_id"><code>data_types_id</code></a></td>
     <td></td>
     <td>Creates a single identifiable data point.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-usersId"><code>usersId</code></a>, <a href="#parameter-dataTypesId"><code>dataTypesId</code></a>, <a href="#parameter-dataPointsId"><code>dataPointsId</code></a></td>
+    <td><a href="#parameter-users_id"><code>users_id</code></a>, <a href="#parameter-data_types_id"><code>data_types_id</code></a>, <a href="#parameter-data_points_id"><code>data_points_id</code></a></td>
     <td></td>
     <td>Updates a single identifiable data point. If a data point with the specified `name` is not found, the request will fail.</td>
 </tr>
 <tr>
     <td><a href="#batch_delete"><CopyableCode code="batch_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-usersId"><code>usersId</code></a>, <a href="#parameter-dataTypesId"><code>dataTypesId</code></a></td>
+    <td><a href="#parameter-users_id"><code>users_id</code></a>, <a href="#parameter-data_types_id"><code>data_types_id</code></a></td>
     <td></td>
     <td>Delete a batch of identifyable data points.</td>
 </tr>
@@ -613,10 +613,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-data_points_id">
+    <td><CopyableCode code="data_points_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: dataPointsId)</td>
+</tr>
+<tr id="parameter-data_types_id">
+    <td><CopyableCode code="data_types_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: dataTypesId)</td>
+</tr>
 <tr id="parameter-usersId">
     <td><CopyableCode code="usersId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-users_id">
+    <td><CopyableCode code="users_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: usersId)</td>
 </tr>
 <tr id="parameter-dataSourceFamily">
     <td><CopyableCode code="dataSourceFamily" /></td>
@@ -637,6 +652,16 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><CopyableCode code="pageToken" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
+    <td><code>integer (int32)</code></td>
+    <td> (wire: pageSize)</td>
+</tr>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
+    <td><code>string</code></td>
+    <td> (wire: pageToken)</td>
 </tr>
 <tr id="parameter-partialData">
     <td><CopyableCode code="partialData" /></td>
@@ -706,9 +731,9 @@ timeInHeartRateZone,
 vo2Max,
 weight
 FROM google.health.data_points
-WHERE usersId = '{{ usersId }}' -- required
-AND dataTypesId = '{{ dataTypesId }}' -- required
-AND dataPointsId = '{{ dataPointsId }}' -- required
+WHERE users_id = '{{ users_id }}' -- required
+AND data_types_id = '{{ data_types_id }}' -- required
+AND data_points_id = '{{ data_points_id }}' -- required
 ;
 ```
 </TabItem>
@@ -763,11 +788,11 @@ timeInHeartRateZone,
 vo2Max,
 weight
 FROM google.health.data_points
-WHERE usersId = '{{ usersId }}' -- required
-AND dataTypesId = '{{ dataTypesId }}' -- required
+WHERE users_id = '{{ users_id }}' -- required
+AND data_types_id = '{{ data_types_id }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -833,8 +858,8 @@ data__symptoms,
 data__timeInHeartRateZone,
 data__vo2Max,
 data__weight,
-usersId,
-dataTypesId
+users_id,
+data_types_id
 )
 SELECT 
 '{{ activeEnergyBurned }}',
@@ -881,8 +906,8 @@ SELECT
 '{{ timeInHeartRateZone }}',
 '{{ vo2Max }}',
 '{{ weight }}',
-'{{ usersId }}',
-'{{ dataTypesId }}'
+'{{ users_id }}',
+'{{ data_types_id }}'
 RETURNING
 name,
 done,
@@ -897,11 +922,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: data_points
   props:
-    - name: usersId
-      value: "{{ usersId }}"
+    - name: users_id
+      value: "{{ users_id }}"
       description: Required parameter for the data_points resource.
-    - name: dataTypesId
-      value: "{{ dataTypesId }}"
+    - name: data_types_id
+      value: "{{ data_types_id }}"
       description: Required parameter for the data_points resource.
     - name: activeEnergyBurned
       description: |
@@ -2175,9 +2200,9 @@ data__timeInHeartRateZone = '{{ timeInHeartRateZone }}',
 data__vo2Max = '{{ vo2Max }}',
 data__weight = '{{ weight }}'
 WHERE 
-usersId = '{{ usersId }}' --required
-AND dataTypesId = '{{ dataTypesId }}' --required
-AND dataPointsId = '{{ dataPointsId }}' --required
+users_id = '{{ users_id }}' --required
+AND data_types_id = '{{ data_types_id }}' --required
+AND data_points_id = '{{ data_points_id }}' --required
 RETURNING
 name,
 done,
@@ -2203,8 +2228,8 @@ Delete a batch of identifyable data points.
 
 ```sql
 DELETE FROM google.health.data_points
-WHERE usersId = '{{ usersId }}' --required
-AND dataTypesId = '{{ dataTypesId }}' --required
+WHERE users_id = '{{ users_id }}' --required
+AND data_types_id = '{{ data_types_id }}' --required
 ;
 ```
 </TabItem>
@@ -2212,6 +2237,8 @@ AND dataTypesId = '{{ dataTypesId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="daily_roll_up"

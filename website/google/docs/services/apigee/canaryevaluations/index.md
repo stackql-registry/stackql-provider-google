@@ -117,14 +117,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_instances_canaryevaluations_get"><CopyableCode code="organizations_instances_canaryevaluations_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-canaryevaluationsId"><code>canaryevaluationsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-canaryevaluations_id"><code>canaryevaluations_id</code></a></td>
     <td></td>
     <td>Gets a CanaryEvaluation for an organization.</td>
 </tr>
 <tr>
     <td><a href="#organizations_instances_canaryevaluations_create"><CopyableCode code="organizations_instances_canaryevaluations_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-instances_id"><code>instances_id</code></a></td>
     <td></td>
     <td>Creates a new canary evaluation for an organization.</td>
 </tr>
@@ -144,20 +144,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-canaryevaluationsId">
-    <td><CopyableCode code="canaryevaluationsId" /></td>
+<tr id="parameter-canaryevaluations_id">
+    <td><CopyableCode code="canaryevaluations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: canaryevaluationsId)</td>
 </tr>
-<tr id="parameter-instancesId">
-    <td><CopyableCode code="instancesId" /></td>
+<tr id="parameter-instances_id">
+    <td><CopyableCode code="instances_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: instancesId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
 </tbody>
 </table>
@@ -186,9 +186,9 @@ state,
 treatment,
 verdict
 FROM google.apigee.canaryevaluations
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND instancesId = '{{ instancesId }}' -- required
-AND canaryevaluationsId = '{{ canaryevaluationsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND instances_id = '{{ instances_id }}' -- required
+AND canaryevaluations_id = '{{ canaryevaluations_id }}' -- required
 ;
 ```
 </TabItem>
@@ -215,8 +215,8 @@ data__endTime,
 data__metricLabels,
 data__startTime,
 data__treatment,
-organizationsId,
-instancesId
+organizations_id,
+instances_id
 )
 SELECT 
 '{{ control }}',
@@ -224,8 +224,8 @@ SELECT
 '{{ metricLabels }}',
 '{{ startTime }}',
 '{{ treatment }}',
-'{{ organizationsId }}',
-'{{ instancesId }}'
+'{{ organizations_id }}',
+'{{ instances_id }}'
 RETURNING
 name,
 done,
@@ -240,11 +240,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: canaryevaluations
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the canaryevaluations resource.
-    - name: instancesId
-      value: "{{ instancesId }}"
+    - name: instances_id
+      value: "{{ instances_id }}"
       description: Required parameter for the canaryevaluations resource.
     - name: control
       value: "{{ control }}"

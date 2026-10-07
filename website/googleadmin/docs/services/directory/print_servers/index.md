@@ -157,49 +157,49 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-customersId"><code>customersId</code></a>, <a href="#parameter-printServersId"><code>printServersId</code></a></td>
+    <td><a href="#parameter-customers_id"><code>customers_id</code></a>, <a href="#parameter-print_servers_id"><code>print_servers_id</code></a></td>
     <td></td>
     <td>Returns a print server's configuration.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-customersId"><code>customersId</code></a></td>
-    <td><a href="#parameter-orgUnitId"><code>orgUnitId</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-customers_id"><code>customers_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-org_unit_id"><code>org_unit_id</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists print server configurations.</td>
-</tr>
-<tr>
-    <td><a href="#create"><CopyableCode code="create" /></a></td>
-    <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-customersId"><code>customersId</code></a></td>
-    <td></td>
-    <td>Creates a print server.</td>
 </tr>
 <tr>
     <td><a href="#batch_create_print_servers"><CopyableCode code="batch_create_print_servers" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-customersId"><code>customersId</code></a></td>
+    <td><a href="#parameter-customers_id"><code>customers_id</code></a></td>
     <td></td>
     <td>Creates multiple print servers.</td>
 </tr>
 <tr>
+    <td><a href="#create"><CopyableCode code="create" /></a></td>
+    <td><CopyableCode code="insert" /></td>
+    <td><a href="#parameter-customers_id"><code>customers_id</code></a></td>
+    <td></td>
+    <td>Creates a print server.</td>
+</tr>
+<tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-customersId"><code>customersId</code></a>, <a href="#parameter-printServersId"><code>printServersId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-customers_id"><code>customers_id</code></a>, <a href="#parameter-print_servers_id"><code>print_servers_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a print server's configuration.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-customersId"><code>customersId</code></a>, <a href="#parameter-printServersId"><code>printServersId</code></a></td>
+    <td><a href="#parameter-customers_id"><code>customers_id</code></a>, <a href="#parameter-print_servers_id"><code>print_servers_id</code></a></td>
     <td></td>
     <td>Deletes a print server.</td>
 </tr>
 <tr>
     <td><a href="#batch_delete_print_servers"><CopyableCode code="batch_delete_print_servers" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-customersId"><code>customersId</code></a></td>
+    <td><a href="#parameter-customers_id"><code>customers_id</code></a></td>
     <td></td>
     <td>Deletes multiple print servers.</td>
 </tr>
@@ -219,45 +219,45 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-customersId">
-    <td><CopyableCode code="customersId" /></td>
+<tr id="parameter-customers_id">
+    <td><CopyableCode code="customers_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: customersId)</td>
 </tr>
-<tr id="parameter-printServersId">
-    <td><CopyableCode code="printServersId" /></td>
+<tr id="parameter-print_servers_id">
+    <td><CopyableCode code="print_servers_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: printServersId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-orgUnitId">
-    <td><CopyableCode code="orgUnitId" /></td>
+<tr id="parameter-org_unit_id">
+    <td><CopyableCode code="org_unit_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orgUnitId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -285,8 +285,8 @@ displayName,
 orgUnitId,
 uri
 FROM googleadmin.directory.print_servers
-WHERE customersId = '{{ customersId }}' -- required
-AND printServersId = '{{ printServersId }}' -- required
+WHERE customers_id = '{{ customers_id }}' -- required
+AND print_servers_id = '{{ print_servers_id }}' -- required
 ;
 ```
 </TabItem>
@@ -304,12 +304,12 @@ displayName,
 orgUnitId,
 uri
 FROM googleadmin.directory.print_servers
-WHERE customersId = '{{ customersId }}' -- required
-AND orgUnitId = '{{ orgUnitId }}'
-AND orderBy = '{{ orderBy }}'
+WHERE customers_id = '{{ customers_id }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND org_unit_id = '{{ org_unit_id }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -319,35 +319,53 @@ AND pageToken = '{{ pageToken }}'
 ## `INSERT` examples
 
 <Tabs
-    defaultValue="create"
+    defaultValue="batch_create_print_servers"
     values={[
-        { label: 'create', value: 'create' },
         { label: 'batch_create_print_servers', value: 'batch_create_print_servers' },
+        { label: 'create', value: 'create' },
         { label: 'Manifest', value: 'manifest' }
     ]}
 >
+<TabItem value="batch_create_print_servers">
+
+Creates multiple print servers.
+
+```sql
+INSERT INTO googleadmin.directory.print_servers (
+data__requests,
+customers_id
+)
+SELECT 
+'{{ requests }}',
+'{{ customers_id }}'
+RETURNING
+failures,
+printServers
+;
+```
+</TabItem>
 <TabItem value="create">
 
 Creates a print server.
 
 ```sql
 INSERT INTO googleadmin.directory.print_servers (
-data__uri,
-data__id,
-data__displayName,
 data__description,
+data__displayName,
+data__id,
 data__name,
 data__orgUnitId,
-customersId
+data__uri,
+customers_id
 )
 SELECT 
-'{{ uri }}',
-'{{ id }}',
-'{{ displayName }}',
 '{{ description }}',
+'{{ displayName }}',
+'{{ id }}',
 '{{ name }}',
 '{{ orgUnitId }}',
-'{{ customersId }}'
+'{{ uri }}',
+'{{ customers_id }}'
 RETURNING
 id,
 name,
@@ -359,48 +377,39 @@ uri
 ;
 ```
 </TabItem>
-<TabItem value="batch_create_print_servers">
-
-Creates multiple print servers.
-
-```sql
-INSERT INTO googleadmin.directory.print_servers (
-data__requests,
-customersId
-)
-SELECT 
-'{{ requests }}',
-'{{ customersId }}'
-RETURNING
-failures,
-printServers
-;
-```
-</TabItem>
 <TabItem value="manifest">
 
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: print_servers
   props:
-    - name: customersId
-      value: "{{ customersId }}"
+    - name: customers_id
+      value: "{{ customers_id }}"
       description: Required parameter for the print_servers resource.
-    - name: uri
-      value: "{{ uri }}"
+    - name: requests
       description: |
-        Editable. Print server URI.
-    - name: id
-      value: "{{ id }}"
-      description: |
-        Immutable. ID of the print server. Leave empty when creating.
-    - name: displayName
-      value: "{{ displayName }}"
-      description: |
-        Editable. Display name of the print server (as shown in the Admin console).
+        Required. A list of \`PrintServer\` resources to be created (max \`50\` per batch).
+      value:
+        - parent: "{{ parent }}"
+          printServer:
+            createTime: "{{ createTime }}"
+            description: "{{ description }}"
+            displayName: "{{ displayName }}"
+            id: "{{ id }}"
+            name: "{{ name }}"
+            orgUnitId: "{{ orgUnitId }}"
+            uri: "{{ uri }}"
     - name: description
       value: "{{ description }}"
       description: |
         Editable. Description of the print server (as shown in the Admin console).
+    - name: displayName
+      value: "{{ displayName }}"
+      description: |
+        Editable. Display name of the print server (as shown in the Admin console).
+    - name: id
+      value: "{{ id }}"
+      description: |
+        Immutable. ID of the print server. Leave empty when creating.
     - name: name
       value: "{{ name }}"
       description: |
@@ -409,19 +418,10 @@ printServers
       value: "{{ orgUnitId }}"
       description: |
         ID of the organization unit (OU) that owns this print server. This value can only be set when the print server is initially created. If it's not populated, the print server is placed under the root OU. The \`org_unit_id\` can be retrieved using the [Directory API](https://developers.google.com/workspace/admin/directory/reference/rest/v1/orgunits).
-    - name: requests
+    - name: uri
+      value: "{{ uri }}"
       description: |
-        Required. A list of \`PrintServer\` resources to be created (max \`50\` per batch).
-      value:
-        - parent: "{{ parent }}"
-          printServer:
-            uri: "{{ uri }}"
-            id: "{{ id }}"
-            displayName: "{{ displayName }}"
-            description: "{{ description }}"
-            name: "{{ name }}"
-            orgUnitId: "{{ orgUnitId }}"
-            createTime: "{{ createTime }}"
+        Editable. Print server URI.
 `}</CodeBlock>
 
 </TabItem>
@@ -443,16 +443,16 @@ Updates a print server's configuration.
 ```sql
 UPDATE googleadmin.directory.print_servers
 SET 
-data__uri = '{{ uri }}',
-data__id = '{{ id }}',
-data__displayName = '{{ displayName }}',
 data__description = '{{ description }}',
+data__displayName = '{{ displayName }}',
+data__id = '{{ id }}',
 data__name = '{{ name }}',
-data__orgUnitId = '{{ orgUnitId }}'
+data__orgUnitId = '{{ orgUnitId }}',
+data__uri = '{{ uri }}'
 WHERE 
-customersId = '{{ customersId }}' --required
-AND printServersId = '{{ printServersId }}' --required
-AND updateMask = '{{ updateMask}}'
+customers_id = '{{ customers_id }}' --required
+AND print_servers_id = '{{ print_servers_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 id,
 name,
@@ -481,8 +481,8 @@ Deletes a print server.
 
 ```sql
 DELETE FROM googleadmin.directory.print_servers
-WHERE customersId = '{{ customersId }}' --required
-AND printServersId = '{{ printServersId }}' --required
+WHERE customers_id = '{{ customers_id }}' --required
+AND print_servers_id = '{{ print_servers_id }}' --required
 ;
 ```
 </TabItem>
@@ -492,7 +492,7 @@ Deletes multiple print servers.
 
 ```sql
 DELETE FROM googleadmin.directory.print_servers
-WHERE customersId = '{{ customersId }}' --required
+WHERE customers_id = '{{ customers_id }}' --required
 ;
 ```
 </TabItem>

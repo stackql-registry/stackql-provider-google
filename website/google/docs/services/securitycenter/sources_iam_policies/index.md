@@ -87,14 +87,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_sources_get_iam_policy"><CopyableCode code="organizations_sources_get_iam_policy" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-sourcesId"><code>sourcesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-sources_id"><code>sources_id</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#organizations_sources_set_iam_policy"><CopyableCode code="organizations_sources_set_iam_policy" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-sourcesId"><code>sourcesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-sources_id"><code>sources_id</code></a></td>
     <td></td>
     <td></td>
 </tr>
@@ -126,10 +126,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: organizationsId)</td>
+</tr>
 <tr id="parameter-sourcesId">
     <td><CopyableCode code="sourcesId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-sources_id">
+    <td><CopyableCode code="sources_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: sourcesId)</td>
 </tr>
 </tbody>
 </table>
@@ -152,8 +162,8 @@ condition,
 members,
 role
 FROM google.securitycenter.sources_iam_policies
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND sourcesId = '{{ sourcesId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND sources_id = '{{ sources_id }}' -- required
 ;
 ```
 </TabItem>
@@ -178,8 +188,8 @@ SET
 data__policy = '{{ policy }}',
 data__updateMask = '{{ updateMask }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND sourcesId = '{{ sourcesId }}' --required
+organizations_id = '{{ organizations_id }}' --required
+AND sources_id = '{{ sources_id }}' --required
 RETURNING
 auditConfigs,
 bindings,
@@ -191,6 +201,8 @@ version;
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="organizations_sources_test_iam_permissions"

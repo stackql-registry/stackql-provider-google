@@ -292,7 +292,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-backendBucket"><code>backendBucket</code></a></td>
+    <td><a href="#parameter-backend_bucket"><code>backend_bucket</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td></td>
     <td>Returns the specified BackendBucket resource.</td>
 </tr>
@@ -300,62 +300,62 @@ The following methods are available for this resource:
     <td><a href="#aggregated_list"><CopyableCode code="aggregated_list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-project"><code>project</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-includeAllScopes"><code>includeAllScopes</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a>, <a href="#parameter-serviceProjectNumber"><code>serviceProjectNumber</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-include_all_scopes"><code>include_all_scopes</code></a>, <a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a>, <a href="#parameter-service_project_number"><code>service_project_number</code></a></td>
     <td>Retrieves the list of all BackendBucket resources, regional and global,<br />available to the specified project.<br /><br />To prevent failure, it is recommended that you set the<br />`returnPartialSuccess` parameter to `true`.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-project"><code>project</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a></td>
     <td>Retrieves the list of BackendBucket resources available to the specified<br />project.</td>
 </tr>
 <tr>
     <td><a href="#insert"><CopyableCode code="insert" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-project"><code>project</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Creates a BackendBucket resource in the specified project using<br />the data included in the request.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-backendBucket"><code>backendBucket</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-backend_bucket"><code>backend_bucket</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Updates the specified BackendBucket resource with the data included in the<br />request. This method supportsPATCH<br />semantics and uses theJSON merge<br />patch format and processing rules.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-backendBucket"><code>backendBucket</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-backend_bucket"><code>backend_bucket</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Updates the specified BackendBucket resource with the data included in the<br />request.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-backendBucket"><code>backendBucket</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-backend_bucket"><code>backend_bucket</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes the specified BackendBucket resource.</td>
 </tr>
 <tr>
     <td><a href="#add_signed_url_key"><CopyableCode code="add_signed_url_key" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-backendBucket"><code>backendBucket</code></a></td>
+    <td><a href="#parameter-backendBucket"><code>backendBucket</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Adds a key for validating requests with signed URLs for this backend<br />bucket.</td>
 </tr>
 <tr>
     <td><a href="#delete_signed_url_key"><CopyableCode code="delete_signed_url_key" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-backendBucket"><code>backendBucket</code></a>, <a href="#parameter-keyName"><code>keyName</code></a></td>
+    <td><a href="#parameter-backendBucket"><code>backendBucket</code></a>, <a href="#parameter-keyName"><code>keyName</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Deletes a key for validating requests with signed URLs for this backend<br />bucket.</td>
 </tr>
 <tr>
     <td><a href="#set_edge_security_policy"><CopyableCode code="set_edge_security_policy" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-backendBucket"><code>backendBucket</code></a></td>
+    <td><a href="#parameter-backendBucket"><code>backendBucket</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Sets the edge security policy for the specified backend bucket.</td>
 </tr>
@@ -380,6 +380,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-backend_bucket">
+    <td><CopyableCode code="backend_bucket" /></td>
+    <td><code>string</code></td>
+    <td> (wire: backendBucket)</td>
+</tr>
 <tr id="parameter-keyName">
     <td><CopyableCode code="keyName" /></td>
     <td><code>string</code></td>
@@ -388,47 +393,52 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-includeAllScopes">
-    <td><CopyableCode code="includeAllScopes" /></td>
+<tr id="parameter-include_all_scopes">
+    <td><CopyableCode code="include_all_scopes" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: includeAllScopes)</td>
 </tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
     <td><code>integer (uint32)</code></td>
-    <td></td>
+    <td> (wire: maxResults)</td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 <tr id="parameter-requestId">
     <td><CopyableCode code="requestId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-returnPartialSuccess">
-    <td><CopyableCode code="returnPartialSuccess" /></td>
-    <td><code>boolean</code></td>
-    <td></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-serviceProjectNumber">
-    <td><CopyableCode code="serviceProjectNumber" /></td>
+<tr id="parameter-return_partial_success">
+    <td><CopyableCode code="return_partial_success" /></td>
+    <td><code>boolean</code></td>
+    <td> (wire: returnPartialSuccess)</td>
+</tr>
+<tr id="parameter-service_project_number">
+    <td><CopyableCode code="service_project_number" /></td>
     <td><code>string (int64)</code></td>
-    <td></td>
+    <td> (wire: serviceProjectNumber)</td>
 </tr>
 </tbody>
 </table>
@@ -466,8 +476,8 @@ region,
 selfLink,
 usedBy
 FROM google.compute.backend_buckets
-WHERE project = '{{ project }}' -- required
-AND backendBucket = '{{ backendBucket }}' -- required
+WHERE backend_bucket = '{{ backend_bucket }}' -- required
+AND project = '{{ project }}' -- required
 ;
 ```
 </TabItem>
@@ -496,12 +506,12 @@ usedBy
 FROM google.compute.backend_buckets
 WHERE project = '{{ project }}' -- required
 AND filter = '{{ filter }}'
-AND includeAllScopes = '{{ includeAllScopes }}'
-AND maxResults = '{{ maxResults }}'
-AND orderBy = '{{ orderBy }}'
-AND pageToken = '{{ pageToken }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
-AND serviceProjectNumber = '{{ serviceProjectNumber }}'
+AND include_all_scopes = '{{ include_all_scopes }}'
+AND max_results = '{{ max_results }}'
+AND order_by = '{{ order_by }}'
+AND page_token = '{{ page_token }}'
+AND return_partial_success = '{{ return_partial_success }}'
+AND service_project_number = '{{ service_project_number }}'
 ;
 ```
 </TabItem>
@@ -520,10 +530,10 @@ warning
 FROM google.compute.backend_buckets
 WHERE project = '{{ project }}' -- required
 AND filter = '{{ filter }}'
-AND maxResults = '{{ maxResults }}'
-AND orderBy = '{{ orderBy }}'
-AND pageToken = '{{ pageToken }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
+AND max_results = '{{ max_results }}'
+AND order_by = '{{ order_by }}'
+AND page_token = '{{ page_token }}'
+AND return_partial_success = '{{ return_partial_success }}'
 ;
 ```
 </TabItem>
@@ -559,7 +569,7 @@ data__name,
 data__params,
 data__selfLink,
 project,
-requestId
+request_id
 )
 SELECT 
 '{{ bucketName }}',
@@ -576,7 +586,7 @@ SELECT
 '{{ params }}',
 '{{ selfLink }}',
 '{{ project }}',
-'{{ requestId }}'
+'{{ request_id }}'
 RETURNING
 id,
 name,
@@ -585,6 +595,7 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -707,8 +718,8 @@ zone
       value: "{{ selfLink }}"
       description: |
         [Output Only] Server-defined URL for the resource.
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -744,9 +755,9 @@ data__name = '{{ name }}',
 data__params = '{{ params }}',
 data__selfLink = '{{ selfLink }}'
 WHERE 
-project = '{{ project }}' --required
-AND backendBucket = '{{ backendBucket }}' --required
-AND requestId = '{{ requestId}}'
+backend_bucket = '{{ backend_bucket }}' --required
+AND project = '{{ project }}' --required
+AND request_id = '{{ request_id}}'
 RETURNING
 id,
 name,
@@ -755,6 +766,7 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -809,9 +821,9 @@ data__name = '{{ name }}',
 data__params = '{{ params }}',
 data__selfLink = '{{ selfLink }}'
 WHERE 
-project = '{{ project }}' --required
-AND backendBucket = '{{ backendBucket }}' --required
-AND requestId = '{{ requestId}}'
+backend_bucket = '{{ backend_bucket }}' --required
+AND project = '{{ project }}' --required
+AND request_id = '{{ request_id}}'
 RETURNING
 id,
 name,
@@ -820,6 +832,7 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -859,9 +872,9 @@ Deletes the specified BackendBucket resource.
 
 ```sql
 DELETE FROM google.compute.backend_buckets
-WHERE project = '{{ project }}' --required
-AND backendBucket = '{{ backendBucket }}' --required
-AND requestId = '{{ requestId }}'
+WHERE backend_bucket = '{{ backend_bucket }}' --required
+AND project = '{{ project }}' --required
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>
@@ -869,6 +882,8 @@ AND requestId = '{{ requestId }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="add_signed_url_key"
@@ -884,8 +899,8 @@ Adds a key for validating requests with signed URLs for this backend<br />bucket
 
 ```sql
 EXEC google.compute.backend_buckets.add_signed_url_key 
-@project='{{ project }}' --required, 
 @backendBucket='{{ backendBucket }}' --required, 
+@project='{{ project }}' --required, 
 @requestId='{{ requestId }}' 
 @@json=
 '{
@@ -901,9 +916,9 @@ Deletes a key for validating requests with signed URLs for this backend<br />buc
 
 ```sql
 EXEC google.compute.backend_buckets.delete_signed_url_key 
-@project='{{ project }}' --required, 
 @backendBucket='{{ backendBucket }}' --required, 
 @keyName='{{ keyName }}' --required, 
+@project='{{ project }}' --required, 
 @requestId='{{ requestId }}'
 ;
 ```
@@ -914,8 +929,8 @@ Sets the edge security policy for the specified backend bucket.
 
 ```sql
 EXEC google.compute.backend_buckets.set_edge_security_policy 
-@project='{{ project }}' --required, 
 @backendBucket='{{ backendBucket }}' --required, 
+@project='{{ project }}' --required, 
 @requestId='{{ requestId }}' 
 @@json=
 '{

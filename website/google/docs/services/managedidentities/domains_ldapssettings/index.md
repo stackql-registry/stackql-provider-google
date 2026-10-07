@@ -102,15 +102,15 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_ldapssettings"><CopyableCode code="get_ldapssettings" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-domainsId"><code>domainsId</code></a></td>
+    <td><a href="#parameter-domains_id"><code>domains_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the domain ldaps settings.</td>
 </tr>
 <tr>
     <td><a href="#update_ldapssettings"><CopyableCode code="update_ldapssettings" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-domainsId"><code>domainsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-domains_id"><code>domains_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Patches a single ldaps settings.</td>
 </tr>
 </tbody>
@@ -129,20 +129,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-domainsId">
-    <td><CopyableCode code="domainsId" /></td>
+<tr id="parameter-domains_id">
+    <td><CopyableCode code="domains_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: domainsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -168,8 +168,8 @@ certificatePfx,
 state,
 updateTime
 FROM google.managedidentities.domains_ldapssettings
-WHERE projectsId = '{{ projectsId }}' -- required
-AND domainsId = '{{ domainsId }}' -- required
+WHERE domains_id = '{{ domains_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -195,9 +195,9 @@ data__certificatePassword = '{{ certificatePassword }}',
 data__certificatePfx = '{{ certificatePfx }}',
 data__name = '{{ name }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND domainsId = '{{ domainsId }}' --required
-AND updateMask = '{{ updateMask}}'
+domains_id = '{{ domains_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,

@@ -577,21 +577,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_notes_get"><CopyableCode code="projects_locations_notes_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-notesId"><code>notesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-notes_id"><code>notes_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the specified note.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_notes_list"><CopyableCode code="projects_locations_notes_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a></td>
     <td>Lists notes for the specified project.</td>
 </tr>
 <tr>
     <td><a href="#projects_notes_get"><CopyableCode code="projects_notes_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-notesId"><code>notesId</code></a></td>
+    <td><a href="#parameter-notes_id"><code>notes_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the specified note.</td>
 </tr>
@@ -599,21 +599,21 @@ The following methods are available for this resource:
     <td><a href="#projects_notes_list"><CopyableCode code="projects_notes_list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a></td>
     <td>Lists notes for the specified project.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_notes_batch_create"><CopyableCode code="projects_locations_notes_batch_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates new notes in batch.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_notes_create"><CopyableCode code="projects_locations_notes_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-noteId"><code>noteId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-note_id"><code>note_id</code></a></td>
     <td>Creates a new note.</td>
 </tr>
 <tr>
@@ -627,34 +627,34 @@ The following methods are available for this resource:
     <td><a href="#projects_notes_create"><CopyableCode code="projects_notes_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td><a href="#parameter-noteId"><code>noteId</code></a></td>
+    <td><a href="#parameter-note_id"><code>note_id</code></a></td>
     <td>Creates a new note.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_notes_patch"><CopyableCode code="projects_locations_notes_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-notesId"><code>notesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-notes_id"><code>notes_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the specified note.</td>
 </tr>
 <tr>
     <td><a href="#projects_notes_patch"><CopyableCode code="projects_notes_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-notesId"><code>notesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-notes_id"><code>notes_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the specified note.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_notes_delete"><CopyableCode code="projects_locations_notes_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-notesId"><code>notesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-notes_id"><code>notes_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes the specified note.</td>
 </tr>
 <tr>
     <td><a href="#projects_notes_delete"><CopyableCode code="projects_notes_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-notesId"><code>notesId</code></a></td>
+    <td><a href="#parameter-notes_id"><code>notes_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes the specified note.</td>
 </tr>
@@ -674,50 +674,50 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
-<tr id="parameter-notesId">
-    <td><CopyableCode code="notesId" /></td>
+<tr id="parameter-notes_id">
+    <td><CopyableCode code="notes_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: notesId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-noteId">
-    <td><CopyableCode code="noteId" /></td>
+<tr id="parameter-note_id">
+    <td><CopyableCode code="note_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: noteId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-returnPartialSuccess">
-    <td><CopyableCode code="returnPartialSuccess" /></td>
+<tr id="parameter-return_partial_success">
+    <td><CopyableCode code="return_partial_success" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: returnPartialSuccess)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -763,9 +763,9 @@ upgrade,
 vulnerability,
 vulnerabilityAssessment
 FROM google.containeranalysis.notes
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND notesId = '{{ notesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND notes_id = '{{ notes_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -799,12 +799,12 @@ upgrade,
 vulnerability,
 vulnerabilityAssessment
 FROM google.containeranalysis.notes
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND return_partial_success = '{{ return_partial_success }}'
 ;
 ```
 </TabItem>
@@ -838,8 +838,8 @@ upgrade,
 vulnerability,
 vulnerabilityAssessment
 FROM google.containeranalysis.notes
-WHERE projectsId = '{{ projectsId }}' -- required
-AND notesId = '{{ notesId }}' -- required
+WHERE notes_id = '{{ notes_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -875,9 +875,9 @@ vulnerabilityAssessment
 FROM google.containeranalysis.notes
 WHERE projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND return_partial_success = '{{ return_partial_success }}'
 ;
 ```
 </TabItem>
@@ -903,13 +903,13 @@ Creates new notes in batch.
 ```sql
 INSERT INTO google.containeranalysis.notes (
 data__notes,
-projectsId,
-locationsId
+locations_id,
+projectsId
 )
 SELECT 
 '{{ notes }}',
-'{{ projectsId }}',
-'{{ locationsId }}'
+'{{ locations_id }}',
+'{{ projectsId }}'
 RETURNING
 notes
 ;
@@ -944,9 +944,9 @@ data__updateTime,
 data__upgrade,
 data__vulnerability,
 data__vulnerabilityAssessment,
+locations_id,
 projectsId,
-locationsId,
-noteId
+note_id
 )
 SELECT 
 '{{ aiSkillAnalysis }}',
@@ -972,9 +972,9 @@ SELECT
 '{{ upgrade }}',
 '{{ vulnerability }}',
 '{{ vulnerabilityAssessment }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ noteId }}'
+'{{ note_id }}'
 RETURNING
 name,
 aiSkillAnalysis,
@@ -1049,7 +1049,7 @@ data__upgrade,
 data__vulnerability,
 data__vulnerabilityAssessment,
 projectsId,
-noteId
+note_id
 )
 SELECT 
 '{{ aiSkillAnalysis }}',
@@ -1076,7 +1076,7 @@ SELECT
 '{{ vulnerability }}',
 '{{ vulnerabilityAssessment }}',
 '{{ projectsId }}',
-'{{ noteId }}'
+'{{ note_id }}'
 RETURNING
 name,
 aiSkillAnalysis,
@@ -1109,11 +1109,11 @@ vulnerabilityAssessment
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: notes
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the notes resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the notes resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the notes resource.
     - name: notes
       value: "{{ notes }}"
@@ -1432,8 +1432,8 @@ vulnerabilityAssessment
           publisherNamespace: "{{ publisherNamespace }}"
         shortDescription: "{{ shortDescription }}"
         title: "{{ title }}"
-    - name: noteId
-      value: "{{ noteId }}"
+    - name: note_id
+      value: "{{ note_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -1480,10 +1480,10 @@ data__upgrade = '{{ upgrade }}',
 data__vulnerability = '{{ vulnerability }}',
 data__vulnerabilityAssessment = '{{ vulnerabilityAssessment }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND notesId = '{{ notesId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND notes_id = '{{ notes_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 aiSkillAnalysis,
@@ -1541,9 +1541,9 @@ data__upgrade = '{{ upgrade }}',
 data__vulnerability = '{{ vulnerability }}',
 data__vulnerabilityAssessment = '{{ vulnerabilityAssessment }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND notesId = '{{ notesId }}' --required
-AND updateMask = '{{ updateMask}}'
+notes_id = '{{ notes_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 aiSkillAnalysis,
@@ -1588,9 +1588,9 @@ Deletes the specified note.
 
 ```sql
 DELETE FROM google.containeranalysis.notes
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND notesId = '{{ notesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND notes_id = '{{ notes_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -1600,8 +1600,8 @@ Deletes the specified note.
 
 ```sql
 DELETE FROM google.containeranalysis.notes
-WHERE projectsId = '{{ projectsId }}' --required
-AND notesId = '{{ notesId }}' --required
+WHERE notes_id = '{{ notes_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

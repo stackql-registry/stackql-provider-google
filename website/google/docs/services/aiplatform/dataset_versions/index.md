@@ -187,42 +187,42 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-datasetVersionsId"><code>datasetVersionsId</code></a></td>
-    <td><a href="#parameter-readMask"><code>readMask</code></a></td>
+    <td><a href="#parameter-datasets_id"><code>datasets_id</code></a>, <a href="#parameter-dataset_versions_id"><code>dataset_versions_id</code></a></td>
+    <td><a href="#parameter-read_mask"><code>read_mask</code></a></td>
     <td>Gets a Dataset version.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-readMask"><code>readMask</code></a></td>
+    <td><a href="#parameter-datasets_id"><code>datasets_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-read_mask"><code>read_mask</code></a></td>
     <td>Lists DatasetVersions in a Dataset.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a></td>
+    <td><a href="#parameter-datasets_id"><code>datasets_id</code></a></td>
     <td></td>
     <td>Create a version from a Dataset.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-datasetVersionsId"><code>datasetVersionsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-datasets_id"><code>datasets_id</code></a>, <a href="#parameter-dataset_versions_id"><code>dataset_versions_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a DatasetVersion.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-datasetVersionsId"><code>datasetVersionsId</code></a></td>
+    <td><a href="#parameter-datasets_id"><code>datasets_id</code></a>, <a href="#parameter-dataset_versions_id"><code>dataset_versions_id</code></a></td>
     <td></td>
     <td>Deletes a Dataset version.</td>
 </tr>
 <tr>
     <td><a href="#restore"><CopyableCode code="restore" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-datasetVersionsId"><code>datasetVersionsId</code></a></td>
+    <td><a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-datasetVersionsId"><code>datasetVersionsId</code></a></td>
     <td></td>
     <td>Restores a dataset version.</td>
 </tr>
@@ -247,50 +247,50 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-dataset_versions_id">
+    <td><CopyableCode code="dataset_versions_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: datasetVersionsId)</td>
+</tr>
 <tr id="parameter-datasetsId">
     <td><CopyableCode code="datasetsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-datasets_id">
+    <td><CopyableCode code="datasets_id" /></td>
     <td><code>string</code></td>
-    <td></td>
-</tr>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
-    <td><code>string</code></td>
-    <td></td>
+    <td> (wire: datasetsId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-readMask">
-    <td><CopyableCode code="readMask" /></td>
+<tr id="parameter-read_mask">
+    <td><CopyableCode code="read_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: readMask)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -321,11 +321,9 @@ satisfiesPzi,
 satisfiesPzs,
 updateTime
 FROM google.aiplatform.dataset_versions
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND datasetsId = '{{ datasetsId }}' -- required
-AND datasetVersionsId = '{{ datasetVersionsId }}' -- required
-AND readMask = '{{ readMask }}'
+WHERE datasets_id = '{{ datasets_id }}' -- required
+AND dataset_versions_id = '{{ dataset_versions_id }}' -- required
+AND read_mask = '{{ read_mask }}'
 ;
 ```
 </TabItem>
@@ -346,14 +344,12 @@ satisfiesPzi,
 satisfiesPzs,
 updateTime
 FROM google.aiplatform.dataset_versions
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND datasetsId = '{{ datasetsId }}' -- required
+WHERE datasets_id = '{{ datasets_id }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND readMask = '{{ readMask }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND read_mask = '{{ read_mask }}'
 ;
 ```
 </TabItem>
@@ -377,16 +373,12 @@ Create a version from a Dataset.
 INSERT INTO google.aiplatform.dataset_versions (
 data__displayName,
 data__etag,
-projectsId,
-locationsId,
-datasetsId
+datasets_id
 )
 SELECT 
 '{{ displayName }}',
 '{{ etag }}',
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ datasetsId }}'
+'{{ datasets_id }}'
 RETURNING
 name,
 done,
@@ -401,14 +393,8 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: dataset_versions
   props:
-    - name: projectsId
-      value: "{{ projectsId }}"
-      description: Required parameter for the dataset_versions resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the dataset_versions resource.
-    - name: datasetsId
-      value: "{{ datasetsId }}"
+    - name: datasets_id
+      value: "{{ datasets_id }}"
       description: Required parameter for the dataset_versions resource.
     - name: displayName
       value: "{{ displayName }}"
@@ -442,11 +428,9 @@ SET
 data__displayName = '{{ displayName }}',
 data__etag = '{{ etag }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND datasetsId = '{{ datasetsId }}' --required
-AND datasetVersionsId = '{{ datasetVersionsId }}' --required
-AND updateMask = '{{ updateMask}}'
+datasets_id = '{{ datasets_id }}' --required
+AND dataset_versions_id = '{{ dataset_versions_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 bigQueryDatasetName,
@@ -477,10 +461,8 @@ Deletes a Dataset version.
 
 ```sql
 DELETE FROM google.aiplatform.dataset_versions
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND datasetsId = '{{ datasetsId }}' --required
-AND datasetVersionsId = '{{ datasetVersionsId }}' --required
+WHERE datasets_id = '{{ datasets_id }}' --required
+AND dataset_versions_id = '{{ dataset_versions_id }}' --required
 ;
 ```
 </TabItem>
@@ -488,6 +470,8 @@ AND datasetVersionsId = '{{ datasetVersionsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="restore"
@@ -501,10 +485,8 @@ Restores a dataset version.
 
 ```sql
 EXEC google.aiplatform.dataset_versions.restore 
-@projectsId='{{ projectsId }}' --required, 
-@locationsId='{{ locationsId }}' --required, 
 @datasetsId='{{ datasetsId }}' --required, 
-@datasetVersionsId='{{ datasetVersionsId }}' --required
+@datasetVersionsId='{{ datasetVersionsId }}' --required 
 ;
 ```
 </TabItem>

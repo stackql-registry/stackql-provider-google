@@ -127,7 +127,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-parentType"><code>parentType</code></a>, <a href="#parameter-parent"><code>parent</code></a></td>
+    <td><a href="#parameter-parent_type"><code>parent_type</code></a>, <a href="#parameter-parent"><code>parent</code></a></td>
     <td></td>
     <td>Lists all asset feeds in a parent project/folder/organization.</td>
 </tr>
@@ -141,7 +141,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-parentType"><code>parentType</code></a>, <a href="#parameter-parent"><code>parent</code></a></td>
+    <td><a href="#parameter-parent_type"><code>parent_type</code></a>, <a href="#parameter-parent"><code>parent</code></a></td>
     <td></td>
     <td>Creates a feed in a parent project/folder/organization to listen to its asset updates.</td>
 </tr>
@@ -185,10 +185,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-parentType">
-    <td><CopyableCode code="parentType" /></td>
+<tr id="parameter-parent_type">
+    <td><CopyableCode code="parent_type" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: parentType)</td>
 </tr>
 </tbody>
 </table>
@@ -210,7 +210,7 @@ Lists all asset feeds in a parent project/folder/organization.
 SELECT
 feeds
 FROM google.cloudasset.feeds
-WHERE parentType = '{{ parentType }}' -- required
+WHERE parent_type = '{{ parent_type }}' -- required
 AND parent = '{{ parent }}' -- required
 ;
 ```
@@ -253,13 +253,13 @@ Creates a feed in a parent project/folder/organization to listen to its asset up
 INSERT INTO google.cloudasset.feeds (
 data__feed,
 data__feedId,
-parentType,
+parent_type,
 parent
 )
 SELECT 
 '{{ feed }}',
 '{{ feedId }}',
-'{{ parentType }}',
+'{{ parent_type }}',
 '{{ parent }}'
 RETURNING
 name,
@@ -277,8 +277,8 @@ relationshipTypes
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: feeds
   props:
-    - name: parentType
-      value: "{{ parentType }}"
+    - name: parent_type
+      value: "{{ parent_type }}"
       description: Required parameter for the feeds resource.
     - name: parent
       value: "{{ parent }}"

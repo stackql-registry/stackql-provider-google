@@ -91,12 +91,12 @@ Create a guest user with access to a [subset of Workspace capabilities](https://
 
 ```sql
 INSERT INTO googleadmin.directory.users_guest (
-data__primaryGuestEmail,
-data__customer
+data__customer,
+data__primaryGuestEmail
 )
 SELECT 
-'{{ primaryGuestEmail }}',
-'{{ customer }}'
+'{{ customer }}',
+'{{ primaryGuestEmail }}'
 RETURNING
 id,
 name,
@@ -156,14 +156,14 @@ websites
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: users_guest
   props:
-    - name: primaryGuestEmail
-      value: "{{ primaryGuestEmail }}"
-      description: |
-        Required. External email of the guest user being created.
     - name: customer
       value: "{{ customer }}"
       description: |
         Optional. Immutable ID of the Google Workspace account. Only required when request is created by a service account. Defaults to the authenticated user's customer ID otherwise.
+    - name: primaryGuestEmail
+      value: "{{ primaryGuestEmail }}"
+      description: |
+        Required. External email of the guest user being created.
 `}</CodeBlock>
 
 </TabItem>

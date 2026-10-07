@@ -77,7 +77,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-family"><code>family</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-family"><code>family</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td></td>
     <td>Returns the latest image that is part of an image family, is not<br />deprecated and is rolled out in the specified zone.</td>
 </tr>
@@ -105,7 +105,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-zone">
     <td><CopyableCode code="zone" /></td>
@@ -131,9 +131,9 @@ Returns the latest image that is part of an image family, is not<br />deprecated
 SELECT
 image
 FROM google.compute.image_family_views
-WHERE project = '{{ project }}' -- required
-AND zone = '{{ zone }}' -- required
+WHERE zone = '{{ zone }}' -- required
 AND family = '{{ family }}' -- required
+AND project = '{{ project }}' -- required
 ;
 ```
 </TabItem>

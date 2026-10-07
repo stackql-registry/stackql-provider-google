@@ -53,14 +53,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-documentsId"><code>documentsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-documents_id"><code>documents_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Create a link between a source document and a target document.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-documentsId"><code>documentsId</code></a>, <a href="#parameter-documentLinksId"><code>documentLinksId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-documents_id"><code>documents_id</code></a>, <a href="#parameter-document_links_id"><code>document_links_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Remove the link between the source and target documents.</td>
 </tr>
@@ -80,25 +80,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-documentLinksId">
-    <td><CopyableCode code="documentLinksId" /></td>
+<tr id="parameter-document_links_id">
+    <td><CopyableCode code="document_links_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: documentLinksId)</td>
 </tr>
-<tr id="parameter-documentsId">
-    <td><CopyableCode code="documentsId" /></td>
+<tr id="parameter-documents_id">
+    <td><CopyableCode code="documents_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: documentsId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 </tbody>
 </table>
@@ -120,16 +120,16 @@ Create a link between a source document and a target document.
 INSERT INTO google.contentwarehouse.document_links (
 data__documentLink,
 data__requestMetadata,
-projectsId,
-locationsId,
-documentsId
+locations_id,
+documents_id,
+projectsId
 )
 SELECT 
 '{{ documentLink }}',
 '{{ requestMetadata }}',
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ documentsId }}'
+'{{ locations_id }}',
+'{{ documents_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 createTime,
@@ -146,14 +146,14 @@ updateTime
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: document_links
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the document_links resource.
+    - name: documents_id
+      value: "{{ documents_id }}"
+      description: Required parameter for the document_links resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the document_links resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the document_links resource.
-    - name: documentsId
-      value: "{{ documentsId }}"
       description: Required parameter for the document_links resource.
     - name: documentLink
       description: |
@@ -212,10 +212,10 @@ Remove the link between the source and target documents.
 
 ```sql
 DELETE FROM google.contentwarehouse.document_links
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND documentsId = '{{ documentsId }}' --required
-AND documentLinksId = '{{ documentLinksId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND documents_id = '{{ documents_id }}' --required
+AND document_links_id = '{{ document_links_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

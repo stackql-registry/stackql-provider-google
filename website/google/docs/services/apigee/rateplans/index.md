@@ -192,35 +192,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_apiproducts_rateplans_get"><CopyableCode code="organizations_apiproducts_rateplans_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-apiproductsId"><code>apiproductsId</code></a>, <a href="#parameter-rateplansId"><code>rateplansId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-apiproducts_id"><code>apiproducts_id</code></a>, <a href="#parameter-rateplans_id"><code>rateplans_id</code></a></td>
     <td></td>
     <td>Gets the details of a rate plan.</td>
 </tr>
 <tr>
     <td><a href="#organizations_apiproducts_rateplans_list"><CopyableCode code="organizations_apiproducts_rateplans_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-apiproductsId"><code>apiproductsId</code></a></td>
-    <td><a href="#parameter-count"><code>count</code></a>, <a href="#parameter-expand"><code>expand</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-startKey"><code>startKey</code></a>, <a href="#parameter-state"><code>state</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-apiproducts_id"><code>apiproducts_id</code></a></td>
+    <td><a href="#parameter-count"><code>count</code></a>, <a href="#parameter-expand"><code>expand</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-start_key"><code>start_key</code></a>, <a href="#parameter-state"><code>state</code></a></td>
     <td>Lists all the rate plans for an API product.</td>
 </tr>
 <tr>
     <td><a href="#organizations_apiproducts_rateplans_create"><CopyableCode code="organizations_apiproducts_rateplans_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-apiproductsId"><code>apiproductsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-apiproducts_id"><code>apiproducts_id</code></a></td>
     <td></td>
     <td>Create a rate plan that is associated with an API product in an organization. Using rate plans, API product owners can monetize their API products by configuring one or more of the following: - Billing frequency - Initial setup fees for using an API product - Payment funding model (postpaid only) - Fixed recurring or consumption-based charges for using an API product - Revenue sharing with developer partners An API product can have multiple rate plans associated with it but *only one* rate plan can be active at any point of time. **Note: From the developer's perspective, they purchase API products not rate plans.</td>
 </tr>
 <tr>
     <td><a href="#organizations_apiproducts_rateplans_update"><CopyableCode code="organizations_apiproducts_rateplans_update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-apiproductsId"><code>apiproductsId</code></a>, <a href="#parameter-rateplansId"><code>rateplansId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-apiproducts_id"><code>apiproducts_id</code></a>, <a href="#parameter-rateplans_id"><code>rateplans_id</code></a></td>
     <td></td>
     <td>Updates an existing rate plan.</td>
 </tr>
 <tr>
     <td><a href="#organizations_apiproducts_rateplans_delete"><CopyableCode code="organizations_apiproducts_rateplans_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-apiproductsId"><code>apiproductsId</code></a>, <a href="#parameter-rateplansId"><code>rateplansId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-apiproducts_id"><code>apiproducts_id</code></a>, <a href="#parameter-rateplans_id"><code>rateplans_id</code></a></td>
     <td></td>
     <td>Deletes a rate plan.</td>
 </tr>
@@ -240,20 +240,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-apiproductsId">
-    <td><CopyableCode code="apiproductsId" /></td>
+<tr id="parameter-apiproducts_id">
+    <td><CopyableCode code="apiproducts_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: apiproductsId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
-<tr id="parameter-rateplansId">
-    <td><CopyableCode code="rateplansId" /></td>
+<tr id="parameter-rateplans_id">
+    <td><CopyableCode code="rateplans_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: rateplansId)</td>
 </tr>
 <tr id="parameter-count">
     <td><CopyableCode code="count" /></td>
@@ -265,15 +265,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>boolean</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-startKey">
-    <td><CopyableCode code="startKey" /></td>
+<tr id="parameter-start_key">
+    <td><CopyableCode code="start_key" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: startKey)</td>
 </tr>
 <tr id="parameter-state">
     <td><CopyableCode code="state" /></td>
@@ -318,9 +318,9 @@ setupFee,
 startTime,
 state
 FROM google.apigee.rateplans
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND apiproductsId = '{{ apiproductsId }}' -- required
-AND rateplansId = '{{ rateplansId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND apiproducts_id = '{{ apiproducts_id }}' -- required
+AND rateplans_id = '{{ rateplans_id }}' -- required
 ;
 ```
 </TabItem>
@@ -333,12 +333,12 @@ SELECT
 nextStartKey,
 ratePlans
 FROM google.apigee.rateplans
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND apiproductsId = '{{ apiproductsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND apiproducts_id = '{{ apiproducts_id }}' -- required
 AND count = '{{ count }}'
 AND expand = '{{ expand }}'
-AND orderBy = '{{ orderBy }}'
-AND startKey = '{{ startKey }}'
+AND order_by = '{{ order_by }}'
+AND start_key = '{{ start_key }}'
 AND state = '{{ state }}'
 ;
 ```
@@ -377,8 +377,8 @@ data__revenueShareType,
 data__setupFee,
 data__startTime,
 data__state,
-organizationsId,
-apiproductsId
+organizations_id,
+apiproducts_id
 )
 SELECT 
 '{{ apiproduct }}',
@@ -397,8 +397,8 @@ SELECT
 '{{ setupFee }}',
 '{{ startTime }}',
 '{{ state }}',
-'{{ organizationsId }}',
-'{{ apiproductsId }}'
+'{{ organizations_id }}',
+'{{ apiproducts_id }}'
 RETURNING
 name,
 apiproduct,
@@ -427,11 +427,11 @@ state
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: rateplans
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the rateplans resource.
-    - name: apiproductsId
-      value: "{{ apiproductsId }}"
+    - name: apiproducts_id
+      value: "{{ apiproducts_id }}"
       description: Required parameter for the rateplans resource.
     - name: apiproduct
       value: "{{ apiproduct }}"
@@ -555,9 +555,9 @@ data__setupFee = '{{ setupFee }}',
 data__startTime = '{{ startTime }}',
 data__state = '{{ state }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND apiproductsId = '{{ apiproductsId }}' --required
-AND rateplansId = '{{ rateplansId }}' --required
+organizations_id = '{{ organizations_id }}' --required
+AND apiproducts_id = '{{ apiproducts_id }}' --required
+AND rateplans_id = '{{ rateplans_id }}' --required
 RETURNING
 name,
 apiproduct,
@@ -597,9 +597,9 @@ Deletes a rate plan.
 
 ```sql
 DELETE FROM google.apigee.rateplans
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND apiproductsId = '{{ apiproductsId }}' --required
-AND rateplansId = '{{ rateplansId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND apiproducts_id = '{{ apiproducts_id }}' --required
+AND rateplans_id = '{{ rateplans_id }}' --required
 ;
 ```
 </TabItem>

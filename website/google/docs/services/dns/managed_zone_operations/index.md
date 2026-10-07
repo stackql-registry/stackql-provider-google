@@ -167,15 +167,15 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-managedZone"><code>managedZone</code></a>, <a href="#parameter-operation"><code>operation</code></a></td>
-    <td><a href="#parameter-clientOperationId"><code>clientOperationId</code></a></td>
+    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-managed_zone"><code>managed_zone</code></a>, <a href="#parameter-operation"><code>operation</code></a></td>
+    <td><a href="#parameter-client_operation_id"><code>client_operation_id</code></a></td>
     <td>Fetches the representation of an existing Operation.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-managedZone"><code>managedZone</code></a></td>
-    <td><a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-sortBy"><code>sortBy</code></a></td>
+    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-managed_zone"><code>managed_zone</code></a></td>
+    <td><a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-sort_by"><code>sort_by</code></a></td>
     <td>Enumerates Operations for the given ManagedZone.</td>
 </tr>
 </tbody>
@@ -194,10 +194,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-managedZone">
-    <td><CopyableCode code="managedZone" /></td>
+<tr id="parameter-managed_zone">
+    <td><CopyableCode code="managed_zone" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: managedZone)</td>
 </tr>
 <tr id="parameter-operation">
     <td><CopyableCode code="operation" /></td>
@@ -209,25 +209,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-clientOperationId">
-    <td><CopyableCode code="clientOperationId" /></td>
+<tr id="parameter-client_operation_id">
+    <td><CopyableCode code="client_operation_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: clientOperationId)</td>
 </tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: maxResults)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-sortBy">
-    <td><CopyableCode code="sortBy" /></td>
+<tr id="parameter-sort_by">
+    <td><CopyableCode code="sort_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: sortBy)</td>
 </tr>
 </tbody>
 </table>
@@ -257,9 +257,9 @@ user,
 zoneContext
 FROM google.dns.managed_zone_operations
 WHERE project = '{{ project }}' -- required
-AND managedZone = '{{ managedZone }}' -- required
+AND managed_zone = '{{ managed_zone }}' -- required
 AND operation = '{{ operation }}' -- required
-AND clientOperationId = '{{ clientOperationId }}'
+AND client_operation_id = '{{ client_operation_id }}'
 ;
 ```
 </TabItem>
@@ -279,10 +279,10 @@ user,
 zoneContext
 FROM google.dns.managed_zone_operations
 WHERE project = '{{ project }}' -- required
-AND managedZone = '{{ managedZone }}' -- required
-AND maxResults = '{{ maxResults }}'
-AND pageToken = '{{ pageToken }}'
-AND sortBy = '{{ sortBy }}'
+AND managed_zone = '{{ managed_zone }}' -- required
+AND max_results = '{{ max_results }}'
+AND page_token = '{{ page_token }}'
+AND sort_by = '{{ sort_by }}'
 ;
 ```
 </TabItem>

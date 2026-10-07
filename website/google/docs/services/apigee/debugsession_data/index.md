@@ -82,7 +82,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_environments_apis_revisions_debugsessions_data_get"><CopyableCode code="organizations_environments_apis_revisions_debugsessions_data_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-apisId"><code>apisId</code></a>, <a href="#parameter-revisionsId"><code>revisionsId</code></a>, <a href="#parameter-debugsessionsId"><code>debugsessionsId</code></a>, <a href="#parameter-dataId"><code>dataId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-apis_id"><code>apis_id</code></a>, <a href="#parameter-revisions_id"><code>revisions_id</code></a>, <a href="#parameter-debugsessions_id"><code>debugsessions_id</code></a>, <a href="#parameter-data_id"><code>data_id</code></a></td>
     <td></td>
     <td>Gets the debug data from a transaction.</td>
 </tr>
@@ -114,30 +114,55 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-dataId">
-    <td><CopyableCode code="dataId" /></td>
+<tr id="parameter-apis_id">
+    <td><CopyableCode code="apis_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: apisId)</td>
+</tr>
+<tr id="parameter-data_id">
+    <td><CopyableCode code="data_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: dataId)</td>
 </tr>
 <tr id="parameter-debugsessionsId">
     <td><CopyableCode code="debugsessionsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-debugsessions_id">
+    <td><CopyableCode code="debugsessions_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: debugsessionsId)</td>
+</tr>
 <tr id="parameter-environmentsId">
     <td><CopyableCode code="environmentsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-environments_id">
+    <td><CopyableCode code="environments_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: environmentsId)</td>
 </tr>
 <tr id="parameter-organizationsId">
     <td><CopyableCode code="organizationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: organizationsId)</td>
+</tr>
 <tr id="parameter-revisionsId">
     <td><CopyableCode code="revisionsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-revisions_id">
+    <td><CopyableCode code="revisions_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: revisionsId)</td>
 </tr>
 </tbody>
 </table>
@@ -159,12 +184,12 @@ SELECT
 completed,
 point
 FROM google.apigee.debugsession_data
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND environmentsId = '{{ environmentsId }}' -- required
-AND apisId = '{{ apisId }}' -- required
-AND revisionsId = '{{ revisionsId }}' -- required
-AND debugsessionsId = '{{ debugsessionsId }}' -- required
-AND dataId = '{{ dataId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND environments_id = '{{ environments_id }}' -- required
+AND apis_id = '{{ apis_id }}' -- required
+AND revisions_id = '{{ revisions_id }}' -- required
+AND debugsessions_id = '{{ debugsessions_id }}' -- required
+AND data_id = '{{ data_id }}' -- required
 ;
 ```
 </TabItem>
@@ -172,6 +197,8 @@ AND dataId = '{{ dataId }}' -- required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="organizations_environments_apis_revisions_debugsessions_delete_data"

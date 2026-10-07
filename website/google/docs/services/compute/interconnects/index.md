@@ -221,6 +221,11 @@ The following fields are returned by `SELECT` queries:
     <td>Output only. [Output Only] Server-defined URL for the resource.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="selfLinkWithId" /></td>
+    <td><code>string</code></td>
+    <td>Output only. Server-defined URL for this resource with the resource id.</td>
+</tr>
+<tr>
     <td><CopyableCode code="state" /></td>
     <td><code>string</code></td>
     <td>Output only. [Output Only] The current state of Interconnect functionality, which can take one of the following values:        - ACTIVE: The Interconnect is valid, turned up and ready to use.    Attachments may be provisioned on this Interconnect.    - UNPROVISIONED: The Interconnect has not completed turnup. No    attachments may be provisioned on this Interconnect.    - UNDER_MAINTENANCE: The Interconnect is undergoing internal maintenance.    No attachments may be provisioned or updated on this    Interconnect. (ACTIVE, UNPROVISIONED)</td>
@@ -302,7 +307,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-interconnect"><code>interconnect</code></a></td>
+    <td><a href="#parameter-interconnect"><code>interconnect</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td></td>
     <td>Returns the specified Interconnect. Get a list of available Interconnects<br />by making a list() request.</td>
 </tr>
@@ -310,34 +315,34 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-project"><code>project</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a></td>
     <td>Retrieves the list of Interconnects available to the specified project.</td>
 </tr>
 <tr>
     <td><a href="#insert"><CopyableCode code="insert" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-project"><code>project</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Creates an Interconnect in the specified project using<br />the data included in the request.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-interconnect"><code>interconnect</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-interconnect"><code>interconnect</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Updates the specified Interconnect with the data included in the request.<br />This method supportsPATCH<br />semantics and uses theJSON merge<br />patch format and processing rules.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-interconnect"><code>interconnect</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-interconnect"><code>interconnect</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes the specified Interconnect.</td>
 </tr>
 <tr>
     <td><a href="#set_labels"><CopyableCode code="set_labels" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-resource"><code>resource</code></a></td>
+    <td><a href="#parameter-resource"><code>resource</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td></td>
     <td>Sets the labels on an Interconnect. To learn more about labels,<br />read the Labeling<br />Resources documentation.</td>
 </tr>
@@ -365,7 +370,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-resource">
     <td><CopyableCode code="resource" /></td>
@@ -377,30 +382,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
     <td><code>integer (uint32)</code></td>
-    <td></td>
+    <td> (wire: maxResults)</td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-returnPartialSuccess">
-    <td><CopyableCode code="returnPartialSuccess" /></td>
+<tr id="parameter-return_partial_success">
+    <td><CopyableCode code="return_partial_success" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: returnPartialSuccess)</td>
 </tr>
 </tbody>
 </table>
@@ -454,12 +459,13 @@ requestedFeatures,
 requestedLinkCount,
 satisfiesPzs,
 selfLink,
+selfLinkWithId,
 state,
 subzone,
 wireGroups
 FROM google.compute.interconnects
-WHERE project = '{{ project }}' -- required
-AND interconnect = '{{ interconnect }}' -- required
+WHERE interconnect = '{{ interconnect }}' -- required
+AND project = '{{ project }}' -- required
 ;
 ```
 </TabItem>
@@ -478,10 +484,10 @@ warning
 FROM google.compute.interconnects
 WHERE project = '{{ project }}' -- required
 AND filter = '{{ filter }}'
-AND maxResults = '{{ maxResults }}'
-AND orderBy = '{{ orderBy }}'
-AND pageToken = '{{ pageToken }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
+AND max_results = '{{ max_results }}'
+AND order_by = '{{ order_by }}'
+AND page_token = '{{ page_token }}'
+AND return_partial_success = '{{ return_partial_success }}'
 ;
 ```
 </TabItem>
@@ -524,7 +530,7 @@ data__requestedFeatures,
 data__requestedLinkCount,
 data__subzone,
 project,
-requestId
+request_id
 )
 SELECT 
 {{ aaiEnabled }},
@@ -548,7 +554,7 @@ SELECT
 {{ requestedLinkCount }},
 '{{ subzone }}',
 '{{ project }}',
-'{{ requestId }}'
+'{{ request_id }}'
 RETURNING
 id,
 name,
@@ -557,6 +563,7 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -747,8 +754,8 @@ zone
       description: |
         To be deprecated.
       valid_values: ['SUBZONE_A', 'SUBZONE_B']
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -791,9 +798,9 @@ data__requestedFeatures = '{{ requestedFeatures }}',
 data__requestedLinkCount = {{ requestedLinkCount }},
 data__subzone = '{{ subzone }}'
 WHERE 
-project = '{{ project }}' --required
-AND interconnect = '{{ interconnect }}' --required
-AND requestId = '{{ requestId}}'
+interconnect = '{{ interconnect }}' --required
+AND project = '{{ project }}' --required
+AND request_id = '{{ request_id}}'
 RETURNING
 id,
 name,
@@ -802,6 +809,7 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -841,9 +849,9 @@ Deletes the specified Interconnect.
 
 ```sql
 DELETE FROM google.compute.interconnects
-WHERE project = '{{ project }}' --required
-AND interconnect = '{{ interconnect }}' --required
-AND requestId = '{{ requestId }}'
+WHERE interconnect = '{{ interconnect }}' --required
+AND project = '{{ project }}' --required
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>
@@ -851,6 +859,8 @@ AND requestId = '{{ requestId }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="set_labels"
@@ -864,8 +874,8 @@ Sets the labels on an Interconnect. To learn more about labels,<br />read the La
 
 ```sql
 EXEC google.compute.interconnects.set_labels 
-@project='{{ project }}' --required, 
-@resource='{{ resource }}' --required 
+@resource='{{ resource }}' --required, 
+@project='{{ project }}' --required 
 @@json=
 '{
 "labelFingerprint": "{{ labelFingerprint }}", 

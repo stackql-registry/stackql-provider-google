@@ -82,15 +82,15 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-capabilitiesId"><code>capabilitiesId</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-capabilities_id"><code>capabilities_id</code></a></td>
     <td></td>
     <td>Retrieves the Capability identified by the supplied resource name.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-capabilitiesId"><code>capabilitiesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-capabilities_id"><code>capabilities_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the Capability.</td>
 </tr>
 </tbody>
@@ -109,20 +109,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-capabilitiesId">
-    <td><CopyableCode code="capabilitiesId" /></td>
+<tr id="parameter-capabilities_id">
+    <td><CopyableCode code="capabilities_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: capabilitiesId)</td>
 </tr>
-<tr id="parameter-foldersId">
-    <td><CopyableCode code="foldersId" /></td>
+<tr id="parameter-folders_id">
+    <td><CopyableCode code="folders_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: foldersId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -144,8 +144,8 @@ SELECT
 name,
 value
 FROM google.cloudresourcemanager.capabilities
-WHERE foldersId = '{{ foldersId }}' -- required
-AND capabilitiesId = '{{ capabilitiesId }}' -- required
+WHERE folders_id = '{{ folders_id }}' -- required
+AND capabilities_id = '{{ capabilities_id }}' -- required
 ;
 ```
 </TabItem>
@@ -170,9 +170,9 @@ SET
 data__name = '{{ name }}',
 data__value = {{ value }}
 WHERE 
-foldersId = '{{ foldersId }}' --required
-AND capabilitiesId = '{{ capabilitiesId }}' --required
-AND updateMask = '{{ updateMask}}'
+folders_id = '{{ folders_id }}' --required
+AND capabilities_id = '{{ capabilities_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,

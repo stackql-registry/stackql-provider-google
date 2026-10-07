@@ -107,7 +107,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#billing_accounts_get_settings"><CopyableCode code="billing_accounts_get_settings" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-billingAccountsId"><code>billingAccountsId</code></a></td>
+    <td><a href="#parameter-billing_accounts_id"><code>billing_accounts_id</code></a></td>
     <td></td>
     <td>Gets the settings for the given resource.Note: Settings can be retrieved for Google Cloud projects, folders, organizations, and billing accounts.See View default resource settings for Logging (https://docs.cloud.google.com/logging/docs/default-settings#view-org-settings) for more information.</td>
 </tr>
@@ -127,10 +127,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-billingAccountsId">
-    <td><CopyableCode code="billingAccountsId" /></td>
+<tr id="parameter-billing_accounts_id">
+    <td><CopyableCode code="billing_accounts_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: billingAccountsId)</td>
 </tr>
 </tbody>
 </table>
@@ -157,7 +157,7 @@ kmsServiceAccountId,
 loggingServiceAccountId,
 storageLocation
 FROM google.logging.billing_accounts_settings
-WHERE billingAccountsId = '{{ billingAccountsId }}' -- required
+WHERE billing_accounts_id = '{{ billing_accounts_id }}' -- required
 ;
 ```
 </TabItem>

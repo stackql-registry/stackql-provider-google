@@ -87,21 +87,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_iam_policy"><CopyableCode code="get_iam_policy" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-namespacesId"><code>namespacesId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-namespaces_id"><code>namespaces_id</code></a>, <a href="#parameter-services_id"><code>services_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the IAM Policy for a resource (namespace or service only).</td>
 </tr>
 <tr>
     <td><a href="#set_iam_policy"><CopyableCode code="set_iam_policy" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-namespacesId"><code>namespacesId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-namespaces_id"><code>namespaces_id</code></a>, <a href="#parameter-services_id"><code>services_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Sets the IAM Policy for a resource (namespace or service only).</td>
 </tr>
 <tr>
     <td><a href="#test_iam_permissions"><CopyableCode code="test_iam_permissions" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-namespacesId"><code>namespacesId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-namespacesId"><code>namespacesId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Tests IAM permissions for a resource (namespace or service only).</td>
 </tr>
@@ -126,20 +126,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-namespacesId">
     <td><CopyableCode code="namespacesId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-namespaces_id">
+    <td><CopyableCode code="namespaces_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: namespacesId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-servicesId">
     <td><CopyableCode code="servicesId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-services_id">
+    <td><CopyableCode code="services_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: servicesId)</td>
 </tr>
 </tbody>
 </table>
@@ -162,10 +177,10 @@ condition,
 members,
 role
 FROM google.servicedirectory.services_iam_policies
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND namespacesId = '{{ namespacesId }}' -- required
-AND servicesId = '{{ servicesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND namespaces_id = '{{ namespaces_id }}' -- required
+AND services_id = '{{ services_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -189,10 +204,10 @@ REPLACE google.servicedirectory.services_iam_policies
 SET 
 data__policy = '{{ policy }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND namespacesId = '{{ namespacesId }}' --required
-AND servicesId = '{{ servicesId }}' --required
+locations_id = '{{ locations_id }}' --required
+AND namespaces_id = '{{ namespaces_id }}' --required
+AND services_id = '{{ services_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 RETURNING
 bindings,
 etag,
@@ -203,6 +218,8 @@ version;
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="test_iam_permissions"
@@ -216,10 +233,10 @@ Tests IAM permissions for a resource (namespace or service only).
 
 ```sql
 EXEC google.servicedirectory.services_iam_policies.test_iam_permissions 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @namespacesId='{{ namespacesId }}' --required, 
-@servicesId='{{ servicesId }}' --required 
+@servicesId='{{ servicesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "permissions": "{{ permissions }}"

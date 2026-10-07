@@ -87,8 +87,8 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_latest_recovery_time"><CopyableCode code="get_latest_recovery_time" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
-    <td><a href="#parameter-sourceInstanceDeletionTime"><code>sourceInstanceDeletionTime</code></a></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a>, <a href="#parameter-source_instance_deletion_time"><code>source_instance_deletion_time</code></a></td>
     <td>Get Latest Recovery Time for a given instance.</td>
 </tr>
 </tbody>
@@ -115,12 +115,17 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
+</tr>
+<tr id="parameter-location">
+    <td><CopyableCode code="location" /></td>
+    <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-sourceInstanceDeletionTime">
-    <td><CopyableCode code="sourceInstanceDeletionTime" /></td>
+<tr id="parameter-source_instance_deletion_time">
+    <td><CopyableCode code="source_instance_deletion_time" /></td>
     <td><code>string (google-datetime)</code></td>
-    <td></td>
+    <td> (wire: sourceInstanceDeletionTime)</td>
 </tr>
 </tbody>
 </table>
@@ -143,9 +148,10 @@ earliestRecoveryTime,
 kind,
 latestRecoveryTime
 FROM google.sqladmin.instances_latest_recovery_time
-WHERE project = '{{ project }}' -- required
-AND instance = '{{ instance }}' -- required
-AND sourceInstanceDeletionTime = '{{ sourceInstanceDeletionTime }}'
+WHERE instance = '{{ instance }}' -- required
+AND project = '{{ project }}' -- required
+AND location = '{{ location }}'
+AND source_instance_deletion_time = '{{ source_instance_deletion_time }}'
 ;
 ```
 </TabItem>

@@ -53,8 +53,8 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#add_server_ca"><CopyableCode code="add_server_ca" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
-    <td></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a></td>
     <td>Adds a new trusted Certificate Authority (CA) version for the specified instance. Required to prepare for a certificate rotation. If a CA version was previously added but never used in a certificate rotation, this operation replaces that version. There cannot be more than one CA version waiting to be rotated in. For instances that have enabled Certificate Authority Service (CAS) based server CA, use AddServerCertificate to add a new server certificate.</td>
 </tr>
 </tbody>
@@ -81,6 +81,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
+</tr>
+<tr id="parameter-location">
+    <td><CopyableCode code="location" /></td>
+    <td><code>string</code></td>
     <td></td>
 </tr>
 </tbody>
@@ -101,12 +106,14 @@ Adds a new trusted Certificate Authority (CA) version for the specified instance
 
 ```sql
 INSERT INTO google.sqladmin.instances_server_ca (
+instance,
 project,
-instance
+location
 )
 SELECT 
+'{{ instance }}',
 '{{ project }}',
-'{{ instance }}'
+'{{ location }}'
 RETURNING
 name,
 acquireSsrsLeaseContext,
@@ -136,12 +143,14 @@ user
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: instances_server_ca
   props:
-    - name: project
-      value: "{{ project }}"
-      description: Required parameter for the instances_server_ca resource.
     - name: instance
       value: "{{ instance }}"
       description: Required parameter for the instances_server_ca resource.
+    - name: project
+      value: "{{ project }}"
+      description: Required parameter for the instances_server_ca resource.
+    - name: location
+      value: "{{ location }}"
 `}</CodeBlock>
 
 </TabItem>

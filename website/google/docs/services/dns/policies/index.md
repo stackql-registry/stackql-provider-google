@@ -178,42 +178,42 @@ The following methods are available for this resource:
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-policy"><code>policy</code></a></td>
-    <td><a href="#parameter-clientOperationId"><code>clientOperationId</code></a></td>
+    <td><a href="#parameter-client_operation_id"><code>client_operation_id</code></a></td>
     <td>Fetches the representation of an existing policy.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-project"><code>project</code></a></td>
-    <td><a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Enumerates all policies associated with a project.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-project"><code>project</code></a></td>
-    <td><a href="#parameter-clientOperationId"><code>clientOperationId</code></a></td>
+    <td><a href="#parameter-client_operation_id"><code>client_operation_id</code></a></td>
     <td>Creates a new policy.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-policy"><code>policy</code></a></td>
-    <td><a href="#parameter-clientOperationId"><code>clientOperationId</code></a></td>
+    <td><a href="#parameter-client_operation_id"><code>client_operation_id</code></a></td>
     <td>Applies a partial update to an existing policy.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-policy"><code>policy</code></a></td>
-    <td><a href="#parameter-clientOperationId"><code>clientOperationId</code></a></td>
+    <td><a href="#parameter-client_operation_id"><code>client_operation_id</code></a></td>
     <td>Updates an existing policy.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-policy"><code>policy</code></a></td>
-    <td><a href="#parameter-clientOperationId"><code>clientOperationId</code></a></td>
+    <td><a href="#parameter-client_operation_id"><code>client_operation_id</code></a></td>
     <td>Deletes a previously created policy. Fails if the policy is still being referenced by a network.</td>
 </tr>
 </tbody>
@@ -242,20 +242,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-clientOperationId">
-    <td><CopyableCode code="clientOperationId" /></td>
+<tr id="parameter-client_operation_id">
+    <td><CopyableCode code="client_operation_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: clientOperationId)</td>
 </tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: maxResults)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -287,7 +287,7 @@ networks
 FROM google.dns.policies
 WHERE project = '{{ project }}' -- required
 AND policy = '{{ policy }}' -- required
-AND clientOperationId = '{{ clientOperationId }}'
+AND client_operation_id = '{{ client_operation_id }}'
 ;
 ```
 </TabItem>
@@ -308,8 +308,8 @@ kind,
 networks
 FROM google.dns.policies
 WHERE project = '{{ project }}' -- required
-AND maxResults = '{{ maxResults }}'
-AND pageToken = '{{ pageToken }}'
+AND max_results = '{{ max_results }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -341,7 +341,7 @@ data__kind,
 data__name,
 data__networks,
 project,
-clientOperationId
+client_operation_id
 )
 SELECT 
 '{{ alternativeNameServerConfig }}',
@@ -354,7 +354,7 @@ SELECT
 '{{ name }}',
 '{{ networks }}',
 '{{ project }}',
-'{{ clientOperationId }}'
+'{{ client_operation_id }}'
 RETURNING
 id,
 name,
@@ -423,8 +423,8 @@ networks
       value:
         - kind: "{{ kind }}"
           networkUrl: "{{ networkUrl }}"
-    - name: clientOperationId
-      value: "{{ clientOperationId }}"
+    - name: client_operation_id
+      value: "{{ client_operation_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -458,7 +458,7 @@ data__networks = '{{ networks }}'
 WHERE 
 project = '{{ project }}' --required
 AND policy = '{{ policy }}' --required
-AND clientOperationId = '{{ clientOperationId}}'
+AND client_operation_id = '{{ client_operation_id}}'
 RETURNING
 policy;
 ```
@@ -493,7 +493,7 @@ data__networks = '{{ networks }}'
 WHERE 
 project = '{{ project }}' --required
 AND policy = '{{ policy }}' --required
-AND clientOperationId = '{{ clientOperationId}}'
+AND client_operation_id = '{{ client_operation_id}}'
 RETURNING
 policy;
 ```
@@ -517,7 +517,7 @@ Deletes a previously created policy. Fails if the policy is still being referenc
 DELETE FROM google.dns.policies
 WHERE project = '{{ project }}' --required
 AND policy = '{{ policy }}' --required
-AND clientOperationId = '{{ clientOperationId }}'
+AND client_operation_id = '{{ client_operation_id }}'
 ;
 ```
 </TabItem>

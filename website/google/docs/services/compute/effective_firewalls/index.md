@@ -52,12 +52,12 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="firewallPolicys" /></td>
     <td><code>array</code></td>
-    <td>[Output Only] Effective firewalls from firewall policies.</td>
+    <td>Output only. [Output only] Effective firewalls from firewall policy. It applies to Regional Network Firewall Policies in the specified region, Global Network Firewall Policies and Hierachial Firewall Policies which are associated with the network.</td>
 </tr>
 <tr>
     <td><CopyableCode code="firewalls" /></td>
     <td><code>array</code></td>
-    <td>Effective firewalls on the instance.</td>
+    <td>Effective firewalls on the network.</td>
 </tr>
 </tbody>
 </table>
@@ -82,9 +82,9 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_effective_firewalls"><CopyableCode code="get_effective_firewalls" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-networkInterface"><code>networkInterface</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-network"><code>network</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td></td>
-    <td>Returns effective firewalls applied to an interface of the instance.</td>
+    <td>Returns the effective firewalls on a given network.</td>
 </tr>
 </tbody>
 </table>
@@ -102,23 +102,18 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-instance">
-    <td><CopyableCode code="instance" /></td>
-    <td><code>string</code></td>
-    <td></td>
-</tr>
-<tr id="parameter-networkInterface">
-    <td><CopyableCode code="networkInterface" /></td>
+<tr id="parameter-network">
+    <td><CopyableCode code="network" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-zone">
-    <td><CopyableCode code="zone" /></td>
+<tr id="parameter-region">
+    <td><CopyableCode code="region" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
@@ -135,17 +130,16 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_effective_firewalls">
 
-Returns effective firewalls applied to an interface of the instance.
+Returns the effective firewalls on a given network.
 
 ```sql
 SELECT
 firewallPolicys,
 firewalls
 FROM google.compute.effective_firewalls
-WHERE project = '{{ project }}' -- required
-AND zone = '{{ zone }}' -- required
-AND instance = '{{ instance }}' -- required
-AND networkInterface = '{{ networkInterface }}' -- required
+WHERE region = '{{ region }}' -- required
+AND network = '{{ network }}' -- required
+AND project = '{{ project }}' -- required
 ;
 ```
 </TabItem>

@@ -107,7 +107,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-customerId"><code>customerId</code></a>, <a href="#parameter-deviceId"><code>deviceId</code></a>, <a href="#parameter-commandId"><code>commandId</code></a></td>
+    <td><a href="#parameter-customer_id"><code>customer_id</code></a>, <a href="#parameter-device_id"><code>device_id</code></a>, <a href="#parameter-command_id"><code>command_id</code></a></td>
     <td></td>
     <td>Gets command data a specific command issued to the device.</td>
 </tr>
@@ -127,20 +127,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-commandId">
-    <td><CopyableCode code="commandId" /></td>
+<tr id="parameter-command_id">
+    <td><CopyableCode code="command_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: commandId)</td>
 </tr>
-<tr id="parameter-customerId">
-    <td><CopyableCode code="customerId" /></td>
+<tr id="parameter-customer_id">
+    <td><CopyableCode code="customer_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: customerId)</td>
 </tr>
-<tr id="parameter-deviceId">
-    <td><CopyableCode code="deviceId" /></td>
+<tr id="parameter-device_id">
+    <td><CopyableCode code="device_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: deviceId)</td>
 </tr>
 </tbody>
 </table>
@@ -167,9 +167,9 @@ payload,
 state,
 type
 FROM googleadmin.directory.commands
-WHERE customerId = '{{ customerId }}' -- required
-AND deviceId = '{{ deviceId }}' -- required
-AND commandId = '{{ commandId }}' -- required
+WHERE customer_id = '{{ customer_id }}' -- required
+AND device_id = '{{ device_id }}' -- required
+AND command_id = '{{ command_id }}' -- required
 ;
 ```
 </TabItem>

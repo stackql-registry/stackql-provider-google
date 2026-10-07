@@ -97,28 +97,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_tag_templates_get"><CopyableCode code="projects_locations_tag_templates_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-tagTemplatesId"><code>tagTemplatesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-tag_templates_id"><code>tag_templates_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a tag template.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_tag_templates_create"><CopyableCode code="projects_locations_tag_templates_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-tagTemplateId"><code>tagTemplateId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-tag_template_id"><code>tag_template_id</code></a></td>
     <td>Creates a tag template. You must enable the Data Catalog API in the project identified by the `parent` parameter. For more information, see [Data Catalog resource project] (https://cloud.google.com/data-catalog/docs/concepts/resource-project).</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_tag_templates_patch"><CopyableCode code="projects_locations_tag_templates_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-tagTemplatesId"><code>tagTemplatesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-tag_templates_id"><code>tag_templates_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a tag template. You can't update template fields with this method. These fields are separate resources with their own create, update, and delete methods. You must enable the Data Catalog API in the project identified by the `tag_template.name` parameter. For more information, see [Data Catalog resource project](https://cloud.google.com/data-catalog/docs/concepts/resource-project).</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_tag_templates_delete"><CopyableCode code="projects_locations_tag_templates_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-tagTemplatesId"><code>tagTemplatesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-tag_templates_id"><code>tag_templates_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-force"><code>force</code></a></td>
     <td>Deletes a tag template and all tags that use it. You must enable the Data Catalog API in the project identified by the `name` parameter. For more information, see [Data Catalog resource project](https://cloud.google.com/data-catalog/docs/concepts/resource-project).</td>
 </tr>
@@ -138,35 +138,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-tagTemplatesId">
-    <td><CopyableCode code="tagTemplatesId" /></td>
+<tr id="parameter-tag_templates_id">
+    <td><CopyableCode code="tag_templates_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: tagTemplatesId)</td>
 </tr>
 <tr id="parameter-force">
     <td><CopyableCode code="force" /></td>
     <td><code>boolean</code></td>
     <td></td>
 </tr>
-<tr id="parameter-tagTemplateId">
-    <td><CopyableCode code="tagTemplateId" /></td>
+<tr id="parameter-tag_template_id">
+    <td><CopyableCode code="tag_template_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: tagTemplateId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -191,9 +191,9 @@ displayName,
 fields,
 isPubliclyReadable
 FROM google.datacatalog.tag_templates
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND tagTemplatesId = '{{ tagTemplatesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND tag_templates_id = '{{ tag_templates_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -220,9 +220,9 @@ data__displayName,
 data__fields,
 data__isPubliclyReadable,
 data__name,
+locations_id,
 projectsId,
-locationsId,
-tagTemplateId
+tag_template_id
 )
 SELECT 
 '{{ dataplexTransferStatus }}',
@@ -230,9 +230,9 @@ SELECT
 '{{ fields }}',
 {{ isPubliclyReadable }},
 '{{ name }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ tagTemplateId }}'
+'{{ tag_template_id }}'
 RETURNING
 name,
 dataplexTransferStatus,
@@ -247,11 +247,11 @@ isPubliclyReadable
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: tag_templates
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the tag_templates resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the tag_templates resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the tag_templates resource.
     - name: dataplexTransferStatus
       value: "{{ dataplexTransferStatus }}"
@@ -274,8 +274,8 @@ isPubliclyReadable
       value: "{{ name }}"
       description: |
         Identifier. The resource name of the tag template in URL format. Note: The tag template itself and its child resources might not be stored in the location specified in its name.
-    - name: tagTemplateId
-      value: "{{ tagTemplateId }}"
+    - name: tag_template_id
+      value: "{{ tag_template_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -303,10 +303,10 @@ data__fields = '{{ fields }}',
 data__isPubliclyReadable = {{ isPubliclyReadable }},
 data__name = '{{ name }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND tagTemplatesId = '{{ tagTemplatesId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND tag_templates_id = '{{ tag_templates_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 dataplexTransferStatus,
@@ -332,9 +332,9 @@ Deletes a tag template and all tags that use it. You must enable the Data Catalo
 
 ```sql
 DELETE FROM google.datacatalog.tag_templates
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND tagTemplatesId = '{{ tagTemplatesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND tag_templates_id = '{{ tag_templates_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 AND force = '{{ force }}'
 ;
 ```

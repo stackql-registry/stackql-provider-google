@@ -287,49 +287,49 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-vpcFlowLogsConfigsId"><code>vpcFlowLogsConfigsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-vpc_flow_logs_configs_id"><code>vpc_flow_logs_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the details of a specific `VpcFlowLogsConfig`.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all `VpcFlowLogsConfigs` in a given project.</td>
 </tr>
 <tr>
     <td><a href="#query_org_vpc_flow_logs_configs"><CopyableCode code="query_org_vpc_flow_logs_configs" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>QueryOrgVpcFlowLogsConfigs returns a list of all organization-level VPC Flow Logs configurations applicable to the specified project.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-vpcFlowLogsConfigId"><code>vpcFlowLogsConfigId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-vpc_flow_logs_config_id"><code>vpc_flow_logs_config_id</code></a></td>
     <td>Creates a new `VpcFlowLogsConfig`. If a configuration with the exact same settings already exists (even if the ID is different), the creation fails. Notes: 1. Creating a configuration with `state=DISABLED` will fail 2. The following fields are not considered as settings for the purpose of the check mentioned above, therefore - creating another configuration with the same fields but different values for the following fields will fail as well: * name * create_time * update_time * labels * description</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-vpcFlowLogsConfigsId"><code>vpcFlowLogsConfigsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-vpc_flow_logs_configs_id"><code>vpc_flow_logs_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates an existing `VpcFlowLogsConfig`. If a configuration with the exact same settings already exists (even if the ID is different), the creation fails. Notes: 1. Updating a configuration with `state=DISABLED` will fail. 2. The following fields are not considered as settings for the purpose of the check mentioned above, therefore - updating another configuration with the same fields but different values for the following fields will fail as well: * name * create_time * update_time * labels * description</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-vpcFlowLogsConfigsId"><code>vpcFlowLogsConfigsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-vpc_flow_logs_configs_id"><code>vpc_flow_logs_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a specific `VpcFlowLogsConfig`.</td>
 </tr>
 <tr>
     <td><a href="#show_effective_flow_logs_configs"><CopyableCode code="show_effective_flow_logs_configs" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-resource"><code>resource</code></a></td>
     <td>ShowEffectiveFlowLogsConfigs returns a list of all VPC Flow Logs configurations applicable to a specified resource.</td>
 </tr>
@@ -354,25 +354,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-vpcFlowLogsConfigsId">
-    <td><CopyableCode code="vpcFlowLogsConfigsId" /></td>
+<tr id="parameter-vpc_flow_logs_configs_id">
+    <td><CopyableCode code="vpc_flow_logs_configs_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: vpcFlowLogsConfigsId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
 <tr id="parameter-pageSize">
     <td><CopyableCode code="pageSize" /></td>
@@ -384,20 +389,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
+    <td><code>integer (int32)</code></td>
+    <td> (wire: pageSize)</td>
+</tr>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
+    <td><code>string</code></td>
+    <td> (wire: pageToken)</td>
+</tr>
 <tr id="parameter-resource">
     <td><CopyableCode code="resource" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
-<tr id="parameter-vpcFlowLogsConfigId">
-    <td><CopyableCode code="vpcFlowLogsConfigId" /></td>
+<tr id="parameter-vpc_flow_logs_config_id">
+    <td><CopyableCode code="vpc_flow_logs_config_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: vpcFlowLogsConfigId)</td>
 </tr>
 </tbody>
 </table>
@@ -436,9 +451,9 @@ targetResourceState,
 updateTime,
 vpnTunnel
 FROM google.networkmanagement.vpc_flow_logs_configs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND vpcFlowLogsConfigsId = '{{ vpcFlowLogsConfigsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND vpc_flow_logs_configs_id = '{{ vpc_flow_logs_configs_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -466,12 +481,12 @@ targetResourceState,
 updateTime,
 vpnTunnel
 FROM google.networkmanagement.vpc_flow_logs_configs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -485,11 +500,11 @@ nextPageToken,
 unreachable,
 vpcFlowLogsConfigs
 FROM google.networkmanagement.vpc_flow_logs_configs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -525,9 +540,9 @@ data__network,
 data__state,
 data__subnet,
 data__vpnTunnel,
+locations_id,
 projectsId,
-locationsId,
-vpcFlowLogsConfigId
+vpc_flow_logs_config_id
 )
 SELECT 
 '{{ aggregationInterval }}',
@@ -544,9 +559,9 @@ SELECT
 '{{ state }}',
 '{{ subnet }}',
 '{{ vpnTunnel }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ vpcFlowLogsConfigId }}'
+'{{ vpc_flow_logs_config_id }}'
 RETURNING
 name,
 done,
@@ -561,11 +576,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: vpc_flow_logs_configs
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the vpc_flow_logs_configs resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the vpc_flow_logs_configs resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the vpc_flow_logs_configs resource.
     - name: aggregationInterval
       value: "{{ aggregationInterval }}"
@@ -628,8 +643,8 @@ response
       value: "{{ vpnTunnel }}"
       description: |
         Traffic will be logged from the VPN Tunnel. Format: projects/{project_id}/regions/{region}/vpnTunnels/{name}
-    - name: vpcFlowLogsConfigId
-      value: "{{ vpcFlowLogsConfigId }}"
+    - name: vpc_flow_logs_config_id
+      value: "{{ vpc_flow_logs_config_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -666,10 +681,10 @@ data__state = '{{ state }}',
 data__subnet = '{{ subnet }}',
 data__vpnTunnel = '{{ vpnTunnel }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND vpcFlowLogsConfigsId = '{{ vpcFlowLogsConfigsId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND vpc_flow_logs_configs_id = '{{ vpc_flow_logs_configs_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -695,9 +710,9 @@ Deletes a specific `VpcFlowLogsConfig`.
 
 ```sql
 DELETE FROM google.networkmanagement.vpc_flow_logs_configs
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND vpcFlowLogsConfigsId = '{{ vpcFlowLogsConfigsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND vpc_flow_logs_configs_id = '{{ vpc_flow_logs_configs_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -705,6 +720,8 @@ AND vpcFlowLogsConfigsId = '{{ vpcFlowLogsConfigsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="show_effective_flow_logs_configs"
@@ -718,8 +735,8 @@ ShowEffectiveFlowLogsConfigs returns a list of all VPC Flow Logs configurations 
 
 ```sql
 EXEC google.networkmanagement.vpc_flow_logs_configs.show_effective_flow_logs_configs 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required, 
 @filter='{{ filter }}', 
 @pageSize='{{ pageSize }}', 
 @pageToken='{{ pageToken }}', 

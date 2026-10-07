@@ -77,8 +77,8 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#batch_get_assets_history"><CopyableCode code="batch_get_assets_history" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-parentType"><code>parentType</code></a>, <a href="#parameter-parent"><code>parent</code></a></td>
-    <td><a href="#parameter-assetNames"><code>assetNames</code></a>, <a href="#parameter-contentType"><code>contentType</code></a>, <a href="#parameter-readTimeWindow.endTime"><code>readTimeWindow.endTime</code></a>, <a href="#parameter-readTimeWindow.startTime"><code>readTimeWindow.startTime</code></a>, <a href="#parameter-relationshipTypes"><code>relationshipTypes</code></a></td>
+    <td><a href="#parameter-parent_type"><code>parent_type</code></a>, <a href="#parameter-parent"><code>parent</code></a></td>
+    <td><a href="#parameter-asset_names"><code>asset_names</code></a>, <a href="#parameter-content_type"><code>content_type</code></a>, <a href="#parameter-read_time_window.end_time"><code>read_time_window.end_time</code></a>, <a href="#parameter-read_time_window.start_time"><code>read_time_window.start_time</code></a>, <a href="#parameter-relationship_types"><code>relationship_types</code></a></td>
     <td>Batch gets the update history of assets that overlap a time window. For IAM_POLICY content, this API outputs history when the asset and its attached IAM POLICY both exist. This can create gaps in the output history. Otherwise, this API outputs history with asset in both non-delete or deleted status. If a specified asset does not exist, this API returns an INVALID_ARGUMENT error.</td>
 </tr>
 </tbody>
@@ -102,35 +102,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-parentType">
-    <td><CopyableCode code="parentType" /></td>
+<tr id="parameter-parent_type">
+    <td><CopyableCode code="parent_type" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: parentType)</td>
 </tr>
-<tr id="parameter-assetNames">
-    <td><CopyableCode code="assetNames" /></td>
+<tr id="parameter-asset_names">
+    <td><CopyableCode code="asset_names" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: assetNames)</td>
 </tr>
-<tr id="parameter-contentType">
-    <td><CopyableCode code="contentType" /></td>
+<tr id="parameter-content_type">
+    <td><CopyableCode code="content_type" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: contentType)</td>
 </tr>
-<tr id="parameter-readTimeWindow.endTime">
-    <td><CopyableCode code="readTimeWindow.endTime" /></td>
+<tr id="parameter-read_time_window.end_time">
+    <td><CopyableCode code="read_time_window.end_time" /></td>
     <td><code>string (google-datetime)</code></td>
-    <td></td>
+    <td> (wire: readTimeWindow.endTime)</td>
 </tr>
-<tr id="parameter-readTimeWindow.startTime">
-    <td><CopyableCode code="readTimeWindow.startTime" /></td>
+<tr id="parameter-read_time_window.start_time">
+    <td><CopyableCode code="read_time_window.start_time" /></td>
     <td><code>string (google-datetime)</code></td>
-    <td></td>
+    <td> (wire: readTimeWindow.startTime)</td>
 </tr>
-<tr id="parameter-relationshipTypes">
-    <td><CopyableCode code="relationshipTypes" /></td>
+<tr id="parameter-relationship_types">
+    <td><CopyableCode code="relationship_types" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: relationshipTypes)</td>
 </tr>
 </tbody>
 </table>
@@ -151,13 +151,13 @@ Batch gets the update history of assets that overlap a time window. For IAM_POLI
 SELECT
 assets
 FROM google.cloudasset.asset_history
-WHERE parentType = '{{ parentType }}' -- required
+WHERE parent_type = '{{ parent_type }}' -- required
 AND parent = '{{ parent }}' -- required
-AND assetNames = '{{ assetNames }}'
-AND contentType = '{{ contentType }}'
-AND readTimeWindow.endTime = '{{ readTimeWindow.endTime }}'
-AND readTimeWindow.startTime = '{{ readTimeWindow.startTime }}'
-AND relationshipTypes = '{{ relationshipTypes }}'
+AND asset_names = '{{ asset_names }}'
+AND content_type = '{{ content_type }}'
+AND read_time_window.end_time = '{{ read_time_window.end_time }}'
+AND read_time_window.start_time = '{{ read_time_window.start_time }}'
+AND relationship_types = '{{ relationship_types }}'
 ;
 ```
 </TabItem>

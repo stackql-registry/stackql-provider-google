@@ -53,7 +53,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_provision"><CopyableCode code="projects_provision" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td></td>
     <td></td>
     <td>Provisions the project resource. During the process, related systems will get prepared and initialized. Caller must read the [Terms for data use](https://cloud.google.com/retail/data-use-terms), and optionally specify in request to provide consent to that service terms.</td>
 </tr>
@@ -73,15 +73,12 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
-    <td><code>string</code></td>
-    <td></td>
-</tr>
 </tbody>
 </table>
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_provision"
@@ -95,7 +92,6 @@ Provisions the project resource. During the process, related systems will get pr
 
 ```sql
 EXEC google.discoveryengine.projects.projects_provision 
-@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "acceptDataUseTerms": {{ acceptDataUseTerms }}, 

@@ -87,7 +87,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_tags"><CopyableCode code="get_tags" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-restorePlansId"><code>restorePlansId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-restore_plans_id"><code>restore_plans_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Returns tags directly bound to a GCP resource.</td>
 </tr>
@@ -107,20 +107,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-restorePlansId">
-    <td><CopyableCode code="restorePlansId" /></td>
+<tr id="parameter-restore_plans_id">
+    <td><CopyableCode code="restore_plans_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: restorePlansId)</td>
 </tr>
 </tbody>
 </table>
@@ -143,9 +143,9 @@ name,
 etag,
 tags
 FROM google.gkebackup.restore_plans_tags
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND restorePlansId = '{{ restorePlansId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND restore_plans_id = '{{ restore_plans_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>

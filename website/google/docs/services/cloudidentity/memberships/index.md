@@ -157,28 +157,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-groupsId"><code>groupsId</code></a>, <a href="#parameter-membershipsId"><code>membershipsId</code></a></td>
+    <td><a href="#parameter-groups_id"><code>groups_id</code></a>, <a href="#parameter-memberships_id"><code>memberships_id</code></a></td>
     <td></td>
     <td>Retrieves a `Membership`.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-groupsId"><code>groupsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-view"><code>view</code></a></td>
+    <td><a href="#parameter-groups_id"><code>groups_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-view"><code>view</code></a></td>
     <td>Lists the `Membership`s within a `Group`.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-groupsId"><code>groupsId</code></a></td>
+    <td><a href="#parameter-groups_id"><code>groups_id</code></a></td>
     <td></td>
     <td>Creates a `Membership`.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-groupsId"><code>groupsId</code></a>, <a href="#parameter-membershipsId"><code>membershipsId</code></a></td>
+    <td><a href="#parameter-groups_id"><code>groups_id</code></a>, <a href="#parameter-memberships_id"><code>memberships_id</code></a></td>
     <td></td>
     <td>Deletes a `Membership`.</td>
 </tr>
@@ -245,10 +245,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-groups_id">
+    <td><CopyableCode code="groups_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: groupsId)</td>
+</tr>
 <tr id="parameter-membershipsId">
     <td><CopyableCode code="membershipsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-memberships_id">
+    <td><CopyableCode code="memberships_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: membershipsId)</td>
 </tr>
 <tr id="parameter-memberKey.id">
     <td><CopyableCode code="memberKey.id" /></td>
@@ -274,6 +284,16 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><CopyableCode code="pageToken" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
+    <td><code>integer (int32)</code></td>
+    <td> (wire: pageSize)</td>
+</tr>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
+    <td><code>string</code></td>
+    <td> (wire: pageToken)</td>
 </tr>
 <tr id="parameter-query">
     <td><CopyableCode code="query" /></td>
@@ -311,8 +331,8 @@ roles,
 type,
 updateTime
 FROM google.cloudidentity.memberships
-WHERE groupsId = '{{ groupsId }}' -- required
-AND membershipsId = '{{ membershipsId }}' -- required
+WHERE groups_id = '{{ groups_id }}' -- required
+AND memberships_id = '{{ memberships_id }}' -- required
 ;
 ```
 </TabItem>
@@ -330,9 +350,9 @@ roles,
 type,
 updateTime
 FROM google.cloudidentity.memberships
-WHERE groupsId = '{{ groupsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE groups_id = '{{ groups_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 AND view = '{{ view }}'
 ;
 ```
@@ -357,12 +377,12 @@ Creates a `Membership`.
 INSERT INTO google.cloudidentity.memberships (
 data__preferredMemberKey,
 data__roles,
-groupsId
+groups_id
 )
 SELECT 
 '{{ preferredMemberKey }}',
 '{{ roles }}',
-'{{ groupsId }}'
+'{{ groups_id }}'
 RETURNING
 name,
 done,
@@ -377,8 +397,8 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: memberships
   props:
-    - name: groupsId
-      value: "{{ groupsId }}"
+    - name: groups_id
+      value: "{{ groups_id }}"
       description: Required parameter for the memberships resource.
     - name: preferredMemberKey
       description: |
@@ -416,8 +436,8 @@ Deletes a `Membership`.
 
 ```sql
 DELETE FROM google.cloudidentity.memberships
-WHERE groupsId = '{{ groupsId }}' --required
-AND membershipsId = '{{ membershipsId }}' --required
+WHERE groups_id = '{{ groups_id }}' --required
+AND memberships_id = '{{ memberships_id }}' --required
 ;
 ```
 </TabItem>
@@ -425,6 +445,8 @@ AND membershipsId = '{{ membershipsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="check_transitive_membership"

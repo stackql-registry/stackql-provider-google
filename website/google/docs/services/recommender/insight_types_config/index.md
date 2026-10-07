@@ -207,43 +207,43 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#billing_accounts_locations_insight_types_get_config"><CopyableCode code="billing_accounts_locations_insight_types_get_config" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-billingAccountsId"><code>billingAccountsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-insightTypesId"><code>insightTypesId</code></a></td>
+    <td><a href="#parameter-billing_accounts_id"><code>billing_accounts_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-insight_types_id"><code>insight_types_id</code></a></td>
     <td></td>
     <td>Gets the requested InsightTypeConfig. There is only one instance of the config for each InsightType.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_insight_types_get_config"><CopyableCode code="organizations_locations_insight_types_get_config" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-insightTypesId"><code>insightTypesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-insight_types_id"><code>insight_types_id</code></a></td>
     <td></td>
     <td>Gets the requested InsightTypeConfig. There is only one instance of the config for each InsightType.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_insight_types_get_config"><CopyableCode code="projects_locations_insight_types_get_config" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-insightTypesId"><code>insightTypesId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-insight_types_id"><code>insight_types_id</code></a></td>
     <td></td>
     <td>Gets the requested InsightTypeConfig. There is only one instance of the config for each InsightType.</td>
 </tr>
 <tr>
     <td><a href="#billing_accounts_locations_insight_types_update_config"><CopyableCode code="billing_accounts_locations_insight_types_update_config" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-billingAccountsId"><code>billingAccountsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-insightTypesId"><code>insightTypesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-billing_accounts_id"><code>billing_accounts_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-insight_types_id"><code>insight_types_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Updates an InsightTypeConfig change. This will create a new revision of the config.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_insight_types_update_config"><CopyableCode code="organizations_locations_insight_types_update_config" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-insightTypesId"><code>insightTypesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-insight_types_id"><code>insight_types_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Updates an InsightTypeConfig change. This will create a new revision of the config.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_insight_types_update_config"><CopyableCode code="projects_locations_insight_types_update_config" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-insightTypesId"><code>insightTypesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-insight_types_id"><code>insight_types_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Updates an InsightTypeConfig change. This will create a new revision of the config.</td>
 </tr>
 </tbody>
@@ -262,40 +262,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-billingAccountsId">
-    <td><CopyableCode code="billingAccountsId" /></td>
+<tr id="parameter-billing_accounts_id">
+    <td><CopyableCode code="billing_accounts_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: billingAccountsId)</td>
 </tr>
-<tr id="parameter-insightTypesId">
-    <td><CopyableCode code="insightTypesId" /></td>
+<tr id="parameter-insight_types_id">
+    <td><CopyableCode code="insight_types_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: insightTypesId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
-<tr id="parameter-validateOnly">
-    <td><CopyableCode code="validateOnly" /></td>
+<tr id="parameter-validate_only">
+    <td><CopyableCode code="validate_only" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: validateOnly)</td>
 </tr>
 </tbody>
 </table>
@@ -324,9 +324,9 @@ insightTypeGenerationConfig,
 revisionId,
 updateTime
 FROM google.recommender.insight_types_config
-WHERE billingAccountsId = '{{ billingAccountsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND insightTypesId = '{{ insightTypesId }}' -- required
+WHERE billing_accounts_id = '{{ billing_accounts_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND insight_types_id = '{{ insight_types_id }}' -- required
 ;
 ```
 </TabItem>
@@ -344,9 +344,9 @@ insightTypeGenerationConfig,
 revisionId,
 updateTime
 FROM google.recommender.insight_types_config
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND insightTypesId = '{{ insightTypesId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND insight_types_id = '{{ insight_types_id }}' -- required
 ;
 ```
 </TabItem>
@@ -364,9 +364,9 @@ insightTypeGenerationConfig,
 revisionId,
 updateTime
 FROM google.recommender.insight_types_config
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND insightTypesId = '{{ insightTypesId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND insight_types_id = '{{ insight_types_id }}' -- required
 ;
 ```
 </TabItem>
@@ -397,11 +397,11 @@ data__insightTypeGenerationConfig = '{{ insightTypeGenerationConfig }}',
 data__name = '{{ name }}',
 data__updateTime = '{{ updateTime }}'
 WHERE 
-billingAccountsId = '{{ billingAccountsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND insightTypesId = '{{ insightTypesId }}' --required
-AND updateMask = '{{ updateMask}}'
-AND validateOnly = {{ validateOnly}}
+billing_accounts_id = '{{ billing_accounts_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND insight_types_id = '{{ insight_types_id }}' --required
+AND update_mask = '{{ update_mask}}'
+AND validate_only = {{ validate_only}}
 RETURNING
 name,
 annotations,
@@ -426,11 +426,11 @@ data__insightTypeGenerationConfig = '{{ insightTypeGenerationConfig }}',
 data__name = '{{ name }}',
 data__updateTime = '{{ updateTime }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND insightTypesId = '{{ insightTypesId }}' --required
-AND updateMask = '{{ updateMask}}'
-AND validateOnly = {{ validateOnly}}
+organizations_id = '{{ organizations_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND insight_types_id = '{{ insight_types_id }}' --required
+AND update_mask = '{{ update_mask}}'
+AND validate_only = {{ validate_only}}
 RETURNING
 name,
 annotations,
@@ -455,11 +455,11 @@ data__insightTypeGenerationConfig = '{{ insightTypeGenerationConfig }}',
 data__name = '{{ name }}',
 data__updateTime = '{{ updateTime }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND insightTypesId = '{{ insightTypesId }}' --required
-AND updateMask = '{{ updateMask}}'
-AND validateOnly = {{ validateOnly}}
+projects_id = '{{ projects_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND insight_types_id = '{{ insight_types_id }}' --required
+AND update_mask = '{{ update_mask}}'
+AND validate_only = {{ validate_only}}
 RETURNING
 name,
 annotations,

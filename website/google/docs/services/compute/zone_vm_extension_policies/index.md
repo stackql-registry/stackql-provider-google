@@ -197,36 +197,36 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-vmExtensionPolicy"><code>vmExtensionPolicy</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-vm_extension_policy"><code>vm_extension_policy</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td></td>
     <td>Retrieves details of a specific zone VM extension policy within a project.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a></td>
     <td>Lists all VM extension policies within a specific zone for a project.</td>
 </tr>
 <tr>
     <td><a href="#insert"><CopyableCode code="insert" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Creates a new zone-level VM extension policy within a project.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-vmExtensionPolicy"><code>vmExtensionPolicy</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-vm_extension_policy"><code>vm_extension_policy</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Modifies an existing zone VM extension policy within a project.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-vmExtensionPolicy"><code>vmExtensionPolicy</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-vm_extension_policy"><code>vm_extension_policy</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes a specified zone VM extension policy within a project.</td>
 </tr>
 </tbody>
@@ -248,12 +248,12 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-vmExtensionPolicy">
-    <td><CopyableCode code="vmExtensionPolicy" /></td>
+<tr id="parameter-vm_extension_policy">
+    <td><CopyableCode code="vm_extension_policy" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: vmExtensionPolicy)</td>
 </tr>
 <tr id="parameter-zone">
     <td><CopyableCode code="zone" /></td>
@@ -265,30 +265,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
     <td><code>integer (uint32)</code></td>
-    <td></td>
+    <td> (wire: maxResults)</td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-returnPartialSuccess">
-    <td><CopyableCode code="returnPartialSuccess" /></td>
+<tr id="parameter-return_partial_success">
+    <td><CopyableCode code="return_partial_success" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: returnPartialSuccess)</td>
 </tr>
 </tbody>
 </table>
@@ -323,9 +323,9 @@ selfLinkWithId,
 state,
 updateTimestamp
 FROM google.compute.zone_vm_extension_policies
-WHERE project = '{{ project }}' -- required
-AND zone = '{{ zone }}' -- required
-AND vmExtensionPolicy = '{{ vmExtensionPolicy }}' -- required
+WHERE zone = '{{ zone }}' -- required
+AND vm_extension_policy = '{{ vm_extension_policy }}' -- required
+AND project = '{{ project }}' -- required
 ;
 ```
 </TabItem>
@@ -344,13 +344,13 @@ selfLink,
 unreachables,
 warning
 FROM google.compute.zone_vm_extension_policies
-WHERE project = '{{ project }}' -- required
-AND zone = '{{ zone }}' -- required
+WHERE zone = '{{ zone }}' -- required
+AND project = '{{ project }}' -- required
 AND filter = '{{ filter }}'
-AND maxResults = '{{ maxResults }}'
-AND orderBy = '{{ orderBy }}'
-AND pageToken = '{{ pageToken }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
+AND max_results = '{{ max_results }}'
+AND order_by = '{{ order_by }}'
+AND page_token = '{{ page_token }}'
+AND return_partial_success = '{{ return_partial_success }}'
 ;
 ```
 </TabItem>
@@ -377,9 +377,9 @@ data__extensionPolicies,
 data__instanceSelectors,
 data__name,
 data__priority,
-project,
 zone,
-requestId
+project,
+request_id
 )
 SELECT 
 '{{ description }}',
@@ -387,9 +387,9 @@ SELECT
 '{{ instanceSelectors }}',
 '{{ name }}',
 {{ priority }},
-'{{ project }}',
 '{{ zone }}',
-'{{ requestId }}'
+'{{ project }}',
+'{{ request_id }}'
 RETURNING
 id,
 name,
@@ -398,6 +398,7 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -426,11 +427,11 @@ zone
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: zone_vm_extension_policies
   props:
-    - name: project
-      value: "{{ project }}"
-      description: Required parameter for the zone_vm_extension_policies resource.
     - name: zone
       value: "{{ zone }}"
+      description: Required parameter for the zone_vm_extension_policies resource.
+    - name: project
+      value: "{{ project }}"
       description: Required parameter for the zone_vm_extension_policies resource.
     - name: description
       value: "{{ description }}"
@@ -468,8 +469,8 @@ zone
         integers indicate higher priorities. If you do not specify a priority when
         creating a rule, it is assigned a priority of 1000. If priorities are
         equal, the policy with the most recent creation timestamp takes precedence.
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -497,10 +498,10 @@ data__instanceSelectors = '{{ instanceSelectors }}',
 data__name = '{{ name }}',
 data__priority = {{ priority }}
 WHERE 
-project = '{{ project }}' --required
-AND zone = '{{ zone }}' --required
-AND vmExtensionPolicy = '{{ vmExtensionPolicy }}' --required
-AND requestId = '{{ requestId}}'
+zone = '{{ zone }}' --required
+AND vm_extension_policy = '{{ vm_extension_policy }}' --required
+AND project = '{{ project }}' --required
+AND request_id = '{{ request_id}}'
 RETURNING
 id,
 name,
@@ -509,6 +510,7 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -548,10 +550,10 @@ Deletes a specified zone VM extension policy within a project.
 
 ```sql
 DELETE FROM google.compute.zone_vm_extension_policies
-WHERE project = '{{ project }}' --required
-AND zone = '{{ zone }}' --required
-AND vmExtensionPolicy = '{{ vmExtensionPolicy }}' --required
-AND requestId = '{{ requestId }}'
+WHERE zone = '{{ zone }}' --required
+AND vm_extension_policy = '{{ vm_extension_policy }}' --required
+AND project = '{{ project }}' --required
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>

@@ -167,42 +167,42 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a>, <a href="#parameter-tablesId"><code>tablesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-catalogs_id"><code>catalogs_id</code></a>, <a href="#parameter-databases_id"><code>databases_id</code></a>, <a href="#parameter-tables_id"><code>tables_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the table specified by the resource name.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-view"><code>view</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-catalogs_id"><code>catalogs_id</code></a>, <a href="#parameter-databases_id"><code>databases_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-view"><code>view</code></a></td>
     <td>List all tables in a specified database.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a></td>
-    <td><a href="#parameter-tableId"><code>tableId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-catalogs_id"><code>catalogs_id</code></a>, <a href="#parameter-databases_id"><code>databases_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-table_id"><code>table_id</code></a></td>
     <td>Creates a new table.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a>, <a href="#parameter-tablesId"><code>tablesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-catalogs_id"><code>catalogs_id</code></a>, <a href="#parameter-databases_id"><code>databases_id</code></a>, <a href="#parameter-tables_id"><code>tables_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates an existing table specified by the table ID.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a>, <a href="#parameter-tablesId"><code>tablesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-catalogs_id"><code>catalogs_id</code></a>, <a href="#parameter-databases_id"><code>databases_id</code></a>, <a href="#parameter-tables_id"><code>tables_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes an existing table specified by the table ID.</td>
 </tr>
 <tr>
     <td><a href="#rename"><CopyableCode code="rename" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a>, <a href="#parameter-tablesId"><code>tablesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a>, <a href="#parameter-tablesId"><code>tablesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Renames an existing table specified by the table ID.</td>
 </tr>
@@ -227,45 +227,65 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-catalogs_id">
+    <td><CopyableCode code="catalogs_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: catalogsId)</td>
+</tr>
 <tr id="parameter-databasesId">
     <td><CopyableCode code="databasesId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-databases_id">
+    <td><CopyableCode code="databases_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: databasesId)</td>
 </tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-tablesId">
     <td><CopyableCode code="tablesId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-tables_id">
+    <td><CopyableCode code="tables_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: tablesId)</td>
+</tr>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-tableId">
-    <td><CopyableCode code="tableId" /></td>
+<tr id="parameter-table_id">
+    <td><CopyableCode code="table_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: tableId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 <tr id="parameter-view">
     <td><CopyableCode code="view" /></td>
@@ -299,11 +319,11 @@ hiveOptions,
 type,
 updateTime
 FROM google.biglake.tables
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND catalogsId = '{{ catalogsId }}' -- required
-AND databasesId = '{{ databasesId }}' -- required
-AND tablesId = '{{ tablesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND catalogs_id = '{{ catalogs_id }}' -- required
+AND databases_id = '{{ databases_id }}' -- required
+AND tables_id = '{{ tables_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -322,12 +342,12 @@ hiveOptions,
 type,
 updateTime
 FROM google.biglake.tables
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND catalogsId = '{{ catalogsId }}' -- required
-AND databasesId = '{{ databasesId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND catalogs_id = '{{ catalogs_id }}' -- required
+AND databases_id = '{{ databases_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 AND view = '{{ view }}'
 ;
 ```
@@ -353,21 +373,21 @@ INSERT INTO google.biglake.tables (
 data__etag,
 data__hiveOptions,
 data__type,
+locations_id,
+catalogs_id,
+databases_id,
 projectsId,
-locationsId,
-catalogsId,
-databasesId,
-tableId
+table_id
 )
 SELECT 
 '{{ etag }}',
 '{{ hiveOptions }}',
 '{{ type }}',
+'{{ locations_id }}',
+'{{ catalogs_id }}',
+'{{ databases_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ catalogsId }}',
-'{{ databasesId }}',
-'{{ tableId }}'
+'{{ table_id }}'
 RETURNING
 name,
 createTime,
@@ -385,17 +405,17 @@ updateTime
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: tables
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the tables resource.
+    - name: catalogs_id
+      value: "{{ catalogs_id }}"
+      description: Required parameter for the tables resource.
+    - name: databases_id
+      value: "{{ databases_id }}"
+      description: Required parameter for the tables resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the tables resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the tables resource.
-    - name: catalogsId
-      value: "{{ catalogsId }}"
-      description: Required parameter for the tables resource.
-    - name: databasesId
-      value: "{{ databasesId }}"
       description: Required parameter for the tables resource.
     - name: etag
       value: "{{ etag }}"
@@ -418,8 +438,8 @@ updateTime
       description: |
         The table type.
       valid_values: ['TYPE_UNSPECIFIED', 'HIVE']
-    - name: tableId
-      value: "{{ tableId }}"
+    - name: table_id
+      value: "{{ table_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -445,12 +465,12 @@ data__etag = '{{ etag }}',
 data__hiveOptions = '{{ hiveOptions }}',
 data__type = '{{ type }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND catalogsId = '{{ catalogsId }}' --required
-AND databasesId = '{{ databasesId }}' --required
-AND tablesId = '{{ tablesId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND catalogs_id = '{{ catalogs_id }}' --required
+AND databases_id = '{{ databases_id }}' --required
+AND tables_id = '{{ tables_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 createTime,
@@ -479,11 +499,11 @@ Deletes an existing table specified by the table ID.
 
 ```sql
 DELETE FROM google.biglake.tables
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND catalogsId = '{{ catalogsId }}' --required
-AND databasesId = '{{ databasesId }}' --required
-AND tablesId = '{{ tablesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND catalogs_id = '{{ catalogs_id }}' --required
+AND databases_id = '{{ databases_id }}' --required
+AND tables_id = '{{ tables_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -491,6 +511,8 @@ AND tablesId = '{{ tablesId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="rename"
@@ -504,11 +526,11 @@ Renames an existing table specified by the table ID.
 
 ```sql
 EXEC google.biglake.tables.rename 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @catalogsId='{{ catalogsId }}' --required, 
 @databasesId='{{ databasesId }}' --required, 
-@tablesId='{{ tablesId }}' --required 
+@tablesId='{{ tablesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "newName": "{{ newName }}"

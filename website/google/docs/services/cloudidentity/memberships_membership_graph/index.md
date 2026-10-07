@@ -97,7 +97,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_membership_graph"><CopyableCode code="get_membership_graph" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-groupsId"><code>groupsId</code></a></td>
+    <td><a href="#parameter-groups_id"><code>groups_id</code></a></td>
     <td><a href="#parameter-query"><code>query</code></a></td>
     <td>Get a membership graph of just a member or both a member and a group. **Note:** This feature is only available to Google Workspace Enterprise Standard, Enterprise Plus, and Enterprise for Education; and Cloud Identity Premium accounts. If the account of the member is not one of these, a 403 (PERMISSION_DENIED) HTTP status code will be returned. Given a member, the response will contain all membership paths from the member. Given both a group and a member, the response will contain all membership paths between the group and the member.</td>
 </tr>
@@ -117,10 +117,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-groupsId">
-    <td><CopyableCode code="groupsId" /></td>
+<tr id="parameter-groups_id">
+    <td><CopyableCode code="groups_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: groupsId)</td>
 </tr>
 <tr id="parameter-query">
     <td><CopyableCode code="query" /></td>
@@ -150,7 +150,7 @@ error,
 metadata,
 response
 FROM google.cloudidentity.memberships_membership_graph
-WHERE groupsId = '{{ groupsId }}' -- required
+WHERE groups_id = '{{ groups_id }}' -- required
 AND query = '{{ query }}'
 ;
 ```

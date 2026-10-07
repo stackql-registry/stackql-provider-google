@@ -53,7 +53,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#set_acl"><CopyableCode code="set_acl" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td></td>
     <td></td>
     <td>Sets the access control policy for a resource. Replaces any existing policy.</td>
 </tr>
@@ -73,15 +73,12 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
-    <td><code>string</code></td>
-    <td></td>
-</tr>
 </tbody>
 </table>
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="set_acl"
@@ -95,7 +92,6 @@ Sets the access control policy for a resource. Replaces any existing policy.
 
 ```sql
 EXEC google.contentwarehouse.projects.set_acl 
-@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "policy": "{{ policy }}", 

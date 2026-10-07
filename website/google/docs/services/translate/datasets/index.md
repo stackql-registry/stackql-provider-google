@@ -187,42 +187,42 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_datasets_get"><CopyableCode code="projects_locations_datasets_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-datasets_id"><code>datasets_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a Dataset.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_datasets_list"><CopyableCode code="projects_locations_datasets_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists datasets.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_datasets_create"><CopyableCode code="projects_locations_datasets_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates a Dataset.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_datasets_delete"><CopyableCode code="projects_locations_datasets_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-datasets_id"><code>datasets_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a dataset and all of its contents.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_datasets_export_data"><CopyableCode code="projects_locations_datasets_export_data" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Exports dataset's data to the provided output location.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_datasets_import_data"><CopyableCode code="projects_locations_datasets_import_data" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Import sentence pairs into translation Dataset.</td>
 </tr>
@@ -247,25 +247,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-datasets_id">
+    <td><CopyableCode code="datasets_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: datasetsId)</td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -296,9 +306,9 @@ trainExampleCount,
 updateTime,
 validateExampleCount
 FROM google.translate.datasets
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND datasetsId = '{{ datasetsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND datasets_id = '{{ datasets_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -319,10 +329,10 @@ trainExampleCount,
 updateTime,
 validateExampleCount
 FROM google.translate.datasets
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -348,16 +358,16 @@ data__displayName,
 data__name,
 data__sourceLanguageCode,
 data__targetLanguageCode,
-projectsId,
-locationsId
+locations_id,
+projectsId
 )
 SELECT 
 '{{ displayName }}',
 '{{ name }}',
 '{{ sourceLanguageCode }}',
 '{{ targetLanguageCode }}',
-'{{ projectsId }}',
-'{{ locationsId }}'
+'{{ locations_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 done,
@@ -372,11 +382,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: datasets
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the datasets resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the datasets resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the datasets resource.
     - name: displayName
       value: "{{ displayName }}"
@@ -414,9 +424,9 @@ Deletes a dataset and all of its contents.
 
 ```sql
 DELETE FROM google.translate.datasets
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND datasetsId = '{{ datasetsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND datasets_id = '{{ datasets_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -424,6 +434,8 @@ AND datasetsId = '{{ datasetsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_locations_datasets_export_data"
@@ -438,9 +450,9 @@ Exports dataset's data to the provided output location.
 
 ```sql
 EXEC google.translate.datasets.projects_locations_datasets_export_data 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@datasetsId='{{ datasetsId }}' --required 
+@datasetsId='{{ datasetsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "outputConfig": "{{ outputConfig }}"
@@ -454,9 +466,9 @@ Import sentence pairs into translation Dataset.
 
 ```sql
 EXEC google.translate.datasets.projects_locations_datasets_import_data 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@datasetsId='{{ datasetsId }}' --required 
+@datasetsId='{{ datasetsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "inputConfig": "{{ inputConfig }}"

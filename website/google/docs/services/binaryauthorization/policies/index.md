@@ -207,15 +207,15 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-platformsId"><code>platformsId</code></a>, <a href="#parameter-policiesId"><code>policiesId</code></a></td>
+    <td><a href="#parameter-platforms_id"><code>platforms_id</code></a>, <a href="#parameter-policies_id"><code>policies_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a platform policy. Returns `NOT_FOUND` if the policy doesn't exist.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-platformsId"><code>platformsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-platforms_id"><code>platforms_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists platform policies owned by a project in the specified platform. Returns `INVALID_ARGUMENT` if the project or the platform doesn't exist.</td>
 </tr>
 <tr>
@@ -228,14 +228,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-platformsId"><code>platformsId</code></a></td>
-    <td><a href="#parameter-policyId"><code>policyId</code></a></td>
+    <td><a href="#parameter-platforms_id"><code>platforms_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-policy_id"><code>policy_id</code></a></td>
     <td>Creates a platform policy, and returns a copy of it. Returns `NOT_FOUND` if the project or platform doesn't exist, `INVALID_ARGUMENT` if the request is malformed, `ALREADY_EXISTS` if the policy already exists, and `INVALID_ARGUMENT` if the policy contains a platform-specific policy that does not match the platform value specified in the URL.</td>
 </tr>
 <tr>
     <td><a href="#replace_platform_policy"><CopyableCode code="replace_platform_policy" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-platformsId"><code>platformsId</code></a>, <a href="#parameter-policiesId"><code>policiesId</code></a></td>
+    <td><a href="#parameter-platforms_id"><code>platforms_id</code></a>, <a href="#parameter-policies_id"><code>policies_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Replaces a platform policy. Returns `NOT_FOUND` if the policy doesn't exist.</td>
 </tr>
@@ -249,14 +249,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-platformsId"><code>platformsId</code></a>, <a href="#parameter-policiesId"><code>policiesId</code></a></td>
+    <td><a href="#parameter-platforms_id"><code>platforms_id</code></a>, <a href="#parameter-policies_id"><code>policies_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-etag"><code>etag</code></a></td>
     <td>Deletes a platform policy. Returns `NOT_FOUND` if the policy doesn't exist.</td>
 </tr>
 <tr>
     <td><a href="#evaluate"><CopyableCode code="evaluate" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-policiesId"><code>policiesId</code></a></td>
+    <td><a href="#parameter-policiesId"><code>policiesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Evaluates a Kubernetes object versus a GKE platform policy. Returns `NOT_FOUND` if the policy doesn't exist, `INVALID_ARGUMENT` if the policy or request is malformed and `PERMISSION_DENIED` if the client does not have sufficient permissions.</td>
 </tr>
@@ -276,40 +276,45 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-platformsId">
-    <td><CopyableCode code="platformsId" /></td>
+<tr id="parameter-platforms_id">
+    <td><CopyableCode code="platforms_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: platformsId)</td>
 </tr>
 <tr id="parameter-policiesId">
     <td><CopyableCode code="policiesId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-policies_id">
+    <td><CopyableCode code="policies_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: policiesId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-etag">
     <td><CopyableCode code="etag" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-policyId">
-    <td><CopyableCode code="policyId" /></td>
+<tr id="parameter-policy_id">
+    <td><CopyableCode code="policy_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: policyId)</td>
 </tr>
 </tbody>
 </table>
@@ -336,9 +341,9 @@ etag,
 gkePolicy,
 updateTime
 FROM google.binaryauthorization.policies
-WHERE projectsId = '{{ projectsId }}' -- required
-AND platformsId = '{{ platformsId }}' -- required
-AND policiesId = '{{ policiesId }}' -- required
+WHERE platforms_id = '{{ platforms_id }}' -- required
+AND policies_id = '{{ policies_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -354,10 +359,10 @@ etag,
 gkePolicy,
 updateTime
 FROM google.binaryauthorization.policies
-WHERE projectsId = '{{ projectsId }}' -- required
-AND platformsId = '{{ platformsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE platforms_id = '{{ platforms_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -404,17 +409,17 @@ INSERT INTO google.binaryauthorization.policies (
 data__description,
 data__etag,
 data__gkePolicy,
+platforms_id,
 projectsId,
-platformsId,
-policyId
+policy_id
 )
 SELECT 
 '{{ description }}',
 '{{ etag }}',
 '{{ gkePolicy }}',
+'{{ platforms_id }}',
 '{{ projectsId }}',
-'{{ platformsId }}',
-'{{ policyId }}'
+'{{ policy_id }}'
 RETURNING
 name,
 description,
@@ -429,11 +434,11 @@ updateTime
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: policies
   props:
+    - name: platforms_id
+      value: "{{ platforms_id }}"
+      description: Required parameter for the policies resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the policies resource.
-    - name: platformsId
-      value: "{{ platformsId }}"
       description: Required parameter for the policies resource.
     - name: description
       value: "{{ description }}"
@@ -459,8 +464,8 @@ updateTime
         imageAllowlist:
           allowPattern:
             - "{{ allowPattern }}"
-    - name: policyId
-      value: "{{ policyId }}"
+    - name: policy_id
+      value: "{{ policy_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -487,9 +492,9 @@ data__description = '{{ description }}',
 data__etag = '{{ etag }}',
 data__gkePolicy = '{{ gkePolicy }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND platformsId = '{{ platformsId }}' --required
-AND policiesId = '{{ policiesId }}' --required
+platforms_id = '{{ platforms_id }}' --required
+AND policies_id = '{{ policies_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 RETURNING
 name,
 description,
@@ -547,9 +552,9 @@ Deletes a platform policy. Returns `NOT_FOUND` if the policy doesn't exist.
 
 ```sql
 DELETE FROM google.binaryauthorization.policies
-WHERE projectsId = '{{ projectsId }}' --required
-AND platformsId = '{{ platformsId }}' --required
-AND policiesId = '{{ policiesId }}' --required
+WHERE platforms_id = '{{ platforms_id }}' --required
+AND policies_id = '{{ policies_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 AND etag = '{{ etag }}'
 ;
 ```
@@ -558,6 +563,8 @@ AND etag = '{{ etag }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="evaluate"
@@ -571,8 +578,8 @@ Evaluates a Kubernetes object versus a GKE platform policy. Returns `NOT_FOUND` 
 
 ```sql
 EXEC google.binaryauthorization.policies.evaluate 
-@projectsId='{{ projectsId }}' --required, 
-@policiesId='{{ policiesId }}' --required 
+@policiesId='{{ policiesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "resource": "{{ resource }}"

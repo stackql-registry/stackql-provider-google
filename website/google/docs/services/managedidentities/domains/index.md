@@ -217,7 +217,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-domainsId"><code>domainsId</code></a></td>
+    <td><a href="#parameter-domains_id"><code>domains_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets information about a domain.</td>
 </tr>
@@ -225,104 +225,104 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists domains in a project.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td><a href="#parameter-domainName"><code>domainName</code></a></td>
+    <td><a href="#parameter-domain_name"><code>domain_name</code></a></td>
     <td>Creates a Microsoft AD domain.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-domainsId"><code>domainsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-domains_id"><code>domains_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the metadata and configuration of a domain.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-domainsId"><code>domainsId</code></a></td>
+    <td><a href="#parameter-domains_id"><code>domains_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a domain.</td>
 </tr>
 <tr>
     <td><a href="#attach_trust"><CopyableCode code="attach_trust" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-domainsId"><code>domainsId</code></a></td>
+    <td><a href="#parameter-domainsId"><code>domainsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Adds an AD trust to a domain.</td>
 </tr>
 <tr>
     <td><a href="#check_migration_permission"><CopyableCode code="check_migration_permission" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-domainsId"><code>domainsId</code></a></td>
+    <td><a href="#parameter-domainsId"><code>domainsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>CheckMigrationPermission API gets the current state of DomainMigration</td>
 </tr>
 <tr>
     <td><a href="#detach_trust"><CopyableCode code="detach_trust" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-domainsId"><code>domainsId</code></a></td>
+    <td><a href="#parameter-domainsId"><code>domainsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Removes an AD trust.</td>
 </tr>
 <tr>
     <td><a href="#disable_migration"><CopyableCode code="disable_migration" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-domainsId"><code>domainsId</code></a></td>
+    <td><a href="#parameter-domainsId"><code>domainsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Disable Domain Migration</td>
 </tr>
 <tr>
     <td><a href="#domain_join_machine"><CopyableCode code="domain_join_machine" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-domainsId"><code>domainsId</code></a></td>
+    <td><a href="#parameter-domainsId"><code>domainsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>DomainJoinMachine API joins a Compute Engine VM to the domain</td>
 </tr>
 <tr>
     <td><a href="#enable_migration"><CopyableCode code="enable_migration" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-domainsId"><code>domainsId</code></a></td>
+    <td><a href="#parameter-domainsId"><code>domainsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Enable Domain Migration</td>
 </tr>
 <tr>
     <td><a href="#extend_schema"><CopyableCode code="extend_schema" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-domainsId"><code>domainsId</code></a></td>
+    <td><a href="#parameter-domainsId"><code>domainsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Extend Schema for Domain</td>
 </tr>
 <tr>
     <td><a href="#reconfigure_trust"><CopyableCode code="reconfigure_trust" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-domainsId"><code>domainsId</code></a></td>
+    <td><a href="#parameter-domainsId"><code>domainsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Updates the DNS conditional forwarder.</td>
 </tr>
 <tr>
     <td><a href="#reset_admin_password"><CopyableCode code="reset_admin_password" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-domainsId"><code>domainsId</code></a></td>
+    <td><a href="#parameter-domainsId"><code>domainsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Resets a domain's administrator password.</td>
 </tr>
 <tr>
     <td><a href="#restore"><CopyableCode code="restore" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-domainsId"><code>domainsId</code></a></td>
+    <td><a href="#parameter-domainsId"><code>domainsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>RestoreDomain restores domain backup mentioned in the RestoreDomainRequest</td>
 </tr>
 <tr>
     <td><a href="#validate_trust"><CopyableCode code="validate_trust" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-domainsId"><code>domainsId</code></a></td>
+    <td><a href="#parameter-domainsId"><code>domainsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Validates a trust state, that the target domain is reachable, and that the target domain is able to accept incoming trust requests.</td>
 </tr>
@@ -347,40 +347,45 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-domains_id">
+    <td><CopyableCode code="domains_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: domainsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-domainName">
-    <td><CopyableCode code="domainName" /></td>
+<tr id="parameter-domain_name">
+    <td><CopyableCode code="domain_name" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: domainName)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -414,8 +419,8 @@ statusMessage,
 trusts,
 updateTime
 FROM google.managedidentities.domains
-WHERE projectsId = '{{ projectsId }}' -- required
-AND domainsId = '{{ domainsId }}' -- required
+WHERE domains_id = '{{ domains_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -441,9 +446,9 @@ updateTime
 FROM google.managedidentities.domains
 WHERE projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -473,7 +478,7 @@ data__locations,
 data__name,
 data__reservedIpRange,
 projectsId,
-domainName
+domain_name
 )
 SELECT 
 '{{ admin }}',
@@ -484,7 +489,7 @@ SELECT
 '{{ name }}',
 '{{ reservedIpRange }}',
 '{{ projectsId }}',
-'{{ domainName }}'
+'{{ domain_name }}'
 RETURNING
 name,
 done,
@@ -532,8 +537,8 @@ response
       value: "{{ reservedIpRange }}"
       description: |
         Required. The CIDR range of internal addresses that are reserved for this domain. Reserved networks must be /24 or larger. Ranges must be unique and non-overlapping with existing subnets in [Domain].[authorized_networks].
-    - name: domainName
-      value: "{{ domainName }}"
+    - name: domain_name
+      value: "{{ domain_name }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -563,9 +568,9 @@ data__locations = '{{ locations }}',
 data__name = '{{ name }}',
 data__reservedIpRange = '{{ reservedIpRange }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND domainsId = '{{ domainsId }}' --required
-AND updateMask = '{{ updateMask}}'
+domains_id = '{{ domains_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -591,8 +596,8 @@ Deletes a domain.
 
 ```sql
 DELETE FROM google.managedidentities.domains
-WHERE projectsId = '{{ projectsId }}' --required
-AND domainsId = '{{ domainsId }}' --required
+WHERE domains_id = '{{ domains_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -600,6 +605,8 @@ AND domainsId = '{{ domainsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="attach_trust"
@@ -623,8 +630,8 @@ Adds an AD trust to a domain.
 
 ```sql
 EXEC google.managedidentities.domains.attach_trust 
-@projectsId='{{ projectsId }}' --required, 
-@domainsId='{{ domainsId }}' --required 
+@domainsId='{{ domainsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "trust": "{{ trust }}"
@@ -638,8 +645,8 @@ CheckMigrationPermission API gets the current state of DomainMigration
 
 ```sql
 EXEC google.managedidentities.domains.check_migration_permission 
-@projectsId='{{ projectsId }}' --required, 
-@domainsId='{{ domainsId }}' --required
+@domainsId='{{ domainsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -649,8 +656,8 @@ Removes an AD trust.
 
 ```sql
 EXEC google.managedidentities.domains.detach_trust 
-@projectsId='{{ projectsId }}' --required, 
-@domainsId='{{ domainsId }}' --required 
+@domainsId='{{ domainsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "trust": "{{ trust }}"
@@ -664,8 +671,8 @@ Disable Domain Migration
 
 ```sql
 EXEC google.managedidentities.domains.disable_migration 
-@projectsId='{{ projectsId }}' --required, 
-@domainsId='{{ domainsId }}' --required
+@domainsId='{{ domainsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -675,8 +682,8 @@ DomainJoinMachine API joins a Compute Engine VM to the domain
 
 ```sql
 EXEC google.managedidentities.domains.domain_join_machine 
-@projectsId='{{ projectsId }}' --required, 
-@domainsId='{{ domainsId }}' --required 
+@domainsId='{{ domainsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "force": {{ force }}, 
@@ -692,8 +699,8 @@ Enable Domain Migration
 
 ```sql
 EXEC google.managedidentities.domains.enable_migration 
-@projectsId='{{ projectsId }}' --required, 
-@domainsId='{{ domainsId }}' --required 
+@domainsId='{{ domainsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "migratingDomains": "{{ migratingDomains }}"
@@ -707,8 +714,8 @@ Extend Schema for Domain
 
 ```sql
 EXEC google.managedidentities.domains.extend_schema 
-@projectsId='{{ projectsId }}' --required, 
-@domainsId='{{ domainsId }}' --required 
+@domainsId='{{ domainsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "description": "{{ description }}", 
@@ -724,8 +731,8 @@ Updates the DNS conditional forwarder.
 
 ```sql
 EXEC google.managedidentities.domains.reconfigure_trust 
-@projectsId='{{ projectsId }}' --required, 
-@domainsId='{{ domainsId }}' --required 
+@domainsId='{{ domainsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "targetDnsIpAddresses": "{{ targetDnsIpAddresses }}", 
@@ -740,8 +747,8 @@ Resets a domain's administrator password.
 
 ```sql
 EXEC google.managedidentities.domains.reset_admin_password 
-@projectsId='{{ projectsId }}' --required, 
-@domainsId='{{ domainsId }}' --required
+@domainsId='{{ domainsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -751,8 +758,8 @@ RestoreDomain restores domain backup mentioned in the RestoreDomainRequest
 
 ```sql
 EXEC google.managedidentities.domains.restore 
-@projectsId='{{ projectsId }}' --required, 
-@domainsId='{{ domainsId }}' --required 
+@domainsId='{{ domainsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "backupId": "{{ backupId }}"
@@ -766,8 +773,8 @@ Validates a trust state, that the target domain is reachable, and that the targe
 
 ```sql
 EXEC google.managedidentities.domains.validate_trust 
-@projectsId='{{ projectsId }}' --required, 
-@domainsId='{{ domainsId }}' --required 
+@domainsId='{{ domainsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "trust": "{{ trust }}"

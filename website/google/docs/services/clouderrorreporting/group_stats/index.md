@@ -117,8 +117,8 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-alignment"><code>alignment</code></a>, <a href="#parameter-alignmentTime"><code>alignmentTime</code></a>, <a href="#parameter-groupId"><code>groupId</code></a>, <a href="#parameter-order"><code>order</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-serviceFilter.resourceType"><code>serviceFilter.resourceType</code></a>, <a href="#parameter-serviceFilter.service"><code>serviceFilter.service</code></a>, <a href="#parameter-serviceFilter.version"><code>serviceFilter.version</code></a>, <a href="#parameter-timeRange.period"><code>timeRange.period</code></a>, <a href="#parameter-timedCountDuration"><code>timedCountDuration</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-alignment"><code>alignment</code></a>, <a href="#parameter-alignment_time"><code>alignment_time</code></a>, <a href="#parameter-group_id"><code>group_id</code></a>, <a href="#parameter-order"><code>order</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-service_filter.resource_type"><code>service_filter.resource_type</code></a>, <a href="#parameter-service_filter.service"><code>service_filter.service</code></a>, <a href="#parameter-service_filter.version"><code>service_filter.version</code></a>, <a href="#parameter-time_range.period"><code>time_range.period</code></a>, <a href="#parameter-timed_count_duration"><code>timed_count_duration</code></a></td>
     <td>Lists the specified groups.</td>
 </tr>
 </tbody>
@@ -137,70 +137,70 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-alignment">
     <td><CopyableCode code="alignment" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-alignmentTime">
-    <td><CopyableCode code="alignmentTime" /></td>
+<tr id="parameter-alignment_time">
+    <td><CopyableCode code="alignment_time" /></td>
     <td><code>string (google-datetime)</code></td>
-    <td></td>
+    <td> (wire: alignmentTime)</td>
 </tr>
-<tr id="parameter-groupId">
-    <td><CopyableCode code="groupId" /></td>
+<tr id="parameter-group_id">
+    <td><CopyableCode code="group_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: groupId)</td>
 </tr>
 <tr id="parameter-order">
     <td><CopyableCode code="order" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-serviceFilter.resourceType">
-    <td><CopyableCode code="serviceFilter.resourceType" /></td>
+<tr id="parameter-service_filter.resource_type">
+    <td><CopyableCode code="service_filter.resource_type" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: serviceFilter.resourceType)</td>
 </tr>
-<tr id="parameter-serviceFilter.service">
-    <td><CopyableCode code="serviceFilter.service" /></td>
+<tr id="parameter-service_filter.service">
+    <td><CopyableCode code="service_filter.service" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: serviceFilter.service)</td>
 </tr>
-<tr id="parameter-serviceFilter.version">
-    <td><CopyableCode code="serviceFilter.version" /></td>
+<tr id="parameter-service_filter.version">
+    <td><CopyableCode code="service_filter.version" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: serviceFilter.version)</td>
 </tr>
-<tr id="parameter-timeRange.period">
-    <td><CopyableCode code="timeRange.period" /></td>
+<tr id="parameter-time_range.period">
+    <td><CopyableCode code="time_range.period" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: timeRange.period)</td>
 </tr>
-<tr id="parameter-timedCountDuration">
-    <td><CopyableCode code="timedCountDuration" /></td>
+<tr id="parameter-timed_count_duration">
+    <td><CopyableCode code="timed_count_duration" /></td>
     <td><code>string (google-duration)</code></td>
-    <td></td>
+    <td> (wire: timedCountDuration)</td>
 </tr>
 </tbody>
 </table>
@@ -229,19 +229,19 @@ numAffectedServices,
 representative,
 timedCounts
 FROM google.clouderrorreporting.group_stats
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND alignment = '{{ alignment }}'
-AND alignmentTime = '{{ alignmentTime }}'
-AND groupId = '{{ groupId }}'
+AND alignment_time = '{{ alignment_time }}'
+AND group_id = '{{ group_id }}'
 AND order = '{{ order }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND serviceFilter.resourceType = '{{ serviceFilter.resourceType }}'
-AND serviceFilter.service = '{{ serviceFilter.service }}'
-AND serviceFilter.version = '{{ serviceFilter.version }}'
-AND timeRange.period = '{{ timeRange.period }}'
-AND timedCountDuration = '{{ timedCountDuration }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND service_filter.resource_type = '{{ service_filter.resource_type }}'
+AND service_filter.service = '{{ service_filter.service }}'
+AND service_filter.version = '{{ service_filter.version }}'
+AND time_range.period = '{{ time_range.period }}'
+AND timed_count_duration = '{{ timed_count_duration }}'
 ;
 ```
 </TabItem>

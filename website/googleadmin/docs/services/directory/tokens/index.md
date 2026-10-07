@@ -142,21 +142,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-userKey"><code>userKey</code></a>, <a href="#parameter-clientId"><code>clientId</code></a></td>
+    <td><a href="#parameter-user_key"><code>user_key</code></a>, <a href="#parameter-client_id"><code>client_id</code></a></td>
     <td></td>
     <td>Gets information about an access token issued by a user.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-userKey"><code>userKey</code></a></td>
+    <td><a href="#parameter-user_key"><code>user_key</code></a></td>
     <td></td>
     <td>Returns the set of tokens specified user has issued to 3rd party applications.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-userKey"><code>userKey</code></a>, <a href="#parameter-clientId"><code>clientId</code></a></td>
+    <td><a href="#parameter-user_key"><code>user_key</code></a>, <a href="#parameter-client_id"><code>client_id</code></a></td>
     <td></td>
     <td>Deletes all access tokens issued by a user for an application.</td>
 </tr>
@@ -176,15 +176,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-clientId">
-    <td><CopyableCode code="clientId" /></td>
+<tr id="parameter-client_id">
+    <td><CopyableCode code="client_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: clientId)</td>
 </tr>
-<tr id="parameter-userKey">
-    <td><CopyableCode code="userKey" /></td>
+<tr id="parameter-user_key">
+    <td><CopyableCode code="user_key" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: userKey)</td>
 </tr>
 </tbody>
 </table>
@@ -213,8 +213,8 @@ nativeApp,
 scopes,
 userKey
 FROM googleadmin.directory.tokens
-WHERE userKey = '{{ userKey }}' -- required
-AND clientId = '{{ clientId }}' -- required
+WHERE user_key = '{{ user_key }}' -- required
+AND client_id = '{{ client_id }}' -- required
 ;
 ```
 </TabItem>
@@ -228,7 +228,7 @@ etag,
 items,
 kind
 FROM googleadmin.directory.tokens
-WHERE userKey = '{{ userKey }}' -- required
+WHERE user_key = '{{ user_key }}' -- required
 ;
 ```
 </TabItem>
@@ -249,8 +249,8 @@ Deletes all access tokens issued by a user for an application.
 
 ```sql
 DELETE FROM googleadmin.directory.tokens
-WHERE userKey = '{{ userKey }}' --required
-AND clientId = '{{ clientId }}' --required
+WHERE user_key = '{{ user_key }}' --required
+AND client_id = '{{ client_id }}' --required
 ;
 ```
 </TabItem>

@@ -82,22 +82,22 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#list_managed_instances"><CopyableCode code="list_managed_instances" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-instanceGroupManager"><code>instanceGroupManager</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-instance_group_manager"><code>instance_group_manager</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a></td>
     <td>Lists the instances in the managed instance group and instances that are<br />scheduled to be created. The list includes any current actions<br />that the group has scheduled for its instances. The orderBy<br />query parameter is not supported.   The `pageToken` query parameter is<br />supported only if the group's `listManagedInstancesResults` field is set<br />to `PAGINATED`.</td>
 </tr>
 <tr>
     <td><a href="#create_instances"><CopyableCode code="create_instances" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-instanceGroupManager"><code>instanceGroupManager</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-instance_group_manager"><code>instance_group_manager</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Creates instances with per-instance configurations in this regional managed<br />instance group. Instances are created using the current instance template.<br />The create instances operation is marked DONE if<br />the createInstances request is successful. The underlying<br />actions take additional time. You must separately verify the status of thecreating or actions with the listmanagedinstances<br />method.</td>
 </tr>
 <tr>
     <td><a href="#delete_instances"><CopyableCode code="delete_instances" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-instanceGroupManager"><code>instanceGroupManager</code></a></td>
-    <td><a href="#parameter-noGracefulShutdown"><code>noGracefulShutdown</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-instance_group_manager"><code>instance_group_manager</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-no_graceful_shutdown"><code>no_graceful_shutdown</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Flags the specified instances in the managed instance group to be<br />immediately deleted. The instances are also removed from any target<br />pools of which they were a member. This method reduces thetargetSize of the managed instance group by the number of<br />instances that you delete.<br />The deleteInstances operation is marked DONE if<br />the deleteInstances request is successful. The underlying<br />actions take additional time. You must separately verify the status of thedeleting action with thelistmanagedinstances<br />method.<br /><br />If the group is part of a backend<br />service that has enabled<br />connection draining, it can take up to 60 seconds after the connection<br />draining duration has elapsed before the VM instance is removed or deleted.<br /><br />You can specify a maximum of 1000 instances with this method per request.</td>
 </tr>
 </tbody>
@@ -116,15 +116,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-instanceGroupManager">
-    <td><CopyableCode code="instanceGroupManager" /></td>
+<tr id="parameter-instance_group_manager">
+    <td><CopyableCode code="instance_group_manager" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: instanceGroupManager)</td>
 </tr>
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-region">
     <td><CopyableCode code="region" /></td>
@@ -136,35 +136,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
     <td><code>integer (uint32)</code></td>
-    <td></td>
+    <td> (wire: maxResults)</td>
 </tr>
-<tr id="parameter-noGracefulShutdown">
-    <td><CopyableCode code="noGracefulShutdown" /></td>
+<tr id="parameter-no_graceful_shutdown">
+    <td><CopyableCode code="no_graceful_shutdown" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: noGracefulShutdown)</td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-returnPartialSuccess">
-    <td><CopyableCode code="returnPartialSuccess" /></td>
+<tr id="parameter-return_partial_success">
+    <td><CopyableCode code="return_partial_success" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: returnPartialSuccess)</td>
 </tr>
 </tbody>
 </table>
@@ -186,14 +186,14 @@ SELECT
 managedInstances,
 nextPageToken
 FROM google.compute.instance_group_managers_instances
-WHERE project = '{{ project }}' -- required
-AND region = '{{ region }}' -- required
-AND instanceGroupManager = '{{ instanceGroupManager }}' -- required
+WHERE region = '{{ region }}' -- required
+AND instance_group_manager = '{{ instance_group_manager }}' -- required
+AND project = '{{ project }}' -- required
 AND filter = '{{ filter }}'
-AND maxResults = '{{ maxResults }}'
-AND orderBy = '{{ orderBy }}'
-AND pageToken = '{{ pageToken }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
+AND max_results = '{{ max_results }}'
+AND order_by = '{{ order_by }}'
+AND page_token = '{{ page_token }}'
+AND return_partial_success = '{{ return_partial_success }}'
 ;
 ```
 </TabItem>
@@ -216,17 +216,17 @@ Creates instances with per-instance configurations in this regional managed<br /
 ```sql
 INSERT INTO google.compute.instance_group_managers_instances (
 data__instances,
-project,
 region,
-instanceGroupManager,
-requestId
+instance_group_manager,
+project,
+request_id
 )
 SELECT 
 '{{ instances }}',
-'{{ project }}',
 '{{ region }}',
-'{{ instanceGroupManager }}',
-'{{ requestId }}'
+'{{ instance_group_manager }}',
+'{{ project }}',
+'{{ request_id }}'
 RETURNING
 id,
 name,
@@ -235,6 +235,7 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -263,14 +264,14 @@ zone
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: instance_group_managers_instances
   props:
-    - name: project
-      value: "{{ project }}"
-      description: Required parameter for the instance_group_managers_instances resource.
     - name: region
       value: "{{ region }}"
       description: Required parameter for the instance_group_managers_instances resource.
-    - name: instanceGroupManager
-      value: "{{ instanceGroupManager }}"
+    - name: instance_group_manager
+      value: "{{ instance_group_manager }}"
+      description: Required parameter for the instance_group_managers_instances resource.
+    - name: project
+      value: "{{ project }}"
       description: Required parameter for the instance_group_managers_instances resource.
     - name: instances
       description: |
@@ -284,8 +285,8 @@ zone
             internalIPs: "{{ internalIPs }}"
             metadata: "{{ metadata }}"
           status: "{{ status }}"
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -306,11 +307,11 @@ Flags the specified instances in the managed instance group to be<br />immediate
 
 ```sql
 DELETE FROM google.compute.instance_group_managers_instances
-WHERE project = '{{ project }}' --required
-AND region = '{{ region }}' --required
-AND instanceGroupManager = '{{ instanceGroupManager }}' --required
-AND noGracefulShutdown = '{{ noGracefulShutdown }}'
-AND requestId = '{{ requestId }}'
+WHERE region = '{{ region }}' --required
+AND instance_group_manager = '{{ instance_group_manager }}' --required
+AND project = '{{ project }}' --required
+AND no_graceful_shutdown = '{{ no_graceful_shutdown }}'
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>

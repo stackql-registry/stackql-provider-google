@@ -174,7 +174,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="resolveSubnetMask" /></td>
     <td><code>string</code></td>
-    <td>Configures subnet mask resolution for this subnetwork. (ARP_ALL_RANGES, ARP_PRIMARY_RANGE)</td>
+    <td>Configures subnet mask resolution for this subnetwork. (ARP_ALL_RANGES, ARP_BROADCAST_PRIMARY_RANGE, ARP_BROADCAST_PRIMARY_RANGE_WITH_LEARNING, ARP_PRIMARY_RANGE)</td>
 </tr>
 <tr>
     <td><CopyableCode code="role" /></td>
@@ -397,7 +397,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="resolveSubnetMask" /></td>
     <td><code>string</code></td>
-    <td>Configures subnet mask resolution for this subnetwork. (ARP_ALL_RANGES, ARP_PRIMARY_RANGE)</td>
+    <td>Configures subnet mask resolution for this subnetwork. (ARP_ALL_RANGES, ARP_BROADCAST_PRIMARY_RANGE, ARP_BROADCAST_PRIMARY_RANGE_WITH_LEARNING, ARP_PRIMARY_RANGE)</td>
 </tr>
 <tr>
     <td><CopyableCode code="role" /></td>
@@ -462,56 +462,56 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-subnetwork"><code>subnetwork</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-subnetwork"><code>subnetwork</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-views"><code>views</code></a></td>
     <td>Returns the specified subnetwork.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-region"><code>region</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a>, <a href="#parameter-views"><code>views</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a>, <a href="#parameter-views"><code>views</code></a></td>
     <td>Retrieves a list of subnetworks available to the specified<br />project.</td>
 </tr>
 <tr>
     <td><a href="#aggregated_list"><CopyableCode code="aggregated_list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-project"><code>project</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-includeAllScopes"><code>includeAllScopes</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a>, <a href="#parameter-serviceProjectNumber"><code>serviceProjectNumber</code></a>, <a href="#parameter-views"><code>views</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-include_all_scopes"><code>include_all_scopes</code></a>, <a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a>, <a href="#parameter-service_project_number"><code>service_project_number</code></a>, <a href="#parameter-views"><code>views</code></a></td>
     <td>Retrieves an aggregated list of subnetworks.<br /><br />To prevent failure, Google recommends that you set the<br />`returnPartialSuccess` parameter to `true`.</td>
 </tr>
 <tr>
     <td><a href="#insert"><CopyableCode code="insert" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-region"><code>region</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Creates a subnetwork in the specified project using the data<br />included in the request.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-subnetwork"><code>subnetwork</code></a></td>
-    <td><a href="#parameter-drainTimeoutSeconds"><code>drainTimeoutSeconds</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-subnetwork"><code>subnetwork</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-drain_timeout_seconds"><code>drain_timeout_seconds</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Patches the specified subnetwork with the data included in the request.<br />Only certain fields can be updated with a patch request<br />as indicated in the field descriptions.<br />You must specify the current fingerprint of the<br />subnetwork resource being patched.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-subnetwork"><code>subnetwork</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-subnetwork"><code>subnetwork</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes the specified subnetwork.</td>
 </tr>
 <tr>
     <td><a href="#expand_ip_cidr_range"><CopyableCode code="expand_ip_cidr_range" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-subnetwork"><code>subnetwork</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-subnetwork"><code>subnetwork</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Expands the IP CIDR range of the subnetwork to a specified value.</td>
 </tr>
 <tr>
     <td><a href="#set_private_ip_google_access"><CopyableCode code="set_private_ip_google_access" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-subnetwork"><code>subnetwork</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-subnetwork"><code>subnetwork</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Set whether VMs in this subnet can access Google services without assigning<br />external IP addresses through Private Google Access.</td>
 </tr>
@@ -534,7 +534,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-region">
     <td><CopyableCode code="region" /></td>
@@ -546,50 +546,55 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-drainTimeoutSeconds">
-    <td><CopyableCode code="drainTimeoutSeconds" /></td>
+<tr id="parameter-drain_timeout_seconds">
+    <td><CopyableCode code="drain_timeout_seconds" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: drainTimeoutSeconds)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-includeAllScopes">
-    <td><CopyableCode code="includeAllScopes" /></td>
+<tr id="parameter-include_all_scopes">
+    <td><CopyableCode code="include_all_scopes" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: includeAllScopes)</td>
 </tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
     <td><code>integer (uint32)</code></td>
-    <td></td>
+    <td> (wire: maxResults)</td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 <tr id="parameter-requestId">
     <td><CopyableCode code="requestId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-returnPartialSuccess">
-    <td><CopyableCode code="returnPartialSuccess" /></td>
-    <td><code>boolean</code></td>
-    <td></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-serviceProjectNumber">
-    <td><CopyableCode code="serviceProjectNumber" /></td>
+<tr id="parameter-return_partial_success">
+    <td><CopyableCode code="return_partial_success" /></td>
+    <td><code>boolean</code></td>
+    <td> (wire: returnPartialSuccess)</td>
+</tr>
+<tr id="parameter-service_project_number">
+    <td><CopyableCode code="service_project_number" /></td>
     <td><code>string (int64)</code></td>
-    <td></td>
+    <td> (wire: serviceProjectNumber)</td>
 </tr>
 <tr id="parameter-views">
     <td><CopyableCode code="views" /></td>
@@ -649,9 +654,9 @@ systemReservedExternalIpv6Ranges,
 systemReservedInternalIpv6Ranges,
 utilizationDetails
 FROM google.compute.subnetworks
-WHERE project = '{{ project }}' -- required
-AND region = '{{ region }}' -- required
+WHERE region = '{{ region }}' -- required
 AND subnetwork = '{{ subnetwork }}' -- required
+AND project = '{{ project }}' -- required
 AND views = '{{ views }}'
 ;
 ```
@@ -669,13 +674,13 @@ nextPageToken,
 selfLink,
 warning
 FROM google.compute.subnetworks
-WHERE project = '{{ project }}' -- required
-AND region = '{{ region }}' -- required
+WHERE region = '{{ region }}' -- required
+AND project = '{{ project }}' -- required
 AND filter = '{{ filter }}'
-AND maxResults = '{{ maxResults }}'
-AND orderBy = '{{ orderBy }}'
-AND pageToken = '{{ pageToken }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
+AND max_results = '{{ max_results }}'
+AND order_by = '{{ order_by }}'
+AND page_token = '{{ page_token }}'
+AND return_partial_success = '{{ return_partial_success }}'
 AND views = '{{ views }}'
 ;
 ```
@@ -722,12 +727,12 @@ utilizationDetails
 FROM google.compute.subnetworks
 WHERE project = '{{ project }}' -- required
 AND filter = '{{ filter }}'
-AND includeAllScopes = '{{ includeAllScopes }}'
-AND maxResults = '{{ maxResults }}'
-AND orderBy = '{{ orderBy }}'
-AND pageToken = '{{ pageToken }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
-AND serviceProjectNumber = '{{ serviceProjectNumber }}'
+AND include_all_scopes = '{{ include_all_scopes }}'
+AND max_results = '{{ max_results }}'
+AND order_by = '{{ order_by }}'
+AND page_token = '{{ page_token }}'
+AND return_partial_success = '{{ return_partial_success }}'
+AND service_project_number = '{{ service_project_number }}'
 AND views = '{{ views }}'
 ;
 ```
@@ -773,9 +778,9 @@ data__role,
 data__secondaryIpRanges,
 data__selfLink,
 data__stackType,
-project,
 region,
-requestId
+project,
+request_id
 )
 SELECT 
 {{ allowSubnetCidrRoutesOverlap }},
@@ -801,9 +806,9 @@ SELECT
 '{{ secondaryIpRanges }}',
 '{{ selfLink }}',
 '{{ stackType }}',
-'{{ project }}',
 '{{ region }}',
-'{{ requestId }}'
+'{{ project }}',
+'{{ request_id }}'
 RETURNING
 id,
 name,
@@ -812,6 +817,7 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -840,11 +846,11 @@ zone
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: subnetworks
   props:
-    - name: project
-      value: "{{ project }}"
-      description: Required parameter for the subnetworks resource.
     - name: region
       value: "{{ region }}"
+      description: Required parameter for the subnetworks resource.
+    - name: project
+      value: "{{ project }}"
       description: Required parameter for the subnetworks resource.
     - name: allowSubnetCidrRoutesOverlap
       value: {{ allowSubnetCidrRoutesOverlap }}
@@ -989,7 +995,7 @@ zone
       value: "{{ resolveSubnetMask }}"
       description: |
         Configures subnet mask resolution for this subnetwork.
-      valid_values: ['ARP_ALL_RANGES', 'ARP_PRIMARY_RANGE']
+      valid_values: ['ARP_ALL_RANGES', 'ARP_BROADCAST_PRIMARY_RANGE', 'ARP_BROADCAST_PRIMARY_RANGE_WITH_LEARNING', 'ARP_PRIMARY_RANGE']
     - name: role
       value: "{{ role }}"
       description: |
@@ -1024,8 +1030,8 @@ zone
         IPv6 addresses. If not specified, IPV4_ONLY is used.
         This field can be both set at resource creation time and updated usingpatch.
       valid_values: ['IPV4_IPV6', 'IPV4_ONLY', 'IPV6_ONLY']
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -1071,11 +1077,11 @@ data__secondaryIpRanges = '{{ secondaryIpRanges }}',
 data__selfLink = '{{ selfLink }}',
 data__stackType = '{{ stackType }}'
 WHERE 
-project = '{{ project }}' --required
-AND region = '{{ region }}' --required
+region = '{{ region }}' --required
 AND subnetwork = '{{ subnetwork }}' --required
-AND drainTimeoutSeconds = '{{ drainTimeoutSeconds}}'
-AND requestId = '{{ requestId}}'
+AND project = '{{ project }}' --required
+AND drain_timeout_seconds = '{{ drain_timeout_seconds}}'
+AND request_id = '{{ request_id}}'
 RETURNING
 id,
 name,
@@ -1084,6 +1090,7 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -1123,10 +1130,10 @@ Deletes the specified subnetwork.
 
 ```sql
 DELETE FROM google.compute.subnetworks
-WHERE project = '{{ project }}' --required
-AND region = '{{ region }}' --required
+WHERE region = '{{ region }}' --required
 AND subnetwork = '{{ subnetwork }}' --required
-AND requestId = '{{ requestId }}'
+AND project = '{{ project }}' --required
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>
@@ -1134,6 +1141,8 @@ AND requestId = '{{ requestId }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="expand_ip_cidr_range"
@@ -1148,9 +1157,9 @@ Expands the IP CIDR range of the subnetwork to a specified value.
 
 ```sql
 EXEC google.compute.subnetworks.expand_ip_cidr_range 
-@project='{{ project }}' --required, 
 @region='{{ region }}' --required, 
 @subnetwork='{{ subnetwork }}' --required, 
+@project='{{ project }}' --required, 
 @requestId='{{ requestId }}' 
 @@json=
 '{
@@ -1165,9 +1174,9 @@ Set whether VMs in this subnet can access Google services without assigning<br /
 
 ```sql
 EXEC google.compute.subnetworks.set_private_ip_google_access 
-@project='{{ project }}' --required, 
 @region='{{ region }}' --required, 
 @subnetwork='{{ subnetwork }}' --required, 
+@project='{{ project }}' --required, 
 @requestId='{{ requestId }}' 
 @@json=
 '{

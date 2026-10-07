@@ -112,35 +112,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-oauthClientsId"><code>oauthClientsId</code></a>, <a href="#parameter-credentialsId"><code>credentialsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-oauth_clients_id"><code>oauth_clients_id</code></a>, <a href="#parameter-credentials_id"><code>credentials_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets an individual OauthClientCredential.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-oauthClientsId"><code>oauthClientsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-oauth_clients_id"><code>oauth_clients_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Lists all OauthClientCredentials in an OauthClient.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-oauthClientsId"><code>oauthClientsId</code></a></td>
-    <td><a href="#parameter-oauthClientCredentialId"><code>oauthClientCredentialId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-oauth_clients_id"><code>oauth_clients_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-oauth_client_credential_id"><code>oauth_client_credential_id</code></a></td>
     <td>Creates a new OauthClientCredential.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-oauthClientsId"><code>oauthClientsId</code></a>, <a href="#parameter-credentialsId"><code>credentialsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-oauth_clients_id"><code>oauth_clients_id</code></a>, <a href="#parameter-credentials_id"><code>credentials_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates an existing OauthClientCredential.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-oauthClientsId"><code>oauthClientsId</code></a>, <a href="#parameter-credentialsId"><code>credentialsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-oauth_clients_id"><code>oauth_clients_id</code></a>, <a href="#parameter-credentials_id"><code>credentials_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes an OauthClientCredential. Before deleting an OauthClientCredential, it should first be disabled.</td>
 </tr>
@@ -160,35 +160,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-credentialsId">
-    <td><CopyableCode code="credentialsId" /></td>
+<tr id="parameter-credentials_id">
+    <td><CopyableCode code="credentials_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: credentialsId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
-<tr id="parameter-oauthClientsId">
-    <td><CopyableCode code="oauthClientsId" /></td>
+<tr id="parameter-oauth_clients_id">
+    <td><CopyableCode code="oauth_clients_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: oauthClientsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-oauthClientCredentialId">
-    <td><CopyableCode code="oauthClientCredentialId" /></td>
+<tr id="parameter-oauth_client_credential_id">
+    <td><CopyableCode code="oauth_client_credential_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: oauthClientCredentialId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -213,10 +213,10 @@ clientSecret,
 disabled,
 displayName
 FROM google.iam.oauth_client_credentials
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND oauthClientsId = '{{ oauthClientsId }}' -- required
-AND credentialsId = '{{ credentialsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND oauth_clients_id = '{{ oauth_clients_id }}' -- required
+AND credentials_id = '{{ credentials_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -228,9 +228,9 @@ Lists all OauthClientCredentials in an OauthClient.
 SELECT
 oauthClientCredentials
 FROM google.iam.oauth_client_credentials
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND oauthClientsId = '{{ oauthClientsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND oauth_clients_id = '{{ oauth_clients_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -255,19 +255,19 @@ INSERT INTO google.iam.oauth_client_credentials (
 data__disabled,
 data__displayName,
 data__name,
+locations_id,
+oauth_clients_id,
 projectsId,
-locationsId,
-oauthClientsId,
-oauthClientCredentialId
+oauth_client_credential_id
 )
 SELECT 
 {{ disabled }},
 '{{ displayName }}',
 '{{ name }}',
+'{{ locations_id }}',
+'{{ oauth_clients_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ oauthClientsId }}',
-'{{ oauthClientCredentialId }}'
+'{{ oauth_client_credential_id }}'
 RETURNING
 name,
 clientSecret,
@@ -281,14 +281,14 @@ displayName
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: oauth_client_credentials
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the oauth_client_credentials resource.
+    - name: oauth_clients_id
+      value: "{{ oauth_clients_id }}"
+      description: Required parameter for the oauth_client_credentials resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the oauth_client_credentials resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the oauth_client_credentials resource.
-    - name: oauthClientsId
-      value: "{{ oauthClientsId }}"
       description: Required parameter for the oauth_client_credentials resource.
     - name: disabled
       value: {{ disabled }}
@@ -302,8 +302,8 @@ displayName
       value: "{{ name }}"
       description: |
         Immutable. Identifier. The resource name of the OauthClientCredential. Format: \`projects/{project}/locations/{location}/oauthClients/{oauth_client}/credentials/{credential}\`
-    - name: oauthClientCredentialId
-      value: "{{ oauthClientCredentialId }}"
+    - name: oauth_client_credential_id
+      value: "{{ oauth_client_credential_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -329,11 +329,11 @@ data__disabled = {{ disabled }},
 data__displayName = '{{ displayName }}',
 data__name = '{{ name }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND oauthClientsId = '{{ oauthClientsId }}' --required
-AND credentialsId = '{{ credentialsId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND oauth_clients_id = '{{ oauth_clients_id }}' --required
+AND credentials_id = '{{ credentials_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 clientSecret,
@@ -358,10 +358,10 @@ Deletes an OauthClientCredential. Before deleting an OauthClientCredential, it s
 
 ```sql
 DELETE FROM google.iam.oauth_client_credentials
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND oauthClientsId = '{{ oauthClientsId }}' --required
-AND credentialsId = '{{ credentialsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND oauth_clients_id = '{{ oauth_clients_id }}' --required
+AND credentials_id = '{{ credentials_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

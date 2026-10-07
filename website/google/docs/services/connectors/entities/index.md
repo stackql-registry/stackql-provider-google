@@ -117,50 +117,50 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectionsId"><code>connectionsId</code></a>, <a href="#parameter-entityTypesId"><code>entityTypesId</code></a>, <a href="#parameter-entitiesId"><code>entitiesId</code></a></td>
-    <td><a href="#parameter-executionConfig.headers"><code>executionConfig.headers</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-connections_id"><code>connections_id</code></a>, <a href="#parameter-entity_types_id"><code>entity_types_id</code></a>, <a href="#parameter-entities_id"><code>entities_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-execution_config.headers"><code>execution_config.headers</code></a></td>
     <td>Gets a single entity row matching the entity type and entity id specified in the request.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectionsId"><code>connectionsId</code></a>, <a href="#parameter-entityTypesId"><code>entityTypesId</code></a></td>
-    <td><a href="#parameter-conditions"><code>conditions</code></a>, <a href="#parameter-executionConfig.headers"><code>executionConfig.headers</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-sortBy"><code>sortBy</code></a>, <a href="#parameter-sortOrder"><code>sortOrder</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-connections_id"><code>connections_id</code></a>, <a href="#parameter-entity_types_id"><code>entity_types_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-conditions"><code>conditions</code></a>, <a href="#parameter-execution_config.headers"><code>execution_config.headers</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-sort_by"><code>sort_by</code></a>, <a href="#parameter-sort_order"><code>sort_order</code></a></td>
     <td>Lists entity rows of a particular entity type contained in the request. Note: 1. Currently, only max of one 'sort_by' column is supported. 2. If no 'sort_by' column is provided, the primary key of the table is used. If zero or more than one primary key is available, we default to the unpaginated list entities logic which only returns the first page. 3. The values of the 'sort_by' columns must uniquely identify an entity row, otherwise undefined behaviors may be observed during pagination. 4. Since transactions are not supported, any updates, inserts or deletes during pagination can lead to stale data being returned or other unexpected behaviors.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectionsId"><code>connectionsId</code></a>, <a href="#parameter-entityTypesId"><code>entityTypesId</code></a></td>
-    <td><a href="#parameter-executionConfig.headers"><code>executionConfig.headers</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-connections_id"><code>connections_id</code></a>, <a href="#parameter-entity_types_id"><code>entity_types_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-execution_config.headers"><code>execution_config.headers</code></a></td>
     <td>Creates a new entity row of the specified entity type in the external system. The field values for creating the row are contained in the body of the request. The response message contains a `Entity` message object returned as a response by the external system.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectionsId"><code>connectionsId</code></a>, <a href="#parameter-entityTypesId"><code>entityTypesId</code></a>, <a href="#parameter-entitiesId"><code>entitiesId</code></a></td>
-    <td><a href="#parameter-executionConfig.headers"><code>executionConfig.headers</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-connections_id"><code>connections_id</code></a>, <a href="#parameter-entity_types_id"><code>entity_types_id</code></a>, <a href="#parameter-entities_id"><code>entities_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-execution_config.headers"><code>execution_config.headers</code></a></td>
     <td>Updates an existing entity row matching the entity type and entity id specified in the request. The fields in the entity row that need to be modified are contained in the body of the request. All unspecified fields are left unchanged. The response message contains a `Entity` message object returned as a response by the external system.</td>
 </tr>
 <tr>
     <td><a href="#update_entities_with_conditions"><CopyableCode code="update_entities_with_conditions" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectionsId"><code>connectionsId</code></a>, <a href="#parameter-entityTypesId"><code>entityTypesId</code></a></td>
-    <td><a href="#parameter-conditions"><code>conditions</code></a>, <a href="#parameter-executionConfig.headers"><code>executionConfig.headers</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-connections_id"><code>connections_id</code></a>, <a href="#parameter-entity_types_id"><code>entity_types_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-conditions"><code>conditions</code></a>, <a href="#parameter-execution_config.headers"><code>execution_config.headers</code></a></td>
     <td>Updates entities based on conditions specified in the request and not on entity id.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectionsId"><code>connectionsId</code></a>, <a href="#parameter-entityTypesId"><code>entityTypesId</code></a>, <a href="#parameter-entitiesId"><code>entitiesId</code></a></td>
-    <td><a href="#parameter-executionConfig.headers"><code>executionConfig.headers</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-connections_id"><code>connections_id</code></a>, <a href="#parameter-entity_types_id"><code>entity_types_id</code></a>, <a href="#parameter-entities_id"><code>entities_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-execution_config.headers"><code>execution_config.headers</code></a></td>
     <td>Deletes an existing entity row matching the entity type and entity id specified in the request.</td>
 </tr>
 <tr>
     <td><a href="#delete_entities_with_conditions"><CopyableCode code="delete_entities_with_conditions" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectionsId"><code>connectionsId</code></a>, <a href="#parameter-entityTypesId"><code>entityTypesId</code></a></td>
-    <td><a href="#parameter-conditions"><code>conditions</code></a>, <a href="#parameter-executionConfig.headers"><code>executionConfig.headers</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-connections_id"><code>connections_id</code></a>, <a href="#parameter-entity_types_id"><code>entity_types_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-conditions"><code>conditions</code></a>, <a href="#parameter-execution_config.headers"><code>execution_config.headers</code></a></td>
     <td>Deletes entities based on conditions specified in the request and not on entity id.</td>
 </tr>
 </tbody>
@@ -179,60 +179,60 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-connectionsId">
-    <td><CopyableCode code="connectionsId" /></td>
+<tr id="parameter-connections_id">
+    <td><CopyableCode code="connections_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: connectionsId)</td>
 </tr>
-<tr id="parameter-entitiesId">
-    <td><CopyableCode code="entitiesId" /></td>
+<tr id="parameter-entities_id">
+    <td><CopyableCode code="entities_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: entitiesId)</td>
 </tr>
-<tr id="parameter-entityTypesId">
-    <td><CopyableCode code="entityTypesId" /></td>
+<tr id="parameter-entity_types_id">
+    <td><CopyableCode code="entity_types_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: entityTypesId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-conditions">
     <td><CopyableCode code="conditions" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-executionConfig.headers">
-    <td><CopyableCode code="executionConfig.headers" /></td>
+<tr id="parameter-execution_config.headers">
+    <td><CopyableCode code="execution_config.headers" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: executionConfig.headers)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-sortBy">
-    <td><CopyableCode code="sortBy" /></td>
+<tr id="parameter-sort_by">
+    <td><CopyableCode code="sort_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: sortBy)</td>
 </tr>
-<tr id="parameter-sortOrder">
-    <td><CopyableCode code="sortOrder" /></td>
+<tr id="parameter-sort_order">
+    <td><CopyableCode code="sort_order" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: sortOrder)</td>
 </tr>
 </tbody>
 </table>
@@ -256,12 +256,12 @@ name,
 fields,
 metadata
 FROM google.connectors.entities
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND connectionsId = '{{ connectionsId }}' -- required
-AND entityTypesId = '{{ entityTypesId }}' -- required
-AND entitiesId = '{{ entitiesId }}' -- required
-AND executionConfig.headers = '{{ executionConfig.headers }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND connections_id = '{{ connections_id }}' -- required
+AND entity_types_id = '{{ entity_types_id }}' -- required
+AND entities_id = '{{ entities_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND execution_config.headers = '{{ execution_config.headers }}'
 ;
 ```
 </TabItem>
@@ -275,16 +275,16 @@ name,
 fields,
 metadata
 FROM google.connectors.entities
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND connectionsId = '{{ connectionsId }}' -- required
-AND entityTypesId = '{{ entityTypesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND connections_id = '{{ connections_id }}' -- required
+AND entity_types_id = '{{ entity_types_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND conditions = '{{ conditions }}'
-AND executionConfig.headers = '{{ executionConfig.headers }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND sortBy = '{{ sortBy }}'
-AND sortOrder = '{{ sortOrder }}'
+AND execution_config.headers = '{{ execution_config.headers }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND sort_by = '{{ sort_by }}'
+AND sort_order = '{{ sort_order }}'
 ;
 ```
 </TabItem>
@@ -308,20 +308,20 @@ Creates a new entity row of the specified entity type in the external system. Th
 INSERT INTO google.connectors.entities (
 data__fields,
 data__metadata,
+locations_id,
+connections_id,
+entity_types_id,
 projectsId,
-locationsId,
-connectionsId,
-entityTypesId,
-executionConfig.headers
+execution_config.headers
 )
 SELECT 
 '{{ fields }}',
 '{{ metadata }}',
+'{{ locations_id }}',
+'{{ connections_id }}',
+'{{ entity_types_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ connectionsId }}',
-'{{ entityTypesId }}',
-'{{ executionConfig.headers }}'
+'{{ execution_config.headers }}'
 RETURNING
 name,
 fields,
@@ -334,17 +334,17 @@ metadata
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: entities
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the entities resource.
+    - name: connections_id
+      value: "{{ connections_id }}"
+      description: Required parameter for the entities resource.
+    - name: entity_types_id
+      value: "{{ entity_types_id }}"
+      description: Required parameter for the entities resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the entities resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the entities resource.
-    - name: connectionsId
-      value: "{{ connectionsId }}"
-      description: Required parameter for the entities resource.
-    - name: entityTypesId
-      value: "{{ entityTypesId }}"
       description: Required parameter for the entities resource.
     - name: fields
       value: "{{ fields }}"
@@ -354,8 +354,8 @@ metadata
       value: "{{ metadata }}"
       description: |
         Metadata like service latency, etc.
-    - name: executionConfig.headers
-      value: "{{ executionConfig.headers }}"
+    - name: execution_config.headers
+      value: "{{ execution_config.headers }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -381,12 +381,12 @@ SET
 data__fields = '{{ fields }}',
 data__metadata = '{{ metadata }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND connectionsId = '{{ connectionsId }}' --required
-AND entityTypesId = '{{ entityTypesId }}' --required
-AND entitiesId = '{{ entitiesId }}' --required
-AND executionConfig.headers = '{{ executionConfig.headers}}'
+locations_id = '{{ locations_id }}' --required
+AND connections_id = '{{ connections_id }}' --required
+AND entity_types_id = '{{ entity_types_id }}' --required
+AND entities_id = '{{ entities_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND execution_config.headers = '{{ execution_config.headers}}'
 RETURNING
 name,
 fields,
@@ -403,12 +403,12 @@ SET
 data__fields = '{{ fields }}',
 data__metadata = '{{ metadata }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND connectionsId = '{{ connectionsId }}' --required
-AND entityTypesId = '{{ entityTypesId }}' --required
+locations_id = '{{ locations_id }}' --required
+AND connections_id = '{{ connections_id }}' --required
+AND entity_types_id = '{{ entity_types_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 AND conditions = '{{ conditions}}'
-AND executionConfig.headers = '{{ executionConfig.headers}}'
+AND execution_config.headers = '{{ execution_config.headers}}'
 RETURNING
 metadata,
 response;
@@ -432,12 +432,12 @@ Deletes an existing entity row matching the entity type and entity id specified 
 
 ```sql
 DELETE FROM google.connectors.entities
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND connectionsId = '{{ connectionsId }}' --required
-AND entityTypesId = '{{ entityTypesId }}' --required
-AND entitiesId = '{{ entitiesId }}' --required
-AND executionConfig.headers = '{{ executionConfig.headers }}'
+WHERE locations_id = '{{ locations_id }}' --required
+AND connections_id = '{{ connections_id }}' --required
+AND entity_types_id = '{{ entity_types_id }}' --required
+AND entities_id = '{{ entities_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND execution_config.headers = '{{ execution_config.headers }}'
 ;
 ```
 </TabItem>
@@ -447,12 +447,12 @@ Deletes entities based on conditions specified in the request and not on entity 
 
 ```sql
 DELETE FROM google.connectors.entities
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND connectionsId = '{{ connectionsId }}' --required
-AND entityTypesId = '{{ entityTypesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND connections_id = '{{ connections_id }}' --required
+AND entity_types_id = '{{ entity_types_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 AND conditions = '{{ conditions }}'
-AND executionConfig.headers = '{{ executionConfig.headers }}'
+AND execution_config.headers = '{{ execution_config.headers }}'
 ;
 ```
 </TabItem>

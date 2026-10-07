@@ -77,7 +77,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_diagnostics"><CopyableCode code="get_diagnostics" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-interconnect"><code>interconnect</code></a></td>
+    <td><a href="#parameter-interconnect"><code>interconnect</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td></td>
     <td>Returns the interconnectDiagnostics for the specified<br />Interconnect.<br /><br />In the event of a<br />global outage, do not use this API to make decisions about where to<br />redirect your network traffic.<br /><br />Unlike a VLAN attachment, which is regional, a Cloud Interconnect<br />connection is a global resource. A global outage can prevent this<br />API from functioning properly.</td>
 </tr>
@@ -105,7 +105,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 </tbody>
 </table>
@@ -126,8 +126,8 @@ Returns the interconnectDiagnostics for the specified<br />Interconnect.<br /><b
 SELECT
 result
 FROM google.compute.interconnects_diagnostics
-WHERE project = '{{ project }}' -- required
-AND interconnect = '{{ interconnect }}' -- required
+WHERE interconnect = '{{ interconnect }}' -- required
+AND project = '{{ project }}' -- required
 ;
 ```
 </TabItem>

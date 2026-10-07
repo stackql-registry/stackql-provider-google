@@ -117,7 +117,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-usersId"><code>usersId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a></td>
+    <td><a href="#parameter-users_id"><code>users_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a></td>
     <td></td>
     <td>Gets an environment. Returns NOT_FOUND if the environment does not exist.</td>
 </tr>
@@ -163,10 +163,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-environments_id">
+    <td><CopyableCode code="environments_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: environmentsId)</td>
+</tr>
 <tr id="parameter-usersId">
     <td><CopyableCode code="usersId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-users_id">
+    <td><CopyableCode code="users_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: usersId)</td>
 </tr>
 <tr id="parameter-expireTime">
     <td><CopyableCode code="expireTime" /></td>
@@ -205,8 +215,8 @@ sshUsername,
 state,
 webHost
 FROM google.cloudshell.environments
-WHERE usersId = '{{ usersId }}' -- required
-AND environmentsId = '{{ environmentsId }}' -- required
+WHERE users_id = '{{ users_id }}' -- required
+AND environments_id = '{{ environments_id }}' -- required
 ;
 ```
 </TabItem>
@@ -214,6 +224,8 @@ AND environmentsId = '{{ environmentsId }}' -- required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="authorize"

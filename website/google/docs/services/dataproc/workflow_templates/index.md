@@ -337,98 +337,98 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_workflow_templates_get"><CopyableCode code="projects_locations_workflow_templates_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workflowTemplatesId"><code>workflowTemplatesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workflow_templates_id"><code>workflow_templates_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-version"><code>version</code></a></td>
     <td>Retrieves the latest workflow template.Can retrieve previously instantiated template by specifying optional version parameter.</td>
 </tr>
 <tr>
     <td><a href="#projects_regions_workflow_templates_get"><CopyableCode code="projects_regions_workflow_templates_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-regionsId"><code>regionsId</code></a>, <a href="#parameter-workflowTemplatesId"><code>workflowTemplatesId</code></a></td>
+    <td><a href="#parameter-regions_id"><code>regions_id</code></a>, <a href="#parameter-workflow_templates_id"><code>workflow_templates_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-version"><code>version</code></a></td>
     <td>Retrieves the latest workflow template.Can retrieve previously instantiated template by specifying optional version parameter.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_workflow_templates_list"><CopyableCode code="projects_locations_workflow_templates_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists workflows that match the specified filter in the request.</td>
 </tr>
 <tr>
     <td><a href="#projects_regions_workflow_templates_list"><CopyableCode code="projects_regions_workflow_templates_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-regionsId"><code>regionsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-regions_id"><code>regions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists workflows that match the specified filter in the request.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_workflow_templates_create"><CopyableCode code="projects_locations_workflow_templates_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates new workflow template.</td>
 </tr>
 <tr>
     <td><a href="#projects_regions_workflow_templates_create"><CopyableCode code="projects_regions_workflow_templates_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-regionsId"><code>regionsId</code></a></td>
+    <td><a href="#parameter-regions_id"><code>regions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates new workflow template.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_workflow_templates_update"><CopyableCode code="projects_locations_workflow_templates_update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workflowTemplatesId"><code>workflowTemplatesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workflow_templates_id"><code>workflow_templates_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Updates (replaces) workflow template. The updated template must contain version that matches the current server version.</td>
 </tr>
 <tr>
     <td><a href="#projects_regions_workflow_templates_update"><CopyableCode code="projects_regions_workflow_templates_update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-regionsId"><code>regionsId</code></a>, <a href="#parameter-workflowTemplatesId"><code>workflowTemplatesId</code></a></td>
+    <td><a href="#parameter-regions_id"><code>regions_id</code></a>, <a href="#parameter-workflow_templates_id"><code>workflow_templates_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Updates (replaces) workflow template. The updated template must contain version that matches the current server version.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_workflow_templates_delete"><CopyableCode code="projects_locations_workflow_templates_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workflowTemplatesId"><code>workflowTemplatesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workflow_templates_id"><code>workflow_templates_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-version"><code>version</code></a></td>
     <td>Deletes a workflow template. It does not cancel in-progress workflows.</td>
 </tr>
 <tr>
     <td><a href="#projects_regions_workflow_templates_delete"><CopyableCode code="projects_regions_workflow_templates_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-regionsId"><code>regionsId</code></a>, <a href="#parameter-workflowTemplatesId"><code>workflowTemplatesId</code></a></td>
+    <td><a href="#parameter-regions_id"><code>regions_id</code></a>, <a href="#parameter-workflow_templates_id"><code>workflow_templates_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-version"><code>version</code></a></td>
     <td>Deletes a workflow template. It does not cancel in-progress workflows.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_workflow_templates_instantiate"><CopyableCode code="projects_locations_workflow_templates_instantiate" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workflowTemplatesId"><code>workflowTemplatesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workflowTemplatesId"><code>workflowTemplatesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Instantiates a template and begins execution.The returned Operation can be used to track execution of workflow by polling operations.get. The Operation will complete when entire workflow is finished.The running workflow can be aborted via operations.cancel. This will cause any inflight jobs to be cancelled and workflow-owned clusters to be deleted.The Operation.metadata will be WorkflowMetadata (https://cloud.google.com/dataproc/docs/reference/rpc/google.cloud.dataproc.v1#workflowmetadata). Also see Using WorkflowMetadata (https://cloud.google.com/dataproc/docs/concepts/workflows/debugging#using_workflowmetadata).On successful completion, Operation.response will be Empty.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_workflow_templates_instantiate_inline"><CopyableCode code="projects_locations_workflow_templates_instantiate_inline" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Instantiates a template and begins execution.This method is equivalent to executing the sequence CreateWorkflowTemplate, InstantiateWorkflowTemplate, DeleteWorkflowTemplate.The returned Operation can be used to track execution of workflow by polling operations.get. The Operation will complete when entire workflow is finished.The running workflow can be aborted via operations.cancel. This will cause any inflight jobs to be cancelled and workflow-owned clusters to be deleted.The Operation.metadata will be WorkflowMetadata (https://cloud.google.com/dataproc/docs/reference/rpc/google.cloud.dataproc.v1#workflowmetadata). Also see Using WorkflowMetadata (https://cloud.google.com/dataproc/docs/concepts/workflows/debugging#using_workflowmetadata).On successful completion, Operation.response will be Empty.</td>
 </tr>
 <tr>
     <td><a href="#projects_regions_workflow_templates_instantiate"><CopyableCode code="projects_regions_workflow_templates_instantiate" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-regionsId"><code>regionsId</code></a>, <a href="#parameter-workflowTemplatesId"><code>workflowTemplatesId</code></a></td>
+    <td><a href="#parameter-regionsId"><code>regionsId</code></a>, <a href="#parameter-workflowTemplatesId"><code>workflowTemplatesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Instantiates a template and begins execution.The returned Operation can be used to track execution of workflow by polling operations.get. The Operation will complete when entire workflow is finished.The running workflow can be aborted via operations.cancel. This will cause any inflight jobs to be cancelled and workflow-owned clusters to be deleted.The Operation.metadata will be WorkflowMetadata (https://cloud.google.com/dataproc/docs/reference/rpc/google.cloud.dataproc.v1#workflowmetadata). Also see Using WorkflowMetadata (https://cloud.google.com/dataproc/docs/concepts/workflows/debugging#using_workflowmetadata).On successful completion, Operation.response will be Empty.</td>
 </tr>
 <tr>
     <td><a href="#projects_regions_workflow_templates_instantiate_inline"><CopyableCode code="projects_regions_workflow_templates_instantiate_inline" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-regionsId"><code>regionsId</code></a></td>
+    <td><a href="#parameter-regionsId"><code>regionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Instantiates a template and begins execution.This method is equivalent to executing the sequence CreateWorkflowTemplate, InstantiateWorkflowTemplate, DeleteWorkflowTemplate.The returned Operation can be used to track execution of workflow by polling operations.get. The Operation will complete when entire workflow is finished.The running workflow can be aborted via operations.cancel. This will cause any inflight jobs to be cancelled and workflow-owned clusters to be deleted.The Operation.metadata will be WorkflowMetadata (https://cloud.google.com/dataproc/docs/reference/rpc/google.cloud.dataproc.v1#workflowmetadata). Also see Using WorkflowMetadata (https://cloud.google.com/dataproc/docs/concepts/workflows/debugging#using_workflowmetadata).On successful completion, Operation.response will be Empty.</td>
 </tr>
@@ -453,30 +453,45 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-regionsId">
     <td><CopyableCode code="regionsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-regions_id">
+    <td><CopyableCode code="regions_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: regionsId)</td>
+</tr>
 <tr id="parameter-workflowTemplatesId">
     <td><CopyableCode code="workflowTemplatesId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
-    <td><code>integer (int32)</code></td>
-    <td></td>
-</tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-workflow_templates_id">
+    <td><CopyableCode code="workflow_templates_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: workflowTemplatesId)</td>
+</tr>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
+    <td><code>integer (int32)</code></td>
+    <td> (wire: pageSize)</td>
+</tr>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
+    <td><code>string</code></td>
+    <td> (wire: pageToken)</td>
 </tr>
 <tr id="parameter-requestId">
     <td><CopyableCode code="requestId" /></td>
@@ -520,9 +535,9 @@ placement,
 updateTime,
 version
 FROM google.dataproc.workflow_templates
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND workflowTemplatesId = '{{ workflowTemplatesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND workflow_templates_id = '{{ workflow_templates_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND version = '{{ version }}'
 ;
 ```
@@ -545,9 +560,9 @@ placement,
 updateTime,
 version
 FROM google.dataproc.workflow_templates
-WHERE projectsId = '{{ projectsId }}' -- required
-AND regionsId = '{{ regionsId }}' -- required
-AND workflowTemplatesId = '{{ workflowTemplatesId }}' -- required
+WHERE regions_id = '{{ regions_id }}' -- required
+AND workflow_templates_id = '{{ workflow_templates_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND version = '{{ version }}'
 ;
 ```
@@ -570,10 +585,10 @@ placement,
 updateTime,
 version
 FROM google.dataproc.workflow_templates
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -595,10 +610,10 @@ placement,
 updateTime,
 version
 FROM google.dataproc.workflow_templates
-WHERE projectsId = '{{ projectsId }}' -- required
-AND regionsId = '{{ regionsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE regions_id = '{{ regions_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -629,8 +644,8 @@ data__labels,
 data__parameters,
 data__placement,
 data__version,
-projectsId,
-locationsId
+locations_id,
+projectsId
 )
 SELECT 
 '{{ dagTimeout }}',
@@ -641,8 +656,8 @@ SELECT
 '{{ parameters }}',
 '{{ placement }}',
 {{ version }},
-'{{ projectsId }}',
-'{{ locationsId }}'
+'{{ locations_id }}',
+'{{ projectsId }}'
 RETURNING
 id,
 name,
@@ -672,8 +687,8 @@ data__labels,
 data__parameters,
 data__placement,
 data__version,
-projectsId,
-regionsId
+regions_id,
+projectsId
 )
 SELECT 
 '{{ dagTimeout }}',
@@ -684,8 +699,8 @@ SELECT
 '{{ parameters }}',
 '{{ placement }}',
 {{ version }},
-'{{ projectsId }}',
-'{{ regionsId }}'
+'{{ regions_id }}',
+'{{ projectsId }}'
 RETURNING
 id,
 name,
@@ -706,14 +721,14 @@ version
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: workflow_templates
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the workflow_templates resource.
     - name: projectsId
       value: "{{ projectsId }}"
       description: Required parameter for the workflow_templates resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the workflow_templates resource.
-    - name: regionsId
-      value: "{{ regionsId }}"
+    - name: regions_id
+      value: "{{ regions_id }}"
       description: Required parameter for the workflow_templates resource.
     - name: dagTimeout
       value: "{{ dagTimeout }}"
@@ -1136,9 +1151,9 @@ data__parameters = '{{ parameters }}',
 data__placement = '{{ placement }}',
 data__version = {{ version }}
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND workflowTemplatesId = '{{ workflowTemplatesId }}' --required
+locations_id = '{{ locations_id }}' --required
+AND workflow_templates_id = '{{ workflow_templates_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 RETURNING
 id,
 name,
@@ -1169,9 +1184,9 @@ data__parameters = '{{ parameters }}',
 data__placement = '{{ placement }}',
 data__version = {{ version }}
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND regionsId = '{{ regionsId }}' --required
-AND workflowTemplatesId = '{{ workflowTemplatesId }}' --required
+regions_id = '{{ regions_id }}' --required
+AND workflow_templates_id = '{{ workflow_templates_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 RETURNING
 id,
 name,
@@ -1204,9 +1219,9 @@ Deletes a workflow template. It does not cancel in-progress workflows.
 
 ```sql
 DELETE FROM google.dataproc.workflow_templates
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND workflowTemplatesId = '{{ workflowTemplatesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND workflow_templates_id = '{{ workflow_templates_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 AND version = '{{ version }}'
 ;
 ```
@@ -1217,9 +1232,9 @@ Deletes a workflow template. It does not cancel in-progress workflows.
 
 ```sql
 DELETE FROM google.dataproc.workflow_templates
-WHERE projectsId = '{{ projectsId }}' --required
-AND regionsId = '{{ regionsId }}' --required
-AND workflowTemplatesId = '{{ workflowTemplatesId }}' --required
+WHERE regions_id = '{{ regions_id }}' --required
+AND workflow_templates_id = '{{ workflow_templates_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 AND version = '{{ version }}'
 ;
 ```
@@ -1228,6 +1243,8 @@ AND version = '{{ version }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_locations_workflow_templates_instantiate"
@@ -1244,9 +1261,9 @@ Instantiates a template and begins execution.The returned Operation can be used 
 
 ```sql
 EXEC google.dataproc.workflow_templates.projects_locations_workflow_templates_instantiate 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@workflowTemplatesId='{{ workflowTemplatesId }}' --required 
+@workflowTemplatesId='{{ workflowTemplatesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "parameters": "{{ parameters }}", 
@@ -1262,8 +1279,8 @@ Instantiates a template and begins execution.This method is equivalent to execut
 
 ```sql
 EXEC google.dataproc.workflow_templates.projects_locations_workflow_templates_instantiate_inline 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required, 
 @requestId='{{ requestId }}' 
 @@json=
 '{
@@ -1285,9 +1302,9 @@ Instantiates a template and begins execution.The returned Operation can be used 
 
 ```sql
 EXEC google.dataproc.workflow_templates.projects_regions_workflow_templates_instantiate 
-@projectsId='{{ projectsId }}' --required, 
 @regionsId='{{ regionsId }}' --required, 
-@workflowTemplatesId='{{ workflowTemplatesId }}' --required 
+@workflowTemplatesId='{{ workflowTemplatesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "parameters": "{{ parameters }}", 
@@ -1303,8 +1320,8 @@ Instantiates a template and begins execution.This method is equivalent to execut
 
 ```sql
 EXEC google.dataproc.workflow_templates.projects_regions_workflow_templates_instantiate_inline 
-@projectsId='{{ projectsId }}' --required, 
 @regionsId='{{ regionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required, 
 @requestId='{{ requestId }}' 
 @@json=
 '{

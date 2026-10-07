@@ -137,7 +137,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-domainName"><code>domainName</code></a></td>
+    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-domain_name"><code>domain_name</code></a></td>
     <td></td>
     <td>Retrieves a domain of the customer.</td>
 </tr>
@@ -158,7 +158,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-domainName"><code>domainName</code></a></td>
+    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-domain_name"><code>domain_name</code></a></td>
     <td></td>
     <td>Deletes a domain of the customer.</td>
 </tr>
@@ -183,10 +183,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-domainName">
-    <td><CopyableCode code="domainName" /></td>
+<tr id="parameter-domain_name">
+    <td><CopyableCode code="domain_name" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: domainName)</td>
 </tr>
 </tbody>
 </table>
@@ -215,7 +215,7 @@ kind,
 verified
 FROM googleadmin.directory.domains
 WHERE customer = '{{ customer }}' -- required
-AND domainName = '{{ domainName }}' -- required
+AND domain_name = '{{ domain_name }}' -- required
 ;
 ```
 </TabItem>
@@ -251,23 +251,23 @@ Inserts a domain of the customer.
 
 ```sql
 INSERT INTO googleadmin.directory.domains (
-data__domainAliases,
 data__creationTime,
-data__etag,
+data__domainAliases,
 data__domainName,
+data__etag,
+data__isPrimary,
 data__kind,
 data__verified,
-data__isPrimary,
 customer
 )
 SELECT 
-'{{ domainAliases }}',
 '{{ creationTime }}',
-'{{ etag }}',
+'{{ domainAliases }}',
 '{{ domainName }}',
+'{{ etag }}',
+{{ isPrimary }},
 '{{ kind }}',
 {{ verified }},
-{{ isPrimary }},
 '{{ customer }}'
 RETURNING
 creationTime,
@@ -288,28 +288,32 @@ verified
     - name: customer
       value: "{{ customer }}"
       description: Required parameter for the domains resource.
+    - name: creationTime
+      value: "{{ creationTime }}"
+      description: |
+        Creation time of the domain. Expressed in [Unix time](https://en.wikipedia.org/wiki/Epoch_time) format. (Read-only).
     - name: domainAliases
       description: |
         A list of domain alias objects. (Read-only)
       value:
         - creationTime: "{{ creationTime }}"
           domainAliasName: "{{ domainAliasName }}"
+          etag: "{{ etag }}"
           kind: "{{ kind }}"
           parentDomainName: "{{ parentDomainName }}"
           verified: {{ verified }}
-          etag: "{{ etag }}"
-    - name: creationTime
-      value: "{{ creationTime }}"
-      description: |
-        Creation time of the domain. Expressed in [Unix time](https://en.wikipedia.org/wiki/Epoch_time) format. (Read-only).
-    - name: etag
-      value: "{{ etag }}"
-      description: |
-        ETag of the resource.
     - name: domainName
       value: "{{ domainName }}"
       description: |
         The domain name of the customer.
+    - name: etag
+      value: "{{ etag }}"
+      description: |
+        ETag of the resource.
+    - name: isPrimary
+      value: {{ isPrimary }}
+      description: |
+        Indicates if the domain is a primary domain (Read-only).
     - name: kind
       value: "{{ kind }}"
       description: |
@@ -319,10 +323,6 @@ verified
       value: {{ verified }}
       description: |
         Indicates the verification state of a domain. (Read-only).
-    - name: isPrimary
-      value: {{ isPrimary }}
-      description: |
-        Indicates if the domain is a primary domain (Read-only).
 `}</CodeBlock>
 
 </TabItem>
@@ -344,7 +344,7 @@ Deletes a domain of the customer.
 ```sql
 DELETE FROM googleadmin.directory.domains
 WHERE customer = '{{ customer }}' --required
-AND domainName = '{{ domainName }}' --required
+AND domain_name = '{{ domain_name }}' --required
 ;
 ```
 </TabItem>

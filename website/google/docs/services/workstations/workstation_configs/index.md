@@ -347,36 +347,36 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workstationClustersId"><code>workstationClustersId</code></a>, <a href="#parameter-workstationConfigsId"><code>workstationConfigsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workstation_clusters_id"><code>workstation_clusters_id</code></a>, <a href="#parameter-workstation_configs_id"><code>workstation_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Returns the requested workstation configuration.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workstationClustersId"><code>workstationClustersId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workstation_clusters_id"><code>workstation_clusters_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Returns all workstation configurations in the specified cluster.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workstationClustersId"><code>workstationClustersId</code></a></td>
-    <td><a href="#parameter-validateOnly"><code>validateOnly</code></a>, <a href="#parameter-workstationConfigId"><code>workstationConfigId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workstation_clusters_id"><code>workstation_clusters_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-validate_only"><code>validate_only</code></a>, <a href="#parameter-workstation_config_id"><code>workstation_config_id</code></a></td>
     <td>Creates a new workstation configuration.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workstationClustersId"><code>workstationClustersId</code></a>, <a href="#parameter-workstationConfigsId"><code>workstationConfigsId</code></a></td>
-    <td><a href="#parameter-allowMissing"><code>allowMissing</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workstation_clusters_id"><code>workstation_clusters_id</code></a>, <a href="#parameter-workstation_configs_id"><code>workstation_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-allow_missing"><code>allow_missing</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Updates an existing workstation configuration.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workstationClustersId"><code>workstationClustersId</code></a>, <a href="#parameter-workstationConfigsId"><code>workstationConfigsId</code></a></td>
-    <td><a href="#parameter-etag"><code>etag</code></a>, <a href="#parameter-force"><code>force</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workstation_clusters_id"><code>workstation_clusters_id</code></a>, <a href="#parameter-workstation_configs_id"><code>workstation_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-etag"><code>etag</code></a>, <a href="#parameter-force"><code>force</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Deletes the specified workstation configuration.</td>
 </tr>
 </tbody>
@@ -395,30 +395,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-workstationClustersId">
-    <td><CopyableCode code="workstationClustersId" /></td>
+<tr id="parameter-workstation_clusters_id">
+    <td><CopyableCode code="workstation_clusters_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: workstationClustersId)</td>
 </tr>
-<tr id="parameter-workstationConfigsId">
-    <td><CopyableCode code="workstationConfigsId" /></td>
+<tr id="parameter-workstation_configs_id">
+    <td><CopyableCode code="workstation_configs_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: workstationConfigsId)</td>
 </tr>
-<tr id="parameter-allowMissing">
-    <td><CopyableCode code="allowMissing" /></td>
+<tr id="parameter-allow_missing">
+    <td><CopyableCode code="allow_missing" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: allowMissing)</td>
 </tr>
 <tr id="parameter-etag">
     <td><CopyableCode code="etag" /></td>
@@ -435,30 +435,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>boolean</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
-<tr id="parameter-validateOnly">
-    <td><CopyableCode code="validateOnly" /></td>
+<tr id="parameter-validate_only">
+    <td><CopyableCode code="validate_only" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: validateOnly)</td>
 </tr>
-<tr id="parameter-workstationConfigId">
-    <td><CopyableCode code="workstationConfigId" /></td>
+<tr id="parameter-workstation_config_id">
+    <td><CopyableCode code="workstation_config_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: workstationConfigId)</td>
 </tr>
 </tbody>
 </table>
@@ -505,10 +505,10 @@ runningTimeout,
 uid,
 updateTime
 FROM google.workstations.workstation_configs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND workstationClustersId = '{{ workstationClustersId }}' -- required
-AND workstationConfigsId = '{{ workstationConfigsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND workstation_clusters_id = '{{ workstation_clusters_id }}' -- required
+AND workstation_configs_id = '{{ workstation_configs_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -545,12 +545,12 @@ runningTimeout,
 uid,
 updateTime
 FROM google.workstations.workstation_configs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND workstationClustersId = '{{ workstationClustersId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND workstation_clusters_id = '{{ workstation_clusters_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -591,11 +591,11 @@ data__persistentDirectories,
 data__readinessChecks,
 data__replicaZones,
 data__runningTimeout,
+locations_id,
+workstation_clusters_id,
 projectsId,
-locationsId,
-workstationClustersId,
-validateOnly,
-workstationConfigId
+validate_only,
+workstation_config_id
 )
 SELECT 
 '{{ allowedPorts }}',
@@ -617,11 +617,11 @@ SELECT
 '{{ readinessChecks }}',
 '{{ replicaZones }}',
 '{{ runningTimeout }}',
+'{{ locations_id }}',
+'{{ workstation_clusters_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ workstationClustersId }}',
-'{{ validateOnly }}',
-'{{ workstationConfigId }}'
+'{{ validate_only }}',
+'{{ workstation_config_id }}'
 RETURNING
 name,
 done,
@@ -636,14 +636,14 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: workstation_configs
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the workstation_configs resource.
+    - name: workstation_clusters_id
+      value: "{{ workstation_clusters_id }}"
+      description: Required parameter for the workstation_configs resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the workstation_configs resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the workstation_configs resource.
-    - name: workstationClustersId
-      value: "{{ workstationClustersId }}"
       description: Required parameter for the workstation_configs resource.
     - name: allowedPorts
       description: |
@@ -789,10 +789,10 @@ response
       value: "{{ runningTimeout }}"
       description: |
         Optional. Number of seconds to wait before automatically stopping a workstation. We recommend that workstations be stopped daily so that security updates can be applied upon restart. The idle_timeout and running_timeout fields are independent of each other. Note that the running_timeout field stops workstations after the specified time, regardless of whether or not the workstations are idle. Provide duration terminated by \`s\` for seconds—for example, \`"54000s"\` (15 hours). Defaults to \`"43200s"\` (12 hours). A value of \`"0s"\` indicates that workstations using this configuration should never time out. If encryption_key is set, it must be greater than \`"0s"\` and less than \`"86400s"\` (24 hours). Warning: A value of \`"0s"\` indicates that Cloud Workstations VMs created with this configuration have no maximum running time. This is strongly discouraged because you incur costs and will not pick up security updates.
-    - name: validateOnly
-      value: {{ validateOnly }}
-    - name: workstationConfigId
-      value: "{{ workstationConfigId }}"
+    - name: validate_only
+      value: {{ validate_only }}
+    - name: workstation_config_id
+      value: "{{ workstation_config_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -834,13 +834,13 @@ data__readinessChecks = '{{ readinessChecks }}',
 data__replicaZones = '{{ replicaZones }}',
 data__runningTimeout = '{{ runningTimeout }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND workstationClustersId = '{{ workstationClustersId }}' --required
-AND workstationConfigsId = '{{ workstationConfigsId }}' --required
-AND allowMissing = {{ allowMissing}}
-AND updateMask = '{{ updateMask}}'
-AND validateOnly = {{ validateOnly}}
+locations_id = '{{ locations_id }}' --required
+AND workstation_clusters_id = '{{ workstation_clusters_id }}' --required
+AND workstation_configs_id = '{{ workstation_configs_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND allow_missing = {{ allow_missing}}
+AND update_mask = '{{ update_mask}}'
+AND validate_only = {{ validate_only}}
 RETURNING
 name,
 done,
@@ -866,13 +866,13 @@ Deletes the specified workstation configuration.
 
 ```sql
 DELETE FROM google.workstations.workstation_configs
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND workstationClustersId = '{{ workstationClustersId }}' --required
-AND workstationConfigsId = '{{ workstationConfigsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND workstation_clusters_id = '{{ workstation_clusters_id }}' --required
+AND workstation_configs_id = '{{ workstation_configs_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 AND etag = '{{ etag }}'
 AND force = '{{ force }}'
-AND validateOnly = '{{ validateOnly }}'
+AND validate_only = '{{ validate_only }}'
 ;
 ```
 </TabItem>

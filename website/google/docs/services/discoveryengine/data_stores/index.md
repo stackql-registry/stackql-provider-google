@@ -577,91 +577,91 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_collections_data_stores_get"><CopyableCode code="projects_locations_collections_data_stores_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-data_stores_id"><code>data_stores_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a DataStore.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_data_stores_list"><CopyableCode code="projects_locations_collections_data_stores_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all the DataStores associated with the project.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_stores_get"><CopyableCode code="projects_locations_data_stores_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_stores_id"><code>data_stores_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a DataStore.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_stores_list"><CopyableCode code="projects_locations_data_stores_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all the DataStores associated with the project.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_data_stores_create"><CopyableCode code="projects_locations_collections_data_stores_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a></td>
-    <td><a href="#parameter-cmekConfigName"><code>cmekConfigName</code></a>, <a href="#parameter-createAdvancedSiteSearch"><code>createAdvancedSiteSearch</code></a>, <a href="#parameter-dataStoreId"><code>dataStoreId</code></a>, <a href="#parameter-disableCmek"><code>disableCmek</code></a>, <a href="#parameter-skipDefaultSchemaCreation"><code>skipDefaultSchemaCreation</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-cmek_config_name"><code>cmek_config_name</code></a>, <a href="#parameter-create_advanced_site_search"><code>create_advanced_site_search</code></a>, <a href="#parameter-data_store_id"><code>data_store_id</code></a>, <a href="#parameter-disable_cmek"><code>disable_cmek</code></a>, <a href="#parameter-skip_default_schema_creation"><code>skip_default_schema_creation</code></a></td>
     <td>Creates a DataStore. DataStore is for storing Documents. To serve these documents for Search, or Recommendation use case, an Engine needs to be created separately.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_stores_create"><CopyableCode code="projects_locations_data_stores_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-cmekConfigName"><code>cmekConfigName</code></a>, <a href="#parameter-createAdvancedSiteSearch"><code>createAdvancedSiteSearch</code></a>, <a href="#parameter-dataStoreId"><code>dataStoreId</code></a>, <a href="#parameter-disableCmek"><code>disableCmek</code></a>, <a href="#parameter-skipDefaultSchemaCreation"><code>skipDefaultSchemaCreation</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-cmek_config_name"><code>cmek_config_name</code></a>, <a href="#parameter-create_advanced_site_search"><code>create_advanced_site_search</code></a>, <a href="#parameter-data_store_id"><code>data_store_id</code></a>, <a href="#parameter-disable_cmek"><code>disable_cmek</code></a>, <a href="#parameter-skip_default_schema_creation"><code>skip_default_schema_creation</code></a></td>
     <td>Creates a DataStore. DataStore is for storing Documents. To serve these documents for Search, or Recommendation use case, an Engine needs to be created separately.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_data_stores_patch"><CopyableCode code="projects_locations_collections_data_stores_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-data_stores_id"><code>data_stores_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a DataStore</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_stores_patch"><CopyableCode code="projects_locations_data_stores_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_stores_id"><code>data_stores_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a DataStore</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_data_stores_delete"><CopyableCode code="projects_locations_collections_data_stores_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-data_stores_id"><code>data_stores_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a DataStore.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_stores_delete"><CopyableCode code="projects_locations_data_stores_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_stores_id"><code>data_stores_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a DataStore.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_data_stores_complete_query"><CopyableCode code="projects_locations_collections_data_stores_complete_query" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-includeTailSuggestions"><code>includeTailSuggestions</code></a>, <a href="#parameter-query"><code>query</code></a>, <a href="#parameter-queryModel"><code>queryModel</code></a>, <a href="#parameter-userPseudoId"><code>userPseudoId</code></a></td>
     <td>Completes the specified user input with keyword suggestions.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_data_stores_train_custom_model"><CopyableCode code="projects_locations_collections_data_stores_train_custom_model" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Trains a custom model.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_stores_complete_query"><CopyableCode code="projects_locations_data_stores_complete_query" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-includeTailSuggestions"><code>includeTailSuggestions</code></a>, <a href="#parameter-query"><code>query</code></a>, <a href="#parameter-queryModel"><code>queryModel</code></a>, <a href="#parameter-userPseudoId"><code>userPseudoId</code></a></td>
     <td>Completes the specified user input with keyword suggestions.</td>
 </tr>
@@ -686,40 +686,55 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-collections_id">
+    <td><CopyableCode code="collections_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: collectionsId)</td>
+</tr>
 <tr id="parameter-dataStoresId">
     <td><CopyableCode code="dataStoresId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-data_stores_id">
+    <td><CopyableCode code="data_stores_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: dataStoresId)</td>
 </tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-cmekConfigName">
-    <td><CopyableCode code="cmekConfigName" /></td>
+<tr id="parameter-cmek_config_name">
+    <td><CopyableCode code="cmek_config_name" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: cmekConfigName)</td>
 </tr>
-<tr id="parameter-createAdvancedSiteSearch">
-    <td><CopyableCode code="createAdvancedSiteSearch" /></td>
+<tr id="parameter-create_advanced_site_search">
+    <td><CopyableCode code="create_advanced_site_search" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: createAdvancedSiteSearch)</td>
 </tr>
-<tr id="parameter-dataStoreId">
-    <td><CopyableCode code="dataStoreId" /></td>
+<tr id="parameter-data_store_id">
+    <td><CopyableCode code="data_store_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: dataStoreId)</td>
 </tr>
-<tr id="parameter-disableCmek">
-    <td><CopyableCode code="disableCmek" /></td>
+<tr id="parameter-disable_cmek">
+    <td><CopyableCode code="disable_cmek" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: disableCmek)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
@@ -731,15 +746,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>boolean</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 <tr id="parameter-query">
     <td><CopyableCode code="query" /></td>
@@ -751,15 +766,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-skipDefaultSchemaCreation">
-    <td><CopyableCode code="skipDefaultSchemaCreation" /></td>
+<tr id="parameter-skip_default_schema_creation">
+    <td><CopyableCode code="skip_default_schema_creation" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: skipDefaultSchemaCreation)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 <tr id="parameter-userPseudoId">
     <td><CopyableCode code="userPseudoId" /></td>
@@ -810,10 +825,10 @@ solutionTypes,
 startingSchema,
 workspaceConfig
 FROM google.discoveryengine.data_stores
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND collectionsId = '{{ collectionsId }}' -- required
-AND dataStoresId = '{{ dataStoresId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND collections_id = '{{ collections_id }}' -- required
+AND data_stores_id = '{{ data_stores_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -847,12 +862,12 @@ solutionTypes,
 startingSchema,
 workspaceConfig
 FROM google.discoveryengine.data_stores
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND collectionsId = '{{ collectionsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND collections_id = '{{ collections_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -886,9 +901,9 @@ solutionTypes,
 startingSchema,
 workspaceConfig
 FROM google.discoveryengine.data_stores
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND dataStoresId = '{{ dataStoresId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND data_stores_id = '{{ data_stores_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -922,11 +937,11 @@ solutionTypes,
 startingSchema,
 workspaceConfig
 FROM google.discoveryengine.data_stores
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -967,14 +982,14 @@ data__servingConfigDataStore,
 data__solutionTypes,
 data__startingSchema,
 data__workspaceConfig,
+locations_id,
+collections_id,
 projectsId,
-locationsId,
-collectionsId,
-cmekConfigName,
-createAdvancedSiteSearch,
-dataStoreId,
-disableCmek,
-skipDefaultSchemaCreation
+cmek_config_name,
+create_advanced_site_search,
+data_store_id,
+disable_cmek,
+skip_default_schema_creation
 )
 SELECT 
 {{ aclEnabled }},
@@ -995,14 +1010,14 @@ SELECT
 '{{ solutionTypes }}',
 '{{ startingSchema }}',
 '{{ workspaceConfig }}',
+'{{ locations_id }}',
+'{{ collections_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ collectionsId }}',
-'{{ cmekConfigName }}',
-'{{ createAdvancedSiteSearch }}',
-'{{ dataStoreId }}',
-'{{ disableCmek }}',
-'{{ skipDefaultSchemaCreation }}'
+'{{ cmek_config_name }}',
+'{{ create_advanced_site_search }}',
+'{{ data_store_id }}',
+'{{ disable_cmek }}',
+'{{ skip_default_schema_creation }}'
 RETURNING
 name,
 done,
@@ -1036,13 +1051,13 @@ data__servingConfigDataStore,
 data__solutionTypes,
 data__startingSchema,
 data__workspaceConfig,
+locations_id,
 projectsId,
-locationsId,
-cmekConfigName,
-createAdvancedSiteSearch,
-dataStoreId,
-disableCmek,
-skipDefaultSchemaCreation
+cmek_config_name,
+create_advanced_site_search,
+data_store_id,
+disable_cmek,
+skip_default_schema_creation
 )
 SELECT 
 {{ aclEnabled }},
@@ -1063,13 +1078,13 @@ SELECT
 '{{ solutionTypes }}',
 '{{ startingSchema }}',
 '{{ workspaceConfig }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ cmekConfigName }}',
-'{{ createAdvancedSiteSearch }}',
-'{{ dataStoreId }}',
-'{{ disableCmek }}',
-'{{ skipDefaultSchemaCreation }}'
+'{{ cmek_config_name }}',
+'{{ create_advanced_site_search }}',
+'{{ data_store_id }}',
+'{{ disable_cmek }}',
+'{{ skip_default_schema_creation }}'
 RETURNING
 name,
 done,
@@ -1084,14 +1099,14 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: data_stores
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the data_stores resource.
+    - name: collections_id
+      value: "{{ collections_id }}"
+      description: Required parameter for the data_stores resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the data_stores resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the data_stores resource.
-    - name: collectionsId
-      value: "{{ collectionsId }}"
       description: Required parameter for the data_stores resource.
     - name: aclEnabled
       value: {{ aclEnabled }}
@@ -1226,16 +1241,16 @@ response
         superAdminEmailAddress: "{{ superAdminEmailAddress }}"
         superAdminServiceAccount: "{{ superAdminServiceAccount }}"
         type: "{{ type }}"
-    - name: cmekConfigName
-      value: "{{ cmekConfigName }}"
-    - name: createAdvancedSiteSearch
-      value: {{ createAdvancedSiteSearch }}
-    - name: dataStoreId
-      value: "{{ dataStoreId }}"
-    - name: disableCmek
-      value: {{ disableCmek }}
-    - name: skipDefaultSchemaCreation
-      value: {{ skipDefaultSchemaCreation }}
+    - name: cmek_config_name
+      value: "{{ cmek_config_name }}"
+    - name: create_advanced_site_search
+      value: {{ create_advanced_site_search }}
+    - name: data_store_id
+      value: "{{ data_store_id }}"
+    - name: disable_cmek
+      value: {{ disable_cmek }}
+    - name: skip_default_schema_creation
+      value: {{ skip_default_schema_creation }}
 `}</CodeBlock>
 
 </TabItem>
@@ -1277,11 +1292,11 @@ data__solutionTypes = '{{ solutionTypes }}',
 data__startingSchema = '{{ startingSchema }}',
 data__workspaceConfig = '{{ workspaceConfig }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND collectionsId = '{{ collectionsId }}' --required
-AND dataStoresId = '{{ dataStoresId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND collections_id = '{{ collections_id }}' --required
+AND data_stores_id = '{{ data_stores_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 aclEnabled,
@@ -1334,10 +1349,10 @@ data__solutionTypes = '{{ solutionTypes }}',
 data__startingSchema = '{{ startingSchema }}',
 data__workspaceConfig = '{{ workspaceConfig }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND dataStoresId = '{{ dataStoresId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND data_stores_id = '{{ data_stores_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 aclEnabled,
@@ -1382,10 +1397,10 @@ Deletes a DataStore.
 
 ```sql
 DELETE FROM google.discoveryengine.data_stores
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND collectionsId = '{{ collectionsId }}' --required
-AND dataStoresId = '{{ dataStoresId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND collections_id = '{{ collections_id }}' --required
+AND data_stores_id = '{{ data_stores_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -1395,9 +1410,9 @@ Deletes a DataStore.
 
 ```sql
 DELETE FROM google.discoveryengine.data_stores
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND dataStoresId = '{{ dataStoresId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND data_stores_id = '{{ data_stores_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -1405,6 +1420,8 @@ AND dataStoresId = '{{ dataStoresId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_locations_collections_data_stores_complete_query"
@@ -1420,10 +1437,10 @@ Completes the specified user input with keyword suggestions.
 
 ```sql
 EXEC google.discoveryengine.data_stores.projects_locations_collections_data_stores_complete_query 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @collectionsId='{{ collectionsId }}' --required, 
 @dataStoresId='{{ dataStoresId }}' --required, 
+@projectsId='{{ projectsId }}' --required, 
 @includeTailSuggestions={{ includeTailSuggestions }}, 
 @query='{{ query }}', 
 @queryModel='{{ queryModel }}', 
@@ -1437,10 +1454,10 @@ Trains a custom model.
 
 ```sql
 EXEC google.discoveryengine.data_stores.projects_locations_collections_data_stores_train_custom_model 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @collectionsId='{{ collectionsId }}' --required, 
-@dataStoresId='{{ dataStoresId }}' --required 
+@dataStoresId='{{ dataStoresId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "errorConfig": "{{ errorConfig }}", 
@@ -1457,9 +1474,9 @@ Completes the specified user input with keyword suggestions.
 
 ```sql
 EXEC google.discoveryengine.data_stores.projects_locations_data_stores_complete_query 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @dataStoresId='{{ dataStoresId }}' --required, 
+@projectsId='{{ projectsId }}' --required, 
 @includeTailSuggestions={{ includeTailSuggestions }}, 
 @query='{{ query }}', 
 @queryModel='{{ queryModel }}', 

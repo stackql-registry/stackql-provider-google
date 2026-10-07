@@ -82,7 +82,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_contents"><CopyableCode code="get_contents" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-apisId"><code>apisId</code></a>, <a href="#parameter-versionsId"><code>versionsId</code></a>, <a href="#parameter-specsId"><code>specsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-apis_id"><code>apis_id</code></a>, <a href="#parameter-versions_id"><code>versions_id</code></a>, <a href="#parameter-specs_id"><code>specs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Get spec contents.</td>
 </tr>
@@ -102,30 +102,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-apisId">
-    <td><CopyableCode code="apisId" /></td>
+<tr id="parameter-apis_id">
+    <td><CopyableCode code="apis_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: apisId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-specsId">
-    <td><CopyableCode code="specsId" /></td>
+<tr id="parameter-specs_id">
+    <td><CopyableCode code="specs_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: specsId)</td>
 </tr>
-<tr id="parameter-versionsId">
-    <td><CopyableCode code="versionsId" /></td>
+<tr id="parameter-versions_id">
+    <td><CopyableCode code="versions_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: versionsId)</td>
 </tr>
 </tbody>
 </table>
@@ -147,11 +147,11 @@ SELECT
 contents,
 mimeType
 FROM google.apihub.specs_contents
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND apisId = '{{ apisId }}' -- required
-AND versionsId = '{{ versionsId }}' -- required
-AND specsId = '{{ specsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND apis_id = '{{ apis_id }}' -- required
+AND versions_id = '{{ versions_id }}' -- required
+AND specs_id = '{{ specs_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>

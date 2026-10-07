@@ -18,7 +18,7 @@ aiplatform service documentation.
 
 :::info[Service Summary]
 
-total resources: __100__  
+total resources: __101__  
 
 :::
 
@@ -26,6 +26,7 @@ total resources: __100__
 <div class="row">
 <div class="providerDocColumn">
 <a href="/services/aiplatform/agents/">agents</a><br />
+<a href="/services/aiplatform/agents_iam_policies/">agents_iam_policies</a><br />
 <a href="/services/aiplatform/aiplatform/">aiplatform</a><br />
 <a href="/services/aiplatform/annotation_specs/">annotation_specs</a><br />
 <a href="/services/aiplatform/annotations/">annotations</a><br />

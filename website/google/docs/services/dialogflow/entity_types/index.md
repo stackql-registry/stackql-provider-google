@@ -287,119 +287,119 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_agents_environments_sessions_entity_types_get"><CopyableCode code="projects_locations_agents_environments_sessions_entity_types_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-sessionsId"><code>sessionsId</code></a>, <a href="#parameter-entityTypesId"><code>entityTypesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-agents_id"><code>agents_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-sessions_id"><code>sessions_id</code></a>, <a href="#parameter-entity_types_id"><code>entity_types_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_locations_agents_environments_sessions_entity_types_list"><CopyableCode code="projects_locations_agents_environments_sessions_entity_types_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-sessionsId"><code>sessionsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-agents_id"><code>agents_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-sessions_id"><code>sessions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_locations_agents_sessions_entity_types_get"><CopyableCode code="projects_locations_agents_sessions_entity_types_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-sessionsId"><code>sessionsId</code></a>, <a href="#parameter-entityTypesId"><code>entityTypesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-agents_id"><code>agents_id</code></a>, <a href="#parameter-sessions_id"><code>sessions_id</code></a>, <a href="#parameter-entity_types_id"><code>entity_types_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_locations_agents_entity_types_get"><CopyableCode code="projects_locations_agents_entity_types_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-entityTypesId"><code>entityTypesId</code></a></td>
-    <td><a href="#parameter-languageCode"><code>languageCode</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-agents_id"><code>agents_id</code></a>, <a href="#parameter-entity_types_id"><code>entity_types_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-language_code"><code>language_code</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_locations_agents_sessions_entity_types_list"><CopyableCode code="projects_locations_agents_sessions_entity_types_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-sessionsId"><code>sessionsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-agents_id"><code>agents_id</code></a>, <a href="#parameter-sessions_id"><code>sessions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_locations_agents_entity_types_list"><CopyableCode code="projects_locations_agents_entity_types_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a></td>
-    <td><a href="#parameter-languageCode"><code>languageCode</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-agents_id"><code>agents_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-language_code"><code>language_code</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_locations_agents_environments_sessions_entity_types_create"><CopyableCode code="projects_locations_agents_environments_sessions_entity_types_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-sessionsId"><code>sessionsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-agents_id"><code>agents_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-sessions_id"><code>sessions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_locations_agents_sessions_entity_types_create"><CopyableCode code="projects_locations_agents_sessions_entity_types_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-sessionsId"><code>sessionsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-agents_id"><code>agents_id</code></a>, <a href="#parameter-sessions_id"><code>sessions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_locations_agents_entity_types_create"><CopyableCode code="projects_locations_agents_entity_types_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a></td>
-    <td><a href="#parameter-languageCode"><code>languageCode</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-agents_id"><code>agents_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-language_code"><code>language_code</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_locations_agents_environments_sessions_entity_types_patch"><CopyableCode code="projects_locations_agents_environments_sessions_entity_types_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-sessionsId"><code>sessionsId</code></a>, <a href="#parameter-entityTypesId"><code>entityTypesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-agents_id"><code>agents_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-sessions_id"><code>sessions_id</code></a>, <a href="#parameter-entity_types_id"><code>entity_types_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_locations_agents_sessions_entity_types_patch"><CopyableCode code="projects_locations_agents_sessions_entity_types_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-sessionsId"><code>sessionsId</code></a>, <a href="#parameter-entityTypesId"><code>entityTypesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-agents_id"><code>agents_id</code></a>, <a href="#parameter-sessions_id"><code>sessions_id</code></a>, <a href="#parameter-entity_types_id"><code>entity_types_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_locations_agents_entity_types_patch"><CopyableCode code="projects_locations_agents_entity_types_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-entityTypesId"><code>entityTypesId</code></a></td>
-    <td><a href="#parameter-languageCode"><code>languageCode</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-agents_id"><code>agents_id</code></a>, <a href="#parameter-entity_types_id"><code>entity_types_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-language_code"><code>language_code</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_locations_agents_environments_sessions_entity_types_delete"><CopyableCode code="projects_locations_agents_environments_sessions_entity_types_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-sessionsId"><code>sessionsId</code></a>, <a href="#parameter-entityTypesId"><code>entityTypesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-agents_id"><code>agents_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-sessions_id"><code>sessions_id</code></a>, <a href="#parameter-entity_types_id"><code>entity_types_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_locations_agents_sessions_entity_types_delete"><CopyableCode code="projects_locations_agents_sessions_entity_types_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-sessionsId"><code>sessionsId</code></a>, <a href="#parameter-entityTypesId"><code>entityTypesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-agents_id"><code>agents_id</code></a>, <a href="#parameter-sessions_id"><code>sessions_id</code></a>, <a href="#parameter-entity_types_id"><code>entity_types_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_locations_agents_entity_types_delete"><CopyableCode code="projects_locations_agents_entity_types_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-entityTypesId"><code>entityTypesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-agents_id"><code>agents_id</code></a>, <a href="#parameter-entity_types_id"><code>entity_types_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-force"><code>force</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_locations_agents_entity_types_export"><CopyableCode code="projects_locations_agents_entity_types_export" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_locations_agents_entity_types_import"><CopyableCode code="projects_locations_agents_entity_types_import" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td></td>
 </tr>
@@ -424,55 +424,65 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-entityTypesId">
-    <td><CopyableCode code="entityTypesId" /></td>
+<tr id="parameter-agents_id">
+    <td><CopyableCode code="agents_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: agentsId)</td>
 </tr>
-<tr id="parameter-environmentsId">
-    <td><CopyableCode code="environmentsId" /></td>
+<tr id="parameter-entity_types_id">
+    <td><CopyableCode code="entity_types_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: entityTypesId)</td>
+</tr>
+<tr id="parameter-environments_id">
+    <td><CopyableCode code="environments_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: environmentsId)</td>
 </tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-sessionsId">
-    <td><CopyableCode code="sessionsId" /></td>
+<tr id="parameter-sessions_id">
+    <td><CopyableCode code="sessions_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: sessionsId)</td>
 </tr>
 <tr id="parameter-force">
     <td><CopyableCode code="force" /></td>
     <td><code>boolean</code></td>
     <td></td>
 </tr>
-<tr id="parameter-languageCode">
-    <td><CopyableCode code="languageCode" /></td>
+<tr id="parameter-language_code">
+    <td><CopyableCode code="language_code" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: languageCode)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -500,12 +510,12 @@ name,
 entities,
 entityOverrideMode
 FROM google.dialogflow.entity_types
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND agentsId = '{{ agentsId }}' -- required
-AND environmentsId = '{{ environmentsId }}' -- required
-AND sessionsId = '{{ sessionsId }}' -- required
-AND entityTypesId = '{{ entityTypesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND agents_id = '{{ agents_id }}' -- required
+AND environments_id = '{{ environments_id }}' -- required
+AND sessions_id = '{{ sessions_id }}' -- required
+AND entity_types_id = '{{ entity_types_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -519,13 +529,13 @@ name,
 entities,
 entityOverrideMode
 FROM google.dialogflow.entity_types
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND agentsId = '{{ agentsId }}' -- required
-AND environmentsId = '{{ environmentsId }}' -- required
-AND sessionsId = '{{ sessionsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND agents_id = '{{ agents_id }}' -- required
+AND environments_id = '{{ environments_id }}' -- required
+AND sessions_id = '{{ sessions_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -539,11 +549,11 @@ name,
 entities,
 entityOverrideMode
 FROM google.dialogflow.entity_types
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND agentsId = '{{ agentsId }}' -- required
-AND sessionsId = '{{ sessionsId }}' -- required
-AND entityTypesId = '{{ entityTypesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND agents_id = '{{ agents_id }}' -- required
+AND sessions_id = '{{ sessions_id }}' -- required
+AND entity_types_id = '{{ entity_types_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -562,11 +572,11 @@ excludedPhrases,
 kind,
 redact
 FROM google.dialogflow.entity_types
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND agentsId = '{{ agentsId }}' -- required
-AND entityTypesId = '{{ entityTypesId }}' -- required
-AND languageCode = '{{ languageCode }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND agents_id = '{{ agents_id }}' -- required
+AND entity_types_id = '{{ entity_types_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND language_code = '{{ language_code }}'
 ;
 ```
 </TabItem>
@@ -580,12 +590,12 @@ name,
 entities,
 entityOverrideMode
 FROM google.dialogflow.entity_types
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND agentsId = '{{ agentsId }}' -- required
-AND sessionsId = '{{ sessionsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND agents_id = '{{ agents_id }}' -- required
+AND sessions_id = '{{ sessions_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -604,12 +614,12 @@ excludedPhrases,
 kind,
 redact
 FROM google.dialogflow.entity_types
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND agentsId = '{{ agentsId }}' -- required
-AND languageCode = '{{ languageCode }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND agents_id = '{{ agents_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND language_code = '{{ language_code }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -636,21 +646,21 @@ INSERT INTO google.dialogflow.entity_types (
 data__entities,
 data__entityOverrideMode,
 data__name,
-projectsId,
-locationsId,
-agentsId,
-environmentsId,
-sessionsId
+locations_id,
+agents_id,
+environments_id,
+sessions_id,
+projectsId
 )
 SELECT 
 '{{ entities }}',
 '{{ entityOverrideMode }}',
 '{{ name }}',
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ agentsId }}',
-'{{ environmentsId }}',
-'{{ sessionsId }}'
+'{{ locations_id }}',
+'{{ agents_id }}',
+'{{ environments_id }}',
+'{{ sessions_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 entities,
@@ -667,19 +677,19 @@ INSERT INTO google.dialogflow.entity_types (
 data__entities,
 data__entityOverrideMode,
 data__name,
-projectsId,
-locationsId,
-agentsId,
-sessionsId
+locations_id,
+agents_id,
+sessions_id,
+projectsId
 )
 SELECT 
 '{{ entities }}',
 '{{ entityOverrideMode }}',
 '{{ name }}',
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ agentsId }}',
-'{{ sessionsId }}'
+'{{ locations_id }}',
+'{{ agents_id }}',
+'{{ sessions_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 entities,
@@ -701,10 +711,10 @@ data__excludedPhrases,
 data__kind,
 data__name,
 data__redact,
+locations_id,
+agents_id,
 projectsId,
-locationsId,
-agentsId,
-languageCode
+language_code
 )
 SELECT 
 '{{ autoExpansionMode }}',
@@ -715,10 +725,10 @@ SELECT
 '{{ kind }}',
 '{{ name }}',
 {{ redact }},
+'{{ locations_id }}',
+'{{ agents_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ agentsId }}',
-'{{ languageCode }}'
+'{{ language_code }}'
 RETURNING
 name,
 autoExpansionMode,
@@ -736,20 +746,20 @@ redact
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: entity_types
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the entity_types resource.
+    - name: agents_id
+      value: "{{ agents_id }}"
+      description: Required parameter for the entity_types resource.
+    - name: environments_id
+      value: "{{ environments_id }}"
+      description: Required parameter for the entity_types resource.
+    - name: sessions_id
+      value: "{{ sessions_id }}"
+      description: Required parameter for the entity_types resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the entity_types resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the entity_types resource.
-    - name: agentsId
-      value: "{{ agentsId }}"
-      description: Required parameter for the entity_types resource.
-    - name: environmentsId
-      value: "{{ environmentsId }}"
-      description: Required parameter for the entity_types resource.
-    - name: sessionsId
-      value: "{{ sessionsId }}"
       description: Required parameter for the entity_types resource.
     - name: entities
       value:
@@ -775,8 +785,8 @@ redact
       valid_values: ['KIND_UNSPECIFIED', 'KIND_MAP', 'KIND_LIST', 'KIND_REGEXP']
     - name: redact
       value: {{ redact }}
-    - name: languageCode
-      value: "{{ languageCode }}"
+    - name: language_code
+      value: "{{ language_code }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -804,13 +814,13 @@ data__entities = '{{ entities }}',
 data__entityOverrideMode = '{{ entityOverrideMode }}',
 data__name = '{{ name }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND agentsId = '{{ agentsId }}' --required
-AND environmentsId = '{{ environmentsId }}' --required
-AND sessionsId = '{{ sessionsId }}' --required
-AND entityTypesId = '{{ entityTypesId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND agents_id = '{{ agents_id }}' --required
+AND environments_id = '{{ environments_id }}' --required
+AND sessions_id = '{{ sessions_id }}' --required
+AND entity_types_id = '{{ entity_types_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 entities,
@@ -828,12 +838,12 @@ data__entities = '{{ entities }}',
 data__entityOverrideMode = '{{ entityOverrideMode }}',
 data__name = '{{ name }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND agentsId = '{{ agentsId }}' --required
-AND sessionsId = '{{ sessionsId }}' --required
-AND entityTypesId = '{{ entityTypesId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND agents_id = '{{ agents_id }}' --required
+AND sessions_id = '{{ sessions_id }}' --required
+AND entity_types_id = '{{ entity_types_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 entities,
@@ -856,12 +866,12 @@ data__kind = '{{ kind }}',
 data__name = '{{ name }}',
 data__redact = {{ redact }}
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND agentsId = '{{ agentsId }}' --required
-AND entityTypesId = '{{ entityTypesId }}' --required
-AND languageCode = '{{ languageCode}}'
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND agents_id = '{{ agents_id }}' --required
+AND entity_types_id = '{{ entity_types_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND language_code = '{{ language_code}}'
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 autoExpansionMode,
@@ -892,12 +902,12 @@ No description available.
 
 ```sql
 DELETE FROM google.dialogflow.entity_types
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND agentsId = '{{ agentsId }}' --required
-AND environmentsId = '{{ environmentsId }}' --required
-AND sessionsId = '{{ sessionsId }}' --required
-AND entityTypesId = '{{ entityTypesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND agents_id = '{{ agents_id }}' --required
+AND environments_id = '{{ environments_id }}' --required
+AND sessions_id = '{{ sessions_id }}' --required
+AND entity_types_id = '{{ entity_types_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -907,11 +917,11 @@ No description available.
 
 ```sql
 DELETE FROM google.dialogflow.entity_types
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND agentsId = '{{ agentsId }}' --required
-AND sessionsId = '{{ sessionsId }}' --required
-AND entityTypesId = '{{ entityTypesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND agents_id = '{{ agents_id }}' --required
+AND sessions_id = '{{ sessions_id }}' --required
+AND entity_types_id = '{{ entity_types_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -921,10 +931,10 @@ No description available.
 
 ```sql
 DELETE FROM google.dialogflow.entity_types
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND agentsId = '{{ agentsId }}' --required
-AND entityTypesId = '{{ entityTypesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND agents_id = '{{ agents_id }}' --required
+AND entity_types_id = '{{ entity_types_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 AND force = '{{ force }}'
 ;
 ```
@@ -933,6 +943,8 @@ AND force = '{{ force }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_locations_agents_entity_types_export"
@@ -947,9 +959,9 @@ Successful response
 
 ```sql
 EXEC google.dialogflow.entity_types.projects_locations_agents_entity_types_export 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@agentsId='{{ agentsId }}' --required 
+@agentsId='{{ agentsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "dataFormat": "{{ dataFormat }}", 
@@ -967,9 +979,9 @@ Successful response
 
 ```sql
 EXEC google.dialogflow.entity_types.projects_locations_agents_entity_types_import 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@agentsId='{{ agentsId }}' --required 
+@agentsId='{{ agentsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "entityTypesContent": "{{ entityTypesContent }}", 

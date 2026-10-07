@@ -56,6 +56,11 @@ The following fields are returned by `SELECT` queries:
     <td>Identifier. Represents the resource name of the Memory. Format: `projects/&#123;project&#125;/locations/&#123;location&#125;/reasoningEngines/&#123;reasoning_engine&#125;/memories/&#123;memory&#125;`</td>
 </tr>
 <tr>
+    <td><CopyableCode code="context" /></td>
+    <td><code>string</code></td>
+    <td>Optional. Represents the context of the memory.</td>
+</tr>
+<tr>
     <td><CopyableCode code="createTime" /></td>
     <td><code>string (google-datetime)</code></td>
     <td>Output only. Represents the timestamp when this Memory was created.</td>
@@ -143,6 +148,11 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="name" /></td>
     <td><code>string</code></td>
     <td>Identifier. Represents the resource name of the Memory. Format: `projects/&#123;project&#125;/locations/&#123;location&#125;/reasoningEngines/&#123;reasoning_engine&#125;/memories/&#123;memory&#125;`</td>
+</tr>
+<tr>
+    <td><CopyableCode code="context" /></td>
+    <td><code>string</code></td>
+    <td>Optional. Represents the context of the memory.</td>
 </tr>
 <tr>
     <td><CopyableCode code="createTime" /></td>
@@ -237,70 +247,70 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-memoryBanksId"><code>memoryBanksId</code></a>, <a href="#parameter-memoriesId"><code>memoriesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-reasoning_engines_id"><code>reasoning_engines_id</code></a>, <a href="#parameter-memories_id"><code>memories_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Get a Memory.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-memoryBanksId"><code>memoryBanksId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-reasoning_engines_id"><code>reasoning_engines_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>List Memories.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-memoryBanksId"><code>memoryBanksId</code></a></td>
-    <td><a href="#parameter-memoryId"><code>memoryId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-reasoning_engines_id"><code>reasoning_engines_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-memory_id"><code>memory_id</code></a></td>
     <td>Create a Memory.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-memoryBanksId"><code>memoryBanksId</code></a>, <a href="#parameter-memoriesId"><code>memoriesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-reasoning_engines_id"><code>reasoning_engines_id</code></a>, <a href="#parameter-memories_id"><code>memories_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Update a Memory.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-memoryBanksId"><code>memoryBanksId</code></a>, <a href="#parameter-memoriesId"><code>memoriesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-reasoning_engines_id"><code>reasoning_engines_id</code></a>, <a href="#parameter-memories_id"><code>memories_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Delete a Memory.</td>
 </tr>
 <tr>
     <td><a href="#generate"><CopyableCode code="generate" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-memoryBanksId"><code>memoryBanksId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-reasoningEnginesId"><code>reasoningEnginesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Generate memories.</td>
 </tr>
 <tr>
     <td><a href="#ingest_events"><CopyableCode code="ingest_events" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-reasoningEnginesId"><code>reasoningEnginesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-reasoningEnginesId"><code>reasoningEnginesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Ingests events for a Memory Bank.</td>
 </tr>
 <tr>
     <td><a href="#purge"><CopyableCode code="purge" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-memoryBanksId"><code>memoryBanksId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-reasoningEnginesId"><code>reasoningEnginesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Purge memories.</td>
 </tr>
 <tr>
     <td><a href="#retrieve"><CopyableCode code="retrieve" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-memoryBanksId"><code>memoryBanksId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-reasoningEnginesId"><code>reasoningEnginesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Retrieve memories.</td>
 </tr>
 <tr>
     <td><a href="#rollback"><CopyableCode code="rollback" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-memoryBanksId"><code>memoryBanksId</code></a>, <a href="#parameter-memoriesId"><code>memoriesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-reasoningEnginesId"><code>reasoningEnginesId</code></a>, <a href="#parameter-memoriesId"><code>memoriesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Rollback Memory to a specific revision.</td>
 </tr>
@@ -325,55 +335,65 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-memoriesId">
     <td><CopyableCode code="memoriesId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-memoryBanksId">
-    <td><CopyableCode code="memoryBanksId" /></td>
+<tr id="parameter-memories_id">
+    <td><CopyableCode code="memories_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: memoriesId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-reasoningEnginesId">
     <td><CopyableCode code="reasoningEnginesId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-reasoning_engines_id">
+    <td><CopyableCode code="reasoning_engines_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: reasoningEnginesId)</td>
+</tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-memoryId">
-    <td><CopyableCode code="memoryId" /></td>
+<tr id="parameter-memory_id">
+    <td><CopyableCode code="memory_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: memoryId)</td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -394,6 +414,7 @@ Get a Memory.
 ```sql
 SELECT
 name,
+context,
 createTime,
 description,
 disableMemoryRevisions,
@@ -409,10 +430,10 @@ topics,
 ttl,
 updateTime
 FROM google.aiplatform.memories
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND memoryBanksId = '{{ memoryBanksId }}' -- required
-AND memoriesId = '{{ memoriesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND reasoning_engines_id = '{{ reasoning_engines_id }}' -- required
+AND memories_id = '{{ memories_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -423,6 +444,7 @@ List Memories.
 ```sql
 SELECT
 name,
+context,
 createTime,
 description,
 disableMemoryRevisions,
@@ -438,13 +460,13 @@ topics,
 ttl,
 updateTime
 FROM google.aiplatform.memories
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND memoryBanksId = '{{ memoryBanksId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND reasoning_engines_id = '{{ reasoning_engines_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -466,6 +488,7 @@ Create a Memory.
 
 ```sql
 INSERT INTO google.aiplatform.memories (
+data__context,
 data__description,
 data__disableMemoryRevisions,
 data__displayName,
@@ -479,12 +502,13 @@ data__revisionTtl,
 data__scope,
 data__topics,
 data__ttl,
+locations_id,
+reasoning_engines_id,
 projectsId,
-locationsId,
-memoryBanksId,
-memoryId
+memory_id
 )
 SELECT 
+'{{ context }}',
 '{{ description }}',
 {{ disableMemoryRevisions }},
 '{{ displayName }}',
@@ -498,10 +522,10 @@ SELECT
 '{{ scope }}',
 '{{ topics }}',
 '{{ ttl }}',
+'{{ locations_id }}',
+'{{ reasoning_engines_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ memoryBanksId }}',
-'{{ memoryId }}'
+'{{ memory_id }}'
 RETURNING
 name,
 done,
@@ -516,15 +540,19 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: memories
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the memories resource.
+    - name: reasoning_engines_id
+      value: "{{ reasoning_engines_id }}"
+      description: Required parameter for the memories resource.
     - name: projectsId
       value: "{{ projectsId }}"
       description: Required parameter for the memories resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the memories resource.
-    - name: memoryBanksId
-      value: "{{ memoryBanksId }}"
-      description: Required parameter for the memories resource.
+    - name: context
+      value: "{{ context }}"
+      description: |
+        Optional. Represents the context of the memory.
     - name: description
       value: "{{ description }}"
       description: |
@@ -579,8 +607,8 @@ response
       value: "{{ ttl }}"
       description: |
         Optional. Input only. Represents the TTL for this resource. The expiration time is computed: now + TTL.
-    - name: memoryId
-      value: "{{ memoryId }}"
+    - name: memory_id
+      value: "{{ memory_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -602,6 +630,7 @@ Update a Memory.
 ```sql
 UPDATE google.aiplatform.memories
 SET 
+data__context = '{{ context }}',
 data__description = '{{ description }}',
 data__disableMemoryRevisions = {{ disableMemoryRevisions }},
 data__displayName = '{{ displayName }}',
@@ -616,11 +645,11 @@ data__scope = '{{ scope }}',
 data__topics = '{{ topics }}',
 data__ttl = '{{ ttl }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND memoryBanksId = '{{ memoryBanksId }}' --required
-AND memoriesId = '{{ memoriesId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND reasoning_engines_id = '{{ reasoning_engines_id }}' --required
+AND memories_id = '{{ memories_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -646,10 +675,10 @@ Delete a Memory.
 
 ```sql
 DELETE FROM google.aiplatform.memories
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND memoryBanksId = '{{ memoryBanksId }}' --required
-AND memoriesId = '{{ memoriesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND reasoning_engines_id = '{{ reasoning_engines_id }}' --required
+AND memories_id = '{{ memories_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -657,6 +686,8 @@ AND memoriesId = '{{ memoriesId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="generate"
@@ -674,9 +705,9 @@ Generate memories.
 
 ```sql
 EXEC google.aiplatform.memories.generate 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@memoryBanksId='{{ memoryBanksId }}' --required 
+@reasoningEnginesId='{{ reasoningEnginesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "allowedTopics": "{{ allowedTopics }}", 
@@ -701,9 +732,9 @@ Ingests events for a Memory Bank.
 
 ```sql
 EXEC google.aiplatform.memories.ingest_events 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@reasoningEnginesId='{{ reasoningEnginesId }}' --required 
+@reasoningEnginesId='{{ reasoningEnginesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "directContentsSource": "{{ directContentsSource }}", 
@@ -727,9 +758,9 @@ Purge memories.
 
 ```sql
 EXEC google.aiplatform.memories.purge 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@memoryBanksId='{{ memoryBanksId }}' --required 
+@reasoningEnginesId='{{ reasoningEnginesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "filter": "{{ filter }}", 
@@ -745,9 +776,9 @@ Retrieve memories.
 
 ```sql
 EXEC google.aiplatform.memories.retrieve 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@memoryBanksId='{{ memoryBanksId }}' --required 
+@reasoningEnginesId='{{ reasoningEnginesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "filter": "{{ filter }}", 
@@ -766,10 +797,10 @@ Rollback Memory to a specific revision.
 
 ```sql
 EXEC google.aiplatform.memories.rollback 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@memoryBanksId='{{ memoryBanksId }}' --required, 
-@memoriesId='{{ memoriesId }}' --required 
+@reasoningEnginesId='{{ reasoningEnginesId }}' --required, 
+@memoriesId='{{ memoriesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "targetRevisionId": "{{ targetRevisionId }}"

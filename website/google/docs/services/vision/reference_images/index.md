@@ -117,28 +117,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_products_reference_images_get"><CopyableCode code="projects_locations_products_reference_images_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-productsId"><code>productsId</code></a>, <a href="#parameter-referenceImagesId"><code>referenceImagesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-products_id"><code>products_id</code></a>, <a href="#parameter-reference_images_id"><code>reference_images_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets information associated with a ReferenceImage. Possible errors: * Returns NOT_FOUND if the specified image does not exist.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_products_reference_images_list"><CopyableCode code="projects_locations_products_reference_images_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-productsId"><code>productsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-products_id"><code>products_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists reference images. Possible errors: * Returns NOT_FOUND if the parent product does not exist. * Returns INVALID_ARGUMENT if the page_size is greater than 100, or less than 1.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_products_reference_images_create"><CopyableCode code="projects_locations_products_reference_images_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-productsId"><code>productsId</code></a></td>
-    <td><a href="#parameter-referenceImageId"><code>referenceImageId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-products_id"><code>products_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-reference_image_id"><code>reference_image_id</code></a></td>
     <td>Creates and returns a new ReferenceImage resource. The `bounding_poly` field is optional. If `bounding_poly` is not specified, the system will try to detect regions of interest in the image that are compatible with the product_category on the parent product. If it is specified, detection is ALWAYS skipped. The system converts polygons into non-rotated rectangles. Note that the pipeline will resize the image if the image resolution is too large to process (above 50MP). Possible errors: * Returns INVALID_ARGUMENT if the image_uri is missing or longer than 4096 characters. * Returns INVALID_ARGUMENT if the product does not exist. * Returns INVALID_ARGUMENT if bounding_poly is not provided, and nothing compatible with the parent product's product_category is detected. * Returns INVALID_ARGUMENT if bounding_poly contains more than 10 polygons.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_products_reference_images_delete"><CopyableCode code="projects_locations_products_reference_images_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-productsId"><code>productsId</code></a>, <a href="#parameter-referenceImagesId"><code>referenceImagesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-products_id"><code>products_id</code></a>, <a href="#parameter-reference_images_id"><code>reference_images_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Permanently deletes a reference image. The image metadata will be deleted right away, but search queries against ProductSets containing the image may still work until all related caches are refreshed. The actual image files are not deleted from Google Cloud Storage.</td>
 </tr>
@@ -158,40 +158,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
-<tr id="parameter-productsId">
-    <td><CopyableCode code="productsId" /></td>
+<tr id="parameter-products_id">
+    <td><CopyableCode code="products_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: productsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-referenceImagesId">
-    <td><CopyableCode code="referenceImagesId" /></td>
+<tr id="parameter-reference_images_id">
+    <td><CopyableCode code="reference_images_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: referenceImagesId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-referenceImageId">
-    <td><CopyableCode code="referenceImageId" /></td>
+<tr id="parameter-reference_image_id">
+    <td><CopyableCode code="reference_image_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: referenceImageId)</td>
 </tr>
 </tbody>
 </table>
@@ -215,10 +215,10 @@ name,
 boundingPolys,
 uri
 FROM google.vision.reference_images
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND productsId = '{{ productsId }}' -- required
-AND referenceImagesId = '{{ referenceImagesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND products_id = '{{ products_id }}' -- required
+AND reference_images_id = '{{ reference_images_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -232,11 +232,11 @@ name,
 boundingPolys,
 uri
 FROM google.vision.reference_images
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND productsId = '{{ productsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND products_id = '{{ products_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -261,19 +261,19 @@ INSERT INTO google.vision.reference_images (
 data__boundingPolys,
 data__name,
 data__uri,
+locations_id,
+products_id,
 projectsId,
-locationsId,
-productsId,
-referenceImageId
+reference_image_id
 )
 SELECT 
 '{{ boundingPolys }}',
 '{{ name }}',
 '{{ uri }}',
+'{{ locations_id }}',
+'{{ products_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ productsId }}',
-'{{ referenceImageId }}'
+'{{ reference_image_id }}'
 RETURNING
 name,
 boundingPolys,
@@ -286,14 +286,14 @@ uri
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: reference_images
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the reference_images resource.
+    - name: products_id
+      value: "{{ products_id }}"
+      description: Required parameter for the reference_images resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the reference_images resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the reference_images resource.
-    - name: productsId
-      value: "{{ productsId }}"
       description: Required parameter for the reference_images resource.
     - name: boundingPolys
       description: |
@@ -309,8 +309,8 @@ uri
       value: "{{ uri }}"
       description: |
         Required. The Google Cloud Storage URI of the reference image. The URI must start with \`gs://\`.
-    - name: referenceImageId
-      value: "{{ referenceImageId }}"
+    - name: reference_image_id
+      value: "{{ reference_image_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -331,10 +331,10 @@ Permanently deletes a reference image. The image metadata will be deleted right 
 
 ```sql
 DELETE FROM google.vision.reference_images
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND productsId = '{{ productsId }}' --required
-AND referenceImagesId = '{{ referenceImagesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND products_id = '{{ products_id }}' --required
+AND reference_images_id = '{{ reference_images_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

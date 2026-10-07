@@ -277,35 +277,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_instances_get"><CopyableCode code="organizations_instances_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-instances_id"><code>instances_id</code></a></td>
     <td></td>
     <td>Gets the details for an Apigee runtime instance. **Note:** Not supported for Apigee hybrid.</td>
 </tr>
 <tr>
     <td><a href="#organizations_instances_list"><CopyableCode code="organizations_instances_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all Apigee runtime instances for the organization. **Note:** Not supported for Apigee hybrid.</td>
 </tr>
 <tr>
     <td><a href="#organizations_instances_create"><CopyableCode code="organizations_instances_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
     <td></td>
     <td>Creates an Apigee runtime instance. The instance is accessible from the authorized network configured on the organization. **Note:** Not supported for Apigee hybrid.</td>
 </tr>
 <tr>
     <td><a href="#organizations_instances_patch"><CopyableCode code="organizations_instances_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-instances_id"><code>instances_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates an Apigee runtime instance. You can update the fields described in NodeConfig. No other fields will be updated. **Note:** Not supported for Apigee hybrid.</td>
 </tr>
 <tr>
     <td><a href="#organizations_instances_delete"><CopyableCode code="organizations_instances_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-instances_id"><code>instances_id</code></a></td>
     <td></td>
     <td>Deletes an Apigee runtime instance. The instance stops serving requests and the runtime data is deleted. **Note:** Not supported for Apigee hybrid.</td>
 </tr>
@@ -337,25 +337,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-instances_id">
+    <td><CopyableCode code="instances_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: instancesId)</td>
+</tr>
 <tr id="parameter-organizationsId">
     <td><CopyableCode code="organizationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
-    <td><code>integer (int32)</code></td>
-    <td></td>
-</tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
+    <td><code>integer (int32)</code></td>
+    <td> (wire: pageSize)</td>
+</tr>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
+    <td><code>string</code></td>
+    <td> (wire: pageToken)</td>
+</tr>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -395,8 +405,8 @@ scheduledMaintenance,
 serviceAttachment,
 state
 FROM google.apigee.instances
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND instancesId = '{{ instancesId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND instances_id = '{{ instances_id }}' -- required
 ;
 ```
 </TabItem>
@@ -426,9 +436,9 @@ scheduledMaintenance,
 serviceAttachment,
 state
 FROM google.apigee.instances
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -460,7 +470,7 @@ data__location,
 data__maintenanceUpdatePolicy,
 data__name,
 data__peeringCidrRange,
-organizationsId
+organizations_id
 )
 SELECT 
 '{{ accessLoggingConfig }}',
@@ -473,7 +483,7 @@ SELECT
 '{{ maintenanceUpdatePolicy }}',
 '{{ name }}',
 '{{ peeringCidrRange }}',
-'{{ organizationsId }}'
+'{{ organizations_id }}'
 RETURNING
 name,
 done,
@@ -488,8 +498,8 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: instances
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the instances resource.
     - name: accessLoggingConfig
       description: |
@@ -575,9 +585,9 @@ data__maintenanceUpdatePolicy = '{{ maintenanceUpdatePolicy }}',
 data__name = '{{ name }}',
 data__peeringCidrRange = '{{ peeringCidrRange }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND instancesId = '{{ instancesId }}' --required
-AND updateMask = '{{ updateMask}}'
+organizations_id = '{{ organizations_id }}' --required
+AND instances_id = '{{ instances_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -603,8 +613,8 @@ Deletes an Apigee runtime instance. The instance stops serving requests and the 
 
 ```sql
 DELETE FROM google.apigee.instances
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND instancesId = '{{ instancesId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND instances_id = '{{ instances_id }}' --required
 ;
 ```
 </TabItem>
@@ -612,6 +622,8 @@ AND instancesId = '{{ instancesId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="organizations_instances_report_status"

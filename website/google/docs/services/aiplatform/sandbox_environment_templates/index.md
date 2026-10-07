@@ -177,28 +177,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-reasoningEnginesId"><code>reasoningEnginesId</code></a>, <a href="#parameter-sandboxEnvironmentTemplatesId"><code>sandboxEnvironmentTemplatesId</code></a></td>
+    <td><a href="#parameter-reasoning_engines_id"><code>reasoning_engines_id</code></a>, <a href="#parameter-sandbox_environment_templates_id"><code>sandbox_environment_templates_id</code></a></td>
     <td></td>
     <td>Gets details of the specific SandboxEnvironmentTemplate.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-reasoningEnginesId"><code>reasoningEnginesId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-reasoning_engines_id"><code>reasoning_engines_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists SandboxEnvironmentTemplates in a given reasoning engine.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-reasoningEnginesId"><code>reasoningEnginesId</code></a></td>
+    <td><a href="#parameter-reasoning_engines_id"><code>reasoning_engines_id</code></a></td>
     <td></td>
     <td>Creates a SandboxEnvironmentTemplate in a given reasoning engine.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-reasoningEnginesId"><code>reasoningEnginesId</code></a>, <a href="#parameter-sandboxEnvironmentTemplatesId"><code>sandboxEnvironmentTemplatesId</code></a></td>
+    <td><a href="#parameter-reasoning_engines_id"><code>reasoning_engines_id</code></a>, <a href="#parameter-sandbox_environment_templates_id"><code>sandbox_environment_templates_id</code></a></td>
     <td></td>
     <td>Deletes the specific SandboxEnvironmentTemplate.</td>
 </tr>
@@ -218,40 +218,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-reasoning_engines_id">
+    <td><CopyableCode code="reasoning_engines_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: reasoningEnginesId)</td>
 </tr>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
+<tr id="parameter-sandbox_environment_templates_id">
+    <td><CopyableCode code="sandbox_environment_templates_id" /></td>
     <td><code>string</code></td>
-    <td></td>
-</tr>
-<tr id="parameter-reasoningEnginesId">
-    <td><CopyableCode code="reasoningEnginesId" /></td>
-    <td><code>string</code></td>
-    <td></td>
-</tr>
-<tr id="parameter-sandboxEnvironmentTemplatesId">
-    <td><CopyableCode code="sandboxEnvironmentTemplatesId" /></td>
-    <td><code>string</code></td>
-    <td></td>
+    <td> (wire: sandboxEnvironmentTemplatesId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -281,10 +271,8 @@ ingressControlConfig,
 state,
 updateTime
 FROM google.aiplatform.sandbox_environment_templates
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND reasoningEnginesId = '{{ reasoningEnginesId }}' -- required
-AND sandboxEnvironmentTemplatesId = '{{ sandboxEnvironmentTemplatesId }}' -- required
+WHERE reasoning_engines_id = '{{ reasoning_engines_id }}' -- required
+AND sandbox_environment_templates_id = '{{ sandbox_environment_templates_id }}' -- required
 ;
 ```
 </TabItem>
@@ -304,12 +292,10 @@ ingressControlConfig,
 state,
 updateTime
 FROM google.aiplatform.sandbox_environment_templates
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND reasoningEnginesId = '{{ reasoningEnginesId }}' -- required
+WHERE reasoning_engines_id = '{{ reasoning_engines_id }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -337,9 +323,7 @@ data__displayName,
 data__egressControlConfig,
 data__ingressControlConfig,
 data__name,
-projectsId,
-locationsId,
-reasoningEnginesId
+reasoning_engines_id
 )
 SELECT 
 '{{ customContainerEnvironment }}',
@@ -348,9 +332,7 @@ SELECT
 '{{ egressControlConfig }}',
 '{{ ingressControlConfig }}',
 '{{ name }}',
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ reasoningEnginesId }}'
+'{{ reasoning_engines_id }}'
 RETURNING
 name,
 done,
@@ -365,14 +347,8 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: sandbox_environment_templates
   props:
-    - name: projectsId
-      value: "{{ projectsId }}"
-      description: Required parameter for the sandbox_environment_templates resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the sandbox_environment_templates resource.
-    - name: reasoningEnginesId
-      value: "{{ reasoningEnginesId }}"
+    - name: reasoning_engines_id
+      value: "{{ reasoning_engines_id }}"
       description: Required parameter for the sandbox_environment_templates resource.
     - name: customContainerEnvironment
       description: |
@@ -402,7 +378,6 @@ response
       description: |
         Optional. The configuration for egress control of this template.
       value:
-        customerVpcNetwork: "{{ customerVpcNetwork }}"
         dnsPeeringConfigs:
           - domain: "{{ domain }}"
             targetNetwork: "{{ targetNetwork }}"
@@ -448,10 +423,8 @@ Deletes the specific SandboxEnvironmentTemplate.
 
 ```sql
 DELETE FROM google.aiplatform.sandbox_environment_templates
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND reasoningEnginesId = '{{ reasoningEnginesId }}' --required
-AND sandboxEnvironmentTemplatesId = '{{ sandboxEnvironmentTemplatesId }}' --required
+WHERE reasoning_engines_id = '{{ reasoning_engines_id }}' --required
+AND sandbox_environment_templates_id = '{{ sandbox_environment_templates_id }}' --required
 ;
 ```
 </TabItem>

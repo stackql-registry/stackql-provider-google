@@ -227,49 +227,49 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_vmware_clusters_vmware_node_pools_get"><CopyableCode code="projects_locations_vmware_clusters_vmware_node_pools_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-vmwareClustersId"><code>vmwareClustersId</code></a>, <a href="#parameter-vmwareNodePoolsId"><code>vmwareNodePoolsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-vmware_clusters_id"><code>vmware_clusters_id</code></a>, <a href="#parameter-vmware_node_pools_id"><code>vmware_node_pools_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-view"><code>view</code></a></td>
     <td>Gets details of a single VMware node pool.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_vmware_clusters_vmware_node_pools_list"><CopyableCode code="projects_locations_vmware_clusters_vmware_node_pools_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-vmwareClustersId"><code>vmwareClustersId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-view"><code>view</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-vmware_clusters_id"><code>vmware_clusters_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-view"><code>view</code></a></td>
     <td>Lists VMware node pools in a given project, location and VMWare cluster.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_vmware_clusters_vmware_node_pools_create"><CopyableCode code="projects_locations_vmware_clusters_vmware_node_pools_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-vmwareClustersId"><code>vmwareClustersId</code></a></td>
-    <td><a href="#parameter-validateOnly"><code>validateOnly</code></a>, <a href="#parameter-vmwareNodePoolId"><code>vmwareNodePoolId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-vmware_clusters_id"><code>vmware_clusters_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-validate_only"><code>validate_only</code></a>, <a href="#parameter-vmware_node_pool_id"><code>vmware_node_pool_id</code></a></td>
     <td>Creates a new VMware node pool in a given project, location and VMWare cluster.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_vmware_clusters_vmware_node_pools_patch"><CopyableCode code="projects_locations_vmware_clusters_vmware_node_pools_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-vmwareClustersId"><code>vmwareClustersId</code></a>, <a href="#parameter-vmwareNodePoolsId"><code>vmwareNodePoolsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-vmware_clusters_id"><code>vmware_clusters_id</code></a>, <a href="#parameter-vmware_node_pools_id"><code>vmware_node_pools_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Updates the parameters of a single VMware node pool.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_vmware_clusters_vmware_node_pools_delete"><CopyableCode code="projects_locations_vmware_clusters_vmware_node_pools_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-vmwareClustersId"><code>vmwareClustersId</code></a>, <a href="#parameter-vmwareNodePoolsId"><code>vmwareNodePoolsId</code></a></td>
-    <td><a href="#parameter-allowMissing"><code>allowMissing</code></a>, <a href="#parameter-etag"><code>etag</code></a>, <a href="#parameter-ignoreErrors"><code>ignoreErrors</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-vmware_clusters_id"><code>vmware_clusters_id</code></a>, <a href="#parameter-vmware_node_pools_id"><code>vmware_node_pools_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-allow_missing"><code>allow_missing</code></a>, <a href="#parameter-etag"><code>etag</code></a>, <a href="#parameter-ignore_errors"><code>ignore_errors</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Deletes a single VMware node pool.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_vmware_clusters_vmware_node_pools_enroll"><CopyableCode code="projects_locations_vmware_clusters_vmware_node_pools_enroll" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-vmwareClustersId"><code>vmwareClustersId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-vmwareClustersId"><code>vmwareClustersId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Enrolls a VMware node pool to Anthos On-Prem API</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_vmware_clusters_vmware_node_pools_unenroll"><CopyableCode code="projects_locations_vmware_clusters_vmware_node_pools_unenroll" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-vmwareClustersId"><code>vmwareClustersId</code></a>, <a href="#parameter-vmwareNodePoolsId"><code>vmwareNodePoolsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-vmwareClustersId"><code>vmwareClustersId</code></a>, <a href="#parameter-vmwareNodePoolsId"><code>vmwareNodePoolsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-allowMissing"><code>allowMissing</code></a>, <a href="#parameter-etag"><code>etag</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
     <td>Unenrolls a VMware node pool to Anthos On-Prem API</td>
 </tr>
@@ -294,10 +294,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-vmwareClustersId">
     <td><CopyableCode code="vmwareClustersId" /></td>
@@ -309,50 +314,70 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-vmware_clusters_id">
+    <td><CopyableCode code="vmware_clusters_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: vmwareClustersId)</td>
+</tr>
+<tr id="parameter-vmware_node_pools_id">
+    <td><CopyableCode code="vmware_node_pools_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: vmwareNodePoolsId)</td>
+</tr>
 <tr id="parameter-allowMissing">
     <td><CopyableCode code="allowMissing" /></td>
     <td><code>boolean</code></td>
     <td></td>
+</tr>
+<tr id="parameter-allow_missing">
+    <td><CopyableCode code="allow_missing" /></td>
+    <td><code>boolean</code></td>
+    <td> (wire: allowMissing)</td>
 </tr>
 <tr id="parameter-etag">
     <td><CopyableCode code="etag" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-ignoreErrors">
-    <td><CopyableCode code="ignoreErrors" /></td>
+<tr id="parameter-ignore_errors">
+    <td><CopyableCode code="ignore_errors" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: ignoreErrors)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 <tr id="parameter-validateOnly">
     <td><CopyableCode code="validateOnly" /></td>
     <td><code>boolean</code></td>
     <td></td>
 </tr>
+<tr id="parameter-validate_only">
+    <td><CopyableCode code="validate_only" /></td>
+    <td><code>boolean</code></td>
+    <td> (wire: validateOnly)</td>
+</tr>
 <tr id="parameter-view">
     <td><CopyableCode code="view" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-vmwareNodePoolId">
-    <td><CopyableCode code="vmwareNodePoolId" /></td>
+<tr id="parameter-vmware_node_pool_id">
+    <td><CopyableCode code="vmware_node_pool_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: vmwareNodePoolId)</td>
 </tr>
 </tbody>
 </table>
@@ -387,10 +412,10 @@ status,
 uid,
 updateTime
 FROM google.gkeonprem.vmware_node_pools
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND vmwareClustersId = '{{ vmwareClustersId }}' -- required
-AND vmwareNodePoolsId = '{{ vmwareNodePoolsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND vmware_clusters_id = '{{ vmware_clusters_id }}' -- required
+AND vmware_node_pools_id = '{{ vmware_node_pools_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND view = '{{ view }}'
 ;
 ```
@@ -416,11 +441,11 @@ status,
 uid,
 updateTime
 FROM google.gkeonprem.vmware_node_pools
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND vmwareClustersId = '{{ vmwareClustersId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND vmware_clusters_id = '{{ vmware_clusters_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 AND view = '{{ view }}'
 ;
 ```
@@ -450,11 +475,11 @@ data__etag,
 data__name,
 data__nodePoolAutoscaling,
 data__onPremVersion,
+locations_id,
+vmware_clusters_id,
 projectsId,
-locationsId,
-vmwareClustersId,
-validateOnly,
-vmwareNodePoolId
+validate_only,
+vmware_node_pool_id
 )
 SELECT 
 '{{ annotations }}',
@@ -464,11 +489,11 @@ SELECT
 '{{ name }}',
 '{{ nodePoolAutoscaling }}',
 '{{ onPremVersion }}',
+'{{ locations_id }}',
+'{{ vmware_clusters_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ vmwareClustersId }}',
-'{{ validateOnly }}',
-'{{ vmwareNodePoolId }}'
+'{{ validate_only }}',
+'{{ vmware_node_pool_id }}'
 RETURNING
 name,
 done,
@@ -483,14 +508,14 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: vmware_node_pools
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the vmware_node_pools resource.
+    - name: vmware_clusters_id
+      value: "{{ vmware_clusters_id }}"
+      description: Required parameter for the vmware_node_pools resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the vmware_node_pools resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the vmware_node_pools resource.
-    - name: vmwareClustersId
-      value: "{{ vmwareClustersId }}"
       description: Required parameter for the vmware_node_pools resource.
     - name: annotations
       value: "{{ annotations }}"
@@ -541,10 +566,10 @@ response
       value: "{{ onPremVersion }}"
       description: |
         Anthos version for the node pool. Defaults to the user cluster version.
-    - name: validateOnly
-      value: {{ validateOnly }}
-    - name: vmwareNodePoolId
-      value: "{{ vmwareNodePoolId }}"
+    - name: validate_only
+      value: {{ validate_only }}
+    - name: vmware_node_pool_id
+      value: "{{ vmware_node_pool_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -574,12 +599,12 @@ data__name = '{{ name }}',
 data__nodePoolAutoscaling = '{{ nodePoolAutoscaling }}',
 data__onPremVersion = '{{ onPremVersion }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND vmwareClustersId = '{{ vmwareClustersId }}' --required
-AND vmwareNodePoolsId = '{{ vmwareNodePoolsId }}' --required
-AND updateMask = '{{ updateMask}}'
-AND validateOnly = {{ validateOnly}}
+locations_id = '{{ locations_id }}' --required
+AND vmware_clusters_id = '{{ vmware_clusters_id }}' --required
+AND vmware_node_pools_id = '{{ vmware_node_pools_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
+AND validate_only = {{ validate_only}}
 RETURNING
 name,
 done,
@@ -605,14 +630,14 @@ Deletes a single VMware node pool.
 
 ```sql
 DELETE FROM google.gkeonprem.vmware_node_pools
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND vmwareClustersId = '{{ vmwareClustersId }}' --required
-AND vmwareNodePoolsId = '{{ vmwareNodePoolsId }}' --required
-AND allowMissing = '{{ allowMissing }}'
+WHERE locations_id = '{{ locations_id }}' --required
+AND vmware_clusters_id = '{{ vmware_clusters_id }}' --required
+AND vmware_node_pools_id = '{{ vmware_node_pools_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND allow_missing = '{{ allow_missing }}'
 AND etag = '{{ etag }}'
-AND ignoreErrors = '{{ ignoreErrors }}'
-AND validateOnly = '{{ validateOnly }}'
+AND ignore_errors = '{{ ignore_errors }}'
+AND validate_only = '{{ validate_only }}'
 ;
 ```
 </TabItem>
@@ -620,6 +645,8 @@ AND validateOnly = '{{ validateOnly }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_locations_vmware_clusters_vmware_node_pools_enroll"
@@ -634,9 +661,9 @@ Enrolls a VMware node pool to Anthos On-Prem API
 
 ```sql
 EXEC google.gkeonprem.vmware_node_pools.projects_locations_vmware_clusters_vmware_node_pools_enroll 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@vmwareClustersId='{{ vmwareClustersId }}' --required 
+@vmwareClustersId='{{ vmwareClustersId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "vmwareNodePoolId": "{{ vmwareNodePoolId }}"
@@ -650,10 +677,10 @@ Unenrolls a VMware node pool to Anthos On-Prem API
 
 ```sql
 EXEC google.gkeonprem.vmware_node_pools.projects_locations_vmware_clusters_vmware_node_pools_unenroll 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @vmwareClustersId='{{ vmwareClustersId }}' --required, 
 @vmwareNodePoolsId='{{ vmwareNodePoolsId }}' --required, 
+@projectsId='{{ projectsId }}' --required, 
 @allowMissing={{ allowMissing }}, 
 @etag='{{ etag }}', 
 @validateOnly={{ validateOnly }}

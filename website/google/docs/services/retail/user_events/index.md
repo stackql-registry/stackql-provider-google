@@ -53,35 +53,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_catalogs_user_events_collect"><CopyableCode code="projects_locations_catalogs_user_events_collect" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Writes a single user event from the browser. For larger user event payload over 16 KB, the POST method should be used instead, otherwise a 400 Bad Request error is returned. This method is used only by the AI Commerce Search API JavaScript pixel and Google Tag Manager. Users should not call this method directly.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_catalogs_user_events_import"><CopyableCode code="projects_locations_catalogs_user_events_import" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Bulk import of User events. Request processing might be synchronous. Events that already exist are skipped. Use this method for backfilling historical user events. `Operation.response` is of type `ImportResponse`. Note that it is possible for a subset of the items to be successfully inserted. `Operation.metadata` is of type `ImportMetadata`.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_catalogs_user_events_purge"><CopyableCode code="projects_locations_catalogs_user_events_purge" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes permanently all user events specified by the filter provided. Depending on the number of events specified by the filter, this operation could take hours or days to complete. To test a filter, use the list command first.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_catalogs_user_events_rejoin"><CopyableCode code="projects_locations_catalogs_user_events_rejoin" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Starts a user-event rejoin operation with latest product catalog. Events are not annotated with detailed product information for products that are missing from the catalog when the user event is ingested. These events are stored as unjoined events with limited usage on training and serving. You can use this method to start a join operation on specified events with the latest version of product catalog. You can also use this method to correct events joined with the wrong product catalog. A rejoin operation can take hours or days to complete.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_catalogs_user_events_write"><CopyableCode code="projects_locations_catalogs_user_events_write" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-writeAsync"><code>writeAsync</code></a></td>
     <td>Writes a single user event.</td>
 </tr>
@@ -114,7 +114,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-writeAsync">
     <td><CopyableCode code="writeAsync" /></td>
@@ -125,6 +125,8 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 </table>
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_locations_catalogs_user_events_collect"
@@ -142,9 +144,9 @@ Writes a single user event from the browser. For larger user event payload over 
 
 ```sql
 EXEC google.retail.user_events.projects_locations_catalogs_user_events_collect 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@catalogsId='{{ catalogsId }}' --required 
+@catalogsId='{{ catalogsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "ets": "{{ ets }}", 
@@ -162,9 +164,9 @@ Bulk import of User events. Request processing might be synchronous. Events that
 
 ```sql
 EXEC google.retail.user_events.projects_locations_catalogs_user_events_import 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@catalogsId='{{ catalogsId }}' --required 
+@catalogsId='{{ catalogsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "errorsConfig": "{{ errorsConfig }}", 
@@ -179,9 +181,9 @@ Deletes permanently all user events specified by the filter provided. Depending 
 
 ```sql
 EXEC google.retail.user_events.projects_locations_catalogs_user_events_purge 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@catalogsId='{{ catalogsId }}' --required 
+@catalogsId='{{ catalogsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "filter": "{{ filter }}", 
@@ -196,9 +198,9 @@ Starts a user-event rejoin operation with latest product catalog. Events are not
 
 ```sql
 EXEC google.retail.user_events.projects_locations_catalogs_user_events_rejoin 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@catalogsId='{{ catalogsId }}' --required 
+@catalogsId='{{ catalogsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "userEventRejoinScope": "{{ userEventRejoinScope }}"
@@ -212,9 +214,9 @@ Writes a single user event.
 
 ```sql
 EXEC google.retail.user_events.projects_locations_catalogs_user_events_write 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @catalogsId='{{ catalogsId }}' --required, 
+@projectsId='{{ projectsId }}' --required, 
 @writeAsync={{ writeAsync }} 
 @@json=
 '{

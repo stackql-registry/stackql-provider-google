@@ -107,22 +107,22 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_association"><CopyableCode code="get_association" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-securityPolicy"><code>securityPolicy</code></a></td>
+    <td><a href="#parameter-security_policy"><code>security_policy</code></a></td>
     <td><a href="#parameter-name"><code>name</code></a></td>
     <td>Gets an association with the specified name.<br /><br />Use this API to read Cloud Armor policies. Previously, alpha and beta<br />versions of this API were used to read firewall policies. This usage is<br />now disabled for most organizations. Use firewallPolicies.getAssociation<br />instead.</td>
 </tr>
 <tr>
     <td><a href="#add_association"><CopyableCode code="add_association" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-securityPolicy"><code>securityPolicy</code></a></td>
-    <td><a href="#parameter-replaceExistingAssociation"><code>replaceExistingAssociation</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-security_policy"><code>security_policy</code></a></td>
+    <td><a href="#parameter-replace_existing_association"><code>replace_existing_association</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Inserts an association for the specified security policy.<br /><br />This has billing implications.  Projects in the hierarchy with effective<br />hierarchical security policies will be automatically enrolled into Cloud<br />Armor Enterprise if not already enrolled.<br /><br />Use this API to modify Cloud Armor policies. Previously, alpha and beta<br />versions of this API were used to modify firewall policies. This usage is<br />now disabled for most organizations. Use firewallPolicies.addAssociation<br />instead.</td>
 </tr>
 <tr>
     <td><a href="#remove_association"><CopyableCode code="remove_association" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-securityPolicy"><code>securityPolicy</code></a></td>
-    <td><a href="#parameter-name"><code>name</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-security_policy"><code>security_policy</code></a></td>
+    <td><a href="#parameter-name"><code>name</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Removes an association for the specified security policy.<br /><br />Use this API to modify Cloud Armor policies. Previously, alpha and beta<br />versions of this API were used to modify firewall policies. This usage is<br />now disabled for most organizations. Use firewallPolicies.removeAssociation<br />instead.</td>
 </tr>
 </tbody>
@@ -141,25 +141,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-securityPolicy">
-    <td><CopyableCode code="securityPolicy" /></td>
+<tr id="parameter-security_policy">
+    <td><CopyableCode code="security_policy" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: securityPolicy)</td>
 </tr>
 <tr id="parameter-name">
     <td><CopyableCode code="name" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-replaceExistingAssociation">
-    <td><CopyableCode code="replaceExistingAssociation" /></td>
+<tr id="parameter-replace_existing_association">
+    <td><CopyableCode code="replace_existing_association" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: replaceExistingAssociation)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
 </tbody>
 </table>
@@ -186,7 +186,7 @@ excludedProjects,
 securityPolicyId,
 shortName
 FROM google.compute.organization_security_policies_association
-WHERE securityPolicy = '{{ securityPolicy }}' -- required
+WHERE security_policy = '{{ security_policy }}' -- required
 AND name = '{{ name }}'
 ;
 ```
@@ -213,18 +213,18 @@ data__attachmentId,
 data__excludedFolders,
 data__excludedProjects,
 data__name,
-securityPolicy,
-replaceExistingAssociation,
-requestId
+security_policy,
+replace_existing_association,
+request_id
 )
 SELECT 
 '{{ attachmentId }}',
 '{{ excludedFolders }}',
 '{{ excludedProjects }}',
 '{{ name }}',
-'{{ securityPolicy }}',
-'{{ replaceExistingAssociation }}',
-'{{ requestId }}'
+'{{ security_policy }}',
+'{{ replace_existing_association }}',
+'{{ request_id }}'
 RETURNING
 id,
 name,
@@ -233,6 +233,7 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -261,8 +262,8 @@ zone
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: organization_security_policies_association
   props:
-    - name: securityPolicy
-      value: "{{ securityPolicy }}"
+    - name: security_policy
+      value: "{{ security_policy }}"
       description: Required parameter for the organization_security_policies_association resource.
     - name: attachmentId
       value: "{{ attachmentId }}"
@@ -282,10 +283,10 @@ zone
       value: "{{ name }}"
       description: |
         The name for an association.
-    - name: replaceExistingAssociation
-      value: {{ replaceExistingAssociation }}
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: replace_existing_association
+      value: {{ replace_existing_association }}
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -306,9 +307,9 @@ Removes an association for the specified security policy.<br /><br />Use this AP
 
 ```sql
 DELETE FROM google.compute.organization_security_policies_association
-WHERE securityPolicy = '{{ securityPolicy }}' --required
+WHERE security_policy = '{{ security_policy }}' --required
 AND name = '{{ name }}'
-AND requestId = '{{ requestId }}'
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>

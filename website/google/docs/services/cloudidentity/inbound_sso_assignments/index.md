@@ -177,7 +177,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-inboundSsoAssignmentsId"><code>inboundSsoAssignmentsId</code></a></td>
+    <td><a href="#parameter-inbound_sso_assignments_id"><code>inbound_sso_assignments_id</code></a></td>
     <td></td>
     <td>Gets an InboundSsoAssignment.</td>
 </tr>
@@ -185,7 +185,7 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists the InboundSsoAssignments for a `Customer`.</td>
 </tr>
 <tr>
@@ -198,14 +198,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-inboundSsoAssignmentsId"><code>inboundSsoAssignmentsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-inbound_sso_assignments_id"><code>inbound_sso_assignments_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates an InboundSsoAssignment. The body of this request is the `inbound_sso_assignment` field and the `update_mask` is relative to that. For example: a PATCH to `/v1/inboundSsoAssignments/0abcdefg1234567&update_mask=rank` with a body of `&#123; "rank": 1 &#125;` moves that (presumably group-targeted) SSO assignment to the highest priority and shifts any other group-targeted assignments down in priority.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-inboundSsoAssignmentsId"><code>inboundSsoAssignmentsId</code></a></td>
+    <td><a href="#parameter-inbound_sso_assignments_id"><code>inbound_sso_assignments_id</code></a></td>
     <td></td>
     <td>Deletes an InboundSsoAssignment. To disable SSO, Create (or Update) an assignment that has `sso_mode` == `SSO_OFF`.</td>
 </tr>
@@ -225,30 +225,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-inboundSsoAssignmentsId">
-    <td><CopyableCode code="inboundSsoAssignmentsId" /></td>
+<tr id="parameter-inbound_sso_assignments_id">
+    <td><CopyableCode code="inbound_sso_assignments_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: inboundSsoAssignmentsId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -278,7 +278,7 @@ ssoMode,
 targetGroup,
 targetOrgUnit
 FROM google.cloudidentity.inbound_sso_assignments
-WHERE inboundSsoAssignmentsId = '{{ inboundSsoAssignmentsId }}' -- required
+WHERE inbound_sso_assignments_id = '{{ inbound_sso_assignments_id }}' -- required
 ;
 ```
 </TabItem>
@@ -299,8 +299,8 @@ targetGroup,
 targetOrgUnit
 FROM google.cloudidentity.inbound_sso_assignments
 WHERE filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -420,8 +420,8 @@ data__ssoMode = '{{ ssoMode }}',
 data__targetGroup = '{{ targetGroup }}',
 data__targetOrgUnit = '{{ targetOrgUnit }}'
 WHERE 
-inboundSsoAssignmentsId = '{{ inboundSsoAssignmentsId }}' --required
-AND updateMask = '{{ updateMask}}'
+inbound_sso_assignments_id = '{{ inbound_sso_assignments_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -447,7 +447,7 @@ Deletes an InboundSsoAssignment. To disable SSO, Create (or Update) an assignmen
 
 ```sql
 DELETE FROM google.cloudidentity.inbound_sso_assignments
-WHERE inboundSsoAssignmentsId = '{{ inboundSsoAssignmentsId }}' --required
+WHERE inbound_sso_assignments_id = '{{ inbound_sso_assignments_id }}' --required
 ;
 ```
 </TabItem>

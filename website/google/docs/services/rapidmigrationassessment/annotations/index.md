@@ -97,15 +97,15 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-annotationsId"><code>annotationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-annotations_id"><code>annotations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets details of a single Annotation.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Creates an Annotation</td>
 </tr>
 </tbody>
@@ -124,25 +124,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-annotationsId">
-    <td><CopyableCode code="annotationsId" /></td>
+<tr id="parameter-annotations_id">
+    <td><CopyableCode code="annotations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: annotationsId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
 </tbody>
 </table>
@@ -167,9 +167,9 @@ labels,
 type,
 updateTime
 FROM google.rapidmigrationassessment.annotations
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND annotationsId = '{{ annotationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND annotations_id = '{{ annotations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -194,17 +194,17 @@ INSERT INTO google.rapidmigrationassessment.annotations (
 data__labels,
 data__name,
 data__type,
+locations_id,
 projectsId,
-locationsId,
-requestId
+request_id
 )
 SELECT 
 '{{ labels }}',
 '{{ name }}',
 '{{ type }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ requestId }}'
+'{{ request_id }}'
 RETURNING
 name,
 done,
@@ -219,11 +219,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: annotations
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the annotations resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the annotations resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the annotations resource.
     - name: labels
       value: "{{ labels }}"
@@ -238,8 +238,8 @@ response
       description: |
         Type of an annotation.
       valid_values: ['TYPE_UNSPECIFIED', 'TYPE_LEGACY_EXPORT_CONSENT', 'TYPE_QWIKLAB']
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>

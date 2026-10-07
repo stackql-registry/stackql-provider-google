@@ -197,36 +197,36 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_authz_policies_get"><CopyableCode code="projects_locations_authz_policies_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-authzPoliciesId"><code>authzPoliciesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-authz_policies_id"><code>authz_policies_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets details of a single AuthzPolicy.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_authz_policies_list"><CopyableCode code="projects_locations_authz_policies_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists AuthzPolicies in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_authz_policies_create"><CopyableCode code="projects_locations_authz_policies_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-authzPolicyId"><code>authzPolicyId</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-authz_policy_id"><code>authz_policy_id</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Creates a new AuthzPolicy in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_authz_policies_patch"><CopyableCode code="projects_locations_authz_policies_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-authzPoliciesId"><code>authzPoliciesId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-authz_policies_id"><code>authz_policies_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the parameters of a single AuthzPolicy.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_authz_policies_delete"><CopyableCode code="projects_locations_authz_policies_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-authzPoliciesId"><code>authzPoliciesId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-authz_policies_id"><code>authz_policies_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes a single AuthzPolicy.</td>
 </tr>
 </tbody>
@@ -245,55 +245,55 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-authzPoliciesId">
-    <td><CopyableCode code="authzPoliciesId" /></td>
+<tr id="parameter-authz_policies_id">
+    <td><CopyableCode code="authz_policies_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: authzPoliciesId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-authzPolicyId">
-    <td><CopyableCode code="authzPolicyId" /></td>
+<tr id="parameter-authz_policy_id">
+    <td><CopyableCode code="authz_policy_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: authzPolicyId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -325,9 +325,9 @@ policyProfile,
 target,
 updateTime
 FROM google.networksecurity.authz_policies
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND authzPoliciesId = '{{ authzPoliciesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND authz_policies_id = '{{ authz_policies_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -349,12 +349,12 @@ policyProfile,
 target,
 updateTime
 FROM google.networksecurity.authz_policies
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -385,10 +385,10 @@ data__name,
 data__networkRules,
 data__policyProfile,
 data__target,
+locations_id,
 projectsId,
-locationsId,
-authzPolicyId,
-requestId
+authz_policy_id,
+request_id
 )
 SELECT 
 '{{ action }}',
@@ -400,10 +400,10 @@ SELECT
 '{{ networkRules }}',
 '{{ policyProfile }}',
 '{{ target }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ authzPolicyId }}',
-'{{ requestId }}'
+'{{ authz_policy_id }}',
+'{{ request_id }}'
 RETURNING
 name,
 done,
@@ -418,11 +418,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: authz_policies
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the authz_policies resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the authz_policies resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the authz_policies resource.
     - name: action
       value: "{{ action }}"
@@ -567,10 +567,10 @@ response
         loadBalancingScheme: "{{ loadBalancingScheme }}"
         resources:
           - "{{ resources }}"
-    - name: authzPolicyId
-      value: "{{ authzPolicyId }}"
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: authz_policy_id
+      value: "{{ authz_policy_id }}"
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -602,11 +602,11 @@ data__networkRules = '{{ networkRules }}',
 data__policyProfile = '{{ policyProfile }}',
 data__target = '{{ target }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND authzPoliciesId = '{{ authzPoliciesId }}' --required
-AND requestId = '{{ requestId}}'
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND authz_policies_id = '{{ authz_policies_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id}}'
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -632,10 +632,10 @@ Deletes a single AuthzPolicy.
 
 ```sql
 DELETE FROM google.networksecurity.authz_policies
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND authzPoliciesId = '{{ authzPoliciesId }}' --required
-AND requestId = '{{ requestId }}'
+WHERE locations_id = '{{ locations_id }}' --required
+AND authz_policies_id = '{{ authz_policies_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>

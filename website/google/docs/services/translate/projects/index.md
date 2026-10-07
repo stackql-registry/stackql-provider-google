@@ -53,21 +53,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_detect_language"><CopyableCode code="projects_detect_language" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td></td>
     <td></td>
     <td>Detects the language of text within a request.</td>
 </tr>
 <tr>
     <td><a href="#projects_romanize_text"><CopyableCode code="projects_romanize_text" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td></td>
     <td></td>
     <td>Romanize input text written in non-Latin scripts to Latin text.</td>
 </tr>
 <tr>
     <td><a href="#projects_translate_text"><CopyableCode code="projects_translate_text" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td></td>
     <td></td>
     <td>Translates input text and returns translated text.</td>
 </tr>
@@ -87,15 +87,12 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
-    <td><code>string</code></td>
-    <td></td>
-</tr>
 </tbody>
 </table>
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_detect_language"
@@ -111,7 +108,6 @@ Detects the language of text within a request.
 
 ```sql
 EXEC google.translate.projects.projects_detect_language 
-@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "content": "{{ content }}", 
@@ -129,7 +125,6 @@ Romanize input text written in non-Latin scripts to Latin text.
 
 ```sql
 EXEC google.translate.projects.projects_romanize_text 
-@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "contents": "{{ contents }}", 
@@ -144,7 +139,6 @@ Translates input text and returns translated text.
 
 ```sql
 EXEC google.translate.projects.projects_translate_text 
-@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "contents": "{{ contents }}", 

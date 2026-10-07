@@ -18,7 +18,7 @@ compute service documentation.
 
 :::info[Service Summary]
 
-total resources: __219__  
+total resources: __220__  
 
 :::
 
@@ -181,6 +181,7 @@ total resources: __219__
 <a href="/services/compute/reservation_blocks/">reservation_blocks</a><br />
 <a href="/services/compute/reservation_blocks_iam_policies/">reservation_blocks_iam_policies</a><br />
 <a href="/services/compute/reservation_slots/">reservation_slots</a><br />
+<a href="/services/compute/reservation_slots_health/">reservation_slots_health</a><br />
 <a href="/services/compute/reservation_slots_version/">reservation_slots_version</a><br />
 <a href="/services/compute/reservation_sub_blocks/">reservation_sub_blocks</a><br />
 <a href="/services/compute/reservation_sub_blocks_iam_policies/">reservation_sub_blocks_iam_policies</a><br />

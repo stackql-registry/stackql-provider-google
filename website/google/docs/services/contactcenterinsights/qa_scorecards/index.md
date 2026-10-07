@@ -157,35 +157,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-qaScorecardsId"><code>qaScorecardsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-qa_scorecards_id"><code>qa_scorecards_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a QaScorecard.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-qaScorecardSources"><code>qaScorecardSources</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-qa_scorecard_sources"><code>qa_scorecard_sources</code></a></td>
     <td>Lists QaScorecards.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-qaScorecardId"><code>qaScorecardId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-qa_scorecard_id"><code>qa_scorecard_id</code></a></td>
     <td>Create a QaScorecard.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-qaScorecardsId"><code>qaScorecardsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-qa_scorecards_id"><code>qa_scorecards_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a QaScorecard.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-qaScorecardsId"><code>qaScorecardsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-qa_scorecards_id"><code>qa_scorecards_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-force"><code>force</code></a></td>
     <td>Deletes a QaScorecard.</td>
 </tr>
@@ -205,50 +205,50 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-qaScorecardsId">
-    <td><CopyableCode code="qaScorecardsId" /></td>
+<tr id="parameter-qa_scorecards_id">
+    <td><CopyableCode code="qa_scorecards_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: qaScorecardsId)</td>
 </tr>
 <tr id="parameter-force">
     <td><CopyableCode code="force" /></td>
     <td><code>boolean</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-qaScorecardId">
-    <td><CopyableCode code="qaScorecardId" /></td>
+<tr id="parameter-qa_scorecard_id">
+    <td><CopyableCode code="qa_scorecard_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: qaScorecardId)</td>
 </tr>
-<tr id="parameter-qaScorecardSources">
-    <td><CopyableCode code="qaScorecardSources" /></td>
+<tr id="parameter-qa_scorecard_sources">
+    <td><CopyableCode code="qa_scorecard_sources" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: qaScorecardSources)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -276,9 +276,9 @@ isDefault,
 source,
 updateTime
 FROM google.contactcenterinsights.qa_scorecards
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND qaScorecardsId = '{{ qaScorecardsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND qa_scorecards_id = '{{ qa_scorecards_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -296,11 +296,11 @@ isDefault,
 source,
 updateTime
 FROM google.contactcenterinsights.qa_scorecards
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND qaScorecardSources = '{{ qaScorecardSources }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND qa_scorecard_sources = '{{ qa_scorecard_sources }}'
 ;
 ```
 </TabItem>
@@ -326,18 +326,18 @@ data__description,
 data__displayName,
 data__isDefault,
 data__name,
+locations_id,
 projectsId,
-locationsId,
-qaScorecardId
+qa_scorecard_id
 )
 SELECT 
 '{{ description }}',
 '{{ displayName }}',
 {{ isDefault }},
 '{{ name }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ qaScorecardId }}'
+'{{ qa_scorecard_id }}'
 RETURNING
 name,
 createTime,
@@ -354,11 +354,11 @@ updateTime
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: qa_scorecards
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the qa_scorecards resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the qa_scorecards resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the qa_scorecards resource.
     - name: description
       value: "{{ description }}"
@@ -376,8 +376,8 @@ updateTime
       value: "{{ name }}"
       description: |
         Identifier. The scorecard name. Format: projects/{project}/locations/{location}/qaScorecards/{qa_scorecard}
-    - name: qaScorecardId
-      value: "{{ qaScorecardId }}"
+    - name: qa_scorecard_id
+      value: "{{ qa_scorecard_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -404,10 +404,10 @@ data__displayName = '{{ displayName }}',
 data__isDefault = {{ isDefault }},
 data__name = '{{ name }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND qaScorecardsId = '{{ qaScorecardsId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND qa_scorecards_id = '{{ qa_scorecards_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 createTime,
@@ -435,9 +435,9 @@ Deletes a QaScorecard.
 
 ```sql
 DELETE FROM google.contactcenterinsights.qa_scorecards
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND qaScorecardsId = '{{ qaScorecardsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND qa_scorecards_id = '{{ qa_scorecards_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 AND force = '{{ force }}'
 ;
 ```

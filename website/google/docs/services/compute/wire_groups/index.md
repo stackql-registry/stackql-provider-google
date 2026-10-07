@@ -187,36 +187,36 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-crossSiteNetwork"><code>crossSiteNetwork</code></a>, <a href="#parameter-wireGroup"><code>wireGroup</code></a></td>
+    <td><a href="#parameter-cross_site_network"><code>cross_site_network</code></a>, <a href="#parameter-wire_group"><code>wire_group</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td></td>
     <td>Gets the specified wire group resource in the given scope.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-crossSiteNetwork"><code>crossSiteNetwork</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a></td>
+    <td><a href="#parameter-cross_site_network"><code>cross_site_network</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a></td>
     <td>Lists the wire groups for a project in the given scope.</td>
 </tr>
 <tr>
     <td><a href="#insert"><CopyableCode code="insert" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-crossSiteNetwork"><code>crossSiteNetwork</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-cross_site_network"><code>cross_site_network</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Creates a wire group in the specified project in the given scope<br />using the parameters that are included in the request.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-crossSiteNetwork"><code>crossSiteNetwork</code></a>, <a href="#parameter-wireGroup"><code>wireGroup</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-cross_site_network"><code>cross_site_network</code></a>, <a href="#parameter-wire_group"><code>wire_group</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Updates the specified wire group resource with the data included in the<br />request. This method supportsPATCH<br />semantics and usesJSON merge<br />patch format and processing rules.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-crossSiteNetwork"><code>crossSiteNetwork</code></a>, <a href="#parameter-wireGroup"><code>wireGroup</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-cross_site_network"><code>cross_site_network</code></a>, <a href="#parameter-wire_group"><code>wire_group</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes the specified wire group in the given scope.</td>
 </tr>
 </tbody>
@@ -235,60 +235,60 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-crossSiteNetwork">
-    <td><CopyableCode code="crossSiteNetwork" /></td>
+<tr id="parameter-cross_site_network">
+    <td><CopyableCode code="cross_site_network" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: crossSiteNetwork)</td>
 </tr>
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-wireGroup">
-    <td><CopyableCode code="wireGroup" /></td>
+<tr id="parameter-wire_group">
+    <td><CopyableCode code="wire_group" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: wireGroup)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
     <td><code>integer (uint32)</code></td>
-    <td></td>
+    <td> (wire: maxResults)</td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-returnPartialSuccess">
-    <td><CopyableCode code="returnPartialSuccess" /></td>
+<tr id="parameter-return_partial_success">
+    <td><CopyableCode code="return_partial_success" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: returnPartialSuccess)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
-<tr id="parameter-validateOnly">
-    <td><CopyableCode code="validateOnly" /></td>
+<tr id="parameter-validate_only">
+    <td><CopyableCode code="validate_only" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: validateOnly)</td>
 </tr>
 </tbody>
 </table>
@@ -321,9 +321,9 @@ topology,
 wireProperties,
 wires
 FROM google.compute.wire_groups
-WHERE project = '{{ project }}' -- required
-AND crossSiteNetwork = '{{ crossSiteNetwork }}' -- required
-AND wireGroup = '{{ wireGroup }}' -- required
+WHERE cross_site_network = '{{ cross_site_network }}' -- required
+AND wire_group = '{{ wire_group }}' -- required
+AND project = '{{ project }}' -- required
 ;
 ```
 </TabItem>
@@ -342,13 +342,13 @@ selfLink,
 unreachables,
 warning
 FROM google.compute.wire_groups
-WHERE project = '{{ project }}' -- required
-AND crossSiteNetwork = '{{ crossSiteNetwork }}' -- required
+WHERE cross_site_network = '{{ cross_site_network }}' -- required
+AND project = '{{ project }}' -- required
 AND filter = '{{ filter }}'
-AND maxResults = '{{ maxResults }}'
-AND orderBy = '{{ orderBy }}'
-AND pageToken = '{{ pageToken }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
+AND max_results = '{{ max_results }}'
+AND order_by = '{{ order_by }}'
+AND page_token = '{{ page_token }}'
+AND return_partial_success = '{{ return_partial_success }}'
 ;
 ```
 </TabItem>
@@ -375,10 +375,10 @@ data__description,
 data__endpoints,
 data__name,
 data__wireProperties,
+cross_site_network,
 project,
-crossSiteNetwork,
-requestId,
-validateOnly
+request_id,
+validate_only
 )
 SELECT 
 {{ adminEnabled }},
@@ -386,10 +386,10 @@ SELECT
 '{{ endpoints }}',
 '{{ name }}',
 '{{ wireProperties }}',
+'{{ cross_site_network }}',
 '{{ project }}',
-'{{ crossSiteNetwork }}',
-'{{ requestId }}',
-'{{ validateOnly }}'
+'{{ request_id }}',
+'{{ validate_only }}'
 RETURNING
 id,
 name,
@@ -398,6 +398,7 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -426,11 +427,11 @@ zone
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: wire_groups
   props:
+    - name: cross_site_network
+      value: "{{ cross_site_network }}"
+      description: Required parameter for the wire_groups resource.
     - name: project
       value: "{{ project }}"
-      description: Required parameter for the wire_groups resource.
-    - name: crossSiteNetwork
-      value: "{{ crossSiteNetwork }}"
       description: Required parameter for the wire_groups resource.
     - name: adminEnabled
       value: {{ adminEnabled }}
@@ -467,10 +468,10 @@ zone
         bandwidthAllocation: "{{ bandwidthAllocation }}"
         bandwidthUnmetered: "{{ bandwidthUnmetered }}"
         faultResponse: "{{ faultResponse }}"
-    - name: requestId
-      value: "{{ requestId }}"
-    - name: validateOnly
-      value: {{ validateOnly }}
+    - name: request_id
+      value: "{{ request_id }}"
+    - name: validate_only
+      value: {{ validate_only }}
 `}</CodeBlock>
 
 </TabItem>
@@ -498,12 +499,12 @@ data__endpoints = '{{ endpoints }}',
 data__name = '{{ name }}',
 data__wireProperties = '{{ wireProperties }}'
 WHERE 
-project = '{{ project }}' --required
-AND crossSiteNetwork = '{{ crossSiteNetwork }}' --required
-AND wireGroup = '{{ wireGroup }}' --required
-AND requestId = '{{ requestId}}'
-AND updateMask = '{{ updateMask}}'
-AND validateOnly = {{ validateOnly}}
+cross_site_network = '{{ cross_site_network }}' --required
+AND wire_group = '{{ wire_group }}' --required
+AND project = '{{ project }}' --required
+AND request_id = '{{ request_id}}'
+AND update_mask = '{{ update_mask}}'
+AND validate_only = {{ validate_only}}
 RETURNING
 id,
 name,
@@ -512,6 +513,7 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -551,10 +553,10 @@ Deletes the specified wire group in the given scope.
 
 ```sql
 DELETE FROM google.compute.wire_groups
-WHERE project = '{{ project }}' --required
-AND crossSiteNetwork = '{{ crossSiteNetwork }}' --required
-AND wireGroup = '{{ wireGroup }}' --required
-AND requestId = '{{ requestId }}'
+WHERE cross_site_network = '{{ cross_site_network }}' --required
+AND wire_group = '{{ wire_group }}' --required
+AND project = '{{ project }}' --required
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>

@@ -117,42 +117,42 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_identity_mapping_stores_get"><CopyableCode code="projects_locations_identity_mapping_stores_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-identityMappingStoresId"><code>identityMappingStoresId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-identity_mapping_stores_id"><code>identity_mapping_stores_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the Identity Mapping Store.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_identity_mapping_stores_list"><CopyableCode code="projects_locations_identity_mapping_stores_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all Identity Mapping Stores.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_identity_mapping_stores_create"><CopyableCode code="projects_locations_identity_mapping_stores_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-cmekConfigName"><code>cmekConfigName</code></a>, <a href="#parameter-disableCmek"><code>disableCmek</code></a>, <a href="#parameter-identityMappingStoreId"><code>identityMappingStoreId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-cmek_config_name"><code>cmek_config_name</code></a>, <a href="#parameter-disable_cmek"><code>disable_cmek</code></a>, <a href="#parameter-identity_mapping_store_id"><code>identity_mapping_store_id</code></a></td>
     <td>Creates a new Identity Mapping Store.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_identity_mapping_stores_delete"><CopyableCode code="projects_locations_identity_mapping_stores_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-identityMappingStoresId"><code>identityMappingStoresId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-identity_mapping_stores_id"><code>identity_mapping_stores_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes the Identity Mapping Store.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_identity_mapping_stores_import_identity_mappings"><CopyableCode code="projects_locations_identity_mapping_stores_import_identity_mappings" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-identityMappingStoresId"><code>identityMappingStoresId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-identityMappingStoresId"><code>identityMappingStoresId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Imports a list of Identity Mapping Entries to an Identity Mapping Store.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_identity_mapping_stores_purge_identity_mappings"><CopyableCode code="projects_locations_identity_mapping_stores_purge_identity_mappings" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-identityMappingStoresId"><code>identityMappingStoresId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-identityMappingStoresId"><code>identityMappingStoresId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Purges specified or all Identity Mapping Entries from an Identity Mapping Store.</td>
 </tr>
@@ -177,40 +177,50 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-identity_mapping_stores_id">
+    <td><CopyableCode code="identity_mapping_stores_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: identityMappingStoresId)</td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-cmekConfigName">
-    <td><CopyableCode code="cmekConfigName" /></td>
+<tr id="parameter-cmek_config_name">
+    <td><CopyableCode code="cmek_config_name" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: cmekConfigName)</td>
 </tr>
-<tr id="parameter-disableCmek">
-    <td><CopyableCode code="disableCmek" /></td>
+<tr id="parameter-disable_cmek">
+    <td><CopyableCode code="disable_cmek" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: disableCmek)</td>
 </tr>
-<tr id="parameter-identityMappingStoreId">
-    <td><CopyableCode code="identityMappingStoreId" /></td>
+<tr id="parameter-identity_mapping_store_id">
+    <td><CopyableCode code="identity_mapping_store_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: identityMappingStoreId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -234,9 +244,9 @@ name,
 cmekConfig,
 kmsKeyName
 FROM google.discoveryengine.identity_mapping_stores
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND identityMappingStoresId = '{{ identityMappingStoresId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND identity_mapping_stores_id = '{{ identity_mapping_stores_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -250,10 +260,10 @@ name,
 cmekConfig,
 kmsKeyName
 FROM google.discoveryengine.identity_mapping_stores
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -277,20 +287,20 @@ Creates a new Identity Mapping Store.
 INSERT INTO google.discoveryengine.identity_mapping_stores (
 data__kmsKeyName,
 data__name,
+locations_id,
 projectsId,
-locationsId,
-cmekConfigName,
-disableCmek,
-identityMappingStoreId
+cmek_config_name,
+disable_cmek,
+identity_mapping_store_id
 )
 SELECT 
 '{{ kmsKeyName }}',
 '{{ name }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ cmekConfigName }}',
-'{{ disableCmek }}',
-'{{ identityMappingStoreId }}'
+'{{ cmek_config_name }}',
+'{{ disable_cmek }}',
+'{{ identity_mapping_store_id }}'
 RETURNING
 name,
 cmekConfig,
@@ -303,11 +313,11 @@ kmsKeyName
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: identity_mapping_stores
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the identity_mapping_stores resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the identity_mapping_stores resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the identity_mapping_stores resource.
     - name: kmsKeyName
       value: "{{ kmsKeyName }}"
@@ -317,12 +327,12 @@ kmsKeyName
       value: "{{ name }}"
       description: |
         Immutable. The full resource name of the identity mapping store. Format: \`projects/{project}/locations/{location}/identityMappingStores/{identity_mapping_store}\`. This field must be a UTF-8 encoded string with a length limit of 1024 characters.
-    - name: cmekConfigName
-      value: "{{ cmekConfigName }}"
-    - name: disableCmek
-      value: {{ disableCmek }}
-    - name: identityMappingStoreId
-      value: "{{ identityMappingStoreId }}"
+    - name: cmek_config_name
+      value: "{{ cmek_config_name }}"
+    - name: disable_cmek
+      value: {{ disable_cmek }}
+    - name: identity_mapping_store_id
+      value: "{{ identity_mapping_store_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -343,9 +353,9 @@ Deletes the Identity Mapping Store.
 
 ```sql
 DELETE FROM google.discoveryengine.identity_mapping_stores
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND identityMappingStoresId = '{{ identityMappingStoresId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND identity_mapping_stores_id = '{{ identity_mapping_stores_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -353,6 +363,8 @@ AND identityMappingStoresId = '{{ identityMappingStoresId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_locations_identity_mapping_stores_import_identity_mappings"
@@ -367,9 +379,9 @@ Imports a list of Identity Mapping Entries to an Identity Mapping Store.
 
 ```sql
 EXEC google.discoveryengine.identity_mapping_stores.projects_locations_identity_mapping_stores_import_identity_mappings 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@identityMappingStoresId='{{ identityMappingStoresId }}' --required 
+@identityMappingStoresId='{{ identityMappingStoresId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "inlineSource": "{{ inlineSource }}"
@@ -383,9 +395,9 @@ Purges specified or all Identity Mapping Entries from an Identity Mapping Store.
 
 ```sql
 EXEC google.discoveryengine.identity_mapping_stores.projects_locations_identity_mapping_stores_purge_identity_mappings 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@identityMappingStoresId='{{ identityMappingStoresId }}' --required 
+@identityMappingStoresId='{{ identityMappingStoresId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "filter": "{{ filter }}", 

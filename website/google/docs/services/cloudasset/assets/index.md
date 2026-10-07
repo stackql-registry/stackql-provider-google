@@ -142,8 +142,8 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-parentType"><code>parentType</code></a>, <a href="#parameter-parent"><code>parent</code></a></td>
-    <td><a href="#parameter-assetTypes"><code>assetTypes</code></a>, <a href="#parameter-contentType"><code>contentType</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-readTime"><code>readTime</code></a>, <a href="#parameter-relationshipTypes"><code>relationshipTypes</code></a></td>
+    <td><a href="#parameter-parent_type"><code>parent_type</code></a>, <a href="#parameter-parent"><code>parent</code></a></td>
+    <td><a href="#parameter-asset_types"><code>asset_types</code></a>, <a href="#parameter-content_type"><code>content_type</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-read_time"><code>read_time</code></a>, <a href="#parameter-relationship_types"><code>relationship_types</code></a></td>
     <td>Lists assets with time and resource types and returns paged results in response.</td>
 </tr>
 <tr>
@@ -193,6 +193,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-parent_type">
+    <td><CopyableCode code="parent_type" /></td>
+    <td><code>string</code></td>
+    <td> (wire: parentType)</td>
+</tr>
 <tr id="parameter-resource">
     <td><CopyableCode code="resource" /></td>
     <td><code>string</code></td>
@@ -203,20 +208,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-assetTypes">
-    <td><CopyableCode code="assetTypes" /></td>
+<tr id="parameter-asset_types">
+    <td><CopyableCode code="asset_types" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: assetTypes)</td>
 </tr>
 <tr id="parameter-constraint">
     <td><CopyableCode code="constraint" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-contentType">
-    <td><CopyableCode code="contentType" /></td>
+<tr id="parameter-content_type">
+    <td><CopyableCode code="content_type" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: contentType)</td>
 </tr>
 <tr id="parameter-destinationParent">
     <td><CopyableCode code="destinationParent" /></td>
@@ -238,15 +243,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-readTime">
-    <td><CopyableCode code="readTime" /></td>
-    <td><code>string (google-datetime)</code></td>
-    <td></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
+    <td><code>integer (int32)</code></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-relationshipTypes">
-    <td><CopyableCode code="relationshipTypes" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
+</tr>
+<tr id="parameter-read_time">
+    <td><CopyableCode code="read_time" /></td>
+    <td><code>string (google-datetime)</code></td>
+    <td> (wire: readTime)</td>
+</tr>
+<tr id="parameter-relationship_types">
+    <td><CopyableCode code="relationship_types" /></td>
+    <td><code>string</code></td>
+    <td> (wire: relationshipTypes)</td>
 </tr>
 <tr id="parameter-view">
     <td><CopyableCode code="view" /></td>
@@ -285,14 +300,14 @@ resource,
 servicePerimeter,
 updateTime
 FROM google.cloudasset.assets
-WHERE parentType = '{{ parentType }}' -- required
+WHERE parent_type = '{{ parent_type }}' -- required
 AND parent = '{{ parent }}' -- required
-AND assetTypes = '{{ assetTypes }}'
-AND contentType = '{{ contentType }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND readTime = '{{ readTime }}'
-AND relationshipTypes = '{{ relationshipTypes }}'
+AND asset_types = '{{ asset_types }}'
+AND content_type = '{{ content_type }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND read_time = '{{ read_time }}'
+AND relationship_types = '{{ relationship_types }}'
 ;
 ```
 </TabItem>
@@ -300,6 +315,8 @@ AND relationshipTypes = '{{ relationshipTypes }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="analyze_move"

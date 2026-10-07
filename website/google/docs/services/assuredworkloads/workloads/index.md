@@ -317,35 +317,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workloadsId"><code>workloadsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workloads_id"><code>workloads_id</code></a></td>
     <td></td>
     <td>Gets Assured Workload associated with a CRM Node</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists Assured Workloads under a CRM Node.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-externalId"><code>externalId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
+    <td><a href="#parameter-external_id"><code>external_id</code></a></td>
     <td>Creates Assured Workload.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workloadsId"><code>workloadsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workloads_id"><code>workloads_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates an existing workload. Currently allows updating of workload display_name and labels. For force updates don't set etag field in the Workload. Only one update operation per workload can be in progress.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workloadsId"><code>workloadsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workloads_id"><code>workloads_id</code></a></td>
     <td><a href="#parameter-etag"><code>etag</code></a></td>
     <td>Deletes the workload. Make sure that workload's direct children are already in a deleted state, otherwise the request will fail with a FAILED_PRECONDITION error. In addition to assuredworkloads.workload.delete permission, the user should also have orgpolicy.policy.set permission on the deleted folder to remove Assured Workloads OrgPolicies.</td>
 </tr>
@@ -405,15 +405,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-organizationsId">
     <td><CopyableCode code="organizationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: organizationsId)</td>
+</tr>
 <tr id="parameter-workloadsId">
     <td><CopyableCode code="workloadsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-workloads_id">
+    <td><CopyableCode code="workloads_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: workloadsId)</td>
 </tr>
 <tr id="parameter-assetTypes">
     <td><CopyableCode code="assetTypes" /></td>
@@ -425,10 +440,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-externalId">
-    <td><CopyableCode code="externalId" /></td>
+<tr id="parameter-external_id">
+    <td><CopyableCode code="external_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: externalId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
@@ -445,15 +460,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
+    <td><code>integer (int32)</code></td>
+    <td> (wire: pageSize)</td>
+</tr>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
+    <td><code>string</code></td>
+    <td> (wire: pageToken)</td>
+</tr>
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -497,9 +522,9 @@ saaEnrollmentResponse,
 violationNotificationsEnabled,
 workloadOptions
 FROM google.assuredworkloads.workloads
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND workloadsId = '{{ workloadsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND workloads_id = '{{ workloads_id }}' -- required
 ;
 ```
 </TabItem>
@@ -533,11 +558,11 @@ saaEnrollmentResponse,
 violationNotificationsEnabled,
 workloadOptions
 FROM google.assuredworkloads.workloads
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -574,9 +599,9 @@ data__provisionedResourcesParent,
 data__resourceSettings,
 data__violationNotificationsEnabled,
 data__workloadOptions,
-organizationsId,
-locationsId,
-externalId
+organizations_id,
+locations_id,
+external_id
 )
 SELECT 
 '{{ billingAccount }}',
@@ -594,9 +619,9 @@ SELECT
 '{{ resourceSettings }}',
 {{ violationNotificationsEnabled }},
 '{{ workloadOptions }}',
-'{{ organizationsId }}',
-'{{ locationsId }}',
-'{{ externalId }}'
+'{{ organizations_id }}',
+'{{ locations_id }}',
+'{{ external_id }}'
 RETURNING
 name,
 done,
@@ -611,11 +636,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: workloads
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the workloads resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
+    - name: locations_id
+      value: "{{ locations_id }}"
       description: Required parameter for the workloads resource.
     - name: billingAccount
       value: "{{ billingAccount }}"
@@ -689,8 +714,8 @@ response
         Optional. Options to be set for the given created workload.
       value:
         kajEnrollmentType: "{{ kajEnrollmentType }}"
-    - name: externalId
-      value: "{{ externalId }}"
+    - name: external_id
+      value: "{{ external_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -728,10 +753,10 @@ data__resourceSettings = '{{ resourceSettings }}',
 data__violationNotificationsEnabled = {{ violationNotificationsEnabled }},
 data__workloadOptions = '{{ workloadOptions }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND workloadsId = '{{ workloadsId }}' --required
-AND updateMask = '{{ updateMask}}'
+organizations_id = '{{ organizations_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND workloads_id = '{{ workloads_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 billingAccount,
@@ -775,9 +800,9 @@ Deletes the workload. Make sure that workload's direct children are already in a
 
 ```sql
 DELETE FROM google.assuredworkloads.workloads
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND workloadsId = '{{ workloadsId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND workloads_id = '{{ workloads_id }}' --required
 AND etag = '{{ etag }}'
 ;
 ```
@@ -786,6 +811,8 @@ AND etag = '{{ etag }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="analyze_workload_move"

@@ -53,7 +53,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#check_compatibility"><CopyableCode code="check_compatibility" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-schemaRegistriesId"><code>schemaRegistriesId</code></a>, <a href="#parameter-compatibilityId"><code>compatibilityId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-schemaRegistriesId"><code>schemaRegistriesId</code></a>, <a href="#parameter-contextsId"><code>contextsId</code></a>, <a href="#parameter-compatibilityId"><code>compatibilityId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Check compatibility of a schema with all versions or a specific version of a subject.</td>
 </tr>
@@ -78,6 +78,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-contextsId">
+    <td><CopyableCode code="contextsId" /></td>
+    <td><code>string</code></td>
+    <td></td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
@@ -86,7 +91,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-schemaRegistriesId">
     <td><CopyableCode code="schemaRegistriesId" /></td>
@@ -97,6 +102,8 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 </table>
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="check_compatibility"
@@ -110,10 +117,11 @@ Check compatibility of a schema with all versions or a specific version of a sub
 
 ```sql
 EXEC google.managedkafka.compatibility.check_compatibility 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @schemaRegistriesId='{{ schemaRegistriesId }}' --required, 
-@compatibilityId='{{ compatibilityId }}' --required 
+@contextsId='{{ contextsId }}' --required, 
+@compatibilityId='{{ compatibilityId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "references": "{{ references }}", 

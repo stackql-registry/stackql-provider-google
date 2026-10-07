@@ -53,9 +53,16 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#send"><CopyableCode code="send" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a>, <a href="#parameter-versionsId"><code>versionsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a>, <a href="#parameter-versionsId"><code>versionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Sends a message to an agent.</td>
+</tr>
+<tr>
+    <td><a href="#stream"><CopyableCode code="stream" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a>, <a href="#parameter-versionsId"><code>versionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td></td>
+    <td>Sends a streaming message to an agent, allowing for real-time interaction and status updates. Streaming version of `SendMessage`</td>
 </tr>
 </tbody>
 </table>
@@ -86,7 +93,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-versionsId">
     <td><CopyableCode code="versionsId" /></td>
@@ -98,10 +105,13 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
     defaultValue="send"
     values={[
-        { label: 'send', value: 'send' }
+        { label: 'send', value: 'send' },
+        { label: 'stream', value: 'stream' }
     ]}
 >
 <TabItem value="send">
@@ -110,10 +120,29 @@ Sends a message to an agent.
 
 ```sql
 EXEC google.ces.message.send 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @appsId='{{ appsId }}' --required, 
-@versionsId='{{ versionsId }}' --required 
+@versionsId='{{ versionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
+@@json=
+'{
+"configuration": "{{ configuration }}", 
+"message": "{{ message }}", 
+"metadata": "{{ metadata }}"
+}'
+;
+```
+</TabItem>
+<TabItem value="stream">
+
+Sends a streaming message to an agent, allowing for real-time interaction and status updates. Streaming version of `SendMessage`
+
+```sql
+EXEC google.ces.message.stream 
+@locationsId='{{ locationsId }}' --required, 
+@appsId='{{ appsId }}' --required, 
+@versionsId='{{ versionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "configuration": "{{ configuration }}", 

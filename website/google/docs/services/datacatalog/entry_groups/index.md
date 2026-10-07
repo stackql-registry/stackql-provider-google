@@ -137,35 +137,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_entry_groups_get"><CopyableCode code="projects_locations_entry_groups_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-entryGroupsId"><code>entryGroupsId</code></a></td>
-    <td><a href="#parameter-readMask"><code>readMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-entry_groups_id"><code>entry_groups_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-read_mask"><code>read_mask</code></a></td>
     <td>Gets an entry group.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_entry_groups_list"><CopyableCode code="projects_locations_entry_groups_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists entry groups.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_entry_groups_create"><CopyableCode code="projects_locations_entry_groups_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-entryGroupId"><code>entryGroupId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-entry_group_id"><code>entry_group_id</code></a></td>
     <td>Creates an entry group. An entry group contains logically related entries together with [Cloud Identity and Access Management](https://cloud.google.com/data-catalog/docs/concepts/iam) policies. These policies specify users who can create, edit, and view entries within entry groups. Data Catalog automatically creates entry groups with names that start with the `@` symbol for the following resources: * BigQuery entries (`@bigquery`) * Pub/Sub topics (`@pubsub`) * Dataproc Metastore services (`@dataproc_metastore_&#123;SERVICE_NAME_HASH&#125;`) You can create your own entry groups for Cloud Storage fileset entries and custom entries together with the corresponding IAM policies. User-created entry groups can't contain the `@` symbol, it is reserved for automatically created groups. Entry groups, like entries, can be searched. A maximum of 10,000 entry groups may be created per organization across all locations. You must enable the Data Catalog API in the project identified by the `parent` parameter. For more information, see [Data Catalog resource project](https://cloud.google.com/data-catalog/docs/concepts/resource-project).</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_entry_groups_patch"><CopyableCode code="projects_locations_entry_groups_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-entryGroupsId"><code>entryGroupsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-entry_groups_id"><code>entry_groups_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates an entry group. You must enable the Data Catalog API in the project identified by the `entry_group.name` parameter. For more information, see [Data Catalog resource project](https://cloud.google.com/data-catalog/docs/concepts/resource-project).</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_entry_groups_delete"><CopyableCode code="projects_locations_entry_groups_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-entryGroupsId"><code>entryGroupsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-entry_groups_id"><code>entry_groups_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-force"><code>force</code></a></td>
     <td>Deletes an entry group. You must enable the Data Catalog API in the project identified by the `name` parameter. For more information, see [Data Catalog resource project](https://cloud.google.com/data-catalog/docs/concepts/resource-project).</td>
 </tr>
@@ -185,50 +185,50 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-entryGroupsId">
-    <td><CopyableCode code="entryGroupsId" /></td>
+<tr id="parameter-entry_groups_id">
+    <td><CopyableCode code="entry_groups_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: entryGroupsId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-entryGroupId">
-    <td><CopyableCode code="entryGroupId" /></td>
+<tr id="parameter-entry_group_id">
+    <td><CopyableCode code="entry_group_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: entryGroupId)</td>
 </tr>
 <tr id="parameter-force">
     <td><CopyableCode code="force" /></td>
     <td><code>boolean</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-readMask">
-    <td><CopyableCode code="readMask" /></td>
+<tr id="parameter-read_mask">
+    <td><CopyableCode code="read_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: readMask)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -254,10 +254,10 @@ description,
 displayName,
 transferredToDataplex
 FROM google.datacatalog.entry_groups
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND entryGroupsId = '{{ entryGroupsId }}' -- required
-AND readMask = '{{ readMask }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND entry_groups_id = '{{ entry_groups_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND read_mask = '{{ read_mask }}'
 ;
 ```
 </TabItem>
@@ -273,10 +273,10 @@ description,
 displayName,
 transferredToDataplex
 FROM google.datacatalog.entry_groups
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -302,18 +302,18 @@ data__description,
 data__displayName,
 data__name,
 data__transferredToDataplex,
+locations_id,
 projectsId,
-locationsId,
-entryGroupId
+entry_group_id
 )
 SELECT 
 '{{ description }}',
 '{{ displayName }}',
 '{{ name }}',
 {{ transferredToDataplex }},
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ entryGroupId }}'
+'{{ entry_group_id }}'
 RETURNING
 name,
 dataCatalogTimestamps,
@@ -328,11 +328,11 @@ transferredToDataplex
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: entry_groups
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the entry_groups resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the entry_groups resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the entry_groups resource.
     - name: description
       value: "{{ description }}"
@@ -350,8 +350,8 @@ transferredToDataplex
       value: {{ transferredToDataplex }}
       description: |
         Optional. When set to [true], it means DataCatalog EntryGroup was transferred to Dataplex Universal Catalog. It makes EntryGroup and its Entries to be read-only in DataCatalog. However, new Tags on EntryGroup and its Entries can be created. After setting the flag to [true] it cannot be unset.
-    - name: entryGroupId
-      value: "{{ entryGroupId }}"
+    - name: entry_group_id
+      value: "{{ entry_group_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -378,10 +378,10 @@ data__displayName = '{{ displayName }}',
 data__name = '{{ name }}',
 data__transferredToDataplex = {{ transferredToDataplex }}
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND entryGroupsId = '{{ entryGroupsId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND entry_groups_id = '{{ entry_groups_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 dataCatalogTimestamps,
@@ -407,9 +407,9 @@ Deletes an entry group. You must enable the Data Catalog API in the project iden
 
 ```sql
 DELETE FROM google.datacatalog.entry_groups
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND entryGroupsId = '{{ entryGroupsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND entry_groups_id = '{{ entry_groups_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 AND force = '{{ force }}'
 ;
 ```

@@ -82,21 +82,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_environments_keystores_get"><CopyableCode code="organizations_environments_keystores_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-keystoresId"><code>keystoresId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-keystores_id"><code>keystores_id</code></a></td>
     <td></td>
     <td>Gets a keystore or truststore.</td>
 </tr>
 <tr>
     <td><a href="#organizations_environments_keystores_create"><CopyableCode code="organizations_environments_keystores_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a></td>
     <td><a href="#parameter-name"><code>name</code></a></td>
     <td>Creates a keystore or truststore. - Keystore: Contains certificates and their associated keys. - Truststore: Contains trusted certificates used to validate a server's certificate. These certificates are typically self-signed certificates or certificates that are not signed by a trusted CA.</td>
 </tr>
 <tr>
     <td><a href="#organizations_environments_keystores_delete"><CopyableCode code="organizations_environments_keystores_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-keystoresId"><code>keystoresId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-keystores_id"><code>keystores_id</code></a></td>
     <td></td>
     <td>Deletes a keystore or truststore.</td>
 </tr>
@@ -116,20 +116,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-environmentsId">
-    <td><CopyableCode code="environmentsId" /></td>
+<tr id="parameter-environments_id">
+    <td><CopyableCode code="environments_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: environmentsId)</td>
 </tr>
-<tr id="parameter-keystoresId">
-    <td><CopyableCode code="keystoresId" /></td>
+<tr id="parameter-keystores_id">
+    <td><CopyableCode code="keystores_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: keystoresId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
 <tr id="parameter-name">
     <td><CopyableCode code="name" /></td>
@@ -156,9 +156,9 @@ SELECT
 name,
 aliases
 FROM google.apigee.keystores
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND environmentsId = '{{ environmentsId }}' -- required
-AND keystoresId = '{{ keystoresId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND environments_id = '{{ environments_id }}' -- required
+AND keystores_id = '{{ keystores_id }}' -- required
 ;
 ```
 </TabItem>
@@ -181,14 +181,14 @@ Creates a keystore or truststore. - Keystore: Contains certificates and their as
 ```sql
 INSERT INTO google.apigee.keystores (
 data__name,
-organizationsId,
-environmentsId,
+organizations_id,
+environments_id,
 name
 )
 SELECT 
 '{{ name }}',
-'{{ organizationsId }}',
-'{{ environmentsId }}',
+'{{ organizations_id }}',
+'{{ environments_id }}',
 '{{ name }}'
 RETURNING
 name,
@@ -201,11 +201,11 @@ aliases
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: keystores
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the keystores resource.
-    - name: environmentsId
-      value: "{{ environmentsId }}"
+    - name: environments_id
+      value: "{{ environments_id }}"
       description: Required parameter for the keystores resource.
     - name: name
       value: "{{ name }}"
@@ -233,9 +233,9 @@ Deletes a keystore or truststore.
 
 ```sql
 DELETE FROM google.apigee.keystores
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND environmentsId = '{{ environmentsId }}' --required
-AND keystoresId = '{{ keystoresId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND environments_id = '{{ environments_id }}' --required
+AND keystores_id = '{{ keystores_id }}' --required
 ;
 ```
 </TabItem>

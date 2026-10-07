@@ -117,35 +117,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-synonymSetsId"><code>synonymSetsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-synonym_sets_id"><code>synonym_sets_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a SynonymSet for a particular context. Throws a NOT_FOUND exception if the Synonymset does not exist</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Returns all SynonymSets (for all contexts) for the specified location.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates a SynonymSet for a single context. Throws an ALREADY_EXISTS exception if a synonymset already exists for the context.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-synonymSetsId"><code>synonymSetsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-synonym_sets_id"><code>synonym_sets_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Remove the existing SynonymSet for the context and replaces it with a new one. Throws a NOT_FOUND exception if the SynonymSet is not found.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-synonymSetsId"><code>synonymSetsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-synonym_sets_id"><code>synonym_sets_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a SynonymSet for a given context. Throws a NOT_FOUND exception if the SynonymSet is not found.</td>
 </tr>
@@ -165,30 +165,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-synonymSetsId">
-    <td><CopyableCode code="synonymSetsId" /></td>
+<tr id="parameter-synonym_sets_id">
+    <td><CopyableCode code="synonym_sets_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: synonymSetsId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -212,9 +212,9 @@ name,
 context,
 synonyms
 FROM google.contentwarehouse.synonym_sets
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND synonymSetsId = '{{ synonymSetsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND synonym_sets_id = '{{ synonym_sets_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -228,10 +228,10 @@ name,
 context,
 synonyms
 FROM google.contentwarehouse.synonym_sets
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -256,15 +256,15 @@ INSERT INTO google.contentwarehouse.synonym_sets (
 data__context,
 data__name,
 data__synonyms,
-projectsId,
-locationsId
+locations_id,
+projectsId
 )
 SELECT 
 '{{ context }}',
 '{{ name }}',
 '{{ synonyms }}',
-'{{ projectsId }}',
-'{{ locationsId }}'
+'{{ locations_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 context,
@@ -277,11 +277,11 @@ synonyms
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: synonym_sets
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the synonym_sets resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the synonym_sets resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the synonym_sets resource.
     - name: context
       value: "{{ context }}"
@@ -321,9 +321,9 @@ data__context = '{{ context }}',
 data__name = '{{ name }}',
 data__synonyms = '{{ synonyms }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND synonymSetsId = '{{ synonymSetsId }}' --required
+locations_id = '{{ locations_id }}' --required
+AND synonym_sets_id = '{{ synonym_sets_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 RETURNING
 name,
 context,
@@ -347,9 +347,9 @@ Deletes a SynonymSet for a given context. Throws a NOT_FOUND exception if the Sy
 
 ```sql
 DELETE FROM google.contentwarehouse.synonym_sets
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND synonymSetsId = '{{ synonymSetsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND synonym_sets_id = '{{ synonym_sets_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

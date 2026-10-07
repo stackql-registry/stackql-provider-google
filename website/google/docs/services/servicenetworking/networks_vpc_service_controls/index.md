@@ -77,7 +77,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_vpc_service_controls"><CopyableCode code="get_vpc_service_controls" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-servicesId"><code>servicesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-networksId"><code>networksId</code></a></td>
+    <td><a href="#parameter-services_id"><code>services_id</code></a>, <a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-networks_id"><code>networks_id</code></a></td>
     <td></td>
     <td>Consumers use this method to find out the state of VPC Service Controls. The controls could be enabled or disabled for a connection.</td>
 </tr>
@@ -97,20 +97,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-networksId">
-    <td><CopyableCode code="networksId" /></td>
+<tr id="parameter-networks_id">
+    <td><CopyableCode code="networks_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: networksId)</td>
 </tr>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
 </tr>
-<tr id="parameter-servicesId">
-    <td><CopyableCode code="servicesId" /></td>
+<tr id="parameter-services_id">
+    <td><CopyableCode code="services_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: servicesId)</td>
 </tr>
 </tbody>
 </table>
@@ -131,9 +131,9 @@ Consumers use this method to find out the state of VPC Service Controls. The con
 SELECT
 enabled
 FROM google.servicenetworking.networks_vpc_service_controls
-WHERE servicesId = '{{ servicesId }}' -- required
-AND projectsId = '{{ projectsId }}' -- required
-AND networksId = '{{ networksId }}' -- required
+WHERE services_id = '{{ services_id }}' -- required
+AND projects_id = '{{ projects_id }}' -- required
+AND networks_id = '{{ networks_id }}' -- required
 ;
 ```
 </TabItem>

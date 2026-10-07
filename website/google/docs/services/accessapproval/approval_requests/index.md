@@ -477,43 +477,43 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#folders_approval_requests_get"><CopyableCode code="folders_approval_requests_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-approvalRequestsId"><code>approvalRequestsId</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-approval_requests_id"><code>approval_requests_id</code></a></td>
     <td></td>
     <td>Gets an approval request. Returns NOT_FOUND if the request does not exist.</td>
 </tr>
 <tr>
     <td><a href="#organizations_approval_requests_get"><CopyableCode code="organizations_approval_requests_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-approvalRequestsId"><code>approvalRequestsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-approval_requests_id"><code>approval_requests_id</code></a></td>
     <td></td>
     <td>Gets an approval request. Returns NOT_FOUND if the request does not exist.</td>
 </tr>
 <tr>
     <td><a href="#projects_approval_requests_get"><CopyableCode code="projects_approval_requests_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-approvalRequestsId"><code>approvalRequestsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-approval_requests_id"><code>approval_requests_id</code></a></td>
     <td></td>
     <td>Gets an approval request. Returns NOT_FOUND if the request does not exist.</td>
 </tr>
 <tr>
     <td><a href="#folders_approval_requests_list"><CopyableCode code="folders_approval_requests_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists approval requests associated with a project, folder, or organization. Approval requests can be filtered by state (pending, active, dismissed). The order is reverse chronological.</td>
 </tr>
 <tr>
     <td><a href="#organizations_approval_requests_list"><CopyableCode code="organizations_approval_requests_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists approval requests associated with a project, folder, or organization. Approval requests can be filtered by state (pending, active, dismissed). The order is reverse chronological.</td>
 </tr>
 <tr>
     <td><a href="#projects_approval_requests_list"><CopyableCode code="projects_approval_requests_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists approval requests associated with a project, folder, or organization. Approval requests can be filtered by state (pending, active, dismissed). The order is reverse chronological.</td>
 </tr>
 <tr>
@@ -600,35 +600,55 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-approval_requests_id">
+    <td><CopyableCode code="approval_requests_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: approvalRequestsId)</td>
+</tr>
 <tr id="parameter-foldersId">
     <td><CopyableCode code="foldersId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-folders_id">
+    <td><CopyableCode code="folders_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: foldersId)</td>
 </tr>
 <tr id="parameter-organizationsId">
     <td><CopyableCode code="organizationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: organizationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: projectsId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -664,8 +684,8 @@ requestedReason,
 requestedResourceName,
 requestedResourceProperties
 FROM google.accessapproval.approval_requests
-WHERE foldersId = '{{ foldersId }}' -- required
-AND approvalRequestsId = '{{ approvalRequestsId }}' -- required
+WHERE folders_id = '{{ folders_id }}' -- required
+AND approval_requests_id = '{{ approval_requests_id }}' -- required
 ;
 ```
 </TabItem>
@@ -687,8 +707,8 @@ requestedReason,
 requestedResourceName,
 requestedResourceProperties
 FROM google.accessapproval.approval_requests
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND approvalRequestsId = '{{ approvalRequestsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND approval_requests_id = '{{ approval_requests_id }}' -- required
 ;
 ```
 </TabItem>
@@ -710,8 +730,8 @@ requestedReason,
 requestedResourceName,
 requestedResourceProperties
 FROM google.accessapproval.approval_requests
-WHERE projectsId = '{{ projectsId }}' -- required
-AND approvalRequestsId = '{{ approvalRequestsId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND approval_requests_id = '{{ approval_requests_id }}' -- required
 ;
 ```
 </TabItem>
@@ -733,10 +753,10 @@ requestedReason,
 requestedResourceName,
 requestedResourceProperties
 FROM google.accessapproval.approval_requests
-WHERE foldersId = '{{ foldersId }}' -- required
+WHERE folders_id = '{{ folders_id }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -758,10 +778,10 @@ requestedReason,
 requestedResourceName,
 requestedResourceProperties
 FROM google.accessapproval.approval_requests
-WHERE organizationsId = '{{ organizationsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -783,10 +803,10 @@ requestedReason,
 requestedResourceName,
 requestedResourceProperties
 FROM google.accessapproval.approval_requests
-WHERE projectsId = '{{ projectsId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -794,6 +814,8 @@ AND pageToken = '{{ pageToken }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="folders_approval_requests_approve"

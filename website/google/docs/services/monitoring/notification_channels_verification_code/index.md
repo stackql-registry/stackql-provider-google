@@ -82,7 +82,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_notification_channels_get_verification_code"><CopyableCode code="projects_notification_channels_get_verification_code" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-notificationChannelsId"><code>notificationChannelsId</code></a></td>
+    <td><a href="#parameter-notification_channels_id"><code>notification_channels_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Requests a verification code for an already verified channel that can then be used in a call to VerifyNotificationChannel() on a different channel with an equivalent identity in the same or in a different project. This makes it possible to copy a channel between projects without requiring manual reverification of the channel. If the channel is not in the verified state, this method will fail (in other words, this may only be used if the SendNotificationChannelVerificationCode and VerifyNotificationChannel paths have already been used to put the given channel into the verified state).There is no guarantee that the verification codes returned by this method will be of a similar structure or form as the ones that are delivered to the channel via SendNotificationChannelVerificationCode; while VerifyNotificationChannel() will recognize both the codes delivered via SendNotificationChannelVerificationCode() and returned from GetNotificationChannelVerificationCode(), it is typically the case that the verification codes delivered via SendNotificationChannelVerificationCode() will be shorter and also have a shorter expiration (e.g. codes such as "G-123456") whereas GetVerificationCode() will typically return a much longer, websafe base 64 encoded string that has a longer expiration time.</td>
 </tr>
@@ -102,15 +102,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-notificationChannelsId">
-    <td><CopyableCode code="notificationChannelsId" /></td>
+<tr id="parameter-notification_channels_id">
+    <td><CopyableCode code="notification_channels_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: notificationChannelsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 </tbody>
 </table>
@@ -132,8 +132,8 @@ SELECT
 code,
 expireTime
 FROM google.monitoring.notification_channels_verification_code
-WHERE projectsId = '{{ projectsId }}' -- required
-AND notificationChannelsId = '{{ notificationChannelsId }}' -- required
+WHERE notification_channels_id = '{{ notification_channels_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>

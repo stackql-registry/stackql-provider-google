@@ -197,35 +197,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_data_attribute_bindings_get"><CopyableCode code="projects_locations_data_attribute_bindings_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataAttributeBindingsId"><code>dataAttributeBindingsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_attribute_bindings_id"><code>data_attribute_bindings_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Retrieves a DataAttributeBinding resource.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_attribute_bindings_list"><CopyableCode code="projects_locations_data_attribute_bindings_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists DataAttributeBinding resources in a project and location.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_attribute_bindings_create"><CopyableCode code="projects_locations_data_attribute_bindings_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-dataAttributeBindingId"><code>dataAttributeBindingId</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-data_attribute_binding_id"><code>data_attribute_binding_id</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Create a DataAttributeBinding resource.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_attribute_bindings_patch"><CopyableCode code="projects_locations_data_attribute_bindings_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataAttributeBindingsId"><code>dataAttributeBindingsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_attribute_bindings_id"><code>data_attribute_bindings_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Updates a DataAttributeBinding resource.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_attribute_bindings_delete"><CopyableCode code="projects_locations_data_attribute_bindings_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataAttributeBindingsId"><code>dataAttributeBindingsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_attribute_bindings_id"><code>data_attribute_bindings_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-etag"><code>etag</code></a></td>
     <td>Deletes a DataAttributeBinding resource. All attributes within the DataAttributeBinding must be deleted before the DataAttributeBinding can be deleted.</td>
 </tr>
@@ -245,25 +245,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-dataAttributeBindingsId">
-    <td><CopyableCode code="dataAttributeBindingsId" /></td>
+<tr id="parameter-data_attribute_bindings_id">
+    <td><CopyableCode code="data_attribute_bindings_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: dataAttributeBindingsId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-dataAttributeBindingId">
-    <td><CopyableCode code="dataAttributeBindingId" /></td>
+<tr id="parameter-data_attribute_binding_id">
+    <td><CopyableCode code="data_attribute_binding_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: dataAttributeBindingId)</td>
 </tr>
 <tr id="parameter-etag">
     <td><CopyableCode code="etag" /></td>
@@ -275,30 +275,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
-<tr id="parameter-validateOnly">
-    <td><CopyableCode code="validateOnly" /></td>
+<tr id="parameter-validate_only">
+    <td><CopyableCode code="validate_only" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: validateOnly)</td>
 </tr>
 </tbody>
 </table>
@@ -330,9 +330,9 @@ resource,
 uid,
 updateTime
 FROM google.dataplex.data_attribute_bindings
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND dataAttributeBindingsId = '{{ dataAttributeBindingsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND data_attribute_bindings_id = '{{ data_attribute_bindings_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -354,12 +354,12 @@ resource,
 uid,
 updateTime
 FROM google.dataplex.data_attribute_bindings
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -388,10 +388,10 @@ data__etag,
 data__labels,
 data__paths,
 data__resource,
+locations_id,
 projectsId,
-locationsId,
-dataAttributeBindingId,
-validateOnly
+data_attribute_binding_id,
+validate_only
 )
 SELECT 
 '{{ attributes }}',
@@ -401,10 +401,10 @@ SELECT
 '{{ labels }}',
 '{{ paths }}',
 '{{ resource }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ dataAttributeBindingId }}',
-'{{ validateOnly }}'
+'{{ data_attribute_binding_id }}',
+'{{ validate_only }}'
 RETURNING
 name,
 done,
@@ -419,11 +419,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: data_attribute_bindings
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the data_attribute_bindings resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the data_attribute_bindings resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the data_attribute_bindings resource.
     - name: attributes
       value:
@@ -456,10 +456,10 @@ response
       value: "{{ resource }}"
       description: |
         Optional. Immutable. The resource name of the resource that is associated to attributes. Presently, only entity resource is supported in the form: projects/{project}/locations/{location}/lakes/{lake}/zones/{zone}/entities/{entity_id} Must belong in the same project and region as the attribute binding, and there can only exist one active binding for a resource.
-    - name: dataAttributeBindingId
-      value: "{{ dataAttributeBindingId }}"
-    - name: validateOnly
-      value: {{ validateOnly }}
+    - name: data_attribute_binding_id
+      value: "{{ data_attribute_binding_id }}"
+    - name: validate_only
+      value: {{ validate_only }}
 `}</CodeBlock>
 
 </TabItem>
@@ -489,11 +489,11 @@ data__labels = '{{ labels }}',
 data__paths = '{{ paths }}',
 data__resource = '{{ resource }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND dataAttributeBindingsId = '{{ dataAttributeBindingsId }}' --required
-AND updateMask = '{{ updateMask}}'
-AND validateOnly = {{ validateOnly}}
+locations_id = '{{ locations_id }}' --required
+AND data_attribute_bindings_id = '{{ data_attribute_bindings_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
+AND validate_only = {{ validate_only}}
 RETURNING
 name,
 done,
@@ -519,9 +519,9 @@ Deletes a DataAttributeBinding resource. All attributes within the DataAttribute
 
 ```sql
 DELETE FROM google.dataplex.data_attribute_bindings
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND dataAttributeBindingsId = '{{ dataAttributeBindingsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND data_attribute_bindings_id = '{{ data_attribute_bindings_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 AND etag = '{{ etag }}'
 ;
 ```

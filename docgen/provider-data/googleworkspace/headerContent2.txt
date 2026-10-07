@@ -93,6 +93,19 @@ stackql.exe shell --auth=$Auth
 
 </details>
 
+## Parameter casing
+
+Parameters in a `WHERE` clause accept a `snake_case` alias as well as the API's native name, so both of these work and issue the identical request:
+
+```sql
+SELECT name FROM googleworkspace.drivev3.files WHERE page_size = 10;
+SELECT name FROM googleworkspace.drivev3.files WHERE pageSize = 10;
+```
+
+The native name is matched first and an alias never shadows a real parameter, so existing queries are unaffected. Names that begin with an acronym (`IPProtocol`) may not resolve from their snake spelling - use the native name reported by `SHOW METHODS`.
+
+> Request **body** fields are different: `data__` columns take the API's native casing exactly as reported by `SHOW INSERT` and `DESCRIBE` - for example <CopyableCode code="data__mimeType" />, not `data__mime_type`. A snake_case body key is passed to the API unchanged, which generally means it is ignored without raising an error.
+
 ## Find files in Drive
 
 Drive queries are filtered server-side with the `q` parameter, using [Drive query syntax](https://developers.google.com/drive/api/guides/search-files):

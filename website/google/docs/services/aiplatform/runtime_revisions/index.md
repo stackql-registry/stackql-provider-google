@@ -53,14 +53,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#query"><CopyableCode code="query" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-reasoningEnginesId"><code>reasoningEnginesId</code></a>, <a href="#parameter-runtimeRevisionsId"><code>runtimeRevisionsId</code></a></td>
+    <td><a href="#parameter-reasoningEnginesId"><code>reasoningEnginesId</code></a>, <a href="#parameter-runtimeRevisionsId"><code>runtimeRevisionsId</code></a></td>
     <td></td>
     <td>Queries using a reasoning engine.</td>
 </tr>
 <tr>
     <td><a href="#stream_query"><CopyableCode code="stream_query" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-reasoningEnginesId"><code>reasoningEnginesId</code></a>, <a href="#parameter-runtimeRevisionsId"><code>runtimeRevisionsId</code></a></td>
+    <td><a href="#parameter-reasoningEnginesId"><code>reasoningEnginesId</code></a>, <a href="#parameter-runtimeRevisionsId"><code>runtimeRevisionsId</code></a></td>
     <td></td>
     <td>Streams queries using a reasoning engine.</td>
 </tr>
@@ -80,16 +80,6 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
-    <td><code>string</code></td>
-    <td></td>
-</tr>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
-    <td><code>string</code></td>
-    <td></td>
-</tr>
 <tr id="parameter-reasoningEnginesId">
     <td><CopyableCode code="reasoningEnginesId" /></td>
     <td><code>string</code></td>
@@ -105,6 +95,8 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
     defaultValue="query"
     values={[
@@ -118,8 +110,6 @@ Queries using a reasoning engine.
 
 ```sql
 EXEC google.aiplatform.runtime_revisions.query 
-@projectsId='{{ projectsId }}' --required, 
-@locationsId='{{ locationsId }}' --required, 
 @reasoningEnginesId='{{ reasoningEnginesId }}' --required, 
 @runtimeRevisionsId='{{ runtimeRevisionsId }}' --required 
 @@json=
@@ -136,8 +126,6 @@ Streams queries using a reasoning engine.
 
 ```sql
 EXEC google.aiplatform.runtime_revisions.stream_query 
-@projectsId='{{ projectsId }}' --required, 
-@locationsId='{{ locationsId }}' --required, 
 @reasoningEnginesId='{{ reasoningEnginesId }}' --required, 
 @runtimeRevisionsId='{{ runtimeRevisionsId }}' --required 
 @@json=

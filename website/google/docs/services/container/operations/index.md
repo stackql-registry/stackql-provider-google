@@ -287,35 +287,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_operations_get"><CopyableCode code="projects_locations_operations_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a></td>
-    <td><a href="#parameter-operationId"><code>operationId</code></a>, <a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-zone"><code>zone</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-operations_id"><code>operations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-operation_id"><code>operation_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-zone"><code>zone</code></a></td>
     <td>Gets the specified operation.</td>
 </tr>
 <tr>
     <td><a href="#projects_zones_operations_get"><CopyableCode code="projects_zones_operations_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-operationId"><code>operationId</code></a></td>
+    <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-operation_id"><code>operation_id</code></a></td>
     <td><a href="#parameter-name"><code>name</code></a></td>
     <td>Gets the specified operation.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_operations_list"><CopyableCode code="projects_locations_operations_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-zone"><code>zone</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-zone"><code>zone</code></a></td>
     <td>Lists all operations in a project in a specific zone or all zones.</td>
 </tr>
 <tr>
     <td><a href="#projects_zones_operations_list"><CopyableCode code="projects_zones_operations_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-zone"><code>zone</code></a></td>
+    <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-zone"><code>zone</code></a></td>
     <td><a href="#parameter-parent"><code>parent</code></a></td>
     <td>Lists all operations in a project in a specific zone or all zones.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_operations_cancel"><CopyableCode code="projects_locations_operations_cancel" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Cancels the specified operation.</td>
 </tr>
@@ -347,25 +347,45 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-operationId">
     <td><CopyableCode code="operationId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-operation_id">
+    <td><CopyableCode code="operation_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: operationId)</td>
 </tr>
 <tr id="parameter-operationsId">
     <td><CopyableCode code="operationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-operations_id">
+    <td><CopyableCode code="operations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: operationsId)</td>
+</tr>
 <tr id="parameter-projectId">
     <td><CopyableCode code="projectId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-project_id">
+    <td><CopyableCode code="project_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: projectId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-zone">
     <td><CopyableCode code="zone" /></td>
@@ -377,20 +397,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-operationId">
-    <td><CopyableCode code="operationId" /></td>
+<tr id="parameter-operation_id">
+    <td><CopyableCode code="operation_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: operationId)</td>
 </tr>
 <tr id="parameter-parent">
     <td><CopyableCode code="parent" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-projectId">
-    <td><CopyableCode code="projectId" /></td>
+<tr id="parameter-project_id">
+    <td><CopyableCode code="project_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectId)</td>
 </tr>
 <tr id="parameter-zone">
     <td><CopyableCode code="zone" /></td>
@@ -433,11 +453,11 @@ statusMessage,
 targetLink,
 zone
 FROM google.container.operations
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND operationsId = '{{ operationsId }}' -- required
-AND operationId = '{{ operationId }}'
-AND projectId = '{{ projectId }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND operations_id = '{{ operations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND operation_id = '{{ operation_id }}'
+AND project_id = '{{ project_id }}'
 AND zone = '{{ zone }}'
 ;
 ```
@@ -464,9 +484,9 @@ statusMessage,
 targetLink,
 zone
 FROM google.container.operations
-WHERE projectId = '{{ projectId }}' -- required
+WHERE project_id = '{{ project_id }}' -- required
 AND zone = '{{ zone }}' -- required
-AND operationId = '{{ operationId }}' -- required
+AND operation_id = '{{ operation_id }}' -- required
 AND name = '{{ name }}'
 ;
 ```
@@ -480,9 +500,9 @@ SELECT
 missingZones,
 operations
 FROM google.container.operations
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND projectId = '{{ projectId }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND project_id = '{{ project_id }}'
 AND zone = '{{ zone }}'
 ;
 ```
@@ -496,7 +516,7 @@ SELECT
 missingZones,
 operations
 FROM google.container.operations
-WHERE projectId = '{{ projectId }}' -- required
+WHERE project_id = '{{ project_id }}' -- required
 AND zone = '{{ zone }}' -- required
 AND parent = '{{ parent }}'
 ;
@@ -506,6 +526,8 @@ AND parent = '{{ parent }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_locations_operations_cancel"
@@ -520,9 +542,9 @@ Cancels the specified operation.
 
 ```sql
 EXEC google.container.operations.projects_locations_operations_cancel 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@operationsId='{{ operationsId }}' --required 
+@operationsId='{{ operationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "name": "{{ name }}", 

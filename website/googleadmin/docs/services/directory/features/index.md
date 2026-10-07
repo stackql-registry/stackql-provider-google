@@ -117,7 +117,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-featureKey"><code>featureKey</code></a></td>
+    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-feature_key"><code>feature_key</code></a></td>
     <td></td>
     <td>Retrieves a feature.</td>
 </tr>
@@ -125,7 +125,7 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-customer"><code>customer</code></a></td>
-    <td><a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Retrieves a list of features for an account.</td>
 </tr>
 <tr>
@@ -138,21 +138,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-featureKey"><code>featureKey</code></a></td>
+    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-feature_key"><code>feature_key</code></a></td>
     <td></td>
     <td>Patches a feature.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-featureKey"><code>featureKey</code></a></td>
+    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-feature_key"><code>feature_key</code></a></td>
     <td></td>
     <td>Updates a feature.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-featureKey"><code>featureKey</code></a></td>
+    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-feature_key"><code>feature_key</code></a></td>
     <td></td>
     <td>Deletes a feature.</td>
 </tr>
@@ -184,25 +184,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-featureKey">
-    <td><CopyableCode code="featureKey" /></td>
+<tr id="parameter-feature_key">
+    <td><CopyableCode code="feature_key" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: featureKey)</td>
 </tr>
 <tr id="parameter-oldName">
     <td><CopyableCode code="oldName" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: maxResults)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -227,7 +227,7 @@ etags,
 kind
 FROM googleadmin.directory.features
 WHERE customer = '{{ customer }}' -- required
-AND featureKey = '{{ featureKey }}' -- required
+AND feature_key = '{{ feature_key }}' -- required
 ;
 ```
 </TabItem>
@@ -242,8 +242,8 @@ etags,
 kind
 FROM googleadmin.directory.features
 WHERE customer = '{{ customer }}' -- required
-AND maxResults = '{{ maxResults }}'
-AND pageToken = '{{ pageToken }}'
+AND max_results = '{{ max_results }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -265,15 +265,15 @@ Inserts a feature.
 
 ```sql
 INSERT INTO googleadmin.directory.features (
-data__name,
-data__kind,
 data__etags,
+data__kind,
+data__name,
 customer
 )
 SELECT 
-'{{ name }}',
-'{{ kind }}',
 '{{ etags }}',
+'{{ kind }}',
+'{{ name }}',
 '{{ customer }}'
 RETURNING
 name,
@@ -290,19 +290,19 @@ kind
     - name: customer
       value: "{{ customer }}"
       description: Required parameter for the features resource.
-    - name: name
-      value: "{{ name }}"
+    - name: etags
+      value: "{{ etags }}"
       description: |
-        The name of the feature.
+        ETag of the resource.
     - name: kind
       value: "{{ kind }}"
       description: |
         Kind of resource this is.
       default: admin#directory#resources#features#Feature
-    - name: etags
-      value: "{{ etags }}"
+    - name: name
+      value: "{{ name }}"
       description: |
-        ETag of the resource.
+        The name of the feature.
 `}</CodeBlock>
 
 </TabItem>
@@ -324,12 +324,12 @@ Patches a feature.
 ```sql
 UPDATE googleadmin.directory.features
 SET 
-data__name = '{{ name }}',
+data__etags = '{{ etags }}',
 data__kind = '{{ kind }}',
-data__etags = '{{ etags }}'
+data__name = '{{ name }}'
 WHERE 
 customer = '{{ customer }}' --required
-AND featureKey = '{{ featureKey }}' --required
+AND feature_key = '{{ feature_key }}' --required
 RETURNING
 name,
 etags,
@@ -354,12 +354,12 @@ Updates a feature.
 ```sql
 REPLACE googleadmin.directory.features
 SET 
-data__name = '{{ name }}',
+data__etags = '{{ etags }}',
 data__kind = '{{ kind }}',
-data__etags = '{{ etags }}'
+data__name = '{{ name }}'
 WHERE 
 customer = '{{ customer }}' --required
-AND featureKey = '{{ featureKey }}' --required
+AND feature_key = '{{ feature_key }}' --required
 RETURNING
 name,
 etags,
@@ -384,7 +384,7 @@ Deletes a feature.
 ```sql
 DELETE FROM googleadmin.directory.features
 WHERE customer = '{{ customer }}' --required
-AND featureKey = '{{ featureKey }}' --required
+AND feature_key = '{{ feature_key }}' --required
 ;
 ```
 </TabItem>
@@ -392,6 +392,8 @@ AND featureKey = '{{ featureKey }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="rename"

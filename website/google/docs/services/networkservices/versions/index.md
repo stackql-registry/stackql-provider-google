@@ -187,28 +187,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-wasmPluginsId"><code>wasmPluginsId</code></a>, <a href="#parameter-versionsId"><code>versionsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-wasm_plugins_id"><code>wasm_plugins_id</code></a>, <a href="#parameter-versions_id"><code>versions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets details of the specified `WasmPluginVersion` resource.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-wasmPluginsId"><code>wasmPluginsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-wasm_plugins_id"><code>wasm_plugins_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists `WasmPluginVersion` resources in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-wasmPluginsId"><code>wasmPluginsId</code></a></td>
-    <td><a href="#parameter-wasmPluginVersionId"><code>wasmPluginVersionId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-wasm_plugins_id"><code>wasm_plugins_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-wasm_plugin_version_id"><code>wasm_plugin_version_id</code></a></td>
     <td>Creates a new `WasmPluginVersion` resource in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-wasmPluginsId"><code>wasmPluginsId</code></a>, <a href="#parameter-versionsId"><code>versionsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-wasm_plugins_id"><code>wasm_plugins_id</code></a>, <a href="#parameter-versions_id"><code>versions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes the specified `WasmPluginVersion` resource.</td>
 </tr>
@@ -228,40 +228,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-versionsId">
-    <td><CopyableCode code="versionsId" /></td>
+<tr id="parameter-versions_id">
+    <td><CopyableCode code="versions_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: versionsId)</td>
 </tr>
-<tr id="parameter-wasmPluginsId">
-    <td><CopyableCode code="wasmPluginsId" /></td>
+<tr id="parameter-wasm_plugins_id">
+    <td><CopyableCode code="wasm_plugins_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: wasmPluginsId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-wasmPluginVersionId">
-    <td><CopyableCode code="wasmPluginVersionId" /></td>
+<tr id="parameter-wasm_plugin_version_id">
+    <td><CopyableCode code="wasm_plugin_version_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: wasmPluginVersionId)</td>
 </tr>
 </tbody>
 </table>
@@ -292,10 +292,10 @@ pluginConfigDigest,
 pluginConfigUri,
 updateTime
 FROM google.networkservices.versions
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND wasmPluginsId = '{{ wasmPluginsId }}' -- required
-AND versionsId = '{{ versionsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND wasm_plugins_id = '{{ wasm_plugins_id }}' -- required
+AND versions_id = '{{ versions_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -316,11 +316,11 @@ pluginConfigDigest,
 pluginConfigUri,
 updateTime
 FROM google.networkservices.versions
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND wasmPluginsId = '{{ wasmPluginsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND wasm_plugins_id = '{{ wasm_plugins_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -348,10 +348,10 @@ data__labels,
 data__name,
 data__pluginConfigData,
 data__pluginConfigUri,
+locations_id,
+wasm_plugins_id,
 projectsId,
-locationsId,
-wasmPluginsId,
-wasmPluginVersionId
+wasm_plugin_version_id
 )
 SELECT 
 '{{ description }}',
@@ -360,10 +360,10 @@ SELECT
 '{{ name }}',
 '{{ pluginConfigData }}',
 '{{ pluginConfigUri }}',
+'{{ locations_id }}',
+'{{ wasm_plugins_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ wasmPluginsId }}',
-'{{ wasmPluginVersionId }}'
+'{{ wasm_plugin_version_id }}'
 RETURNING
 name,
 done,
@@ -378,14 +378,14 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: versions
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the versions resource.
+    - name: wasm_plugins_id
+      value: "{{ wasm_plugins_id }}"
+      description: Required parameter for the versions resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the versions resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the versions resource.
-    - name: wasmPluginsId
-      value: "{{ wasmPluginsId }}"
       description: Required parameter for the versions resource.
     - name: description
       value: "{{ description }}"
@@ -411,8 +411,8 @@ response
       value: "{{ pluginConfigUri }}"
       description: |
         URI of the plugin configuration stored in the Artifact Registry. The configuration is provided to the plugin at runtime through the \`ON_CONFIGURE\` callback. The URI can refer to one of the following repository formats: * Container images: the \`plugin_config_uri\` must point to a container that contains a single file with the name \`plugin.config\`. When a new \`WasmPluginVersion\` resource is created, the digest of the image is saved in the \`plugin_config_digest\` field. When pulling a container image from Artifact Registry, the digest value is used instead of an image tag. * Generic artifacts: the \`plugin_config_uri\` must be in this format: \`projects/{project}/locations/{location}/repositories/{repository}/ genericArtifacts/{package}:{version}\`. The specified package and version must contain a file with the name \`plugin.config\`. When a new \`WasmPluginVersion\` resource is created, the checksum of the contents of the file is saved in the \`plugin_config_digest\` field.
-    - name: wasmPluginVersionId
-      value: "{{ wasmPluginVersionId }}"
+    - name: wasm_plugin_version_id
+      value: "{{ wasm_plugin_version_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -433,10 +433,10 @@ Deletes the specified `WasmPluginVersion` resource.
 
 ```sql
 DELETE FROM google.networkservices.versions
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND wasmPluginsId = '{{ wasmPluginsId }}' --required
-AND versionsId = '{{ versionsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND wasm_plugins_id = '{{ wasm_plugins_id }}' --required
+AND versions_id = '{{ versions_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

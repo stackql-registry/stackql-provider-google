@@ -157,8 +157,8 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-appsId"><code>appsId</code></a></td>
-    <td><a href="#parameter-includeExtraData"><code>includeExtraData</code></a></td>
+    <td><a href="#parameter-apps_id"><code>apps_id</code></a></td>
+    <td><a href="#parameter-include_extra_data"><code>include_extra_data</code></a></td>
     <td>Gets information about an application.</td>
 </tr>
 <tr>
@@ -171,8 +171,8 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-applicationsId"><code>applicationsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-applications_id"><code>applications_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the specified Application resource. You can update the following fields: auth_domain - Google authentication domain for controlling user access to the application. default_cookie_expiration - Cookie expiration policy for the application. iap - Identity-Aware Proxy properties for the application.</td>
 </tr>
 <tr>
@@ -198,35 +198,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-applicationsId">
-    <td><CopyableCode code="applicationsId" /></td>
+<tr id="parameter-applications_id">
+    <td><CopyableCode code="applications_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: applicationsId)</td>
 </tr>
 <tr id="parameter-appsId">
     <td><CopyableCode code="appsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-apps_id">
+    <td><CopyableCode code="apps_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: appsId)</td>
 </tr>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
-<tr id="parameter-includeExtraData">
-    <td><CopyableCode code="includeExtraData" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-include_extra_data">
+    <td><CopyableCode code="include_extra_data" /></td>
+    <td><code>string</code></td>
+    <td> (wire: includeExtraData)</td>
+</tr>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -263,8 +268,8 @@ serviceAccount,
 servingStatus,
 sslPolicy
 FROM google.appengine.apps
-WHERE appsId = '{{ appsId }}' -- required
-AND includeExtraData = '{{ includeExtraData }}'
+WHERE apps_id = '{{ apps_id }}' -- required
+AND include_extra_data = '{{ include_extra_data }}'
 ;
 ```
 </TabItem>
@@ -420,10 +425,10 @@ data__serviceAccount = '{{ serviceAccount }}',
 data__servingStatus = '{{ servingStatus }}',
 data__sslPolicy = '{{ sslPolicy }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND applicationsId = '{{ applicationsId }}' --required
-AND updateMask = '{{ updateMask}}'
+projects_id = '{{ projects_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND applications_id = '{{ applications_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -436,6 +441,8 @@ response;
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="repair"

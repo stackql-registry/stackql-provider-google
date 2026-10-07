@@ -77,7 +77,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_appgroups_get_balance"><CopyableCode code="organizations_appgroups_get_balance" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-appgroupsId"><code>appgroupsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-appgroups_id"><code>appgroups_id</code></a></td>
     <td></td>
     <td>Gets the account balance for the AppGroup.</td>
 </tr>
@@ -97,15 +97,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-appgroupsId">
-    <td><CopyableCode code="appgroupsId" /></td>
+<tr id="parameter-appgroups_id">
+    <td><CopyableCode code="appgroups_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: appgroupsId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
 </tbody>
 </table>
@@ -126,8 +126,8 @@ Gets the account balance for the AppGroup.
 SELECT
 wallets
 FROM google.apigee.appgroups_balance
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND appgroupsId = '{{ appgroupsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND appgroups_id = '{{ appgroups_id }}' -- required
 ;
 ```
 </TabItem>

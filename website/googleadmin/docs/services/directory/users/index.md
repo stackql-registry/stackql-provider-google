@@ -587,44 +587,51 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-userKey"><code>userKey</code></a></td>
-    <td><a href="#parameter-customFieldMask"><code>customFieldMask</code></a>, <a href="#parameter-projection"><code>projection</code></a>, <a href="#parameter-viewType"><code>viewType</code></a></td>
+    <td><a href="#parameter-user_key"><code>user_key</code></a></td>
+    <td><a href="#parameter-custom_field_mask"><code>custom_field_mask</code></a>, <a href="#parameter-projection"><code>projection</code></a>, <a href="#parameter-view_type"><code>view_type</code></a></td>
     <td>Retrieves a user.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-domain"><code>domain</code></a></td>
-    <td><a href="#parameter-sortOrder"><code>sortOrder</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-showDeleted"><code>showDeleted</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-projection"><code>projection</code></a>, <a href="#parameter-viewType"><code>viewType</code></a>, <a href="#parameter-event"><code>event</code></a>, <a href="#parameter-customFieldMask"><code>customFieldMask</code></a>, <a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-query"><code>query</code></a></td>
+    <td><a href="#parameter-custom_field_mask"><code>custom_field_mask</code></a>, <a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-event"><code>event</code></a>, <a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-projection"><code>projection</code></a>, <a href="#parameter-query"><code>query</code></a>, <a href="#parameter-show_deleted"><code>show_deleted</code></a>, <a href="#parameter-sort_order"><code>sort_order</code></a>, <a href="#parameter-view_type"><code>view_type</code></a></td>
     <td>Retrieves a paginated list of either deleted users or all users in a domain.</td>
 </tr>
 <tr>
     <td><a href="#insert"><CopyableCode code="insert" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td></td>
-    <td><a href="#parameter-resolveConflictAccount"><code>resolveConflictAccount</code></a></td>
+    <td><a href="#parameter-resolve_conflict_account"><code>resolve_conflict_account</code></a></td>
     <td>Creates a user. Mutate calls immediately following user creation might sometimes fail as the user isn't fully created due to propagation delay in our backends. Check the error details for the "User creation is not complete" message to see if this is the case. Retrying the calls after some time can help in this case. If `resolveConflictAccount` is set to `true`, a `202` response code means that a conflicting unmanaged account exists and was invited to join the organization. A `409` response code means that a conflicting account exists so the user wasn't created based on the [handling unmanaged user accounts](https://support.google.com/a/answer/11112794) option selected.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-userKey"><code>userKey</code></a></td>
+    <td><a href="#parameter-user_key"><code>user_key</code></a></td>
     <td></td>
     <td>Updates a user using patch semantics. The update method should be used instead, because it also supports patch semantics and has better performance. If you're mapping an external identity to a Google identity, use the [`update`](https://developers.google.com/workspace/admin/directory/v1/reference/users/update) method instead of the `patch` method. This method is unable to clear fields that contain repeated objects (`addresses`, `phones`, etc). Use the update method instead.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-userKey"><code>userKey</code></a></td>
+    <td><a href="#parameter-user_key"><code>user_key</code></a></td>
     <td></td>
     <td>Updates a user. This method supports patch semantics, meaning that you only need to include the fields you wish to update. Fields that are not present in the request will be preserved, and fields set to `null` will be cleared. For repeating fields that contain arrays, individual items in the array can't be patched piecemeal; they must be supplied in the request body with the desired values for all items. See the [user accounts guide](https://developers.google.com/workspace/admin/directory/v1/guides/manage-users#update_user) for more information.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-userKey"><code>userKey</code></a></td>
+    <td><a href="#parameter-user_key"><code>user_key</code></a></td>
     <td></td>
     <td>Deletes a user.</td>
+</tr>
+<tr>
+    <td><a href="#make_admin"><CopyableCode code="make_admin" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-userKey"><code>userKey</code></a></td>
+    <td></td>
+    <td>Makes a user a super administrator.</td>
 </tr>
 <tr>
     <td><a href="#sign_out"><CopyableCode code="sign_out" /></a></td>
@@ -644,15 +651,8 @@ The following methods are available for this resource:
     <td><a href="#watch"><CopyableCode code="watch" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td></td>
-    <td><a href="#parameter-sortOrder"><code>sortOrder</code></a>, <a href="#parameter-domain"><code>domain</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-showDeleted"><code>showDeleted</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-event"><code>event</code></a>, <a href="#parameter-projection"><code>projection</code></a>, <a href="#parameter-viewType"><code>viewType</code></a>, <a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-customFieldMask"><code>customFieldMask</code></a>, <a href="#parameter-query"><code>query</code></a></td>
+    <td><a href="#parameter-customFieldMask"><code>customFieldMask</code></a>, <a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-domain"><code>domain</code></a>, <a href="#parameter-event"><code>event</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-projection"><code>projection</code></a>, <a href="#parameter-query"><code>query</code></a>, <a href="#parameter-showDeleted"><code>showDeleted</code></a>, <a href="#parameter-sortOrder"><code>sortOrder</code></a>, <a href="#parameter-viewType"><code>viewType</code></a></td>
     <td>Watches for changes in users list.</td>
-</tr>
-<tr>
-    <td><a href="#make_admin"><CopyableCode code="make_admin" /></a></td>
-    <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-userKey"><code>userKey</code></a></td>
-    <td></td>
-    <td>Makes a user a super administrator.</td>
 </tr>
 </tbody>
 </table>
@@ -680,10 +680,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-user_key">
+    <td><CopyableCode code="user_key" /></td>
+    <td><code>string</code></td>
+    <td> (wire: userKey)</td>
+</tr>
 <tr id="parameter-customFieldMask">
     <td><CopyableCode code="customFieldMask" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-custom_field_mask">
+    <td><CopyableCode code="custom_field_mask" /></td>
+    <td><code>string</code></td>
+    <td> (wire: customFieldMask)</td>
 </tr>
 <tr id="parameter-customer">
     <td><CopyableCode code="customer" /></td>
@@ -705,15 +715,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>integer (int32)</code></td>
     <td></td>
 </tr>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
+    <td><code>integer (int32)</code></td>
+    <td> (wire: maxResults)</td>
+</tr>
 <tr id="parameter-orderBy">
     <td><CopyableCode code="orderBy" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
+    <td><code>string</code></td>
+    <td> (wire: orderBy)</td>
+</tr>
 <tr id="parameter-pageToken">
     <td><CopyableCode code="pageToken" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
+    <td><code>string</code></td>
+    <td> (wire: pageToken)</td>
 </tr>
 <tr id="parameter-projection">
     <td><CopyableCode code="projection" /></td>
@@ -725,25 +750,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-resolveConflictAccount">
-    <td><CopyableCode code="resolveConflictAccount" /></td>
+<tr id="parameter-resolve_conflict_account">
+    <td><CopyableCode code="resolve_conflict_account" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: resolveConflictAccount)</td>
 </tr>
 <tr id="parameter-showDeleted">
     <td><CopyableCode code="showDeleted" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-show_deleted">
+    <td><CopyableCode code="show_deleted" /></td>
+    <td><code>string</code></td>
+    <td> (wire: showDeleted)</td>
+</tr>
 <tr id="parameter-sortOrder">
     <td><CopyableCode code="sortOrder" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-sort_order">
+    <td><CopyableCode code="sort_order" /></td>
+    <td><code>string</code></td>
+    <td> (wire: sortOrder)</td>
+</tr>
 <tr id="parameter-viewType">
     <td><CopyableCode code="viewType" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-view_type">
+    <td><CopyableCode code="view_type" /></td>
+    <td><code>string</code></td>
+    <td> (wire: viewType)</td>
 </tr>
 </tbody>
 </table>
@@ -814,10 +854,10 @@ thumbnailPhotoEtag,
 thumbnailPhotoUrl,
 websites
 FROM googleadmin.directory.users
-WHERE userKey = '{{ userKey }}' -- required
-AND customFieldMask = '{{ customFieldMask }}'
+WHERE user_key = '{{ user_key }}' -- required
+AND custom_field_mask = '{{ custom_field_mask }}'
 AND projection = '{{ projection }}'
-AND viewType = '{{ viewType }}'
+AND view_type = '{{ view_type }}'
 ;
 ```
 </TabItem>
@@ -879,17 +919,17 @@ thumbnailPhotoUrl,
 websites
 FROM googleadmin.directory.users
 WHERE domain = '{{ domain }}' -- required
-AND sortOrder = '{{ sortOrder }}'
-AND orderBy = '{{ orderBy }}'
-AND showDeleted = '{{ showDeleted }}'
-AND pageToken = '{{ pageToken }}'
-AND maxResults = '{{ maxResults }}'
-AND projection = '{{ projection }}'
-AND viewType = '{{ viewType }}'
-AND event = '{{ event }}'
-AND customFieldMask = '{{ customFieldMask }}'
+AND custom_field_mask = '{{ custom_field_mask }}'
 AND customer = '{{ customer }}'
+AND event = '{{ event }}'
+AND max_results = '{{ max_results }}'
+AND order_by = '{{ order_by }}'
+AND page_token = '{{ page_token }}'
+AND projection = '{{ projection }}'
 AND query = '{{ query }}'
+AND show_deleted = '{{ show_deleted }}'
+AND sort_order = '{{ sort_order }}'
+AND view_type = '{{ view_type }}'
 ;
 ```
 </TabItem>
@@ -911,72 +951,72 @@ Creates a user. Mutate calls immediately following user creation might sometimes
 
 ```sql
 INSERT INTO googleadmin.directory.users (
-data__locations,
-data__ipWhitelisted,
-data__guestAccountInfo,
-data__includeInGlobalAddressList,
-data__orgUnitPath,
-data__recoveryPhone,
-data__sshPublicKeys,
-data__name,
 data__addresses,
-data__ims,
-data__password,
-data__notes,
-data__emails,
-data__id,
-data__primaryEmail,
-data__customSchemas,
 data__archived,
+data__changePasswordAtNextLogin,
+data__customSchemas,
+data__emails,
 data__externalIds,
-data__organizations,
-data__recoveryEmail,
-data__hashFunction,
 data__gender,
-data__phones,
+data__guestAccountInfo,
+data__hashFunction,
+data__id,
+data__ims,
+data__includeInGlobalAddressList,
+data__ipWhitelisted,
 data__isGuestUser,
-data__relations,
+data__keywords,
 data__languages,
+data__locations,
+data__name,
+data__notes,
+data__orgUnitPath,
+data__organizations,
+data__password,
+data__phones,
+data__posixAccounts,
+data__primaryEmail,
+data__recoveryEmail,
+data__recoveryPhone,
+data__relations,
+data__sshPublicKeys,
 data__suspended,
 data__websites,
-data__keywords,
-data__posixAccounts,
-data__changePasswordAtNextLogin,
-resolveConflictAccount
+resolve_conflict_account
 )
 SELECT 
-'{{ locations }}',
-{{ ipWhitelisted }},
-'{{ guestAccountInfo }}',
-{{ includeInGlobalAddressList }},
-'{{ orgUnitPath }}',
-'{{ recoveryPhone }}',
-'{{ sshPublicKeys }}',
-'{{ name }}',
 '{{ addresses }}',
-'{{ ims }}',
-'{{ password }}',
-'{{ notes }}',
-'{{ emails }}',
-'{{ id }}',
-'{{ primaryEmail }}',
-'{{ customSchemas }}',
 {{ archived }},
+{{ changePasswordAtNextLogin }},
+'{{ customSchemas }}',
+'{{ emails }}',
 '{{ externalIds }}',
-'{{ organizations }}',
-'{{ recoveryEmail }}',
-'{{ hashFunction }}',
 '{{ gender }}',
-'{{ phones }}',
+'{{ guestAccountInfo }}',
+'{{ hashFunction }}',
+'{{ id }}',
+'{{ ims }}',
+{{ includeInGlobalAddressList }},
+{{ ipWhitelisted }},
 {{ isGuestUser }},
-'{{ relations }}',
+'{{ keywords }}',
 '{{ languages }}',
+'{{ locations }}',
+'{{ name }}',
+'{{ notes }}',
+'{{ orgUnitPath }}',
+'{{ organizations }}',
+'{{ password }}',
+'{{ phones }}',
+'{{ posixAccounts }}',
+'{{ primaryEmail }}',
+'{{ recoveryEmail }}',
+'{{ recoveryPhone }}',
+'{{ relations }}',
+'{{ sshPublicKeys }}',
 {{ suspended }},
 '{{ websites }}',
-'{{ keywords }}',
-'{{ posixAccounts }}',
-{{ changePasswordAtNextLogin }},
-'{{ resolveConflictAccount }}'
+'{{ resolve_conflict_account }}'
 RETURNING
 id,
 name,
@@ -1036,115 +1076,127 @@ websites
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: users
   props:
-    - name: locations
-      value: "{{ locations }}"
+    - name: addresses
+      value: "{{ addresses }}"
       description: |
-        The user's locations. The maximum allowed data size for this field is 10KB.
-    - name: ipWhitelisted
-      value: {{ ipWhitelisted }}
+        The list of the user's addresses. The maximum allowed data size for this field is 10KB.
+    - name: archived
+      value: {{ archived }}
       description: |
-        If \`true\`, the user's IP address is subject to a deprecated IP address [\`allowlist\`](https://support.google.com/a/answer/60752) configuration.
+        Indicates if user is archived.
+    - name: changePasswordAtNextLogin
+      value: {{ changePasswordAtNextLogin }}
+      description: |
+        Indicates if the user is forced to change their password at next login. This setting doesn't apply when [the user signs in via a third-party identity provider](https://support.google.com/a/answer/60224).
+    - name: customSchemas
+      value: "{{ customSchemas }}"
+      description: |
+        Custom fields of the user. The key is a \`schema_name\` and its values are \`'field_name': 'field_value'\`.
+    - name: emails
+      value: "{{ emails }}"
+      description: |
+        The list of the user's email addresses. The maximum allowed data size for this field is 10KB. This excludes \`publicKeyEncryptionCertificates\`.
+    - name: externalIds
+      value: "{{ externalIds }}"
+      description: |
+        The list of external IDs for the user, such as an employee or network ID. The maximum allowed data size for this field is 2KB.
+    - name: gender
+      value: "{{ gender }}"
+      description: |
+        The user's gender. The maximum allowed data size for this field is 1KB.
     - name: guestAccountInfo
       description: |
         Immutable. Additional guest-related metadata fields
       value:
         primaryGuestEmail: "{{ primaryGuestEmail }}"
+    - name: hashFunction
+      value: "{{ hashFunction }}"
+      description: |
+        Stores the hash format of the \`password\` property. The following \`hashFunction\` values are allowed: * \`MD5\` - Accepts simple hex-encoded values. * \`SHA-1\` - Accepts simple hex-encoded values. * \`crypt\` - Compliant with the [C crypt library](https://en.wikipedia.org/wiki/Crypt_%28C%29). Supports the DES, MD5 (hash prefix \`$1$\`), SHA-256 (hash prefix \`$5$\`), and SHA-512 (hash prefix \`$6$\`) hash algorithms. If rounds are specified as part of the prefix, they must be 10,000 or fewer.
+    - name: id
+      value: "{{ id }}"
+      description: |
+        The unique ID for the user. A user \`id\` can be used as a user request URI's \`userKey\`.
+    - name: ims
+      value: "{{ ims }}"
+      description: |
+        The list of the user's Instant Messenger (IM) accounts. A user account can have multiple ims properties. But, only one of these ims properties can be the primary IM contact. The maximum allowed data size for this field is 2KB.
     - name: includeInGlobalAddressList
       value: {{ includeInGlobalAddressList }}
       description: |
         Indicates if the user's profile is visible in the Google Workspace global address list when the contact sharing feature is enabled for the domain. For more information about excluding user profiles, see the [administration help center](https://support.google.com/a/answer/1285988).
-    - name: orgUnitPath
-      value: "{{ orgUnitPath }}"
+    - name: ipWhitelisted
+      value: {{ ipWhitelisted }}
       description: |
-        The full path of the parent organization associated with the user. If the parent organization is the top-level, it is represented as a forward slash (\`/\`).
-    - name: recoveryPhone
-      value: "{{ recoveryPhone }}"
+        If \`true\`, the user's IP address is subject to a deprecated IP address [\`allowlist\`](https://support.google.com/a/answer/60752) configuration.
+    - name: isGuestUser
+      value: {{ isGuestUser }}
       description: |
-        Recovery phone of the user. The phone number must be in the E.164 format, starting with the plus sign (+). Example: *+16506661212*.
-    - name: sshPublicKeys
-      value: "{{ sshPublicKeys }}"
+        Immutable. Indicates if the inserted user is a guest.
+    - name: keywords
+      value: "{{ keywords }}"
       description: |
-        A list of SSH public keys.
+        The list of the user's keywords. The maximum allowed data size for this field is 1KB.
+    - name: languages
+      value: "{{ languages }}"
+      description: |
+        The user's languages. The maximum allowed data size for this field is 1KB.
+    - name: locations
+      value: "{{ locations }}"
+      description: |
+        The user's locations. The maximum allowed data size for this field is 10KB.
     - name: name
       description: |
         Holds the given and family names of the user, and the read-only \`fullName\` value. The maximum number of characters in the \`givenName\` and in the \`familyName\` values is 60. In addition, name values support unicode/UTF-8 characters, and can contain spaces, letters (a-z), numbers (0-9), dashes (-), forward slashes (/), and periods (.). For more information about character usage rules, see the [administration help center](https://support.google.com/a/answer/9193374). Maximum allowed data size for this field is 1KB.
       value:
         displayName: "{{ displayName }}"
-        fullName: "{{ fullName }}"
         familyName: "{{ familyName }}"
+        fullName: "{{ fullName }}"
         givenName: "{{ givenName }}"
-    - name: addresses
-      value: "{{ addresses }}"
-      description: |
-        The list of the user's addresses. The maximum allowed data size for this field is 10KB.
-    - name: ims
-      value: "{{ ims }}"
-      description: |
-        The list of the user's Instant Messenger (IM) accounts. A user account can have multiple ims properties. But, only one of these ims properties can be the primary IM contact. The maximum allowed data size for this field is 2KB.
-    - name: password
-      value: "{{ password }}"
-      description: |
-        User's password
     - name: notes
       value: "{{ notes }}"
       description: |
         Notes for the user.
-    - name: emails
-      value: "{{ emails }}"
+    - name: orgUnitPath
+      value: "{{ orgUnitPath }}"
       description: |
-        The list of the user's email addresses. The maximum allowed data size for this field is 10KB. This excludes \`publicKeyEncryptionCertificates\`.
-    - name: id
-      value: "{{ id }}"
-      description: |
-        The unique ID for the user. A user \`id\` can be used as a user request URI's \`userKey\`.
-    - name: primaryEmail
-      value: "{{ primaryEmail }}"
-      description: |
-        The user's primary email address. This property is required in a request to create a user account. The \`primaryEmail\` must be unique and cannot be an alias of another user.
-    - name: customSchemas
-      value: "{{ customSchemas }}"
-      description: |
-        Custom fields of the user. The key is a \`schema_name\` and its values are \`'field_name': 'field_value'\`.
-    - name: archived
-      value: {{ archived }}
-      description: |
-        Indicates if user is archived.
-    - name: externalIds
-      value: "{{ externalIds }}"
-      description: |
-        The list of external IDs for the user, such as an employee or network ID. The maximum allowed data size for this field is 2KB.
+        The full path of the parent organization associated with the user. If the parent organization is the top-level, it is represented as a forward slash (\`/\`).
     - name: organizations
       value: "{{ organizations }}"
       description: |
         The list of organizations the user belongs to. The maximum allowed data size for this field is 10KB.
-    - name: recoveryEmail
-      value: "{{ recoveryEmail }}"
+    - name: password
+      value: "{{ password }}"
       description: |
-        Recovery email of the user.
-    - name: hashFunction
-      value: "{{ hashFunction }}"
-      description: |
-        Stores the hash format of the \`password\` property. The following \`hashFunction\` values are allowed: * \`MD5\` - Accepts simple hex-encoded values. * \`SHA-1\` - Accepts simple hex-encoded values. * \`crypt\` - Compliant with the [C crypt library](https://en.wikipedia.org/wiki/Crypt_%28C%29). Supports the DES, MD5 (hash prefix \`$1$\`), SHA-256 (hash prefix \`$5$\`), and SHA-512 (hash prefix \`$6$\`) hash algorithms. If rounds are specified as part of the prefix, they must be 10,000 or fewer.
-    - name: gender
-      value: "{{ gender }}"
-      description: |
-        The user's gender. The maximum allowed data size for this field is 1KB.
+        User's password
     - name: phones
       value: "{{ phones }}"
       description: |
         The list of the user's phone numbers. The maximum allowed data size for this field is 1KB.
-    - name: isGuestUser
-      value: {{ isGuestUser }}
+    - name: posixAccounts
+      value: "{{ posixAccounts }}"
       description: |
-        Immutable. Indicates if the inserted user is a guest.
+        The list of [POSIX](https://www.opengroup.org/austin/papers/posix_faq.html) account information for the user.
+    - name: primaryEmail
+      value: "{{ primaryEmail }}"
+      description: |
+        The user's primary email address. This property is required in a request to create a user account. The \`primaryEmail\` must be unique and cannot be an alias of another user.
+    - name: recoveryEmail
+      value: "{{ recoveryEmail }}"
+      description: |
+        Recovery email of the user.
+    - name: recoveryPhone
+      value: "{{ recoveryPhone }}"
+      description: |
+        Recovery phone of the user. The phone number must be in the E.164 format, starting with the plus sign (+). Example: *+16506661212*.
     - name: relations
       value: "{{ relations }}"
       description: |
         The list of the user's relationships to other users. The maximum allowed data size for this field is 2KB.
-    - name: languages
-      value: "{{ languages }}"
+    - name: sshPublicKeys
+      value: "{{ sshPublicKeys }}"
       description: |
-        The user's languages. The maximum allowed data size for this field is 1KB.
+        A list of SSH public keys.
     - name: suspended
       value: {{ suspended }}
       description: |
@@ -1153,20 +1205,8 @@ websites
       value: "{{ websites }}"
       description: |
         The user's websites. The maximum allowed data size for this field is 2KB.
-    - name: keywords
-      value: "{{ keywords }}"
-      description: |
-        The list of the user's keywords. The maximum allowed data size for this field is 1KB.
-    - name: posixAccounts
-      value: "{{ posixAccounts }}"
-      description: |
-        The list of [POSIX](https://www.opengroup.org/austin/papers/posix_faq.html) account information for the user.
-    - name: changePasswordAtNextLogin
-      value: {{ changePasswordAtNextLogin }}
-      description: |
-        Indicates if the user is forced to change their password at next login. This setting doesn't apply when [the user signs in via a third-party identity provider](https://support.google.com/a/answer/60224).
-    - name: resolveConflictAccount
-      value: {{ resolveConflictAccount }}
+    - name: resolve_conflict_account
+      value: {{ resolve_conflict_account }}
 `}</CodeBlock>
 
 </TabItem>
@@ -1188,39 +1228,39 @@ Updates a user using patch semantics. The update method should be used instead, 
 ```sql
 UPDATE googleadmin.directory.users
 SET 
-data__locations = '{{ locations }}',
-data__ipWhitelisted = {{ ipWhitelisted }},
-data__guestAccountInfo = '{{ guestAccountInfo }}',
-data__includeInGlobalAddressList = {{ includeInGlobalAddressList }},
-data__orgUnitPath = '{{ orgUnitPath }}',
-data__recoveryPhone = '{{ recoveryPhone }}',
-data__sshPublicKeys = '{{ sshPublicKeys }}',
-data__name = '{{ name }}',
 data__addresses = '{{ addresses }}',
-data__ims = '{{ ims }}',
-data__password = '{{ password }}',
-data__notes = '{{ notes }}',
-data__emails = '{{ emails }}',
-data__id = '{{ id }}',
-data__primaryEmail = '{{ primaryEmail }}',
-data__customSchemas = '{{ customSchemas }}',
 data__archived = {{ archived }},
+data__changePasswordAtNextLogin = {{ changePasswordAtNextLogin }},
+data__customSchemas = '{{ customSchemas }}',
+data__emails = '{{ emails }}',
 data__externalIds = '{{ externalIds }}',
-data__organizations = '{{ organizations }}',
-data__recoveryEmail = '{{ recoveryEmail }}',
-data__hashFunction = '{{ hashFunction }}',
 data__gender = '{{ gender }}',
-data__phones = '{{ phones }}',
+data__guestAccountInfo = '{{ guestAccountInfo }}',
+data__hashFunction = '{{ hashFunction }}',
+data__id = '{{ id }}',
+data__ims = '{{ ims }}',
+data__includeInGlobalAddressList = {{ includeInGlobalAddressList }},
+data__ipWhitelisted = {{ ipWhitelisted }},
 data__isGuestUser = {{ isGuestUser }},
-data__relations = '{{ relations }}',
-data__languages = '{{ languages }}',
-data__suspended = {{ suspended }},
-data__websites = '{{ websites }}',
 data__keywords = '{{ keywords }}',
+data__languages = '{{ languages }}',
+data__locations = '{{ locations }}',
+data__name = '{{ name }}',
+data__notes = '{{ notes }}',
+data__orgUnitPath = '{{ orgUnitPath }}',
+data__organizations = '{{ organizations }}',
+data__password = '{{ password }}',
+data__phones = '{{ phones }}',
 data__posixAccounts = '{{ posixAccounts }}',
-data__changePasswordAtNextLogin = {{ changePasswordAtNextLogin }}
+data__primaryEmail = '{{ primaryEmail }}',
+data__recoveryEmail = '{{ recoveryEmail }}',
+data__recoveryPhone = '{{ recoveryPhone }}',
+data__relations = '{{ relations }}',
+data__sshPublicKeys = '{{ sshPublicKeys }}',
+data__suspended = {{ suspended }},
+data__websites = '{{ websites }}'
 WHERE 
-userKey = '{{ userKey }}' --required
+user_key = '{{ user_key }}' --required
 RETURNING
 id,
 name,
@@ -1292,39 +1332,39 @@ Updates a user. This method supports patch semantics, meaning that you only need
 ```sql
 REPLACE googleadmin.directory.users
 SET 
-data__locations = '{{ locations }}',
-data__ipWhitelisted = {{ ipWhitelisted }},
-data__guestAccountInfo = '{{ guestAccountInfo }}',
-data__includeInGlobalAddressList = {{ includeInGlobalAddressList }},
-data__orgUnitPath = '{{ orgUnitPath }}',
-data__recoveryPhone = '{{ recoveryPhone }}',
-data__sshPublicKeys = '{{ sshPublicKeys }}',
-data__name = '{{ name }}',
 data__addresses = '{{ addresses }}',
-data__ims = '{{ ims }}',
-data__password = '{{ password }}',
-data__notes = '{{ notes }}',
-data__emails = '{{ emails }}',
-data__id = '{{ id }}',
-data__primaryEmail = '{{ primaryEmail }}',
-data__customSchemas = '{{ customSchemas }}',
 data__archived = {{ archived }},
+data__changePasswordAtNextLogin = {{ changePasswordAtNextLogin }},
+data__customSchemas = '{{ customSchemas }}',
+data__emails = '{{ emails }}',
 data__externalIds = '{{ externalIds }}',
-data__organizations = '{{ organizations }}',
-data__recoveryEmail = '{{ recoveryEmail }}',
-data__hashFunction = '{{ hashFunction }}',
 data__gender = '{{ gender }}',
-data__phones = '{{ phones }}',
+data__guestAccountInfo = '{{ guestAccountInfo }}',
+data__hashFunction = '{{ hashFunction }}',
+data__id = '{{ id }}',
+data__ims = '{{ ims }}',
+data__includeInGlobalAddressList = {{ includeInGlobalAddressList }},
+data__ipWhitelisted = {{ ipWhitelisted }},
 data__isGuestUser = {{ isGuestUser }},
-data__relations = '{{ relations }}',
-data__languages = '{{ languages }}',
-data__suspended = {{ suspended }},
-data__websites = '{{ websites }}',
 data__keywords = '{{ keywords }}',
+data__languages = '{{ languages }}',
+data__locations = '{{ locations }}',
+data__name = '{{ name }}',
+data__notes = '{{ notes }}',
+data__orgUnitPath = '{{ orgUnitPath }}',
+data__organizations = '{{ organizations }}',
+data__password = '{{ password }}',
+data__phones = '{{ phones }}',
 data__posixAccounts = '{{ posixAccounts }}',
-data__changePasswordAtNextLogin = {{ changePasswordAtNextLogin }}
+data__primaryEmail = '{{ primaryEmail }}',
+data__recoveryEmail = '{{ recoveryEmail }}',
+data__recoveryPhone = '{{ recoveryPhone }}',
+data__relations = '{{ relations }}',
+data__sshPublicKeys = '{{ sshPublicKeys }}',
+data__suspended = {{ suspended }},
+data__websites = '{{ websites }}'
 WHERE 
-userKey = '{{ userKey }}' --required
+user_key = '{{ user_key }}' --required
 RETURNING
 id,
 name,
@@ -1395,7 +1435,7 @@ Deletes a user.
 
 ```sql
 DELETE FROM googleadmin.directory.users
-WHERE userKey = '{{ userKey }}' --required
+WHERE user_key = '{{ user_key }}' --required
 ;
 ```
 </TabItem>
@@ -1404,15 +1444,31 @@ WHERE userKey = '{{ userKey }}' --required
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
-    defaultValue="sign_out"
+    defaultValue="make_admin"
     values={[
+        { label: 'make_admin', value: 'make_admin' },
         { label: 'sign_out', value: 'sign_out' },
         { label: 'undelete', value: 'undelete' },
-        { label: 'watch', value: 'watch' },
-        { label: 'make_admin', value: 'make_admin' }
+        { label: 'watch', value: 'watch' }
     ]}
 >
+<TabItem value="make_admin">
+
+Makes a user a super administrator.
+
+```sql
+EXEC googleadmin.directory.users.make_admin 
+@userKey='{{ userKey }}' --required 
+@@json=
+'{
+"status": {{ status }}
+}'
+;
+```
+</TabItem>
 <TabItem value="sign_out">
 
 Signs a user out of all web and device sessions and reset their sign-in cookies. User will have to sign in by authenticating again.
@@ -1443,44 +1499,30 @@ Watches for changes in users list.
 
 ```sql
 EXEC googleadmin.directory.users.watch 
-@sortOrder='{{ sortOrder }}', 
-@domain='{{ domain }}', 
-@orderBy='{{ orderBy }}', 
-@showDeleted='{{ showDeleted }}', 
-@pageToken='{{ pageToken }}', 
-@maxResults='{{ maxResults }}', 
-@event='{{ event }}', 
-@projection='{{ projection }}', 
-@viewType='{{ viewType }}', 
-@customer='{{ customer }}', 
 @customFieldMask='{{ customFieldMask }}', 
-@query='{{ query }}' 
+@customer='{{ customer }}', 
+@domain='{{ domain }}', 
+@event='{{ event }}', 
+@maxResults='{{ maxResults }}', 
+@orderBy='{{ orderBy }}', 
+@pageToken='{{ pageToken }}', 
+@projection='{{ projection }}', 
+@query='{{ query }}', 
+@showDeleted='{{ showDeleted }}', 
+@sortOrder='{{ sortOrder }}', 
+@viewType='{{ viewType }}' 
 @@json=
 '{
 "address": "{{ address }}", 
-"token": "{{ token }}", 
-"resourceId": "{{ resourceId }}", 
-"params": "{{ params }}", 
-"type": "{{ type }}", 
-"kind": "{{ kind }}", 
+"expiration": "{{ expiration }}", 
 "id": "{{ id }}", 
-"resourceUri": "{{ resourceUri }}", 
+"kind": "{{ kind }}", 
+"params": "{{ params }}", 
 "payload": {{ payload }}, 
-"expiration": "{{ expiration }}"
-}'
-;
-```
-</TabItem>
-<TabItem value="make_admin">
-
-Makes a user a super administrator.
-
-```sql
-EXEC googleadmin.directory.users.make_admin 
-@userKey='{{ userKey }}' --required 
-@@json=
-'{
-"status": {{ status }}
+"resourceId": "{{ resourceId }}", 
+"resourceUri": "{{ resourceUri }}", 
+"token": "{{ token }}", 
+"type": "{{ type }}"
 }'
 ;
 ```

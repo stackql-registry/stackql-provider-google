@@ -217,21 +217,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_host_security_reports_get"><CopyableCode code="organizations_host_security_reports_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-hostSecurityReportsId"><code>hostSecurityReportsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-host_security_reports_id"><code>host_security_reports_id</code></a></td>
     <td></td>
     <td>Get status of a query submitted at host level. If the query is still in progress, the `state` is set to "running" After the query has completed successfully, `state` is set to "completed"</td>
 </tr>
 <tr>
     <td><a href="#organizations_host_security_reports_list"><CopyableCode code="organizations_host_security_reports_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
-    <td><a href="#parameter-dataset"><code>dataset</code></a>, <a href="#parameter-envgroupHostname"><code>envgroupHostname</code></a>, <a href="#parameter-from"><code>from</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-status"><code>status</code></a>, <a href="#parameter-submittedBy"><code>submittedBy</code></a>, <a href="#parameter-to"><code>to</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
+    <td><a href="#parameter-dataset"><code>dataset</code></a>, <a href="#parameter-envgroup_hostname"><code>envgroup_hostname</code></a>, <a href="#parameter-from"><code>from</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-status"><code>status</code></a>, <a href="#parameter-submitted_by"><code>submitted_by</code></a>, <a href="#parameter-to"><code>to</code></a></td>
     <td>Return a list of Security Reports at host level.</td>
 </tr>
 <tr>
     <td><a href="#organizations_host_security_reports_create"><CopyableCode code="organizations_host_security_reports_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
     <td></td>
     <td>Submit a query at host level to be processed in the background. If the submission of the query succeeds, the API returns a 201 status and an ID that refer to the query. In addition to the HTTP status 201, the `state` of "enqueued" means that the request succeeded.</td>
 </tr>
@@ -251,50 +251,50 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-hostSecurityReportsId">
-    <td><CopyableCode code="hostSecurityReportsId" /></td>
+<tr id="parameter-host_security_reports_id">
+    <td><CopyableCode code="host_security_reports_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: hostSecurityReportsId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
 <tr id="parameter-dataset">
     <td><CopyableCode code="dataset" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-envgroupHostname">
-    <td><CopyableCode code="envgroupHostname" /></td>
+<tr id="parameter-envgroup_hostname">
+    <td><CopyableCode code="envgroup_hostname" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: envgroupHostname)</td>
 </tr>
 <tr id="parameter-from">
     <td><CopyableCode code="from" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 <tr id="parameter-status">
     <td><CopyableCode code="status" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-submittedBy">
-    <td><CopyableCode code="submittedBy" /></td>
+<tr id="parameter-submitted_by">
+    <td><CopyableCode code="submitted_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: submittedBy)</td>
 </tr>
 <tr id="parameter-to">
     <td><CopyableCode code="to" /></td>
@@ -333,8 +333,8 @@ self,
 state,
 updated
 FROM google.apigee.host_security_reports
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND hostSecurityReportsId = '{{ hostSecurityReportsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND host_security_reports_id = '{{ host_security_reports_id }}' -- required
 ;
 ```
 </TabItem>
@@ -358,14 +358,14 @@ self,
 state,
 updated
 FROM google.apigee.host_security_reports
-WHERE organizationsId = '{{ organizationsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
 AND dataset = '{{ dataset }}'
-AND envgroupHostname = '{{ envgroupHostname }}'
+AND envgroup_hostname = '{{ envgroup_hostname }}'
 AND from = '{{ from }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 AND status = '{{ status }}'
-AND submittedBy = '{{ submittedBy }}'
+AND submitted_by = '{{ submitted_by }}'
 AND to = '{{ to }}'
 ;
 ```
@@ -399,7 +399,7 @@ data__metrics,
 data__mimeType,
 data__reportDefinitionId,
 data__timeRange,
-organizationsId
+organizations_id
 )
 SELECT 
 '{{ csvDelimiter }}',
@@ -413,7 +413,7 @@ SELECT
 '{{ mimeType }}',
 '{{ reportDefinitionId }}',
 '{{ timeRange }}',
-'{{ organizationsId }}'
+'{{ organizations_id }}'
 RETURNING
 created,
 displayName,
@@ -436,8 +436,8 @@ updated
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: host_security_reports
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the host_security_reports resource.
     - name: csvDelimiter
       value: "{{ csvDelimiter }}"

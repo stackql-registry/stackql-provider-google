@@ -197,35 +197,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_security_settings_get"><CopyableCode code="projects_locations_security_settings_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-securitySettingsId"><code>securitySettingsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-security_settings_id"><code>security_settings_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_locations_security_settings_list"><CopyableCode code="projects_locations_security_settings_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_locations_security_settings_create"><CopyableCode code="projects_locations_security_settings_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_locations_security_settings_patch"><CopyableCode code="projects_locations_security_settings_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-securitySettingsId"><code>securitySettingsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-security_settings_id"><code>security_settings_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_locations_security_settings_delete"><CopyableCode code="projects_locations_security_settings_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-securitySettingsId"><code>securitySettingsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-security_settings_id"><code>security_settings_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td></td>
 </tr>
@@ -245,35 +245,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-securitySettingsId">
-    <td><CopyableCode code="securitySettingsId" /></td>
+<tr id="parameter-security_settings_id">
+    <td><CopyableCode code="security_settings_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: securitySettingsId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -305,9 +305,9 @@ redactionStrategy,
 retentionStrategy,
 retentionWindowDays
 FROM google.dialogflow.security_settings
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND securitySettingsId = '{{ securitySettingsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND security_settings_id = '{{ security_settings_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -329,10 +329,10 @@ redactionStrategy,
 retentionStrategy,
 retentionWindowDays
 FROM google.dialogflow.security_settings
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -365,8 +365,8 @@ data__redactionScope,
 data__redactionStrategy,
 data__retentionStrategy,
 data__retentionWindowDays,
-projectsId,
-locationsId
+locations_id,
+projectsId
 )
 SELECT 
 '{{ audioExportSettings }}',
@@ -380,8 +380,8 @@ SELECT
 '{{ redactionStrategy }}',
 '{{ retentionStrategy }}',
 {{ retentionWindowDays }},
-'{{ projectsId }}',
-'{{ locationsId }}'
+'{{ locations_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 audioExportSettings,
@@ -402,11 +402,11 @@ retentionWindowDays
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: security_settings
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the security_settings resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the security_settings resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the security_settings resource.
     - name: audioExportSettings
       value:
@@ -473,10 +473,10 @@ data__redactionStrategy = '{{ redactionStrategy }}',
 data__retentionStrategy = '{{ retentionStrategy }}',
 data__retentionWindowDays = {{ retentionWindowDays }}
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND securitySettingsId = '{{ securitySettingsId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND security_settings_id = '{{ security_settings_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 audioExportSettings,
@@ -508,9 +508,9 @@ No description available.
 
 ```sql
 DELETE FROM google.dialogflow.security_settings
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND securitySettingsId = '{{ securitySettingsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND security_settings_id = '{{ security_settings_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

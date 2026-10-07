@@ -212,42 +212,42 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_apiproducts_get"><CopyableCode code="organizations_apiproducts_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-apiproductsId"><code>apiproductsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-apiproducts_id"><code>apiproducts_id</code></a></td>
     <td></td>
     <td>Gets configuration details for an API product. The API product name required in the request URL is the internal name of the product, not the display name. While they may be the same, it depends on whether the API product was created via the UI or the API. View the list of API products to verify the internal name.</td>
 </tr>
 <tr>
     <td><a href="#organizations_apiproducts_list"><CopyableCode code="organizations_apiproducts_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
-    <td><a href="#parameter-attributename"><code>attributename</code></a>, <a href="#parameter-attributevalue"><code>attributevalue</code></a>, <a href="#parameter-count"><code>count</code></a>, <a href="#parameter-expand"><code>expand</code></a>, <a href="#parameter-space"><code>space</code></a>, <a href="#parameter-startKey"><code>startKey</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
+    <td><a href="#parameter-attributename"><code>attributename</code></a>, <a href="#parameter-attributevalue"><code>attributevalue</code></a>, <a href="#parameter-count"><code>count</code></a>, <a href="#parameter-expand"><code>expand</code></a>, <a href="#parameter-space"><code>space</code></a>, <a href="#parameter-start_key"><code>start_key</code></a></td>
     <td>Lists all API product names for an organization. Filter the list by passing an `attributename` and `attibutevalue`. The maximum number of API products returned is 1000. You can paginate the list of API products returned using the `startKey` and `count` query parameters. If the resource has the `space` attribute set, the response may not return all resources. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview).</td>
 </tr>
 <tr>
     <td><a href="#organizations_apiproducts_create"><CopyableCode code="organizations_apiproducts_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
     <td></td>
     <td>Creates an API product in an organization. You create API products after you have proxied backend services using API proxies. An API product is a collection of API resources combined with quota settings and metadata that you can use to deliver customized and productized API bundles to your developer community. This metadata can include: - Scope - Environments - API proxies - Extensible profile API products enable you repackage APIs on the fly, without having to do any additional coding or configuration. Apigee recommends that you start with a simple API product including only required elements. You then provision credentials to apps to enable them to start testing your APIs. After you have authentication and authorization working against a simple API product, you can iterate to create finer-grained API products, defining different sets of API resources for each API product. **WARNING:** - If you don't specify an API proxy in the request body, *any* app associated with the product can make calls to *any* API in your entire organization. - If you don't specify an environment in the request body, the product allows access to all environments. For more information, see What is an API product?</td>
 </tr>
 <tr>
     <td><a href="#organizations_apiproducts_update"><CopyableCode code="organizations_apiproducts_update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-apiproductsId"><code>apiproductsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-apiproducts_id"><code>apiproducts_id</code></a></td>
     <td></td>
     <td>Updates an existing API product. You must include all required values, whether or not you are updating them, as well as any optional values that you are updating. The API product name required in the request URL is the internal name of the product, not the display name. While they may be the same, it depends on whether the API product was created via UI or API. View the list of API products to identify their internal names. **Note:** We recommend that you avoid making concurrent update requests for the same resource. Near-simultaneous writes to the same entity can result in conflicts and unexpected behavior. Ensure operations are sequential when modifying a single resource.</td>
 </tr>
 <tr>
     <td><a href="#organizations_appgroups_apps_keys_apiproducts_delete"><CopyableCode code="organizations_appgroups_apps_keys_apiproducts_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-appgroupsId"><code>appgroupsId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a>, <a href="#parameter-keysId"><code>keysId</code></a>, <a href="#parameter-apiproductsId"><code>apiproductsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-appgroups_id"><code>appgroups_id</code></a>, <a href="#parameter-apps_id"><code>apps_id</code></a>, <a href="#parameter-keys_id"><code>keys_id</code></a>, <a href="#parameter-apiproducts_id"><code>apiproducts_id</code></a></td>
     <td></td>
     <td>Removes an API product from an app's consumer key. After the API product is removed, the app cannot access the API resources defined in that API product. **Note**: The consumer key is not removed, only its association with the API product.</td>
 </tr>
 <tr>
     <td><a href="#organizations_apiproducts_delete"><CopyableCode code="organizations_apiproducts_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-apiproductsId"><code>apiproductsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-apiproducts_id"><code>apiproducts_id</code></a></td>
     <td></td>
     <td>Deletes an API product from an organization. Deleting an API product causes app requests to the resource URIs defined in the API product to fail. Ensure that you create a new API product to serve existing apps, unless your intention is to disable access to the resources defined in the API product. The API product name required in the request URL is the internal name of the product, not the display name. While they may be the same, it depends on whether the API product was created via the UI or the API. View the list of API products to verify the internal name.</td>
 </tr>
@@ -293,25 +293,50 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-apiproducts_id">
+    <td><CopyableCode code="apiproducts_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: apiproductsId)</td>
+</tr>
 <tr id="parameter-appgroupsId">
     <td><CopyableCode code="appgroupsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-appgroups_id">
+    <td><CopyableCode code="appgroups_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: appgroupsId)</td>
 </tr>
 <tr id="parameter-appsId">
     <td><CopyableCode code="appsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-apps_id">
+    <td><CopyableCode code="apps_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: appsId)</td>
+</tr>
 <tr id="parameter-keysId">
     <td><CopyableCode code="keysId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-keys_id">
+    <td><CopyableCode code="keys_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: keysId)</td>
+</tr>
 <tr id="parameter-organizationsId">
     <td><CopyableCode code="organizationsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: organizationsId)</td>
 </tr>
 <tr id="parameter-action">
     <td><CopyableCode code="action" /></td>
@@ -343,10 +368,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-startKey">
-    <td><CopyableCode code="startKey" /></td>
+<tr id="parameter-start_key">
+    <td><CopyableCode code="start_key" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: startKey)</td>
 </tr>
 </tbody>
 </table>
@@ -391,8 +416,8 @@ quotaTimeUnit,
 scopes,
 space
 FROM google.apigee.apiproducts
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND apiproductsId = '{{ apiproductsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND apiproducts_id = '{{ apiproducts_id }}' -- required
 ;
 ```
 </TabItem>
@@ -404,13 +429,13 @@ Lists all API product names for an organization. Filter the list by passing an `
 SELECT
 apiProduct
 FROM google.apigee.apiproducts
-WHERE organizationsId = '{{ organizationsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
 AND attributename = '{{ attributename }}'
 AND attributevalue = '{{ attributevalue }}'
 AND count = '{{ count }}'
 AND expand = '{{ expand }}'
 AND space = '{{ space }}'
-AND startKey = '{{ startKey }}'
+AND start_key = '{{ start_key }}'
 ;
 ```
 </TabItem>
@@ -456,7 +481,7 @@ data__quotaInterval,
 data__quotaTimeUnit,
 data__scopes,
 data__space,
-organizationsId
+organizations_id
 )
 SELECT 
 '{{ apiResources }}',
@@ -483,7 +508,7 @@ SELECT
 '{{ quotaTimeUnit }}',
 '{{ scopes }}',
 '{{ space }}',
-'{{ organizationsId }}'
+'{{ organizations_id }}'
 RETURNING
 name,
 apiResources,
@@ -517,8 +542,8 @@ space
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: apiproducts
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the apiproducts resource.
     - name: apiResources
       value:
@@ -712,8 +737,8 @@ data__quotaTimeUnit = '{{ quotaTimeUnit }}',
 data__scopes = '{{ scopes }}',
 data__space = '{{ space }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND apiproductsId = '{{ apiproductsId }}' --required
+organizations_id = '{{ organizations_id }}' --required
+AND apiproducts_id = '{{ apiproducts_id }}' --required
 RETURNING
 name,
 apiResources,
@@ -759,11 +784,11 @@ Removes an API product from an app's consumer key. After the API product is remo
 
 ```sql
 DELETE FROM google.apigee.apiproducts
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND appgroupsId = '{{ appgroupsId }}' --required
-AND appsId = '{{ appsId }}' --required
-AND keysId = '{{ keysId }}' --required
-AND apiproductsId = '{{ apiproductsId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND appgroups_id = '{{ appgroups_id }}' --required
+AND apps_id = '{{ apps_id }}' --required
+AND keys_id = '{{ keys_id }}' --required
+AND apiproducts_id = '{{ apiproducts_id }}' --required
 ;
 ```
 </TabItem>
@@ -773,8 +798,8 @@ Deletes an API product from an organization. Deleting an API product causes app 
 
 ```sql
 DELETE FROM google.apigee.apiproducts
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND apiproductsId = '{{ apiproductsId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND apiproducts_id = '{{ apiproducts_id }}' --required
 ;
 ```
 </TabItem>
@@ -782,6 +807,8 @@ AND apiproductsId = '{{ apiproductsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="organizations_apiproducts_attributes"

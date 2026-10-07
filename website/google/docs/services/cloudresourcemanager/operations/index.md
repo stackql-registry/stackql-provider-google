@@ -97,7 +97,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-operationsId"><code>operationsId</code></a></td>
+    <td><a href="#parameter-operations_id"><code>operations_id</code></a></td>
     <td></td>
     <td>Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.</td>
 </tr>
@@ -117,10 +117,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-operationsId">
-    <td><CopyableCode code="operationsId" /></td>
+<tr id="parameter-operations_id">
+    <td><CopyableCode code="operations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: operationsId)</td>
 </tr>
 </tbody>
 </table>
@@ -145,7 +145,7 @@ error,
 metadata,
 response
 FROM google.cloudresourcemanager.operations
-WHERE operationsId = '{{ operationsId }}' -- required
+WHERE operations_id = '{{ operations_id }}' -- required
 ;
 ```
 </TabItem>

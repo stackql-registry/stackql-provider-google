@@ -82,22 +82,22 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_named_set"><CopyableCode code="get_named_set" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-router"><code>router</code></a></td>
-    <td><a href="#parameter-namedSet"><code>namedSet</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-router"><code>router</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-named_set"><code>named_set</code></a></td>
     <td>Returns specified Named Set</td>
 </tr>
 <tr>
     <td><a href="#update_named_set"><CopyableCode code="update_named_set" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-router"><code>router</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-router"><code>router</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Updates or creates new Named Set</td>
 </tr>
 <tr>
     <td><a href="#delete_named_set"><CopyableCode code="delete_named_set" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-router"><code>router</code></a></td>
-    <td><a href="#parameter-namedSet"><code>namedSet</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-router"><code>router</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-named_set"><code>named_set</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes Named Set</td>
 </tr>
 </tbody>
@@ -119,7 +119,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-region">
     <td><CopyableCode code="region" /></td>
@@ -131,15 +131,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-namedSet">
-    <td><CopyableCode code="namedSet" /></td>
+<tr id="parameter-named_set">
+    <td><CopyableCode code="named_set" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: namedSet)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
 </tbody>
 </table>
@@ -161,10 +161,10 @@ SELECT
 etag,
 resource
 FROM google.compute.routers_named_set
-WHERE project = '{{ project }}' -- required
-AND region = '{{ region }}' -- required
+WHERE region = '{{ region }}' -- required
 AND router = '{{ router }}' -- required
-AND namedSet = '{{ namedSet }}'
+AND project = '{{ project }}' -- required
+AND named_set = '{{ named_set }}'
 ;
 ```
 </TabItem>
@@ -192,10 +192,10 @@ data__fingerprint = '{{ fingerprint }}',
 data__name = '{{ name }}',
 data__type = '{{ type }}'
 WHERE 
-project = '{{ project }}' --required
-AND region = '{{ region }}' --required
+region = '{{ region }}' --required
 AND router = '{{ router }}' --required
-AND requestId = '{{ requestId}}'
+AND project = '{{ project }}' --required
+AND request_id = '{{ request_id}}'
 RETURNING
 id,
 name,
@@ -204,6 +204,7 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -243,11 +244,11 @@ Deletes Named Set
 
 ```sql
 DELETE FROM google.compute.routers_named_set
-WHERE project = '{{ project }}' --required
-AND region = '{{ region }}' --required
+WHERE region = '{{ region }}' --required
 AND router = '{{ router }}' --required
-AND namedSet = '{{ namedSet }}'
-AND requestId = '{{ requestId }}'
+AND project = '{{ project }}' --required
+AND named_set = '{{ named_set }}'
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>

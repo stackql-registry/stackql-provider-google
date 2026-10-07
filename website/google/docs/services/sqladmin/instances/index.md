@@ -96,6 +96,11 @@ The following fields are returned by `SELECT` queries:
     <td>The database engine type and version. The `databaseVersion` field cannot be changed after instance creation. (SQL_DATABASE_VERSION_UNSPECIFIED, MYSQL_5_1, MYSQL_5_5, MYSQL_5_6, MYSQL_5_7, MYSQL_8_0, MYSQL_8_0_18, MYSQL_8_0_26, MYSQL_8_0_27, MYSQL_8_0_28, MYSQL_8_0_29, MYSQL_8_0_30, MYSQL_8_0_31, MYSQL_8_0_32, MYSQL_8_0_33, MYSQL_8_0_34, MYSQL_8_0_35, MYSQL_8_0_36, MYSQL_8_0_37, MYSQL_8_0_39, MYSQL_8_0_40, MYSQL_8_0_41, MYSQL_8_0_42, MYSQL_8_0_43, MYSQL_8_0_44, MYSQL_8_0_45, MYSQL_8_0_46, MYSQL_8_4, MYSQL_9_7, SQLSERVER_2017_STANDARD, SQLSERVER_2017_ENTERPRISE, SQLSERVER_2017_EXPRESS, SQLSERVER_2017_WEB, POSTGRES_9_6, POSTGRES_10, POSTGRES_11, POSTGRES_12, POSTGRES_13, POSTGRES_14, POSTGRES_15, POSTGRES_16, POSTGRES_17, POSTGRES_18, POSTGRES_19, POSTGRES_20, SQLSERVER_2019_STANDARD, SQLSERVER_2019_ENTERPRISE, SQLSERVER_2019_EXPRESS, SQLSERVER_2019_WEB, SQLSERVER_2022_STANDARD, SQLSERVER_2022_ENTERPRISE, SQLSERVER_2022_EXPRESS, SQLSERVER_2022_WEB, SQLSERVER_2025_STANDARD, SQLSERVER_2025_ENTERPRISE, SQLSERVER_2025_EXPRESS)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="deploymentInfo" /></td>
+    <td><code>object</code></td>
+    <td>Output only. Deployment info for the instance. This is set if the instance is currently part of any blue-green setup. (id: BlueGreenDeploymentInfo)</td>
+</tr>
+<tr>
     <td><CopyableCode code="diskEncryptionConfiguration" /></td>
     <td><code>object</code></td>
     <td>Disk encryption configuration specific to an instance. (id: DiskEncryptionConfiguration)</td>
@@ -143,7 +148,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="instanceType" /></td>
     <td><code>string</code></td>
-    <td>The instance type. (SQL_INSTANCE_TYPE_UNSPECIFIED, CLOUD_SQL_INSTANCE, ON_PREMISES_INSTANCE, READ_REPLICA_INSTANCE, READ_POOL_INSTANCE)</td>
+    <td>The instance type. (SQL_INSTANCE_TYPE_UNSPECIFIED, CLOUD_SQL_INSTANCE, ON_PREMISES_INSTANCE, READ_REPLICA_INSTANCE, READ_POOL_INSTANCE, GREEN_INSTANCE)</td>
 </tr>
 <tr>
     <td><CopyableCode code="ipAddresses" /></td>
@@ -370,6 +375,11 @@ The following fields are returned by `SELECT` queries:
     <td>The database engine type and version. The `databaseVersion` field cannot be changed after instance creation. (SQL_DATABASE_VERSION_UNSPECIFIED, MYSQL_5_1, MYSQL_5_5, MYSQL_5_6, MYSQL_5_7, MYSQL_8_0, MYSQL_8_0_18, MYSQL_8_0_26, MYSQL_8_0_27, MYSQL_8_0_28, MYSQL_8_0_29, MYSQL_8_0_30, MYSQL_8_0_31, MYSQL_8_0_32, MYSQL_8_0_33, MYSQL_8_0_34, MYSQL_8_0_35, MYSQL_8_0_36, MYSQL_8_0_37, MYSQL_8_0_39, MYSQL_8_0_40, MYSQL_8_0_41, MYSQL_8_0_42, MYSQL_8_0_43, MYSQL_8_0_44, MYSQL_8_0_45, MYSQL_8_0_46, MYSQL_8_4, MYSQL_9_7, SQLSERVER_2017_STANDARD, SQLSERVER_2017_ENTERPRISE, SQLSERVER_2017_EXPRESS, SQLSERVER_2017_WEB, POSTGRES_9_6, POSTGRES_10, POSTGRES_11, POSTGRES_12, POSTGRES_13, POSTGRES_14, POSTGRES_15, POSTGRES_16, POSTGRES_17, POSTGRES_18, POSTGRES_19, POSTGRES_20, SQLSERVER_2019_STANDARD, SQLSERVER_2019_ENTERPRISE, SQLSERVER_2019_EXPRESS, SQLSERVER_2019_WEB, SQLSERVER_2022_STANDARD, SQLSERVER_2022_ENTERPRISE, SQLSERVER_2022_EXPRESS, SQLSERVER_2022_WEB, SQLSERVER_2025_STANDARD, SQLSERVER_2025_ENTERPRISE, SQLSERVER_2025_EXPRESS)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="deploymentInfo" /></td>
+    <td><code>object</code></td>
+    <td>Output only. Deployment info for the instance. This is set if the instance is currently part of any blue-green setup. (id: BlueGreenDeploymentInfo)</td>
+</tr>
+<tr>
     <td><CopyableCode code="diskEncryptionConfiguration" /></td>
     <td><code>object</code></td>
     <td>Disk encryption configuration specific to an instance. (id: DiskEncryptionConfiguration)</td>
@@ -417,7 +427,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="instanceType" /></td>
     <td><code>string</code></td>
-    <td>The instance type. (SQL_INSTANCE_TYPE_UNSPECIFIED, CLOUD_SQL_INSTANCE, ON_PREMISES_INSTANCE, READ_REPLICA_INSTANCE, READ_POOL_INSTANCE)</td>
+    <td>The instance type. (SQL_INSTANCE_TYPE_UNSPECIFIED, CLOUD_SQL_INSTANCE, ON_PREMISES_INSTANCE, READ_REPLICA_INSTANCE, READ_POOL_INSTANCE, GREEN_INSTANCE)</td>
 </tr>
 <tr>
     <td><CopyableCode code="ipAddresses" /></td>
@@ -607,120 +617,120 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
-    <td></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a></td>
     <td>Retrieves a resource containing information about a Cloud SQL instance.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-project"><code>project</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-location"><code>location</code></a>, <a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists instances under a given project.</td>
 </tr>
 <tr>
     <td><a href="#insert"><CopyableCode code="insert" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-project"><code>project</code></a></td>
-    <td></td>
+    <td><a href="#parameter-location"><code>location</code></a></td>
     <td>Creates a new Cloud SQL instance.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
-    <td><a href="#parameter-reconcilePscNetworking"><code>reconcilePscNetworking</code></a>, <a href="#parameter-reconcilePscNetworkingForce"><code>reconcilePscNetworkingForce</code></a></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a>, <a href="#parameter-reconcile_psc_networking"><code>reconcile_psc_networking</code></a>, <a href="#parameter-reconcile_psc_networking_force"><code>reconcile_psc_networking_force</code></a></td>
     <td>Partially updates settings of a Cloud SQL instance by merging the request with the current configuration. This method supports patch semantics.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
-    <td></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a></td>
     <td>Updates settings of a Cloud SQL instance. Using this operation might cause your instance to restart.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
-    <td><a href="#parameter-enableFinalBackup"><code>enableFinalBackup</code></a>, <a href="#parameter-finalBackupDescription"><code>finalBackupDescription</code></a>, <a href="#parameter-finalBackupExpiryTime"><code>finalBackupExpiryTime</code></a>, <a href="#parameter-finalBackupTtlDays"><code>finalBackupTtlDays</code></a></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-enable_final_backup"><code>enable_final_backup</code></a>, <a href="#parameter-final_backup_description"><code>final_backup_description</code></a>, <a href="#parameter-final_backup_expiry_time"><code>final_backup_expiry_time</code></a>, <a href="#parameter-final_backup_ttl_days"><code>final_backup_ttl_days</code></a>, <a href="#parameter-location"><code>location</code></a></td>
     <td>Deletes a Cloud SQL instance.</td>
 </tr>
 <tr>
     <td><a href="#acquire_ssrs_lease"><CopyableCode code="acquire_ssrs_lease" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
-    <td></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a></td>
     <td>Acquire a lease for the setup of SQL Server Reporting Services (SSRS).</td>
 </tr>
 <tr>
     <td><a href="#clone"><CopyableCode code="clone" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
-    <td></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a></td>
     <td>Creates a Cloud SQL instance as a clone of the source instance. Using this operation might cause your instance to restart.</td>
 </tr>
 <tr>
     <td><a href="#demote"><CopyableCode code="demote" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
-    <td></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a></td>
     <td>Demotes an existing standalone instance to be a Cloud SQL read replica for an external database server.</td>
 </tr>
 <tr>
     <td><a href="#demote_master"><CopyableCode code="demote_master" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
-    <td></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a></td>
     <td>Demotes the stand-alone instance to be a Cloud SQL read replica for an external database server.</td>
 </tr>
 <tr>
     <td><a href="#execute_sql"><CopyableCode code="execute_sql" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
-    <td></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a></td>
     <td>Execute SQL statements.</td>
 </tr>
 <tr>
     <td><a href="#export"><CopyableCode code="export" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
-    <td></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a></td>
     <td>Exports data from a Cloud SQL instance to a Cloud Storage bucket as a SQL dump or CSV file.</td>
 </tr>
 <tr>
     <td><a href="#failover"><CopyableCode code="failover" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
-    <td></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a></td>
     <td>Initiates a manual failover of a high availability (HA) primary instance to a standby instance, which becomes the primary instance. Users are then rerouted to the new primary. For more information, see the [Overview of high availability](https://cloud.google.com/sql/docs/mysql/high-availability) page in the Cloud SQL documentation. If using Legacy HA (MySQL only), this causes the instance to failover to its failover replica instance.</td>
 </tr>
 <tr>
     <td><a href="#import"><CopyableCode code="import" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
-    <td></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a></td>
     <td>Imports data into a Cloud SQL instance from a SQL dump or CSV file in Cloud Storage.</td>
 </tr>
 <tr>
     <td><a href="#list_entra_id_certificates"><CopyableCode code="list_entra_id_certificates" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
-    <td></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a></td>
     <td>Lists all versions of EntraID certificates for the specified instance. There can be up to three sets of certificates listed: the certificate that is currently in use, a future that has been added but not yet used to sign a certificate, and a certificate that has been rotated out.</td>
 </tr>
 <tr>
     <td><a href="#list_server_certificates"><CopyableCode code="list_server_certificates" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
-    <td></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a></td>
     <td>Lists all versions of server certificates and certificate authorities (CAs) for the specified instance. There can be up to three sets of certs listed: the certificate that is currently in use, a future that has been added but not yet used to sign a certificate, and a certificate that has been rotated out. For instances not using Certificate Authority Service (CAS) server CA, use ListServerCas instead.</td>
 </tr>
 <tr>
     <td><a href="#perform_disk_shrink"><CopyableCode code="perform_disk_shrink" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
-    <td></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a></td>
     <td>Perform Disk Shrink on primary instance.</td>
 </tr>
 <tr>
@@ -733,126 +743,126 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#pre_check_major_version_upgrade"><CopyableCode code="pre_check_major_version_upgrade" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
-    <td></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a></td>
     <td>Execute MVU Pre-checks</td>
 </tr>
 <tr>
     <td><a href="#promote_replica"><CopyableCode code="promote_replica" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
-    <td><a href="#parameter-failover"><code>failover</code></a></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-failover"><code>failover</code></a>, <a href="#parameter-location"><code>location</code></a></td>
     <td>Promotes the read replica instance to be an independent Cloud SQL primary instance. Using this operation might cause your instance to restart.</td>
 </tr>
 <tr>
     <td><a href="#reencrypt"><CopyableCode code="reencrypt" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
-    <td></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a></td>
     <td>Reencrypt CMEK instance with latest key version.</td>
 </tr>
 <tr>
     <td><a href="#release_ssrs_lease"><CopyableCode code="release_ssrs_lease" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
-    <td></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a></td>
     <td>Release a lease for the setup of SQL Server Reporting Services (SSRS).</td>
 </tr>
 <tr>
     <td><a href="#reschedule_maintenance"><CopyableCode code="reschedule_maintenance" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
-    <td></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a></td>
     <td>Reschedules the maintenance on the given instance.</td>
 </tr>
 <tr>
     <td><a href="#reset_replica_size"><CopyableCode code="reset_replica_size" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td></td>
     <td>Reset Replica Size to primary instance disk size.</td>
 </tr>
 <tr>
     <td><a href="#reset_ssl_config"><CopyableCode code="reset_ssl_config" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
-    <td><a href="#parameter-mode"><code>mode</code></a></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a>, <a href="#parameter-mode"><code>mode</code></a></td>
     <td>Deletes all client certificates and generates a new server SSL certificate for the instance.</td>
 </tr>
 <tr>
     <td><a href="#restart"><CopyableCode code="restart" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
-    <td></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a></td>
     <td>Restarts a Cloud SQL instance.</td>
 </tr>
 <tr>
     <td><a href="#restore_backup"><CopyableCode code="restore_backup" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
-    <td></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a></td>
     <td>Restores a backup of a Cloud SQL instance. Using this operation might cause your instance to restart.</td>
 </tr>
 <tr>
     <td><a href="#rotate_entra_id_certificate"><CopyableCode code="rotate_entra_id_certificate" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
-    <td></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a></td>
     <td>Rotates the server certificate version to one previously added with the addEntraIdCertificate method.</td>
 </tr>
 <tr>
     <td><a href="#rotate_server_ca"><CopyableCode code="rotate_server_ca" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
-    <td></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a></td>
     <td>Rotates the server certificate to one signed by the Certificate Authority (CA) version previously added with the addServerCA method. For instances that have enabled Certificate Authority Service (CAS) based server CA, use RotateServerCertificate to rotate the server certificate.</td>
 </tr>
 <tr>
     <td><a href="#rotate_server_certificate"><CopyableCode code="rotate_server_certificate" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
-    <td></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a></td>
     <td>Rotates the server certificate version to one previously added with the addServerCertificate method. For instances not using Certificate Authority Service (CAS) server CA, use RotateServerCa instead.</td>
 </tr>
 <tr>
     <td><a href="#start_external_sync"><CopyableCode code="start_external_sync" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td></td>
     <td>Start External primary instance migration.</td>
 </tr>
 <tr>
     <td><a href="#start_replica"><CopyableCode code="start_replica" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
-    <td></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a></td>
     <td>Starts the replication in the read replica instance.</td>
 </tr>
 <tr>
     <td><a href="#stop_replica"><CopyableCode code="stop_replica" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
-    <td></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a></td>
     <td>Stops the replication in the read replica instance.</td>
 </tr>
 <tr>
     <td><a href="#switchover"><CopyableCode code="switchover" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
-    <td><a href="#parameter-dbTimeout"><code>dbTimeout</code></a></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-dbTimeout"><code>dbTimeout</code></a>, <a href="#parameter-location"><code>location</code></a></td>
     <td>Switches over from the primary instance to the DR replica instance.</td>
 </tr>
 <tr>
     <td><a href="#truncate_log"><CopyableCode code="truncate_log" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
-    <td></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a></td>
     <td>Truncate MySQL general and slow query log tables MySQL only.</td>
 </tr>
 <tr>
     <td><a href="#verify_external_sync_settings"><CopyableCode code="verify_external_sync_settings" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td></td>
     <td>Verify External primary instance external sync settings.</td>
 </tr>
@@ -880,7 +890,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
@@ -892,10 +902,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string (google-duration)</code></td>
     <td></td>
 </tr>
-<tr id="parameter-enableFinalBackup">
-    <td><CopyableCode code="enableFinalBackup" /></td>
+<tr id="parameter-enable_final_backup">
+    <td><CopyableCode code="enable_final_backup" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: enableFinalBackup)</td>
 </tr>
 <tr id="parameter-failover">
     <td><CopyableCode code="failover" /></td>
@@ -907,45 +917,50 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-finalBackupDescription">
-    <td><CopyableCode code="finalBackupDescription" /></td>
+<tr id="parameter-final_backup_description">
+    <td><CopyableCode code="final_backup_description" /></td>
+    <td><code>string</code></td>
+    <td> (wire: finalBackupDescription)</td>
+</tr>
+<tr id="parameter-final_backup_expiry_time">
+    <td><CopyableCode code="final_backup_expiry_time" /></td>
+    <td><code>string (google-datetime)</code></td>
+    <td> (wire: finalBackupExpiryTime)</td>
+</tr>
+<tr id="parameter-final_backup_ttl_days">
+    <td><CopyableCode code="final_backup_ttl_days" /></td>
+    <td><code>string (int64)</code></td>
+    <td> (wire: finalBackupTtlDays)</td>
+</tr>
+<tr id="parameter-location">
+    <td><CopyableCode code="location" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-finalBackupExpiryTime">
-    <td><CopyableCode code="finalBackupExpiryTime" /></td>
-    <td><code>string (google-datetime)</code></td>
-    <td></td>
-</tr>
-<tr id="parameter-finalBackupTtlDays">
-    <td><CopyableCode code="finalBackupTtlDays" /></td>
-    <td><code>string (int64)</code></td>
-    <td></td>
-</tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
     <td><code>integer (uint32)</code></td>
-    <td></td>
+    <td> (wire: maxResults)</td>
 </tr>
 <tr id="parameter-mode">
     <td><CopyableCode code="mode" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-reconcilePscNetworking">
-    <td><CopyableCode code="reconcilePscNetworking" /></td>
+<tr id="parameter-reconcile_psc_networking">
+    <td><CopyableCode code="reconcile_psc_networking" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: reconcilePscNetworking)</td>
 </tr>
-<tr id="parameter-reconcilePscNetworkingForce">
-    <td><CopyableCode code="reconcilePscNetworkingForce" /></td>
+<tr id="parameter-reconcile_psc_networking_force">
+    <td><CopyableCode code="reconcile_psc_networking_force" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: reconcilePscNetworkingForce)</td>
 </tr>
 </tbody>
 </table>
@@ -974,6 +989,7 @@ currentDiskSize,
 databaseCenterIntegrationEnabled,
 databaseInstalledVersion,
 databaseVersion,
+deploymentInfo,
 diskEncryptionConfiguration,
 diskEncryptionStatus,
 dnsName,
@@ -1018,8 +1034,9 @@ tags,
 upgradableDatabaseVersions,
 writeEndpoint
 FROM google.sqladmin.instances
-WHERE project = '{{ project }}' -- required
-AND instance = '{{ instance }}' -- required
+WHERE instance = '{{ instance }}' -- required
+AND project = '{{ project }}' -- required
+AND location = '{{ location }}'
 ;
 ```
 </TabItem>
@@ -1038,6 +1055,7 @@ currentDiskSize,
 databaseCenterIntegrationEnabled,
 databaseInstalledVersion,
 databaseVersion,
+deploymentInfo,
 diskEncryptionConfiguration,
 diskEncryptionStatus,
 dnsName,
@@ -1084,8 +1102,9 @@ writeEndpoint
 FROM google.sqladmin.instances
 WHERE project = '{{ project }}' -- required
 AND filter = '{{ filter }}'
-AND maxResults = '{{ maxResults }}'
-AND pageToken = '{{ pageToken }}'
+AND location = '{{ location }}'
+AND max_results = '{{ max_results }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -1148,7 +1167,8 @@ data__state,
 data__suspensionReason,
 data__switchTransactionLogsToCloudStorageEnabled,
 data__tags,
-project
+project,
+location
 )
 SELECT 
 '{{ backendType }}',
@@ -1192,7 +1212,8 @@ SELECT
 '{{ suspensionReason }}',
 {{ switchTransactionLogsToCloudStorageEnabled }},
 '{{ tags }}',
-'{{ project }}'
+'{{ project }}',
+'{{ location }}'
 RETURNING
 name,
 acquireSsrsLeaseContext,
@@ -1251,6 +1272,7 @@ user
       description: |
         Disk encryption configuration specific to an instance.
       value:
+        confidentialMode: {{ confidentialMode }}
         kind: "{{ kind }}"
         kmsKeyName: "{{ kmsKeyName }}"
     - name: diskEncryptionStatus
@@ -1291,7 +1313,7 @@ user
       value: "{{ instanceType }}"
       description: |
         The instance type.
-      valid_values: ['SQL_INSTANCE_TYPE_UNSPECIFIED', 'CLOUD_SQL_INSTANCE', 'ON_PREMISES_INSTANCE', 'READ_REPLICA_INSTANCE', 'READ_POOL_INSTANCE']
+      valid_values: ['SQL_INSTANCE_TYPE_UNSPECIFIED', 'CLOUD_SQL_INSTANCE', 'ON_PREMISES_INSTANCE', 'READ_REPLICA_INSTANCE', 'READ_POOL_INSTANCE', 'GREEN_INSTANCE']
     - name: ipAddresses
       description: |
         The assigned IP addresses for the instance.
@@ -1625,6 +1647,8 @@ user
       value: "{{ tags }}"
       description: |
         Optional. Input only. Immutable. Tag keys and tag values that are bound to this instance. You must represent each item in the map as: \`"" : ""\`. For example, a single resource can have the following tags: \`\`\` "123/environment": "production", "123/costCenter": "marketing", \`\`\` For more information on tag creation and management, see https://cloud.google.com/resource-manager/docs/tags/tags-overview.
+    - name: location
+      value: "{{ location }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -1688,10 +1712,11 @@ data__suspensionReason = '{{ suspensionReason }}',
 data__switchTransactionLogsToCloudStorageEnabled = {{ switchTransactionLogsToCloudStorageEnabled }},
 data__tags = '{{ tags }}'
 WHERE 
-project = '{{ project }}' --required
-AND instance = '{{ instance }}' --required
-AND reconcilePscNetworking = {{ reconcilePscNetworking}}
-AND reconcilePscNetworkingForce = {{ reconcilePscNetworkingForce}}
+instance = '{{ instance }}' --required
+AND project = '{{ project }}' --required
+AND location = '{{ location}}'
+AND reconcile_psc_networking = {{ reconcile_psc_networking}}
+AND reconcile_psc_networking_force = {{ reconcile_psc_networking_force}}
 RETURNING
 name,
 acquireSsrsLeaseContext,
@@ -1775,8 +1800,9 @@ data__suspensionReason = '{{ suspensionReason }}',
 data__switchTransactionLogsToCloudStorageEnabled = {{ switchTransactionLogsToCloudStorageEnabled }},
 data__tags = '{{ tags }}'
 WHERE 
-project = '{{ project }}' --required
-AND instance = '{{ instance }}' --required
+instance = '{{ instance }}' --required
+AND project = '{{ project }}' --required
+AND location = '{{ location}}'
 RETURNING
 name,
 acquireSsrsLeaseContext,
@@ -1817,12 +1843,13 @@ Deletes a Cloud SQL instance.
 
 ```sql
 DELETE FROM google.sqladmin.instances
-WHERE project = '{{ project }}' --required
-AND instance = '{{ instance }}' --required
-AND enableFinalBackup = '{{ enableFinalBackup }}'
-AND finalBackupDescription = '{{ finalBackupDescription }}'
-AND finalBackupExpiryTime = '{{ finalBackupExpiryTime }}'
-AND finalBackupTtlDays = '{{ finalBackupTtlDays }}'
+WHERE instance = '{{ instance }}' --required
+AND project = '{{ project }}' --required
+AND enable_final_backup = '{{ enable_final_backup }}'
+AND final_backup_description = '{{ final_backup_description }}'
+AND final_backup_expiry_time = '{{ final_backup_expiry_time }}'
+AND final_backup_ttl_days = '{{ final_backup_ttl_days }}'
+AND location = '{{ location }}'
 ;
 ```
 </TabItem>
@@ -1830,6 +1857,8 @@ AND finalBackupTtlDays = '{{ finalBackupTtlDays }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="acquire_ssrs_lease"
@@ -1872,8 +1901,9 @@ Acquire a lease for the setup of SQL Server Reporting Services (SSRS).
 
 ```sql
 EXEC google.sqladmin.instances.acquire_ssrs_lease 
+@instance='{{ instance }}' --required, 
 @project='{{ project }}' --required, 
-@instance='{{ instance }}' --required 
+@location='{{ location }}' 
 @@json=
 '{
 "acquireSsrsLeaseContext": "{{ acquireSsrsLeaseContext }}"
@@ -1887,8 +1917,9 @@ Creates a Cloud SQL instance as a clone of the source instance. Using this opera
 
 ```sql
 EXEC google.sqladmin.instances.clone 
+@instance='{{ instance }}' --required, 
 @project='{{ project }}' --required, 
-@instance='{{ instance }}' --required 
+@location='{{ location }}' 
 @@json=
 '{
 "cloneContext": "{{ cloneContext }}"
@@ -1902,8 +1933,9 @@ Demotes an existing standalone instance to be a Cloud SQL read replica for an ex
 
 ```sql
 EXEC google.sqladmin.instances.demote 
+@instance='{{ instance }}' --required, 
 @project='{{ project }}' --required, 
-@instance='{{ instance }}' --required 
+@location='{{ location }}' 
 @@json=
 '{
 "demoteContext": "{{ demoteContext }}"
@@ -1917,8 +1949,9 @@ Demotes the stand-alone instance to be a Cloud SQL read replica for an external 
 
 ```sql
 EXEC google.sqladmin.instances.demote_master 
+@instance='{{ instance }}' --required, 
 @project='{{ project }}' --required, 
-@instance='{{ instance }}' --required 
+@location='{{ location }}' 
 @@json=
 '{
 "demoteMasterContext": "{{ demoteMasterContext }}"
@@ -1932,8 +1965,9 @@ Execute SQL statements.
 
 ```sql
 EXEC google.sqladmin.instances.execute_sql 
+@instance='{{ instance }}' --required, 
 @project='{{ project }}' --required, 
-@instance='{{ instance }}' --required 
+@location='{{ location }}' 
 @@json=
 '{
 "application": "{{ application }}", 
@@ -1954,8 +1988,9 @@ Exports data from a Cloud SQL instance to a Cloud Storage bucket as a SQL dump o
 
 ```sql
 EXEC google.sqladmin.instances.export 
+@instance='{{ instance }}' --required, 
 @project='{{ project }}' --required, 
-@instance='{{ instance }}' --required 
+@location='{{ location }}' 
 @@json=
 '{
 "exportContext": "{{ exportContext }}"
@@ -1969,8 +2004,9 @@ Initiates a manual failover of a high availability (HA) primary instance to a st
 
 ```sql
 EXEC google.sqladmin.instances.failover 
+@instance='{{ instance }}' --required, 
 @project='{{ project }}' --required, 
-@instance='{{ instance }}' --required 
+@location='{{ location }}' 
 @@json=
 '{
 "failoverContext": "{{ failoverContext }}"
@@ -1984,8 +2020,9 @@ Imports data into a Cloud SQL instance from a SQL dump or CSV file in Cloud Stor
 
 ```sql
 EXEC google.sqladmin.instances.import 
+@instance='{{ instance }}' --required, 
 @project='{{ project }}' --required, 
-@instance='{{ instance }}' --required 
+@location='{{ location }}' 
 @@json=
 '{
 "importContext": "{{ importContext }}"
@@ -1999,8 +2036,9 @@ Lists all versions of EntraID certificates for the specified instance. There can
 
 ```sql
 EXEC google.sqladmin.instances.list_entra_id_certificates 
+@instance='{{ instance }}' --required, 
 @project='{{ project }}' --required, 
-@instance='{{ instance }}' --required
+@location='{{ location }}'
 ;
 ```
 </TabItem>
@@ -2010,8 +2048,9 @@ Lists all versions of server certificates and certificate authorities (CAs) for 
 
 ```sql
 EXEC google.sqladmin.instances.list_server_certificates 
+@instance='{{ instance }}' --required, 
 @project='{{ project }}' --required, 
-@instance='{{ instance }}' --required
+@location='{{ location }}'
 ;
 ```
 </TabItem>
@@ -2021,8 +2060,9 @@ Perform Disk Shrink on primary instance.
 
 ```sql
 EXEC google.sqladmin.instances.perform_disk_shrink 
+@instance='{{ instance }}' --required, 
 @project='{{ project }}' --required, 
-@instance='{{ instance }}' --required 
+@location='{{ location }}' 
 @@json=
 '{
 "targetSizeGb": "{{ targetSizeGb }}"
@@ -2059,8 +2099,9 @@ Execute MVU Pre-checks
 
 ```sql
 EXEC google.sqladmin.instances.pre_check_major_version_upgrade 
+@instance='{{ instance }}' --required, 
 @project='{{ project }}' --required, 
-@instance='{{ instance }}' --required 
+@location='{{ location }}' 
 @@json=
 '{
 "preCheckMajorVersionUpgradeContext": "{{ preCheckMajorVersionUpgradeContext }}"
@@ -2074,9 +2115,10 @@ Promotes the read replica instance to be an independent Cloud SQL primary instan
 
 ```sql
 EXEC google.sqladmin.instances.promote_replica 
-@project='{{ project }}' --required, 
 @instance='{{ instance }}' --required, 
-@failover={{ failover }}
+@project='{{ project }}' --required, 
+@failover={{ failover }}, 
+@location='{{ location }}'
 ;
 ```
 </TabItem>
@@ -2086,8 +2128,9 @@ Reencrypt CMEK instance with latest key version.
 
 ```sql
 EXEC google.sqladmin.instances.reencrypt 
+@instance='{{ instance }}' --required, 
 @project='{{ project }}' --required, 
-@instance='{{ instance }}' --required 
+@location='{{ location }}' 
 @@json=
 '{
 "backupReencryptionConfig": "{{ backupReencryptionConfig }}"
@@ -2101,8 +2144,9 @@ Release a lease for the setup of SQL Server Reporting Services (SSRS).
 
 ```sql
 EXEC google.sqladmin.instances.release_ssrs_lease 
+@instance='{{ instance }}' --required, 
 @project='{{ project }}' --required, 
-@instance='{{ instance }}' --required
+@location='{{ location }}'
 ;
 ```
 </TabItem>
@@ -2112,8 +2156,9 @@ Reschedules the maintenance on the given instance.
 
 ```sql
 EXEC google.sqladmin.instances.reschedule_maintenance 
+@instance='{{ instance }}' --required, 
 @project='{{ project }}' --required, 
-@instance='{{ instance }}' --required 
+@location='{{ location }}' 
 @@json=
 '{
 "reschedule": "{{ reschedule }}"
@@ -2127,8 +2172,12 @@ Reset Replica Size to primary instance disk size.
 
 ```sql
 EXEC google.sqladmin.instances.reset_replica_size 
-@project='{{ project }}' --required, 
-@instance='{{ instance }}' --required
+@instance='{{ instance }}' --required, 
+@project='{{ project }}' --required 
+@@json=
+'{
+"location": "{{ location }}"
+}'
 ;
 ```
 </TabItem>
@@ -2138,8 +2187,9 @@ Deletes all client certificates and generates a new server SSL certificate for t
 
 ```sql
 EXEC google.sqladmin.instances.reset_ssl_config 
-@project='{{ project }}' --required, 
 @instance='{{ instance }}' --required, 
+@project='{{ project }}' --required, 
+@location='{{ location }}', 
 @mode='{{ mode }}'
 ;
 ```
@@ -2150,8 +2200,9 @@ Restarts a Cloud SQL instance.
 
 ```sql
 EXEC google.sqladmin.instances.restart 
+@instance='{{ instance }}' --required, 
 @project='{{ project }}' --required, 
-@instance='{{ instance }}' --required
+@location='{{ location }}'
 ;
 ```
 </TabItem>
@@ -2161,12 +2212,14 @@ Restores a backup of a Cloud SQL instance. Using this operation might cause your
 
 ```sql
 EXEC google.sqladmin.instances.restore_backup 
+@instance='{{ instance }}' --required, 
 @project='{{ project }}' --required, 
-@instance='{{ instance }}' --required 
+@location='{{ location }}' 
 @@json=
 '{
 "backup": "{{ backup }}", 
 "backupdrBackup": "{{ backupdrBackup }}", 
+"ignoreMaintenanceVersion": {{ ignoreMaintenanceVersion }}, 
 "restoreBackupContext": "{{ restoreBackupContext }}", 
 "restoreInstanceClearOverridesFieldNames": "{{ restoreInstanceClearOverridesFieldNames }}", 
 "restoreInstanceSettings": "{{ restoreInstanceSettings }}"
@@ -2180,8 +2233,9 @@ Rotates the server certificate version to one previously added with the addEntra
 
 ```sql
 EXEC google.sqladmin.instances.rotate_entra_id_certificate 
+@instance='{{ instance }}' --required, 
 @project='{{ project }}' --required, 
-@instance='{{ instance }}' --required 
+@location='{{ location }}' 
 @@json=
 '{
 "rotateEntraIdCertificateContext": "{{ rotateEntraIdCertificateContext }}"
@@ -2195,8 +2249,9 @@ Rotates the server certificate to one signed by the Certificate Authority (CA) v
 
 ```sql
 EXEC google.sqladmin.instances.rotate_server_ca 
+@instance='{{ instance }}' --required, 
 @project='{{ project }}' --required, 
-@instance='{{ instance }}' --required 
+@location='{{ location }}' 
 @@json=
 '{
 "rotateServerCaContext": "{{ rotateServerCaContext }}"
@@ -2210,8 +2265,9 @@ Rotates the server certificate version to one previously added with the addServe
 
 ```sql
 EXEC google.sqladmin.instances.rotate_server_certificate 
+@instance='{{ instance }}' --required, 
 @project='{{ project }}' --required, 
-@instance='{{ instance }}' --required 
+@location='{{ location }}' 
 @@json=
 '{
 "rotateServerCertificateContext": "{{ rotateServerCertificateContext }}"
@@ -2225,10 +2281,11 @@ Start External primary instance migration.
 
 ```sql
 EXEC google.sqladmin.instances.start_external_sync 
-@project='{{ project }}' --required, 
-@instance='{{ instance }}' --required 
+@instance='{{ instance }}' --required, 
+@project='{{ project }}' --required 
 @@json=
 '{
+"location": "{{ location }}", 
 "migrationType": "{{ migrationType }}", 
 "mysqlSyncConfig": "{{ mysqlSyncConfig }}", 
 "replicaOverwriteEnabled": {{ replicaOverwriteEnabled }}, 
@@ -2245,8 +2302,9 @@ Starts the replication in the read replica instance.
 
 ```sql
 EXEC google.sqladmin.instances.start_replica 
+@instance='{{ instance }}' --required, 
 @project='{{ project }}' --required, 
-@instance='{{ instance }}' --required
+@location='{{ location }}'
 ;
 ```
 </TabItem>
@@ -2256,8 +2314,9 @@ Stops the replication in the read replica instance.
 
 ```sql
 EXEC google.sqladmin.instances.stop_replica 
+@instance='{{ instance }}' --required, 
 @project='{{ project }}' --required, 
-@instance='{{ instance }}' --required
+@location='{{ location }}'
 ;
 ```
 </TabItem>
@@ -2267,9 +2326,10 @@ Switches over from the primary instance to the DR replica instance.
 
 ```sql
 EXEC google.sqladmin.instances.switchover 
-@project='{{ project }}' --required, 
 @instance='{{ instance }}' --required, 
-@dbTimeout='{{ dbTimeout }}'
+@project='{{ project }}' --required, 
+@dbTimeout='{{ dbTimeout }}', 
+@location='{{ location }}'
 ;
 ```
 </TabItem>
@@ -2279,8 +2339,9 @@ Truncate MySQL general and slow query log tables MySQL only.
 
 ```sql
 EXEC google.sqladmin.instances.truncate_log 
+@instance='{{ instance }}' --required, 
 @project='{{ project }}' --required, 
-@instance='{{ instance }}' --required 
+@location='{{ location }}' 
 @@json=
 '{
 "truncateLogContext": "{{ truncateLogContext }}"
@@ -2294,10 +2355,11 @@ Verify External primary instance external sync settings.
 
 ```sql
 EXEC google.sqladmin.instances.verify_external_sync_settings 
-@project='{{ project }}' --required, 
-@instance='{{ instance }}' --required 
+@instance='{{ instance }}' --required, 
+@project='{{ project }}' --required 
 @@json=
 '{
+"location": "{{ location }}", 
 "migrationType": "{{ migrationType }}", 
 "mysqlSyncConfig": "{{ mysqlSyncConfig }}", 
 "selectedObjects": "{{ selectedObjects }}", 

@@ -97,7 +97,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_environments_security_reports_get_result_view"><CopyableCode code="organizations_environments_security_reports_get_result_view" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-securityReportsId"><code>securityReportsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-security_reports_id"><code>security_reports_id</code></a></td>
     <td></td>
     <td>After the query is completed, use this API to view the query result when result size is small.</td>
 </tr>
@@ -117,20 +117,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-environmentsId">
-    <td><CopyableCode code="environmentsId" /></td>
+<tr id="parameter-environments_id">
+    <td><CopyableCode code="environments_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: environmentsId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
-<tr id="parameter-securityReportsId">
-    <td><CopyableCode code="securityReportsId" /></td>
+<tr id="parameter-security_reports_id">
+    <td><CopyableCode code="security_reports_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: securityReportsId)</td>
 </tr>
 </tbody>
 </table>
@@ -155,9 +155,9 @@ metadata,
 rows,
 state
 FROM google.apigee.security_reports_result_view
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND environmentsId = '{{ environmentsId }}' -- required
-AND securityReportsId = '{{ securityReportsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND environments_id = '{{ environments_id }}' -- required
+AND security_reports_id = '{{ security_reports_id }}' -- required
 ;
 ```
 </TabItem>

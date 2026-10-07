@@ -507,43 +507,43 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#billing_accounts_exclusions_get"><CopyableCode code="billing_accounts_exclusions_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-billingAccountsId"><code>billingAccountsId</code></a>, <a href="#parameter-exclusionsId"><code>exclusionsId</code></a></td>
+    <td><a href="#parameter-billing_accounts_id"><code>billing_accounts_id</code></a>, <a href="#parameter-exclusions_id"><code>exclusions_id</code></a></td>
     <td></td>
     <td>Gets the description of an exclusion in the _Default sink.</td>
 </tr>
 <tr>
     <td><a href="#exclusions_list"><CopyableCode code="exclusions_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-parentType"><code>parentType</code></a>, <a href="#parameter-parent"><code>parent</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-parent_type"><code>parent_type</code></a>, <a href="#parameter-parent"><code>parent</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all the exclusions on the _Default sink in a parent resource.</td>
 </tr>
 <tr>
     <td><a href="#folders_exclusions_get"><CopyableCode code="folders_exclusions_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-exclusionsId"><code>exclusionsId</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-exclusions_id"><code>exclusions_id</code></a></td>
     <td></td>
     <td>Gets the description of an exclusion in the _Default sink.</td>
 </tr>
 <tr>
     <td><a href="#organizations_exclusions_get"><CopyableCode code="organizations_exclusions_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-exclusionsId"><code>exclusionsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-exclusions_id"><code>exclusions_id</code></a></td>
     <td></td>
     <td>Gets the description of an exclusion in the _Default sink.</td>
 </tr>
 <tr>
     <td><a href="#projects_exclusions_get"><CopyableCode code="projects_exclusions_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-exclusionsId"><code>exclusionsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-exclusions_id"><code>exclusions_id</code></a></td>
     <td></td>
     <td>Gets the description of an exclusion in the _Default sink.</td>
 </tr>
 <tr>
     <td><a href="#billing_accounts_exclusions_list"><CopyableCode code="billing_accounts_exclusions_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-billingAccountsId"><code>billingAccountsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-billing_accounts_id"><code>billing_accounts_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all the exclusions on the _Default sink in a parent resource.</td>
 </tr>
 <tr>
@@ -556,119 +556,119 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#folders_exclusions_list"><CopyableCode code="folders_exclusions_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all the exclusions on the _Default sink in a parent resource.</td>
 </tr>
 <tr>
     <td><a href="#organizations_exclusions_list"><CopyableCode code="organizations_exclusions_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all the exclusions on the _Default sink in a parent resource.</td>
 </tr>
 <tr>
     <td><a href="#projects_exclusions_list"><CopyableCode code="projects_exclusions_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all the exclusions on the _Default sink in a parent resource.</td>
 </tr>
 <tr>
     <td><a href="#exclusions_create"><CopyableCode code="exclusions_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-parentType"><code>parentType</code></a>, <a href="#parameter-parent"><code>parent</code></a></td>
+    <td><a href="#parameter-parent_type"><code>parent_type</code></a>, <a href="#parameter-parent"><code>parent</code></a></td>
     <td></td>
     <td>Creates a new exclusion in the _Default sink in a specified parent resource. Only log entries belonging to that resource can be excluded. You can have up to 10 exclusions in a resource.</td>
 </tr>
 <tr>
     <td><a href="#billing_accounts_exclusions_create"><CopyableCode code="billing_accounts_exclusions_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-billingAccountsId"><code>billingAccountsId</code></a></td>
+    <td><a href="#parameter-billing_accounts_id"><code>billing_accounts_id</code></a></td>
     <td></td>
     <td>Creates a new exclusion in the _Default sink in a specified parent resource. Only log entries belonging to that resource can be excluded. You can have up to 10 exclusions in a resource.</td>
 </tr>
 <tr>
     <td><a href="#folders_exclusions_create"><CopyableCode code="folders_exclusions_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a></td>
     <td></td>
     <td>Creates a new exclusion in the _Default sink in a specified parent resource. Only log entries belonging to that resource can be excluded. You can have up to 10 exclusions in a resource.</td>
 </tr>
 <tr>
     <td><a href="#organizations_exclusions_create"><CopyableCode code="organizations_exclusions_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
     <td></td>
     <td>Creates a new exclusion in the _Default sink in a specified parent resource. Only log entries belonging to that resource can be excluded. You can have up to 10 exclusions in a resource.</td>
 </tr>
 <tr>
     <td><a href="#projects_exclusions_create"><CopyableCode code="projects_exclusions_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a></td>
     <td></td>
     <td>Creates a new exclusion in the _Default sink in a specified parent resource. Only log entries belonging to that resource can be excluded. You can have up to 10 exclusions in a resource.</td>
 </tr>
 <tr>
     <td><a href="#billing_accounts_exclusions_patch"><CopyableCode code="billing_accounts_exclusions_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-billingAccountsId"><code>billingAccountsId</code></a>, <a href="#parameter-exclusionsId"><code>exclusionsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-billing_accounts_id"><code>billing_accounts_id</code></a>, <a href="#parameter-exclusions_id"><code>exclusions_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Changes one or more properties of an existing exclusion in the _Default sink.</td>
 </tr>
 <tr>
     <td><a href="#folders_exclusions_patch"><CopyableCode code="folders_exclusions_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-exclusionsId"><code>exclusionsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-exclusions_id"><code>exclusions_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Changes one or more properties of an existing exclusion in the _Default sink.</td>
 </tr>
 <tr>
     <td><a href="#organizations_exclusions_patch"><CopyableCode code="organizations_exclusions_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-exclusionsId"><code>exclusionsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-exclusions_id"><code>exclusions_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Changes one or more properties of an existing exclusion in the _Default sink.</td>
 </tr>
 <tr>
     <td><a href="#projects_exclusions_patch"><CopyableCode code="projects_exclusions_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-exclusionsId"><code>exclusionsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-exclusions_id"><code>exclusions_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Changes one or more properties of an existing exclusion in the _Default sink.</td>
 </tr>
 <tr>
     <td><a href="#exclusions_patch"><CopyableCode code="exclusions_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-name"><code>name</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Changes one or more properties of an existing exclusion in the _Default sink.</td>
 </tr>
 <tr>
     <td><a href="#billing_accounts_exclusions_delete"><CopyableCode code="billing_accounts_exclusions_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-billingAccountsId"><code>billingAccountsId</code></a>, <a href="#parameter-exclusionsId"><code>exclusionsId</code></a></td>
+    <td><a href="#parameter-billing_accounts_id"><code>billing_accounts_id</code></a>, <a href="#parameter-exclusions_id"><code>exclusions_id</code></a></td>
     <td></td>
     <td>Deletes an exclusion in the _Default sink.</td>
 </tr>
 <tr>
     <td><a href="#folders_exclusions_delete"><CopyableCode code="folders_exclusions_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-exclusionsId"><code>exclusionsId</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-exclusions_id"><code>exclusions_id</code></a></td>
     <td></td>
     <td>Deletes an exclusion in the _Default sink.</td>
 </tr>
 <tr>
     <td><a href="#organizations_exclusions_delete"><CopyableCode code="organizations_exclusions_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-exclusionsId"><code>exclusionsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-exclusions_id"><code>exclusions_id</code></a></td>
     <td></td>
     <td>Deletes an exclusion in the _Default sink.</td>
 </tr>
 <tr>
     <td><a href="#projects_exclusions_delete"><CopyableCode code="projects_exclusions_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-exclusionsId"><code>exclusionsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-exclusions_id"><code>exclusions_id</code></a></td>
     <td></td>
     <td>Deletes an exclusion in the _Default sink.</td>
 </tr>
@@ -695,60 +695,60 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-billingAccountsId">
-    <td><CopyableCode code="billingAccountsId" /></td>
+<tr id="parameter-billing_accounts_id">
+    <td><CopyableCode code="billing_accounts_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: billingAccountsId)</td>
 </tr>
-<tr id="parameter-exclusionsId">
-    <td><CopyableCode code="exclusionsId" /></td>
+<tr id="parameter-exclusions_id">
+    <td><CopyableCode code="exclusions_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: exclusionsId)</td>
 </tr>
-<tr id="parameter-foldersId">
-    <td><CopyableCode code="foldersId" /></td>
+<tr id="parameter-folders_id">
+    <td><CopyableCode code="folders_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: foldersId)</td>
 </tr>
 <tr id="parameter-name">
     <td><CopyableCode code="name" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
 <tr id="parameter-parent">
     <td><CopyableCode code="parent" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-parentType">
-    <td><CopyableCode code="parentType" /></td>
+<tr id="parameter-parent_type">
+    <td><CopyableCode code="parent_type" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: parentType)</td>
 </tr>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -783,8 +783,8 @@ disabled,
 filter,
 updateTime
 FROM google.logging.exclusions
-WHERE billingAccountsId = '{{ billingAccountsId }}' -- required
-AND exclusionsId = '{{ exclusionsId }}' -- required
+WHERE billing_accounts_id = '{{ billing_accounts_id }}' -- required
+AND exclusions_id = '{{ exclusions_id }}' -- required
 ;
 ```
 </TabItem>
@@ -801,10 +801,10 @@ disabled,
 filter,
 updateTime
 FROM google.logging.exclusions
-WHERE parentType = '{{ parentType }}' -- required
+WHERE parent_type = '{{ parent_type }}' -- required
 AND parent = '{{ parent }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -821,8 +821,8 @@ disabled,
 filter,
 updateTime
 FROM google.logging.exclusions
-WHERE foldersId = '{{ foldersId }}' -- required
-AND exclusionsId = '{{ exclusionsId }}' -- required
+WHERE folders_id = '{{ folders_id }}' -- required
+AND exclusions_id = '{{ exclusions_id }}' -- required
 ;
 ```
 </TabItem>
@@ -839,8 +839,8 @@ disabled,
 filter,
 updateTime
 FROM google.logging.exclusions
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND exclusionsId = '{{ exclusionsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND exclusions_id = '{{ exclusions_id }}' -- required
 ;
 ```
 </TabItem>
@@ -857,8 +857,8 @@ disabled,
 filter,
 updateTime
 FROM google.logging.exclusions
-WHERE projectsId = '{{ projectsId }}' -- required
-AND exclusionsId = '{{ exclusionsId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND exclusions_id = '{{ exclusions_id }}' -- required
 ;
 ```
 </TabItem>
@@ -875,9 +875,9 @@ disabled,
 filter,
 updateTime
 FROM google.logging.exclusions
-WHERE billingAccountsId = '{{ billingAccountsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE billing_accounts_id = '{{ billing_accounts_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -911,9 +911,9 @@ disabled,
 filter,
 updateTime
 FROM google.logging.exclusions
-WHERE foldersId = '{{ foldersId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE folders_id = '{{ folders_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -930,9 +930,9 @@ disabled,
 filter,
 updateTime
 FROM google.logging.exclusions
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -949,9 +949,9 @@ disabled,
 filter,
 updateTime
 FROM google.logging.exclusions
-WHERE projectsId = '{{ projectsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE projects_id = '{{ projects_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -981,7 +981,7 @@ data__description,
 data__disabled,
 data__filter,
 data__name,
-parentType,
+parent_type,
 parent
 )
 SELECT 
@@ -989,7 +989,7 @@ SELECT
 {{ disabled }},
 '{{ filter }}',
 '{{ name }}',
-'{{ parentType }}',
+'{{ parent_type }}',
 '{{ parent }}'
 RETURNING
 name,
@@ -1011,14 +1011,14 @@ data__description,
 data__disabled,
 data__filter,
 data__name,
-billingAccountsId
+billing_accounts_id
 )
 SELECT 
 '{{ description }}',
 {{ disabled }},
 '{{ filter }}',
 '{{ name }}',
-'{{ billingAccountsId }}'
+'{{ billing_accounts_id }}'
 RETURNING
 name,
 createTime,
@@ -1039,14 +1039,14 @@ data__description,
 data__disabled,
 data__filter,
 data__name,
-foldersId
+folders_id
 )
 SELECT 
 '{{ description }}',
 {{ disabled }},
 '{{ filter }}',
 '{{ name }}',
-'{{ foldersId }}'
+'{{ folders_id }}'
 RETURNING
 name,
 createTime,
@@ -1067,14 +1067,14 @@ data__description,
 data__disabled,
 data__filter,
 data__name,
-organizationsId
+organizations_id
 )
 SELECT 
 '{{ description }}',
 {{ disabled }},
 '{{ filter }}',
 '{{ name }}',
-'{{ organizationsId }}'
+'{{ organizations_id }}'
 RETURNING
 name,
 createTime,
@@ -1095,14 +1095,14 @@ data__description,
 data__disabled,
 data__filter,
 data__name,
-projectsId
+projects_id
 )
 SELECT 
 '{{ description }}',
 {{ disabled }},
 '{{ filter }}',
 '{{ name }}',
-'{{ projectsId }}'
+'{{ projects_id }}'
 RETURNING
 name,
 createTime,
@@ -1118,23 +1118,23 @@ updateTime
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: exclusions
   props:
-    - name: parentType
-      value: "{{ parentType }}"
+    - name: parent_type
+      value: "{{ parent_type }}"
       description: Required parameter for the exclusions resource.
     - name: parent
       value: "{{ parent }}"
       description: Required parameter for the exclusions resource.
-    - name: billingAccountsId
-      value: "{{ billingAccountsId }}"
+    - name: billing_accounts_id
+      value: "{{ billing_accounts_id }}"
       description: Required parameter for the exclusions resource.
-    - name: foldersId
-      value: "{{ foldersId }}"
+    - name: folders_id
+      value: "{{ folders_id }}"
       description: Required parameter for the exclusions resource.
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the exclusions resource.
-    - name: projectsId
-      value: "{{ projectsId }}"
+    - name: projects_id
+      value: "{{ projects_id }}"
       description: Required parameter for the exclusions resource.
     - name: description
       value: "{{ description }}"
@@ -1182,9 +1182,9 @@ data__disabled = {{ disabled }},
 data__filter = '{{ filter }}',
 data__name = '{{ name }}'
 WHERE 
-billingAccountsId = '{{ billingAccountsId }}' --required
-AND exclusionsId = '{{ exclusionsId }}' --required
-AND updateMask = '{{ updateMask}}'
+billing_accounts_id = '{{ billing_accounts_id }}' --required
+AND exclusions_id = '{{ exclusions_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 createTime,
@@ -1206,9 +1206,9 @@ data__disabled = {{ disabled }},
 data__filter = '{{ filter }}',
 data__name = '{{ name }}'
 WHERE 
-foldersId = '{{ foldersId }}' --required
-AND exclusionsId = '{{ exclusionsId }}' --required
-AND updateMask = '{{ updateMask}}'
+folders_id = '{{ folders_id }}' --required
+AND exclusions_id = '{{ exclusions_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 createTime,
@@ -1230,9 +1230,9 @@ data__disabled = {{ disabled }},
 data__filter = '{{ filter }}',
 data__name = '{{ name }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND exclusionsId = '{{ exclusionsId }}' --required
-AND updateMask = '{{ updateMask}}'
+organizations_id = '{{ organizations_id }}' --required
+AND exclusions_id = '{{ exclusions_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 createTime,
@@ -1254,9 +1254,9 @@ data__disabled = {{ disabled }},
 data__filter = '{{ filter }}',
 data__name = '{{ name }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND exclusionsId = '{{ exclusionsId }}' --required
-AND updateMask = '{{ updateMask}}'
+projects_id = '{{ projects_id }}' --required
+AND exclusions_id = '{{ exclusions_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 createTime,
@@ -1279,7 +1279,7 @@ data__filter = '{{ filter }}',
 data__name = '{{ name }}'
 WHERE 
 name = '{{ name }}' --required
-AND updateMask = '{{ updateMask}}'
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 createTime,
@@ -1310,8 +1310,8 @@ Deletes an exclusion in the _Default sink.
 
 ```sql
 DELETE FROM google.logging.exclusions
-WHERE billingAccountsId = '{{ billingAccountsId }}' --required
-AND exclusionsId = '{{ exclusionsId }}' --required
+WHERE billing_accounts_id = '{{ billing_accounts_id }}' --required
+AND exclusions_id = '{{ exclusions_id }}' --required
 ;
 ```
 </TabItem>
@@ -1321,8 +1321,8 @@ Deletes an exclusion in the _Default sink.
 
 ```sql
 DELETE FROM google.logging.exclusions
-WHERE foldersId = '{{ foldersId }}' --required
-AND exclusionsId = '{{ exclusionsId }}' --required
+WHERE folders_id = '{{ folders_id }}' --required
+AND exclusions_id = '{{ exclusions_id }}' --required
 ;
 ```
 </TabItem>
@@ -1332,8 +1332,8 @@ Deletes an exclusion in the _Default sink.
 
 ```sql
 DELETE FROM google.logging.exclusions
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND exclusionsId = '{{ exclusionsId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND exclusions_id = '{{ exclusions_id }}' --required
 ;
 ```
 </TabItem>
@@ -1343,8 +1343,8 @@ Deletes an exclusion in the _Default sink.
 
 ```sql
 DELETE FROM google.logging.exclusions
-WHERE projectsId = '{{ projectsId }}' --required
-AND exclusionsId = '{{ exclusionsId }}' --required
+WHERE projects_id = '{{ projects_id }}' --required
+AND exclusions_id = '{{ exclusions_id }}' --required
 ;
 ```
 </TabItem>

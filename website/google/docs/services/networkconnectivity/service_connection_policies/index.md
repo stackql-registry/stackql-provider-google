@@ -207,36 +207,36 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-serviceConnectionPoliciesId"><code>serviceConnectionPoliciesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-service_connection_policies_id"><code>service_connection_policies_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets details of a single ServiceConnectionPolicy.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists ServiceConnectionPolicies in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-autoSubnetworkConfig.allocRangeSpace"><code>autoSubnetworkConfig.allocRangeSpace</code></a>, <a href="#parameter-autoSubnetworkConfig.ipStack"><code>autoSubnetworkConfig.ipStack</code></a>, <a href="#parameter-autoSubnetworkConfig.prefixLength"><code>autoSubnetworkConfig.prefixLength</code></a>, <a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-serviceConnectionPolicyId"><code>serviceConnectionPolicyId</code></a>, <a href="#parameter-subnetworkMode"><code>subnetworkMode</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-auto_subnetwork_config.alloc_range_space"><code>auto_subnetwork_config.alloc_range_space</code></a>, <a href="#parameter-auto_subnetwork_config.ip_stack"><code>auto_subnetwork_config.ip_stack</code></a>, <a href="#parameter-auto_subnetwork_config.prefix_length"><code>auto_subnetwork_config.prefix_length</code></a>, <a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-service_connection_policy_id"><code>service_connection_policy_id</code></a>, <a href="#parameter-subnetwork_mode"><code>subnetwork_mode</code></a></td>
     <td>Creates a new ServiceConnectionPolicy in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-serviceConnectionPoliciesId"><code>serviceConnectionPoliciesId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-service_connection_policies_id"><code>service_connection_policies_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the parameters of a single ServiceConnectionPolicy.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-serviceConnectionPoliciesId"><code>serviceConnectionPoliciesId</code></a></td>
-    <td><a href="#parameter-etag"><code>etag</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-service_connection_policies_id"><code>service_connection_policies_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-etag"><code>etag</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes a single ServiceConnectionPolicy.</td>
 </tr>
 </tbody>
@@ -255,35 +255,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-serviceConnectionPoliciesId">
-    <td><CopyableCode code="serviceConnectionPoliciesId" /></td>
+<tr id="parameter-service_connection_policies_id">
+    <td><CopyableCode code="service_connection_policies_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: serviceConnectionPoliciesId)</td>
 </tr>
-<tr id="parameter-autoSubnetworkConfig.allocRangeSpace">
-    <td><CopyableCode code="autoSubnetworkConfig.allocRangeSpace" /></td>
+<tr id="parameter-auto_subnetwork_config.alloc_range_space">
+    <td><CopyableCode code="auto_subnetwork_config.alloc_range_space" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: autoSubnetworkConfig.allocRangeSpace)</td>
 </tr>
-<tr id="parameter-autoSubnetworkConfig.ipStack">
-    <td><CopyableCode code="autoSubnetworkConfig.ipStack" /></td>
+<tr id="parameter-auto_subnetwork_config.ip_stack">
+    <td><CopyableCode code="auto_subnetwork_config.ip_stack" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: autoSubnetworkConfig.ipStack)</td>
 </tr>
-<tr id="parameter-autoSubnetworkConfig.prefixLength">
-    <td><CopyableCode code="autoSubnetworkConfig.prefixLength" /></td>
+<tr id="parameter-auto_subnetwork_config.prefix_length">
+    <td><CopyableCode code="auto_subnetwork_config.prefix_length" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: autoSubnetworkConfig.prefixLength)</td>
 </tr>
 <tr id="parameter-etag">
     <td><CopyableCode code="etag" /></td>
@@ -295,40 +295,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-serviceConnectionPolicyId">
-    <td><CopyableCode code="serviceConnectionPolicyId" /></td>
+<tr id="parameter-service_connection_policy_id">
+    <td><CopyableCode code="service_connection_policy_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: serviceConnectionPolicyId)</td>
 </tr>
-<tr id="parameter-subnetworkMode">
-    <td><CopyableCode code="subnetworkMode" /></td>
+<tr id="parameter-subnetwork_mode">
+    <td><CopyableCode code="subnetwork_mode" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: subnetworkMode)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -361,9 +361,9 @@ pscConnections,
 serviceClass,
 updateTime
 FROM google.networkconnectivity.service_connection_policies
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND serviceConnectionPoliciesId = '{{ serviceConnectionPoliciesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND service_connection_policies_id = '{{ service_connection_policies_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -386,12 +386,12 @@ pscConnections,
 serviceClass,
 updateTime
 FROM google.networkconnectivity.service_connection_policies
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -420,14 +420,14 @@ data__name,
 data__network,
 data__pscConfig,
 data__serviceClass,
+locations_id,
 projectsId,
-locationsId,
-autoSubnetworkConfig.allocRangeSpace,
-autoSubnetworkConfig.ipStack,
-autoSubnetworkConfig.prefixLength,
-requestId,
-serviceConnectionPolicyId,
-subnetworkMode
+auto_subnetwork_config.alloc_range_space,
+auto_subnetwork_config.ip_stack,
+auto_subnetwork_config.prefix_length,
+request_id,
+service_connection_policy_id,
+subnetwork_mode
 )
 SELECT 
 '{{ description }}',
@@ -437,14 +437,14 @@ SELECT
 '{{ network }}',
 '{{ pscConfig }}',
 '{{ serviceClass }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ autoSubnetworkConfig.allocRangeSpace }}',
-'{{ autoSubnetworkConfig.ipStack }}',
-'{{ autoSubnetworkConfig.prefixLength }}',
-'{{ requestId }}',
-'{{ serviceConnectionPolicyId }}',
-'{{ subnetworkMode }}'
+'{{ auto_subnetwork_config.alloc_range_space }}',
+'{{ auto_subnetwork_config.ip_stack }}',
+'{{ auto_subnetwork_config.prefix_length }}',
+'{{ request_id }}',
+'{{ service_connection_policy_id }}',
+'{{ subnetwork_mode }}'
 RETURNING
 name,
 done,
@@ -459,11 +459,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: service_connection_policies
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the service_connection_policies resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the service_connection_policies resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the service_connection_policies resource.
     - name: description
       value: "{{ description }}"
@@ -499,18 +499,18 @@ response
       value: "{{ serviceClass }}"
       description: |
         The service class identifier for which this ServiceConnectionPolicy is for. The service class identifier is a unique, symbolic representation of a ServiceClass. It is provided by the Service Producer. Google services have a prefix of gcp or google-cloud. For example, gcp-memorystore-redis or google-cloud-sql. 3rd party services do not. For example, test-service-a3dfcx.
-    - name: autoSubnetworkConfig.allocRangeSpace
-      value: "{{ autoSubnetworkConfig.allocRangeSpace }}"
-    - name: autoSubnetworkConfig.ipStack
-      value: "{{ autoSubnetworkConfig.ipStack }}"
-    - name: autoSubnetworkConfig.prefixLength
-      value: "{{ autoSubnetworkConfig.prefixLength }}"
-    - name: requestId
-      value: "{{ requestId }}"
-    - name: serviceConnectionPolicyId
-      value: "{{ serviceConnectionPolicyId }}"
-    - name: subnetworkMode
-      value: "{{ subnetworkMode }}"
+    - name: auto_subnetwork_config.alloc_range_space
+      value: "{{ auto_subnetwork_config.alloc_range_space }}"
+    - name: auto_subnetwork_config.ip_stack
+      value: "{{ auto_subnetwork_config.ip_stack }}"
+    - name: auto_subnetwork_config.prefix_length
+      value: "{{ auto_subnetwork_config.prefix_length }}"
+    - name: request_id
+      value: "{{ request_id }}"
+    - name: service_connection_policy_id
+      value: "{{ service_connection_policy_id }}"
+    - name: subnetwork_mode
+      value: "{{ subnetwork_mode }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -540,11 +540,11 @@ data__network = '{{ network }}',
 data__pscConfig = '{{ pscConfig }}',
 data__serviceClass = '{{ serviceClass }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND serviceConnectionPoliciesId = '{{ serviceConnectionPoliciesId }}' --required
-AND requestId = '{{ requestId}}'
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND service_connection_policies_id = '{{ service_connection_policies_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id}}'
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -570,11 +570,11 @@ Deletes a single ServiceConnectionPolicy.
 
 ```sql
 DELETE FROM google.networkconnectivity.service_connection_policies
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND serviceConnectionPoliciesId = '{{ serviceConnectionPoliciesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND service_connection_policies_id = '{{ service_connection_policies_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 AND etag = '{{ etag }}'
-AND requestId = '{{ requestId }}'
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>

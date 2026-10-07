@@ -87,21 +87,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_iam_policy"><CopyableCode code="get_iam_policy" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-parentResource"><code>parentResource</code></a>, <a href="#parameter-resource"><code>resource</code></a></td>
-    <td><a href="#parameter-optionsRequestedPolicyVersion"><code>optionsRequestedPolicyVersion</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-parent_resource"><code>parent_resource</code></a>, <a href="#parameter-resource"><code>resource</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-options_requested_policy_version"><code>options_requested_policy_version</code></a></td>
     <td>Gets the access control policy for a resource. May be empty if no such<br />policy or resource exists.</td>
 </tr>
 <tr>
     <td><a href="#set_iam_policy"><CopyableCode code="set_iam_policy" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-parentResource"><code>parentResource</code></a>, <a href="#parameter-resource"><code>resource</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-parent_resource"><code>parent_resource</code></a>, <a href="#parameter-resource"><code>resource</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td></td>
     <td>Sets the access control policy on the specified resource.<br />Replaces any existing policy.</td>
 </tr>
 <tr>
     <td><a href="#test_iam_permissions"><CopyableCode code="test_iam_permissions" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-parentResource"><code>parentResource</code></a>, <a href="#parameter-resource"><code>resource</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-parentResource"><code>parentResource</code></a>, <a href="#parameter-resource"><code>resource</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td></td>
     <td>Returns permissions that a caller has on the specified resource.</td>
 </tr>
@@ -126,10 +126,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-parent_resource">
+    <td><CopyableCode code="parent_resource" /></td>
+    <td><code>string</code></td>
+    <td> (wire: parentResource)</td>
+</tr>
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-resource">
     <td><CopyableCode code="resource" /></td>
@@ -141,10 +146,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-optionsRequestedPolicyVersion">
-    <td><CopyableCode code="optionsRequestedPolicyVersion" /></td>
+<tr id="parameter-options_requested_policy_version">
+    <td><CopyableCode code="options_requested_policy_version" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: optionsRequestedPolicyVersion)</td>
 </tr>
 </tbody>
 </table>
@@ -167,11 +172,11 @@ condition,
 members,
 role
 FROM google.compute.reservation_blocks_iam_policies
-WHERE project = '{{ project }}' -- required
-AND zone = '{{ zone }}' -- required
-AND parentResource = '{{ parentResource }}' -- required
+WHERE zone = '{{ zone }}' -- required
+AND parent_resource = '{{ parent_resource }}' -- required
 AND resource = '{{ resource }}' -- required
-AND optionsRequestedPolicyVersion = '{{ optionsRequestedPolicyVersion }}'
+AND project = '{{ project }}' -- required
+AND options_requested_policy_version = '{{ options_requested_policy_version }}'
 ;
 ```
 </TabItem>
@@ -197,10 +202,10 @@ data__bindings = '{{ bindings }}',
 data__etag = '{{ etag }}',
 data__policy = '{{ policy }}'
 WHERE 
-project = '{{ project }}' --required
-AND zone = '{{ zone }}' --required
-AND parentResource = '{{ parentResource }}' --required
+zone = '{{ zone }}' --required
+AND parent_resource = '{{ parent_resource }}' --required
 AND resource = '{{ resource }}' --required
+AND project = '{{ project }}' --required
 RETURNING
 auditConfigs,
 bindings,
@@ -212,6 +217,8 @@ version;
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="test_iam_permissions"
@@ -225,10 +232,10 @@ Returns permissions that a caller has on the specified resource.
 
 ```sql
 EXEC google.compute.reservation_blocks_iam_policies.test_iam_permissions 
-@project='{{ project }}' --required, 
 @zone='{{ zone }}' --required, 
 @parentResource='{{ parentResource }}' --required, 
-@resource='{{ resource }}' --required 
+@resource='{{ resource }}' --required, 
+@project='{{ project }}' --required 
 @@json=
 '{
 "permissions": "{{ permissions }}"

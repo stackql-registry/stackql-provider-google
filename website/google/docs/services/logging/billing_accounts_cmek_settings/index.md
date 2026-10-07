@@ -92,7 +92,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#billing_accounts_get_cmek_settings"><CopyableCode code="billing_accounts_get_cmek_settings" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-billingAccountsId"><code>billingAccountsId</code></a></td>
+    <td><a href="#parameter-billing_accounts_id"><code>billing_accounts_id</code></a></td>
     <td></td>
     <td>Gets the Logging CMEK settings for the given resource.Note: CMEK for the Log Router can be configured for Google Cloud projects, folders, organizations, and billing accounts. Once configured for an organization, it applies to all projects and folders in the Google Cloud organization.See Configure CMEK for Cloud Logging (https://docs.cloud.google.com/logging/docs/routing/managed-encryption) for more information.</td>
 </tr>
@@ -112,10 +112,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-billingAccountsId">
-    <td><CopyableCode code="billingAccountsId" /></td>
+<tr id="parameter-billing_accounts_id">
+    <td><CopyableCode code="billing_accounts_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: billingAccountsId)</td>
 </tr>
 </tbody>
 </table>
@@ -139,7 +139,7 @@ kmsKeyName,
 kmsKeyVersionName,
 serviceAccountId
 FROM google.logging.billing_accounts_cmek_settings
-WHERE billingAccountsId = '{{ billingAccountsId }}' -- required
+WHERE billing_accounts_id = '{{ billing_accounts_id }}' -- required
 ;
 ```
 </TabItem>

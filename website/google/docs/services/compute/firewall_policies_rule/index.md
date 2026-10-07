@@ -157,29 +157,29 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_rule"><CopyableCode code="get_rule" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-firewallPolicy"><code>firewallPolicy</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-firewall_policy"><code>firewall_policy</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-priority"><code>priority</code></a></td>
     <td>Gets a rule of the specified priority.</td>
 </tr>
 <tr>
     <td><a href="#add_rule"><CopyableCode code="add_rule" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-firewallPolicy"><code>firewallPolicy</code></a></td>
-    <td><a href="#parameter-maxPriority"><code>maxPriority</code></a>, <a href="#parameter-minPriority"><code>minPriority</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
-    <td>Inserts a rule into a firewall policy.</td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-firewall_policy"><code>firewall_policy</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-max_priority"><code>max_priority</code></a>, <a href="#parameter-min_priority"><code>min_priority</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
+    <td>Inserts a rule into a network firewall policy.</td>
 </tr>
 <tr>
     <td><a href="#patch_rule"><CopyableCode code="patch_rule" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-firewallPolicy"><code>firewallPolicy</code></a></td>
-    <td><a href="#parameter-priority"><code>priority</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-firewall_policy"><code>firewall_policy</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-priority"><code>priority</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Patches a rule of the specified priority.</td>
 </tr>
 <tr>
     <td><a href="#remove_rule"><CopyableCode code="remove_rule" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-firewallPolicy"><code>firewallPolicy</code></a></td>
-    <td><a href="#parameter-priority"><code>priority</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-firewall_policy"><code>firewall_policy</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-priority"><code>priority</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes a rule of the specified priority.</td>
 </tr>
 <tr>
@@ -210,20 +210,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-firewall_policy">
+    <td><CopyableCode code="firewall_policy" /></td>
+    <td><code>string</code></td>
+    <td> (wire: firewallPolicy)</td>
+</tr>
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
+</tr>
+<tr id="parameter-region">
+    <td><CopyableCode code="region" /></td>
+    <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-maxPriority">
-    <td><CopyableCode code="maxPriority" /></td>
+<tr id="parameter-max_priority">
+    <td><CopyableCode code="max_priority" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: maxPriority)</td>
 </tr>
-<tr id="parameter-minPriority">
-    <td><CopyableCode code="minPriority" /></td>
+<tr id="parameter-min_priority">
+    <td><CopyableCode code="min_priority" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: minPriority)</td>
 </tr>
 <tr id="parameter-priority">
     <td><CopyableCode code="priority" /></td>
@@ -234,6 +244,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><CopyableCode code="requestId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: requestId)</td>
 </tr>
 <tr id="parameter-sourceFirewallPolicy">
     <td><CopyableCode code="sourceFirewallPolicy" /></td>
@@ -275,8 +290,9 @@ targetServiceAccounts,
 targetType,
 tlsInspect
 FROM google.compute.firewall_policies_rule
-WHERE project = '{{ project }}' -- required
-AND firewallPolicy = '{{ firewallPolicy }}' -- required
+WHERE region = '{{ region }}' -- required
+AND firewall_policy = '{{ firewall_policy }}' -- required
+AND project = '{{ project }}' -- required
 AND priority = '{{ priority }}'
 ;
 ```
@@ -295,7 +311,7 @@ AND priority = '{{ priority }}'
 >
 <TabItem value="add_rule">
 
-Inserts a rule into a firewall policy.
+Inserts a rule into a network firewall policy.
 
 ```sql
 INSERT INTO google.compute.firewall_policies_rule (
@@ -314,11 +330,12 @@ data__targetSecureTags,
 data__targetServiceAccounts,
 data__targetType,
 data__tlsInspect,
+region,
+firewall_policy,
 project,
-firewallPolicy,
-maxPriority,
-minPriority,
-requestId
+max_priority,
+min_priority,
+request_id
 )
 SELECT 
 '{{ action }}',
@@ -336,11 +353,12 @@ SELECT
 '{{ targetServiceAccounts }}',
 '{{ targetType }}',
 {{ tlsInspect }},
+'{{ region }}',
+'{{ firewall_policy }}',
 '{{ project }}',
-'{{ firewallPolicy }}',
-'{{ maxPriority }}',
-'{{ minPriority }}',
-'{{ requestId }}'
+'{{ max_priority }}',
+'{{ min_priority }}',
+'{{ request_id }}'
 RETURNING
 id,
 name,
@@ -349,6 +367,7 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -377,11 +396,14 @@ zone
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: firewall_policies_rule
   props:
+    - name: region
+      value: "{{ region }}"
+      description: Required parameter for the firewall_policies_rule resource.
+    - name: firewall_policy
+      value: "{{ firewall_policy }}"
+      description: Required parameter for the firewall_policies_rule resource.
     - name: project
       value: "{{ project }}"
-      description: Required parameter for the firewall_policies_rule resource.
-    - name: firewallPolicy
-      value: "{{ firewallPolicy }}"
       description: Required parameter for the firewall_policies_rule resource.
     - name: action
       value: "{{ action }}"
@@ -525,12 +547,12 @@ zone
         Boolean flag indicating if the traffic should be TLS decrypted.
         Can be set only if action = 'apply_security_profile_group' and cannot
         be set for other actions.
-    - name: maxPriority
-      value: "{{ maxPriority }}"
-    - name: minPriority
-      value: "{{ minPriority }}"
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: max_priority
+      value: "{{ max_priority }}"
+    - name: min_priority
+      value: "{{ min_priority }}"
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -568,10 +590,11 @@ data__targetServiceAccounts = '{{ targetServiceAccounts }}',
 data__targetType = '{{ targetType }}',
 data__tlsInspect = {{ tlsInspect }}
 WHERE 
-project = '{{ project }}' --required
-AND firewallPolicy = '{{ firewallPolicy }}' --required
+region = '{{ region }}' --required
+AND firewall_policy = '{{ firewall_policy }}' --required
+AND project = '{{ project }}' --required
 AND priority = '{{ priority}}'
-AND requestId = '{{ requestId}}'
+AND request_id = '{{ request_id}}'
 RETURNING
 id,
 name,
@@ -580,6 +603,7 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -619,10 +643,11 @@ Deletes a rule of the specified priority.
 
 ```sql
 DELETE FROM google.compute.firewall_policies_rule
-WHERE project = '{{ project }}' --required
-AND firewallPolicy = '{{ firewallPolicy }}' --required
+WHERE region = '{{ region }}' --required
+AND firewall_policy = '{{ firewall_policy }}' --required
+AND project = '{{ project }}' --required
 AND priority = '{{ priority }}'
-AND requestId = '{{ requestId }}'
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>
@@ -630,6 +655,8 @@ AND requestId = '{{ requestId }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="clone_rules"

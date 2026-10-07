@@ -187,36 +187,36 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-accessId"><code>accessId</code></a></td>
-    <td><a href="#parameter-userProject"><code>userProject</code></a></td>
+    <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-access_id"><code>access_id</code></a></td>
+    <td><a href="#parameter-user_project"><code>user_project</code></a></td>
     <td>Retrieves an HMAC key's metadata</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a></td>
-    <td><a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-serviceAccountEmail"><code>serviceAccountEmail</code></a>, <a href="#parameter-showDeletedKeys"><code>showDeletedKeys</code></a>, <a href="#parameter-userProject"><code>userProject</code></a></td>
+    <td><a href="#parameter-project_id"><code>project_id</code></a></td>
+    <td><a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-service_account_email"><code>service_account_email</code></a>, <a href="#parameter-show_deleted_keys"><code>show_deleted_keys</code></a>, <a href="#parameter-user_project"><code>user_project</code></a></td>
     <td>Retrieves a list of HMAC keys matching the criteria.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-serviceAccountEmail"><code>serviceAccountEmail</code></a></td>
-    <td><a href="#parameter-userProject"><code>userProject</code></a></td>
+    <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-service_account_email"><code>service_account_email</code></a></td>
+    <td><a href="#parameter-user_project"><code>user_project</code></a></td>
     <td>Creates a new HMAC key for the specified service account.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-accessId"><code>accessId</code></a></td>
-    <td><a href="#parameter-userProject"><code>userProject</code></a></td>
+    <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-access_id"><code>access_id</code></a></td>
+    <td><a href="#parameter-user_project"><code>user_project</code></a></td>
     <td>Updates the state of an HMAC key. See the [HMAC Key resource descriptor](https://cloud.google.com/storage/docs/json_api/v1/projects/hmacKeys/update#request-body) for valid states.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-accessId"><code>accessId</code></a></td>
-    <td><a href="#parameter-userProject"><code>userProject</code></a></td>
+    <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-access_id"><code>access_id</code></a></td>
+    <td><a href="#parameter-user_project"><code>user_project</code></a></td>
     <td>Deletes an HMAC key.</td>
 </tr>
 </tbody>
@@ -235,45 +235,45 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-accessId">
-    <td><CopyableCode code="accessId" /></td>
+<tr id="parameter-access_id">
+    <td><CopyableCode code="access_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: accessId)</td>
 </tr>
-<tr id="parameter-projectId">
-    <td><CopyableCode code="projectId" /></td>
+<tr id="parameter-project_id">
+    <td><CopyableCode code="project_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectId)</td>
 </tr>
-<tr id="parameter-serviceAccountEmail">
-    <td><CopyableCode code="serviceAccountEmail" /></td>
+<tr id="parameter-service_account_email">
+    <td><CopyableCode code="service_account_email" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: serviceAccountEmail)</td>
 </tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
     <td><code>integer (uint32)</code></td>
-    <td></td>
+    <td> (wire: maxResults)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-serviceAccountEmail">
-    <td><CopyableCode code="serviceAccountEmail" /></td>
+<tr id="parameter-service_account_email">
+    <td><CopyableCode code="service_account_email" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: serviceAccountEmail)</td>
 </tr>
-<tr id="parameter-showDeletedKeys">
-    <td><CopyableCode code="showDeletedKeys" /></td>
+<tr id="parameter-show_deleted_keys">
+    <td><CopyableCode code="show_deleted_keys" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: showDeletedKeys)</td>
 </tr>
-<tr id="parameter-userProject">
-    <td><CopyableCode code="userProject" /></td>
+<tr id="parameter-user_project">
+    <td><CopyableCode code="user_project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: userProject)</td>
 </tr>
 </tbody>
 </table>
@@ -304,9 +304,9 @@ state,
 timeCreated,
 updated
 FROM google.storage.hmac_keys
-WHERE projectId = '{{ projectId }}' -- required
-AND accessId = '{{ accessId }}' -- required
-AND userProject = '{{ userProject }}'
+WHERE project_id = '{{ project_id }}' -- required
+AND access_id = '{{ access_id }}' -- required
+AND user_project = '{{ user_project }}'
 ;
 ```
 </TabItem>
@@ -327,12 +327,12 @@ state,
 timeCreated,
 updated
 FROM google.storage.hmac_keys
-WHERE projectId = '{{ projectId }}' -- required
-AND maxResults = '{{ maxResults }}'
-AND pageToken = '{{ pageToken }}'
-AND serviceAccountEmail = '{{ serviceAccountEmail }}'
-AND showDeletedKeys = '{{ showDeletedKeys }}'
-AND userProject = '{{ userProject }}'
+WHERE project_id = '{{ project_id }}' -- required
+AND max_results = '{{ max_results }}'
+AND page_token = '{{ page_token }}'
+AND service_account_email = '{{ service_account_email }}'
+AND show_deleted_keys = '{{ show_deleted_keys }}'
+AND user_project = '{{ user_project }}'
 ;
 ```
 </TabItem>
@@ -354,14 +354,14 @@ Creates a new HMAC key for the specified service account.
 
 ```sql
 INSERT INTO google.storage.hmac_keys (
-projectId,
-serviceAccountEmail,
-userProject
+project_id,
+service_account_email,
+user_project
 )
 SELECT 
-'{{ projectId }}',
-'{{ serviceAccountEmail }}',
-'{{ userProject }}'
+'{{ project_id }}',
+'{{ service_account_email }}',
+'{{ user_project }}'
 RETURNING
 kind,
 metadata,
@@ -374,14 +374,14 @@ secret
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: hmac_keys
   props:
-    - name: projectId
-      value: "{{ projectId }}"
+    - name: project_id
+      value: "{{ project_id }}"
       description: Required parameter for the hmac_keys resource.
-    - name: serviceAccountEmail
-      value: "{{ serviceAccountEmail }}"
+    - name: service_account_email
+      value: "{{ service_account_email }}"
       description: Required parameter for the hmac_keys resource.
-    - name: userProject
-      value: "{{ userProject }}"
+    - name: user_project
+      value: "{{ user_project }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -414,9 +414,9 @@ data__state = '{{ state }}',
 data__timeCreated = '{{ timeCreated }}',
 data__updated = '{{ updated }}'
 WHERE 
-projectId = '{{ projectId }}' --required
-AND accessId = '{{ accessId }}' --required
-AND userProject = '{{ userProject}}'
+project_id = '{{ project_id }}' --required
+AND access_id = '{{ access_id }}' --required
+AND user_project = '{{ user_project}}'
 RETURNING
 id,
 accessId,
@@ -447,9 +447,9 @@ Deletes an HMAC key.
 
 ```sql
 DELETE FROM google.storage.hmac_keys
-WHERE projectId = '{{ projectId }}' --required
-AND accessId = '{{ accessId }}' --required
-AND userProject = '{{ userProject }}'
+WHERE project_id = '{{ project_id }}' --required
+AND access_id = '{{ access_id }}' --required
+AND user_project = '{{ user_project }}'
 ;
 ```
 </TabItem>

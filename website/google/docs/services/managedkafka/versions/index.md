@@ -132,28 +132,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-schemaRegistriesId"><code>schemaRegistriesId</code></a>, <a href="#parameter-subjectsId"><code>subjectsId</code></a>, <a href="#parameter-versionsId"><code>versionsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-schema_registries_id"><code>schema_registries_id</code></a>, <a href="#parameter-contexts_id"><code>contexts_id</code></a>, <a href="#parameter-subjects_id"><code>subjects_id</code></a>, <a href="#parameter-versions_id"><code>versions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-deleted"><code>deleted</code></a></td>
     <td>Get a versioned schema (schema with subject/version) of a subject.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-schemaRegistriesId"><code>schemaRegistriesId</code></a>, <a href="#parameter-subjectsId"><code>subjectsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-schema_registries_id"><code>schema_registries_id</code></a>, <a href="#parameter-contexts_id"><code>contexts_id</code></a>, <a href="#parameter-subjects_id"><code>subjects_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-deleted"><code>deleted</code></a></td>
     <td>Get all versions of a subject. The response will be an array of versions of the subject.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-schemaRegistriesId"><code>schemaRegistriesId</code></a>, <a href="#parameter-subjectsId"><code>subjectsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-schema_registries_id"><code>schema_registries_id</code></a>, <a href="#parameter-contexts_id"><code>contexts_id</code></a>, <a href="#parameter-subjects_id"><code>subjects_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Register a new version under a given subject with the given schema.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-schemaRegistriesId"><code>schemaRegistriesId</code></a>, <a href="#parameter-subjectsId"><code>subjectsId</code></a>, <a href="#parameter-versionsId"><code>versionsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-schema_registries_id"><code>schema_registries_id</code></a>, <a href="#parameter-contexts_id"><code>contexts_id</code></a>, <a href="#parameter-subjects_id"><code>subjects_id</code></a>, <a href="#parameter-versions_id"><code>versions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-permanent"><code>permanent</code></a></td>
     <td>Delete a version of a subject. The response will be the deleted version id.</td>
 </tr>
@@ -173,30 +173,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-contexts_id">
+    <td><CopyableCode code="contexts_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: contextsId)</td>
+</tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-schemaRegistriesId">
-    <td><CopyableCode code="schemaRegistriesId" /></td>
+<tr id="parameter-schema_registries_id">
+    <td><CopyableCode code="schema_registries_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: schemaRegistriesId)</td>
 </tr>
-<tr id="parameter-subjectsId">
-    <td><CopyableCode code="subjectsId" /></td>
+<tr id="parameter-subjects_id">
+    <td><CopyableCode code="subjects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: subjectsId)</td>
 </tr>
-<tr id="parameter-versionsId">
-    <td><CopyableCode code="versionsId" /></td>
+<tr id="parameter-versions_id">
+    <td><CopyableCode code="versions_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: versionsId)</td>
 </tr>
 <tr id="parameter-deleted">
     <td><CopyableCode code="deleted" /></td>
@@ -233,11 +238,12 @@ schemaType,
 subject,
 version
 FROM google.managedkafka.versions
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND schemaRegistriesId = '{{ schemaRegistriesId }}' -- required
-AND subjectsId = '{{ subjectsId }}' -- required
-AND versionsId = '{{ versionsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND schema_registries_id = '{{ schema_registries_id }}' -- required
+AND contexts_id = '{{ contexts_id }}' -- required
+AND subjects_id = '{{ subjects_id }}' -- required
+AND versions_id = '{{ versions_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND deleted = '{{ deleted }}'
 ;
 ```
@@ -252,10 +258,11 @@ contentType,
 data,
 extensions
 FROM google.managedkafka.versions
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND schemaRegistriesId = '{{ schemaRegistriesId }}' -- required
-AND subjectsId = '{{ subjectsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND schema_registries_id = '{{ schema_registries_id }}' -- required
+AND contexts_id = '{{ contexts_id }}' -- required
+AND subjects_id = '{{ subjects_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND deleted = '{{ deleted }}'
 ;
 ```
@@ -284,10 +291,11 @@ data__references,
 data__schema,
 data__schemaType,
 data__version,
-projectsId,
-locationsId,
-schemaRegistriesId,
-subjectsId
+locations_id,
+schema_registries_id,
+contexts_id,
+subjects_id,
+projectsId
 )
 SELECT 
 {{ id }},
@@ -296,10 +304,11 @@ SELECT
 '{{ schema }}',
 '{{ schemaType }}',
 {{ version }},
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ schemaRegistriesId }}',
-'{{ subjectsId }}'
+'{{ locations_id }}',
+'{{ schema_registries_id }}',
+'{{ contexts_id }}',
+'{{ subjects_id }}',
+'{{ projectsId }}'
 RETURNING
 id
 ;
@@ -310,17 +319,20 @@ id
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: versions
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the versions resource.
+    - name: schema_registries_id
+      value: "{{ schema_registries_id }}"
+      description: Required parameter for the versions resource.
+    - name: contexts_id
+      value: "{{ contexts_id }}"
+      description: Required parameter for the versions resource.
+    - name: subjects_id
+      value: "{{ subjects_id }}"
+      description: Required parameter for the versions resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the versions resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the versions resource.
-    - name: schemaRegistriesId
-      value: "{{ schemaRegistriesId }}"
-      description: Required parameter for the versions resource.
-    - name: subjectsId
-      value: "{{ subjectsId }}"
       description: Required parameter for the versions resource.
     - name: id
       value: {{ id }}
@@ -370,11 +382,12 @@ Delete a version of a subject. The response will be the deleted version id.
 
 ```sql
 DELETE FROM google.managedkafka.versions
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND schemaRegistriesId = '{{ schemaRegistriesId }}' --required
-AND subjectsId = '{{ subjectsId }}' --required
-AND versionsId = '{{ versionsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND schema_registries_id = '{{ schema_registries_id }}' --required
+AND contexts_id = '{{ contexts_id }}' --required
+AND subjects_id = '{{ subjects_id }}' --required
+AND versions_id = '{{ versions_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 AND permanent = '{{ permanent }}'
 ;
 ```

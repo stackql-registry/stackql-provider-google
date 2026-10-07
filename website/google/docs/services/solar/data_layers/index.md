@@ -118,7 +118,7 @@ The following methods are available for this resource:
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
-    <td><a href="#parameter-exactQualityRequired"><code>exactQualityRequired</code></a>, <a href="#parameter-experiments"><code>experiments</code></a>, <a href="#parameter-location.latitude"><code>location.latitude</code></a>, <a href="#parameter-location.longitude"><code>location.longitude</code></a>, <a href="#parameter-pixelSizeMeters"><code>pixelSizeMeters</code></a>, <a href="#parameter-radiusMeters"><code>radiusMeters</code></a>, <a href="#parameter-requiredQuality"><code>requiredQuality</code></a>, <a href="#parameter-view"><code>view</code></a></td>
+    <td><a href="#parameter-exact_quality_required"><code>exact_quality_required</code></a>, <a href="#parameter-experiments"><code>experiments</code></a>, <a href="#parameter-location.latitude"><code>location.latitude</code></a>, <a href="#parameter-location.longitude"><code>location.longitude</code></a>, <a href="#parameter-pixel_size_meters"><code>pixel_size_meters</code></a>, <a href="#parameter-radius_meters"><code>radius_meters</code></a>, <a href="#parameter-required_quality"><code>required_quality</code></a>, <a href="#parameter-view"><code>view</code></a></td>
     <td>Gets solar information for a region surrounding a location. Returns an error with code `NOT_FOUND` if the location is outside the coverage area.</td>
 </tr>
 </tbody>
@@ -137,10 +137,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-exactQualityRequired">
-    <td><CopyableCode code="exactQualityRequired" /></td>
+<tr id="parameter-exact_quality_required">
+    <td><CopyableCode code="exact_quality_required" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: exactQualityRequired)</td>
 </tr>
 <tr id="parameter-experiments">
     <td><CopyableCode code="experiments" /></td>
@@ -157,20 +157,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>number (double)</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pixelSizeMeters">
-    <td><CopyableCode code="pixelSizeMeters" /></td>
+<tr id="parameter-pixel_size_meters">
+    <td><CopyableCode code="pixel_size_meters" /></td>
     <td><code>number (float)</code></td>
-    <td></td>
+    <td> (wire: pixelSizeMeters)</td>
 </tr>
-<tr id="parameter-radiusMeters">
-    <td><CopyableCode code="radiusMeters" /></td>
+<tr id="parameter-radius_meters">
+    <td><CopyableCode code="radius_meters" /></td>
     <td><code>number (float)</code></td>
-    <td></td>
+    <td> (wire: radiusMeters)</td>
 </tr>
-<tr id="parameter-requiredQuality">
-    <td><CopyableCode code="requiredQuality" /></td>
+<tr id="parameter-required_quality">
+    <td><CopyableCode code="required_quality" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requiredQuality)</td>
 </tr>
 <tr id="parameter-view">
     <td><CopyableCode code="view" /></td>
@@ -204,13 +204,13 @@ maskUrl,
 monthlyFluxUrl,
 rgbUrl
 FROM google.solar.data_layers
-WHERE exactQualityRequired = '{{ exactQualityRequired }}'
+WHERE exact_quality_required = '{{ exact_quality_required }}'
 AND experiments = '{{ experiments }}'
 AND location.latitude = '{{ location.latitude }}'
 AND location.longitude = '{{ location.longitude }}'
-AND pixelSizeMeters = '{{ pixelSizeMeters }}'
-AND radiusMeters = '{{ radiusMeters }}'
-AND requiredQuality = '{{ requiredQuality }}'
+AND pixel_size_meters = '{{ pixel_size_meters }}'
+AND radius_meters = '{{ radius_meters }}'
+AND required_quality = '{{ required_quality }}'
 AND view = '{{ view }}'
 ;
 ```

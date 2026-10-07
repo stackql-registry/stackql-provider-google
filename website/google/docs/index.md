@@ -22,8 +22,8 @@ Cloud services from Google.
 
 :::info[Provider Summary] 
 
-total services: __186__  
-total resources: __2357__  
+total services: __187__  
+total resources: __2367__  
 
 :::
 
@@ -91,6 +91,44 @@ or using PowerShell:
 $Auth = "{ 'google': { 'type': 'interactive' }}"
 stackql.exe shell --auth=$Auth
 ```
+
+## Default project
+
+Most services in this provider are project scoped, and the project is read from the <CopyableCode code="GOOGLE_PROJECT" /> environment variable when it is set:
+
+```bash
+export GOOGLE_PROJECT=my-project
+```
+
+```sql
+-- no WHERE clause needed for the project
+SELECT name, status, zone FROM google.compute.instances;
+```
+
+The project is still an ordinary parameter, so an explicit value always wins over the environment:
+
+```sql
+SELECT name, status, zone FROM google.compute.instances
+WHERE project = 'my-other-project';
+```
+
+With <CopyableCode code="GOOGLE_PROJECT" /> unset the parameter is required, and `SHOW METHODS` lists it. The parameter is named <CopyableCode code="project" /> or <CopyableCode code="projectsId" /> depending on the service - `SHOW METHODS IN google.<service>.<resource>` reports which.
+
+> Services that are only partly project scoped - <CopyableCode code="storage" />, <CopyableCode code="logging" />, <CopyableCode code="cloudresourcemanager" />, <CopyableCode code="securitycenter" />, <CopyableCode code="appengine" /> and others addressed mainly at the organization or folder level - are not covered by <CopyableCode code="GOOGLE_PROJECT" />; supply the project on those queries as usual. Within a covered service, methods that address an organization or folder rather than a project also take their own parameters.
+
+## Parameter casing
+
+Parameters in a `WHERE` clause accept a `snake_case` alias as well as the API's native name, so both of these work and issue the identical request:
+
+```sql
+SELECT name FROM google.storage.buckets WHERE project = 'my-project' AND max_results = 2;
+SELECT name FROM google.storage.buckets WHERE project = 'my-project' AND maxResults = 2;
+```
+
+The native name is matched first and an alias never shadows a real parameter, so existing queries are unaffected. Names that begin with an acronym (`IPProtocol`) may not resolve from their snake spelling - use the native name reported by `SHOW METHODS`.
+
+> Request **body** fields are different: `data__` columns take the API's native casing exactly as reported by `SHOW INSERT` and `DESCRIBE` - for example <CopyableCode code="data__storageClass" />, not `data__storage_class`. A snake_case body key is passed to the API unchanged, which generally means it is ignored without raising an error.
+
 ## Compute inventory
 
 All virtual machines in a project across every zone, with their state:
@@ -302,6 +340,7 @@ EXEC google.compute.instances.start
 <a href="/services/eventarc/">eventarc</a><br />
 <a href="/services/file/">file</a><br />
 <a href="/services/firestore/">firestore</a><br />
+<a href="/services/ftp/">ftp</a><br />
 <a href="/services/geminicloudassist/">geminicloudassist</a><br />
 <a href="/services/gkebackup/">gkebackup</a><br />
 <a href="/services/gkehub/">gkehub</a><br />

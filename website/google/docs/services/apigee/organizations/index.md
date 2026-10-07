@@ -242,7 +242,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_get"><CopyableCode code="organizations_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
     <td></td>
     <td>Gets the profile for an Apigee organization. See [Understanding organizations](https://cloud.google.com/apigee/docs/api-platform/fundamentals/organization-structure).</td>
 </tr>
@@ -263,14 +263,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_update"><CopyableCode code="organizations_update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
     <td></td>
     <td>Updates the properties for an Apigee organization. No other fields in the organization profile will be updated.</td>
 </tr>
 <tr>
     <td><a href="#organizations_delete"><CopyableCode code="organizations_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
     <td><a href="#parameter-retention"><code>retention</code></a></td>
     <td>Delete an Apigee organization. For organizations with BillingType EVALUATION, an immediate deletion is performed. For paid organizations (Subscription or Pay-as-you-go), a soft-deletion is performed. The organization can be restored within the soft-deletion period, which is specified using the `retention` field in the request or by filing a support ticket with Apigee. During the data retention period specified in the request, the Apigee organization cannot be recreated in the same Google Cloud project. **IMPORTANT: The default data retention setting for this operation is 7 days. To permanently delete the organization in 24 hours, set the retention parameter to `MINIMUM`.**</td>
 </tr>
@@ -322,6 +322,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><CopyableCode code="organizationsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: organizationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
@@ -387,7 +392,7 @@ subscriptionPlan,
 subscriptionType,
 type
 FROM google.apigee.organizations
-WHERE organizationsId = '{{ organizationsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
 ;
 ```
 </TabItem>
@@ -612,7 +617,7 @@ data__runtimeDatabaseEncryptionKeyName = '{{ runtimeDatabaseEncryptionKeyName }}
 data__runtimeType = '{{ runtimeType }}',
 data__type = '{{ type }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
+organizations_id = '{{ organizations_id }}' --required
 RETURNING
 name,
 addonsConfig,
@@ -663,7 +668,7 @@ Delete an Apigee organization. For organizations with BillingType EVALUATION, an
 
 ```sql
 DELETE FROM google.apigee.organizations
-WHERE organizationsId = '{{ organizationsId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
 AND retention = '{{ retention }}'
 ;
 ```
@@ -672,6 +677,8 @@ AND retention = '{{ retention }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="organizations_security_assessment_results_batch_compute"

@@ -267,56 +267,56 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workstationClustersId"><code>workstationClustersId</code></a>, <a href="#parameter-workstationConfigsId"><code>workstationConfigsId</code></a>, <a href="#parameter-workstationsId"><code>workstationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workstation_clusters_id"><code>workstation_clusters_id</code></a>, <a href="#parameter-workstation_configs_id"><code>workstation_configs_id</code></a>, <a href="#parameter-workstations_id"><code>workstations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Returns the requested workstation.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workstationClustersId"><code>workstationClustersId</code></a>, <a href="#parameter-workstationConfigsId"><code>workstationConfigsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workstation_clusters_id"><code>workstation_clusters_id</code></a>, <a href="#parameter-workstation_configs_id"><code>workstation_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Returns all Workstations using the specified workstation configuration.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workstationClustersId"><code>workstationClustersId</code></a>, <a href="#parameter-workstationConfigsId"><code>workstationConfigsId</code></a></td>
-    <td><a href="#parameter-validateOnly"><code>validateOnly</code></a>, <a href="#parameter-workstationId"><code>workstationId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workstation_clusters_id"><code>workstation_clusters_id</code></a>, <a href="#parameter-workstation_configs_id"><code>workstation_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-validate_only"><code>validate_only</code></a>, <a href="#parameter-workstation_id"><code>workstation_id</code></a></td>
     <td>Creates a new workstation.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workstationClustersId"><code>workstationClustersId</code></a>, <a href="#parameter-workstationConfigsId"><code>workstationConfigsId</code></a>, <a href="#parameter-workstationsId"><code>workstationsId</code></a></td>
-    <td><a href="#parameter-allowMissing"><code>allowMissing</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workstation_clusters_id"><code>workstation_clusters_id</code></a>, <a href="#parameter-workstation_configs_id"><code>workstation_configs_id</code></a>, <a href="#parameter-workstations_id"><code>workstations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-allow_missing"><code>allow_missing</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Updates an existing workstation.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workstationClustersId"><code>workstationClustersId</code></a>, <a href="#parameter-workstationConfigsId"><code>workstationConfigsId</code></a>, <a href="#parameter-workstationsId"><code>workstationsId</code></a></td>
-    <td><a href="#parameter-etag"><code>etag</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workstation_clusters_id"><code>workstation_clusters_id</code></a>, <a href="#parameter-workstation_configs_id"><code>workstation_configs_id</code></a>, <a href="#parameter-workstations_id"><code>workstations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-etag"><code>etag</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Deletes the specified workstation.</td>
 </tr>
 <tr>
     <td><a href="#generate_access_token"><CopyableCode code="generate_access_token" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workstationClustersId"><code>workstationClustersId</code></a>, <a href="#parameter-workstationConfigsId"><code>workstationConfigsId</code></a>, <a href="#parameter-workstationsId"><code>workstationsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workstationClustersId"><code>workstationClustersId</code></a>, <a href="#parameter-workstationConfigsId"><code>workstationConfigsId</code></a>, <a href="#parameter-workstationsId"><code>workstationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Returns a short-lived credential that can be used to send authenticated and authorized traffic to a workstation. Once generated this token cannot be revoked and is good for the lifetime of the token.</td>
 </tr>
 <tr>
     <td><a href="#start"><CopyableCode code="start" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workstationClustersId"><code>workstationClustersId</code></a>, <a href="#parameter-workstationConfigsId"><code>workstationConfigsId</code></a>, <a href="#parameter-workstationsId"><code>workstationsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workstationClustersId"><code>workstationClustersId</code></a>, <a href="#parameter-workstationConfigsId"><code>workstationConfigsId</code></a>, <a href="#parameter-workstationsId"><code>workstationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Starts running a workstation so that users can connect to it.</td>
 </tr>
 <tr>
     <td><a href="#stop"><CopyableCode code="stop" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workstationClustersId"><code>workstationClustersId</code></a>, <a href="#parameter-workstationConfigsId"><code>workstationConfigsId</code></a>, <a href="#parameter-workstationsId"><code>workstationsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workstationClustersId"><code>workstationClustersId</code></a>, <a href="#parameter-workstationConfigsId"><code>workstationConfigsId</code></a>, <a href="#parameter-workstationsId"><code>workstationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Stops running a workstation, reducing costs.</td>
 </tr>
@@ -341,10 +341,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-workstationClustersId">
     <td><CopyableCode code="workstationClustersId" /></td>
@@ -356,15 +361,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-workstation_clusters_id">
+    <td><CopyableCode code="workstation_clusters_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: workstationClustersId)</td>
+</tr>
+<tr id="parameter-workstation_configs_id">
+    <td><CopyableCode code="workstation_configs_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: workstationConfigsId)</td>
+</tr>
 <tr id="parameter-workstationsId">
     <td><CopyableCode code="workstationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-allowMissing">
-    <td><CopyableCode code="allowMissing" /></td>
+<tr id="parameter-workstations_id">
+    <td><CopyableCode code="workstations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: workstationsId)</td>
+</tr>
+<tr id="parameter-allow_missing">
+    <td><CopyableCode code="allow_missing" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: allowMissing)</td>
 </tr>
 <tr id="parameter-etag">
     <td><CopyableCode code="etag" /></td>
@@ -376,30 +396,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
-<tr id="parameter-validateOnly">
-    <td><CopyableCode code="validateOnly" /></td>
+<tr id="parameter-validate_only">
+    <td><CopyableCode code="validate_only" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: validateOnly)</td>
 </tr>
-<tr id="parameter-workstationId">
-    <td><CopyableCode code="workstationId" /></td>
+<tr id="parameter-workstation_id">
+    <td><CopyableCode code="workstation_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: workstationId)</td>
 </tr>
 </tbody>
 </table>
@@ -438,11 +458,11 @@ state,
 uid,
 updateTime
 FROM google.workstations.workstations
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND workstationClustersId = '{{ workstationClustersId }}' -- required
-AND workstationConfigsId = '{{ workstationConfigsId }}' -- required
-AND workstationsId = '{{ workstationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND workstation_clusters_id = '{{ workstation_clusters_id }}' -- required
+AND workstation_configs_id = '{{ workstation_configs_id }}' -- required
+AND workstations_id = '{{ workstations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -471,13 +491,13 @@ state,
 uid,
 updateTime
 FROM google.workstations.workstations
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND workstationClustersId = '{{ workstationClustersId }}' -- required
-AND workstationConfigsId = '{{ workstationConfigsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND workstation_clusters_id = '{{ workstation_clusters_id }}' -- required
+AND workstation_configs_id = '{{ workstation_configs_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -507,12 +527,12 @@ data__labels,
 data__name,
 data__persistentDirectories,
 data__sourceWorkstation,
+locations_id,
+workstation_clusters_id,
+workstation_configs_id,
 projectsId,
-locationsId,
-workstationClustersId,
-workstationConfigsId,
-validateOnly,
-workstationId
+validate_only,
+workstation_id
 )
 SELECT 
 '{{ annotations }}',
@@ -523,12 +543,12 @@ SELECT
 '{{ name }}',
 '{{ persistentDirectories }}',
 '{{ sourceWorkstation }}',
+'{{ locations_id }}',
+'{{ workstation_clusters_id }}',
+'{{ workstation_configs_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ workstationClustersId }}',
-'{{ workstationConfigsId }}',
-'{{ validateOnly }}',
-'{{ workstationId }}'
+'{{ validate_only }}',
+'{{ workstation_id }}'
 RETURNING
 name,
 done,
@@ -543,17 +563,17 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: workstations
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the workstations resource.
+    - name: workstation_clusters_id
+      value: "{{ workstation_clusters_id }}"
+      description: Required parameter for the workstations resource.
+    - name: workstation_configs_id
+      value: "{{ workstation_configs_id }}"
+      description: Required parameter for the workstations resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the workstations resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the workstations resource.
-    - name: workstationClustersId
-      value: "{{ workstationClustersId }}"
-      description: Required parameter for the workstations resource.
-    - name: workstationConfigsId
-      value: "{{ workstationConfigsId }}"
       description: Required parameter for the workstations resource.
     - name: annotations
       value: "{{ annotations }}"
@@ -589,10 +609,10 @@ response
       value: "{{ sourceWorkstation }}"
       description: |
         Optional. The source workstation from which this workstation's persistent directories were cloned on creation.
-    - name: validateOnly
-      value: {{ validateOnly }}
-    - name: workstationId
-      value: "{{ workstationId }}"
+    - name: validate_only
+      value: {{ validate_only }}
+    - name: workstation_id
+      value: "{{ workstation_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -623,14 +643,14 @@ data__name = '{{ name }}',
 data__persistentDirectories = '{{ persistentDirectories }}',
 data__sourceWorkstation = '{{ sourceWorkstation }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND workstationClustersId = '{{ workstationClustersId }}' --required
-AND workstationConfigsId = '{{ workstationConfigsId }}' --required
-AND workstationsId = '{{ workstationsId }}' --required
-AND allowMissing = {{ allowMissing}}
-AND updateMask = '{{ updateMask}}'
-AND validateOnly = {{ validateOnly}}
+locations_id = '{{ locations_id }}' --required
+AND workstation_clusters_id = '{{ workstation_clusters_id }}' --required
+AND workstation_configs_id = '{{ workstation_configs_id }}' --required
+AND workstations_id = '{{ workstations_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND allow_missing = {{ allow_missing}}
+AND update_mask = '{{ update_mask}}'
+AND validate_only = {{ validate_only}}
 RETURNING
 name,
 done,
@@ -656,13 +676,13 @@ Deletes the specified workstation.
 
 ```sql
 DELETE FROM google.workstations.workstations
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND workstationClustersId = '{{ workstationClustersId }}' --required
-AND workstationConfigsId = '{{ workstationConfigsId }}' --required
-AND workstationsId = '{{ workstationsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND workstation_clusters_id = '{{ workstation_clusters_id }}' --required
+AND workstation_configs_id = '{{ workstation_configs_id }}' --required
+AND workstations_id = '{{ workstations_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 AND etag = '{{ etag }}'
-AND validateOnly = '{{ validateOnly }}'
+AND validate_only = '{{ validate_only }}'
 ;
 ```
 </TabItem>
@@ -670,6 +690,8 @@ AND validateOnly = '{{ validateOnly }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="generate_access_token"
@@ -685,11 +707,11 @@ Returns a short-lived credential that can be used to send authenticated and auth
 
 ```sql
 EXEC google.workstations.workstations.generate_access_token 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @workstationClustersId='{{ workstationClustersId }}' --required, 
 @workstationConfigsId='{{ workstationConfigsId }}' --required, 
-@workstationsId='{{ workstationsId }}' --required 
+@workstationsId='{{ workstationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "expireTime": "{{ expireTime }}", 
@@ -705,11 +727,11 @@ Starts running a workstation so that users can connect to it.
 
 ```sql
 EXEC google.workstations.workstations.start 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @workstationClustersId='{{ workstationClustersId }}' --required, 
 @workstationConfigsId='{{ workstationConfigsId }}' --required, 
-@workstationsId='{{ workstationsId }}' --required 
+@workstationsId='{{ workstationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "boostConfig": "{{ boostConfig }}", 
@@ -725,11 +747,11 @@ Stops running a workstation, reducing costs.
 
 ```sql
 EXEC google.workstations.workstations.stop 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @workstationClustersId='{{ workstationClustersId }}' --required, 
 @workstationConfigsId='{{ workstationConfigsId }}' --required, 
-@workstationsId='{{ workstationsId }}' --required 
+@workstationsId='{{ workstationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "etag": "{{ etag }}", 

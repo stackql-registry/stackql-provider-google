@@ -11,13 +11,15 @@
 # Requirements:
 #   - node/npm and yarn on the PATH
 #   - stackql on the PATH (smoke tests)
-#   - GOOGLE_CREDENTIALS set to a service account key JSON (smoke tests)
+#   - GOOGLE_CREDENTIALS set to a service account key JSON (smoke tests) - the
+#     smoke-test targets source a gitignored .env for GOOGLE_CREDENTIALS/GOOGLE_PROJECT
 #   - stackql-provider-tests cloned as a sibling (metadata tests; WSL is used on Windows)
 
 SHELL := sh
 
 .PHONY: all install generate test smoke-test smoke-test-live docs docs-build clean \
 	generate-google generate-googleworkspace generate-googleadmin generate-firebase \
+	verify-project-scope \
 	test-google test-googleworkspace test-googleadmin test-firebase \
 	docs-google docs-googleworkspace docs-googleadmin docs-firebase \
 	docs-build-google docs-build-googleworkspace docs-build-googleadmin docs-build-firebase \
@@ -40,6 +42,12 @@ generate: generate-google generate-googleworkspace generate-googleadmin generate
 
 generate-google:
 	node bin/google-discovery-to-openapi.mjs generate googleapis.com
+	node bin/verify-project-scope.mjs
+
+# structural check of the GOOGLE_PROJECT server hoist (runs inside
+# generate-google; standalone target for iterating on the generated specs)
+verify-project-scope:
+	node bin/verify-project-scope.mjs
 
 generate-googleworkspace:
 	node bin/google-discovery-to-openapi.mjs generate googleworkspace
@@ -73,11 +81,14 @@ test-firebase:
 # creates/observes/mutates/deletes a VPC, subnet, VM and a GCS bucket
 # ---------------------------------------------------------------------------
 
+# credentials come from a gitignored .env (GOOGLE_CREDENTIALS, GOOGLE_PROJECT);
+# sourced into the recipe's shell only, never echoed. An already-exported value
+# in the caller's environment is overridden by .env when present
 smoke-test:
-	node test/smoke-test-google.js
+	set -a; if [ -f .env ]; then . ./.env; fi; set +a; node test/smoke-test-google.js
 
 smoke-test-live:
-	node test/smoke-test-google.js --live
+	set -a; if [ -f .env ]; then . ./.env; fi; set +a; node test/smoke-test-google.js --live
 
 # ---------------------------------------------------------------------------
 # docusaurus microsite docs
@@ -91,8 +102,10 @@ docs-google:
 	  --provider-name google \
 	  --provider-dir ./openapi/src/googleapis.com/v00.00.00000 \
 	  --output-dir ./website/google \
-	  --provider-data-dir ./docgen/provider-data/google
+	  --provider-data-dir ./docgen/provider-data/google \
+	  --snake-case-aliases params
 	sh bin/fix-broken-links-google.sh
+	node bin/fix-project-scope-docs.mjs website/google/docs
 	node bin/fix-mdx-braces.mjs website/google/docs
 	node bin/verify-mdx.mjs website/google/docs
 
@@ -102,7 +115,8 @@ docs-googleworkspace:
 	  --provider-name googleworkspace \
 	  --provider-dir ./openapi/src/googleworkspace/v00.00.00000 \
 	  --output-dir ./website/googleworkspace \
-	  --provider-data-dir ./docgen/provider-data/googleworkspace
+	  --provider-data-dir ./docgen/provider-data/googleworkspace \
+	  --snake-case-aliases params
 	sh bin/fix-broken-links-googleworkspace.sh
 	node bin/fix-mdx-braces.mjs website/googleworkspace/docs
 	node bin/verify-mdx.mjs website/googleworkspace/docs
@@ -113,7 +127,8 @@ docs-googleadmin:
 	  --provider-name googleadmin \
 	  --provider-dir ./openapi/src/googleadmin/v00.00.00000 \
 	  --output-dir ./website/googleadmin \
-	  --provider-data-dir ./docgen/provider-data/googleadmin
+	  --provider-data-dir ./docgen/provider-data/googleadmin \
+	  --snake-case-aliases params
 	sh bin/fix-broken-links-googleadmin.sh
 	node bin/fix-mdx-braces.mjs website/googleadmin/docs
 	node bin/verify-mdx.mjs website/googleadmin/docs
@@ -124,7 +139,8 @@ docs-firebase:
 	  --provider-name firebase \
 	  --provider-dir ./openapi/src/firebase/v00.00.00000 \
 	  --output-dir ./website/firebase \
-	  --provider-data-dir ./docgen/provider-data/firebase
+	  --provider-data-dir ./docgen/provider-data/firebase \
+	  --snake-case-aliases params
 	sh bin/fix-broken-links-firebase.sh
 	node bin/fix-mdx-braces.mjs website/firebase/docs
 	node bin/verify-mdx.mjs website/firebase/docs

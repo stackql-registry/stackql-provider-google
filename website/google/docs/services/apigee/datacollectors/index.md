@@ -137,35 +137,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_datacollectors_get"><CopyableCode code="organizations_datacollectors_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-datacollectorsId"><code>datacollectorsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-datacollectors_id"><code>datacollectors_id</code></a></td>
     <td></td>
     <td>Gets a data collector.</td>
 </tr>
 <tr>
     <td><a href="#organizations_datacollectors_list"><CopyableCode code="organizations_datacollectors_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all data collectors.</td>
 </tr>
 <tr>
     <td><a href="#organizations_datacollectors_create"><CopyableCode code="organizations_datacollectors_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
-    <td><a href="#parameter-dataCollectorId"><code>dataCollectorId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
+    <td><a href="#parameter-data_collector_id"><code>data_collector_id</code></a></td>
     <td>Creates a new data collector.</td>
 </tr>
 <tr>
     <td><a href="#organizations_datacollectors_patch"><CopyableCode code="organizations_datacollectors_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-datacollectorsId"><code>datacollectorsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-datacollectors_id"><code>datacollectors_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a data collector.</td>
 </tr>
 <tr>
     <td><a href="#organizations_datacollectors_delete"><CopyableCode code="organizations_datacollectors_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-datacollectorsId"><code>datacollectorsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-datacollectors_id"><code>datacollectors_id</code></a></td>
     <td></td>
     <td>Deletes a data collector.</td>
 </tr>
@@ -185,35 +185,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-datacollectorsId">
-    <td><CopyableCode code="datacollectorsId" /></td>
+<tr id="parameter-datacollectors_id">
+    <td><CopyableCode code="datacollectors_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: datacollectorsId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
-<tr id="parameter-dataCollectorId">
-    <td><CopyableCode code="dataCollectorId" /></td>
+<tr id="parameter-data_collector_id">
+    <td><CopyableCode code="data_collector_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: dataCollectorId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -239,8 +239,8 @@ description,
 lastModifiedAt,
 type
 FROM google.apigee.datacollectors
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND datacollectorsId = '{{ datacollectorsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND datacollectors_id = '{{ datacollectors_id }}' -- required
 ;
 ```
 </TabItem>
@@ -256,9 +256,9 @@ description,
 lastModifiedAt,
 type
 FROM google.apigee.datacollectors
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -283,15 +283,15 @@ INSERT INTO google.apigee.datacollectors (
 data__description,
 data__name,
 data__type,
-organizationsId,
-dataCollectorId
+organizations_id,
+data_collector_id
 )
 SELECT 
 '{{ description }}',
 '{{ name }}',
 '{{ type }}',
-'{{ organizationsId }}',
-'{{ dataCollectorId }}'
+'{{ organizations_id }}',
+'{{ data_collector_id }}'
 RETURNING
 name,
 createdAt,
@@ -306,8 +306,8 @@ type
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: datacollectors
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the datacollectors resource.
     - name: description
       value: "{{ description }}"
@@ -322,8 +322,8 @@ type
       description: |
         Immutable. The type of data this data collector will collect.
       valid_values: ['TYPE_UNSPECIFIED', 'INTEGER', 'FLOAT', 'STRING', 'BOOLEAN', 'DATETIME']
-    - name: dataCollectorId
-      value: "{{ dataCollectorId }}"
+    - name: data_collector_id
+      value: "{{ data_collector_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -349,9 +349,9 @@ data__description = '{{ description }}',
 data__name = '{{ name }}',
 data__type = '{{ type }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND datacollectorsId = '{{ datacollectorsId }}' --required
-AND updateMask = '{{ updateMask}}'
+organizations_id = '{{ organizations_id }}' --required
+AND datacollectors_id = '{{ datacollectors_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 createdAt,
@@ -377,8 +377,8 @@ Deletes a data collector.
 
 ```sql
 DELETE FROM google.apigee.datacollectors
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND datacollectorsId = '{{ datacollectorsId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND datacollectors_id = '{{ datacollectors_id }}' --required
 ;
 ```
 </TabItem>

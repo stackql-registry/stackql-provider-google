@@ -102,22 +102,22 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#list_nodes"><CopyableCode code="list_nodes" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-nodeGroup"><code>nodeGroup</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-node_group"><code>node_group</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a></td>
     <td>Lists nodes in the node group.</td>
 </tr>
 <tr>
     <td><a href="#add_nodes"><CopyableCode code="add_nodes" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-nodeGroup"><code>nodeGroup</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-node_group"><code>node_group</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Adds specified number of nodes to the node group.</td>
 </tr>
 <tr>
     <td><a href="#delete_nodes"><CopyableCode code="delete_nodes" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-nodeGroup"><code>nodeGroup</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-node_group"><code>node_group</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes specified nodes from the node group.</td>
 </tr>
 </tbody>
@@ -136,15 +136,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-nodeGroup">
-    <td><CopyableCode code="nodeGroup" /></td>
+<tr id="parameter-node_group">
+    <td><CopyableCode code="node_group" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: nodeGroup)</td>
 </tr>
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-zone">
     <td><CopyableCode code="zone" /></td>
@@ -156,30 +156,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
     <td><code>integer (uint32)</code></td>
-    <td></td>
+    <td> (wire: maxResults)</td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-returnPartialSuccess">
-    <td><CopyableCode code="returnPartialSuccess" /></td>
+<tr id="parameter-return_partial_success">
+    <td><CopyableCode code="return_partial_success" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: returnPartialSuccess)</td>
 </tr>
 </tbody>
 </table>
@@ -205,14 +205,14 @@ nextPageToken,
 selfLink,
 warning
 FROM google.compute.node_groups_nodes
-WHERE project = '{{ project }}' -- required
-AND zone = '{{ zone }}' -- required
-AND nodeGroup = '{{ nodeGroup }}' -- required
+WHERE zone = '{{ zone }}' -- required
+AND node_group = '{{ node_group }}' -- required
+AND project = '{{ project }}' -- required
 AND filter = '{{ filter }}'
-AND maxResults = '{{ maxResults }}'
-AND orderBy = '{{ orderBy }}'
-AND pageToken = '{{ pageToken }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
+AND max_results = '{{ max_results }}'
+AND order_by = '{{ order_by }}'
+AND page_token = '{{ page_token }}'
+AND return_partial_success = '{{ return_partial_success }}'
 ;
 ```
 </TabItem>
@@ -235,17 +235,17 @@ Adds specified number of nodes to the node group.
 ```sql
 INSERT INTO google.compute.node_groups_nodes (
 data__additionalNodeCount,
-project,
 zone,
-nodeGroup,
-requestId
+node_group,
+project,
+request_id
 )
 SELECT 
 {{ additionalNodeCount }},
-'{{ project }}',
 '{{ zone }}',
-'{{ nodeGroup }}',
-'{{ requestId }}'
+'{{ node_group }}',
+'{{ project }}',
+'{{ request_id }}'
 RETURNING
 id,
 name,
@@ -254,6 +254,7 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -282,21 +283,21 @@ zone
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: node_groups_nodes
   props:
-    - name: project
-      value: "{{ project }}"
-      description: Required parameter for the node_groups_nodes resource.
     - name: zone
       value: "{{ zone }}"
       description: Required parameter for the node_groups_nodes resource.
-    - name: nodeGroup
-      value: "{{ nodeGroup }}"
+    - name: node_group
+      value: "{{ node_group }}"
+      description: Required parameter for the node_groups_nodes resource.
+    - name: project
+      value: "{{ project }}"
       description: Required parameter for the node_groups_nodes resource.
     - name: additionalNodeCount
       value: {{ additionalNodeCount }}
       description: |
         Count of additional nodes to be added to the node group.
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -317,10 +318,10 @@ Deletes specified nodes from the node group.
 
 ```sql
 DELETE FROM google.compute.node_groups_nodes
-WHERE project = '{{ project }}' --required
-AND zone = '{{ zone }}' --required
-AND nodeGroup = '{{ nodeGroup }}' --required
-AND requestId = '{{ requestId }}'
+WHERE zone = '{{ zone }}' --required
+AND node_group = '{{ node_group }}' --required
+AND project = '{{ project }}' --required
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>

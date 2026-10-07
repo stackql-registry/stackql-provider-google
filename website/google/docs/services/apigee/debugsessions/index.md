@@ -167,28 +167,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_environments_apis_revisions_debugsessions_get"><CopyableCode code="organizations_environments_apis_revisions_debugsessions_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-apisId"><code>apisId</code></a>, <a href="#parameter-revisionsId"><code>revisionsId</code></a>, <a href="#parameter-debugsessionsId"><code>debugsessionsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-apis_id"><code>apis_id</code></a>, <a href="#parameter-revisions_id"><code>revisions_id</code></a>, <a href="#parameter-debugsessions_id"><code>debugsessions_id</code></a></td>
     <td></td>
     <td>Retrieves a debug session.</td>
 </tr>
 <tr>
     <td><a href="#organizations_environments_apis_revisions_debugsessions_list"><CopyableCode code="organizations_environments_apis_revisions_debugsessions_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-apisId"><code>apisId</code></a>, <a href="#parameter-revisionsId"><code>revisionsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-apis_id"><code>apis_id</code></a>, <a href="#parameter-revisions_id"><code>revisions_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists debug sessions that are currently active in the given API Proxy revision.</td>
 </tr>
 <tr>
     <td><a href="#organizations_apis_debugsessions_list"><CopyableCode code="organizations_apis_debugsessions_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-apisId"><code>apisId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-apis_id"><code>apis_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists debug sessions that are currently active in the given API Proxy.</td>
 </tr>
 <tr>
     <td><a href="#organizations_environments_apis_revisions_debugsessions_create"><CopyableCode code="organizations_environments_apis_revisions_debugsessions_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-apisId"><code>apisId</code></a>, <a href="#parameter-revisionsId"><code>revisionsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-apis_id"><code>apis_id</code></a>, <a href="#parameter-revisions_id"><code>revisions_id</code></a></td>
     <td><a href="#parameter-timeout"><code>timeout</code></a></td>
     <td>Creates a debug session for a deployed API Proxy revision.</td>
 </tr>
@@ -208,40 +208,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-apisId">
-    <td><CopyableCode code="apisId" /></td>
+<tr id="parameter-apis_id">
+    <td><CopyableCode code="apis_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: apisId)</td>
 </tr>
-<tr id="parameter-debugsessionsId">
-    <td><CopyableCode code="debugsessionsId" /></td>
+<tr id="parameter-debugsessions_id">
+    <td><CopyableCode code="debugsessions_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: debugsessionsId)</td>
 </tr>
-<tr id="parameter-environmentsId">
-    <td><CopyableCode code="environmentsId" /></td>
+<tr id="parameter-environments_id">
+    <td><CopyableCode code="environments_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: environmentsId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
-<tr id="parameter-revisionsId">
-    <td><CopyableCode code="revisionsId" /></td>
+<tr id="parameter-revisions_id">
+    <td><CopyableCode code="revisions_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: revisionsId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 <tr id="parameter-timeout">
     <td><CopyableCode code="timeout" /></td>
@@ -275,11 +275,11 @@ timeout,
 tracesize,
 validity
 FROM google.apigee.debugsessions
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND environmentsId = '{{ environmentsId }}' -- required
-AND apisId = '{{ apisId }}' -- required
-AND revisionsId = '{{ revisionsId }}' -- required
-AND debugsessionsId = '{{ debugsessionsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND environments_id = '{{ environments_id }}' -- required
+AND apis_id = '{{ apis_id }}' -- required
+AND revisions_id = '{{ revisions_id }}' -- required
+AND debugsessions_id = '{{ debugsessions_id }}' -- required
 ;
 ```
 </TabItem>
@@ -292,12 +292,12 @@ SELECT
 id,
 timestampMs
 FROM google.apigee.debugsessions
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND environmentsId = '{{ environmentsId }}' -- required
-AND apisId = '{{ apisId }}' -- required
-AND revisionsId = '{{ revisionsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND environments_id = '{{ environments_id }}' -- required
+AND apis_id = '{{ apis_id }}' -- required
+AND revisions_id = '{{ revisions_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -312,10 +312,10 @@ apiProxyRevisionId,
 createTime,
 environmentId
 FROM google.apigee.debugsessions
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND apisId = '{{ apisId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND apis_id = '{{ apis_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -343,10 +343,10 @@ data__name,
 data__timeout,
 data__tracesize,
 data__validity,
-organizationsId,
-environmentsId,
-apisId,
-revisionsId,
+organizations_id,
+environments_id,
+apis_id,
+revisions_id,
 timeout
 )
 SELECT 
@@ -356,10 +356,10 @@ SELECT
 '{{ timeout }}',
 {{ tracesize }},
 {{ validity }},
-'{{ organizationsId }}',
-'{{ environmentsId }}',
-'{{ apisId }}',
-'{{ revisionsId }}',
+'{{ organizations_id }}',
+'{{ environments_id }}',
+'{{ apis_id }}',
+'{{ revisions_id }}',
 '{{ timeout }}'
 RETURNING
 name,
@@ -377,17 +377,17 @@ validity
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: debugsessions
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the debugsessions resource.
-    - name: environmentsId
-      value: "{{ environmentsId }}"
+    - name: environments_id
+      value: "{{ environments_id }}"
       description: Required parameter for the debugsessions resource.
-    - name: apisId
-      value: "{{ apisId }}"
+    - name: apis_id
+      value: "{{ apis_id }}"
       description: Required parameter for the debugsessions resource.
-    - name: revisionsId
-      value: "{{ revisionsId }}"
+    - name: revisions_id
+      value: "{{ revisions_id }}"
       description: Required parameter for the debugsessions resource.
     - name: count
       value: {{ count }}

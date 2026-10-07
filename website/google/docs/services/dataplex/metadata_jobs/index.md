@@ -197,28 +197,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_metadata_jobs_get"><CopyableCode code="projects_locations_metadata_jobs_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-metadataJobsId"><code>metadataJobsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-metadata_jobs_id"><code>metadata_jobs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a metadata job.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_metadata_jobs_list"><CopyableCode code="projects_locations_metadata_jobs_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists metadata jobs.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_metadata_jobs_create"><CopyableCode code="projects_locations_metadata_jobs_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-metadataJobId"><code>metadataJobId</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-metadata_job_id"><code>metadata_job_id</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Creates a metadata job. For example, use a metadata job to import metadata from a third-party system into Dataplex Universal Catalog.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_metadata_jobs_cancel"><CopyableCode code="projects_locations_metadata_jobs_cancel" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-metadataJobsId"><code>metadataJobsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-metadataJobsId"><code>metadataJobsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Cancels a metadata job.If you cancel a metadata import job that is in progress, the changes in the job might be partially applied. We recommend that you reset the state of the entry groups in your project by running another metadata job that reverts the changes from the canceled job.</td>
 </tr>
@@ -243,45 +243,55 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-metadataJobsId">
     <td><CopyableCode code="metadataJobsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-metadata_jobs_id">
+    <td><CopyableCode code="metadata_jobs_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: metadataJobsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-metadataJobId">
-    <td><CopyableCode code="metadataJobId" /></td>
+<tr id="parameter-metadata_job_id">
+    <td><CopyableCode code="metadata_job_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: metadataJobId)</td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-validateOnly">
-    <td><CopyableCode code="validateOnly" /></td>
+<tr id="parameter-validate_only">
+    <td><CopyableCode code="validate_only" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: validateOnly)</td>
 </tr>
 </tbody>
 </table>
@@ -313,9 +323,9 @@ type,
 uid,
 updateTime
 FROM google.dataplex.metadata_jobs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND metadataJobsId = '{{ metadataJobsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND metadata_jobs_id = '{{ metadata_jobs_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -337,12 +347,12 @@ type,
 uid,
 updateTime
 FROM google.dataplex.metadata_jobs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -368,20 +378,20 @@ data__exportSpec,
 data__importSpec,
 data__labels,
 data__type,
+locations_id,
 projectsId,
-locationsId,
-metadataJobId,
-validateOnly
+metadata_job_id,
+validate_only
 )
 SELECT 
 '{{ exportSpec }}',
 '{{ importSpec }}',
 '{{ labels }}',
 '{{ type }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ metadataJobId }}',
-'{{ validateOnly }}'
+'{{ metadata_job_id }}',
+'{{ validate_only }}'
 RETURNING
 name,
 done,
@@ -396,11 +406,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: metadata_jobs
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the metadata_jobs resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the metadata_jobs resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the metadata_jobs resource.
     - name: exportSpec
       description: |
@@ -448,10 +458,10 @@ response
       description: |
         Required. Metadata job type.
       valid_values: ['TYPE_UNSPECIFIED', 'IMPORT', 'EXPORT']
-    - name: metadataJobId
-      value: "{{ metadataJobId }}"
-    - name: validateOnly
-      value: {{ validateOnly }}
+    - name: metadata_job_id
+      value: "{{ metadata_job_id }}"
+    - name: validate_only
+      value: {{ validate_only }}
 `}</CodeBlock>
 
 </TabItem>
@@ -459,6 +469,8 @@ response
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_locations_metadata_jobs_cancel"
@@ -472,9 +484,9 @@ Cancels a metadata job.If you cancel a metadata import job that is in progress, 
 
 ```sql
 EXEC google.dataplex.metadata_jobs.projects_locations_metadata_jobs_cancel 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@metadataJobsId='{{ metadataJobsId }}' --required
+@metadataJobsId='{{ metadataJobsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>

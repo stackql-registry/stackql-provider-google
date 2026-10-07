@@ -21,7 +21,7 @@ Google Workspace identity services.
 :::info[Provider Summary] 
 
 total services: __1__  
-total resources: __30__  
+total resources: __31__  
 
 :::
 
@@ -119,6 +119,19 @@ stackql.exe shell --auth=$Auth
 ```
 
 </details>
+
+## Parameter casing
+
+Parameters in a `WHERE` clause accept a `snake_case` alias as well as the API's native name, so both of these work and issue the identical request:
+
+```sql
+SELECT primaryEmail FROM googleadmin.directory.users WHERE domain = 'example.com' AND max_results = 10;
+SELECT primaryEmail FROM googleadmin.directory.users WHERE domain = 'example.com' AND maxResults = 10;
+```
+
+The native name is matched first and an alias never shadows a real parameter, so existing queries are unaffected. Names that begin with an acronym (`IPProtocol`) may not resolve from their snake spelling - use the native name reported by `SHOW METHODS`.
+
+> Request **body** fields are different: `data__` columns take the API's native casing exactly as reported by `SHOW INSERT` and `DESCRIBE` - for example <CopyableCode code="data__primaryEmail" />, not `data__primary_email`. A snake_case body key is passed to the API unchanged, which generally means it is ignored without raising an error.
 
 ## User inventory
 

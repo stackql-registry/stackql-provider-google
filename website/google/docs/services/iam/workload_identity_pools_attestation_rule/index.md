@@ -53,14 +53,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#add_attestation_rule"><CopyableCode code="add_attestation_rule" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workloadIdentityPoolsId"><code>workloadIdentityPoolsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workload_identity_pools_id"><code>workload_identity_pools_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Add an AttestationRule on a WorkloadIdentityPoolManagedIdentity. The total attestation rules after addition must not exceed 50.</td>
 </tr>
 <tr>
     <td><a href="#remove_attestation_rule"><CopyableCode code="remove_attestation_rule" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workloadIdentityPoolsId"><code>workloadIdentityPoolsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workload_identity_pools_id"><code>workload_identity_pools_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Remove an AttestationRule on a WorkloadIdentityPoolManagedIdentity.</td>
 </tr>
@@ -80,20 +80,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-workloadIdentityPoolsId">
-    <td><CopyableCode code="workloadIdentityPoolsId" /></td>
+<tr id="parameter-workload_identity_pools_id">
+    <td><CopyableCode code="workload_identity_pools_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: workloadIdentityPoolsId)</td>
 </tr>
 </tbody>
 </table>
@@ -114,15 +114,15 @@ Add an AttestationRule on a WorkloadIdentityPoolManagedIdentity. The total attes
 ```sql
 INSERT INTO google.iam.workload_identity_pools_attestation_rule (
 data__attestationRule,
-projectsId,
-locationsId,
-workloadIdentityPoolsId
+locations_id,
+workload_identity_pools_id,
+projectsId
 )
 SELECT 
 '{{ attestationRule }}',
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ workloadIdentityPoolsId }}'
+'{{ locations_id }}',
+'{{ workload_identity_pools_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 done,
@@ -137,14 +137,14 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: workload_identity_pools_attestation_rule
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the workload_identity_pools_attestation_rule resource.
+    - name: workload_identity_pools_id
+      value: "{{ workload_identity_pools_id }}"
+      description: Required parameter for the workload_identity_pools_attestation_rule resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the workload_identity_pools_attestation_rule resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the workload_identity_pools_attestation_rule resource.
-    - name: workloadIdentityPoolsId
-      value: "{{ workloadIdentityPoolsId }}"
       description: Required parameter for the workload_identity_pools_attestation_rule resource.
     - name: attestationRule
       description: |
@@ -171,9 +171,9 @@ Remove an AttestationRule on a WorkloadIdentityPoolManagedIdentity.
 
 ```sql
 DELETE FROM google.iam.workload_identity_pools_attestation_rule
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND workloadIdentityPoolsId = '{{ workloadIdentityPoolsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND workload_identity_pools_id = '{{ workload_identity_pools_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

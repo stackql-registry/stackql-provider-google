@@ -53,14 +53,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#add_ip_override"><CopyableCode code="add_ip_override" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-keysId"><code>keysId</code></a></td>
+    <td><a href="#parameter-keys_id"><code>keys_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Adds an IP override to a key. The following restrictions hold: * The maximum number of IP overrides per key is 1000. * For any conflict (such as IP already exists or IP part of an existing IP range), an error is returned.</td>
 </tr>
 <tr>
     <td><a href="#remove_ip_override"><CopyableCode code="remove_ip_override" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-keysId"><code>keysId</code></a></td>
+    <td><a href="#parameter-keys_id"><code>keys_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Removes an IP override from a key. The following restrictions hold: * If the IP isn't found in an existing IP override, a `NOT_FOUND` error is returned. * If the IP is found in an existing IP override, but the override type does not match, a `NOT_FOUND` error is returned.</td>
 </tr>
@@ -80,15 +80,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-keysId">
-    <td><CopyableCode code="keysId" /></td>
+<tr id="parameter-keys_id">
+    <td><CopyableCode code="keys_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: keysId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 </tbody>
 </table>
@@ -109,13 +109,13 @@ Adds an IP override to a key. The following restrictions hold: * The maximum num
 ```sql
 INSERT INTO google.recaptchaenterprise.keys_ip_override (
 data__ipOverrideData,
-projectsId,
-keysId
+keys_id,
+projectsId
 )
 SELECT 
 '{{ ipOverrideData }}',
-'{{ projectsId }}',
-'{{ keysId }}'
+'{{ keys_id }}',
+'{{ projectsId }}'
 ;
 ```
 </TabItem>
@@ -124,11 +124,11 @@ SELECT
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: keys_ip_override
   props:
+    - name: keys_id
+      value: "{{ keys_id }}"
+      description: Required parameter for the keys_ip_override resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the keys_ip_override resource.
-    - name: keysId
-      value: "{{ keysId }}"
       description: Required parameter for the keys_ip_override resource.
     - name: ipOverrideData
       description: |
@@ -156,8 +156,8 @@ Removes an IP override from a key. The following restrictions hold: * If the IP 
 
 ```sql
 DELETE FROM google.recaptchaenterprise.keys_ip_override
-WHERE projectsId = '{{ projectsId }}' --required
-AND keysId = '{{ keysId }}' --required
+WHERE keys_id = '{{ keys_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

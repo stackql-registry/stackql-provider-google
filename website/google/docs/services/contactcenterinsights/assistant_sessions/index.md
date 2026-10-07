@@ -157,28 +157,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-assistantSessionsId"><code>assistantSessionsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-assistant_sessions_id"><code>assistant_sessions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets an assistant session.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists assistant sessions.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-assistantSessionId"><code>assistantSessionId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-assistant_session_id"><code>assistant_session_id</code></a></td>
     <td>Creates an assistant session.</td>
 </tr>
 <tr>
     <td><a href="#stream_chat"><CopyableCode code="stream_chat" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-assistantSessionsId"><code>assistantSessionsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-assistantSessionsId"><code>assistantSessionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Streams chat messages from the assistant.</td>
 </tr>
@@ -203,35 +203,45 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-assistant_sessions_id">
+    <td><CopyableCode code="assistant_sessions_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: assistantSessionsId)</td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-assistantSessionId">
-    <td><CopyableCode code="assistantSessionId" /></td>
+<tr id="parameter-assistant_session_id">
+    <td><CopyableCode code="assistant_session_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: assistantSessionId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -259,9 +269,9 @@ requester,
 state,
 updateTime
 FROM google.contactcenterinsights.assistant_sessions
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND assistantSessionsId = '{{ assistantSessionsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND assistant_sessions_id = '{{ assistant_sessions_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -279,11 +289,11 @@ requester,
 state,
 updateTime
 FROM google.contactcenterinsights.assistant_sessions
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -308,17 +318,17 @@ INSERT INTO google.contactcenterinsights.assistant_sessions (
 data__displayName,
 data__messages,
 data__name,
+locations_id,
 projectsId,
-locationsId,
-assistantSessionId
+assistant_session_id
 )
 SELECT 
 '{{ displayName }}',
 '{{ messages }}',
 '{{ name }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ assistantSessionId }}'
+'{{ assistant_session_id }}'
 RETURNING
 name,
 createTime,
@@ -335,11 +345,11 @@ updateTime
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: assistant_sessions
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the assistant_sessions resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the assistant_sessions resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the assistant_sessions resource.
     - name: displayName
       value: "{{ displayName }}"
@@ -356,8 +366,8 @@ updateTime
       value: "{{ name }}"
       description: |
         Identifier. Resource name of the session. Format: projects/{project}/locations/{location}/assistantSessions/{assistant_session}
-    - name: assistantSessionId
-      value: "{{ assistantSessionId }}"
+    - name: assistant_session_id
+      value: "{{ assistant_session_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -365,6 +375,8 @@ updateTime
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="stream_chat"
@@ -378,9 +390,9 @@ Streams chat messages from the assistant.
 
 ```sql
 EXEC google.contactcenterinsights.assistant_sessions.stream_chat 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@assistantSessionsId='{{ assistantSessionsId }}' --required 
+@assistantSessionsId='{{ assistantSessionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "message": "{{ message }}"

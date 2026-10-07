@@ -242,70 +242,70 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-hubsId"><code>hubsId</code></a></td>
+    <td><a href="#parameter-hubs_id"><code>hubs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets details about a Network Connectivity Center hub.</td>
 </tr>
 <tr>
     <td><a href="#query_status"><CopyableCode code="query_status" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-hubsId"><code>hubsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-groupBy"><code>groupBy</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-hubs_id"><code>hubs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-group_by"><code>group_by</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Query the Private Service Connect propagation status of a Network Connectivity Center hub.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists the Network Connectivity Center hubs associated with a given project.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td><a href="#parameter-hubId"><code>hubId</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-hub_id"><code>hub_id</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Creates a new Network Connectivity Center hub in the specified project.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-hubsId"><code>hubsId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-hubs_id"><code>hubs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the description and/or labels of a Network Connectivity Center hub.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-hubsId"><code>hubsId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-hubs_id"><code>hubs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes a Network Connectivity Center hub.</td>
 </tr>
 <tr>
     <td><a href="#accept_spoke"><CopyableCode code="accept_spoke" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-hubsId"><code>hubsId</code></a></td>
+    <td><a href="#parameter-hubsId"><code>hubsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Accepts a proposal to attach a Network Connectivity Center spoke to a hub.</td>
 </tr>
 <tr>
     <td><a href="#accept_spoke_update"><CopyableCode code="accept_spoke_update" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-hubsId"><code>hubsId</code></a></td>
+    <td><a href="#parameter-hubsId"><code>hubsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Accepts a proposal to update a Network Connectivity Center spoke in a hub.</td>
 </tr>
 <tr>
     <td><a href="#reject_spoke"><CopyableCode code="reject_spoke" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-hubsId"><code>hubsId</code></a></td>
+    <td><a href="#parameter-hubsId"><code>hubsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Rejects a Network Connectivity Center spoke from being attached to a hub. If the spoke was previously in the `ACTIVE` state, it transitions to the `INACTIVE` state and is no longer able to connect to other spokes that are attached to the hub.</td>
 </tr>
 <tr>
     <td><a href="#reject_spoke_update"><CopyableCode code="reject_spoke_update" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-hubsId"><code>hubsId</code></a></td>
+    <td><a href="#parameter-hubsId"><code>hubsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Rejects a proposal to update a Network Connectivity Center spoke in a hub.</td>
 </tr>
@@ -330,50 +330,55 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-hubs_id">
+    <td><CopyableCode code="hubs_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: hubsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-groupBy">
-    <td><CopyableCode code="groupBy" /></td>
+<tr id="parameter-group_by">
+    <td><CopyableCode code="group_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: groupBy)</td>
 </tr>
-<tr id="parameter-hubId">
-    <td><CopyableCode code="hubId" /></td>
+<tr id="parameter-hub_id">
+    <td><CopyableCode code="hub_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: hubId)</td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -408,8 +413,8 @@ state,
 uniqueId,
 updateTime
 FROM google.networkconnectivity.hubs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND hubsId = '{{ hubsId }}' -- required
+WHERE hubs_id = '{{ hubs_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -422,13 +427,13 @@ SELECT
 hubStatusEntries,
 nextPageToken
 FROM google.networkconnectivity.hubs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND hubsId = '{{ hubsId }}' -- required
+WHERE hubs_id = '{{ hubs_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND groupBy = '{{ groupBy }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND group_by = '{{ group_by }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -454,9 +459,9 @@ updateTime
 FROM google.networkconnectivity.hubs
 WHERE projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -485,8 +490,8 @@ data__name,
 data__policyMode,
 data__presetTopology,
 projectsId,
-hubId,
-requestId
+hub_id,
+request_id
 )
 SELECT 
 '{{ description }}',
@@ -496,8 +501,8 @@ SELECT
 '{{ policyMode }}',
 '{{ presetTopology }}',
 '{{ projectsId }}',
-'{{ hubId }}',
-'{{ requestId }}'
+'{{ hub_id }}',
+'{{ request_id }}'
 RETURNING
 name,
 done,
@@ -541,10 +546,10 @@ response
       description: |
         Optional. The topology implemented in this hub. Currently, this field is only used when policy_mode = PRESET. The available preset topologies are MESH and STAR. If preset_topology is unspecified and policy_mode = PRESET, the preset_topology defaults to MESH. When policy_mode = CUSTOM, the preset_topology is set to PRESET_TOPOLOGY_UNSPECIFIED.
       valid_values: ['PRESET_TOPOLOGY_UNSPECIFIED', 'MESH', 'STAR', 'HYBRID_INSPECTION']
-    - name: hubId
-      value: "{{ hubId }}"
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: hub_id
+      value: "{{ hub_id }}"
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -573,10 +578,10 @@ data__name = '{{ name }}',
 data__policyMode = '{{ policyMode }}',
 data__presetTopology = '{{ presetTopology }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND hubsId = '{{ hubsId }}' --required
-AND requestId = '{{ requestId}}'
-AND updateMask = '{{ updateMask}}'
+hubs_id = '{{ hubs_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id}}'
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -602,9 +607,9 @@ Deletes a Network Connectivity Center hub.
 
 ```sql
 DELETE FROM google.networkconnectivity.hubs
-WHERE projectsId = '{{ projectsId }}' --required
-AND hubsId = '{{ hubsId }}' --required
-AND requestId = '{{ requestId }}'
+WHERE hubs_id = '{{ hubs_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>
@@ -612,6 +617,8 @@ AND requestId = '{{ requestId }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="accept_spoke"
@@ -628,8 +635,8 @@ Accepts a proposal to attach a Network Connectivity Center spoke to a hub.
 
 ```sql
 EXEC google.networkconnectivity.hubs.accept_spoke 
-@projectsId='{{ projectsId }}' --required, 
-@hubsId='{{ hubsId }}' --required 
+@hubsId='{{ hubsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "requestId": "{{ requestId }}", 
@@ -644,8 +651,8 @@ Accepts a proposal to update a Network Connectivity Center spoke in a hub.
 
 ```sql
 EXEC google.networkconnectivity.hubs.accept_spoke_update 
-@projectsId='{{ projectsId }}' --required, 
-@hubsId='{{ hubsId }}' --required 
+@hubsId='{{ hubsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "requestId": "{{ requestId }}", 
@@ -661,8 +668,8 @@ Rejects a Network Connectivity Center spoke from being attached to a hub. If the
 
 ```sql
 EXEC google.networkconnectivity.hubs.reject_spoke 
-@projectsId='{{ projectsId }}' --required, 
-@hubsId='{{ hubsId }}' --required 
+@hubsId='{{ hubsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "details": "{{ details }}", 
@@ -678,8 +685,8 @@ Rejects a proposal to update a Network Connectivity Center spoke in a hub.
 
 ```sql
 EXEC google.networkconnectivity.hubs.reject_spoke_update 
-@projectsId='{{ projectsId }}' --required, 
-@hubsId='{{ hubsId }}' --required 
+@hubsId='{{ hubsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "details": "{{ details }}", 

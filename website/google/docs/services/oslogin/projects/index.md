@@ -53,7 +53,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-usersId"><code>usersId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-users_id"><code>users_id</code></a>, <a href="#parameter-projects_id"><code>projects_id</code></a></td>
     <td></td>
     <td>Deletes a POSIX account.</td>
 </tr>
@@ -85,10 +85,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: projectsId)</td>
+</tr>
 <tr id="parameter-usersId">
     <td><CopyableCode code="usersId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-users_id">
+    <td><CopyableCode code="users_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: usersId)</td>
 </tr>
 </tbody>
 </table>
@@ -107,8 +117,8 @@ Deletes a POSIX account.
 
 ```sql
 DELETE FROM google.oslogin.projects
-WHERE usersId = '{{ usersId }}' --required
-AND projectsId = '{{ projectsId }}' --required
+WHERE users_id = '{{ users_id }}' --required
+AND projects_id = '{{ projects_id }}' --required
 ;
 ```
 </TabItem>
@@ -116,6 +126,8 @@ AND projectsId = '{{ projectsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="provision_posix_account"
