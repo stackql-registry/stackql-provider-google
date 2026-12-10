@@ -221,6 +221,8 @@ export const resourceNameOverridesByOperationId = {
         'compute.regionNetworkFirewallPolicies.getAssociation': 'firewall_policies_associations',
         'compute.regionNetworkFirewallPolicies.addAssociation': 'firewall_policies_associations',
         'compute.regionNetworkFirewallPolicies.removeAssociation': 'firewall_policies_associations',
+        'compute.regionNetworkFirewallPolicies.patchAssociation': 'firewall_policies_associations',
+        'compute.networkFirewallPolicies.aggregatedList': 'firewall_policies',
         'compute.networkFirewallPolicies.getIamPolicy': 'firewall_policies_iam_policies',
         'compute.networkFirewallPolicies.setIamPolicy': 'firewall_policies_iam_policies',
         'compute.networkFirewallPolicies.testIamPermissions': 'firewall_policies_iam_policies',

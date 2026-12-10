@@ -13,6 +13,7 @@ import {
     populatePaths,
     addMediaMethods,
     generateStackQLResources,
+    planProjectScope,
     applyProjectScopedServer,
 } from '../helper/functions.js';
 import {
@@ -162,10 +163,6 @@ async function processService(provider, serviceName, serviceData, serviceDir, de
         debug ? logger.debug('adding media methods..') : null;
         openApiDoc = addMediaMethods(openApiDoc, serviceData, serviceName, debug);
 
-        // add stackql resources
-        debug ? logger.debug('adding stackQL resources...') : null;
-        openApiDoc = generateStackQLResources(provider, openApiDoc, serviceName, debug);
-
         // remove problematic operations
         debug ? logger.debug('removing problem paths..') : null;
         const pathsToRemove = [
@@ -176,13 +173,22 @@ async function processService(provider, serviceName, serviceData, serviceDir, de
             delete openApiDoc['paths'][path];
         });
 
+        // decide the GOOGLE_PROJECT hoist (googleapis.com only - see
+        // config/projectscope.js) before tagging resources: method routing
+        // depends on which paths lose the project parameter, and tagging adds
+        // the paths that must keep it (plan.keepPinned)
+        const scopePlan = provider === 'googleapis.com' ? planProjectScope(openApiDoc, serviceName, debug) : null;
+
+        // add stackql resources
+        debug ? logger.debug('adding stackQL resources...') : null;
+        openApiDoc = generateStackQLResources(provider, openApiDoc, serviceName, debug, scopePlan);
+
         // hoist the dominant projects/{...} path prefix into the server URL as
-        // a GOOGLE_PROJECT-resolved variable (googleapis.com only - see
-        // config/projectscope.js). Runs last so path parameter counts, and so
-        // the sqlVerb routing precedence derived from them, are unaffected
-        if (provider === 'googleapis.com') {
+        // a GOOGLE_PROJECT-resolved variable. Runs last, rewriting the method
+        // operation $refs to follow the rebased path keys
+        if (scopePlan) {
             debug ? logger.debug('applying project scoped server..') : null;
-            openApiDoc = applyProjectScopedServer(openApiDoc, serviceName, debug);
+            openApiDoc = applyProjectScopedServer(openApiDoc, serviceName, debug, scopePlan);
         }
 
         // write out openapi doc as yaml - sortKeys makes output reproducible:
@@ -263,8 +269,14 @@ export async function generateSpecs(options, rootDir) {
         services = services.filter(service => !regex.test(service.name));
         }
 
-        // add `additionalServiceData` if any
-        services = services.concat(providerConfig[provider]['additionalServiceData']);
+        // add `additionalServiceData` if any. An entry fills a gap: once the
+        // root document lists a service of that name again, the root wins -
+        // unless the root's entry is excluded, which is how an entry replaces
+        // it (iam: the root's preferred version is excluded, v1 is supplied)
+        const excludedNames = providerConfig[provider]['excludedServices'] || [];
+        const listedNames = new Set(services.map(service => service.name).filter(name => !excludedNames.includes(name)));
+        services = services.concat(providerConfig[provider]['additionalServiceData']
+            .filter(service => !listedNames.has(service.name)));
 
         // if `includedServiceNames` or `includedServiceNamePattern` filter out all except these
         if('includedServiceNames' in providerConfig[provider] 
@@ -307,8 +319,18 @@ export async function generateSpecs(options, rootDir) {
             // the root discovery document)
             logger.info(`fetching service data from ${service.discoveryRestUrl}...`);
             let svcData;
+            // DISCOVERY_CACHE_DIR (development only): reuse service discovery
+            // docs saved by an earlier run, and save the ones fetched now, so
+            // generator changes can be compared on identical input without
+            // refetching ~190 documents. Delete the folder to pick up upstream
+            // changes again
+            const cacheDir = process.env.DISCOVERY_CACHE_DIR;
+            const cacheFile = cacheDir ? path.join(cacheDir, `${provider}-${service.name}-${service.version}.json`) : null;
+            if (cacheFile && fs.existsSync(cacheFile)) {
+                svcData = JSON.parse(fs.readFileSync(cacheFile, 'utf8'));
+            }
             const maxAttempts = 3;
-            for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+            for (let attempt = 1; !svcData && attempt <= maxAttempts; attempt++) {
                 try {
                     const svcResp = await fetch(service.discoveryRestUrl);
                     const responseText = await svcResp.text();
@@ -324,6 +346,10 @@ export async function generateSpecs(options, rootDir) {
 
                     // Parse the text as JSON
                     svcData = JSON.parse(responseText);
+                    if (cacheFile) {
+                        fs.mkdirSync(cacheDir, { recursive: true });
+                        fs.writeFileSync(cacheFile, responseText);
+                    }
                     break;
                 } catch (fetchErr) {
                     if (attempt === maxAttempts) {

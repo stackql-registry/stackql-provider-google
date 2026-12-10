@@ -198,13 +198,21 @@ export function getMethodName(service, operationId, debug) {
     ];
 
     const action = operationId.split('.')[operationId.split('.').length - 1];
-    const opTokens = operationId.split('.').slice(1);
 
     if (fullyQualifiedMethodNameServices.includes(service)) {
-        return camelToSnake(opTokens.join('_'));
+        return getQualifiedMethodName(operationId);
     } else {
         return camelToSnake(action);
     }
+}
+
+// the operationId without its service token, snake cased: unique per
+// operation within a service (e.g. logging.organizations.sinks.list ->
+// organizations_sinks_list). Used as the method name for every method in the
+// fullyQualifiedMethodNameServices, and for the non-canonical members of an
+// overloaded method name everywhere else (see generateStackQLResources)
+export function getQualifiedMethodName(operationId) {
+    return camelToSnake(operationId.split('.').slice(1).join('_'));
 }
 
 export function getResource(service, operationId, debug){
