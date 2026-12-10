@@ -840,8 +840,48 @@ export function generateStackQLResources(provider, openapiDoc, service, debug, s
     }
   }
 
+  // stackql 1.x (omnisdk) gives every create method of the google provider a
+  // default post-create lifecycle (state_derivation: self_read_returns_data,
+  // pkg/docparse/stackqldoc/defaults/google.yaml) that polls a GET detail
+  // method of the same resource. Where the resource has none, the engine
+  // rejects the method and with it the whole resource (SHOW METHODS fails
+  // too), so declare the lifecycle off there - the engine's own remedy.
+  // 0.10.x engines ignore the key
+  if (provider === 'googleapis.com') {
+    const withoutRead = [];
+    for (const resource in xStackQLResources) {
+      if (!createLacksSelfRead(xStackQLResources[resource])) continue;
+      xStackQLResources[resource].config = { lifecycle: { state_derivation: 'none' } };
+      withoutRead.push(resource);
+    }
+    if (withoutRead.length > 0) {
+      logger.info(`${service}: post-create lifecycle off (no GET detail method) for ${withoutRead.join(', ')}`);
+    }
+  }
+
   openapiDoc['components']['x-stackQL-resources'] = xStackQLResources;
   return openapiDoc;
+}
+
+// mirrors the read-method search in omnisdk's lifecycle derivation
+// (pkg/docparse/stackqldoc/lifecycle.go): a create method needs a GET method
+// named get, a select method that is not a list, or select/find/retrieve
+function createLacksSelfRead(resourceObj) {
+  const methods = resourceObj.methods || {};
+  const lastSegment = (ref) => ref.split('/').pop();
+  const inserts = (resourceObj.sqlVerbs.insert || []).map((ref) => lastSegment(ref.$ref));
+  const creates = inserts.length > 0 ? inserts : Object.keys(methods).filter((m) => m === 'insert' || m === 'create');
+  if (creates.length === 0) return false;
+  const candidates = [];
+  if (methods.get) candidates.push('get');
+  for (const ref of resourceObj.sqlVerbs.select || []) {
+    const name = lastSegment(ref.$ref);
+    if (!name.toLowerCase().includes('list') && !candidates.includes(name)) candidates.push(name);
+  }
+  for (const name of ['select', 'find', 'retrieve']) {
+    if (methods[name] && !candidates.includes(name)) candidates.push(name);
+  }
+  return !candidates.some((name) => methods[name] && lastSegment(methods[name].operation.$ref) === 'get');
 }
 
 export function populatePaths(pathsObj, obj, paramsRefList, debug) {
