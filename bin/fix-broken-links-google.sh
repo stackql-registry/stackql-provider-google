@@ -152,7 +152,6 @@ sed -i 's|\[setSyncAuthorization\](organizations/setSyncAuthorization)|\[setSync
 sed -i 's|\[setSyncAuthorization\](setSyncAuthorization)|\[setSyncAuthorization\](https://cloud.google.com/apigee/docs/reference/apis/apigee/rest/v1/organizations/setSyncAuthorization)|g' "website/google/docs/services/apigee/sync_authorization/index.md"
 sed -i 's|\[BillingType\](#BillingType)|\[BillingType\](https://cloud.google.com/apigee/docs/reference/apis/apigee/rest/v1/organizations#billingtype)|g' "website/google/docs/services/apigee/organizations/index.md"
 sed -i 's|\[RuntimeType\](#RuntimeType)|\[RuntimeType\](https://cloud.google.com/apigee/docs/reference/apis/apigee/rest/v1/organizations#runtimetype)|g' "website/google/docs/services/apigee/organizations/index.md"
-sed -i 's|\[`EntryType`\](#entrytype)|\[`EntryType`\](https://cloud.google.com/data-catalog/docs/reference/rest/v1/projects.locations.entryGroups.entries#entrytype)|g' "website/google/docs/services/datacatalog/entries/index.md"
 sed -i 's|\[`predictionClass`\](#Version.FIELDS.prediction_class)|`predictionClass`|g' "website/google/docs/services/ml/versions/index.md"
 sed -i 's|\[`runtimeVersion`\](#Version.FIELDS.runtime_version)|`runtimeVersion`|g' "website/google/docs/services/ml/versions/index.md"
 sed -i 's|\[`packageUris` field\](#Version.FIELDS.package_uris)|`packageUris` field|g' "website/google/docs/services/ml/versions/index.md"

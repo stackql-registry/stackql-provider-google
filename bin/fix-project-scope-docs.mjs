@@ -51,8 +51,12 @@ for (const file of fs.readdirSync(servicesDir).filter((f) => f.endsWith('.yaml')
     for (const [methodName, method] of methods) {
       const ref = (method.operation || {}).$ref || '';
       const rest = ref.slice('#/paths/'.length);
-      const pathItem = paths[rest.slice(0, rest.lastIndexOf('/')).replace(/~1/g, '/')];
+      const pathKey = rest.slice(0, rest.lastIndexOf('/')).replace(/~1/g, '/');
+      const pathItem = paths[pathKey];
       if (!pathItem) continue;
+      // a path kept pinned to resolve a routing tie (resolveRoutingTies) still
+      // carries the project as its own path parameter - docgen is right there
+      if (pathKey.includes(`{${param}}`)) continue;
       const verbs = HTTP_VERBS.filter((v) => pathItem[v]);
       if (pathItem.servers || (verbs.length > 0 && verbs.every((v) => pathItem[v].servers))) {
         pinned.add(methodName);
