@@ -52,7 +52,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="name" /></td>
     <td><code>string</code></td>
-    <td>Identifier. The resource name of the Subscriber. Format: projects/&#123;project&#125;/subscribers/&#123;subscriber&#125; The &#123;project&#125; ID is a Google Cloud Project ID or Project Number. The &#123;subscriber&#125; ID is user-settable (4-36 characters, matching /[a-z]([a-z0-9-]&#123;2,34&#125;[a-z0-9])/) if provided during creation, or system-generated otherwise (e.g., a UUID). Example (User-settable subscriber ID): projects/my-project/subscribers/my-sub-123 Example (System-generated subscriber ID): projects/my-project/subscribers/a1b2c3d4-e5f6-7890-1234-567890abcdef</td>
+    <td>Identifier. The resource name of the Subscriber. Format: projects/&#123;project&#125;/subscribers/&#123;subscriber&#125; The &#123;project&#125; ID is a Google Cloud Project ID or Project Number. The &#123;subscriber&#125; ID is user-settable (4-36 characters, matching /&#91;a-z&#93;([a-z0-9-]&#123;2,34&#125;[a-z0-9])/) if provided during creation, or system-generated otherwise (e.g., a UUID). Example (User-settable subscriber ID): projects/my-project/subscribers/my-sub-123 Example (System-generated subscriber ID): projects/my-project/subscribers/a1b2c3d4-e5f6-7890-1234-567890abcdef</td>
 </tr>
 <tr>
     <td><CopyableCode code="createTime" /></td>

@@ -52,7 +52,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="name" /></td>
     <td><code>string</code></td>
-    <td>Identifier. The resource name of the Subscription. Format: `projects/&#123;project&#125;/subscribers/&#123;subscriber&#125;/subscriptions/&#123;subscription&#125;` Example: `projects/my-project/subscribers/my-subscriber-123/subscriptions/my-subscription-456` The &#123;project&#125; ID is mandatory (6-30 characters, matching /a-z&#123;6,30&#125;/) The &#123;subscriber&#125; ID is user-settable (4-36 characters, matching /[a-z]([a-z0-9-]&#123;2,34&#125;[a-z0-9])/) if provided during creation, or system-generated otherwise. The &#123;subscription&#125; ID is user-settable (4-36 chars, matching /[a-z]([a-z0-9-]&#123;2,34&#125;[a-z0-9])/) or system-generated otherwise.</td>
+    <td>Identifier. The resource name of the Subscription. Format: `projects/&#123;project&#125;/subscribers/&#123;subscriber&#125;/subscriptions/&#123;subscription&#125;` Example: `projects/my-project/subscribers/my-subscriber-123/subscriptions/my-subscription-456` The &#123;project&#125; ID is mandatory (6-30 characters, matching /a-z&#123;6,30&#125;/) The &#123;subscriber&#125; ID is user-settable (4-36 characters, matching /&#91;a-z&#93;([a-z0-9-]&#123;2,34&#125;[a-z0-9])/) if provided during creation, or system-generated otherwise. The &#123;subscription&#125; ID is user-settable (4-36 chars, matching /&#91;a-z&#93;([a-z0-9-]&#123;2,34&#125;[a-z0-9])/) or system-generated otherwise.</td>
 </tr>
 <tr>
     <td><CopyableCode code="dataTypes" /></td>
