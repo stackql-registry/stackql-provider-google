@@ -147,56 +147,56 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-repositoriesId"><code>repositoriesId</code></a>, <a href="#parameter-pullRequestsId"><code>pullRequestsId</code></a>, <a href="#parameter-pullRequestCommentsId"><code>pullRequestCommentsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-repositories_id"><code>repositories_id</code></a>, <a href="#parameter-pull_requests_id"><code>pull_requests_id</code></a>, <a href="#parameter-pull_request_comments_id"><code>pull_request_comments_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a pull request comment.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-repositoriesId"><code>repositoriesId</code></a>, <a href="#parameter-pullRequestsId"><code>pullRequestsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-repositories_id"><code>repositories_id</code></a>, <a href="#parameter-pull_requests_id"><code>pull_requests_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists pull request comments.</td>
-</tr>
-<tr>
-    <td><a href="#batch_create"><CopyableCode code="batch_create" /></a></td>
-    <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-repositoriesId"><code>repositoriesId</code></a>, <a href="#parameter-pullRequestsId"><code>pullRequestsId</code></a></td>
-    <td></td>
-    <td>Batch creates pull request comments. This function is used to create multiple PullRequestComments for code review. There needs to be exactly one PullRequestComment of type Review, and at most 100 PullRequestComments of type Code per request. The Position of the code comments must be unique within the request.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-repositoriesId"><code>repositoriesId</code></a>, <a href="#parameter-pullRequestsId"><code>pullRequestsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-repositories_id"><code>repositories_id</code></a>, <a href="#parameter-pull_requests_id"><code>pull_requests_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates a pull request comment. This function is used to create a single PullRequestComment of type Comment, or a single PullRequestComment of type Code that's replying to another PullRequestComment of type Code. Use BatchCreatePullRequestComments to create multiple PullRequestComments for code reviews.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-repositoriesId"><code>repositoriesId</code></a>, <a href="#parameter-pullRequestsId"><code>pullRequestsId</code></a>, <a href="#parameter-pullRequestCommentsId"><code>pullRequestCommentsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-repositories_id"><code>repositories_id</code></a>, <a href="#parameter-pull_requests_id"><code>pull_requests_id</code></a>, <a href="#parameter-pull_request_comments_id"><code>pull_request_comments_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a pull request comment.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-repositoriesId"><code>repositoriesId</code></a>, <a href="#parameter-pullRequestsId"><code>pullRequestsId</code></a>, <a href="#parameter-pullRequestCommentsId"><code>pullRequestCommentsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-repositories_id"><code>repositories_id</code></a>, <a href="#parameter-pull_requests_id"><code>pull_requests_id</code></a>, <a href="#parameter-pull_request_comments_id"><code>pull_request_comments_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a pull request comment.</td>
 </tr>
 <tr>
+    <td><a href="#batch_create"><CopyableCode code="batch_create" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-repositoriesId"><code>repositoriesId</code></a>, <a href="#parameter-pullRequestsId"><code>pullRequestsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td></td>
+    <td>Batch creates pull request comments. This function is used to create multiple PullRequestComments for code review. There needs to be exactly one PullRequestComment of type Review, and at most 100 PullRequestComments of type Code per request. The Position of the code comments must be unique within the request.</td>
+</tr>
+<tr>
     <td><a href="#resolve"><CopyableCode code="resolve" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-repositoriesId"><code>repositoriesId</code></a>, <a href="#parameter-pullRequestsId"><code>pullRequestsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-repositoriesId"><code>repositoriesId</code></a>, <a href="#parameter-pullRequestsId"><code>pullRequestsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Resolves pull request comments. A list of PullRequestComment names must be provided. The PullRequestComment names must be in the same conversation thread. If auto_fill is set, all comments in the conversation thread will be resolved.</td>
 </tr>
 <tr>
     <td><a href="#unresolve"><CopyableCode code="unresolve" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-repositoriesId"><code>repositoriesId</code></a>, <a href="#parameter-pullRequestsId"><code>pullRequestsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-repositoriesId"><code>repositoriesId</code></a>, <a href="#parameter-pullRequestsId"><code>pullRequestsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Unresolves pull request comments. A list of PullRequestComment names must be provided. The PullRequestComment names must be in the same conversation thread. If auto_fill is set, all comments in the conversation thread will be unresolved.</td>
 </tr>
@@ -221,40 +221,55 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
-</tr>
-<tr id="parameter-pullRequestCommentsId">
-    <td><CopyableCode code="pullRequestCommentsId" /></td>
-    <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-pullRequestsId">
     <td><CopyableCode code="pullRequestsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-pull_request_comments_id">
+    <td><CopyableCode code="pull_request_comments_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: pullRequestCommentsId)</td>
+</tr>
+<tr id="parameter-pull_requests_id">
+    <td><CopyableCode code="pull_requests_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: pullRequestsId)</td>
+</tr>
 <tr id="parameter-repositoriesId">
     <td><CopyableCode code="repositoriesId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
-    <td><code>integer (int32)</code></td>
-    <td></td>
-</tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-repositories_id">
+    <td><CopyableCode code="repositories_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: repositoriesId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
+    <td><code>integer (int32)</code></td>
+    <td> (wire: pageSize)</td>
+</tr>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
+    <td><code>string</code></td>
+    <td> (wire: pageToken)</td>
+</tr>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -281,11 +296,11 @@ createTime,
 review,
 updateTime
 FROM google.securesourcemanager.pull_request_comments
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND repositoriesId = '{{ repositoriesId }}' -- required
-AND pullRequestsId = '{{ pullRequestsId }}' -- required
-AND pullRequestCommentsId = '{{ pullRequestCommentsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND repositories_id = '{{ repositories_id }}' -- required
+AND pull_requests_id = '{{ pull_requests_id }}' -- required
+AND pull_request_comments_id = '{{ pull_request_comments_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -302,12 +317,12 @@ createTime,
 review,
 updateTime
 FROM google.securesourcemanager.pull_request_comments
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND repositoriesId = '{{ repositoriesId }}' -- required
-AND pullRequestsId = '{{ pullRequestsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND repositories_id = '{{ repositories_id }}' -- required
+AND pull_requests_id = '{{ pull_requests_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -317,40 +332,12 @@ AND pageToken = '{{ pageToken }}'
 ## `INSERT` examples
 
 <Tabs
-    defaultValue="batch_create"
+    defaultValue="create"
     values={[
-        { label: 'batch_create', value: 'batch_create' },
         { label: 'create', value: 'create' },
         { label: 'Manifest', value: 'manifest' }
     ]}
 >
-<TabItem value="batch_create">
-
-Batch creates pull request comments. This function is used to create multiple PullRequestComments for code review. There needs to be exactly one PullRequestComment of type Review, and at most 100 PullRequestComments of type Code per request. The Position of the code comments must be unique within the request.
-
-```sql
-INSERT INTO google.securesourcemanager.pull_request_comments (
-data__requests,
-projectsId,
-locationsId,
-repositoriesId,
-pullRequestsId
-)
-SELECT 
-'{{ requests }}',
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ repositoriesId }}',
-'{{ pullRequestsId }}'
-RETURNING
-name,
-done,
-error,
-metadata,
-response
-;
-```
-</TabItem>
 <TabItem value="create">
 
 Creates a pull request comment. This function is used to create a single PullRequestComment of type Comment, or a single PullRequestComment of type Code that's replying to another PullRequestComment of type Code. Use BatchCreatePullRequestComments to create multiple PullRequestComments for code reviews.
@@ -361,20 +348,20 @@ data__code,
 data__comment,
 data__name,
 data__review,
-projectsId,
-locationsId,
-repositoriesId,
-pullRequestsId
+locations_id,
+repositories_id,
+pull_requests_id,
+projectsId
 )
 SELECT 
 '{{ code }}',
 '{{ comment }}',
 '{{ name }}',
 '{{ review }}',
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ repositoriesId }}',
-'{{ pullRequestsId }}'
+'{{ locations_id }}',
+'{{ repositories_id }}',
+'{{ pull_requests_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 done,
@@ -389,42 +376,18 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: pull_request_comments
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the pull_request_comments resource.
+    - name: repositories_id
+      value: "{{ repositories_id }}"
+      description: Required parameter for the pull_request_comments resource.
+    - name: pull_requests_id
+      value: "{{ pull_requests_id }}"
+      description: Required parameter for the pull_request_comments resource.
     - name: projectsId
       value: "{{ projectsId }}"
       description: Required parameter for the pull_request_comments resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the pull_request_comments resource.
-    - name: repositoriesId
-      value: "{{ repositoriesId }}"
-      description: Required parameter for the pull_request_comments resource.
-    - name: pullRequestsId
-      value: "{{ pullRequestsId }}"
-      description: Required parameter for the pull_request_comments resource.
-    - name: requests
-      description: |
-        Required. The request message specifying the resources to create. There should be exactly one CreatePullRequestCommentRequest with CommentDetail being REVIEW in the list, and no more than 100 CreatePullRequestCommentRequests with CommentDetail being CODE in the list
-      value:
-        - parent: "{{ parent }}"
-          pullRequestComment:
-            code:
-              body: "{{ body }}"
-              effectiveCommitSha: "{{ effectiveCommitSha }}"
-              effectiveRootComment: "{{ effectiveRootComment }}"
-              position:
-                line: "{{ line }}"
-                path: "{{ path }}"
-              reply: "{{ reply }}"
-              resolved: {{ resolved }}
-            comment:
-              body: "{{ body }}"
-            createTime: "{{ createTime }}"
-            name: "{{ name }}"
-            review:
-              actionType: "{{ actionType }}"
-              body: "{{ body }}"
-              effectiveCommitSha: "{{ effectiveCommitSha }}"
-            updateTime: "{{ updateTime }}"
     - name: code
       description: |
         Optional. The comment on a code line.
@@ -479,12 +442,12 @@ data__comment = '{{ comment }}',
 data__name = '{{ name }}',
 data__review = '{{ review }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND repositoriesId = '{{ repositoriesId }}' --required
-AND pullRequestsId = '{{ pullRequestsId }}' --required
-AND pullRequestCommentsId = '{{ pullRequestCommentsId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND repositories_id = '{{ repositories_id }}' --required
+AND pull_requests_id = '{{ pull_requests_id }}' --required
+AND pull_request_comments_id = '{{ pull_request_comments_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -510,11 +473,11 @@ Deletes a pull request comment.
 
 ```sql
 DELETE FROM google.securesourcemanager.pull_request_comments
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND repositoriesId = '{{ repositoriesId }}' --required
-AND pullRequestsId = '{{ pullRequestsId }}' --required
-AND pullRequestCommentsId = '{{ pullRequestCommentsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND repositories_id = '{{ repositories_id }}' --required
+AND pull_requests_id = '{{ pull_requests_id }}' --required
+AND pull_request_comments_id = '{{ pull_request_comments_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -523,23 +486,43 @@ AND pullRequestCommentsId = '{{ pullRequestCommentsId }}' --required
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
-    defaultValue="resolve"
+    defaultValue="batch_create"
     values={[
+        { label: 'batch_create', value: 'batch_create' },
         { label: 'resolve', value: 'resolve' },
         { label: 'unresolve', value: 'unresolve' }
     ]}
 >
+<TabItem value="batch_create">
+
+Batch creates pull request comments. This function is used to create multiple PullRequestComments for code review. There needs to be exactly one PullRequestComment of type Review, and at most 100 PullRequestComments of type Code per request. The Position of the code comments must be unique within the request.
+
+```sql
+EXEC google.securesourcemanager.pull_request_comments.batch_create 
+@locationsId='{{ locationsId }}' --required, 
+@repositoriesId='{{ repositoriesId }}' --required, 
+@pullRequestsId='{{ pullRequestsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
+@@json=
+'{
+"requests": "{{ requests }}"
+}'
+;
+```
+</TabItem>
 <TabItem value="resolve">
 
 Resolves pull request comments. A list of PullRequestComment names must be provided. The PullRequestComment names must be in the same conversation thread. If auto_fill is set, all comments in the conversation thread will be resolved.
 
 ```sql
 EXEC google.securesourcemanager.pull_request_comments.resolve 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @repositoriesId='{{ repositoriesId }}' --required, 
-@pullRequestsId='{{ pullRequestsId }}' --required 
+@pullRequestsId='{{ pullRequestsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "autoFill": {{ autoFill }}, 
@@ -554,10 +537,10 @@ Unresolves pull request comments. A list of PullRequestComment names must be pro
 
 ```sql
 EXEC google.securesourcemanager.pull_request_comments.unresolve 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @repositoriesId='{{ repositoriesId }}' --required, 
-@pullRequestsId='{{ pullRequestsId }}' --required 
+@pullRequestsId='{{ pullRequestsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "autoFill": {{ autoFill }}, 

@@ -317,71 +317,71 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_locations_address_groups_get"><CopyableCode code="organizations_locations_address_groups_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-addressGroupsId"><code>addressGroupsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-address_groups_id"><code>address_groups_id</code></a></td>
     <td></td>
     <td>Gets details of a single address group.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_address_groups_get"><CopyableCode code="projects_locations_address_groups_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-addressGroupsId"><code>addressGroupsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-address_groups_id"><code>address_groups_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets details of a single address group.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_address_groups_list"><CopyableCode code="organizations_locations_address_groups_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a></td>
     <td>Lists address groups in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_address_groups_list"><CopyableCode code="projects_locations_address_groups_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a></td>
     <td>Lists address groups in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_address_groups_create"><CopyableCode code="organizations_locations_address_groups_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-addressGroupId"><code>addressGroupId</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
+    <td><a href="#parameter-address_group_id"><code>address_group_id</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Creates a new address group in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_address_groups_create"><CopyableCode code="projects_locations_address_groups_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-addressGroupId"><code>addressGroupId</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-address_group_id"><code>address_group_id</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Creates a new address group in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_address_groups_patch"><CopyableCode code="organizations_locations_address_groups_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-addressGroupsId"><code>addressGroupsId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-address_groups_id"><code>address_groups_id</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates parameters of an address group.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_address_groups_patch"><CopyableCode code="projects_locations_address_groups_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-addressGroupsId"><code>addressGroupsId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-address_groups_id"><code>address_groups_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the parameters of a single address group.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_address_groups_delete"><CopyableCode code="organizations_locations_address_groups_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-addressGroupsId"><code>addressGroupsId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-address_groups_id"><code>address_groups_id</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes an address group.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_address_groups_delete"><CopyableCode code="projects_locations_address_groups_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-addressGroupsId"><code>addressGroupsId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-address_groups_id"><code>address_groups_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes a single address group.</td>
 </tr>
 <tr>
@@ -394,7 +394,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_address_groups_clone_items"><CopyableCode code="projects_locations_address_groups_clone_items" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-addressGroupsId"><code>addressGroupsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-addressGroupsId"><code>addressGroupsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Clones items from one address group to another.</td>
 </tr>
@@ -419,50 +419,65 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-address_groups_id">
+    <td><CopyableCode code="address_groups_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: addressGroupsId)</td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-organizationsId">
     <td><CopyableCode code="organizationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: organizationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-addressGroupId">
-    <td><CopyableCode code="addressGroupId" /></td>
+<tr id="parameter-address_group_id">
+    <td><CopyableCode code="address_group_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: addressGroupId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-returnPartialSuccess">
-    <td><CopyableCode code="returnPartialSuccess" /></td>
+<tr id="parameter-return_partial_success">
+    <td><CopyableCode code="return_partial_success" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: returnPartialSuccess)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -495,9 +510,9 @@ selfLink,
 type,
 updateTime
 FROM google.networksecurity.address_groups
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND addressGroupsId = '{{ addressGroupsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND address_groups_id = '{{ address_groups_id }}' -- required
 ;
 ```
 </TabItem>
@@ -518,9 +533,9 @@ selfLink,
 type,
 updateTime
 FROM google.networksecurity.address_groups
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND addressGroupsId = '{{ addressGroupsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND address_groups_id = '{{ address_groups_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -541,11 +556,11 @@ selfLink,
 type,
 updateTime
 FROM google.networksecurity.address_groups
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND return_partial_success = '{{ return_partial_success }}'
 ;
 ```
 </TabItem>
@@ -566,11 +581,11 @@ selfLink,
 type,
 updateTime
 FROM google.networksecurity.address_groups
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND return_partial_success = '{{ return_partial_success }}'
 ;
 ```
 </TabItem>
@@ -600,10 +615,10 @@ data__labels,
 data__name,
 data__purpose,
 data__type,
-organizationsId,
-locationsId,
-addressGroupId,
-requestId
+organizations_id,
+locations_id,
+address_group_id,
+request_id
 )
 SELECT 
 {{ capacity }},
@@ -613,10 +628,10 @@ SELECT
 '{{ name }}',
 '{{ purpose }}',
 '{{ type }}',
-'{{ organizationsId }}',
-'{{ locationsId }}',
-'{{ addressGroupId }}',
-'{{ requestId }}'
+'{{ organizations_id }}',
+'{{ locations_id }}',
+'{{ address_group_id }}',
+'{{ request_id }}'
 RETURNING
 name,
 done,
@@ -639,10 +654,10 @@ data__labels,
 data__name,
 data__purpose,
 data__type,
+locations_id,
 projectsId,
-locationsId,
-addressGroupId,
-requestId
+address_group_id,
+request_id
 )
 SELECT 
 {{ capacity }},
@@ -652,10 +667,10 @@ SELECT
 '{{ name }}',
 '{{ purpose }}',
 '{{ type }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ addressGroupId }}',
-'{{ requestId }}'
+'{{ address_group_id }}',
+'{{ request_id }}'
 RETURNING
 name,
 done,
@@ -670,11 +685,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: address_groups
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the address_groups resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
+    - name: locations_id
+      value: "{{ locations_id }}"
       description: Required parameter for the address_groups resource.
     - name: projectsId
       value: "{{ projectsId }}"
@@ -710,10 +725,10 @@ response
       description: |
         Required. The type of the Address Group. Possible values are "IPv4" or "IPV6".
       valid_values: ['TYPE_UNSPECIFIED', 'IPV4', 'IPV6']
-    - name: addressGroupId
-      value: "{{ addressGroupId }}"
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: address_group_id
+      value: "{{ address_group_id }}"
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -744,11 +759,11 @@ data__name = '{{ name }}',
 data__purpose = '{{ purpose }}',
 data__type = '{{ type }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND addressGroupsId = '{{ addressGroupsId }}' --required
-AND requestId = '{{ requestId}}'
-AND updateMask = '{{ updateMask}}'
+organizations_id = '{{ organizations_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND address_groups_id = '{{ address_groups_id }}' --required
+AND request_id = '{{ request_id}}'
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -772,11 +787,11 @@ data__name = '{{ name }}',
 data__purpose = '{{ purpose }}',
 data__type = '{{ type }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND addressGroupsId = '{{ addressGroupsId }}' --required
-AND requestId = '{{ requestId}}'
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND address_groups_id = '{{ address_groups_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id}}'
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -803,10 +818,10 @@ Deletes an address group.
 
 ```sql
 DELETE FROM google.networksecurity.address_groups
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND addressGroupsId = '{{ addressGroupsId }}' --required
-AND requestId = '{{ requestId }}'
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND address_groups_id = '{{ address_groups_id }}' --required
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>
@@ -816,10 +831,10 @@ Deletes a single address group.
 
 ```sql
 DELETE FROM google.networksecurity.address_groups
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND addressGroupsId = '{{ addressGroupsId }}' --required
-AND requestId = '{{ requestId }}'
+WHERE locations_id = '{{ locations_id }}' --required
+AND address_groups_id = '{{ address_groups_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>
@@ -827,6 +842,8 @@ AND requestId = '{{ requestId }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="organizations_locations_address_groups_clone_items"
@@ -858,9 +875,9 @@ Clones items from one address group to another.
 
 ```sql
 EXEC google.networksecurity.address_groups.projects_locations_address_groups_clone_items 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@addressGroupsId='{{ addressGroupsId }}' --required 
+@addressGroupsId='{{ addressGroupsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "requestId": "{{ requestId }}", 

@@ -167,35 +167,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_glossaries_categories_get"><CopyableCode code="projects_locations_glossaries_categories_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-glossariesId"><code>glossariesId</code></a>, <a href="#parameter-categoriesId"><code>categoriesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-glossaries_id"><code>glossaries_id</code></a>, <a href="#parameter-categories_id"><code>categories_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a GlossaryCategory resource.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_glossaries_categories_list"><CopyableCode code="projects_locations_glossaries_categories_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-glossariesId"><code>glossariesId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-glossaries_id"><code>glossaries_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists GlossaryCategory resources in a Glossary.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_glossaries_categories_create"><CopyableCode code="projects_locations_glossaries_categories_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-glossariesId"><code>glossariesId</code></a></td>
-    <td><a href="#parameter-categoryId"><code>categoryId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-glossaries_id"><code>glossaries_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-category_id"><code>category_id</code></a></td>
     <td>Creates a new GlossaryCategory resource.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_glossaries_categories_patch"><CopyableCode code="projects_locations_glossaries_categories_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-glossariesId"><code>glossariesId</code></a>, <a href="#parameter-categoriesId"><code>categoriesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-glossaries_id"><code>glossaries_id</code></a>, <a href="#parameter-categories_id"><code>categories_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a GlossaryCategory resource.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_glossaries_categories_delete"><CopyableCode code="projects_locations_glossaries_categories_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-glossariesId"><code>glossariesId</code></a>, <a href="#parameter-categoriesId"><code>categoriesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-glossaries_id"><code>glossaries_id</code></a>, <a href="#parameter-categories_id"><code>categories_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a GlossaryCategory resource. All the GlossaryCategories and GlossaryTerms nested directly under the specified GlossaryCategory will be moved one level up to the parent in the hierarchy.</td>
 </tr>
@@ -215,55 +215,55 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-categoriesId">
-    <td><CopyableCode code="categoriesId" /></td>
+<tr id="parameter-categories_id">
+    <td><CopyableCode code="categories_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: categoriesId)</td>
 </tr>
-<tr id="parameter-glossariesId">
-    <td><CopyableCode code="glossariesId" /></td>
+<tr id="parameter-glossaries_id">
+    <td><CopyableCode code="glossaries_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: glossariesId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-categoryId">
-    <td><CopyableCode code="categoryId" /></td>
+<tr id="parameter-category_id">
+    <td><CopyableCode code="category_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: categoryId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -292,10 +292,10 @@ parent,
 uid,
 updateTime
 FROM google.dataplex.categories
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND glossariesId = '{{ glossariesId }}' -- required
-AND categoriesId = '{{ categoriesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND glossaries_id = '{{ glossaries_id }}' -- required
+AND categories_id = '{{ categories_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -314,13 +314,13 @@ parent,
 uid,
 updateTime
 FROM google.dataplex.categories
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND glossariesId = '{{ glossariesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND glossaries_id = '{{ glossaries_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -346,20 +346,20 @@ data__description,
 data__displayName,
 data__labels,
 data__parent,
+locations_id,
+glossaries_id,
 projectsId,
-locationsId,
-glossariesId,
-categoryId
+category_id
 )
 SELECT 
 '{{ description }}',
 '{{ displayName }}',
 '{{ labels }}',
 '{{ parent }}',
+'{{ locations_id }}',
+'{{ glossaries_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ glossariesId }}',
-'{{ categoryId }}'
+'{{ category_id }}'
 RETURNING
 name,
 createTime,
@@ -377,14 +377,14 @@ updateTime
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: categories
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the categories resource.
+    - name: glossaries_id
+      value: "{{ glossaries_id }}"
+      description: Required parameter for the categories resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the categories resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the categories resource.
-    - name: glossariesId
-      value: "{{ glossariesId }}"
       description: Required parameter for the categories resource.
     - name: description
       value: "{{ description }}"
@@ -402,8 +402,8 @@ updateTime
       value: "{{ parent }}"
       description: |
         Required. The immediate parent of the GlossaryCategory in the resource-hierarchy. It can either be a Glossary or a GlossaryCategory. Format: projects/{project_id_or_number}/locations/{location_id}/glossaries/{glossary_id} OR projects/{project_id_or_number}/locations/{location_id}/glossaries/{glossary_id}/categories/{category_id}
-    - name: categoryId
-      value: "{{ categoryId }}"
+    - name: category_id
+      value: "{{ category_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -430,11 +430,11 @@ data__displayName = '{{ displayName }}',
 data__labels = '{{ labels }}',
 data__parent = '{{ parent }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND glossariesId = '{{ glossariesId }}' --required
-AND categoriesId = '{{ categoriesId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND glossaries_id = '{{ glossaries_id }}' --required
+AND categories_id = '{{ categories_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 createTime,
@@ -463,10 +463,10 @@ Deletes a GlossaryCategory resource. All the GlossaryCategories and GlossaryTerm
 
 ```sql
 DELETE FROM google.dataplex.categories
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND glossariesId = '{{ glossariesId }}' --required
-AND categoriesId = '{{ categoriesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND glossaries_id = '{{ glossaries_id }}' --required
+AND categories_id = '{{ categories_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

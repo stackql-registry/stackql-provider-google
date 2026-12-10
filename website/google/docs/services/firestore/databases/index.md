@@ -217,7 +217,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a></td>
+    <td><a href="#parameter-databases_id"><code>databases_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets information about a database.</td>
 </tr>
@@ -225,36 +225,36 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td><a href="#parameter-showDeleted"><code>showDeleted</code></a></td>
+    <td><a href="#parameter-show_deleted"><code>show_deleted</code></a></td>
     <td>List all the databases in the project.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td><a href="#parameter-databaseId"><code>databaseId</code></a></td>
+    <td><a href="#parameter-database_id"><code>database_id</code></a></td>
     <td>Create a database.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-databases_id"><code>databases_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a database.</td>
-</tr>
-<tr>
-    <td><a href="#bulk_delete_documents"><CopyableCode code="bulk_delete_documents" /></a></td>
-    <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a></td>
-    <td></td>
-    <td>Bulk deletes a subset of documents from Google Cloud Firestore. Documents created or updated after the underlying system starts to process the request will not be deleted. The bulk delete occurs in the background and its progress can be monitored and managed via the Operation resource that is created. For more details on bulk delete behavior, refer to: https://cloud.google.com/firestore/docs/manage-data/bulk-delete</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a></td>
+    <td><a href="#parameter-databases_id"><code>databases_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-etag"><code>etag</code></a></td>
     <td>Deletes a database.</td>
+</tr>
+<tr>
+    <td><a href="#bulk_delete_documents"><CopyableCode code="bulk_delete_documents" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-databasesId"><code>databasesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td></td>
+    <td>Bulk deletes a subset of documents from Google Cloud Firestore. Documents created or updated after the underlying system starts to process the request will not be deleted. The bulk delete occurs in the background and its progress can be monitored and managed via the Operation resource that is created. For more details on bulk delete behavior, refer to: https://cloud.google.com/firestore/docs/manage-data/bulk-delete</td>
 </tr>
 <tr>
     <td><a href="#clone"><CopyableCode code="clone" /></a></td>
@@ -266,14 +266,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#export_documents"><CopyableCode code="export_documents" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a></td>
+    <td><a href="#parameter-databasesId"><code>databasesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Exports a copy of all or a subset of documents from Google Cloud Firestore to another storage system, such as Google Cloud Storage. Recent updates to documents may not be reflected in the export. The export occurs in the background and its progress can be monitored and managed via the Operation resource that is created. The output of an export may only be used once the associated operation is done. If an export operation is cancelled before completion it may leave partial data behind in Google Cloud Storage. For more details on export behavior and output format, refer to: https://cloud.google.com/firestore/docs/manage-data/export-import</td>
 </tr>
 <tr>
     <td><a href="#import_documents"><CopyableCode code="import_documents" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a></td>
+    <td><a href="#parameter-databasesId"><code>databasesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Imports documents into Google Cloud Firestore. Existing documents with the same name are overwritten. The import occurs in the background and its progress can be monitored and managed via the Operation resource that is created. If an ImportDocuments operation is cancelled, it is possible that a subset of the data has already been imported to Cloud Firestore.</td>
 </tr>
@@ -305,30 +305,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-databases_id">
+    <td><CopyableCode code="databases_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: databasesId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-databaseId">
-    <td><CopyableCode code="databaseId" /></td>
+<tr id="parameter-database_id">
+    <td><CopyableCode code="database_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: databaseId)</td>
 </tr>
 <tr id="parameter-etag">
     <td><CopyableCode code="etag" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-showDeleted">
-    <td><CopyableCode code="showDeleted" /></td>
+<tr id="parameter-show_deleted">
+    <td><CopyableCode code="show_deleted" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: showDeleted)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -373,8 +378,8 @@ uid,
 updateTime,
 versionRetentionPeriod
 FROM google.firestore.databases
-WHERE projectsId = '{{ projectsId }}' -- required
-AND databasesId = '{{ databasesId }}' -- required
+WHERE databases_id = '{{ databases_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -388,7 +393,7 @@ databases,
 unreachable
 FROM google.firestore.databases
 WHERE projectsId = '{{ projectsId }}' -- required
-AND showDeleted = '{{ showDeleted }}'
+AND show_deleted = '{{ show_deleted }}'
 ;
 ```
 </TabItem>
@@ -425,7 +430,7 @@ data__realtimeUpdatesMode,
 data__tags,
 data__type,
 projectsId,
-databaseId
+database_id
 )
 SELECT 
 '{{ appEngineIntegrationMode }}',
@@ -443,7 +448,7 @@ SELECT
 '{{ tags }}',
 '{{ type }}',
 '{{ projectsId }}',
-'{{ databaseId }}'
+'{{ database_id }}'
 RETURNING
 name,
 done,
@@ -529,8 +534,8 @@ response
       description: |
         Required. The type of the database. See https://cloud.google.com/datastore/docs/firestore-or-datastore for information about how to choose.
       valid_values: ['DATABASE_TYPE_UNSPECIFIED', 'FIRESTORE_NATIVE', 'DATASTORE_MODE']
-    - name: databaseId
-      value: "{{ databaseId }}"
+    - name: database_id
+      value: "{{ database_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -567,9 +572,9 @@ data__realtimeUpdatesMode = '{{ realtimeUpdatesMode }}',
 data__tags = '{{ tags }}',
 data__type = '{{ type }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND databasesId = '{{ databasesId }}' --required
-AND updateMask = '{{ updateMask}}'
+databases_id = '{{ databases_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -584,31 +589,19 @@ response;
 ## `DELETE` examples
 
 <Tabs
-    defaultValue="bulk_delete_documents"
+    defaultValue="delete"
     values={[
-        { label: 'bulk_delete_documents', value: 'bulk_delete_documents' },
         { label: 'delete', value: 'delete' }
     ]}
 >
-<TabItem value="bulk_delete_documents">
-
-Bulk deletes a subset of documents from Google Cloud Firestore. Documents created or updated after the underlying system starts to process the request will not be deleted. The bulk delete occurs in the background and its progress can be monitored and managed via the Operation resource that is created. For more details on bulk delete behavior, refer to: https://cloud.google.com/firestore/docs/manage-data/bulk-delete
-
-```sql
-DELETE FROM google.firestore.databases
-WHERE projectsId = '{{ projectsId }}' --required
-AND databasesId = '{{ databasesId }}' --required
-;
-```
-</TabItem>
 <TabItem value="delete">
 
 Deletes a database.
 
 ```sql
 DELETE FROM google.firestore.databases
-WHERE projectsId = '{{ projectsId }}' --required
-AND databasesId = '{{ databasesId }}' --required
+WHERE databases_id = '{{ databases_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 AND etag = '{{ etag }}'
 ;
 ```
@@ -618,15 +611,34 @@ AND etag = '{{ etag }}'
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
-    defaultValue="clone"
+    defaultValue="bulk_delete_documents"
     values={[
+        { label: 'bulk_delete_documents', value: 'bulk_delete_documents' },
         { label: 'clone', value: 'clone' },
         { label: 'export_documents', value: 'export_documents' },
         { label: 'import_documents', value: 'import_documents' },
         { label: 'restore', value: 'restore' }
     ]}
 >
+<TabItem value="bulk_delete_documents">
+
+Bulk deletes a subset of documents from Google Cloud Firestore. Documents created or updated after the underlying system starts to process the request will not be deleted. The bulk delete occurs in the background and its progress can be monitored and managed via the Operation resource that is created. For more details on bulk delete behavior, refer to: https://cloud.google.com/firestore/docs/manage-data/bulk-delete
+
+```sql
+EXEC google.firestore.databases.bulk_delete_documents 
+@databasesId='{{ databasesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
+@@json=
+'{
+"collectionIds": "{{ collectionIds }}", 
+"namespaceIds": "{{ namespaceIds }}"
+}'
+;
+```
+</TabItem>
 <TabItem value="clone">
 
 Creates a new database by cloning an existing one. The new database must be in the same cloud region or multi-region location as the existing database. This behaves similar to FirestoreAdmin.CreateDatabase except instead of creating a new empty database, a new database is created with the database type, index configuration, and documents from an existing database. The long-running operation can be used to track the progress of the clone, with the Operation's metadata field type being the CloneDatabaseMetadata. The response type is the Database if the clone was successful. The new database is not readable or writeable until the LRO has completed.
@@ -650,8 +662,8 @@ Exports a copy of all or a subset of documents from Google Cloud Firestore to an
 
 ```sql
 EXEC google.firestore.databases.export_documents 
-@projectsId='{{ projectsId }}' --required, 
-@databasesId='{{ databasesId }}' --required 
+@databasesId='{{ databasesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "collectionIds": "{{ collectionIds }}", 
@@ -668,8 +680,8 @@ Imports documents into Google Cloud Firestore. Existing documents with the same 
 
 ```sql
 EXEC google.firestore.databases.import_documents 
-@projectsId='{{ projectsId }}' --required, 
-@databasesId='{{ databasesId }}' --required 
+@databasesId='{{ databasesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "collectionIds": "{{ collectionIds }}", 

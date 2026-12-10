@@ -77,28 +77,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-servicesId"><code>servicesId</code></a></td>
-    <td><a href="#parameter-consumerNetwork"><code>consumerNetwork</code></a>, <a href="#parameter-zone"><code>zone</code></a></td>
+    <td><a href="#parameter-services_id"><code>services_id</code></a></td>
+    <td><a href="#parameter-consumer_network"><code>consumer_network</code></a>, <a href="#parameter-zone"><code>zone</code></a></td>
     <td>Producers can use this method to retrieve a list of available DNS RecordSets available inside the private zone on the tenant host project accessible from their network.</td>
 </tr>
 <tr>
     <td><a href="#add"><CopyableCode code="add" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-servicesId"><code>servicesId</code></a></td>
+    <td><a href="#parameter-services_id"><code>services_id</code></a></td>
     <td></td>
     <td>Service producers can use this method to add DNS record sets to private DNS zones in the shared producer host project.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-servicesId"><code>servicesId</code></a></td>
+    <td><a href="#parameter-services_id"><code>services_id</code></a></td>
     <td></td>
     <td>Service producers can use this method to update DNS record sets from private DNS zones in the shared producer host project.</td>
 </tr>
 <tr>
     <td><a href="#remove"><CopyableCode code="remove" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-servicesId"><code>servicesId</code></a></td>
+    <td><a href="#parameter-services_id"><code>services_id</code></a></td>
     <td></td>
     <td>Service producers can use this method to remove DNS record sets from private DNS zones in the shared producer host project.</td>
 </tr>
@@ -118,15 +118,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-servicesId">
-    <td><CopyableCode code="servicesId" /></td>
+<tr id="parameter-services_id">
+    <td><CopyableCode code="services_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: servicesId)</td>
 </tr>
-<tr id="parameter-consumerNetwork">
-    <td><CopyableCode code="consumerNetwork" /></td>
+<tr id="parameter-consumer_network">
+    <td><CopyableCode code="consumer_network" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: consumerNetwork)</td>
 </tr>
 <tr id="parameter-zone">
     <td><CopyableCode code="zone" /></td>
@@ -152,8 +152,8 @@ Producers can use this method to retrieve a list of available DNS RecordSets ava
 SELECT
 dnsRecordSets
 FROM google.servicenetworking.dns_record_sets
-WHERE servicesId = '{{ servicesId }}' -- required
-AND consumerNetwork = '{{ consumerNetwork }}'
+WHERE services_id = '{{ services_id }}' -- required
+AND consumer_network = '{{ consumer_network }}'
 AND zone = '{{ zone }}'
 ;
 ```
@@ -179,13 +179,13 @@ INSERT INTO google.servicenetworking.dns_record_sets (
 data__consumerNetwork,
 data__dnsRecordSet,
 data__zone,
-servicesId
+services_id
 )
 SELECT 
 '{{ consumerNetwork }}',
 '{{ dnsRecordSet }}',
 '{{ zone }}',
-'{{ servicesId }}'
+'{{ services_id }}'
 RETURNING
 name,
 done,
@@ -200,8 +200,8 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: dns_record_sets
   props:
-    - name: servicesId
-      value: "{{ servicesId }}"
+    - name: services_id
+      value: "{{ services_id }}"
       description: Required parameter for the dns_record_sets resource.
     - name: consumerNetwork
       value: "{{ consumerNetwork }}"
@@ -246,7 +246,7 @@ data__existingDnsRecordSet = '{{ existingDnsRecordSet }}',
 data__newDnsRecordSet = '{{ newDnsRecordSet }}',
 data__zone = '{{ zone }}'
 WHERE 
-servicesId = '{{ servicesId }}' --required
+services_id = '{{ services_id }}' --required
 RETURNING
 name,
 done,
@@ -272,7 +272,7 @@ Service producers can use this method to remove DNS record sets from private DNS
 
 ```sql
 DELETE FROM google.servicenetworking.dns_record_sets
-WHERE servicesId = '{{ servicesId }}' --required
+WHERE services_id = '{{ services_id }}' --required
 ;
 ```
 </TabItem>

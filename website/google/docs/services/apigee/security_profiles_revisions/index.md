@@ -132,8 +132,8 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_security_profiles_list_revisions"><CopyableCode code="organizations_security_profiles_list_revisions" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-securityProfilesId"><code>securityProfilesId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-security_profiles_id"><code>security_profiles_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>ListSecurityProfileRevisions lists all the revisions of the security profile.</td>
 </tr>
 </tbody>
@@ -152,25 +152,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
-<tr id="parameter-securityProfilesId">
-    <td><CopyableCode code="securityProfilesId" /></td>
+<tr id="parameter-security_profiles_id">
+    <td><CopyableCode code="security_profiles_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: securityProfilesId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -202,10 +202,10 @@ revisionPublishTime,
 revisionUpdateTime,
 scoringConfigs
 FROM google.apigee.security_profiles_revisions
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND securityProfilesId = '{{ securityProfilesId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND security_profiles_id = '{{ security_profiles_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>

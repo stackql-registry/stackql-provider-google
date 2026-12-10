@@ -18,7 +18,7 @@ networksecurity service documentation.
 
 :::info[Service Summary]
 
-total resources: __34__  
+total resources: __35__  
 
 :::
 
@@ -41,10 +41,10 @@ total resources: __34__
 <a href="/services/networksecurity/firewall_endpoints/">firewall_endpoints</a><br />
 <a href="/services/networksecurity/gateway_security_policies/">gateway_security_policies</a><br />
 <a href="/services/networksecurity/intercept_deployment_groups/">intercept_deployment_groups</a><br />
-<a href="/services/networksecurity/intercept_deployments/">intercept_deployments</a>
+<a href="/services/networksecurity/intercept_deployments/">intercept_deployments</a><br />
+<a href="/services/networksecurity/intercept_endpoint_group_associations/">intercept_endpoint_group_associations</a>
 </div>
 <div class="providerDocColumn">
-<a href="/services/networksecurity/intercept_endpoint_group_associations/">intercept_endpoint_group_associations</a><br />
 <a href="/services/networksecurity/intercept_endpoint_groups/">intercept_endpoint_groups</a><br />
 <a href="/services/networksecurity/locations/">locations</a><br />
 <a href="/services/networksecurity/mirroring_deployment_groups/">mirroring_deployment_groups</a><br />
@@ -60,6 +60,7 @@ total resources: __34__
 <a href="/services/networksecurity/server_tls_policies/">server_tls_policies</a><br />
 <a href="/services/networksecurity/server_tls_policies_iam_policies/">server_tls_policies_iam_policies</a><br />
 <a href="/services/networksecurity/tls_inspection_policies/">tls_inspection_policies</a><br />
-<a href="/services/networksecurity/url_lists/">url_lists</a>
+<a href="/services/networksecurity/url_lists/">url_lists</a><br />
+<a href="/services/networksecurity/wildfire_verdict_change_requests/">wildfire_verdict_change_requests</a>
 </div>
 </div>

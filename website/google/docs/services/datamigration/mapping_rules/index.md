@@ -277,35 +277,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-conversionWorkspacesId"><code>conversionWorkspacesId</code></a>, <a href="#parameter-mappingRulesId"><code>mappingRulesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-conversion_workspaces_id"><code>conversion_workspaces_id</code></a>, <a href="#parameter-mapping_rules_id"><code>mapping_rules_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the details of a mapping rule.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-conversionWorkspacesId"><code>conversionWorkspacesId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-conversion_workspaces_id"><code>conversion_workspaces_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists the mapping rules for a specific conversion workspace.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-conversionWorkspacesId"><code>conversionWorkspacesId</code></a></td>
-    <td><a href="#parameter-mappingRuleId"><code>mappingRuleId</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-conversion_workspaces_id"><code>conversion_workspaces_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-mapping_rule_id"><code>mapping_rule_id</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Creates a new mapping rule for a given conversion workspace.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-conversionWorkspacesId"><code>conversionWorkspacesId</code></a>, <a href="#parameter-mappingRulesId"><code>mappingRulesId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-conversion_workspaces_id"><code>conversion_workspaces_id</code></a>, <a href="#parameter-mapping_rules_id"><code>mapping_rules_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes a single mapping rule.</td>
 </tr>
 <tr>
     <td><a href="#import"><CopyableCode code="import" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-conversionWorkspacesId"><code>conversionWorkspacesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-conversionWorkspacesId"><code>conversionWorkspacesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Imports the mapping rules for a given conversion workspace. Supports various formats of external rules files.</td>
 </tr>
@@ -330,40 +330,50 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-conversion_workspaces_id">
+    <td><CopyableCode code="conversion_workspaces_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: conversionWorkspacesId)</td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-mappingRulesId">
-    <td><CopyableCode code="mappingRulesId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
+</tr>
+<tr id="parameter-mapping_rules_id">
+    <td><CopyableCode code="mapping_rules_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: mappingRulesId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-mappingRuleId">
-    <td><CopyableCode code="mappingRuleId" /></td>
+<tr id="parameter-mapping_rule_id">
+    <td><CopyableCode code="mapping_rule_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: mappingRuleId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
 </tbody>
 </table>
@@ -403,10 +413,10 @@ singlePackageChange,
 sourceSqlChange,
 state
 FROM google.datamigration.mapping_rules
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND conversionWorkspacesId = '{{ conversionWorkspacesId }}' -- required
-AND mappingRulesId = '{{ mappingRulesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND conversion_workspaces_id = '{{ conversion_workspaces_id }}' -- required
+AND mapping_rules_id = '{{ mapping_rules_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -436,11 +446,11 @@ singlePackageChange,
 sourceSqlChange,
 state
 FROM google.datamigration.mapping_rules
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND conversionWorkspacesId = '{{ conversionWorkspacesId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND conversion_workspaces_id = '{{ conversion_workspaces_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -479,11 +489,11 @@ data__singleEntityRename,
 data__singlePackageChange,
 data__sourceSqlChange,
 data__state,
+locations_id,
+conversion_workspaces_id,
 projectsId,
-locationsId,
-conversionWorkspacesId,
-mappingRuleId,
-requestId
+mapping_rule_id,
+request_id
 )
 SELECT 
 '{{ conditionalColumnSetValue }}',
@@ -503,11 +513,11 @@ SELECT
 '{{ singlePackageChange }}',
 '{{ sourceSqlChange }}',
 '{{ state }}',
+'{{ locations_id }}',
+'{{ conversion_workspaces_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ conversionWorkspacesId }}',
-'{{ mappingRuleId }}',
-'{{ requestId }}'
+'{{ mapping_rule_id }}',
+'{{ request_id }}'
 RETURNING
 name,
 conditionalColumnSetValue,
@@ -536,14 +546,14 @@ state
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: mapping_rules
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the mapping_rules resource.
+    - name: conversion_workspaces_id
+      value: "{{ conversion_workspaces_id }}"
+      description: Required parameter for the mapping_rules resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the mapping_rules resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the mapping_rules resource.
-    - name: conversionWorkspacesId
-      value: "{{ conversionWorkspacesId }}"
       description: Required parameter for the mapping_rules resource.
     - name: conditionalColumnSetValue
       description: |
@@ -700,10 +710,10 @@ state
       description: |
         Optional. The mapping rule state
       valid_values: ['STATE_UNSPECIFIED', 'ENABLED', 'DISABLED', 'DELETED']
-    - name: mappingRuleId
-      value: "{{ mappingRuleId }}"
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: mapping_rule_id
+      value: "{{ mapping_rule_id }}"
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -724,11 +734,11 @@ Deletes a single mapping rule.
 
 ```sql
 DELETE FROM google.datamigration.mapping_rules
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND conversionWorkspacesId = '{{ conversionWorkspacesId }}' --required
-AND mappingRulesId = '{{ mappingRulesId }}' --required
-AND requestId = '{{ requestId }}'
+WHERE locations_id = '{{ locations_id }}' --required
+AND conversion_workspaces_id = '{{ conversion_workspaces_id }}' --required
+AND mapping_rules_id = '{{ mapping_rules_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>
@@ -736,6 +746,8 @@ AND requestId = '{{ requestId }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="import"
@@ -749,9 +761,9 @@ Imports the mapping rules for a given conversion workspace. Supports various for
 
 ```sql
 EXEC google.datamigration.mapping_rules.import 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@conversionWorkspacesId='{{ conversionWorkspacesId }}' --required 
+@conversionWorkspacesId='{{ conversionWorkspacesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "autoCommit": {{ autoCommit }}, 

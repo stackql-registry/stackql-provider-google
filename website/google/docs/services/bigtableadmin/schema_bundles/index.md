@@ -56,6 +56,11 @@ The following fields are returned by `SELECT` queries:
     <td>Identifier. The unique name identifying this schema bundle. Values are of the form `projects/&#123;project&#125;/instances/&#123;instance&#125;/tables/&#123;table&#125;/schemaBundles/&#123;schema_bundle&#125;`</td>
 </tr>
 <tr>
+    <td><CopyableCode code="avroSchema" /></td>
+    <td><code>object</code></td>
+    <td>Optional. Schema for Avros. (id: AvroSchema)</td>
+</tr>
+<tr>
     <td><CopyableCode code="etag" /></td>
     <td><code>string</code></td>
     <td>Optional. The etag for this schema bundle. This may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. The server returns an ABORTED error on a mismatched etag.</td>
@@ -83,6 +88,11 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="name" /></td>
     <td><code>string</code></td>
     <td>Identifier. The unique name identifying this schema bundle. Values are of the form `projects/&#123;project&#125;/instances/&#123;instance&#125;/tables/&#123;table&#125;/schemaBundles/&#123;schema_bundle&#125;`</td>
+</tr>
+<tr>
+    <td><CopyableCode code="avroSchema" /></td>
+    <td><code>object</code></td>
+    <td>Optional. Schema for Avros. (id: AvroSchema)</td>
 </tr>
 <tr>
     <td><CopyableCode code="etag" /></td>
@@ -117,35 +127,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-tablesId"><code>tablesId</code></a>, <a href="#parameter-schemaBundlesId"><code>schemaBundlesId</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-tables_id"><code>tables_id</code></a>, <a href="#parameter-schema_bundles_id"><code>schema_bundles_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets metadata information about the specified schema bundle.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-tablesId"><code>tablesId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-view"><code>view</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-tables_id"><code>tables_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-view"><code>view</code></a></td>
     <td>Lists all schema bundles associated with the specified table.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-tablesId"><code>tablesId</code></a></td>
-    <td><a href="#parameter-schemaBundleId"><code>schemaBundleId</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-tables_id"><code>tables_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-schema_bundle_id"><code>schema_bundle_id</code></a></td>
     <td>Creates a new schema bundle in the specified table.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-tablesId"><code>tablesId</code></a>, <a href="#parameter-schemaBundlesId"><code>schemaBundlesId</code></a></td>
-    <td><a href="#parameter-ignoreWarnings"><code>ignoreWarnings</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-tables_id"><code>tables_id</code></a>, <a href="#parameter-schema_bundles_id"><code>schema_bundles_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-ignore_warnings"><code>ignore_warnings</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a schema bundle in the specified table.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-tablesId"><code>tablesId</code></a>, <a href="#parameter-schemaBundlesId"><code>schemaBundlesId</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-tables_id"><code>tables_id</code></a>, <a href="#parameter-schema_bundles_id"><code>schema_bundles_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-etag"><code>etag</code></a></td>
     <td>Deletes a schema bundle in the specified table.</td>
 </tr>
@@ -165,55 +175,55 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-instancesId">
-    <td><CopyableCode code="instancesId" /></td>
+<tr id="parameter-instances_id">
+    <td><CopyableCode code="instances_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: instancesId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-schemaBundlesId">
-    <td><CopyableCode code="schemaBundlesId" /></td>
+<tr id="parameter-schema_bundles_id">
+    <td><CopyableCode code="schema_bundles_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: schemaBundlesId)</td>
 </tr>
-<tr id="parameter-tablesId">
-    <td><CopyableCode code="tablesId" /></td>
+<tr id="parameter-tables_id">
+    <td><CopyableCode code="tables_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: tablesId)</td>
 </tr>
 <tr id="parameter-etag">
     <td><CopyableCode code="etag" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-ignoreWarnings">
-    <td><CopyableCode code="ignoreWarnings" /></td>
+<tr id="parameter-ignore_warnings">
+    <td><CopyableCode code="ignore_warnings" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: ignoreWarnings)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-schemaBundleId">
-    <td><CopyableCode code="schemaBundleId" /></td>
+<tr id="parameter-schema_bundle_id">
+    <td><CopyableCode code="schema_bundle_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: schemaBundleId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 <tr id="parameter-view">
     <td><CopyableCode code="view" /></td>
@@ -239,13 +249,14 @@ Gets metadata information about the specified schema bundle.
 ```sql
 SELECT
 name,
+avroSchema,
 etag,
 protoSchema
 FROM google.bigtableadmin.schema_bundles
-WHERE projectsId = '{{ projectsId }}' -- required
-AND instancesId = '{{ instancesId }}' -- required
-AND tablesId = '{{ tablesId }}' -- required
-AND schemaBundlesId = '{{ schemaBundlesId }}' -- required
+WHERE instances_id = '{{ instances_id }}' -- required
+AND tables_id = '{{ tables_id }}' -- required
+AND schema_bundles_id = '{{ schema_bundles_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -256,14 +267,15 @@ Lists all schema bundles associated with the specified table.
 ```sql
 SELECT
 name,
+avroSchema,
 etag,
 protoSchema
 FROM google.bigtableadmin.schema_bundles
-WHERE projectsId = '{{ projectsId }}' -- required
-AND instancesId = '{{ instancesId }}' -- required
-AND tablesId = '{{ tablesId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE instances_id = '{{ instances_id }}' -- required
+AND tables_id = '{{ tables_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 AND view = '{{ view }}'
 ;
 ```
@@ -286,22 +298,24 @@ Creates a new schema bundle in the specified table.
 
 ```sql
 INSERT INTO google.bigtableadmin.schema_bundles (
+data__avroSchema,
 data__etag,
 data__name,
 data__protoSchema,
+instances_id,
+tables_id,
 projectsId,
-instancesId,
-tablesId,
-schemaBundleId
+schema_bundle_id
 )
 SELECT 
+'{{ avroSchema }}',
 '{{ etag }}',
 '{{ name }}',
 '{{ protoSchema }}',
+'{{ instances_id }}',
+'{{ tables_id }}',
 '{{ projectsId }}',
-'{{ instancesId }}',
-'{{ tablesId }}',
-'{{ schemaBundleId }}'
+'{{ schema_bundle_id }}'
 RETURNING
 name,
 done,
@@ -316,15 +330,21 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: schema_bundles
   props:
+    - name: instances_id
+      value: "{{ instances_id }}"
+      description: Required parameter for the schema_bundles resource.
+    - name: tables_id
+      value: "{{ tables_id }}"
+      description: Required parameter for the schema_bundles resource.
     - name: projectsId
       value: "{{ projectsId }}"
       description: Required parameter for the schema_bundles resource.
-    - name: instancesId
-      value: "{{ instancesId }}"
-      description: Required parameter for the schema_bundles resource.
-    - name: tablesId
-      value: "{{ tablesId }}"
-      description: Required parameter for the schema_bundles resource.
+    - name: avroSchema
+      description: |
+        Optional. Schema for Avros.
+      value:
+        jsonSchemas:
+          - "{{ jsonSchemas }}"
     - name: etag
       value: "{{ etag }}"
       description: |
@@ -338,8 +358,8 @@ response
         Schema for Protobufs.
       value:
         protoDescriptors: "{{ protoDescriptors }}"
-    - name: schemaBundleId
-      value: "{{ schemaBundleId }}"
+    - name: schema_bundle_id
+      value: "{{ schema_bundle_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -361,16 +381,17 @@ Updates a schema bundle in the specified table.
 ```sql
 UPDATE google.bigtableadmin.schema_bundles
 SET 
+data__avroSchema = '{{ avroSchema }}',
 data__etag = '{{ etag }}',
 data__name = '{{ name }}',
 data__protoSchema = '{{ protoSchema }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND instancesId = '{{ instancesId }}' --required
-AND tablesId = '{{ tablesId }}' --required
-AND schemaBundlesId = '{{ schemaBundlesId }}' --required
-AND ignoreWarnings = {{ ignoreWarnings}}
-AND updateMask = '{{ updateMask}}'
+instances_id = '{{ instances_id }}' --required
+AND tables_id = '{{ tables_id }}' --required
+AND schema_bundles_id = '{{ schema_bundles_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND ignore_warnings = {{ ignore_warnings}}
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -396,10 +417,10 @@ Deletes a schema bundle in the specified table.
 
 ```sql
 DELETE FROM google.bigtableadmin.schema_bundles
-WHERE projectsId = '{{ projectsId }}' --required
-AND instancesId = '{{ instancesId }}' --required
-AND tablesId = '{{ tablesId }}' --required
-AND schemaBundlesId = '{{ schemaBundlesId }}' --required
+WHERE instances_id = '{{ instances_id }}' --required
+AND tables_id = '{{ tables_id }}' --required
+AND schema_bundles_id = '{{ schema_bundles_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 AND etag = '{{ etag }}'
 ;
 ```

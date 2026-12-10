@@ -74,7 +74,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="fieldPathsPendingUpdate" /></td>
     <td><code>array</code></td>
-    <td>Optional. The list of fields waiting for hub administrator's approval.</td>
+    <td>Output only. The list of fields waiting for hub administrator's approval.</td>
 </tr>
 <tr>
     <td><CopyableCode code="gateway" /></td>
@@ -183,7 +183,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="fieldPathsPendingUpdate" /></td>
     <td><code>array</code></td>
-    <td>Optional. The list of fields waiting for hub administrator's approval.</td>
+    <td>Output only. The list of fields waiting for hub administrator's approval.</td>
 </tr>
 <tr>
     <td><CopyableCode code="gateway" /></td>
@@ -292,7 +292,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="fieldPathsPendingUpdate" /></td>
     <td><code>array</code></td>
-    <td>Optional. The list of fields waiting for hub administrator's approval.</td>
+    <td>Output only. The list of fields waiting for hub administrator's approval.</td>
 </tr>
 <tr>
     <td><CopyableCode code="gateway" /></td>
@@ -387,43 +387,43 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-spokesId"><code>spokesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-spokes_id"><code>spokes_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets details about a Network Connectivity Center spoke.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists the Network Connectivity Center spokes in a specified project and location.</td>
 </tr>
 <tr>
     <td><a href="#list_spokes"><CopyableCode code="list_spokes" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-hubsId"><code>hubsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-spokeLocations"><code>spokeLocations</code></a>, <a href="#parameter-view"><code>view</code></a></td>
+    <td><a href="#parameter-hubs_id"><code>hubs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-spoke_locations"><code>spoke_locations</code></a>, <a href="#parameter-view"><code>view</code></a></td>
     <td>Lists the Network Connectivity Center spokes associated with a specified hub and location. The list includes both spokes that are attached to the hub and spokes that have been proposed but not yet accepted.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-spokeId"><code>spokeId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-spoke_id"><code>spoke_id</code></a></td>
     <td>Creates a Network Connectivity Center spoke.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-spokesId"><code>spokesId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-spokes_id"><code>spokes_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the parameters of a Network Connectivity Center spoke.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-spokesId"><code>spokesId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-spokes_id"><code>spokes_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes a Network Connectivity Center spoke.</td>
 </tr>
 </tbody>
@@ -442,65 +442,65 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-hubsId">
-    <td><CopyableCode code="hubsId" /></td>
+<tr id="parameter-hubs_id">
+    <td><CopyableCode code="hubs_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: hubsId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-spokesId">
-    <td><CopyableCode code="spokesId" /></td>
+<tr id="parameter-spokes_id">
+    <td><CopyableCode code="spokes_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: spokesId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-spokeId">
-    <td><CopyableCode code="spokeId" /></td>
+<tr id="parameter-spoke_id">
+    <td><CopyableCode code="spoke_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: spokeId)</td>
 </tr>
-<tr id="parameter-spokeLocations">
-    <td><CopyableCode code="spokeLocations" /></td>
+<tr id="parameter-spoke_locations">
+    <td><CopyableCode code="spoke_locations" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: spokeLocations)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 <tr id="parameter-view">
     <td><CopyableCode code="view" /></td>
@@ -546,9 +546,9 @@ state,
 uniqueId,
 updateTime
 FROM google.networkconnectivity.spokes
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND spokesId = '{{ spokesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND spokes_id = '{{ spokes_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -578,12 +578,12 @@ state,
 uniqueId,
 updateTime
 FROM google.networkconnectivity.spokes
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -613,13 +613,13 @@ state,
 uniqueId,
 updateTime
 FROM google.networkconnectivity.spokes
-WHERE projectsId = '{{ projectsId }}' -- required
-AND hubsId = '{{ hubsId }}' -- required
+WHERE hubs_id = '{{ hubs_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND spokeLocations = '{{ spokeLocations }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND spoke_locations = '{{ spoke_locations }}'
 AND view = '{{ view }}'
 ;
 ```
@@ -644,7 +644,6 @@ Creates a Network Connectivity Center spoke.
 INSERT INTO google.networkconnectivity.spokes (
 data__description,
 data__etag,
-data__fieldPathsPendingUpdate,
 data__gateway,
 data__group,
 data__hub,
@@ -655,15 +654,14 @@ data__linkedRouterApplianceInstances,
 data__linkedVpcNetwork,
 data__linkedVpnTunnels,
 data__name,
+locations_id,
 projectsId,
-locationsId,
-requestId,
-spokeId
+request_id,
+spoke_id
 )
 SELECT 
 '{{ description }}',
 '{{ etag }}',
-'{{ fieldPathsPendingUpdate }}',
 '{{ gateway }}',
 '{{ group }}',
 '{{ hub }}',
@@ -674,10 +672,10 @@ SELECT
 '{{ linkedVpcNetwork }}',
 '{{ linkedVpnTunnels }}',
 '{{ name }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ requestId }}',
-'{{ spokeId }}'
+'{{ request_id }}',
+'{{ spoke_id }}'
 RETURNING
 name,
 done,
@@ -692,11 +690,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: spokes
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the spokes resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the spokes resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the spokes resource.
     - name: description
       value: "{{ description }}"
@@ -706,11 +704,6 @@ response
       value: "{{ etag }}"
       description: |
         Optional. This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding.
-    - name: fieldPathsPendingUpdate
-      value:
-        - "{{ fieldPathsPendingUpdate }}"
-      description: |
-        Optional. The list of fields waiting for hub administrator's approval.
     - name: gateway
       description: |
         Optional. This is a gateway that can apply specialized processing to traffic going through it.
@@ -745,6 +738,14 @@ response
           - "{{ includeExportRanges }}"
         includeImportRanges:
           - "{{ includeImportRanges }}"
+        proposedExcludeExportRanges:
+          - "{{ proposedExcludeExportRanges }}"
+        proposedExcludeImportRanges:
+          - "{{ proposedExcludeImportRanges }}"
+        proposedIncludeExportRanges:
+          - "{{ proposedIncludeExportRanges }}"
+        proposedIncludeImportRanges:
+          - "{{ proposedIncludeImportRanges }}"
         siteToSiteDataTransfer: {{ siteToSiteDataTransfer }}
         uris:
           - "{{ uris }}"
@@ -780,6 +781,14 @@ response
         instances:
           - ipAddress: "{{ ipAddress }}"
             virtualMachine: "{{ virtualMachine }}"
+        proposedExcludeExportRanges:
+          - "{{ proposedExcludeExportRanges }}"
+        proposedExcludeImportRanges:
+          - "{{ proposedExcludeImportRanges }}"
+        proposedIncludeExportRanges:
+          - "{{ proposedIncludeExportRanges }}"
+        proposedIncludeImportRanges:
+          - "{{ proposedIncludeImportRanges }}"
         siteToSiteDataTransfer: {{ siteToSiteDataTransfer }}
         vpcNetwork: "{{ vpcNetwork }}"
     - name: linkedVpcNetwork
@@ -809,6 +818,14 @@ response
           - "{{ includeExportRanges }}"
         includeImportRanges:
           - "{{ includeImportRanges }}"
+        proposedExcludeExportRanges:
+          - "{{ proposedExcludeExportRanges }}"
+        proposedExcludeImportRanges:
+          - "{{ proposedExcludeImportRanges }}"
+        proposedIncludeExportRanges:
+          - "{{ proposedIncludeExportRanges }}"
+        proposedIncludeImportRanges:
+          - "{{ proposedIncludeImportRanges }}"
         siteToSiteDataTransfer: {{ siteToSiteDataTransfer }}
         uris:
           - "{{ uris }}"
@@ -817,10 +834,10 @@ response
       value: "{{ name }}"
       description: |
         Immutable. The name of the spoke. Spoke names must be unique. They use the following form: \`projects/{project_number}/locations/{region}/spokes/{spoke_id}\`
-    - name: requestId
-      value: "{{ requestId }}"
-    - name: spokeId
-      value: "{{ spokeId }}"
+    - name: request_id
+      value: "{{ request_id }}"
+    - name: spoke_id
+      value: "{{ spoke_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -844,7 +861,6 @@ UPDATE google.networkconnectivity.spokes
 SET 
 data__description = '{{ description }}',
 data__etag = '{{ etag }}',
-data__fieldPathsPendingUpdate = '{{ fieldPathsPendingUpdate }}',
 data__gateway = '{{ gateway }}',
 data__group = '{{ group }}',
 data__hub = '{{ hub }}',
@@ -856,11 +872,11 @@ data__linkedVpcNetwork = '{{ linkedVpcNetwork }}',
 data__linkedVpnTunnels = '{{ linkedVpnTunnels }}',
 data__name = '{{ name }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND spokesId = '{{ spokesId }}' --required
-AND requestId = '{{ requestId}}'
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND spokes_id = '{{ spokes_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id}}'
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -886,10 +902,10 @@ Deletes a Network Connectivity Center spoke.
 
 ```sql
 DELETE FROM google.networkconnectivity.spokes
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND spokesId = '{{ spokesId }}' --required
-AND requestId = '{{ requestId }}'
+WHERE locations_id = '{{ locations_id }}' --required
+AND spokes_id = '{{ spokes_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>

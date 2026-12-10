@@ -171,6 +171,11 @@ The following fields are returned by `SELECT` queries:
     <td>Output only. The number of times this Task was retried. Tasks are retried when they fail up to the maxRetries limit.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="sandboxes" /></td>
+    <td><code>object</code></td>
+    <td>Configuration for sandboxes. (id: GoogleCloudRunV2SandboxConfiguration)</td>
+</tr>
+<tr>
     <td><CopyableCode code="satisfiesPzs" /></td>
     <td><code>boolean</code></td>
     <td>Output only. Reserved for future use.</td>
@@ -214,6 +219,11 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="vpcAccess" /></td>
     <td><code>object</code></td>
     <td>Output only. VPC Access configuration to use for this Task. For more information, visit https://cloud.google.com/run/docs/configuring/connecting-vpc. (id: GoogleCloudRunV2VpcAccess)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="workloadIdentityConfig" /></td>
+    <td><code>object</code></td>
+    <td>Optional. The Task's workload identity settings. (id: GoogleCloudRunV2WorkloadIdentityConfig)</td>
 </tr>
 </tbody>
 </table>
@@ -350,6 +360,11 @@ The following fields are returned by `SELECT` queries:
     <td>Output only. The number of times this Task was retried. Tasks are retried when they fail up to the maxRetries limit.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="sandboxes" /></td>
+    <td><code>object</code></td>
+    <td>Configuration for sandboxes. (id: GoogleCloudRunV2SandboxConfiguration)</td>
+</tr>
+<tr>
     <td><CopyableCode code="satisfiesPzs" /></td>
     <td><code>boolean</code></td>
     <td>Output only. Reserved for future use.</td>
@@ -394,6 +409,11 @@ The following fields are returned by `SELECT` queries:
     <td><code>object</code></td>
     <td>Output only. VPC Access configuration to use for this Task. For more information, visit https://cloud.google.com/run/docs/configuring/connecting-vpc. (id: GoogleCloudRunV2VpcAccess)</td>
 </tr>
+<tr>
+    <td><CopyableCode code="workloadIdentityConfig" /></td>
+    <td><code>object</code></td>
+    <td>Optional. The Task's workload identity settings. (id: GoogleCloudRunV2WorkloadIdentityConfig)</td>
+</tr>
 </tbody>
 </table>
 </TabItem>
@@ -417,15 +437,15 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-jobsId"><code>jobsId</code></a>, <a href="#parameter-executionsId"><code>executionsId</code></a>, <a href="#parameter-tasksId"><code>tasksId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-jobs_id"><code>jobs_id</code></a>, <a href="#parameter-executions_id"><code>executions_id</code></a>, <a href="#parameter-tasks_id"><code>tasks_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets information about a Task.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-jobsId"><code>jobsId</code></a>, <a href="#parameter-executionsId"><code>executionsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-showDeleted"><code>showDeleted</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-jobs_id"><code>jobs_id</code></a>, <a href="#parameter-executions_id"><code>executions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-show_deleted"><code>show_deleted</code></a></td>
     <td>Lists Tasks from an Execution of a Job.</td>
 </tr>
 </tbody>
@@ -444,45 +464,45 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-executionsId">
-    <td><CopyableCode code="executionsId" /></td>
+<tr id="parameter-executions_id">
+    <td><CopyableCode code="executions_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: executionsId)</td>
 </tr>
-<tr id="parameter-jobsId">
-    <td><CopyableCode code="jobsId" /></td>
+<tr id="parameter-jobs_id">
+    <td><CopyableCode code="jobs_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: jobsId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-tasksId">
-    <td><CopyableCode code="tasksId" /></td>
+<tr id="parameter-tasks_id">
+    <td><CopyableCode code="tasks_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: tasksId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-showDeleted">
-    <td><CopyableCode code="showDeleted" /></td>
+<tr id="parameter-show_deleted">
+    <td><CopyableCode code="show_deleted" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: showDeleted)</td>
 </tr>
 </tbody>
 </table>
@@ -526,6 +546,7 @@ nodeSelector,
 observedGeneration,
 reconciling,
 retried,
+sandboxes,
 satisfiesPzs,
 scheduledTime,
 serviceAccount,
@@ -534,13 +555,14 @@ timeout,
 uid,
 updateTime,
 volumes,
-vpcAccess
+vpcAccess,
+workloadIdentityConfig
 FROM google.run.tasks
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND jobsId = '{{ jobsId }}' -- required
-AND executionsId = '{{ executionsId }}' -- required
-AND tasksId = '{{ tasksId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND jobs_id = '{{ jobs_id }}' -- required
+AND executions_id = '{{ executions_id }}' -- required
+AND tasks_id = '{{ tasks_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -574,6 +596,7 @@ nodeSelector,
 observedGeneration,
 reconciling,
 retried,
+sandboxes,
 satisfiesPzs,
 scheduledTime,
 serviceAccount,
@@ -582,15 +605,16 @@ timeout,
 uid,
 updateTime,
 volumes,
-vpcAccess
+vpcAccess,
+workloadIdentityConfig
 FROM google.run.tasks
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND jobsId = '{{ jobsId }}' -- required
-AND executionsId = '{{ executionsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND showDeleted = '{{ showDeleted }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND jobs_id = '{{ jobs_id }}' -- required
+AND executions_id = '{{ executions_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND show_deleted = '{{ show_deleted }}'
 ;
 ```
 </TabItem>

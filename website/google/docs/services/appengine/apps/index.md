@@ -157,8 +157,8 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-appsId"><code>appsId</code></a></td>
-    <td><a href="#parameter-includeExtraData"><code>includeExtraData</code></a></td>
+    <td><a href="#parameter-apps_id"><code>apps_id</code></a></td>
+    <td><a href="#parameter-include_extra_data"><code>include_extra_data</code></a></td>
     <td>Gets information about an application.</td>
 </tr>
 <tr>
@@ -171,6 +171,13 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
+    <td><a href="#parameter-apps_id"><code>apps_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
+    <td>Updates the specified Application resource. You can update the following fields: auth_domain - Google authentication domain for controlling user access to the application. default_cookie_expiration - Cookie expiration policy for the application. iap - Identity-Aware Proxy properties for the application.</td>
+</tr>
+<tr>
+    <td><a href="#projects_locations_applications_patch"><CopyableCode code="projects_locations_applications_patch" /></a></td>
+    <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-applicationsId"><code>applicationsId</code></a></td>
     <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
     <td>Updates the specified Application resource. You can update the following fields: auth_domain - Google authentication domain for controlling user access to the application. default_cookie_expiration - Cookie expiration policy for the application. iap - Identity-Aware Proxy properties for the application.</td>
@@ -208,6 +215,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-apps_id">
+    <td><CopyableCode code="apps_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: appsId)</td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
@@ -218,15 +230,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-includeExtraData">
-    <td><CopyableCode code="includeExtraData" /></td>
+<tr id="parameter-include_extra_data">
+    <td><CopyableCode code="include_extra_data" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: includeExtraData)</td>
 </tr>
 <tr id="parameter-updateMask">
     <td><CopyableCode code="updateMask" /></td>
     <td><code>string (google-fieldmask)</code></td>
     <td></td>
+</tr>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
+    <td><code>string (google-fieldmask)</code></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -263,8 +280,8 @@ serviceAccount,
 servingStatus,
 sslPolicy
 FROM google.appengine.apps
-WHERE appsId = '{{ appsId }}' -- required
-AND includeExtraData = '{{ includeExtraData }}'
+WHERE apps_id = '{{ apps_id }}' -- required
+AND include_extra_data = '{{ include_extra_data }}'
 ;
 ```
 </TabItem>
@@ -420,10 +437,8 @@ data__serviceAccount = '{{ serviceAccount }}',
 data__servingStatus = '{{ servingStatus }}',
 data__sslPolicy = '{{ sslPolicy }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND applicationsId = '{{ applicationsId }}' --required
-AND updateMask = '{{ updateMask}}'
+apps_id = '{{ apps_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -437,12 +452,43 @@ response;
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
-    defaultValue="repair"
+    defaultValue="projects_locations_applications_patch"
     values={[
+        { label: 'projects_locations_applications_patch', value: 'projects_locations_applications_patch' },
         { label: 'repair', value: 'repair' }
     ]}
 >
+<TabItem value="projects_locations_applications_patch">
+
+Updates the specified Application resource. You can update the following fields: auth_domain - Google authentication domain for controlling user access to the application. default_cookie_expiration - Cookie expiration policy for the application. iap - Identity-Aware Proxy properties for the application.
+
+```sql
+EXEC google.appengine.apps.projects_locations_applications_patch 
+@projectsId='{{ projectsId }}' --required, 
+@locationsId='{{ locationsId }}' --required, 
+@applicationsId='{{ applicationsId }}' --required, 
+@updateMask='{{ updateMask }}' 
+@@json=
+'{
+"authDomain": "{{ authDomain }}", 
+"databaseType": "{{ databaseType }}", 
+"defaultCookieExpiration": "{{ defaultCookieExpiration }}", 
+"dispatchRules": "{{ dispatchRules }}", 
+"featureSettings": "{{ featureSettings }}", 
+"generatedCustomerMetadata": "{{ generatedCustomerMetadata }}", 
+"iap": "{{ iap }}", 
+"id": "{{ id }}", 
+"locationId": "{{ locationId }}", 
+"serviceAccount": "{{ serviceAccount }}", 
+"servingStatus": "{{ servingStatus }}", 
+"sslPolicy": "{{ sslPolicy }}"
+}'
+;
+```
+</TabItem>
 <TabItem value="repair">
 
 Recreates the required App Engine features for the specified App Engine application, for example a Cloud Storage bucket or App Engine service account. Use this method if you receive an error message about a missing feature, for example, Error retrieving the App Engine service account. If you have deleted your App Engine service account, this will not be able to recreate it. Instead, you should attempt to use the IAM undelete API if possible at https://cloud.google.com/iam/reference/rest/v1/projects.serviceAccounts/undelete?apix_params=%7B"name"%3A"projects%2F-%2FserviceAccounts%2Funique_id"%2C"resource"%3A%7B%7D%7D . If the deletion was recent, the numeric ID can be found in the Cloud Console Activity Log.

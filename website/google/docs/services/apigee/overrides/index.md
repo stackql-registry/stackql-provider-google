@@ -117,35 +117,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_environments_trace_config_overrides_get"><CopyableCode code="organizations_environments_trace_config_overrides_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-overridesId"><code>overridesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-overrides_id"><code>overrides_id</code></a></td>
     <td></td>
     <td>Gets a trace configuration override.</td>
 </tr>
 <tr>
     <td><a href="#organizations_environments_trace_config_overrides_list"><CopyableCode code="organizations_environments_trace_config_overrides_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all of the distributed trace configuration overrides in an environment.</td>
 </tr>
 <tr>
     <td><a href="#organizations_environments_trace_config_overrides_create"><CopyableCode code="organizations_environments_trace_config_overrides_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a></td>
     <td></td>
     <td>Creates a trace configuration override. The response contains a system-generated UUID, that can be used to view, update, or delete the configuration override. Use the List API to view the existing trace configuration overrides.</td>
 </tr>
 <tr>
     <td><a href="#organizations_environments_trace_config_overrides_patch"><CopyableCode code="organizations_environments_trace_config_overrides_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-overridesId"><code>overridesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-overrides_id"><code>overrides_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a distributed trace configuration override. Note that the repeated fields have replace semantics when included in the field mask and that they will be overwritten by the value of the fields in the request body.</td>
 </tr>
 <tr>
     <td><a href="#organizations_environments_trace_config_overrides_delete"><CopyableCode code="organizations_environments_trace_config_overrides_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-overridesId"><code>overridesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-overrides_id"><code>overrides_id</code></a></td>
     <td></td>
     <td>Deletes a distributed trace configuration override.</td>
 </tr>
@@ -165,35 +165,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-environmentsId">
-    <td><CopyableCode code="environmentsId" /></td>
+<tr id="parameter-environments_id">
+    <td><CopyableCode code="environments_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: environmentsId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
-<tr id="parameter-overridesId">
-    <td><CopyableCode code="overridesId" /></td>
+<tr id="parameter-overrides_id">
+    <td><CopyableCode code="overrides_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: overridesId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -217,9 +217,9 @@ name,
 apiProxy,
 samplingConfig
 FROM google.apigee.overrides
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND environmentsId = '{{ environmentsId }}' -- required
-AND overridesId = '{{ overridesId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND environments_id = '{{ environments_id }}' -- required
+AND overrides_id = '{{ overrides_id }}' -- required
 ;
 ```
 </TabItem>
@@ -233,10 +233,10 @@ name,
 apiProxy,
 samplingConfig
 FROM google.apigee.overrides
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND environmentsId = '{{ environmentsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND environments_id = '{{ environments_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -261,15 +261,15 @@ INSERT INTO google.apigee.overrides (
 data__apiProxy,
 data__name,
 data__samplingConfig,
-organizationsId,
-environmentsId
+organizations_id,
+environments_id
 )
 SELECT 
 '{{ apiProxy }}',
 '{{ name }}',
 '{{ samplingConfig }}',
-'{{ organizationsId }}',
-'{{ environmentsId }}'
+'{{ organizations_id }}',
+'{{ environments_id }}'
 RETURNING
 name,
 apiProxy,
@@ -282,11 +282,11 @@ samplingConfig
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: overrides
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the overrides resource.
-    - name: environmentsId
-      value: "{{ environmentsId }}"
+    - name: environments_id
+      value: "{{ environments_id }}"
       description: Required parameter for the overrides resource.
     - name: apiProxy
       value: "{{ apiProxy }}"
@@ -327,10 +327,10 @@ data__apiProxy = '{{ apiProxy }}',
 data__name = '{{ name }}',
 data__samplingConfig = '{{ samplingConfig }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND environmentsId = '{{ environmentsId }}' --required
-AND overridesId = '{{ overridesId }}' --required
-AND updateMask = '{{ updateMask}}'
+organizations_id = '{{ organizations_id }}' --required
+AND environments_id = '{{ environments_id }}' --required
+AND overrides_id = '{{ overrides_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 apiProxy,
@@ -354,9 +354,9 @@ Deletes a distributed trace configuration override.
 
 ```sql
 DELETE FROM google.apigee.overrides
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND environmentsId = '{{ environmentsId }}' --required
-AND overridesId = '{{ overridesId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND environments_id = '{{ environments_id }}' --required
+AND overrides_id = '{{ overrides_id }}' --required
 ;
 ```
 </TabItem>

@@ -58,6 +58,13 @@ The following methods are available for this resource:
     <td>Calls the ask_cloud_assist tool. Called INTERNALLY by ESF after translating an MCP request.</td>
 </tr>
 <tr>
+    <td><a href="#ask_cloud_operator"><CopyableCode code="ask_cloud_operator" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td></td>
+    <td></td>
+    <td>Calls the ask_cloud_operator tool.</td>
+</tr>
+<tr>
     <td><a href="#design_infra"><CopyableCode code="design_infra" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td></td>
@@ -85,6 +92,13 @@ The following methods are available for this resource:
     <td></td>
     <td>Calls the optimize_costs tool.</td>
 </tr>
+<tr>
+    <td><a href="#search_operator_sessions"><CopyableCode code="search_operator_sessions" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td></td>
+    <td></td>
+    <td>Calls the list_sessions tool.</td>
+</tr>
 </tbody>
 </table>
 
@@ -106,14 +120,18 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
     defaultValue="ask_cloud_assist"
     values={[
         { label: 'ask_cloud_assist', value: 'ask_cloud_assist' },
+        { label: 'ask_cloud_operator', value: 'ask_cloud_operator' },
         { label: 'design_infra', value: 'design_infra' },
         { label: 'investigate_issue', value: 'investigate_issue' },
         { label: 'invoke_operation', value: 'invoke_operation' },
-        { label: 'optimize_costs', value: 'optimize_costs' }
+        { label: 'optimize_costs', value: 'optimize_costs' },
+        { label: 'search_operator_sessions', value: 'search_operator_sessions' }
     ]}
 >
 <TabItem value="ask_cloud_assist">
@@ -125,6 +143,23 @@ EXEC google.geminicloudassist.internal.ask_cloud_assist
 @@json=
 '{
 "contextId": "{{ contextId }}", 
+"project": "{{ project }}", 
+"userQuery": "{{ userQuery }}"
+}'
+;
+```
+</TabItem>
+<TabItem value="ask_cloud_operator">
+
+Calls the ask_cloud_operator tool.
+
+```sql
+EXEC google.geminicloudassist.internal.ask_cloud_operator 
+@@json=
+'{
+"agentId": "{{ agentId }}", 
+"contextId": "{{ contextId }}", 
+"organization": "{{ organization }}", 
 "project": "{{ project }}", 
 "userQuery": "{{ userQuery }}"
 }'
@@ -188,6 +223,23 @@ EXEC google.geminicloudassist.internal.optimize_costs
 "contextId": "{{ contextId }}", 
 "project": "{{ project }}", 
 "userQuery": "{{ userQuery }}"
+}'
+;
+```
+</TabItem>
+<TabItem value="search_operator_sessions">
+
+Calls the list_sessions tool.
+
+```sql
+EXEC google.geminicloudassist.internal.search_operator_sessions 
+@@json=
+'{
+"agentId": "{{ agentId }}", 
+"organization": "{{ organization }}", 
+"pageSize": {{ pageSize }}, 
+"pageToken": "{{ pageToken }}", 
+"project": "{{ project }}"
 }'
 ;
 ```

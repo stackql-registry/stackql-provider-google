@@ -197,35 +197,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_resource_value_configs_get"><CopyableCode code="organizations_resource_value_configs_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-resourceValueConfigsId"><code>resourceValueConfigsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-resource_value_configs_id"><code>resource_value_configs_id</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#organizations_resource_value_configs_list"><CopyableCode code="organizations_resource_value_configs_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#organizations_resource_value_configs_batch_create"><CopyableCode code="organizations_resource_value_configs_batch_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#organizations_resource_value_configs_patch"><CopyableCode code="organizations_resource_value_configs_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-resourceValueConfigsId"><code>resourceValueConfigsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-resource_value_configs_id"><code>resource_value_configs_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#organizations_resource_value_configs_delete"><CopyableCode code="organizations_resource_value_configs_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-resourceValueConfigsId"><code>resourceValueConfigsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-resource_value_configs_id"><code>resource_value_configs_id</code></a></td>
     <td></td>
     <td></td>
 </tr>
@@ -245,30 +245,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
-<tr id="parameter-resourceValueConfigsId">
-    <td><CopyableCode code="resourceValueConfigsId" /></td>
+<tr id="parameter-resource_value_configs_id">
+    <td><CopyableCode code="resource_value_configs_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: resourceValueConfigsId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -300,8 +300,8 @@ sensitiveDataProtectionMapping,
 tagValues,
 updateTime
 FROM google.securitycenter.resource_value_configs
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND resourceValueConfigsId = '{{ resourceValueConfigsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND resource_value_configs_id = '{{ resource_value_configs_id }}' -- required
 ;
 ```
 </TabItem>
@@ -323,9 +323,9 @@ sensitiveDataProtectionMapping,
 tagValues,
 updateTime
 FROM google.securitycenter.resource_value_configs
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -348,11 +348,11 @@ No description available.
 ```sql
 INSERT INTO google.securitycenter.resource_value_configs (
 data__requests,
-organizationsId
+organizations_id
 )
 SELECT 
 '{{ requests }}',
-'{{ organizationsId }}'
+'{{ organizations_id }}'
 RETURNING
 resourceValueConfigs
 ;
@@ -363,8 +363,8 @@ resourceValueConfigs
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: resource_value_configs
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the resource_value_configs resource.
     - name: requests
       value:
@@ -415,9 +415,9 @@ data__scope = '{{ scope }}',
 data__sensitiveDataProtectionMapping = '{{ sensitiveDataProtectionMapping }}',
 data__tagValues = '{{ tagValues }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND resourceValueConfigsId = '{{ resourceValueConfigsId }}' --required
-AND updateMask = '{{ updateMask}}'
+organizations_id = '{{ organizations_id }}' --required
+AND resource_value_configs_id = '{{ resource_value_configs_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 cloudProvider,
@@ -449,8 +449,8 @@ No description available.
 
 ```sql
 DELETE FROM google.securitycenter.resource_value_configs
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND resourceValueConfigsId = '{{ resourceValueConfigsId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND resource_value_configs_id = '{{ resource_value_configs_id }}' --required
 ;
 ```
 </TabItem>

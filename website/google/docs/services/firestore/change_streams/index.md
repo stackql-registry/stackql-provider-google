@@ -132,28 +132,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a>, <a href="#parameter-changeStreamsId"><code>changeStreamsId</code></a></td>
+    <td><a href="#parameter-databases_id"><code>databases_id</code></a>, <a href="#parameter-change_streams_id"><code>change_streams_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets information about a change stream.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a></td>
+    <td><a href="#parameter-databases_id"><code>databases_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Lists all change streams in a database.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a></td>
-    <td><a href="#parameter-changeStreamId"><code>changeStreamId</code></a></td>
+    <td><a href="#parameter-databases_id"><code>databases_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-change_stream_id"><code>change_stream_id</code></a></td>
     <td>Creates a new change stream for the database.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a>, <a href="#parameter-changeStreamsId"><code>changeStreamsId</code></a></td>
+    <td><a href="#parameter-databases_id"><code>databases_id</code></a>, <a href="#parameter-change_streams_id"><code>change_streams_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-etag"><code>etag</code></a></td>
     <td>Deletes a change stream.</td>
 </tr>
@@ -173,25 +173,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-changeStreamsId">
-    <td><CopyableCode code="changeStreamsId" /></td>
+<tr id="parameter-change_streams_id">
+    <td><CopyableCode code="change_streams_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: changeStreamsId)</td>
 </tr>
-<tr id="parameter-databasesId">
-    <td><CopyableCode code="databasesId" /></td>
+<tr id="parameter-databases_id">
+    <td><CopyableCode code="databases_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: databasesId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-changeStreamId">
-    <td><CopyableCode code="changeStreamId" /></td>
+<tr id="parameter-change_stream_id">
+    <td><CopyableCode code="change_stream_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: changeStreamId)</td>
 </tr>
 <tr id="parameter-etag">
     <td><CopyableCode code="etag" /></td>
@@ -225,9 +225,9 @@ retentionPeriod,
 startTime,
 updateTime
 FROM google.firestore.change_streams
-WHERE projectsId = '{{ projectsId }}' -- required
-AND databasesId = '{{ databasesId }}' -- required
-AND changeStreamsId = '{{ changeStreamsId }}' -- required
+WHERE databases_id = '{{ databases_id }}' -- required
+AND change_streams_id = '{{ change_streams_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -239,8 +239,8 @@ Lists all change streams in a database.
 SELECT
 changeStreams
 FROM google.firestore.change_streams
-WHERE projectsId = '{{ projectsId }}' -- required
-AND databasesId = '{{ databasesId }}' -- required
+WHERE databases_id = '{{ databases_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -267,9 +267,9 @@ data__databaseScope,
 data__etag,
 data__name,
 data__retentionPeriod,
+databases_id,
 projectsId,
-databasesId,
-changeStreamId
+change_stream_id
 )
 SELECT 
 '{{ collectionGroupScope }}',
@@ -277,9 +277,9 @@ SELECT
 '{{ etag }}',
 '{{ name }}',
 '{{ retentionPeriod }}',
+'{{ databases_id }}',
 '{{ projectsId }}',
-'{{ databasesId }}',
-'{{ changeStreamId }}'
+'{{ change_stream_id }}'
 RETURNING
 name,
 collectionGroupScope,
@@ -297,11 +297,11 @@ updateTime
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: change_streams
   props:
+    - name: databases_id
+      value: "{{ databases_id }}"
+      description: Required parameter for the change_streams resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the change_streams resource.
-    - name: databasesId
-      value: "{{ databasesId }}"
       description: Required parameter for the change_streams resource.
     - name: collectionGroupScope
       description: |
@@ -324,8 +324,8 @@ updateTime
       value: "{{ retentionPeriod }}"
       description: |
         Required. The retention period of the change stream. This is the amount of time a change event is available on the change stream. Must be from 1 to 7 days, inclusive. The retention_period must be in day granularity, i.e. it must be a multiple of 24 hours.
-    - name: changeStreamId
-      value: "{{ changeStreamId }}"
+    - name: change_stream_id
+      value: "{{ change_stream_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -346,9 +346,9 @@ Deletes a change stream.
 
 ```sql
 DELETE FROM google.firestore.change_streams
-WHERE projectsId = '{{ projectsId }}' --required
-AND databasesId = '{{ databasesId }}' --required
-AND changeStreamsId = '{{ changeStreamsId }}' --required
+WHERE databases_id = '{{ databases_id }}' --required
+AND change_streams_id = '{{ change_streams_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 AND etag = '{{ etag }}'
 ;
 ```

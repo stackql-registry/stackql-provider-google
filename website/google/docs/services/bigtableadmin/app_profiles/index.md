@@ -167,36 +167,36 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-appProfilesId"><code>appProfilesId</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-app_profiles_id"><code>app_profiles_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets information about an app profile.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists information about app profiles in an instance.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
-    <td><a href="#parameter-appProfileId"><code>appProfileId</code></a>, <a href="#parameter-ignoreWarnings"><code>ignoreWarnings</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-app_profile_id"><code>app_profile_id</code></a>, <a href="#parameter-ignore_warnings"><code>ignore_warnings</code></a></td>
     <td>Creates an app profile within an instance.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-appProfilesId"><code>appProfilesId</code></a></td>
-    <td><a href="#parameter-ignoreWarnings"><code>ignoreWarnings</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-app_profiles_id"><code>app_profiles_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-ignore_warnings"><code>ignore_warnings</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates an app profile within an instance.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-appProfilesId"><code>appProfilesId</code></a></td>
-    <td><a href="#parameter-ignoreWarnings"><code>ignoreWarnings</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-app_profiles_id"><code>app_profiles_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-ignore_warnings"><code>ignore_warnings</code></a></td>
     <td>Deletes an app profile from an instance.</td>
 </tr>
 </tbody>
@@ -215,45 +215,45 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-appProfilesId">
-    <td><CopyableCode code="appProfilesId" /></td>
+<tr id="parameter-app_profiles_id">
+    <td><CopyableCode code="app_profiles_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: appProfilesId)</td>
 </tr>
-<tr id="parameter-instancesId">
-    <td><CopyableCode code="instancesId" /></td>
+<tr id="parameter-instances_id">
+    <td><CopyableCode code="instances_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: instancesId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-appProfileId">
-    <td><CopyableCode code="appProfileId" /></td>
+<tr id="parameter-app_profile_id">
+    <td><CopyableCode code="app_profile_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: appProfileId)</td>
 </tr>
-<tr id="parameter-ignoreWarnings">
-    <td><CopyableCode code="ignoreWarnings" /></td>
+<tr id="parameter-ignore_warnings">
+    <td><CopyableCode code="ignore_warnings" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: ignoreWarnings)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -282,9 +282,9 @@ priority,
 singleClusterRouting,
 standardIsolation
 FROM google.bigtableadmin.app_profiles
-WHERE projectsId = '{{ projectsId }}' -- required
-AND instancesId = '{{ instancesId }}' -- required
-AND appProfilesId = '{{ appProfilesId }}' -- required
+WHERE instances_id = '{{ instances_id }}' -- required
+AND app_profiles_id = '{{ app_profiles_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -303,10 +303,10 @@ priority,
 singleClusterRouting,
 standardIsolation
 FROM google.bigtableadmin.app_profiles
-WHERE projectsId = '{{ projectsId }}' -- required
-AND instancesId = '{{ instancesId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE instances_id = '{{ instances_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -336,10 +336,10 @@ data__name,
 data__priority,
 data__singleClusterRouting,
 data__standardIsolation,
+instances_id,
 projectsId,
-instancesId,
-appProfileId,
-ignoreWarnings
+app_profile_id,
+ignore_warnings
 )
 SELECT 
 '{{ dataBoostIsolationReadOnly }}',
@@ -350,10 +350,10 @@ SELECT
 '{{ priority }}',
 '{{ singleClusterRouting }}',
 '{{ standardIsolation }}',
+'{{ instances_id }}',
 '{{ projectsId }}',
-'{{ instancesId }}',
-'{{ appProfileId }}',
-'{{ ignoreWarnings }}'
+'{{ app_profile_id }}',
+'{{ ignore_warnings }}'
 RETURNING
 name,
 dataBoostIsolationReadOnly,
@@ -371,11 +371,11 @@ standardIsolation
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: app_profiles
   props:
+    - name: instances_id
+      value: "{{ instances_id }}"
+      description: Required parameter for the app_profiles resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the app_profiles resource.
-    - name: instancesId
-      value: "{{ instancesId }}"
       description: Required parameter for the app_profiles resource.
     - name: dataBoostIsolationReadOnly
       description: |
@@ -418,10 +418,10 @@ standardIsolation
       value:
         memoryConfig: "{{ memoryConfig }}"
         priority: "{{ priority }}"
-    - name: appProfileId
-      value: "{{ appProfileId }}"
-    - name: ignoreWarnings
-      value: {{ ignoreWarnings }}
+    - name: app_profile_id
+      value: "{{ app_profile_id }}"
+    - name: ignore_warnings
+      value: {{ ignore_warnings }}
 `}</CodeBlock>
 
 </TabItem>
@@ -452,11 +452,11 @@ data__priority = '{{ priority }}',
 data__singleClusterRouting = '{{ singleClusterRouting }}',
 data__standardIsolation = '{{ standardIsolation }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND instancesId = '{{ instancesId }}' --required
-AND appProfilesId = '{{ appProfilesId }}' --required
-AND ignoreWarnings = {{ ignoreWarnings}}
-AND updateMask = '{{ updateMask}}'
+instances_id = '{{ instances_id }}' --required
+AND app_profiles_id = '{{ app_profiles_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND ignore_warnings = {{ ignore_warnings}}
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -482,10 +482,10 @@ Deletes an app profile from an instance.
 
 ```sql
 DELETE FROM google.bigtableadmin.app_profiles
-WHERE projectsId = '{{ projectsId }}' --required
-AND instancesId = '{{ instancesId }}' --required
-AND appProfilesId = '{{ appProfilesId }}' --required
-AND ignoreWarnings = '{{ ignoreWarnings }}'
+WHERE instances_id = '{{ instances_id }}' --required
+AND app_profiles_id = '{{ app_profiles_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND ignore_warnings = '{{ ignore_warnings }}'
 ;
 ```
 </TabItem>

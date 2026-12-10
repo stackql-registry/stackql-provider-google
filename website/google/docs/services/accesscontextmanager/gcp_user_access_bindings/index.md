@@ -53,22 +53,22 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="name" /></td>
     <td><code>string</code></td>
-    <td>Immutable. Assigned by the server during creation. The last segment has an arbitrary length and has only URI unreserved characters (as defined by [RFC 3986 Section 2.3](https://tools.ietf.org/html/rfc3986#section-2.3)). Should not be specified by the client during creation. Example: "organizations/256/gcpUserAccessBindings/b3-BhcX_Ud5N"</td>
+    <td>Immutable. Assigned by the server during creation. The last segment has an arbitrary length and has only URI unreserved characters (as defined by [RFC 3986 Section 2.3](https://tools.ietf.org/html/rfc3986#section-2.3)). Should not be specified by the client during creation. Example: `"organizations/256/gcpUserAccessBindings/b3-BhcX_Ud5N"`</td>
 </tr>
 <tr>
     <td><CopyableCode code="accessLevels" /></td>
     <td><code>array</code></td>
-    <td>Optional. Access level that a user must have to be granted access. Only one access level is supported, not multiple. This repeated field must have exactly one element. Example: "accessPolicies/9522/accessLevels/device_trusted"</td>
+    <td>Optional. Access level that a user must have to be granted access. Only one access level is supported, not multiple. This repeated field must have exactly one element. Example: `"accessPolicies/9522/accessLevels/device_trusted"`</td>
 </tr>
 <tr>
     <td><CopyableCode code="dryRunAccessLevels" /></td>
     <td><code>array</code></td>
-    <td>Optional. Dry run access level that will be evaluated but will not be enforced. The access denial based on dry run policy will be logged. Only one access level is supported, not multiple. This list must have exactly one element. Example: "accessPolicies/9522/accessLevels/device_trusted"</td>
+    <td>Optional. Dry-run access level that is evaluated, but not enforced. Any access denial based on the dry-run policy is logged. Only one access level is supported, not multiple. This list must have exactly one element. Example: `"accessPolicies/9522/accessLevels/device_trusted"`</td>
 </tr>
 <tr>
     <td><CopyableCode code="groupKey" /></td>
     <td><code>string</code></td>
-    <td>Optional. Immutable. Google Group id whose users are subject to this binding's restrictions. See "id" in the [Google Workspace Directory API's Group Resource] (https://developers.google.com/admin-sdk/directory/v1/reference/groups#resource). If a group's email address/alias is changed, this resource will continue to point at the changed group. This field does not accept group email addresses or aliases. Example: "01d520gv4vjcrht"</td>
+    <td>Optional. Immutable. Google Group ID whose users are subject to this binding's restrictions. See "id" in the [Google Workspace Directory API's Group Resource] (https://developers.google.com/admin-sdk/directory/v1/reference/groups#resource). If a group's email address or alias is changed, this resource will continue to point at the changed group. This field does not accept group email addresses or aliases. Example: `"01d520gv4vjcrht"`</td>
 </tr>
 <tr>
     <td><CopyableCode code="principal" /></td>
@@ -76,14 +76,9 @@ The following fields are returned by `SELECT` queries:
     <td>Optional. Immutable. The principal that is subject to the access policies in this policy binding. (id: Principal)</td>
 </tr>
 <tr>
-    <td><CopyableCode code="restrictedClientApplications" /></td>
-    <td><code>array</code></td>
-    <td>Optional. Deprecated: Use `scoped_access_settings` instead. A list of applications that are subject to this binding's restrictions. If the list is empty, the binding restrictions will universally apply to all applications.</td>
-</tr>
-<tr>
     <td><CopyableCode code="scopedAccessSettings" /></td>
     <td><code>array</code></td>
-    <td>Optional. A list of scoped access settings that set this binding's restrictions on a subset of applications. This field cannot be set if restricted_client_applications is set.</td>
+    <td>Optional. A list of scoped access settings that set this binding's restrictions on a subset of applications.</td>
 </tr>
 <tr>
     <td><CopyableCode code="sessionSettings" /></td>
@@ -107,22 +102,22 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="name" /></td>
     <td><code>string</code></td>
-    <td>Immutable. Assigned by the server during creation. The last segment has an arbitrary length and has only URI unreserved characters (as defined by [RFC 3986 Section 2.3](https://tools.ietf.org/html/rfc3986#section-2.3)). Should not be specified by the client during creation. Example: "organizations/256/gcpUserAccessBindings/b3-BhcX_Ud5N"</td>
+    <td>Immutable. Assigned by the server during creation. The last segment has an arbitrary length and has only URI unreserved characters (as defined by [RFC 3986 Section 2.3](https://tools.ietf.org/html/rfc3986#section-2.3)). Should not be specified by the client during creation. Example: `"organizations/256/gcpUserAccessBindings/b3-BhcX_Ud5N"`</td>
 </tr>
 <tr>
     <td><CopyableCode code="accessLevels" /></td>
     <td><code>array</code></td>
-    <td>Optional. Access level that a user must have to be granted access. Only one access level is supported, not multiple. This repeated field must have exactly one element. Example: "accessPolicies/9522/accessLevels/device_trusted"</td>
+    <td>Optional. Access level that a user must have to be granted access. Only one access level is supported, not multiple. This repeated field must have exactly one element. Example: `"accessPolicies/9522/accessLevels/device_trusted"`</td>
 </tr>
 <tr>
     <td><CopyableCode code="dryRunAccessLevels" /></td>
     <td><code>array</code></td>
-    <td>Optional. Dry run access level that will be evaluated but will not be enforced. The access denial based on dry run policy will be logged. Only one access level is supported, not multiple. This list must have exactly one element. Example: "accessPolicies/9522/accessLevels/device_trusted"</td>
+    <td>Optional. Dry-run access level that is evaluated, but not enforced. Any access denial based on the dry-run policy is logged. Only one access level is supported, not multiple. This list must have exactly one element. Example: `"accessPolicies/9522/accessLevels/device_trusted"`</td>
 </tr>
 <tr>
     <td><CopyableCode code="groupKey" /></td>
     <td><code>string</code></td>
-    <td>Optional. Immutable. Google Group id whose users are subject to this binding's restrictions. See "id" in the [Google Workspace Directory API's Group Resource] (https://developers.google.com/admin-sdk/directory/v1/reference/groups#resource). If a group's email address/alias is changed, this resource will continue to point at the changed group. This field does not accept group email addresses or aliases. Example: "01d520gv4vjcrht"</td>
+    <td>Optional. Immutable. Google Group ID whose users are subject to this binding's restrictions. See "id" in the [Google Workspace Directory API's Group Resource] (https://developers.google.com/admin-sdk/directory/v1/reference/groups#resource). If a group's email address or alias is changed, this resource will continue to point at the changed group. This field does not accept group email addresses or aliases. Example: `"01d520gv4vjcrht"`</td>
 </tr>
 <tr>
     <td><CopyableCode code="principal" /></td>
@@ -130,14 +125,9 @@ The following fields are returned by `SELECT` queries:
     <td>Optional. Immutable. The principal that is subject to the access policies in this policy binding. (id: Principal)</td>
 </tr>
 <tr>
-    <td><CopyableCode code="restrictedClientApplications" /></td>
-    <td><code>array</code></td>
-    <td>Optional. Deprecated: Use `scoped_access_settings` instead. A list of applications that are subject to this binding's restrictions. If the list is empty, the binding restrictions will universally apply to all applications.</td>
-</tr>
-<tr>
     <td><CopyableCode code="scopedAccessSettings" /></td>
     <td><code>array</code></td>
-    <td>Optional. A list of scoped access settings that set this binding's restrictions on a subset of applications. This field cannot be set if restricted_client_applications is set.</td>
+    <td>Optional. A list of scoped access settings that set this binding's restrictions on a subset of applications.</td>
 </tr>
 <tr>
     <td><CopyableCode code="sessionSettings" /></td>
@@ -167,35 +157,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-gcpUserAccessBindingsId"><code>gcpUserAccessBindingsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-gcp_user_access_bindings_id"><code>gcp_user_access_bindings_id</code></a></td>
     <td></td>
     <td>Gets the GcpUserAccessBinding with the given name.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all GcpUserAccessBindings for a Google Cloud organization.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
     <td></td>
     <td>Creates a GcpUserAccessBinding. If the client specifies a name, the server ignores it. Fails if a resource already exists with the same group_key. Completion of this long-running operation does not necessarily signify that the new binding is deployed onto all affected users, which may take more time.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-gcpUserAccessBindingsId"><code>gcpUserAccessBindingsId</code></a></td>
-    <td><a href="#parameter-append"><code>append</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-gcp_user_access_bindings_id"><code>gcp_user_access_bindings_id</code></a></td>
+    <td><a href="#parameter-append"><code>append</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a GcpUserAccessBinding. Completion of this long-running operation does not necessarily signify that the changed binding is deployed onto all affected users, which may take more time.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-gcpUserAccessBindingsId"><code>gcpUserAccessBindingsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-gcp_user_access_bindings_id"><code>gcp_user_access_bindings_id</code></a></td>
     <td></td>
     <td>Deletes a GcpUserAccessBinding. Completion of this long-running operation does not necessarily signify that the binding deletion is deployed onto all affected users, which may take more time.</td>
 </tr>
@@ -215,15 +205,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-gcpUserAccessBindingsId">
-    <td><CopyableCode code="gcpUserAccessBindingsId" /></td>
+<tr id="parameter-gcp_user_access_bindings_id">
+    <td><CopyableCode code="gcp_user_access_bindings_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: gcpUserAccessBindingsId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
 <tr id="parameter-append">
     <td><CopyableCode code="append" /></td>
@@ -235,20 +225,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -273,12 +263,11 @@ accessLevels,
 dryRunAccessLevels,
 groupKey,
 principal,
-restrictedClientApplications,
 scopedAccessSettings,
 sessionSettings
 FROM google.accesscontextmanager.gcp_user_access_bindings
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND gcpUserAccessBindingsId = '{{ gcpUserAccessBindingsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND gcp_user_access_bindings_id = '{{ gcp_user_access_bindings_id }}' -- required
 ;
 ```
 </TabItem>
@@ -293,14 +282,13 @@ accessLevels,
 dryRunAccessLevels,
 groupKey,
 principal,
-restrictedClientApplications,
 scopedAccessSettings,
 sessionSettings
 FROM google.accesscontextmanager.gcp_user_access_bindings
-WHERE organizationsId = '{{ organizationsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -327,10 +315,9 @@ data__dryRunAccessLevels,
 data__groupKey,
 data__name,
 data__principal,
-data__restrictedClientApplications,
 data__scopedAccessSettings,
 data__sessionSettings,
-organizationsId
+organizations_id
 )
 SELECT 
 '{{ accessLevels }}',
@@ -338,10 +325,9 @@ SELECT
 '{{ groupKey }}',
 '{{ name }}',
 '{{ principal }}',
-'{{ restrictedClientApplications }}',
 '{{ scopedAccessSettings }}',
 '{{ sessionSettings }}',
-'{{ organizationsId }}'
+'{{ organizations_id }}'
 RETURNING
 name,
 done,
@@ -356,27 +342,27 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: gcp_user_access_bindings
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the gcp_user_access_bindings resource.
     - name: accessLevels
       value:
         - "{{ accessLevels }}"
       description: |
-        Optional. Access level that a user must have to be granted access. Only one access level is supported, not multiple. This repeated field must have exactly one element. Example: "accessPolicies/9522/accessLevels/device_trusted"
+        Optional. Access level that a user must have to be granted access. Only one access level is supported, not multiple. This repeated field must have exactly one element. Example: \`"accessPolicies/9522/accessLevels/device_trusted"\`
     - name: dryRunAccessLevels
       value:
         - "{{ dryRunAccessLevels }}"
       description: |
-        Optional. Dry run access level that will be evaluated but will not be enforced. The access denial based on dry run policy will be logged. Only one access level is supported, not multiple. This list must have exactly one element. Example: "accessPolicies/9522/accessLevels/device_trusted"
+        Optional. Dry-run access level that is evaluated, but not enforced. Any access denial based on the dry-run policy is logged. Only one access level is supported, not multiple. This list must have exactly one element. Example: \`"accessPolicies/9522/accessLevels/device_trusted"\`
     - name: groupKey
       value: "{{ groupKey }}"
       description: |
-        Optional. Immutable. Google Group id whose users are subject to this binding's restrictions. See "id" in the [Google Workspace Directory API's Group Resource] (https://developers.google.com/admin-sdk/directory/v1/reference/groups#resource). If a group's email address/alias is changed, this resource will continue to point at the changed group. This field does not accept group email addresses or aliases. Example: "01d520gv4vjcrht"
+        Optional. Immutable. Google Group ID whose users are subject to this binding's restrictions. See "id" in the [Google Workspace Directory API's Group Resource] (https://developers.google.com/admin-sdk/directory/v1/reference/groups#resource). If a group's email address or alias is changed, this resource will continue to point at the changed group. This field does not accept group email addresses or aliases. Example: \`"01d520gv4vjcrht"\`
     - name: name
       value: "{{ name }}"
       description: |
-        Immutable. Assigned by the server during creation. The last segment has an arbitrary length and has only URI unreserved characters (as defined by [RFC 3986 Section 2.3](https://tools.ietf.org/html/rfc3986#section-2.3)). Should not be specified by the client during creation. Example: "organizations/256/gcpUserAccessBindings/b3-BhcX_Ud5N"
+        Immutable. Assigned by the server during creation. The last segment has an arbitrary length and has only URI unreserved characters (as defined by [RFC 3986 Section 2.3](https://tools.ietf.org/html/rfc3986#section-2.3)). Should not be specified by the client during creation. Example: \`"organizations/256/gcpUserAccessBindings/b3-BhcX_Ud5N"\`
     - name: principal
       description: |
         Optional. Immutable. The principal that is subject to the access policies in this policy binding.
@@ -384,15 +370,9 @@ response
         federatedPrincipal: "{{ federatedPrincipal }}"
         serviceAccount: "{{ serviceAccount }}"
         serviceAccountProjectNumber: "{{ serviceAccountProjectNumber }}"
-    - name: restrictedClientApplications
-      description: |
-        Optional. Deprecated: Use \`scoped_access_settings\` instead. A list of applications that are subject to this binding's restrictions. If the list is empty, the binding restrictions will universally apply to all applications.
-      value:
-        - clientId: "{{ clientId }}"
-          name: "{{ name }}"
     - name: scopedAccessSettings
       description: |
-        Optional. A list of scoped access settings that set this binding's restrictions on a subset of applications. This field cannot be set if restricted_client_applications is set.
+        Optional. A list of scoped access settings that set this binding's restrictions on a subset of applications.
       value:
         - activeSettings:
             accessLevels:
@@ -454,14 +434,13 @@ data__dryRunAccessLevels = '{{ dryRunAccessLevels }}',
 data__groupKey = '{{ groupKey }}',
 data__name = '{{ name }}',
 data__principal = '{{ principal }}',
-data__restrictedClientApplications = '{{ restrictedClientApplications }}',
 data__scopedAccessSettings = '{{ scopedAccessSettings }}',
 data__sessionSettings = '{{ sessionSettings }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND gcpUserAccessBindingsId = '{{ gcpUserAccessBindingsId }}' --required
+organizations_id = '{{ organizations_id }}' --required
+AND gcp_user_access_bindings_id = '{{ gcp_user_access_bindings_id }}' --required
 AND append = {{ append}}
-AND updateMask = '{{ updateMask}}'
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -487,8 +466,8 @@ Deletes a GcpUserAccessBinding. Completion of this long-running operation does n
 
 ```sql
 DELETE FROM google.accesscontextmanager.gcp_user_access_bindings
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND gcpUserAccessBindingsId = '{{ gcpUserAccessBindingsId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND gcp_user_access_bindings_id = '{{ gcp_user_access_bindings_id }}' --required
 ;
 ```
 </TabItem>

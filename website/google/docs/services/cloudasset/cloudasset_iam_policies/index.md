@@ -247,6 +247,8 @@ AND names = '{{ names }}'
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
     defaultValue="analyze_iam_policy"
     values={[

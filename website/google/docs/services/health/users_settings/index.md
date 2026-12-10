@@ -52,7 +52,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="name" /></td>
     <td><code>string</code></td>
-    <td>Identifier. The resource name of this Settings resource. Format: `users/&#123;user&#125;/settings` Example: `users/1234567890/settings` or `users/me/settings` The &#123;user&#125; ID is a system-generated Google Health API user ID, a string of 1-63 characters consisting of lowercase and uppercase letters, numbers, and hyphens. The literal `me` can also be used to refer to the authenticated user.</td>
+    <td>Identifier. The resource name of this Settings resource. Format: `users/&#123;user&#125;/settings` Example: `users/1234567890/settings` or `users/me/settings` The &#123;user&#125; ID is a system-generated Google Health API user ID, a string of 1-63 characters consisting of lowercase and uppercase letters, numbers, and hyphens. The literal `me` can also be used to refer to the authenticated user. This field is read-only.</td>
 </tr>
 <tr>
     <td><CopyableCode code="autoStrideEnabled" /></td>
@@ -147,16 +147,16 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_settings"><CopyableCode code="get_settings" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-usersId"><code>usersId</code></a></td>
+    <td><a href="#parameter-users_id"><code>users_id</code></a></td>
     <td></td>
     <td>Returns user settings details.</td>
 </tr>
 <tr>
     <td><a href="#update_settings"><CopyableCode code="update_settings" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-usersId"><code>usersId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
-    <td>Updates the user's settings details.</td>
+    <td><a href="#parameter-users_id"><code>users_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
+    <td>Updates the user's settings details. Setting enum fields to `*_UNSPECIFIED` values is not supported and returns an `INVALID_ARGUMENT` error.</td>
 </tr>
 </tbody>
 </table>
@@ -174,15 +174,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-usersId">
-    <td><CopyableCode code="usersId" /></td>
+<tr id="parameter-users_id">
+    <td><CopyableCode code="users_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: usersId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -217,7 +217,7 @@ utcOffset,
 waterUnit,
 weightUnit
 FROM google.health.users_settings
-WHERE usersId = '{{ usersId }}' -- required
+WHERE users_id = '{{ users_id }}' -- required
 ;
 ```
 </TabItem>
@@ -234,7 +234,7 @@ WHERE usersId = '{{ usersId }}' -- required
 >
 <TabItem value="update_settings">
 
-Updates the user's settings details.
+Updates the user's settings details. Setting enum fields to `*_UNSPECIFIED` values is not supported and returns an `INVALID_ARGUMENT` error.
 
 ```sql
 UPDATE google.health.users_settings
@@ -254,8 +254,8 @@ data__utcOffset = '{{ utcOffset }}',
 data__waterUnit = '{{ waterUnit }}',
 data__weightUnit = '{{ weightUnit }}'
 WHERE 
-usersId = '{{ usersId }}' --required
-AND updateMask = '{{ updateMask}}'
+users_id = '{{ users_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 autoStrideEnabled,

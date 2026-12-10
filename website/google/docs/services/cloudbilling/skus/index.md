@@ -112,8 +112,8 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-servicesId"><code>servicesId</code></a></td>
-    <td><a href="#parameter-currencyCode"><code>currencyCode</code></a>, <a href="#parameter-endTime"><code>endTime</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-startTime"><code>startTime</code></a></td>
+    <td><a href="#parameter-services_id"><code>services_id</code></a></td>
+    <td><a href="#parameter-currency_code"><code>currency_code</code></a>, <a href="#parameter-end_time"><code>end_time</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-start_time"><code>start_time</code></a></td>
     <td>Lists all publicly available SKUs for a given cloud service.</td>
 </tr>
 </tbody>
@@ -132,35 +132,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-servicesId">
-    <td><CopyableCode code="servicesId" /></td>
+<tr id="parameter-services_id">
+    <td><CopyableCode code="services_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: servicesId)</td>
 </tr>
-<tr id="parameter-currencyCode">
-    <td><CopyableCode code="currencyCode" /></td>
+<tr id="parameter-currency_code">
+    <td><CopyableCode code="currency_code" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: currencyCode)</td>
 </tr>
-<tr id="parameter-endTime">
-    <td><CopyableCode code="endTime" /></td>
+<tr id="parameter-end_time">
+    <td><CopyableCode code="end_time" /></td>
     <td><code>string (google-datetime)</code></td>
-    <td></td>
+    <td> (wire: endTime)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-startTime">
-    <td><CopyableCode code="startTime" /></td>
+<tr id="parameter-start_time">
+    <td><CopyableCode code="start_time" /></td>
     <td><code>string (google-datetime)</code></td>
-    <td></td>
+    <td> (wire: startTime)</td>
 </tr>
 </tbody>
 </table>
@@ -188,12 +188,12 @@ serviceProviderName,
 serviceRegions,
 skuId
 FROM google.cloudbilling.skus
-WHERE servicesId = '{{ servicesId }}' -- required
-AND currencyCode = '{{ currencyCode }}'
-AND endTime = '{{ endTime }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND startTime = '{{ startTime }}'
+WHERE services_id = '{{ services_id }}' -- required
+AND currency_code = '{{ currency_code }}'
+AND end_time = '{{ end_time }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND start_time = '{{ start_time }}'
 ;
 ```
 </TabItem>

@@ -347,42 +347,42 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_models_versions_get"><CopyableCode code="projects_models_versions_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a>, <a href="#parameter-versionsId"><code>versionsId</code></a></td>
+    <td><a href="#parameter-models_id"><code>models_id</code></a>, <a href="#parameter-versions_id"><code>versions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets information about a model version. Models can have multiple versions. You can call projects.models.versions.list to get the same information that this method returns for all of the versions of a model.</td>
 </tr>
 <tr>
     <td><a href="#projects_models_versions_list"><CopyableCode code="projects_models_versions_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-models_id"><code>models_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Gets basic information about all the versions of a model. If you expect that a model has many versions, or if you need to handle only a limited number of results at a time, you can request that the list be retrieved in batches (called pages). If there are no versions that match the request parameters, the list request returns an empty response body: &#123;&#125;.</td>
 </tr>
 <tr>
     <td><a href="#projects_models_versions_create"><CopyableCode code="projects_models_versions_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a></td>
+    <td><a href="#parameter-models_id"><code>models_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates a new version of a model from a trained TensorFlow model. If the version created in the cloud by this call is the first deployed version of the specified model, it will be made the default version of the model. When you add a version to a model that already has one or more versions, the default version does not automatically change. If you want a new version to be the default, you must call projects.models.versions.setDefault.</td>
 </tr>
 <tr>
     <td><a href="#projects_models_versions_patch"><CopyableCode code="projects_models_versions_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a>, <a href="#parameter-versionsId"><code>versionsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-models_id"><code>models_id</code></a>, <a href="#parameter-versions_id"><code>versions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the specified Version resource. Currently the only update-able fields are `description`, `requestLoggingConfig`, `autoScaling.minNodes`, and `manualScaling.nodes`.</td>
 </tr>
 <tr>
     <td><a href="#projects_models_versions_delete"><CopyableCode code="projects_models_versions_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a>, <a href="#parameter-versionsId"><code>versionsId</code></a></td>
+    <td><a href="#parameter-models_id"><code>models_id</code></a>, <a href="#parameter-versions_id"><code>versions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a model version. Each model can have multiple versions deployed and in use at any given time. Use this method to remove a single version. Note: You cannot delete the version that is set as the default version of the model unless it is the only remaining version.</td>
 </tr>
 <tr>
     <td><a href="#projects_models_versions_set_default"><CopyableCode code="projects_models_versions_set_default" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a>, <a href="#parameter-versionsId"><code>versionsId</code></a></td>
+    <td><a href="#parameter-modelsId"><code>modelsId</code></a>, <a href="#parameter-versionsId"><code>versionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Designates a version to be the default for the model. The default version is used for prediction requests made against the model that don't specify a version. The first version to be created for a model is automatically set as the default. You must make any subsequent changes to the default version setting manually using this method.</td>
 </tr>
@@ -407,35 +407,45 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-models_id">
+    <td><CopyableCode code="models_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: modelsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-versionsId">
     <td><CopyableCode code="versionsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-versions_id">
+    <td><CopyableCode code="versions_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: versionsId)</td>
+</tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -482,9 +492,9 @@ runtimeVersion,
 serviceAccount,
 state
 FROM google.ml.versions
-WHERE projectsId = '{{ projectsId }}' -- required
-AND modelsId = '{{ modelsId }}' -- required
-AND versionsId = '{{ versionsId }}' -- required
+WHERE models_id = '{{ models_id }}' -- required
+AND versions_id = '{{ versions_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -521,11 +531,11 @@ runtimeVersion,
 serviceAccount,
 state
 FROM google.ml.versions
-WHERE projectsId = '{{ projectsId }}' -- required
-AND modelsId = '{{ modelsId }}' -- required
+WHERE models_id = '{{ models_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -571,8 +581,8 @@ data__routes,
 data__runtimeVersion,
 data__serviceAccount,
 data__state,
-projectsId,
-modelsId
+models_id,
+projectsId
 )
 SELECT 
 '{{ acceleratorConfig }}',
@@ -599,8 +609,8 @@ SELECT
 '{{ runtimeVersion }}',
 '{{ serviceAccount }}',
 '{{ state }}',
-'{{ projectsId }}',
-'{{ modelsId }}'
+'{{ models_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 done,
@@ -615,11 +625,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: versions
   props:
+    - name: models_id
+      value: "{{ models_id }}"
+      description: Required parameter for the versions resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the versions resource.
-    - name: modelsId
-      value: "{{ modelsId }}"
       description: Required parameter for the versions resource.
     - name: acceleratorConfig
       description: |
@@ -794,10 +804,10 @@ data__runtimeVersion = '{{ runtimeVersion }}',
 data__serviceAccount = '{{ serviceAccount }}',
 data__state = '{{ state }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND modelsId = '{{ modelsId }}' --required
-AND versionsId = '{{ versionsId }}' --required
-AND updateMask = '{{ updateMask}}'
+models_id = '{{ models_id }}' --required
+AND versions_id = '{{ versions_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -823,9 +833,9 @@ Deletes a model version. Each model can have multiple versions deployed and in u
 
 ```sql
 DELETE FROM google.ml.versions
-WHERE projectsId = '{{ projectsId }}' --required
-AND modelsId = '{{ modelsId }}' --required
-AND versionsId = '{{ versionsId }}' --required
+WHERE models_id = '{{ models_id }}' --required
+AND versions_id = '{{ versions_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -833,6 +843,8 @@ AND versionsId = '{{ versionsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_models_versions_set_default"
@@ -846,9 +858,9 @@ Designates a version to be the default for the model. The default version is use
 
 ```sql
 EXEC google.ml.versions.projects_models_versions_set_default 
-@projectsId='{{ projectsId }}' --required, 
 @modelsId='{{ modelsId }}' --required, 
-@versionsId='{{ versionsId }}' --required
+@versionsId='{{ versionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>

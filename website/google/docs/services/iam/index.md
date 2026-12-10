@@ -18,7 +18,7 @@ iam service documentation.
 
 :::info[Service Summary]
 
-total resources: __25__  
+total resources: __28__  
 
 :::
 
@@ -26,6 +26,7 @@ total resources: __25__
 <div class="row">
 <div class="providerDocColumn">
 <a href="/services/iam/iam_policies/">iam_policies</a><br />
+<a href="/services/iam/installed_apps/">installed_apps</a><br />
 <a href="/services/iam/managed_identities/">managed_identities</a><br />
 <a href="/services/iam/managed_identities_attestation_rules/">managed_identities_attestation_rules</a><br />
 <a href="/services/iam/namespaces/">namespaces</a><br />
@@ -35,11 +36,13 @@ total resources: __25__
 <a href="/services/iam/permissions/">permissions</a><br />
 <a href="/services/iam/roles/">roles</a><br />
 <a href="/services/iam/scim_tenants/">scim_tenants</a><br />
+<a href="/services/iam/scim_tenants_iam_policies/">scim_tenants_iam_policies</a><br />
 <a href="/services/iam/service_account_keys/">service_account_keys</a><br />
-<a href="/services/iam/service_accounts/">service_accounts</a><br />
-<a href="/services/iam/service_accounts_iam_policies/">service_accounts_iam_policies</a>
+<a href="/services/iam/service_accounts/">service_accounts</a>
 </div>
 <div class="providerDocColumn">
+<a href="/services/iam/service_accounts_iam_policies/">service_accounts_iam_policies</a><br />
+<a href="/services/iam/subjects/">subjects</a><br />
 <a href="/services/iam/tokens/">tokens</a><br />
 <a href="/services/iam/workforce_pool_provider_keys/">workforce_pool_provider_keys</a><br />
 <a href="/services/iam/workforce_pool_providers/">workforce_pool_providers</a><br />

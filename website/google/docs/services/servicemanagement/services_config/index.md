@@ -217,8 +217,8 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_config"><CopyableCode code="get_config" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-serviceName"><code>serviceName</code></a></td>
-    <td><a href="#parameter-configId"><code>configId</code></a>, <a href="#parameter-view"><code>view</code></a></td>
+    <td><a href="#parameter-service_name"><code>service_name</code></a></td>
+    <td><a href="#parameter-config_id"><code>config_id</code></a>, <a href="#parameter-view"><code>view</code></a></td>
     <td>Gets a service configuration (version) for a managed service.</td>
 </tr>
 </tbody>
@@ -237,15 +237,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-serviceName">
-    <td><CopyableCode code="serviceName" /></td>
+<tr id="parameter-service_name">
+    <td><CopyableCode code="service_name" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: serviceName)</td>
 </tr>
-<tr id="parameter-configId">
-    <td><CopyableCode code="configId" /></td>
+<tr id="parameter-config_id">
+    <td><CopyableCode code="config_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: configId)</td>
 </tr>
 <tr id="parameter-view">
     <td><CopyableCode code="view" /></td>
@@ -299,8 +299,8 @@ title,
 types,
 usage
 FROM google.servicemanagement.services_config
-WHERE serviceName = '{{ serviceName }}' -- required
-AND configId = '{{ configId }}'
+WHERE service_name = '{{ service_name }}' -- required
+AND config_id = '{{ config_id }}'
 AND view = '{{ view }}'
 ;
 ```

@@ -907,203 +907,203 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#billing_accounts_sinks_get"><CopyableCode code="billing_accounts_sinks_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-billingAccountsId"><code>billingAccountsId</code></a>, <a href="#parameter-sinksId"><code>sinksId</code></a></td>
+    <td><a href="#parameter-billing_accounts_id"><code>billing_accounts_id</code></a>, <a href="#parameter-sinks_id"><code>sinks_id</code></a></td>
     <td></td>
     <td>Gets a sink.</td>
 </tr>
 <tr>
     <td><a href="#folders_sinks_get"><CopyableCode code="folders_sinks_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-sinksId"><code>sinksId</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-sinks_id"><code>sinks_id</code></a></td>
     <td></td>
     <td>Gets a sink.</td>
 </tr>
 <tr>
     <td><a href="#organizations_sinks_get"><CopyableCode code="organizations_sinks_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-sinksId"><code>sinksId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-sinks_id"><code>sinks_id</code></a></td>
     <td></td>
     <td>Gets a sink.</td>
 </tr>
 <tr>
     <td><a href="#projects_sinks_get"><CopyableCode code="projects_sinks_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-sinksId"><code>sinksId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-sinks_id"><code>sinks_id</code></a></td>
     <td></td>
     <td>Gets a sink.</td>
 </tr>
 <tr>
     <td><a href="#sinks_list"><CopyableCode code="sinks_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-parentType"><code>parentType</code></a>, <a href="#parameter-parent"><code>parent</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-parent_type"><code>parent_type</code></a>, <a href="#parameter-parent"><code>parent</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists sinks.</td>
 </tr>
 <tr>
     <td><a href="#billing_accounts_sinks_list"><CopyableCode code="billing_accounts_sinks_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-billingAccountsId"><code>billingAccountsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-billing_accounts_id"><code>billing_accounts_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists sinks.</td>
 </tr>
 <tr>
     <td><a href="#folders_sinks_list"><CopyableCode code="folders_sinks_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists sinks.</td>
 </tr>
 <tr>
     <td><a href="#organizations_sinks_list"><CopyableCode code="organizations_sinks_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists sinks.</td>
 </tr>
 <tr>
     <td><a href="#projects_sinks_list"><CopyableCode code="projects_sinks_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists sinks.</td>
 </tr>
 <tr>
     <td><a href="#sinks_get"><CopyableCode code="sinks_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-sinkName"><code>sinkName</code></a></td>
+    <td><a href="#parameter-sink_name"><code>sink_name</code></a></td>
     <td></td>
     <td>Gets a sink.</td>
 </tr>
 <tr>
     <td><a href="#sinks_create"><CopyableCode code="sinks_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-parentType"><code>parentType</code></a>, <a href="#parameter-parent"><code>parent</code></a></td>
-    <td><a href="#parameter-customWriterIdentity"><code>customWriterIdentity</code></a>, <a href="#parameter-uniqueWriterIdentity"><code>uniqueWriterIdentity</code></a></td>
+    <td><a href="#parameter-parent_type"><code>parent_type</code></a>, <a href="#parameter-parent"><code>parent</code></a></td>
+    <td><a href="#parameter-custom_writer_identity"><code>custom_writer_identity</code></a>, <a href="#parameter-unique_writer_identity"><code>unique_writer_identity</code></a></td>
     <td>Creates a sink that exports specified log entries to a destination. The export begins upon ingress, unless the sink's writer_identity is not permitted to write to the destination. A sink can export log entries only from the resource owning the sink.</td>
 </tr>
 <tr>
     <td><a href="#billing_accounts_sinks_create"><CopyableCode code="billing_accounts_sinks_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-billingAccountsId"><code>billingAccountsId</code></a></td>
-    <td><a href="#parameter-customWriterIdentity"><code>customWriterIdentity</code></a>, <a href="#parameter-uniqueWriterIdentity"><code>uniqueWriterIdentity</code></a></td>
+    <td><a href="#parameter-billing_accounts_id"><code>billing_accounts_id</code></a></td>
+    <td><a href="#parameter-custom_writer_identity"><code>custom_writer_identity</code></a>, <a href="#parameter-unique_writer_identity"><code>unique_writer_identity</code></a></td>
     <td>Creates a sink that exports specified log entries to a destination. The export begins upon ingress, unless the sink's writer_identity is not permitted to write to the destination. A sink can export log entries only from the resource owning the sink.</td>
 </tr>
 <tr>
     <td><a href="#folders_sinks_create"><CopyableCode code="folders_sinks_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a></td>
-    <td><a href="#parameter-customWriterIdentity"><code>customWriterIdentity</code></a>, <a href="#parameter-uniqueWriterIdentity"><code>uniqueWriterIdentity</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a></td>
+    <td><a href="#parameter-custom_writer_identity"><code>custom_writer_identity</code></a>, <a href="#parameter-unique_writer_identity"><code>unique_writer_identity</code></a></td>
     <td>Creates a sink that exports specified log entries to a destination. The export begins upon ingress, unless the sink's writer_identity is not permitted to write to the destination. A sink can export log entries only from the resource owning the sink.</td>
 </tr>
 <tr>
     <td><a href="#organizations_sinks_create"><CopyableCode code="organizations_sinks_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
-    <td><a href="#parameter-customWriterIdentity"><code>customWriterIdentity</code></a>, <a href="#parameter-uniqueWriterIdentity"><code>uniqueWriterIdentity</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
+    <td><a href="#parameter-custom_writer_identity"><code>custom_writer_identity</code></a>, <a href="#parameter-unique_writer_identity"><code>unique_writer_identity</code></a></td>
     <td>Creates a sink that exports specified log entries to a destination. The export begins upon ingress, unless the sink's writer_identity is not permitted to write to the destination. A sink can export log entries only from the resource owning the sink.</td>
 </tr>
 <tr>
     <td><a href="#projects_sinks_create"><CopyableCode code="projects_sinks_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td><a href="#parameter-customWriterIdentity"><code>customWriterIdentity</code></a>, <a href="#parameter-uniqueWriterIdentity"><code>uniqueWriterIdentity</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a></td>
+    <td><a href="#parameter-custom_writer_identity"><code>custom_writer_identity</code></a>, <a href="#parameter-unique_writer_identity"><code>unique_writer_identity</code></a></td>
     <td>Creates a sink that exports specified log entries to a destination. The export begins upon ingress, unless the sink's writer_identity is not permitted to write to the destination. A sink can export log entries only from the resource owning the sink.</td>
 </tr>
 <tr>
     <td><a href="#billing_accounts_sinks_patch"><CopyableCode code="billing_accounts_sinks_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-billingAccountsId"><code>billingAccountsId</code></a>, <a href="#parameter-sinksId"><code>sinksId</code></a></td>
-    <td><a href="#parameter-customWriterIdentity"><code>customWriterIdentity</code></a>, <a href="#parameter-uniqueWriterIdentity"><code>uniqueWriterIdentity</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-billing_accounts_id"><code>billing_accounts_id</code></a>, <a href="#parameter-sinks_id"><code>sinks_id</code></a></td>
+    <td><a href="#parameter-custom_writer_identity"><code>custom_writer_identity</code></a>, <a href="#parameter-unique_writer_identity"><code>unique_writer_identity</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a sink. This method replaces the values of the destination and filter fields of the existing sink with the corresponding values from the new sink.The updated sink might also have a new writer_identity; see the unique_writer_identity field.</td>
 </tr>
 <tr>
     <td><a href="#folders_sinks_patch"><CopyableCode code="folders_sinks_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-sinksId"><code>sinksId</code></a></td>
-    <td><a href="#parameter-customWriterIdentity"><code>customWriterIdentity</code></a>, <a href="#parameter-uniqueWriterIdentity"><code>uniqueWriterIdentity</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-sinks_id"><code>sinks_id</code></a></td>
+    <td><a href="#parameter-custom_writer_identity"><code>custom_writer_identity</code></a>, <a href="#parameter-unique_writer_identity"><code>unique_writer_identity</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a sink. This method replaces the values of the destination and filter fields of the existing sink with the corresponding values from the new sink.The updated sink might also have a new writer_identity; see the unique_writer_identity field.</td>
 </tr>
 <tr>
     <td><a href="#organizations_sinks_patch"><CopyableCode code="organizations_sinks_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-sinksId"><code>sinksId</code></a></td>
-    <td><a href="#parameter-customWriterIdentity"><code>customWriterIdentity</code></a>, <a href="#parameter-uniqueWriterIdentity"><code>uniqueWriterIdentity</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-sinks_id"><code>sinks_id</code></a></td>
+    <td><a href="#parameter-custom_writer_identity"><code>custom_writer_identity</code></a>, <a href="#parameter-unique_writer_identity"><code>unique_writer_identity</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a sink. This method replaces the values of the destination and filter fields of the existing sink with the corresponding values from the new sink.The updated sink might also have a new writer_identity; see the unique_writer_identity field.</td>
 </tr>
 <tr>
     <td><a href="#projects_sinks_patch"><CopyableCode code="projects_sinks_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-sinksId"><code>sinksId</code></a></td>
-    <td><a href="#parameter-customWriterIdentity"><code>customWriterIdentity</code></a>, <a href="#parameter-uniqueWriterIdentity"><code>uniqueWriterIdentity</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-sinks_id"><code>sinks_id</code></a></td>
+    <td><a href="#parameter-custom_writer_identity"><code>custom_writer_identity</code></a>, <a href="#parameter-unique_writer_identity"><code>unique_writer_identity</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a sink. This method replaces the values of the destination and filter fields of the existing sink with the corresponding values from the new sink.The updated sink might also have a new writer_identity; see the unique_writer_identity field.</td>
 </tr>
 <tr>
     <td><a href="#billing_accounts_sinks_update"><CopyableCode code="billing_accounts_sinks_update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-billingAccountsId"><code>billingAccountsId</code></a>, <a href="#parameter-sinksId"><code>sinksId</code></a></td>
-    <td><a href="#parameter-customWriterIdentity"><code>customWriterIdentity</code></a>, <a href="#parameter-uniqueWriterIdentity"><code>uniqueWriterIdentity</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-billing_accounts_id"><code>billing_accounts_id</code></a>, <a href="#parameter-sinks_id"><code>sinks_id</code></a></td>
+    <td><a href="#parameter-custom_writer_identity"><code>custom_writer_identity</code></a>, <a href="#parameter-unique_writer_identity"><code>unique_writer_identity</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a sink. This method replaces the values of the destination and filter fields of the existing sink with the corresponding values from the new sink.The updated sink might also have a new writer_identity; see the unique_writer_identity field.</td>
 </tr>
 <tr>
     <td><a href="#folders_sinks_update"><CopyableCode code="folders_sinks_update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-sinksId"><code>sinksId</code></a></td>
-    <td><a href="#parameter-customWriterIdentity"><code>customWriterIdentity</code></a>, <a href="#parameter-uniqueWriterIdentity"><code>uniqueWriterIdentity</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-sinks_id"><code>sinks_id</code></a></td>
+    <td><a href="#parameter-custom_writer_identity"><code>custom_writer_identity</code></a>, <a href="#parameter-unique_writer_identity"><code>unique_writer_identity</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a sink. This method replaces the values of the destination and filter fields of the existing sink with the corresponding values from the new sink.The updated sink might also have a new writer_identity; see the unique_writer_identity field.</td>
 </tr>
 <tr>
     <td><a href="#organizations_sinks_update"><CopyableCode code="organizations_sinks_update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-sinksId"><code>sinksId</code></a></td>
-    <td><a href="#parameter-customWriterIdentity"><code>customWriterIdentity</code></a>, <a href="#parameter-uniqueWriterIdentity"><code>uniqueWriterIdentity</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-sinks_id"><code>sinks_id</code></a></td>
+    <td><a href="#parameter-custom_writer_identity"><code>custom_writer_identity</code></a>, <a href="#parameter-unique_writer_identity"><code>unique_writer_identity</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a sink. This method replaces the values of the destination and filter fields of the existing sink with the corresponding values from the new sink.The updated sink might also have a new writer_identity; see the unique_writer_identity field.</td>
 </tr>
 <tr>
     <td><a href="#projects_sinks_update"><CopyableCode code="projects_sinks_update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-sinksId"><code>sinksId</code></a></td>
-    <td><a href="#parameter-customWriterIdentity"><code>customWriterIdentity</code></a>, <a href="#parameter-uniqueWriterIdentity"><code>uniqueWriterIdentity</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-sinks_id"><code>sinks_id</code></a></td>
+    <td><a href="#parameter-custom_writer_identity"><code>custom_writer_identity</code></a>, <a href="#parameter-unique_writer_identity"><code>unique_writer_identity</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a sink. This method replaces the values of the destination and filter fields of the existing sink with the corresponding values from the new sink.The updated sink might also have a new writer_identity; see the unique_writer_identity field.</td>
 </tr>
 <tr>
     <td><a href="#sinks_update"><CopyableCode code="sinks_update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-sinkName"><code>sinkName</code></a></td>
-    <td><a href="#parameter-customWriterIdentity"><code>customWriterIdentity</code></a>, <a href="#parameter-uniqueWriterIdentity"><code>uniqueWriterIdentity</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-sink_name"><code>sink_name</code></a></td>
+    <td><a href="#parameter-custom_writer_identity"><code>custom_writer_identity</code></a>, <a href="#parameter-unique_writer_identity"><code>unique_writer_identity</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a sink. This method replaces the values of the destination and filter fields of the existing sink with the corresponding values from the new sink.The updated sink might also have a new writer_identity; see the unique_writer_identity field.</td>
 </tr>
 <tr>
     <td><a href="#billing_accounts_sinks_delete"><CopyableCode code="billing_accounts_sinks_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-billingAccountsId"><code>billingAccountsId</code></a>, <a href="#parameter-sinksId"><code>sinksId</code></a></td>
+    <td><a href="#parameter-billing_accounts_id"><code>billing_accounts_id</code></a>, <a href="#parameter-sinks_id"><code>sinks_id</code></a></td>
     <td></td>
     <td>Deletes a sink. If the sink has a unique writer_identity, then that service account is also deleted.</td>
 </tr>
 <tr>
     <td><a href="#folders_sinks_delete"><CopyableCode code="folders_sinks_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-sinksId"><code>sinksId</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-sinks_id"><code>sinks_id</code></a></td>
     <td></td>
     <td>Deletes a sink. If the sink has a unique writer_identity, then that service account is also deleted.</td>
 </tr>
 <tr>
     <td><a href="#organizations_sinks_delete"><CopyableCode code="organizations_sinks_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-sinksId"><code>sinksId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-sinks_id"><code>sinks_id</code></a></td>
     <td></td>
     <td>Deletes a sink. If the sink has a unique writer_identity, then that service account is also deleted.</td>
 </tr>
 <tr>
     <td><a href="#projects_sinks_delete"><CopyableCode code="projects_sinks_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-sinksId"><code>sinksId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-sinks_id"><code>sinks_id</code></a></td>
     <td></td>
     <td>Deletes a sink. If the sink has a unique writer_identity, then that service account is also deleted.</td>
 </tr>
 <tr>
     <td><a href="#sinks_delete"><CopyableCode code="sinks_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-sinkName"><code>sinkName</code></a></td>
+    <td><a href="#parameter-sink_name"><code>sink_name</code></a></td>
     <td></td>
     <td>Deletes a sink. If the sink has a unique writer_identity, then that service account is also deleted.</td>
 </tr>
@@ -1123,75 +1123,75 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-billingAccountsId">
-    <td><CopyableCode code="billingAccountsId" /></td>
+<tr id="parameter-billing_accounts_id">
+    <td><CopyableCode code="billing_accounts_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: billingAccountsId)</td>
 </tr>
-<tr id="parameter-foldersId">
-    <td><CopyableCode code="foldersId" /></td>
+<tr id="parameter-folders_id">
+    <td><CopyableCode code="folders_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: foldersId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
 <tr id="parameter-parent">
     <td><CopyableCode code="parent" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-parentType">
-    <td><CopyableCode code="parentType" /></td>
+<tr id="parameter-parent_type">
+    <td><CopyableCode code="parent_type" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: parentType)</td>
 </tr>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
 </tr>
-<tr id="parameter-sinkName">
-    <td><CopyableCode code="sinkName" /></td>
+<tr id="parameter-sink_name">
+    <td><CopyableCode code="sink_name" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: sinkName)</td>
 </tr>
-<tr id="parameter-sinksId">
-    <td><CopyableCode code="sinksId" /></td>
+<tr id="parameter-sinks_id">
+    <td><CopyableCode code="sinks_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: sinksId)</td>
 </tr>
-<tr id="parameter-customWriterIdentity">
-    <td><CopyableCode code="customWriterIdentity" /></td>
+<tr id="parameter-custom_writer_identity">
+    <td><CopyableCode code="custom_writer_identity" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: customWriterIdentity)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-uniqueWriterIdentity">
-    <td><CopyableCode code="uniqueWriterIdentity" /></td>
+<tr id="parameter-unique_writer_identity">
+    <td><CopyableCode code="unique_writer_identity" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: uniqueWriterIdentity)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -1234,8 +1234,8 @@ resourceName,
 updateTime,
 writerIdentity
 FROM google.logging.sinks
-WHERE billingAccountsId = '{{ billingAccountsId }}' -- required
-AND sinksId = '{{ sinksId }}' -- required
+WHERE billing_accounts_id = '{{ billing_accounts_id }}' -- required
+AND sinks_id = '{{ sinks_id }}' -- required
 ;
 ```
 </TabItem>
@@ -1260,8 +1260,8 @@ resourceName,
 updateTime,
 writerIdentity
 FROM google.logging.sinks
-WHERE foldersId = '{{ foldersId }}' -- required
-AND sinksId = '{{ sinksId }}' -- required
+WHERE folders_id = '{{ folders_id }}' -- required
+AND sinks_id = '{{ sinks_id }}' -- required
 ;
 ```
 </TabItem>
@@ -1286,8 +1286,8 @@ resourceName,
 updateTime,
 writerIdentity
 FROM google.logging.sinks
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND sinksId = '{{ sinksId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND sinks_id = '{{ sinks_id }}' -- required
 ;
 ```
 </TabItem>
@@ -1312,8 +1312,8 @@ resourceName,
 updateTime,
 writerIdentity
 FROM google.logging.sinks
-WHERE projectsId = '{{ projectsId }}' -- required
-AND sinksId = '{{ sinksId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND sinks_id = '{{ sinks_id }}' -- required
 ;
 ```
 </TabItem>
@@ -1338,11 +1338,11 @@ resourceName,
 updateTime,
 writerIdentity
 FROM google.logging.sinks
-WHERE parentType = '{{ parentType }}' -- required
+WHERE parent_type = '{{ parent_type }}' -- required
 AND parent = '{{ parent }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -1367,10 +1367,10 @@ resourceName,
 updateTime,
 writerIdentity
 FROM google.logging.sinks
-WHERE billingAccountsId = '{{ billingAccountsId }}' -- required
+WHERE billing_accounts_id = '{{ billing_accounts_id }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -1395,10 +1395,10 @@ resourceName,
 updateTime,
 writerIdentity
 FROM google.logging.sinks
-WHERE foldersId = '{{ foldersId }}' -- required
+WHERE folders_id = '{{ folders_id }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -1423,10 +1423,10 @@ resourceName,
 updateTime,
 writerIdentity
 FROM google.logging.sinks
-WHERE organizationsId = '{{ organizationsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -1451,10 +1451,10 @@ resourceName,
 updateTime,
 writerIdentity
 FROM google.logging.sinks
-WHERE projectsId = '{{ projectsId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -1479,7 +1479,7 @@ resourceName,
 updateTime,
 writerIdentity
 FROM google.logging.sinks
-WHERE sinkName = '{{ sinkName }}' -- required
+WHERE sink_name = '{{ sink_name }}' -- required
 ;
 ```
 </TabItem>
@@ -1515,10 +1515,10 @@ data__includeChildren,
 data__interceptChildren,
 data__name,
 data__outputVersionFormat,
-parentType,
+parent_type,
 parent,
-customWriterIdentity,
-uniqueWriterIdentity
+custom_writer_identity,
+unique_writer_identity
 )
 SELECT 
 '{{ bigqueryOptions }}',
@@ -1531,10 +1531,10 @@ SELECT
 {{ interceptChildren }},
 '{{ name }}',
 '{{ outputVersionFormat }}',
-'{{ parentType }}',
+'{{ parent_type }}',
 '{{ parent }}',
-'{{ customWriterIdentity }}',
-'{{ uniqueWriterIdentity }}'
+'{{ custom_writer_identity }}',
+'{{ unique_writer_identity }}'
 RETURNING
 name,
 bigqueryOptions,
@@ -1569,9 +1569,9 @@ data__includeChildren,
 data__interceptChildren,
 data__name,
 data__outputVersionFormat,
-billingAccountsId,
-customWriterIdentity,
-uniqueWriterIdentity
+billing_accounts_id,
+custom_writer_identity,
+unique_writer_identity
 )
 SELECT 
 '{{ bigqueryOptions }}',
@@ -1584,9 +1584,9 @@ SELECT
 {{ interceptChildren }},
 '{{ name }}',
 '{{ outputVersionFormat }}',
-'{{ billingAccountsId }}',
-'{{ customWriterIdentity }}',
-'{{ uniqueWriterIdentity }}'
+'{{ billing_accounts_id }}',
+'{{ custom_writer_identity }}',
+'{{ unique_writer_identity }}'
 RETURNING
 name,
 bigqueryOptions,
@@ -1621,9 +1621,9 @@ data__includeChildren,
 data__interceptChildren,
 data__name,
 data__outputVersionFormat,
-foldersId,
-customWriterIdentity,
-uniqueWriterIdentity
+folders_id,
+custom_writer_identity,
+unique_writer_identity
 )
 SELECT 
 '{{ bigqueryOptions }}',
@@ -1636,9 +1636,9 @@ SELECT
 {{ interceptChildren }},
 '{{ name }}',
 '{{ outputVersionFormat }}',
-'{{ foldersId }}',
-'{{ customWriterIdentity }}',
-'{{ uniqueWriterIdentity }}'
+'{{ folders_id }}',
+'{{ custom_writer_identity }}',
+'{{ unique_writer_identity }}'
 RETURNING
 name,
 bigqueryOptions,
@@ -1673,9 +1673,9 @@ data__includeChildren,
 data__interceptChildren,
 data__name,
 data__outputVersionFormat,
-organizationsId,
-customWriterIdentity,
-uniqueWriterIdentity
+organizations_id,
+custom_writer_identity,
+unique_writer_identity
 )
 SELECT 
 '{{ bigqueryOptions }}',
@@ -1688,9 +1688,9 @@ SELECT
 {{ interceptChildren }},
 '{{ name }}',
 '{{ outputVersionFormat }}',
-'{{ organizationsId }}',
-'{{ customWriterIdentity }}',
-'{{ uniqueWriterIdentity }}'
+'{{ organizations_id }}',
+'{{ custom_writer_identity }}',
+'{{ unique_writer_identity }}'
 RETURNING
 name,
 bigqueryOptions,
@@ -1725,9 +1725,9 @@ data__includeChildren,
 data__interceptChildren,
 data__name,
 data__outputVersionFormat,
-projectsId,
-customWriterIdentity,
-uniqueWriterIdentity
+projects_id,
+custom_writer_identity,
+unique_writer_identity
 )
 SELECT 
 '{{ bigqueryOptions }}',
@@ -1740,9 +1740,9 @@ SELECT
 {{ interceptChildren }},
 '{{ name }}',
 '{{ outputVersionFormat }}',
-'{{ projectsId }}',
-'{{ customWriterIdentity }}',
-'{{ uniqueWriterIdentity }}'
+'{{ projects_id }}',
+'{{ custom_writer_identity }}',
+'{{ unique_writer_identity }}'
 RETURNING
 name,
 bigqueryOptions,
@@ -1766,23 +1766,23 @@ writerIdentity
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: sinks
   props:
-    - name: parentType
-      value: "{{ parentType }}"
+    - name: parent_type
+      value: "{{ parent_type }}"
       description: Required parameter for the sinks resource.
     - name: parent
       value: "{{ parent }}"
       description: Required parameter for the sinks resource.
-    - name: billingAccountsId
-      value: "{{ billingAccountsId }}"
+    - name: billing_accounts_id
+      value: "{{ billing_accounts_id }}"
       description: Required parameter for the sinks resource.
-    - name: foldersId
-      value: "{{ foldersId }}"
+    - name: folders_id
+      value: "{{ folders_id }}"
       description: Required parameter for the sinks resource.
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the sinks resource.
-    - name: projectsId
-      value: "{{ projectsId }}"
+    - name: projects_id
+      value: "{{ projects_id }}"
       description: Required parameter for the sinks resource.
     - name: bigqueryOptions
       description: |
@@ -1833,10 +1833,10 @@ writerIdentity
       description: |
         Deprecated. This field is unused.
       valid_values: ['VERSION_FORMAT_UNSPECIFIED', 'V2', 'V1']
-    - name: customWriterIdentity
-      value: "{{ customWriterIdentity }}"
-    - name: uniqueWriterIdentity
-      value: {{ uniqueWriterIdentity }}
+    - name: custom_writer_identity
+      value: "{{ custom_writer_identity }}"
+    - name: unique_writer_identity
+      value: {{ unique_writer_identity }}
 `}</CodeBlock>
 
 </TabItem>
@@ -1872,11 +1872,11 @@ data__interceptChildren = {{ interceptChildren }},
 data__name = '{{ name }}',
 data__outputVersionFormat = '{{ outputVersionFormat }}'
 WHERE 
-billingAccountsId = '{{ billingAccountsId }}' --required
-AND sinksId = '{{ sinksId }}' --required
-AND customWriterIdentity = '{{ customWriterIdentity}}'
-AND uniqueWriterIdentity = {{ uniqueWriterIdentity}}
-AND updateMask = '{{ updateMask}}'
+billing_accounts_id = '{{ billing_accounts_id }}' --required
+AND sinks_id = '{{ sinks_id }}' --required
+AND custom_writer_identity = '{{ custom_writer_identity}}'
+AND unique_writer_identity = {{ unique_writer_identity}}
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 bigqueryOptions,
@@ -1912,11 +1912,11 @@ data__interceptChildren = {{ interceptChildren }},
 data__name = '{{ name }}',
 data__outputVersionFormat = '{{ outputVersionFormat }}'
 WHERE 
-foldersId = '{{ foldersId }}' --required
-AND sinksId = '{{ sinksId }}' --required
-AND customWriterIdentity = '{{ customWriterIdentity}}'
-AND uniqueWriterIdentity = {{ uniqueWriterIdentity}}
-AND updateMask = '{{ updateMask}}'
+folders_id = '{{ folders_id }}' --required
+AND sinks_id = '{{ sinks_id }}' --required
+AND custom_writer_identity = '{{ custom_writer_identity}}'
+AND unique_writer_identity = {{ unique_writer_identity}}
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 bigqueryOptions,
@@ -1952,11 +1952,11 @@ data__interceptChildren = {{ interceptChildren }},
 data__name = '{{ name }}',
 data__outputVersionFormat = '{{ outputVersionFormat }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND sinksId = '{{ sinksId }}' --required
-AND customWriterIdentity = '{{ customWriterIdentity}}'
-AND uniqueWriterIdentity = {{ uniqueWriterIdentity}}
-AND updateMask = '{{ updateMask}}'
+organizations_id = '{{ organizations_id }}' --required
+AND sinks_id = '{{ sinks_id }}' --required
+AND custom_writer_identity = '{{ custom_writer_identity}}'
+AND unique_writer_identity = {{ unique_writer_identity}}
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 bigqueryOptions,
@@ -1992,11 +1992,11 @@ data__interceptChildren = {{ interceptChildren }},
 data__name = '{{ name }}',
 data__outputVersionFormat = '{{ outputVersionFormat }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND sinksId = '{{ sinksId }}' --required
-AND customWriterIdentity = '{{ customWriterIdentity}}'
-AND uniqueWriterIdentity = {{ uniqueWriterIdentity}}
-AND updateMask = '{{ updateMask}}'
+projects_id = '{{ projects_id }}' --required
+AND sinks_id = '{{ sinks_id }}' --required
+AND custom_writer_identity = '{{ custom_writer_identity}}'
+AND unique_writer_identity = {{ unique_writer_identity}}
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 bigqueryOptions,
@@ -2047,11 +2047,11 @@ data__interceptChildren = {{ interceptChildren }},
 data__name = '{{ name }}',
 data__outputVersionFormat = '{{ outputVersionFormat }}'
 WHERE 
-billingAccountsId = '{{ billingAccountsId }}' --required
-AND sinksId = '{{ sinksId }}' --required
-AND customWriterIdentity = '{{ customWriterIdentity}}'
-AND uniqueWriterIdentity = {{ uniqueWriterIdentity}}
-AND updateMask = '{{ updateMask}}'
+billing_accounts_id = '{{ billing_accounts_id }}' --required
+AND sinks_id = '{{ sinks_id }}' --required
+AND custom_writer_identity = '{{ custom_writer_identity}}'
+AND unique_writer_identity = {{ unique_writer_identity}}
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 bigqueryOptions,
@@ -2087,11 +2087,11 @@ data__interceptChildren = {{ interceptChildren }},
 data__name = '{{ name }}',
 data__outputVersionFormat = '{{ outputVersionFormat }}'
 WHERE 
-foldersId = '{{ foldersId }}' --required
-AND sinksId = '{{ sinksId }}' --required
-AND customWriterIdentity = '{{ customWriterIdentity}}'
-AND uniqueWriterIdentity = {{ uniqueWriterIdentity}}
-AND updateMask = '{{ updateMask}}'
+folders_id = '{{ folders_id }}' --required
+AND sinks_id = '{{ sinks_id }}' --required
+AND custom_writer_identity = '{{ custom_writer_identity}}'
+AND unique_writer_identity = {{ unique_writer_identity}}
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 bigqueryOptions,
@@ -2127,11 +2127,11 @@ data__interceptChildren = {{ interceptChildren }},
 data__name = '{{ name }}',
 data__outputVersionFormat = '{{ outputVersionFormat }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND sinksId = '{{ sinksId }}' --required
-AND customWriterIdentity = '{{ customWriterIdentity}}'
-AND uniqueWriterIdentity = {{ uniqueWriterIdentity}}
-AND updateMask = '{{ updateMask}}'
+organizations_id = '{{ organizations_id }}' --required
+AND sinks_id = '{{ sinks_id }}' --required
+AND custom_writer_identity = '{{ custom_writer_identity}}'
+AND unique_writer_identity = {{ unique_writer_identity}}
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 bigqueryOptions,
@@ -2167,11 +2167,11 @@ data__interceptChildren = {{ interceptChildren }},
 data__name = '{{ name }}',
 data__outputVersionFormat = '{{ outputVersionFormat }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND sinksId = '{{ sinksId }}' --required
-AND customWriterIdentity = '{{ customWriterIdentity}}'
-AND uniqueWriterIdentity = {{ uniqueWriterIdentity}}
-AND updateMask = '{{ updateMask}}'
+projects_id = '{{ projects_id }}' --required
+AND sinks_id = '{{ sinks_id }}' --required
+AND custom_writer_identity = '{{ custom_writer_identity}}'
+AND unique_writer_identity = {{ unique_writer_identity}}
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 bigqueryOptions,
@@ -2207,10 +2207,10 @@ data__interceptChildren = {{ interceptChildren }},
 data__name = '{{ name }}',
 data__outputVersionFormat = '{{ outputVersionFormat }}'
 WHERE 
-sinkName = '{{ sinkName }}' --required
-AND customWriterIdentity = '{{ customWriterIdentity}}'
-AND uniqueWriterIdentity = {{ uniqueWriterIdentity}}
-AND updateMask = '{{ updateMask}}'
+sink_name = '{{ sink_name }}' --required
+AND custom_writer_identity = '{{ custom_writer_identity}}'
+AND unique_writer_identity = {{ unique_writer_identity}}
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 bigqueryOptions,
@@ -2249,8 +2249,8 @@ Deletes a sink. If the sink has a unique writer_identity, then that service acco
 
 ```sql
 DELETE FROM google.logging.sinks
-WHERE billingAccountsId = '{{ billingAccountsId }}' --required
-AND sinksId = '{{ sinksId }}' --required
+WHERE billing_accounts_id = '{{ billing_accounts_id }}' --required
+AND sinks_id = '{{ sinks_id }}' --required
 ;
 ```
 </TabItem>
@@ -2260,8 +2260,8 @@ Deletes a sink. If the sink has a unique writer_identity, then that service acco
 
 ```sql
 DELETE FROM google.logging.sinks
-WHERE foldersId = '{{ foldersId }}' --required
-AND sinksId = '{{ sinksId }}' --required
+WHERE folders_id = '{{ folders_id }}' --required
+AND sinks_id = '{{ sinks_id }}' --required
 ;
 ```
 </TabItem>
@@ -2271,8 +2271,8 @@ Deletes a sink. If the sink has a unique writer_identity, then that service acco
 
 ```sql
 DELETE FROM google.logging.sinks
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND sinksId = '{{ sinksId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND sinks_id = '{{ sinks_id }}' --required
 ;
 ```
 </TabItem>
@@ -2282,8 +2282,8 @@ Deletes a sink. If the sink has a unique writer_identity, then that service acco
 
 ```sql
 DELETE FROM google.logging.sinks
-WHERE projectsId = '{{ projectsId }}' --required
-AND sinksId = '{{ sinksId }}' --required
+WHERE projects_id = '{{ projects_id }}' --required
+AND sinks_id = '{{ sinks_id }}' --required
 ;
 ```
 </TabItem>
@@ -2293,7 +2293,7 @@ Deletes a sink. If the sink has a unique writer_identity, then that service acco
 
 ```sql
 DELETE FROM google.logging.sinks
-WHERE sinkName = '{{ sinkName }}' --required
+WHERE sink_name = '{{ sink_name }}' --required
 ;
 ```
 </TabItem>

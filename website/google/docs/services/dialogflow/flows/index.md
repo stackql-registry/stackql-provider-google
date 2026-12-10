@@ -217,63 +217,63 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_agents_flows_get"><CopyableCode code="projects_locations_agents_flows_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-flowsId"><code>flowsId</code></a></td>
-    <td><a href="#parameter-languageCode"><code>languageCode</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-agents_id"><code>agents_id</code></a>, <a href="#parameter-flows_id"><code>flows_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-language_code"><code>language_code</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_locations_agents_flows_list"><CopyableCode code="projects_locations_agents_flows_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a></td>
-    <td><a href="#parameter-languageCode"><code>languageCode</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-agents_id"><code>agents_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-language_code"><code>language_code</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_locations_agents_flows_create"><CopyableCode code="projects_locations_agents_flows_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a></td>
-    <td><a href="#parameter-languageCode"><code>languageCode</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-agents_id"><code>agents_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-language_code"><code>language_code</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_locations_agents_flows_patch"><CopyableCode code="projects_locations_agents_flows_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-flowsId"><code>flowsId</code></a></td>
-    <td><a href="#parameter-languageCode"><code>languageCode</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-agents_id"><code>agents_id</code></a>, <a href="#parameter-flows_id"><code>flows_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-language_code"><code>language_code</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_locations_agents_flows_delete"><CopyableCode code="projects_locations_agents_flows_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-flowsId"><code>flowsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-agents_id"><code>agents_id</code></a>, <a href="#parameter-flows_id"><code>flows_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-force"><code>force</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_locations_agents_flows_export"><CopyableCode code="projects_locations_agents_flows_export" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-flowsId"><code>flowsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-flowsId"><code>flowsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_locations_agents_flows_import"><CopyableCode code="projects_locations_agents_flows_import" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_locations_agents_flows_train"><CopyableCode code="projects_locations_agents_flows_train" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-flowsId"><code>flowsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-flowsId"><code>flowsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_locations_agents_flows_validate"><CopyableCode code="projects_locations_agents_flows_validate" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-flowsId"><code>flowsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-flowsId"><code>flowsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td></td>
 </tr>
@@ -298,45 +298,60 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-agents_id">
+    <td><CopyableCode code="agents_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: agentsId)</td>
+</tr>
 <tr id="parameter-flowsId">
     <td><CopyableCode code="flowsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-flows_id">
+    <td><CopyableCode code="flows_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: flowsId)</td>
 </tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-force">
     <td><CopyableCode code="force" /></td>
     <td><code>boolean</code></td>
     <td></td>
 </tr>
-<tr id="parameter-languageCode">
-    <td><CopyableCode code="languageCode" /></td>
+<tr id="parameter-language_code">
+    <td><CopyableCode code="language_code" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: languageCode)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -370,11 +385,11 @@ outputParameterDefinitions,
 transitionRouteGroups,
 transitionRoutes
 FROM google.dialogflow.flows
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND agentsId = '{{ agentsId }}' -- required
-AND flowsId = '{{ flowsId }}' -- required
-AND languageCode = '{{ languageCode }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND agents_id = '{{ agents_id }}' -- required
+AND flows_id = '{{ flows_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND language_code = '{{ language_code }}'
 ;
 ```
 </TabItem>
@@ -398,12 +413,12 @@ outputParameterDefinitions,
 transitionRouteGroups,
 transitionRoutes
 FROM google.dialogflow.flows
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND agentsId = '{{ agentsId }}' -- required
-AND languageCode = '{{ languageCode }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND agents_id = '{{ agents_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND language_code = '{{ language_code }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -438,10 +453,10 @@ data__nluSettings,
 data__outputParameterDefinitions,
 data__transitionRouteGroups,
 data__transitionRoutes,
+locations_id,
+agents_id,
 projectsId,
-locationsId,
-agentsId,
-languageCode
+language_code
 )
 SELECT 
 '{{ advancedSettings }}',
@@ -457,10 +472,10 @@ SELECT
 '{{ outputParameterDefinitions }}',
 '{{ transitionRouteGroups }}',
 '{{ transitionRoutes }}',
+'{{ locations_id }}',
+'{{ agents_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ agentsId }}',
-'{{ languageCode }}'
+'{{ language_code }}'
 RETURNING
 name,
 advancedSettings,
@@ -483,14 +498,14 @@ transitionRoutes
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: flows
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the flows resource.
+    - name: agents_id
+      value: "{{ agents_id }}"
+      description: Required parameter for the flows resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the flows resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the flows resource.
-    - name: agentsId
-      value: "{{ agentsId }}"
       description: Required parameter for the flows resource.
     - name: advancedSettings
       value:
@@ -787,8 +802,8 @@ transitionRoutes
                 value: "{{ value }}"
             tag: "{{ tag }}"
             webhook: "{{ webhook }}"
-    - name: languageCode
-      value: "{{ languageCode }}"
+    - name: language_code
+      value: "{{ language_code }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -824,12 +839,12 @@ data__outputParameterDefinitions = '{{ outputParameterDefinitions }}',
 data__transitionRouteGroups = '{{ transitionRouteGroups }}',
 data__transitionRoutes = '{{ transitionRoutes }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND agentsId = '{{ agentsId }}' --required
-AND flowsId = '{{ flowsId }}' --required
-AND languageCode = '{{ languageCode}}'
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND agents_id = '{{ agents_id }}' --required
+AND flows_id = '{{ flows_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND language_code = '{{ language_code}}'
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 advancedSettings,
@@ -863,10 +878,10 @@ No description available.
 
 ```sql
 DELETE FROM google.dialogflow.flows
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND agentsId = '{{ agentsId }}' --required
-AND flowsId = '{{ flowsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND agents_id = '{{ agents_id }}' --required
+AND flows_id = '{{ flows_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 AND force = '{{ force }}'
 ;
 ```
@@ -875,6 +890,8 @@ AND force = '{{ force }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_locations_agents_flows_export"
@@ -891,10 +908,10 @@ Successful response
 
 ```sql
 EXEC google.dialogflow.flows.projects_locations_agents_flows_export 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @agentsId='{{ agentsId }}' --required, 
-@flowsId='{{ flowsId }}' --required 
+@flowsId='{{ flowsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "flowUri": "{{ flowUri }}", 
@@ -909,9 +926,9 @@ Successful response
 
 ```sql
 EXEC google.dialogflow.flows.projects_locations_agents_flows_import 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@agentsId='{{ agentsId }}' --required 
+@agentsId='{{ agentsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "flowContent": "{{ flowContent }}", 
@@ -928,10 +945,10 @@ Successful response
 
 ```sql
 EXEC google.dialogflow.flows.projects_locations_agents_flows_train 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @agentsId='{{ agentsId }}' --required, 
-@flowsId='{{ flowsId }}' --required
+@flowsId='{{ flowsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -941,10 +958,10 @@ Successful response
 
 ```sql
 EXEC google.dialogflow.flows.projects_locations_agents_flows_validate 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @agentsId='{{ agentsId }}' --required, 
-@flowsId='{{ flowsId }}' --required 
+@flowsId='{{ flowsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "languageCode": "{{ languageCode }}"

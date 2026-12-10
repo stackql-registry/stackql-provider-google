@@ -257,36 +257,36 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectionProfilesId"><code>connectionProfilesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-connection_profiles_id"><code>connection_profiles_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets details of a single connection profile.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Retrieves a list of all connection profiles in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-connectionProfileId"><code>connectionProfileId</code></a>, <a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-skipValidation"><code>skipValidation</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-connection_profile_id"><code>connection_profile_id</code></a>, <a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-skip_validation"><code>skip_validation</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Creates a new connection profile in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectionProfilesId"><code>connectionProfilesId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-skipValidation"><code>skipValidation</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-connection_profiles_id"><code>connection_profiles_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-skip_validation"><code>skip_validation</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Update the configuration of a single connection profile.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectionProfilesId"><code>connectionProfilesId</code></a></td>
-    <td><a href="#parameter-force"><code>force</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-connection_profiles_id"><code>connection_profiles_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-force"><code>force</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes a single Database Migration Service connection profile. A connection profile can only be deleted if it is not in use by any active migration jobs.</td>
 </tr>
 </tbody>
@@ -305,25 +305,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-connectionProfilesId">
-    <td><CopyableCode code="connectionProfilesId" /></td>
+<tr id="parameter-connection_profiles_id">
+    <td><CopyableCode code="connection_profiles_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: connectionProfilesId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-connectionProfileId">
-    <td><CopyableCode code="connectionProfileId" /></td>
+<tr id="parameter-connection_profile_id">
+    <td><CopyableCode code="connection_profile_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: connectionProfileId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
@@ -335,40 +335,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>boolean</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-skipValidation">
-    <td><CopyableCode code="skipValidation" /></td>
+<tr id="parameter-skip_validation">
+    <td><CopyableCode code="skip_validation" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: skipValidation)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
-<tr id="parameter-validateOnly">
-    <td><CopyableCode code="validateOnly" /></td>
+<tr id="parameter-validate_only">
+    <td><CopyableCode code="validate_only" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: validateOnly)</td>
 </tr>
 </tbody>
 </table>
@@ -406,9 +406,9 @@ sqlserver,
 state,
 updateTime
 FROM google.datamigration.connection_profiles
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND connectionProfilesId = '{{ connectionProfilesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND connection_profiles_id = '{{ connection_profiles_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -436,12 +436,12 @@ sqlserver,
 state,
 updateTime
 FROM google.datamigration.connection_profiles
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -475,12 +475,12 @@ data__provider,
 data__role,
 data__sqlserver,
 data__state,
+locations_id,
 projectsId,
-locationsId,
-connectionProfileId,
-requestId,
-skipValidation,
-validateOnly
+connection_profile_id,
+request_id,
+skip_validation,
+validate_only
 )
 SELECT 
 '{{ alloydb }}',
@@ -495,12 +495,12 @@ SELECT
 '{{ role }}',
 '{{ sqlserver }}',
 '{{ state }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ connectionProfileId }}',
-'{{ requestId }}',
-'{{ skipValidation }}',
-'{{ validateOnly }}'
+'{{ connection_profile_id }}',
+'{{ request_id }}',
+'{{ skip_validation }}',
+'{{ validate_only }}'
 RETURNING
 name,
 done,
@@ -515,11 +515,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: connection_profiles
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the connection_profiles resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the connection_profiles resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the connection_profiles resource.
     - name: alloydb
       description: |
@@ -610,12 +610,17 @@ response
         password: "{{ password }}"
         passwordSet: {{ passwordSet }}
         port: {{ port }}
+        privateConnectivity:
+          privateConnection: "{{ privateConnection }}"
+        privateServiceConnectConnectivity:
+          serviceAttachment: "{{ serviceAttachment }}"
         ssl:
           caCertificate: "{{ caCertificate }}"
           clientCertificate: "{{ clientCertificate }}"
           clientKey: "{{ clientKey }}"
           sslFlags: "{{ sslFlags }}"
           type: "{{ type }}"
+        staticServiceIpConnectivity: "{{ staticServiceIpConnectivity }}"
         username: "{{ username }}"
     - name: name
       value: "{{ name }}"
@@ -738,14 +743,14 @@ response
       description: |
         The current connection profile state (e.g. DRAFT, READY, or FAILED).
       valid_values: ['STATE_UNSPECIFIED', 'DRAFT', 'CREATING', 'READY', 'UPDATING', 'DELETING', 'DELETED', 'FAILED']
-    - name: connectionProfileId
-      value: "{{ connectionProfileId }}"
-    - name: requestId
-      value: "{{ requestId }}"
-    - name: skipValidation
-      value: {{ skipValidation }}
-    - name: validateOnly
-      value: {{ validateOnly }}
+    - name: connection_profile_id
+      value: "{{ connection_profile_id }}"
+    - name: request_id
+      value: "{{ request_id }}"
+    - name: skip_validation
+      value: {{ skip_validation }}
+    - name: validate_only
+      value: {{ validate_only }}
 `}</CodeBlock>
 
 </TabItem>
@@ -780,13 +785,13 @@ data__role = '{{ role }}',
 data__sqlserver = '{{ sqlserver }}',
 data__state = '{{ state }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND connectionProfilesId = '{{ connectionProfilesId }}' --required
-AND requestId = '{{ requestId}}'
-AND skipValidation = {{ skipValidation}}
-AND updateMask = '{{ updateMask}}'
-AND validateOnly = {{ validateOnly}}
+locations_id = '{{ locations_id }}' --required
+AND connection_profiles_id = '{{ connection_profiles_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id}}'
+AND skip_validation = {{ skip_validation}}
+AND update_mask = '{{ update_mask}}'
+AND validate_only = {{ validate_only}}
 RETURNING
 name,
 done,
@@ -812,11 +817,11 @@ Deletes a single Database Migration Service connection profile. A connection pro
 
 ```sql
 DELETE FROM google.datamigration.connection_profiles
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND connectionProfilesId = '{{ connectionProfilesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND connection_profiles_id = '{{ connection_profiles_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 AND force = '{{ force }}'
-AND requestId = '{{ requestId }}'
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>

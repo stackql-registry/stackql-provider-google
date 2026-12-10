@@ -237,56 +237,56 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_catalogs_models_get"><CopyableCode code="projects_locations_catalogs_models_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-catalogs_id"><code>catalogs_id</code></a>, <a href="#parameter-models_id"><code>models_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a model.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_catalogs_models_list"><CopyableCode code="projects_locations_catalogs_models_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-catalogs_id"><code>catalogs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all the models linked to this event store.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_catalogs_models_create"><CopyableCode code="projects_locations_catalogs_models_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a></td>
-    <td><a href="#parameter-dryRun"><code>dryRun</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-catalogs_id"><code>catalogs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-dry_run"><code>dry_run</code></a></td>
     <td>Creates a new model.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_catalogs_models_patch"><CopyableCode code="projects_locations_catalogs_models_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-catalogs_id"><code>catalogs_id</code></a>, <a href="#parameter-models_id"><code>models_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Update of model metadata. Only fields that currently can be updated are: `filtering_option` and `periodic_tuning_state`. If other values are provided, this API method ignores them.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_catalogs_models_delete"><CopyableCode code="projects_locations_catalogs_models_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-catalogs_id"><code>catalogs_id</code></a>, <a href="#parameter-models_id"><code>models_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes an existing model.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_catalogs_models_pause"><CopyableCode code="projects_locations_catalogs_models_pause" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Pauses the training of an existing model.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_catalogs_models_resume"><CopyableCode code="projects_locations_catalogs_models_resume" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Resumes the training of an existing model.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_catalogs_models_tune"><CopyableCode code="projects_locations_catalogs_models_tune" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Tunes an existing model.</td>
 </tr>
@@ -311,40 +311,55 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-catalogs_id">
+    <td><CopyableCode code="catalogs_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: catalogsId)</td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-modelsId">
     <td><CopyableCode code="modelsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-models_id">
+    <td><CopyableCode code="models_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: modelsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-dryRun">
-    <td><CopyableCode code="dryRun" /></td>
+<tr id="parameter-dry_run">
+    <td><CopyableCode code="dry_run" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: dryRun)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -380,10 +395,10 @@ tuningOperation,
 type,
 updateTime
 FROM google.retail.models
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND catalogsId = '{{ catalogsId }}' -- required
-AND modelsId = '{{ modelsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND catalogs_id = '{{ catalogs_id }}' -- required
+AND models_id = '{{ models_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -409,11 +424,11 @@ tuningOperation,
 type,
 updateTime
 FROM google.retail.models
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND catalogsId = '{{ catalogsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND catalogs_id = '{{ catalogs_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -443,10 +458,10 @@ data__optimizationObjective,
 data__periodicTuningState,
 data__trainingState,
 data__type,
+locations_id,
+catalogs_id,
 projectsId,
-locationsId,
-catalogsId,
-dryRun
+dry_run
 )
 SELECT 
 '{{ displayName }}',
@@ -457,10 +472,10 @@ SELECT
 '{{ periodicTuningState }}',
 '{{ trainingState }}',
 '{{ type }}',
+'{{ locations_id }}',
+'{{ catalogs_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ catalogsId }}',
-'{{ dryRun }}'
+'{{ dry_run }}'
 RETURNING
 name,
 done,
@@ -475,14 +490,14 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: models
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the models resource.
+    - name: catalogs_id
+      value: "{{ catalogs_id }}"
+      description: Required parameter for the models resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the models resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the models resource.
-    - name: catalogsId
-      value: "{{ catalogsId }}"
       description: Required parameter for the models resource.
     - name: displayName
       value: "{{ displayName }}"
@@ -521,8 +536,8 @@ response
       value: "{{ type }}"
       description: |
         Required. The type of model e.g. \`home-page\`. Currently supported values: \`recommended-for-you\`, \`others-you-may-like\`, \`frequently-bought-together\`, \`page-optimization\`, \`similar-items\`, \`buy-it-again\`, \`on-sale-items\`, and \`recently-viewed\`(readonly value). This field together with optimization_objective describe model metadata to use to control model training and serving. See https://cloud.google.com/retail/docs/models for more details on what the model metadata control and which combination of parameters are valid. For invalid combinations of parameters (e.g. type = \`frequently-bought-together\` and optimization_objective = \`ctr\`), you receive an error 400 if you try to create/update a recommendation with this set of knobs.
-    - name: dryRun
-      value: {{ dryRun }}
+    - name: dry_run
+      value: {{ dry_run }}
 `}</CodeBlock>
 
 </TabItem>
@@ -553,11 +568,11 @@ data__periodicTuningState = '{{ periodicTuningState }}',
 data__trainingState = '{{ trainingState }}',
 data__type = '{{ type }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND catalogsId = '{{ catalogsId }}' --required
-AND modelsId = '{{ modelsId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND catalogs_id = '{{ catalogs_id }}' --required
+AND models_id = '{{ models_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 createTime,
@@ -593,10 +608,10 @@ Deletes an existing model.
 
 ```sql
 DELETE FROM google.retail.models
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND catalogsId = '{{ catalogsId }}' --required
-AND modelsId = '{{ modelsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND catalogs_id = '{{ catalogs_id }}' --required
+AND models_id = '{{ models_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -604,6 +619,8 @@ AND modelsId = '{{ modelsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_locations_catalogs_models_pause"
@@ -619,10 +636,10 @@ Pauses the training of an existing model.
 
 ```sql
 EXEC google.retail.models.projects_locations_catalogs_models_pause 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @catalogsId='{{ catalogsId }}' --required, 
-@modelsId='{{ modelsId }}' --required
+@modelsId='{{ modelsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -632,10 +649,10 @@ Resumes the training of an existing model.
 
 ```sql
 EXEC google.retail.models.projects_locations_catalogs_models_resume 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @catalogsId='{{ catalogsId }}' --required, 
-@modelsId='{{ modelsId }}' --required
+@modelsId='{{ modelsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -645,10 +662,10 @@ Tunes an existing model.
 
 ```sql
 EXEC google.retail.models.projects_locations_catalogs_models_tune 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @catalogsId='{{ catalogsId }}' --required, 
-@modelsId='{{ modelsId }}' --required
+@modelsId='{{ modelsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>

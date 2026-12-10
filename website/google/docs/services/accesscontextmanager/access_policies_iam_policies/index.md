@@ -87,14 +87,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_iam_policy"><CopyableCode code="get_iam_policy" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-accessPoliciesId"><code>accessPoliciesId</code></a></td>
+    <td><a href="#parameter-access_policies_id"><code>access_policies_id</code></a></td>
     <td></td>
     <td>Gets the IAM policy for the specified Access Context Manager access policy.</td>
 </tr>
 <tr>
     <td><a href="#set_iam_policy"><CopyableCode code="set_iam_policy" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-accessPoliciesId"><code>accessPoliciesId</code></a></td>
+    <td><a href="#parameter-access_policies_id"><code>access_policies_id</code></a></td>
     <td></td>
     <td>Sets the IAM policy for the specified Access Context Manager access policy. This method replaces the existing IAM policy on the access policy. The IAM policy controls the set of users who can perform specific operations on the Access Context Manager access policy.</td>
 </tr>
@@ -126,6 +126,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-access_policies_id">
+    <td><CopyableCode code="access_policies_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: accessPoliciesId)</td>
+</tr>
 </tbody>
 </table>
 
@@ -147,7 +152,7 @@ condition,
 members,
 role
 FROM google.accesscontextmanager.access_policies_iam_policies
-WHERE accessPoliciesId = '{{ accessPoliciesId }}' -- required
+WHERE access_policies_id = '{{ access_policies_id }}' -- required
 ;
 ```
 </TabItem>
@@ -172,7 +177,7 @@ SET
 data__policy = '{{ policy }}',
 data__updateMask = '{{ updateMask }}'
 WHERE 
-accessPoliciesId = '{{ accessPoliciesId }}' --required
+access_policies_id = '{{ access_policies_id }}' --required
 RETURNING
 auditConfigs,
 bindings,
@@ -184,6 +189,8 @@ version;
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="test_iam_permissions"

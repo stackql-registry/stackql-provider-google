@@ -92,14 +92,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#fetch_self"><CopyableCode code="fetch_self" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-accountConnectorsId"><code>accountConnectorsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-account_connectors_id"><code>account_connectors_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Fetch the User based on the user credentials.</td>
 </tr>
 <tr>
     <td><a href="#delete_self"><CopyableCode code="delete_self" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-accountConnectorsId"><code>accountConnectorsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-account_connectors_id"><code>account_connectors_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Delete the User based on the user credentials.</td>
 </tr>
@@ -119,20 +119,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-accountConnectorsId">
-    <td><CopyableCode code="accountConnectorsId" /></td>
+<tr id="parameter-account_connectors_id">
+    <td><CopyableCode code="account_connectors_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: accountConnectorsId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 </tbody>
 </table>
@@ -156,9 +156,9 @@ createTime,
 displayName,
 lastTokenRequestTime
 FROM google.developerconnect.users_self
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND accountConnectorsId = '{{ accountConnectorsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND account_connectors_id = '{{ account_connectors_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -179,9 +179,9 @@ Delete the User based on the user credentials.
 
 ```sql
 DELETE FROM google.developerconnect.users_self
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND accountConnectorsId = '{{ accountConnectorsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND account_connectors_id = '{{ account_connectors_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

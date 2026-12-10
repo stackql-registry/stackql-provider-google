@@ -33,11 +33,41 @@ Creates, updates, deletes, gets or lists a <code>referencedby</code> resource.
 The following fields are returned by `SELECT` queries:
 
 <Tabs
-    defaultValue="list"
+    defaultValue="projects_locations_schema_registries_contexts_subjects_versions_referencedby_list"
     values={[
+        { label: 'projects_locations_schema_registries_contexts_subjects_versions_referencedby_list', value: 'projects_locations_schema_registries_contexts_subjects_versions_referencedby_list' },
         { label: 'list', value: 'list' }
     ]}
 >
+<TabItem value="projects_locations_schema_registries_contexts_subjects_versions_referencedby_list">
+
+<table>
+<thead>
+    <tr>
+    <th>Name</th>
+    <th>Datatype</th>
+    <th>Description</th>
+    </tr>
+</thead>
+<tbody>
+<tr>
+    <td><CopyableCode code="contentType" /></td>
+    <td><code>string</code></td>
+    <td>The HTTP Content-Type header value specifying the content type of the body.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="data" /></td>
+    <td><code>string (byte)</code></td>
+    <td>The HTTP request/response body as raw binary.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="extensions" /></td>
+    <td><code>array</code></td>
+    <td>Application specific response metadata. Must be set in the first response for streaming APIs.</td>
+</tr>
+</tbody>
+</table>
+</TabItem>
 <TabItem value="list">
 
 <table>
@@ -85,9 +115,16 @@ The following methods are available for this resource:
 </thead>
 <tbody>
 <tr>
+    <td><a href="#projects_locations_schema_registries_contexts_subjects_versions_referencedby_list"><CopyableCode code="projects_locations_schema_registries_contexts_subjects_versions_referencedby_list" /></a></td>
+    <td><CopyableCode code="select" /></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-schema_registries_id"><code>schema_registries_id</code></a>, <a href="#parameter-contexts_id"><code>contexts_id</code></a>, <a href="#parameter-subjects_id"><code>subjects_id</code></a>, <a href="#parameter-versions_id"><code>versions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td></td>
+    <td>Get a list of IDs of schemas that reference the schema with the given subject and version.</td>
+</tr>
+<tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-schemaRegistriesId"><code>schemaRegistriesId</code></a>, <a href="#parameter-subjectsId"><code>subjectsId</code></a>, <a href="#parameter-versionsId"><code>versionsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-schema_registries_id"><code>schema_registries_id</code></a>, <a href="#parameter-subjects_id"><code>subjects_id</code></a>, <a href="#parameter-versions_id"><code>versions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Get a list of IDs of schemas that reference the schema with the given subject and version.</td>
 </tr>
@@ -107,30 +144,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-contexts_id">
+    <td><CopyableCode code="contexts_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: contextsId)</td>
+</tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-schemaRegistriesId">
-    <td><CopyableCode code="schemaRegistriesId" /></td>
+<tr id="parameter-schema_registries_id">
+    <td><CopyableCode code="schema_registries_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: schemaRegistriesId)</td>
 </tr>
-<tr id="parameter-subjectsId">
-    <td><CopyableCode code="subjectsId" /></td>
+<tr id="parameter-subjects_id">
+    <td><CopyableCode code="subjects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: subjectsId)</td>
 </tr>
-<tr id="parameter-versionsId">
-    <td><CopyableCode code="versionsId" /></td>
+<tr id="parameter-versions_id">
+    <td><CopyableCode code="versions_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: versionsId)</td>
 </tr>
 </tbody>
 </table>
@@ -138,11 +180,31 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 ## `SELECT` examples
 
 <Tabs
-    defaultValue="list"
+    defaultValue="projects_locations_schema_registries_contexts_subjects_versions_referencedby_list"
     values={[
+        { label: 'projects_locations_schema_registries_contexts_subjects_versions_referencedby_list', value: 'projects_locations_schema_registries_contexts_subjects_versions_referencedby_list' },
         { label: 'list', value: 'list' }
     ]}
 >
+<TabItem value="projects_locations_schema_registries_contexts_subjects_versions_referencedby_list">
+
+Get a list of IDs of schemas that reference the schema with the given subject and version.
+
+```sql
+SELECT
+contentType,
+data,
+extensions
+FROM google.managedkafka.referencedby
+WHERE locations_id = '{{ locations_id }}' -- required
+AND schema_registries_id = '{{ schema_registries_id }}' -- required
+AND contexts_id = '{{ contexts_id }}' -- required
+AND subjects_id = '{{ subjects_id }}' -- required
+AND versions_id = '{{ versions_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+;
+```
+</TabItem>
 <TabItem value="list">
 
 Get a list of IDs of schemas that reference the schema with the given subject and version.
@@ -153,11 +215,11 @@ contentType,
 data,
 extensions
 FROM google.managedkafka.referencedby
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND schemaRegistriesId = '{{ schemaRegistriesId }}' -- required
-AND subjectsId = '{{ subjectsId }}' -- required
-AND versionsId = '{{ versionsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND schema_registries_id = '{{ schema_registries_id }}' -- required
+AND subjects_id = '{{ subjects_id }}' -- required
+AND versions_id = '{{ versions_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>

@@ -127,29 +127,29 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-processesId"><code>processesId</code></a>, <a href="#parameter-runsId"><code>runsId</code></a>, <a href="#parameter-lineageEventsId"><code>lineageEventsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-processes_id"><code>processes_id</code></a>, <a href="#parameter-runs_id"><code>runs_id</code></a>, <a href="#parameter-lineage_events_id"><code>lineage_events_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets details of a specified lineage event.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-processesId"><code>processesId</code></a>, <a href="#parameter-runsId"><code>runsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-processes_id"><code>processes_id</code></a>, <a href="#parameter-runs_id"><code>runs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists lineage events in the given project and location. The list order is not defined.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-processesId"><code>processesId</code></a>, <a href="#parameter-runsId"><code>runsId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-processes_id"><code>processes_id</code></a>, <a href="#parameter-runs_id"><code>runs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Creates a new lineage event.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-processesId"><code>processesId</code></a>, <a href="#parameter-runsId"><code>runsId</code></a>, <a href="#parameter-lineageEventsId"><code>lineageEventsId</code></a></td>
-    <td><a href="#parameter-allowMissing"><code>allowMissing</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-processes_id"><code>processes_id</code></a>, <a href="#parameter-runs_id"><code>runs_id</code></a>, <a href="#parameter-lineage_events_id"><code>lineage_events_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-allow_missing"><code>allow_missing</code></a></td>
     <td>Deletes the lineage event with the specified name.</td>
 </tr>
 </tbody>
@@ -168,50 +168,50 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-lineageEventsId">
-    <td><CopyableCode code="lineageEventsId" /></td>
+<tr id="parameter-lineage_events_id">
+    <td><CopyableCode code="lineage_events_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: lineageEventsId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
-<tr id="parameter-processesId">
-    <td><CopyableCode code="processesId" /></td>
+<tr id="parameter-processes_id">
+    <td><CopyableCode code="processes_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: processesId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-runsId">
-    <td><CopyableCode code="runsId" /></td>
+<tr id="parameter-runs_id">
+    <td><CopyableCode code="runs_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: runsId)</td>
 </tr>
-<tr id="parameter-allowMissing">
-    <td><CopyableCode code="allowMissing" /></td>
+<tr id="parameter-allow_missing">
+    <td><CopyableCode code="allow_missing" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: allowMissing)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
 </tbody>
 </table>
@@ -236,11 +236,11 @@ endTime,
 links,
 startTime
 FROM google.datalineage.lineage_events
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND processesId = '{{ processesId }}' -- required
-AND runsId = '{{ runsId }}' -- required
-AND lineageEventsId = '{{ lineageEventsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND processes_id = '{{ processes_id }}' -- required
+AND runs_id = '{{ runs_id }}' -- required
+AND lineage_events_id = '{{ lineage_events_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -255,12 +255,12 @@ endTime,
 links,
 startTime
 FROM google.datalineage.lineage_events
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND processesId = '{{ processesId }}' -- required
-AND runsId = '{{ runsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND processes_id = '{{ processes_id }}' -- required
+AND runs_id = '{{ runs_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -286,22 +286,22 @@ data__endTime,
 data__links,
 data__name,
 data__startTime,
+locations_id,
+processes_id,
+runs_id,
 projectsId,
-locationsId,
-processesId,
-runsId,
-requestId
+request_id
 )
 SELECT 
 '{{ endTime }}',
 '{{ links }}',
 '{{ name }}',
 '{{ startTime }}',
+'{{ locations_id }}',
+'{{ processes_id }}',
+'{{ runs_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ processesId }}',
-'{{ runsId }}',
-'{{ requestId }}'
+'{{ request_id }}'
 RETURNING
 name,
 endTime,
@@ -315,17 +315,17 @@ startTime
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: lineage_events
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the lineage_events resource.
+    - name: processes_id
+      value: "{{ processes_id }}"
+      description: Required parameter for the lineage_events resource.
+    - name: runs_id
+      value: "{{ runs_id }}"
+      description: Required parameter for the lineage_events resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the lineage_events resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the lineage_events resource.
-    - name: processesId
-      value: "{{ processesId }}"
-      description: Required parameter for the lineage_events resource.
-    - name: runsId
-      value: "{{ runsId }}"
       description: Required parameter for the lineage_events resource.
     - name: endTime
       value: "{{ endTime }}"
@@ -353,8 +353,8 @@ startTime
       value: "{{ startTime }}"
       description: |
         Required. The beginning of the transformation which resulted in this lineage event. For streaming scenarios, it should be the beginning of the period from which the lineage is being reported.
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -375,12 +375,12 @@ Deletes the lineage event with the specified name.
 
 ```sql
 DELETE FROM google.datalineage.lineage_events
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND processesId = '{{ processesId }}' --required
-AND runsId = '{{ runsId }}' --required
-AND lineageEventsId = '{{ lineageEventsId }}' --required
-AND allowMissing = '{{ allowMissing }}'
+WHERE locations_id = '{{ locations_id }}' --required
+AND processes_id = '{{ processes_id }}' --required
+AND runs_id = '{{ runs_id }}' --required
+AND lineage_events_id = '{{ lineage_events_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND allow_missing = '{{ allow_missing }}'
 ;
 ```
 </TabItem>

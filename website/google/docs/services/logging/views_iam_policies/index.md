@@ -177,21 +177,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#folders_locations_buckets_views_get_iam_policy"><CopyableCode code="folders_locations_buckets_views_get_iam_policy" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-bucketsId"><code>bucketsId</code></a>, <a href="#parameter-viewsId"><code>viewsId</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-buckets_id"><code>buckets_id</code></a>, <a href="#parameter-views_id"><code>views_id</code></a></td>
     <td></td>
     <td>Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_buckets_views_get_iam_policy"><CopyableCode code="organizations_locations_buckets_views_get_iam_policy" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-bucketsId"><code>bucketsId</code></a>, <a href="#parameter-viewsId"><code>viewsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-buckets_id"><code>buckets_id</code></a>, <a href="#parameter-views_id"><code>views_id</code></a></td>
     <td></td>
     <td>Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_buckets_views_get_iam_policy"><CopyableCode code="projects_locations_buckets_views_get_iam_policy" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-bucketsId"><code>bucketsId</code></a>, <a href="#parameter-viewsId"><code>viewsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-buckets_id"><code>buckets_id</code></a>, <a href="#parameter-views_id"><code>views_id</code></a></td>
     <td></td>
     <td>Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.</td>
 </tr>
@@ -205,21 +205,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#folders_locations_buckets_views_set_iam_policy"><CopyableCode code="folders_locations_buckets_views_set_iam_policy" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-bucketsId"><code>bucketsId</code></a>, <a href="#parameter-viewsId"><code>viewsId</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-buckets_id"><code>buckets_id</code></a>, <a href="#parameter-views_id"><code>views_id</code></a></td>
     <td></td>
     <td>Sets the access control policy on the specified resource. Replaces any existing policy.Can return NOT_FOUND, INVALID_ARGUMENT, and PERMISSION_DENIED errors.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_buckets_views_set_iam_policy"><CopyableCode code="organizations_locations_buckets_views_set_iam_policy" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-bucketsId"><code>bucketsId</code></a>, <a href="#parameter-viewsId"><code>viewsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-buckets_id"><code>buckets_id</code></a>, <a href="#parameter-views_id"><code>views_id</code></a></td>
     <td></td>
     <td>Sets the access control policy on the specified resource. Replaces any existing policy.Can return NOT_FOUND, INVALID_ARGUMENT, and PERMISSION_DENIED errors.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_buckets_views_set_iam_policy"><CopyableCode code="projects_locations_buckets_views_set_iam_policy" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-bucketsId"><code>bucketsId</code></a>, <a href="#parameter-viewsId"><code>viewsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-buckets_id"><code>buckets_id</code></a>, <a href="#parameter-views_id"><code>views_id</code></a></td>
     <td></td>
     <td>Sets the access control policy on the specified resource. Replaces any existing policy.Can return NOT_FOUND, INVALID_ARGUMENT, and PERMISSION_DENIED errors.</td>
 </tr>
@@ -279,25 +279,50 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-buckets_id">
+    <td><CopyableCode code="buckets_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: bucketsId)</td>
+</tr>
 <tr id="parameter-foldersId">
     <td><CopyableCode code="foldersId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-folders_id">
+    <td><CopyableCode code="folders_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: foldersId)</td>
 </tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-organizationsId">
     <td><CopyableCode code="organizationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: organizationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: projectsId)</td>
 </tr>
 <tr id="parameter-resource">
     <td><CopyableCode code="resource" /></td>
@@ -308,6 +333,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><CopyableCode code="viewsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-views_id">
+    <td><CopyableCode code="views_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: viewsId)</td>
 </tr>
 </tbody>
 </table>
@@ -333,10 +363,10 @@ condition,
 members,
 role
 FROM google.logging.views_iam_policies
-WHERE foldersId = '{{ foldersId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND bucketsId = '{{ bucketsId }}' -- required
-AND viewsId = '{{ viewsId }}' -- required
+WHERE folders_id = '{{ folders_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND buckets_id = '{{ buckets_id }}' -- required
+AND views_id = '{{ views_id }}' -- required
 ;
 ```
 </TabItem>
@@ -350,10 +380,10 @@ condition,
 members,
 role
 FROM google.logging.views_iam_policies
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND bucketsId = '{{ bucketsId }}' -- required
-AND viewsId = '{{ viewsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND buckets_id = '{{ buckets_id }}' -- required
+AND views_id = '{{ views_id }}' -- required
 ;
 ```
 </TabItem>
@@ -367,10 +397,10 @@ condition,
 members,
 role
 FROM google.logging.views_iam_policies
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND bucketsId = '{{ bucketsId }}' -- required
-AND viewsId = '{{ viewsId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND buckets_id = '{{ buckets_id }}' -- required
+AND views_id = '{{ views_id }}' -- required
 ;
 ```
 </TabItem>
@@ -412,10 +442,10 @@ SET
 data__policy = '{{ policy }}',
 data__updateMask = '{{ updateMask }}'
 WHERE 
-foldersId = '{{ foldersId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND bucketsId = '{{ bucketsId }}' --required
-AND viewsId = '{{ viewsId }}' --required
+folders_id = '{{ folders_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND buckets_id = '{{ buckets_id }}' --required
+AND views_id = '{{ views_id }}' --required
 RETURNING
 bindings,
 etag,
@@ -432,10 +462,10 @@ SET
 data__policy = '{{ policy }}',
 data__updateMask = '{{ updateMask }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND bucketsId = '{{ bucketsId }}' --required
-AND viewsId = '{{ viewsId }}' --required
+organizations_id = '{{ organizations_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND buckets_id = '{{ buckets_id }}' --required
+AND views_id = '{{ views_id }}' --required
 RETURNING
 bindings,
 etag,
@@ -452,10 +482,10 @@ SET
 data__policy = '{{ policy }}',
 data__updateMask = '{{ updateMask }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND bucketsId = '{{ bucketsId }}' --required
-AND viewsId = '{{ viewsId }}' --required
+projects_id = '{{ projects_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND buckets_id = '{{ buckets_id }}' --required
+AND views_id = '{{ views_id }}' --required
 RETURNING
 bindings,
 etag,
@@ -483,6 +513,8 @@ version;
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="folders_locations_buckets_views_test_iam_permissions"

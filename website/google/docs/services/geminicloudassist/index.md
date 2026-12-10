@@ -18,18 +18,21 @@ geminicloudassist service documentation.
 
 :::info[Service Summary]
 
-total resources: __6__  
+total resources: __9__  
 
 :::
 
 ## Resources
 <div class="row">
 <div class="providerDocColumn">
+<a href="/services/geminicloudassist/agent_access_iam_policies/">agent_access_iam_policies</a><br />
+<a href="/services/geminicloudassist/agent_admin_settings/">agent_admin_settings</a><br />
 <a href="/services/geminicloudassist/internal/">internal</a><br />
-<a href="/services/geminicloudassist/investigations/">investigations</a><br />
-<a href="/services/geminicloudassist/investigations_iam_policies/">investigations_iam_policies</a>
+<a href="/services/geminicloudassist/internal_operator_session/">internal_operator_session</a><br />
+<a href="/services/geminicloudassist/investigations/">investigations</a>
 </div>
 <div class="providerDocColumn">
+<a href="/services/geminicloudassist/investigations_iam_policies/">investigations_iam_policies</a><br />
 <a href="/services/geminicloudassist/locations/">locations</a><br />
 <a href="/services/geminicloudassist/operations/">operations</a><br />
 <a href="/services/geminicloudassist/revisions/">revisions</a>

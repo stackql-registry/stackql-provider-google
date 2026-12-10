@@ -78,7 +78,7 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
-    <td><a href="#parameter-languageCode"><code>languageCode</code></a></td>
+    <td><a href="#parameter-language_code"><code>language_code</code></a></td>
     <td>Returns a list of Voice supported for synthesis.</td>
 </tr>
 </tbody>
@@ -97,10 +97,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-languageCode">
-    <td><CopyableCode code="languageCode" /></td>
+<tr id="parameter-language_code">
+    <td><CopyableCode code="language_code" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: languageCode)</td>
 </tr>
 </tbody>
 </table>
@@ -121,7 +121,7 @@ Returns a list of Voice supported for synthesis.
 SELECT
 voices
 FROM google.texttospeech.voices
-WHERE languageCode = '{{ languageCode }}'
+WHERE language_code = '{{ language_code }}'
 ;
 ```
 </TabItem>

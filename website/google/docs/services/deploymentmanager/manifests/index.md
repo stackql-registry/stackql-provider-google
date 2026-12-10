@@ -188,14 +188,14 @@ The following methods are available for this resource:
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-deployment"><code>deployment</code></a>, <a href="#parameter-manifest"><code>manifest</code></a></td>
-    <td><a href="#parameter-header.bypassBillingFilter"><code>header.bypassBillingFilter</code></a></td>
+    <td><a href="#parameter-header.bypass_billing_filter"><code>header.bypass_billing_filter</code></a></td>
     <td>Gets information about a specific manifest.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-deployment"><code>deployment</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all manifests for a given deployment.</td>
 </tr>
 </tbody>
@@ -234,25 +234,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-header.bypassBillingFilter">
-    <td><CopyableCode code="header.bypassBillingFilter" /></td>
+<tr id="parameter-header.bypass_billing_filter">
+    <td><CopyableCode code="header.bypass_billing_filter" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: header.bypassBillingFilter)</td>
 </tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
     <td><code>integer (uint32)</code></td>
-    <td></td>
+    <td> (wire: maxResults)</td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -286,7 +286,7 @@ FROM google.deploymentmanager.manifests
 WHERE project = '{{ project }}' -- required
 AND deployment = '{{ deployment }}' -- required
 AND manifest = '{{ manifest }}' -- required
-AND header.bypassBillingFilter = '{{ header.bypassBillingFilter }}'
+AND header.bypass_billing_filter = '{{ header.bypass_billing_filter }}'
 ;
 ```
 </TabItem>
@@ -310,9 +310,9 @@ FROM google.deploymentmanager.manifests
 WHERE project = '{{ project }}' -- required
 AND deployment = '{{ deployment }}' -- required
 AND filter = '{{ filter }}'
-AND maxResults = '{{ maxResults }}'
-AND orderBy = '{{ orderBy }}'
-AND pageToken = '{{ pageToken }}'
+AND max_results = '{{ max_results }}'
+AND order_by = '{{ order_by }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>

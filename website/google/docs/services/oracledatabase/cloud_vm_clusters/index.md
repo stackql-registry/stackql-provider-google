@@ -58,17 +58,17 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="backupOdbSubnet" /></td>
     <td><code>string</code></td>
-    <td>Optional. The name of the backup OdbSubnet associated with the VM Cluster. Format: projects/&#123;project&#125;/locations/&#123;location&#125;/odbNetworks/&#123;odb_network&#125;/odbSubnets/&#123;odb_subnet&#125;</td>
+    <td>Optional. Immutable. The name of the backup OdbSubnet associated with the VM Cluster. Format: projects/&#123;project&#125;/locations/&#123;location&#125;/odbNetworks/&#123;odb_network&#125;/odbSubnets/&#123;odb_subnet&#125;</td>
 </tr>
 <tr>
     <td><CopyableCode code="backupSubnetCidr" /></td>
     <td><code>string</code></td>
-    <td>Optional. CIDR range of the backup subnet.</td>
+    <td>Optional. Immutable. CIDR range of the backup subnet.</td>
 </tr>
 <tr>
     <td><CopyableCode code="cidr" /></td>
     <td><code>string</code></td>
-    <td>Optional. Network settings. CIDR to use for cluster IP allocation.</td>
+    <td>Optional. Immutable. Network settings. CIDR to use for cluster IP allocation.</td>
 </tr>
 <tr>
     <td><CopyableCode code="createTime" /></td>
@@ -78,17 +78,17 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="displayName" /></td>
     <td><code>string</code></td>
-    <td>Optional. User friendly name for this resource.</td>
+    <td>Optional. Immutable. User friendly name for this resource.</td>
 </tr>
 <tr>
     <td><CopyableCode code="exadataInfrastructure" /></td>
     <td><code>string</code></td>
-    <td>Required. The name of the Exadata Infrastructure resource on which VM cluster resource is created, in the following format: projects/&#123;project&#125;/locations/&#123;region&#125;/cloudExadataInfrastuctures/&#123;cloud_extradata_infrastructure&#125;</td>
+    <td>Required. Immutable. The name of the Exadata Infrastructure resource on which VM cluster resource is created, in the following format: projects/&#123;project&#125;/locations/&#123;region&#125;/cloudExadataInfrastuctures/&#123;cloud_extradata_infrastructure&#125;</td>
 </tr>
 <tr>
     <td><CopyableCode code="exascaleDbStorageVault" /></td>
     <td><code>string</code></td>
-    <td>Optional. The name of ExascaleDbStorageVault associated with the VM Cluster. Format: projects/&#123;project&#125;/locations/&#123;location&#125;/exascaleDbStorageVaults/&#123;exascale_db_storage_vault&#125;</td>
+    <td>Optional. Immutable. The name of ExascaleDbStorageVault associated with the VM Cluster. Format: projects/&#123;project&#125;/locations/&#123;location&#125;/exascaleDbStorageVaults/&#123;exascale_db_storage_vault&#125;</td>
 </tr>
 <tr>
     <td><CopyableCode code="gcpOracleZone" /></td>
@@ -101,6 +101,11 @@ The following fields are returned by `SELECT` queries:
     <td>Output only. The identity connector details which will allow OCI to securely access the resources in the customer project. (id: IdentityConnector)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="identityConnectorDisabled" /></td>
+    <td><code>boolean</code></td>
+    <td>Optional. Input only. Immutable. If set to true, disables the automatic provisioning of the Workload Identity Connector during creation. If set to false or omitted, the Workload Identity Connector will be automatically provisioned by default. Note: Provisioning the Workload Identity Connector is a prerequisite for enabling Google Cloud CMEK.</td>
+</tr>
+<tr>
     <td><CopyableCode code="labels" /></td>
     <td><code>object</code></td>
     <td>Optional. Labels or tags associated with the VM Cluster.</td>
@@ -108,22 +113,27 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="network" /></td>
     <td><code>string</code></td>
-    <td>Optional. The name of the VPC network. Format: projects/&#123;project&#125;/global/networks/&#123;network&#125;</td>
+    <td>Optional. Immutable. The name of the VPC network. Format: projects/&#123;project&#125;/global/networks/&#123;network&#125;</td>
+</tr>
+<tr>
+    <td><CopyableCode code="odbDnsZone" /></td>
+    <td><code>string</code></td>
+    <td>Optional. Immutable. The name of the OdbDnsZone for using custom domain name for the VM Cluster. Format: projects/&#123;project&#125;/locations/&#123;location&#125;/odbNetworks/&#123;odb_network&#125;/odbDnsZones/&#123;odb_dns_zone&#125;</td>
 </tr>
 <tr>
     <td><CopyableCode code="odbNetwork" /></td>
     <td><code>string</code></td>
-    <td>Optional. The name of the OdbNetwork associated with the VM Cluster. Format: projects/&#123;project&#125;/locations/&#123;location&#125;/odbNetworks/&#123;odb_network&#125; It is optional but if specified, this should match the parent ODBNetwork of the odb_subnet and backup_odb_subnet.</td>
+    <td>Optional. Immutable. The name of the OdbNetwork associated with the VM Cluster. Format: projects/&#123;project&#125;/locations/&#123;location&#125;/odbNetworks/&#123;odb_network&#125; It is optional but if specified, this should match the parent ODBNetwork of the odb_subnet and backup_odb_subnet.</td>
 </tr>
 <tr>
     <td><CopyableCode code="odbSubnet" /></td>
     <td><code>string</code></td>
-    <td>Optional. The name of the OdbSubnet associated with the VM Cluster for IP allocation. Format: projects/&#123;project&#125;/locations/&#123;location&#125;/odbNetworks/&#123;odb_network&#125;/odbSubnets/&#123;odb_subnet&#125;</td>
+    <td>Optional. Immutable. The name of the OdbSubnet associated with the VM Cluster for IP allocation. Format: projects/&#123;project&#125;/locations/&#123;location&#125;/odbNetworks/&#123;odb_network&#125;/odbSubnets/&#123;odb_subnet&#125;</td>
 </tr>
 <tr>
     <td><CopyableCode code="properties" /></td>
     <td><code>object</code></td>
-    <td>Optional. Various properties of the VM Cluster. (id: CloudVmClusterProperties)</td>
+    <td>Optional. Immutable. Various properties of the VM Cluster. (id: CloudVmClusterProperties)</td>
 </tr>
 </tbody>
 </table>
@@ -147,17 +157,17 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="backupOdbSubnet" /></td>
     <td><code>string</code></td>
-    <td>Optional. The name of the backup OdbSubnet associated with the VM Cluster. Format: projects/&#123;project&#125;/locations/&#123;location&#125;/odbNetworks/&#123;odb_network&#125;/odbSubnets/&#123;odb_subnet&#125;</td>
+    <td>Optional. Immutable. The name of the backup OdbSubnet associated with the VM Cluster. Format: projects/&#123;project&#125;/locations/&#123;location&#125;/odbNetworks/&#123;odb_network&#125;/odbSubnets/&#123;odb_subnet&#125;</td>
 </tr>
 <tr>
     <td><CopyableCode code="backupSubnetCidr" /></td>
     <td><code>string</code></td>
-    <td>Optional. CIDR range of the backup subnet.</td>
+    <td>Optional. Immutable. CIDR range of the backup subnet.</td>
 </tr>
 <tr>
     <td><CopyableCode code="cidr" /></td>
     <td><code>string</code></td>
-    <td>Optional. Network settings. CIDR to use for cluster IP allocation.</td>
+    <td>Optional. Immutable. Network settings. CIDR to use for cluster IP allocation.</td>
 </tr>
 <tr>
     <td><CopyableCode code="createTime" /></td>
@@ -167,17 +177,17 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="displayName" /></td>
     <td><code>string</code></td>
-    <td>Optional. User friendly name for this resource.</td>
+    <td>Optional. Immutable. User friendly name for this resource.</td>
 </tr>
 <tr>
     <td><CopyableCode code="exadataInfrastructure" /></td>
     <td><code>string</code></td>
-    <td>Required. The name of the Exadata Infrastructure resource on which VM cluster resource is created, in the following format: projects/&#123;project&#125;/locations/&#123;region&#125;/cloudExadataInfrastuctures/&#123;cloud_extradata_infrastructure&#125;</td>
+    <td>Required. Immutable. The name of the Exadata Infrastructure resource on which VM cluster resource is created, in the following format: projects/&#123;project&#125;/locations/&#123;region&#125;/cloudExadataInfrastuctures/&#123;cloud_extradata_infrastructure&#125;</td>
 </tr>
 <tr>
     <td><CopyableCode code="exascaleDbStorageVault" /></td>
     <td><code>string</code></td>
-    <td>Optional. The name of ExascaleDbStorageVault associated with the VM Cluster. Format: projects/&#123;project&#125;/locations/&#123;location&#125;/exascaleDbStorageVaults/&#123;exascale_db_storage_vault&#125;</td>
+    <td>Optional. Immutable. The name of ExascaleDbStorageVault associated with the VM Cluster. Format: projects/&#123;project&#125;/locations/&#123;location&#125;/exascaleDbStorageVaults/&#123;exascale_db_storage_vault&#125;</td>
 </tr>
 <tr>
     <td><CopyableCode code="gcpOracleZone" /></td>
@@ -190,6 +200,11 @@ The following fields are returned by `SELECT` queries:
     <td>Output only. The identity connector details which will allow OCI to securely access the resources in the customer project. (id: IdentityConnector)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="identityConnectorDisabled" /></td>
+    <td><code>boolean</code></td>
+    <td>Optional. Input only. Immutable. If set to true, disables the automatic provisioning of the Workload Identity Connector during creation. If set to false or omitted, the Workload Identity Connector will be automatically provisioned by default. Note: Provisioning the Workload Identity Connector is a prerequisite for enabling Google Cloud CMEK.</td>
+</tr>
+<tr>
     <td><CopyableCode code="labels" /></td>
     <td><code>object</code></td>
     <td>Optional. Labels or tags associated with the VM Cluster.</td>
@@ -197,22 +212,27 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="network" /></td>
     <td><code>string</code></td>
-    <td>Optional. The name of the VPC network. Format: projects/&#123;project&#125;/global/networks/&#123;network&#125;</td>
+    <td>Optional. Immutable. The name of the VPC network. Format: projects/&#123;project&#125;/global/networks/&#123;network&#125;</td>
+</tr>
+<tr>
+    <td><CopyableCode code="odbDnsZone" /></td>
+    <td><code>string</code></td>
+    <td>Optional. Immutable. The name of the OdbDnsZone for using custom domain name for the VM Cluster. Format: projects/&#123;project&#125;/locations/&#123;location&#125;/odbNetworks/&#123;odb_network&#125;/odbDnsZones/&#123;odb_dns_zone&#125;</td>
 </tr>
 <tr>
     <td><CopyableCode code="odbNetwork" /></td>
     <td><code>string</code></td>
-    <td>Optional. The name of the OdbNetwork associated with the VM Cluster. Format: projects/&#123;project&#125;/locations/&#123;location&#125;/odbNetworks/&#123;odb_network&#125; It is optional but if specified, this should match the parent ODBNetwork of the odb_subnet and backup_odb_subnet.</td>
+    <td>Optional. Immutable. The name of the OdbNetwork associated with the VM Cluster. Format: projects/&#123;project&#125;/locations/&#123;location&#125;/odbNetworks/&#123;odb_network&#125; It is optional but if specified, this should match the parent ODBNetwork of the odb_subnet and backup_odb_subnet.</td>
 </tr>
 <tr>
     <td><CopyableCode code="odbSubnet" /></td>
     <td><code>string</code></td>
-    <td>Optional. The name of the OdbSubnet associated with the VM Cluster for IP allocation. Format: projects/&#123;project&#125;/locations/&#123;location&#125;/odbNetworks/&#123;odb_network&#125;/odbSubnets/&#123;odb_subnet&#125;</td>
+    <td>Optional. Immutable. The name of the OdbSubnet associated with the VM Cluster for IP allocation. Format: projects/&#123;project&#125;/locations/&#123;location&#125;/odbNetworks/&#123;odb_network&#125;/odbSubnets/&#123;odb_subnet&#125;</td>
 </tr>
 <tr>
     <td><CopyableCode code="properties" /></td>
     <td><code>object</code></td>
-    <td>Optional. Various properties of the VM Cluster. (id: CloudVmClusterProperties)</td>
+    <td>Optional. Immutable. Various properties of the VM Cluster. (id: CloudVmClusterProperties)</td>
 </tr>
 </tbody>
 </table>
@@ -237,30 +257,51 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-cloudVmClustersId"><code>cloudVmClustersId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-cloud_vm_clusters_id"><code>cloud_vm_clusters_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets details of a single VM Cluster.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists the VM Clusters in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-cloudVmClusterId"><code>cloudVmClusterId</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-cloud_vm_cluster_id"><code>cloud_vm_cluster_id</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Creates a new VM Cluster in a given project and location.</td>
+</tr>
+<tr>
+    <td><a href="#patch"><CopyableCode code="patch" /></a></td>
+    <td><CopyableCode code="update" /></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-cloud_vm_clusters_id"><code>cloud_vm_clusters_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
+    <td>Updates the parameters of a single Vm Cluster.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-cloudVmClustersId"><code>cloudVmClustersId</code></a></td>
-    <td><a href="#parameter-force"><code>force</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-cloud_vm_clusters_id"><code>cloud_vm_clusters_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-force"><code>force</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes a single VM Cluster.</td>
+</tr>
+<tr>
+    <td><a href="#disable_identity_connector"><CopyableCode code="disable_identity_connector" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-cloudVmClustersId"><code>cloudVmClustersId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td></td>
+    <td>Disables the Workload Identity Connector for a Cloud VM Cluster.</td>
+</tr>
+<tr>
+    <td><a href="#enable_identity_connector"><CopyableCode code="enable_identity_connector" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-cloudVmClustersId"><code>cloudVmClustersId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td></td>
+    <td>Enables the Workload Identity Connector for a Cloud VM Cluster.</td>
 </tr>
 </tbody>
 </table>
@@ -283,20 +324,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-cloud_vm_clusters_id">
+    <td><CopyableCode code="cloud_vm_clusters_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: cloudVmClustersId)</td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-cloudVmClusterId">
-    <td><CopyableCode code="cloudVmClusterId" /></td>
+<tr id="parameter-cloud_vm_cluster_id">
+    <td><CopyableCode code="cloud_vm_cluster_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: cloudVmClusterId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
@@ -308,20 +359,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>boolean</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
+</tr>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
+    <td><code>string (google-fieldmask)</code></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -351,15 +407,17 @@ exadataInfrastructure,
 exascaleDbStorageVault,
 gcpOracleZone,
 identityConnector,
+identityConnectorDisabled,
 labels,
 network,
+odbDnsZone,
 odbNetwork,
 odbSubnet,
 properties
 FROM google.oracledatabase.cloud_vm_clusters
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND cloudVmClustersId = '{{ cloudVmClustersId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND cloud_vm_clusters_id = '{{ cloud_vm_clusters_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -379,17 +437,19 @@ exadataInfrastructure,
 exascaleDbStorageVault,
 gcpOracleZone,
 identityConnector,
+identityConnectorDisabled,
 labels,
 network,
+odbDnsZone,
 odbNetwork,
 odbSubnet,
 properties
 FROM google.oracledatabase.cloud_vm_clusters
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -417,16 +477,18 @@ data__cidr,
 data__displayName,
 data__exadataInfrastructure,
 data__exascaleDbStorageVault,
+data__identityConnectorDisabled,
 data__labels,
 data__name,
 data__network,
+data__odbDnsZone,
 data__odbNetwork,
 data__odbSubnet,
 data__properties,
+locations_id,
 projectsId,
-locationsId,
-cloudVmClusterId,
-requestId
+cloud_vm_cluster_id,
+request_id
 )
 SELECT 
 '{{ backupOdbSubnet }}',
@@ -435,16 +497,18 @@ SELECT
 '{{ displayName }}',
 '{{ exadataInfrastructure }}',
 '{{ exascaleDbStorageVault }}',
+{{ identityConnectorDisabled }},
 '{{ labels }}',
 '{{ name }}',
 '{{ network }}',
+'{{ odbDnsZone }}',
 '{{ odbNetwork }}',
 '{{ odbSubnet }}',
 '{{ properties }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ cloudVmClusterId }}',
-'{{ requestId }}'
+'{{ cloud_vm_cluster_id }}',
+'{{ request_id }}'
 RETURNING
 name,
 done,
@@ -459,36 +523,40 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: cloud_vm_clusters
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the cloud_vm_clusters resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the cloud_vm_clusters resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the cloud_vm_clusters resource.
     - name: backupOdbSubnet
       value: "{{ backupOdbSubnet }}"
       description: |
-        Optional. The name of the backup OdbSubnet associated with the VM Cluster. Format: projects/{project}/locations/{location}/odbNetworks/{odb_network}/odbSubnets/{odb_subnet}
+        Optional. Immutable. The name of the backup OdbSubnet associated with the VM Cluster. Format: projects/{project}/locations/{location}/odbNetworks/{odb_network}/odbSubnets/{odb_subnet}
     - name: backupSubnetCidr
       value: "{{ backupSubnetCidr }}"
       description: |
-        Optional. CIDR range of the backup subnet.
+        Optional. Immutable. CIDR range of the backup subnet.
     - name: cidr
       value: "{{ cidr }}"
       description: |
-        Optional. Network settings. CIDR to use for cluster IP allocation.
+        Optional. Immutable. Network settings. CIDR to use for cluster IP allocation.
     - name: displayName
       value: "{{ displayName }}"
       description: |
-        Optional. User friendly name for this resource.
+        Optional. Immutable. User friendly name for this resource.
     - name: exadataInfrastructure
       value: "{{ exadataInfrastructure }}"
       description: |
-        Required. The name of the Exadata Infrastructure resource on which VM cluster resource is created, in the following format: projects/{project}/locations/{region}/cloudExadataInfrastuctures/{cloud_extradata_infrastructure}
+        Required. Immutable. The name of the Exadata Infrastructure resource on which VM cluster resource is created, in the following format: projects/{project}/locations/{region}/cloudExadataInfrastuctures/{cloud_extradata_infrastructure}
     - name: exascaleDbStorageVault
       value: "{{ exascaleDbStorageVault }}"
       description: |
-        Optional. The name of ExascaleDbStorageVault associated with the VM Cluster. Format: projects/{project}/locations/{location}/exascaleDbStorageVaults/{exascale_db_storage_vault}
+        Optional. Immutable. The name of ExascaleDbStorageVault associated with the VM Cluster. Format: projects/{project}/locations/{location}/exascaleDbStorageVaults/{exascale_db_storage_vault}
+    - name: identityConnectorDisabled
+      value: {{ identityConnectorDisabled }}
+      description: |
+        Optional. Input only. Immutable. If set to true, disables the automatic provisioning of the Workload Identity Connector during creation. If set to false or omitted, the Workload Identity Connector will be automatically provisioned by default. Note: Provisioning the Workload Identity Connector is a prerequisite for enabling Google Cloud CMEK.
     - name: labels
       value: "{{ labels }}"
       description: |
@@ -500,18 +568,22 @@ response
     - name: network
       value: "{{ network }}"
       description: |
-        Optional. The name of the VPC network. Format: projects/{project}/global/networks/{network}
+        Optional. Immutable. The name of the VPC network. Format: projects/{project}/global/networks/{network}
+    - name: odbDnsZone
+      value: "{{ odbDnsZone }}"
+      description: |
+        Optional. Immutable. The name of the OdbDnsZone for using custom domain name for the VM Cluster. Format: projects/{project}/locations/{location}/odbNetworks/{odb_network}/odbDnsZones/{odb_dns_zone}
     - name: odbNetwork
       value: "{{ odbNetwork }}"
       description: |
-        Optional. The name of the OdbNetwork associated with the VM Cluster. Format: projects/{project}/locations/{location}/odbNetworks/{odb_network} It is optional but if specified, this should match the parent ODBNetwork of the odb_subnet and backup_odb_subnet.
+        Optional. Immutable. The name of the OdbNetwork associated with the VM Cluster. Format: projects/{project}/locations/{location}/odbNetworks/{odb_network} It is optional but if specified, this should match the parent ODBNetwork of the odb_subnet and backup_odb_subnet.
     - name: odbSubnet
       value: "{{ odbSubnet }}"
       description: |
-        Optional. The name of the OdbSubnet associated with the VM Cluster for IP allocation. Format: projects/{project}/locations/{location}/odbNetworks/{odb_network}/odbSubnets/{odb_subnet}
+        Optional. Immutable. The name of the OdbSubnet associated with the VM Cluster for IP allocation. Format: projects/{project}/locations/{location}/odbNetworks/{odb_network}/odbSubnets/{odb_subnet}
     - name: properties
       description: |
-        Optional. Various properties of the VM Cluster.
+        Optional. Immutable. Various properties of the VM Cluster.
       value:
         clusterName: "{{ clusterName }}"
         compartmentId: "{{ compartmentId }}"
@@ -557,12 +629,58 @@ response
           version: "{{ version }}"
         vmBackupStorageType: "{{ vmBackupStorageType }}"
         vmFileSystemStorageType: "{{ vmFileSystemStorageType }}"
-    - name: cloudVmClusterId
-      value: "{{ cloudVmClusterId }}"
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: cloud_vm_cluster_id
+      value: "{{ cloud_vm_cluster_id }}"
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
+</TabItem>
+</Tabs>
+
+
+## `UPDATE` examples
+
+<Tabs
+    defaultValue="patch"
+    values={[
+        { label: 'patch', value: 'patch' }
+    ]}
+>
+<TabItem value="patch">
+
+Updates the parameters of a single Vm Cluster.
+
+```sql
+UPDATE google.oracledatabase.cloud_vm_clusters
+SET 
+data__backupOdbSubnet = '{{ backupOdbSubnet }}',
+data__backupSubnetCidr = '{{ backupSubnetCidr }}',
+data__cidr = '{{ cidr }}',
+data__displayName = '{{ displayName }}',
+data__exadataInfrastructure = '{{ exadataInfrastructure }}',
+data__exascaleDbStorageVault = '{{ exascaleDbStorageVault }}',
+data__identityConnectorDisabled = {{ identityConnectorDisabled }},
+data__labels = '{{ labels }}',
+data__name = '{{ name }}',
+data__network = '{{ network }}',
+data__odbDnsZone = '{{ odbDnsZone }}',
+data__odbNetwork = '{{ odbNetwork }}',
+data__odbSubnet = '{{ odbSubnet }}',
+data__properties = '{{ properties }}'
+WHERE 
+locations_id = '{{ locations_id }}' --required
+AND cloud_vm_clusters_id = '{{ cloud_vm_clusters_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id}}'
+AND update_mask = '{{ update_mask}}'
+RETURNING
+name,
+done,
+error,
+metadata,
+response;
+```
 </TabItem>
 </Tabs>
 
@@ -581,11 +699,49 @@ Deletes a single VM Cluster.
 
 ```sql
 DELETE FROM google.oracledatabase.cloud_vm_clusters
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND cloudVmClustersId = '{{ cloudVmClustersId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND cloud_vm_clusters_id = '{{ cloud_vm_clusters_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 AND force = '{{ force }}'
-AND requestId = '{{ requestId }}'
+AND request_id = '{{ request_id }}'
+;
+```
+</TabItem>
+</Tabs>
+
+
+## Lifecycle Methods
+
+EXEC variables use wire (API) names.
+
+<Tabs
+    defaultValue="disable_identity_connector"
+    values={[
+        { label: 'disable_identity_connector', value: 'disable_identity_connector' },
+        { label: 'enable_identity_connector', value: 'enable_identity_connector' }
+    ]}
+>
+<TabItem value="disable_identity_connector">
+
+Disables the Workload Identity Connector for a Cloud VM Cluster.
+
+```sql
+EXEC google.oracledatabase.cloud_vm_clusters.disable_identity_connector 
+@locationsId='{{ locationsId }}' --required, 
+@cloudVmClustersId='{{ cloudVmClustersId }}' --required, 
+@projectsId='{{ projectsId }}' --required
+;
+```
+</TabItem>
+<TabItem value="enable_identity_connector">
+
+Enables the Workload Identity Connector for a Cloud VM Cluster.
+
+```sql
+EXEC google.oracledatabase.cloud_vm_clusters.enable_identity_connector 
+@locationsId='{{ locationsId }}' --required, 
+@cloudVmClustersId='{{ cloudVmClustersId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>

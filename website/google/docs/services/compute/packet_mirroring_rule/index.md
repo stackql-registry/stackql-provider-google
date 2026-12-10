@@ -157,29 +157,29 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_packet_mirroring_rule"><CopyableCode code="get_packet_mirroring_rule" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-firewallPolicy"><code>firewallPolicy</code></a></td>
+    <td><a href="#parameter-firewall_policy"><code>firewall_policy</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-priority"><code>priority</code></a></td>
     <td>Gets a packet mirroring rule of the specified priority.</td>
 </tr>
 <tr>
     <td><a href="#add_packet_mirroring_rule"><CopyableCode code="add_packet_mirroring_rule" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-firewallPolicy"><code>firewallPolicy</code></a></td>
-    <td><a href="#parameter-maxPriority"><code>maxPriority</code></a>, <a href="#parameter-minPriority"><code>minPriority</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-firewall_policy"><code>firewall_policy</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-max_priority"><code>max_priority</code></a>, <a href="#parameter-min_priority"><code>min_priority</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Inserts a packet mirroring rule into a firewall policy.</td>
 </tr>
 <tr>
     <td><a href="#patch_packet_mirroring_rule"><CopyableCode code="patch_packet_mirroring_rule" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-firewallPolicy"><code>firewallPolicy</code></a></td>
-    <td><a href="#parameter-priority"><code>priority</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-firewall_policy"><code>firewall_policy</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-priority"><code>priority</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Patches a packet mirroring rule of the specified priority.</td>
 </tr>
 <tr>
     <td><a href="#remove_packet_mirroring_rule"><CopyableCode code="remove_packet_mirroring_rule" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-firewallPolicy"><code>firewallPolicy</code></a></td>
-    <td><a href="#parameter-priority"><code>priority</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-firewall_policy"><code>firewall_policy</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-priority"><code>priority</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes a packet mirroring rule of the specified priority.</td>
 </tr>
 </tbody>
@@ -198,35 +198,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-firewallPolicy">
-    <td><CopyableCode code="firewallPolicy" /></td>
+<tr id="parameter-firewall_policy">
+    <td><CopyableCode code="firewall_policy" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: firewallPolicy)</td>
 </tr>
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-maxPriority">
-    <td><CopyableCode code="maxPriority" /></td>
+<tr id="parameter-max_priority">
+    <td><CopyableCode code="max_priority" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: maxPriority)</td>
 </tr>
-<tr id="parameter-minPriority">
-    <td><CopyableCode code="minPriority" /></td>
+<tr id="parameter-min_priority">
+    <td><CopyableCode code="min_priority" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: minPriority)</td>
 </tr>
 <tr id="parameter-priority">
     <td><CopyableCode code="priority" /></td>
     <td><code>integer (int32)</code></td>
     <td></td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
 </tbody>
 </table>
@@ -263,8 +263,8 @@ targetServiceAccounts,
 targetType,
 tlsInspect
 FROM google.compute.packet_mirroring_rule
-WHERE project = '{{ project }}' -- required
-AND firewallPolicy = '{{ firewallPolicy }}' -- required
+WHERE firewall_policy = '{{ firewall_policy }}' -- required
+AND project = '{{ project }}' -- required
 AND priority = '{{ priority }}'
 ;
 ```
@@ -302,11 +302,11 @@ data__targetSecureTags,
 data__targetServiceAccounts,
 data__targetType,
 data__tlsInspect,
+firewall_policy,
 project,
-firewallPolicy,
-maxPriority,
-minPriority,
-requestId
+max_priority,
+min_priority,
+request_id
 )
 SELECT 
 '{{ action }}',
@@ -324,11 +324,11 @@ SELECT
 '{{ targetServiceAccounts }}',
 '{{ targetType }}',
 {{ tlsInspect }},
+'{{ firewall_policy }}',
 '{{ project }}',
-'{{ firewallPolicy }}',
-'{{ maxPriority }}',
-'{{ minPriority }}',
-'{{ requestId }}'
+'{{ max_priority }}',
+'{{ min_priority }}',
+'{{ request_id }}'
 RETURNING
 id,
 name,
@@ -337,6 +337,7 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -365,11 +366,11 @@ zone
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: packet_mirroring_rule
   props:
+    - name: firewall_policy
+      value: "{{ firewall_policy }}"
+      description: Required parameter for the packet_mirroring_rule resource.
     - name: project
       value: "{{ project }}"
-      description: Required parameter for the packet_mirroring_rule resource.
-    - name: firewallPolicy
-      value: "{{ firewallPolicy }}"
       description: Required parameter for the packet_mirroring_rule resource.
     - name: action
       value: "{{ action }}"
@@ -513,12 +514,12 @@ zone
         Boolean flag indicating if the traffic should be TLS decrypted.
         Can be set only if action = 'apply_security_profile_group' and cannot
         be set for other actions.
-    - name: maxPriority
-      value: "{{ maxPriority }}"
-    - name: minPriority
-      value: "{{ minPriority }}"
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: max_priority
+      value: "{{ max_priority }}"
+    - name: min_priority
+      value: "{{ min_priority }}"
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -556,10 +557,10 @@ data__targetServiceAccounts = '{{ targetServiceAccounts }}',
 data__targetType = '{{ targetType }}',
 data__tlsInspect = {{ tlsInspect }}
 WHERE 
-project = '{{ project }}' --required
-AND firewallPolicy = '{{ firewallPolicy }}' --required
+firewall_policy = '{{ firewall_policy }}' --required
+AND project = '{{ project }}' --required
 AND priority = '{{ priority}}'
-AND requestId = '{{ requestId}}'
+AND request_id = '{{ request_id}}'
 RETURNING
 id,
 name,
@@ -568,6 +569,7 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -607,10 +609,10 @@ Deletes a packet mirroring rule of the specified priority.
 
 ```sql
 DELETE FROM google.compute.packet_mirroring_rule
-WHERE project = '{{ project }}' --required
-AND firewallPolicy = '{{ firewallPolicy }}' --required
+WHERE firewall_policy = '{{ firewall_policy }}' --required
+AND project = '{{ project }}' --required
 AND priority = '{{ priority }}'
-AND requestId = '{{ requestId }}'
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>

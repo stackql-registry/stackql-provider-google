@@ -88,7 +88,7 @@ The following methods are available for this resource:
     <td><a href="#query_products"><CopyableCode code="query_products" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-parent"><code>parent</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-parent"><code>parent</code></a></td>
     <td>QueryProducts provides a list of all possible products which can be used to filter database resources.</td>
 </tr>
 <tr>
@@ -175,6 +175,16 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
+    <td><code>integer (int32)</code></td>
+    <td> (wire: pageSize)</td>
+</tr>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
+    <td><code>string</code></td>
+    <td> (wire: pageToken)</td>
+</tr>
 <tr id="parameter-parent">
     <td><CopyableCode code="parent" /></td>
     <td><code>string</code></td>
@@ -201,8 +211,8 @@ nextPageToken,
 products,
 unreachable
 FROM google.databasecenter.databasecenter
-WHERE pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 AND parent = '{{ parent }}'
 ;
 ```
@@ -211,6 +221,8 @@ AND parent = '{{ parent }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="aggregate_fleet"

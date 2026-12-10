@@ -35,8 +35,7 @@ The following fields are returned by `SELECT` queries:
 <Tabs
     defaultValue="get"
     values={[
-        { label: 'get', value: 'get' },
-        { label: 'query_folder_contents', value: 'query_folder_contents' }
+        { label: 'get', value: 'get' }
     ]}
 >
 <TabItem value="get">
@@ -93,30 +92,6 @@ The following fields are returned by `SELECT` queries:
 </tbody>
 </table>
 </TabItem>
-<TabItem value="query_folder_contents">
-
-<table>
-<thead>
-    <tr>
-    <th>Name</th>
-    <th>Datatype</th>
-    <th>Description</th>
-    </tr>
-</thead>
-<tbody>
-<tr>
-    <td><CopyableCode code="entries" /></td>
-    <td><code>array</code></td>
-    <td>List of entries in the folder.</td>
-</tr>
-<tr>
-    <td><CopyableCode code="nextPageToken" /></td>
-    <td><code>string</code></td>
-    <td>A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages.</td>
-</tr>
-</tbody>
-</table>
-</TabItem>
 </Tabs>
 
 ## Methods
@@ -137,44 +112,44 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-foldersId"><code>foldersId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Fetches a single Folder.</td>
 </tr>
 <tr>
-    <td><a href="#query_folder_contents"><CopyableCode code="query_folder_contents" /></a></td>
-    <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-foldersId"><code>foldersId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
-    <td>Returns the contents of a given Folder.</td>
-</tr>
-<tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates a new Folder in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-foldersId"><code>foldersId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a single Folder.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-foldersId"><code>foldersId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a single Folder.</td>
 </tr>
 <tr>
     <td><a href="#move"><CopyableCode code="move" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-foldersId"><code>foldersId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Moves a Folder to a new Folder, TeamFolder, or the root location.</td>
+</tr>
+<tr>
+    <td><a href="#query_folder_contents"><CopyableCode code="query_folder_contents" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td>Returns the contents of a given Folder.</td>
 </tr>
 </tbody>
 </table>
@@ -197,15 +172,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-folders_id">
+    <td><CopyableCode code="folders_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: foldersId)</td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
@@ -227,10 +212,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -240,8 +225,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <Tabs
     defaultValue="get"
     values={[
-        { label: 'get', value: 'get' },
-        { label: 'query_folder_contents', value: 'query_folder_contents' }
+        { label: 'get', value: 'get' }
     ]}
 >
 <TabItem value="get">
@@ -259,28 +243,9 @@ internalMetadata,
 teamFolderName,
 updateTime
 FROM google.dataform.folders
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND foldersId = '{{ foldersId }}' -- required
-;
-```
-</TabItem>
-<TabItem value="query_folder_contents">
-
-Returns the contents of a given Folder.
-
-```sql
-SELECT
-entries,
-nextPageToken
-FROM google.dataform.folders
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND foldersId = '{{ foldersId }}' -- required
-AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND folders_id = '{{ folders_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -305,15 +270,15 @@ INSERT INTO google.dataform.folders (
 data__containingFolder,
 data__displayName,
 data__name,
-projectsId,
-locationsId
+locations_id,
+projectsId
 )
 SELECT 
 '{{ containingFolder }}',
 '{{ displayName }}',
 '{{ name }}',
-'{{ projectsId }}',
-'{{ locationsId }}'
+'{{ locations_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 containingFolder,
@@ -331,11 +296,11 @@ updateTime
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: folders
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the folders resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the folders resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the folders resource.
     - name: containingFolder
       value: "{{ containingFolder }}"
@@ -374,10 +339,10 @@ data__containingFolder = '{{ containingFolder }}',
 data__displayName = '{{ displayName }}',
 data__name = '{{ name }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND foldersId = '{{ foldersId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND folders_id = '{{ folders_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 containingFolder,
@@ -406,9 +371,9 @@ Deletes a single Folder.
 
 ```sql
 DELETE FROM google.dataform.folders
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND foldersId = '{{ foldersId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND folders_id = '{{ folders_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -417,10 +382,13 @@ AND foldersId = '{{ foldersId }}' --required
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
     defaultValue="move"
     values={[
-        { label: 'move', value: 'move' }
+        { label: 'move', value: 'move' },
+        { label: 'query_folder_contents', value: 'query_folder_contents' }
     ]}
 >
 <TabItem value="move">
@@ -429,13 +397,29 @@ Moves a Folder to a new Folder, TeamFolder, or the root location.
 
 ```sql
 EXEC google.dataform.folders.move 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@foldersId='{{ foldersId }}' --required 
+@foldersId='{{ foldersId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "destinationContainingFolder": "{{ destinationContainingFolder }}"
 }'
+;
+```
+</TabItem>
+<TabItem value="query_folder_contents">
+
+Returns the contents of a given Folder.
+
+```sql
+EXEC google.dataform.folders.query_folder_contents 
+@locationsId='{{ locationsId }}' --required, 
+@foldersId='{{ foldersId }}' --required, 
+@projectsId='{{ projectsId }}' --required, 
+@filter='{{ filter }}', 
+@orderBy='{{ orderBy }}', 
+@pageSize='{{ pageSize }}', 
+@pageToken='{{ pageToken }}'
 ;
 ```
 </TabItem>

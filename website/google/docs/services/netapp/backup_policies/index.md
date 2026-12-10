@@ -187,35 +187,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-backupPoliciesId"><code>backupPoliciesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-backup_policies_id"><code>backup_policies_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Returns the description of the specified backup policy by backup_policy_id.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Returns list of all available backup policies.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-backupPolicyId"><code>backupPolicyId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-backup_policy_id"><code>backup_policy_id</code></a></td>
     <td>Creates new backup policy</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-backupPoliciesId"><code>backupPoliciesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-backup_policies_id"><code>backup_policies_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates settings of a specific backup policy.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-backupPoliciesId"><code>backupPoliciesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-backup_policies_id"><code>backup_policies_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Warning! This operation will permanently delete the backup policy.</td>
 </tr>
@@ -235,50 +235,50 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-backupPoliciesId">
-    <td><CopyableCode code="backupPoliciesId" /></td>
+<tr id="parameter-backup_policies_id">
+    <td><CopyableCode code="backup_policies_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: backupPoliciesId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-backupPolicyId">
-    <td><CopyableCode code="backupPolicyId" /></td>
+<tr id="parameter-backup_policy_id">
+    <td><CopyableCode code="backup_policy_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: backupPolicyId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -309,9 +309,9 @@ monthlyBackupLimit,
 state,
 weeklyBackupLimit
 FROM google.netapp.backup_policies
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND backupPoliciesId = '{{ backupPoliciesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND backup_policies_id = '{{ backup_policies_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -332,12 +332,12 @@ monthlyBackupLimit,
 state,
 weeklyBackupLimit
 FROM google.netapp.backup_policies
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -366,9 +366,9 @@ data__labels,
 data__monthlyBackupLimit,
 data__name,
 data__weeklyBackupLimit,
+locations_id,
 projectsId,
-locationsId,
-backupPolicyId
+backup_policy_id
 )
 SELECT 
 {{ dailyBackupLimit }},
@@ -378,9 +378,9 @@ SELECT
 {{ monthlyBackupLimit }},
 '{{ name }}',
 {{ weeklyBackupLimit }},
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ backupPolicyId }}'
+'{{ backup_policy_id }}'
 RETURNING
 name,
 done,
@@ -395,11 +395,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: backup_policies
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the backup_policies resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the backup_policies resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the backup_policies resource.
     - name: dailyBackupLimit
       value: {{ dailyBackupLimit }}
@@ -429,8 +429,8 @@ response
       value: {{ weeklyBackupLimit }}
       description: |
         Number of weekly backups to keep. Note that the sum of daily, weekly and monthly backups should be greater than 1.
-    - name: backupPolicyId
-      value: "{{ backupPolicyId }}"
+    - name: backup_policy_id
+      value: "{{ backup_policy_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -460,10 +460,10 @@ data__monthlyBackupLimit = {{ monthlyBackupLimit }},
 data__name = '{{ name }}',
 data__weeklyBackupLimit = {{ weeklyBackupLimit }}
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND backupPoliciesId = '{{ backupPoliciesId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND backup_policies_id = '{{ backup_policies_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -489,9 +489,9 @@ Warning! This operation will permanently delete the backup policy.
 
 ```sql
 DELETE FROM google.netapp.backup_policies
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND backupPoliciesId = '{{ backupPoliciesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND backup_policies_id = '{{ backup_policies_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

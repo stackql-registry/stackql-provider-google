@@ -53,14 +53,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_catalogs_serving_configs_add_control"><CopyableCode code="projects_locations_catalogs_serving_configs_add_control" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-servingConfigsId"><code>servingConfigsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-catalogs_id"><code>catalogs_id</code></a>, <a href="#parameter-serving_configs_id"><code>serving_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Enables a Control on the specified ServingConfig. The control is added in the last position of the list of controls it belongs to (e.g. if it's a facet spec control it will be applied in the last position of servingConfig.facetSpecIds) Returns a ALREADY_EXISTS error if the control has already been applied. Returns a FAILED_PRECONDITION error if the addition could exceed maximum number of control allowed for that type of control.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_catalogs_serving_configs_remove_control"><CopyableCode code="projects_locations_catalogs_serving_configs_remove_control" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-servingConfigsId"><code>servingConfigsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-catalogs_id"><code>catalogs_id</code></a>, <a href="#parameter-serving_configs_id"><code>serving_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Disables a Control on the specified ServingConfig. The control is removed from the ServingConfig. Returns a NOT_FOUND error if the Control is not enabled for the ServingConfig.</td>
 </tr>
@@ -80,25 +80,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-catalogsId">
-    <td><CopyableCode code="catalogsId" /></td>
+<tr id="parameter-catalogs_id">
+    <td><CopyableCode code="catalogs_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: catalogsId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-servingConfigsId">
-    <td><CopyableCode code="servingConfigsId" /></td>
+<tr id="parameter-serving_configs_id">
+    <td><CopyableCode code="serving_configs_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: servingConfigsId)</td>
 </tr>
 </tbody>
 </table>
@@ -119,17 +119,17 @@ Enables a Control on the specified ServingConfig. The control is added in the la
 ```sql
 INSERT INTO google.retail.serving_configs_control (
 data__controlId,
-projectsId,
-locationsId,
-catalogsId,
-servingConfigsId
+locations_id,
+catalogs_id,
+serving_configs_id,
+projectsId
 )
 SELECT 
 '{{ controlId }}',
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ catalogsId }}',
-'{{ servingConfigsId }}'
+'{{ locations_id }}',
+'{{ catalogs_id }}',
+'{{ serving_configs_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 boostControlIds,
@@ -159,17 +159,17 @@ twowaySynonymsControlIds
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: serving_configs_control
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the serving_configs_control resource.
+    - name: catalogs_id
+      value: "{{ catalogs_id }}"
+      description: Required parameter for the serving_configs_control resource.
+    - name: serving_configs_id
+      value: "{{ serving_configs_id }}"
+      description: Required parameter for the serving_configs_control resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the serving_configs_control resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the serving_configs_control resource.
-    - name: catalogsId
-      value: "{{ catalogsId }}"
-      description: Required parameter for the serving_configs_control resource.
-    - name: servingConfigsId
-      value: "{{ servingConfigsId }}"
       description: Required parameter for the serving_configs_control resource.
     - name: controlId
       value: "{{ controlId }}"
@@ -195,10 +195,10 @@ Disables a Control on the specified ServingConfig. The control is removed from t
 
 ```sql
 DELETE FROM google.retail.serving_configs_control
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND catalogsId = '{{ catalogsId }}' --required
-AND servingConfigsId = '{{ servingConfigsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND catalogs_id = '{{ catalogs_id }}' --required
+AND serving_configs_id = '{{ serving_configs_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

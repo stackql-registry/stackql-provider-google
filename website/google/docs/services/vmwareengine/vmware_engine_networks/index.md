@@ -177,36 +177,36 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-vmwareEngineNetworksId"><code>vmwareEngineNetworksId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-vmware_engine_networks_id"><code>vmware_engine_networks_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Retrieves a `VmwareEngineNetwork` resource by its resource name. The resource contains details of the VMware Engine network, such as its VMware Engine network type, peered networks in a service project, and state (for example, `CREATING`, `ACTIVE`, `DELETING`).</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists `VmwareEngineNetwork` resources in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a>, <a href="#parameter-vmwareEngineNetworkId"><code>vmwareEngineNetworkId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a>, <a href="#parameter-vmware_engine_network_id"><code>vmware_engine_network_id</code></a></td>
     <td>Creates a new VMware Engine network that can be used by a private cloud.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-vmwareEngineNetworksId"><code>vmwareEngineNetworksId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-vmware_engine_networks_id"><code>vmware_engine_networks_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Modifies a VMware Engine network resource. Only the following fields can be updated: `description`. Only fields specified in `updateMask` are applied.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-vmwareEngineNetworksId"><code>vmwareEngineNetworksId</code></a></td>
-    <td><a href="#parameter-etag"><code>etag</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-vmware_engine_networks_id"><code>vmware_engine_networks_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-etag"><code>etag</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes a `VmwareEngineNetwork` resource. You can only delete a VMware Engine network after all resources that refer to it are deleted. For example, a private cloud, a network peering, and a network policy can all refer to the same VMware Engine network.</td>
 </tr>
 </tbody>
@@ -225,20 +225,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-vmwareEngineNetworksId">
-    <td><CopyableCode code="vmwareEngineNetworksId" /></td>
+<tr id="parameter-vmware_engine_networks_id">
+    <td><CopyableCode code="vmware_engine_networks_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: vmwareEngineNetworksId)</td>
 </tr>
 <tr id="parameter-etag">
     <td><CopyableCode code="etag" /></td>
@@ -250,40 +250,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
-<tr id="parameter-validateOnly">
-    <td><CopyableCode code="validateOnly" /></td>
+<tr id="parameter-validate_only">
+    <td><CopyableCode code="validate_only" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: validateOnly)</td>
 </tr>
-<tr id="parameter-vmwareEngineNetworkId">
-    <td><CopyableCode code="vmwareEngineNetworkId" /></td>
+<tr id="parameter-vmware_engine_network_id">
+    <td><CopyableCode code="vmware_engine_network_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: vmwareEngineNetworkId)</td>
 </tr>
 </tbody>
 </table>
@@ -313,9 +313,9 @@ uid,
 updateTime,
 vpcNetworks
 FROM google.vmwareengine.vmware_engine_networks
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND vmwareEngineNetworksId = '{{ vmwareEngineNetworksId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND vmware_engine_networks_id = '{{ vmware_engine_networks_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -335,12 +335,12 @@ uid,
 updateTime,
 vpcNetworks
 FROM google.vmwareengine.vmware_engine_networks
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -365,21 +365,21 @@ INSERT INTO google.vmwareengine.vmware_engine_networks (
 data__description,
 data__etag,
 data__type,
+locations_id,
 projectsId,
-locationsId,
-requestId,
-validateOnly,
-vmwareEngineNetworkId
+request_id,
+validate_only,
+vmware_engine_network_id
 )
 SELECT 
 '{{ description }}',
 '{{ etag }}',
 '{{ type }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ requestId }}',
-'{{ validateOnly }}',
-'{{ vmwareEngineNetworkId }}'
+'{{ request_id }}',
+'{{ validate_only }}',
+'{{ vmware_engine_network_id }}'
 RETURNING
 name,
 done,
@@ -394,11 +394,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: vmware_engine_networks
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the vmware_engine_networks resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the vmware_engine_networks resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the vmware_engine_networks resource.
     - name: description
       value: "{{ description }}"
@@ -413,12 +413,12 @@ response
       description: |
         Required. VMware Engine network type.
       valid_values: ['TYPE_UNSPECIFIED', 'LEGACY', 'STANDARD']
-    - name: requestId
-      value: "{{ requestId }}"
-    - name: validateOnly
-      value: {{ validateOnly }}
-    - name: vmwareEngineNetworkId
-      value: "{{ vmwareEngineNetworkId }}"
+    - name: request_id
+      value: "{{ request_id }}"
+    - name: validate_only
+      value: {{ validate_only }}
+    - name: vmware_engine_network_id
+      value: "{{ vmware_engine_network_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -444,12 +444,12 @@ data__description = '{{ description }}',
 data__etag = '{{ etag }}',
 data__type = '{{ type }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND vmwareEngineNetworksId = '{{ vmwareEngineNetworksId }}' --required
-AND requestId = '{{ requestId}}'
-AND updateMask = '{{ updateMask}}'
-AND validateOnly = {{ validateOnly}}
+locations_id = '{{ locations_id }}' --required
+AND vmware_engine_networks_id = '{{ vmware_engine_networks_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id}}'
+AND update_mask = '{{ update_mask}}'
+AND validate_only = {{ validate_only}}
 RETURNING
 name,
 done,
@@ -475,11 +475,11 @@ Deletes a `VmwareEngineNetwork` resource. You can only delete a VMware Engine ne
 
 ```sql
 DELETE FROM google.vmwareengine.vmware_engine_networks
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND vmwareEngineNetworksId = '{{ vmwareEngineNetworksId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND vmware_engine_networks_id = '{{ vmware_engine_networks_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 AND etag = '{{ etag }}'
-AND requestId = '{{ requestId }}'
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>

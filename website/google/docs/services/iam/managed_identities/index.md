@@ -137,49 +137,49 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workloadIdentityPoolsId"><code>workloadIdentityPoolsId</code></a>, <a href="#parameter-namespacesId"><code>namespacesId</code></a>, <a href="#parameter-managedIdentitiesId"><code>managedIdentitiesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workload_identity_pools_id"><code>workload_identity_pools_id</code></a>, <a href="#parameter-namespaces_id"><code>namespaces_id</code></a>, <a href="#parameter-managed_identities_id"><code>managed_identities_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets an individual WorkloadIdentityPoolManagedIdentity.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workloadIdentityPoolsId"><code>workloadIdentityPoolsId</code></a>, <a href="#parameter-namespacesId"><code>namespacesId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-showDeleted"><code>showDeleted</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workload_identity_pools_id"><code>workload_identity_pools_id</code></a>, <a href="#parameter-namespaces_id"><code>namespaces_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-show_deleted"><code>show_deleted</code></a></td>
     <td>Lists all non-deleted WorkloadIdentityPoolManagedIdentitys in a namespace. If `show_deleted` is set to `true`, then deleted managed identities are also listed.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workloadIdentityPoolsId"><code>workloadIdentityPoolsId</code></a>, <a href="#parameter-namespacesId"><code>namespacesId</code></a></td>
-    <td><a href="#parameter-workloadIdentityPoolManagedIdentityId"><code>workloadIdentityPoolManagedIdentityId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workload_identity_pools_id"><code>workload_identity_pools_id</code></a>, <a href="#parameter-namespaces_id"><code>namespaces_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-workload_identity_pool_managed_identity_id"><code>workload_identity_pool_managed_identity_id</code></a></td>
     <td>Creates a new WorkloadIdentityPoolManagedIdentity in a WorkloadIdentityPoolNamespace.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workloadIdentityPoolsId"><code>workloadIdentityPoolsId</code></a>, <a href="#parameter-namespacesId"><code>namespacesId</code></a>, <a href="#parameter-managedIdentitiesId"><code>managedIdentitiesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workload_identity_pools_id"><code>workload_identity_pools_id</code></a>, <a href="#parameter-namespaces_id"><code>namespaces_id</code></a>, <a href="#parameter-managed_identities_id"><code>managed_identities_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates an existing WorkloadIdentityPoolManagedIdentity in a WorkloadIdentityPoolNamespace.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workloadIdentityPoolsId"><code>workloadIdentityPoolsId</code></a>, <a href="#parameter-namespacesId"><code>namespacesId</code></a>, <a href="#parameter-managedIdentitiesId"><code>managedIdentitiesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workload_identity_pools_id"><code>workload_identity_pools_id</code></a>, <a href="#parameter-namespaces_id"><code>namespaces_id</code></a>, <a href="#parameter-managed_identities_id"><code>managed_identities_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a WorkloadIdentityPoolManagedIdentity. You can undelete a managed identity for 30 days. After 30 days, deletion is permanent.</td>
 </tr>
 <tr>
     <td><a href="#set_attestation_rules"><CopyableCode code="set_attestation_rules" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workloadIdentityPoolsId"><code>workloadIdentityPoolsId</code></a>, <a href="#parameter-namespacesId"><code>namespacesId</code></a>, <a href="#parameter-managedIdentitiesId"><code>managedIdentitiesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workloadIdentityPoolsId"><code>workloadIdentityPoolsId</code></a>, <a href="#parameter-namespacesId"><code>namespacesId</code></a>, <a href="#parameter-managedIdentitiesId"><code>managedIdentitiesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Set all AttestationRule on a WorkloadIdentityPoolManagedIdentity. A maximum of 50 AttestationRules can be set.</td>
 </tr>
 <tr>
     <td><a href="#undelete"><CopyableCode code="undelete" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workloadIdentityPoolsId"><code>workloadIdentityPoolsId</code></a>, <a href="#parameter-namespacesId"><code>namespacesId</code></a>, <a href="#parameter-managedIdentitiesId"><code>managedIdentitiesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workloadIdentityPoolsId"><code>workloadIdentityPoolsId</code></a>, <a href="#parameter-namespacesId"><code>namespacesId</code></a>, <a href="#parameter-managedIdentitiesId"><code>managedIdentitiesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Undeletes a WorkloadIdentityPoolManagedIdentity, as long as it was deleted fewer than 30 days ago.</td>
 </tr>
@@ -204,50 +204,70 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-managedIdentitiesId">
     <td><CopyableCode code="managedIdentitiesId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-managed_identities_id">
+    <td><CopyableCode code="managed_identities_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: managedIdentitiesId)</td>
 </tr>
 <tr id="parameter-namespacesId">
     <td><CopyableCode code="namespacesId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-namespaces_id">
+    <td><CopyableCode code="namespaces_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: namespacesId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-workloadIdentityPoolsId">
     <td><CopyableCode code="workloadIdentityPoolsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-workload_identity_pools_id">
+    <td><CopyableCode code="workload_identity_pools_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: workloadIdentityPoolsId)</td>
+</tr>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-showDeleted">
-    <td><CopyableCode code="showDeleted" /></td>
+<tr id="parameter-show_deleted">
+    <td><CopyableCode code="show_deleted" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: showDeleted)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
-<tr id="parameter-workloadIdentityPoolManagedIdentityId">
-    <td><CopyableCode code="workloadIdentityPoolManagedIdentityId" /></td>
+<tr id="parameter-workload_identity_pool_managed_identity_id">
+    <td><CopyableCode code="workload_identity_pool_managed_identity_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: workloadIdentityPoolManagedIdentityId)</td>
 </tr>
 </tbody>
 </table>
@@ -273,11 +293,11 @@ disabled,
 expireTime,
 state
 FROM google.iam.managed_identities
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND workloadIdentityPoolsId = '{{ workloadIdentityPoolsId }}' -- required
-AND namespacesId = '{{ namespacesId }}' -- required
-AND managedIdentitiesId = '{{ managedIdentitiesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND workload_identity_pools_id = '{{ workload_identity_pools_id }}' -- required
+AND namespaces_id = '{{ namespaces_id }}' -- required
+AND managed_identities_id = '{{ managed_identities_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -293,13 +313,13 @@ disabled,
 expireTime,
 state
 FROM google.iam.managed_identities
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND workloadIdentityPoolsId = '{{ workloadIdentityPoolsId }}' -- required
-AND namespacesId = '{{ namespacesId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND showDeleted = '{{ showDeleted }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND workload_identity_pools_id = '{{ workload_identity_pools_id }}' -- required
+AND namespaces_id = '{{ namespaces_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND show_deleted = '{{ show_deleted }}'
 ;
 ```
 </TabItem>
@@ -324,21 +344,21 @@ INSERT INTO google.iam.managed_identities (
 data__description,
 data__disabled,
 data__name,
+locations_id,
+workload_identity_pools_id,
+namespaces_id,
 projectsId,
-locationsId,
-workloadIdentityPoolsId,
-namespacesId,
-workloadIdentityPoolManagedIdentityId
+workload_identity_pool_managed_identity_id
 )
 SELECT 
 '{{ description }}',
 {{ disabled }},
 '{{ name }}',
+'{{ locations_id }}',
+'{{ workload_identity_pools_id }}',
+'{{ namespaces_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ workloadIdentityPoolsId }}',
-'{{ namespacesId }}',
-'{{ workloadIdentityPoolManagedIdentityId }}'
+'{{ workload_identity_pool_managed_identity_id }}'
 RETURNING
 name,
 done,
@@ -353,17 +373,17 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: managed_identities
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the managed_identities resource.
+    - name: workload_identity_pools_id
+      value: "{{ workload_identity_pools_id }}"
+      description: Required parameter for the managed_identities resource.
+    - name: namespaces_id
+      value: "{{ namespaces_id }}"
+      description: Required parameter for the managed_identities resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the managed_identities resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the managed_identities resource.
-    - name: workloadIdentityPoolsId
-      value: "{{ workloadIdentityPoolsId }}"
-      description: Required parameter for the managed_identities resource.
-    - name: namespacesId
-      value: "{{ namespacesId }}"
       description: Required parameter for the managed_identities resource.
     - name: description
       value: "{{ description }}"
@@ -377,8 +397,8 @@ response
       value: "{{ name }}"
       description: |
         Identifier. The resource name of the managed identity.
-    - name: workloadIdentityPoolManagedIdentityId
-      value: "{{ workloadIdentityPoolManagedIdentityId }}"
+    - name: workload_identity_pool_managed_identity_id
+      value: "{{ workload_identity_pool_managed_identity_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -404,12 +424,12 @@ data__description = '{{ description }}',
 data__disabled = {{ disabled }},
 data__name = '{{ name }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND workloadIdentityPoolsId = '{{ workloadIdentityPoolsId }}' --required
-AND namespacesId = '{{ namespacesId }}' --required
-AND managedIdentitiesId = '{{ managedIdentitiesId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND workload_identity_pools_id = '{{ workload_identity_pools_id }}' --required
+AND namespaces_id = '{{ namespaces_id }}' --required
+AND managed_identities_id = '{{ managed_identities_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -435,11 +455,11 @@ Deletes a WorkloadIdentityPoolManagedIdentity. You can undelete a managed identi
 
 ```sql
 DELETE FROM google.iam.managed_identities
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND workloadIdentityPoolsId = '{{ workloadIdentityPoolsId }}' --required
-AND namespacesId = '{{ namespacesId }}' --required
-AND managedIdentitiesId = '{{ managedIdentitiesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND workload_identity_pools_id = '{{ workload_identity_pools_id }}' --required
+AND namespaces_id = '{{ namespaces_id }}' --required
+AND managed_identities_id = '{{ managed_identities_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -447,6 +467,8 @@ AND managedIdentitiesId = '{{ managedIdentitiesId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="set_attestation_rules"
@@ -461,11 +483,11 @@ Set all AttestationRule on a WorkloadIdentityPoolManagedIdentity. A maximum of 5
 
 ```sql
 EXEC google.iam.managed_identities.set_attestation_rules 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @workloadIdentityPoolsId='{{ workloadIdentityPoolsId }}' --required, 
 @namespacesId='{{ namespacesId }}' --required, 
-@managedIdentitiesId='{{ managedIdentitiesId }}' --required 
+@managedIdentitiesId='{{ managedIdentitiesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "attestationRules": "{{ attestationRules }}"
@@ -479,11 +501,11 @@ Undeletes a WorkloadIdentityPoolManagedIdentity, as long as it was deleted fewer
 
 ```sql
 EXEC google.iam.managed_identities.undelete 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @workloadIdentityPoolsId='{{ workloadIdentityPoolsId }}' --required, 
 @namespacesId='{{ namespacesId }}' --required, 
-@managedIdentitiesId='{{ managedIdentitiesId }}' --required
+@managedIdentitiesId='{{ managedIdentitiesId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>

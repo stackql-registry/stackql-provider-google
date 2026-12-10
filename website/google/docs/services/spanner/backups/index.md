@@ -287,42 +287,42 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_instances_backups_get"><CopyableCode code="projects_instances_backups_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-backupsId"><code>backupsId</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-backups_id"><code>backups_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets metadata on a pending or completed Backup.</td>
 </tr>
 <tr>
     <td><a href="#projects_instances_backups_list"><CopyableCode code="projects_instances_backups_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists completed and pending backups. Backups returned are ordered by `create_time` in descending order, starting from the most recent `create_time`.</td>
 </tr>
 <tr>
     <td><a href="#projects_instances_backups_create"><CopyableCode code="projects_instances_backups_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
-    <td><a href="#parameter-backupId"><code>backupId</code></a>, <a href="#parameter-encryptionConfig.encryptionType"><code>encryptionConfig.encryptionType</code></a>, <a href="#parameter-encryptionConfig.kmsKeyName"><code>encryptionConfig.kmsKeyName</code></a>, <a href="#parameter-encryptionConfig.kmsKeyNames"><code>encryptionConfig.kmsKeyNames</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-backup_id"><code>backup_id</code></a>, <a href="#parameter-encryption_config.encryption_type"><code>encryption_config.encryption_type</code></a>, <a href="#parameter-encryption_config.kms_key_name"><code>encryption_config.kms_key_name</code></a>, <a href="#parameter-encryption_config.kms_key_names"><code>encryption_config.kms_key_names</code></a></td>
     <td>Starts creating a new Cloud Spanner Backup. The returned backup long-running operation will have a name of the format `projects//instances//backups//operations/` and can be used to track creation of the backup. The metadata field type is CreateBackupMetadata. The response field type is Backup, if successful. Cancelling the returned operation will stop the creation and delete the backup. There can be only one pending backup creation per database. Backup creation of different databases can run concurrently.</td>
 </tr>
 <tr>
     <td><a href="#projects_instances_backups_patch"><CopyableCode code="projects_instances_backups_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-backupsId"><code>backupsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-backups_id"><code>backups_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a pending or completed Backup.</td>
 </tr>
 <tr>
     <td><a href="#projects_instances_backups_delete"><CopyableCode code="projects_instances_backups_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-backupsId"><code>backupsId</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-backups_id"><code>backups_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a pending or completed Backup.</td>
 </tr>
 <tr>
     <td><a href="#projects_instances_backups_copy"><CopyableCode code="projects_instances_backups_copy" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
+    <td><a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Starts copying a Cloud Spanner Backup. The returned backup long-running operation will have a name of the format `projects//instances//backups//operations/` and can be used to track copying of the backup. The operation is associated with the destination backup. The metadata field type is CopyBackupMetadata. The response field type is Backup, if successful. Cancelling the returned operation will stop the copying and delete the destination backup. Concurrent CopyBackup requests can run on the same source backup.</td>
 </tr>
@@ -342,60 +342,65 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-backupsId">
-    <td><CopyableCode code="backupsId" /></td>
+<tr id="parameter-backups_id">
+    <td><CopyableCode code="backups_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: backupsId)</td>
 </tr>
 <tr id="parameter-instancesId">
     <td><CopyableCode code="instancesId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-instances_id">
+    <td><CopyableCode code="instances_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: instancesId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-backupId">
-    <td><CopyableCode code="backupId" /></td>
+<tr id="parameter-backup_id">
+    <td><CopyableCode code="backup_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: backupId)</td>
 </tr>
-<tr id="parameter-encryptionConfig.encryptionType">
-    <td><CopyableCode code="encryptionConfig.encryptionType" /></td>
+<tr id="parameter-encryption_config.encryption_type">
+    <td><CopyableCode code="encryption_config.encryption_type" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: encryptionConfig.encryptionType)</td>
 </tr>
-<tr id="parameter-encryptionConfig.kmsKeyName">
-    <td><CopyableCode code="encryptionConfig.kmsKeyName" /></td>
+<tr id="parameter-encryption_config.kms_key_name">
+    <td><CopyableCode code="encryption_config.kms_key_name" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: encryptionConfig.kmsKeyName)</td>
 </tr>
-<tr id="parameter-encryptionConfig.kmsKeyNames">
-    <td><CopyableCode code="encryptionConfig.kmsKeyNames" /></td>
+<tr id="parameter-encryption_config.kms_key_names">
+    <td><CopyableCode code="encryption_config.kms_key_names" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: encryptionConfig.kmsKeyNames)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -436,9 +441,9 @@ sizeBytes,
 state,
 versionTime
 FROM google.spanner.backups
-WHERE projectsId = '{{ projectsId }}' -- required
-AND instancesId = '{{ instancesId }}' -- required
-AND backupsId = '{{ backupsId }}' -- required
+WHERE instances_id = '{{ instances_id }}' -- required
+AND backups_id = '{{ backups_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -469,11 +474,11 @@ sizeBytes,
 state,
 versionTime
 FROM google.spanner.backups
-WHERE projectsId = '{{ projectsId }}' -- required
-AND instancesId = '{{ instancesId }}' -- required
+WHERE instances_id = '{{ instances_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -499,24 +504,24 @@ data__database,
 data__expireTime,
 data__name,
 data__versionTime,
+instances_id,
 projectsId,
-instancesId,
-backupId,
-encryptionConfig.encryptionType,
-encryptionConfig.kmsKeyName,
-encryptionConfig.kmsKeyNames
+backup_id,
+encryption_config.encryption_type,
+encryption_config.kms_key_name,
+encryption_config.kms_key_names
 )
 SELECT 
 '{{ database }}',
 '{{ expireTime }}',
 '{{ name }}',
 '{{ versionTime }}',
+'{{ instances_id }}',
 '{{ projectsId }}',
-'{{ instancesId }}',
-'{{ backupId }}',
-'{{ encryptionConfig.encryptionType }}',
-'{{ encryptionConfig.kmsKeyName }}',
-'{{ encryptionConfig.kmsKeyNames }}'
+'{{ backup_id }}',
+'{{ encryption_config.encryption_type }}',
+'{{ encryption_config.kms_key_name }}',
+'{{ encryption_config.kms_key_names }}'
 RETURNING
 name,
 done,
@@ -531,11 +536,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: backups
   props:
+    - name: instances_id
+      value: "{{ instances_id }}"
+      description: Required parameter for the backups resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the backups resource.
-    - name: instancesId
-      value: "{{ instancesId }}"
       description: Required parameter for the backups resource.
     - name: database
       value: "{{ database }}"
@@ -553,14 +558,14 @@ response
       value: "{{ versionTime }}"
       description: |
         The backup will contain an externally consistent copy of the database at the timestamp specified by \`version_time\`. If \`version_time\` is not specified, the system will set \`version_time\` to the \`create_time\` of the backup.
-    - name: backupId
-      value: "{{ backupId }}"
-    - name: encryptionConfig.encryptionType
-      value: "{{ encryptionConfig.encryptionType }}"
-    - name: encryptionConfig.kmsKeyName
-      value: "{{ encryptionConfig.kmsKeyName }}"
-    - name: encryptionConfig.kmsKeyNames
-      value: "{{ encryptionConfig.kmsKeyNames }}"
+    - name: backup_id
+      value: "{{ backup_id }}"
+    - name: encryption_config.encryption_type
+      value: "{{ encryption_config.encryption_type }}"
+    - name: encryption_config.kms_key_name
+      value: "{{ encryption_config.kms_key_name }}"
+    - name: encryption_config.kms_key_names
+      value: "{{ encryption_config.kms_key_names }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -587,10 +592,10 @@ data__expireTime = '{{ expireTime }}',
 data__name = '{{ name }}',
 data__versionTime = '{{ versionTime }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND instancesId = '{{ instancesId }}' --required
-AND backupsId = '{{ backupsId }}' --required
-AND updateMask = '{{ updateMask}}'
+instances_id = '{{ instances_id }}' --required
+AND backups_id = '{{ backups_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 backupSchedules,
@@ -631,9 +636,9 @@ Deletes a pending or completed Backup.
 
 ```sql
 DELETE FROM google.spanner.backups
-WHERE projectsId = '{{ projectsId }}' --required
-AND instancesId = '{{ instancesId }}' --required
-AND backupsId = '{{ backupsId }}' --required
+WHERE instances_id = '{{ instances_id }}' --required
+AND backups_id = '{{ backups_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -641,6 +646,8 @@ AND backupsId = '{{ backupsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_instances_backups_copy"
@@ -654,8 +661,8 @@ Starts copying a Cloud Spanner Backup. The returned backup long-running operatio
 
 ```sql
 EXEC google.spanner.backups.projects_instances_backups_copy 
-@projectsId='{{ projectsId }}' --required, 
-@instancesId='{{ instancesId }}' --required 
+@instancesId='{{ instancesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "backupId": "{{ backupId }}", 

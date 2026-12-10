@@ -53,63 +53,63 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#customers_deployments_devices_create_signed"><CopyableCode code="customers_deployments_devices_create_signed" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-customersId"><code>customersId</code></a>, <a href="#parameter-deploymentsId"><code>deploymentsId</code></a></td>
+    <td><a href="#parameter-customers_id"><code>customers_id</code></a>, <a href="#parameter-deployments_id"><code>deployments_id</code></a></td>
     <td></td>
     <td>Creates a signed device under a node or customer.</td>
 </tr>
 <tr>
     <td><a href="#customers_nodes_devices_create_signed"><CopyableCode code="customers_nodes_devices_create_signed" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-customersId"><code>customersId</code></a>, <a href="#parameter-nodesId"><code>nodesId</code></a></td>
+    <td><a href="#parameter-customers_id"><code>customers_id</code></a>, <a href="#parameter-nodes_id"><code>nodes_id</code></a></td>
     <td></td>
     <td>Creates a signed device under a node or customer.</td>
 </tr>
 <tr>
     <td><a href="#nodes_deployments_devices_create_signed"><CopyableCode code="nodes_deployments_devices_create_signed" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-nodesId"><code>nodesId</code></a>, <a href="#parameter-deploymentsId"><code>deploymentsId</code></a></td>
+    <td><a href="#parameter-nodes_id"><code>nodes_id</code></a>, <a href="#parameter-deployments_id"><code>deployments_id</code></a></td>
     <td></td>
     <td>Creates a signed device under a node or customer.</td>
 </tr>
 <tr>
     <td><a href="#nodes_nodes_devices_create_signed"><CopyableCode code="nodes_nodes_devices_create_signed" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-nodesId"><code>nodesId</code></a>, <a href="#parameter-nodesId1"><code>nodesId1</code></a></td>
+    <td><a href="#parameter-nodes_id"><code>nodes_id</code></a>, <a href="#parameter-nodes_id_1"><code>nodes_id_1</code></a></td>
     <td></td>
     <td>Creates a signed device under a node or customer.</td>
 </tr>
 <tr>
     <td><a href="#customers_devices_create_signed"><CopyableCode code="customers_devices_create_signed" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-customersId"><code>customersId</code></a></td>
+    <td><a href="#parameter-customers_id"><code>customers_id</code></a></td>
     <td></td>
     <td>Creates a signed device under a node or customer.</td>
 </tr>
 <tr>
     <td><a href="#nodes_devices_create_signed"><CopyableCode code="nodes_devices_create_signed" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-nodesId"><code>nodesId</code></a></td>
+    <td><a href="#parameter-nodes_id"><code>nodes_id</code></a></td>
     <td></td>
     <td>Creates a signed device under a node or customer.</td>
 </tr>
 <tr>
     <td><a href="#customers_devices_update_signed"><CopyableCode code="customers_devices_update_signed" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-customersId"><code>customersId</code></a>, <a href="#parameter-devicesId"><code>devicesId</code></a></td>
+    <td><a href="#parameter-customers_id"><code>customers_id</code></a>, <a href="#parameter-devices_id"><code>devices_id</code></a></td>
     <td></td>
     <td>Updates a signed device.</td>
 </tr>
 <tr>
     <td><a href="#deployments_devices_update_signed"><CopyableCode code="deployments_devices_update_signed" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-deploymentsId"><code>deploymentsId</code></a>, <a href="#parameter-devicesId"><code>devicesId</code></a></td>
+    <td><a href="#parameter-deployments_id"><code>deployments_id</code></a>, <a href="#parameter-devices_id"><code>devices_id</code></a></td>
     <td></td>
     <td>Updates a signed device.</td>
 </tr>
 <tr>
     <td><a href="#nodes_devices_update_signed"><CopyableCode code="nodes_devices_update_signed" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-nodesId"><code>nodesId</code></a>, <a href="#parameter-devicesId"><code>devicesId</code></a></td>
+    <td><a href="#parameter-nodes_id"><code>nodes_id</code></a>, <a href="#parameter-devices_id"><code>devices_id</code></a></td>
     <td></td>
     <td>Updates a signed device.</td>
 </tr>
@@ -129,30 +129,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-customersId">
-    <td><CopyableCode code="customersId" /></td>
+<tr id="parameter-customers_id">
+    <td><CopyableCode code="customers_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: customersId)</td>
 </tr>
-<tr id="parameter-deploymentsId">
-    <td><CopyableCode code="deploymentsId" /></td>
+<tr id="parameter-deployments_id">
+    <td><CopyableCode code="deployments_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: deploymentsId)</td>
 </tr>
-<tr id="parameter-devicesId">
-    <td><CopyableCode code="devicesId" /></td>
+<tr id="parameter-devices_id">
+    <td><CopyableCode code="devices_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: devicesId)</td>
 </tr>
-<tr id="parameter-nodesId">
-    <td><CopyableCode code="nodesId" /></td>
+<tr id="parameter-nodes_id">
+    <td><CopyableCode code="nodes_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: nodesId)</td>
 </tr>
-<tr id="parameter-nodesId1">
-    <td><CopyableCode code="nodesId1" /></td>
+<tr id="parameter-nodes_id_1">
+    <td><CopyableCode code="nodes_id_1" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: nodesId1)</td>
 </tr>
 </tbody>
 </table>
@@ -179,14 +179,14 @@ Creates a signed device under a node or customer.
 INSERT INTO google.sasportal.devices_signed (
 data__encodedDevice,
 data__installerId,
-customersId,
-deploymentsId
+customers_id,
+deployments_id
 )
 SELECT 
 '{{ encodedDevice }}',
 '{{ installerId }}',
-'{{ customersId }}',
-'{{ deploymentsId }}'
+'{{ customers_id }}',
+'{{ deployments_id }}'
 RETURNING
 name,
 activeConfig,
@@ -210,14 +210,14 @@ Creates a signed device under a node or customer.
 INSERT INTO google.sasportal.devices_signed (
 data__encodedDevice,
 data__installerId,
-customersId,
-nodesId
+customers_id,
+nodes_id
 )
 SELECT 
 '{{ encodedDevice }}',
 '{{ installerId }}',
-'{{ customersId }}',
-'{{ nodesId }}'
+'{{ customers_id }}',
+'{{ nodes_id }}'
 RETURNING
 name,
 activeConfig,
@@ -241,14 +241,14 @@ Creates a signed device under a node or customer.
 INSERT INTO google.sasportal.devices_signed (
 data__encodedDevice,
 data__installerId,
-nodesId,
-deploymentsId
+nodes_id,
+deployments_id
 )
 SELECT 
 '{{ encodedDevice }}',
 '{{ installerId }}',
-'{{ nodesId }}',
-'{{ deploymentsId }}'
+'{{ nodes_id }}',
+'{{ deployments_id }}'
 RETURNING
 name,
 activeConfig,
@@ -272,14 +272,14 @@ Creates a signed device under a node or customer.
 INSERT INTO google.sasportal.devices_signed (
 data__encodedDevice,
 data__installerId,
-nodesId,
-nodesId1
+nodes_id,
+nodes_id_1
 )
 SELECT 
 '{{ encodedDevice }}',
 '{{ installerId }}',
-'{{ nodesId }}',
-'{{ nodesId1 }}'
+'{{ nodes_id }}',
+'{{ nodes_id_1 }}'
 RETURNING
 name,
 activeConfig,
@@ -303,12 +303,12 @@ Creates a signed device under a node or customer.
 INSERT INTO google.sasportal.devices_signed (
 data__encodedDevice,
 data__installerId,
-customersId
+customers_id
 )
 SELECT 
 '{{ encodedDevice }}',
 '{{ installerId }}',
-'{{ customersId }}'
+'{{ customers_id }}'
 RETURNING
 name,
 activeConfig,
@@ -332,12 +332,12 @@ Creates a signed device under a node or customer.
 INSERT INTO google.sasportal.devices_signed (
 data__encodedDevice,
 data__installerId,
-nodesId
+nodes_id
 )
 SELECT 
 '{{ encodedDevice }}',
 '{{ installerId }}',
-'{{ nodesId }}'
+'{{ nodes_id }}'
 RETURNING
 name,
 activeConfig,
@@ -358,17 +358,17 @@ state
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: devices_signed
   props:
-    - name: customersId
-      value: "{{ customersId }}"
+    - name: customers_id
+      value: "{{ customers_id }}"
       description: Required parameter for the devices_signed resource.
-    - name: deploymentsId
-      value: "{{ deploymentsId }}"
+    - name: deployments_id
+      value: "{{ deployments_id }}"
       description: Required parameter for the devices_signed resource.
-    - name: nodesId
-      value: "{{ nodesId }}"
+    - name: nodes_id
+      value: "{{ nodes_id }}"
       description: Required parameter for the devices_signed resource.
-    - name: nodesId1
-      value: "{{ nodesId1 }}"
+    - name: nodes_id_1
+      value: "{{ nodes_id_1 }}"
       description: Required parameter for the devices_signed resource.
     - name: encodedDevice
       value: "{{ encodedDevice }}"
@@ -404,8 +404,8 @@ SET
 data__encodedDevice = '{{ encodedDevice }}',
 data__installerId = '{{ installerId }}'
 WHERE 
-customersId = '{{ customersId }}' --required
-AND devicesId = '{{ devicesId }}' --required
+customers_id = '{{ customers_id }}' --required
+AND devices_id = '{{ devices_id }}' --required
 RETURNING
 name,
 activeConfig,
@@ -430,8 +430,8 @@ SET
 data__encodedDevice = '{{ encodedDevice }}',
 data__installerId = '{{ installerId }}'
 WHERE 
-deploymentsId = '{{ deploymentsId }}' --required
-AND devicesId = '{{ devicesId }}' --required
+deployments_id = '{{ deployments_id }}' --required
+AND devices_id = '{{ devices_id }}' --required
 RETURNING
 name,
 activeConfig,
@@ -456,8 +456,8 @@ SET
 data__encodedDevice = '{{ encodedDevice }}',
 data__installerId = '{{ installerId }}'
 WHERE 
-nodesId = '{{ nodesId }}' --required
-AND devicesId = '{{ devicesId }}' --required
+nodes_id = '{{ nodes_id }}' --required
+AND devices_id = '{{ devices_id }}' --required
 RETURNING
 name,
 activeConfig,

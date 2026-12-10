@@ -133,7 +133,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="state" /></td>
     <td><code>string</code></td>
-    <td>Output only. The state of this instance. (STATE_UNSPECIFIED, STARTING, PROVISIONING, ACTIVE, STOPPING, STOPPED, DELETED, UPGRADING, INITIALIZING, SUSPENDING, SUSPENDED)</td>
+    <td>Output only. The state of this instance. (STATE_UNSPECIFIED, STARTING, PROVISIONING, ACTIVE, STOPPING, STOPPED, DELETED, UPGRADING, INITIALIZING, SUSPENDING, SUSPENDED, ORPHANED)</td>
 </tr>
 <tr>
     <td><CopyableCode code="thirdPartyProxyUrl" /></td>
@@ -247,7 +247,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="state" /></td>
     <td><code>string</code></td>
-    <td>Output only. The state of this instance. (STATE_UNSPECIFIED, STARTING, PROVISIONING, ACTIVE, STOPPING, STOPPED, DELETED, UPGRADING, INITIALIZING, SUSPENDING, SUSPENDED)</td>
+    <td>Output only. The state of this instance. (STATE_UNSPECIFIED, STARTING, PROVISIONING, ACTIVE, STOPPING, STOPPED, DELETED, UPGRADING, INITIALIZING, SUSPENDING, SUSPENDED, ORPHANED)</td>
 </tr>
 <tr>
     <td><CopyableCode code="thirdPartyProxyUrl" /></td>
@@ -287,126 +287,133 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets details of a single Instance.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists instances in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-instanceId"><code>instanceId</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-instance_id"><code>instance_id</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Creates a new Instance in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>UpdateInstance updates an Instance.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes a single Instance.</td>
 </tr>
 <tr>
     <td><a href="#check_authorization"><CopyableCode code="check_authorization" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Initiated by Cloud Console for Oauth consent flow for Workbench Instances. Do not use this method directly. Design doc: go/wbi-euc:auth-dd</td>
 </tr>
 <tr>
     <td><a href="#check_upgradability"><CopyableCode code="check_upgradability" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Checks whether a notebook instance is upgradable.</td>
 </tr>
 <tr>
     <td><a href="#diagnose"><CopyableCode code="diagnose" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates a Diagnostic File and runs Diagnostic Tool given an Instance.</td>
 </tr>
 <tr>
     <td><a href="#generate_access_token"><CopyableCode code="generate_access_token" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Called by VM to return an EUC for the instance owner. Do not use this method directly. Design doc: go/wbi-euc:dd</td>
 </tr>
 <tr>
     <td><a href="#report_info_system"><CopyableCode code="report_info_system" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Allows notebook instances to report their latest instance information to the Notebooks API server. The server will merge the reported information to the instance metadata store. Do not use this method directly.</td>
 </tr>
 <tr>
+    <td><a href="#report_telemetry"><CopyableCode code="report_telemetry" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td></td>
+    <td>Called by the telemetry agent on Workbench Instances to report usage events, such as notebook file actions in JupyterLab. Do not use this method directly. Design doc: go/wbi_telemetry</td>
+</tr>
+<tr>
     <td><a href="#reset"><CopyableCode code="reset" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Resets a notebook instance.</td>
 </tr>
 <tr>
     <td><a href="#resize_disk"><CopyableCode code="resize_disk" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Resize a notebook instance disk to a higher capacity.</td>
 </tr>
 <tr>
     <td><a href="#restore"><CopyableCode code="restore" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>RestoreInstance restores an Instance from a BackupSource.</td>
 </tr>
 <tr>
     <td><a href="#rollback"><CopyableCode code="rollback" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Rollbacks a notebook instance to the previous version.</td>
 </tr>
 <tr>
     <td><a href="#start"><CopyableCode code="start" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Starts a notebook instance.</td>
 </tr>
 <tr>
     <td><a href="#stop"><CopyableCode code="stop" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Stops a notebook instance.</td>
 </tr>
 <tr>
     <td><a href="#upgrade"><CopyableCode code="upgrade" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Upgrades a notebook instance to the latest version.</td>
 </tr>
 <tr>
     <td><a href="#upgrade_system"><CopyableCode code="upgrade_system" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Allows notebook instances to upgrade themselves. Do not use this method directly.</td>
 </tr>
@@ -431,50 +438,60 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-instances_id">
+    <td><CopyableCode code="instances_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: instancesId)</td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-instanceId">
-    <td><CopyableCode code="instanceId" /></td>
+<tr id="parameter-instance_id">
+    <td><CopyableCode code="instance_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: instanceId)</td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -515,9 +532,9 @@ thirdPartyProxyUrl,
 updateTime,
 upgradeHistory
 FROM google.notebooks.instances
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND instancesId = '{{ instancesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND instances_id = '{{ instances_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -548,12 +565,12 @@ thirdPartyProxyUrl,
 updateTime,
 upgradeHistory
 FROM google.notebooks.instances
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -582,10 +599,10 @@ data__enableThirdPartyIdentity,
 data__gceSetup,
 data__instanceOwners,
 data__labels,
+locations_id,
 projectsId,
-locationsId,
-instanceId,
-requestId
+instance_id,
+request_id
 )
 SELECT 
 {{ disableProxyAccess }},
@@ -595,10 +612,10 @@ SELECT
 '{{ gceSetup }}',
 '{{ instanceOwners }}',
 '{{ labels }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ instanceId }}',
-'{{ requestId }}'
+'{{ instance_id }}',
+'{{ request_id }}'
 RETURNING
 name,
 done,
@@ -613,11 +630,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: instances
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the instances resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the instances resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the instances resource.
     - name: disableProxyAccess
       value: {{ disableProxyAccess }}
@@ -669,6 +686,7 @@ response
         minCpuPlatform: "{{ minCpuPlatform }}"
         networkInterfaces:
           - accessConfigs: "{{ accessConfigs }}"
+            internalIp: "{{ internalIp }}"
             network: "{{ network }}"
             nicType: "{{ nicType }}"
             subnet: "{{ subnet }}"
@@ -684,10 +702,13 @@ response
           enableIntegrityMonitoring: {{ enableIntegrityMonitoring }}
           enableSecureBoot: {{ enableSecureBoot }}
           enableVtpm: {{ enableVtpm }}
+        systemMetadata: "{{ systemMetadata }}"
         tags:
           - "{{ tags }}"
         vmImage:
           family: "{{ family }}"
+          imageDescription: "{{ imageDescription }}"
+          imageId: "{{ imageId }}"
           name: "{{ name }}"
           project: "{{ project }}"
     - name: instanceOwners
@@ -699,10 +720,10 @@ response
       value: "{{ labels }}"
       description: |
         Optional. Labels to apply to this instance. These can be later modified by the UpdateInstance method.
-    - name: instanceId
-      value: "{{ instanceId }}"
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: instance_id
+      value: "{{ instance_id }}"
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -732,11 +753,11 @@ data__gceSetup = '{{ gceSetup }}',
 data__instanceOwners = '{{ instanceOwners }}',
 data__labels = '{{ labels }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND instancesId = '{{ instancesId }}' --required
-AND requestId = '{{ requestId}}'
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND instances_id = '{{ instances_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id}}'
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -762,10 +783,10 @@ Deletes a single Instance.
 
 ```sql
 DELETE FROM google.notebooks.instances
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND instancesId = '{{ instancesId }}' --required
-AND requestId = '{{ requestId }}'
+WHERE locations_id = '{{ locations_id }}' --required
+AND instances_id = '{{ instances_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>
@@ -773,6 +794,8 @@ AND requestId = '{{ requestId }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="check_authorization"
@@ -782,6 +805,7 @@ AND requestId = '{{ requestId }}'
         { label: 'diagnose', value: 'diagnose' },
         { label: 'generate_access_token', value: 'generate_access_token' },
         { label: 'report_info_system', value: 'report_info_system' },
+        { label: 'report_telemetry', value: 'report_telemetry' },
         { label: 'reset', value: 'reset' },
         { label: 'resize_disk', value: 'resize_disk' },
         { label: 'restore', value: 'restore' },
@@ -798,9 +822,9 @@ Initiated by Cloud Console for Oauth consent flow for Workbench Instances. Do no
 
 ```sql
 EXEC google.notebooks.instances.check_authorization 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@instancesId='{{ instancesId }}' --required 
+@instancesId='{{ instancesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "authorizationDetails": "{{ authorizationDetails }}"
@@ -814,9 +838,9 @@ Checks whether a notebook instance is upgradable.
 
 ```sql
 EXEC google.notebooks.instances.check_upgradability 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@instancesId='{{ instancesId }}' --required
+@instancesId='{{ instancesId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -826,9 +850,9 @@ Creates a Diagnostic File and runs Diagnostic Tool given an Instance.
 
 ```sql
 EXEC google.notebooks.instances.diagnose 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@instancesId='{{ instancesId }}' --required 
+@instancesId='{{ instancesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "diagnosticConfig": "{{ diagnosticConfig }}", 
@@ -843,9 +867,9 @@ Called by VM to return an EUC for the instance owner. Do not use this method dir
 
 ```sql
 EXEC google.notebooks.instances.generate_access_token 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@instancesId='{{ instancesId }}' --required 
+@instancesId='{{ instancesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "vmToken": "{{ vmToken }}"
@@ -859,12 +883,29 @@ Allows notebook instances to report their latest instance information to the Not
 
 ```sql
 EXEC google.notebooks.instances.report_info_system 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@instancesId='{{ instancesId }}' --required 
+@instancesId='{{ instancesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "event": "{{ event }}", 
+"vmId": "{{ vmId }}"
+}'
+;
+```
+</TabItem>
+<TabItem value="report_telemetry">
+
+Called by the telemetry agent on Workbench Instances to report usage events, such as notebook file actions in JupyterLab. Do not use this method directly. Design doc: go/wbi_telemetry
+
+```sql
+EXEC google.notebooks.instances.report_telemetry 
+@locationsId='{{ locationsId }}' --required, 
+@instancesId='{{ instancesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
+@@json=
+'{
+"events": "{{ events }}", 
 "vmId": "{{ vmId }}"
 }'
 ;
@@ -876,9 +917,9 @@ Resets a notebook instance.
 
 ```sql
 EXEC google.notebooks.instances.reset 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@instancesId='{{ instancesId }}' --required
+@instancesId='{{ instancesId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -888,9 +929,9 @@ Resize a notebook instance disk to a higher capacity.
 
 ```sql
 EXEC google.notebooks.instances.resize_disk 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@instancesId='{{ instancesId }}' --required 
+@instancesId='{{ instancesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "bootDisk": "{{ bootDisk }}", 
@@ -905,9 +946,9 @@ RestoreInstance restores an Instance from a BackupSource.
 
 ```sql
 EXEC google.notebooks.instances.restore 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@instancesId='{{ instancesId }}' --required 
+@instancesId='{{ instancesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "snapshot": "{{ snapshot }}"
@@ -921,9 +962,9 @@ Rollbacks a notebook instance to the previous version.
 
 ```sql
 EXEC google.notebooks.instances.rollback 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@instancesId='{{ instancesId }}' --required 
+@instancesId='{{ instancesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "targetSnapshot": "{{ targetSnapshot }}"
@@ -937,9 +978,9 @@ Starts a notebook instance.
 
 ```sql
 EXEC google.notebooks.instances.start 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@instancesId='{{ instancesId }}' --required
+@instancesId='{{ instancesId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -949,9 +990,9 @@ Stops a notebook instance.
 
 ```sql
 EXEC google.notebooks.instances.stop 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@instancesId='{{ instancesId }}' --required
+@instancesId='{{ instancesId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -961,9 +1002,9 @@ Upgrades a notebook instance to the latest version.
 
 ```sql
 EXEC google.notebooks.instances.upgrade 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@instancesId='{{ instancesId }}' --required 
+@instancesId='{{ instancesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "imageFamily": "{{ imageFamily }}"
@@ -977,9 +1018,9 @@ Allows notebook instances to upgrade themselves. Do not use this method directly
 
 ```sql
 EXEC google.notebooks.instances.upgrade_system 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@instancesId='{{ instancesId }}' --required 
+@instancesId='{{ instancesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "vmId": "{{ vmId }}"

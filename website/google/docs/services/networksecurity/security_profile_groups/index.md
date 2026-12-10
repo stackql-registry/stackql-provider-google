@@ -55,7 +55,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="name" /></td>
     <td><code>string</code></td>
-    <td>Immutable. Identifier. Name of the SecurityProfileGroup resource. It matches pattern `projects|organizations/*/locations/&#123;location&#125;/securityProfileGroups/&#123;security_profile_group&#125;`.</td>
+    <td>Immutable. Identifier. Name of the `SecurityProfileGroup` resource. Format: `organizations/&#123;organization&#125;/locations/&#123;location&#125;/securityProfileGroups/&#123;security_profile_group&#125;` or `projects/&#123;project&#125;/locations/&#123;location&#125;/securityProfileGroups/&#123;security_profile_group&#125;`.</td>
 </tr>
 <tr>
     <td><CopyableCode code="createTime" /></td>
@@ -65,22 +65,22 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="customInterceptProfile" /></td>
     <td><code>string</code></td>
-    <td>Optional. Reference to a SecurityProfile with the CustomIntercept configuration.</td>
+    <td>Optional. Reference to a `SecurityProfile` with the custom intercept configuration.</td>
 </tr>
 <tr>
     <td><CopyableCode code="customMirroringProfile" /></td>
     <td><code>string</code></td>
-    <td>Optional. Reference to a SecurityProfile with the CustomMirroring configuration.</td>
+    <td>Optional. Reference to a `SecurityProfile` with the custom mirroring configuration.</td>
 </tr>
 <tr>
     <td><CopyableCode code="dataPathId" /></td>
     <td><code>string (uint64)</code></td>
-    <td>Output only. Identifier used by the data-path. Unique within `&#123;container, location&#125;`.</td>
+    <td>Output only. Identifier used by the data path. Unique within `&#123;container, location&#125;`.</td>
 </tr>
 <tr>
     <td><CopyableCode code="description" /></td>
     <td><code>string</code></td>
-    <td>Optional. An optional description of the profile group. Max length 2048 characters.</td>
+    <td>Optional. An optional description of the profile group. The maximum length is 2048 characters.</td>
 </tr>
 <tr>
     <td><CopyableCode code="etag" /></td>
@@ -90,12 +90,12 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="labels" /></td>
     <td><code>object</code></td>
-    <td>Optional. Labels as key value pairs.</td>
+    <td>Optional. Labels as key-value pairs.</td>
 </tr>
 <tr>
     <td><CopyableCode code="threatPreventionProfile" /></td>
     <td><code>string</code></td>
-    <td>Optional. Reference to a SecurityProfile with the ThreatPrevention configuration.</td>
+    <td>Optional. Reference to a `SecurityProfile` with the threat prevention configuration.</td>
 </tr>
 <tr>
     <td><CopyableCode code="updateTime" /></td>
@@ -105,7 +105,12 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="urlFilteringProfile" /></td>
     <td><code>string</code></td>
-    <td>Optional. Reference to a SecurityProfile with the UrlFiltering configuration.</td>
+    <td>Optional. Reference to a `SecurityProfile` with the URL filtering configuration.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="wildfireAnalysisProfile" /></td>
+    <td><code>string</code></td>
+    <td>Optional. Reference to a `SecurityProfile` with the Advanced malware sandbox (WildFire) configuration.</td>
 </tr>
 </tbody>
 </table>
@@ -124,7 +129,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="name" /></td>
     <td><code>string</code></td>
-    <td>Immutable. Identifier. Name of the SecurityProfileGroup resource. It matches pattern `projects|organizations/*/locations/&#123;location&#125;/securityProfileGroups/&#123;security_profile_group&#125;`.</td>
+    <td>Immutable. Identifier. Name of the `SecurityProfileGroup` resource. Format: `organizations/&#123;organization&#125;/locations/&#123;location&#125;/securityProfileGroups/&#123;security_profile_group&#125;` or `projects/&#123;project&#125;/locations/&#123;location&#125;/securityProfileGroups/&#123;security_profile_group&#125;`.</td>
 </tr>
 <tr>
     <td><CopyableCode code="createTime" /></td>
@@ -134,22 +139,22 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="customInterceptProfile" /></td>
     <td><code>string</code></td>
-    <td>Optional. Reference to a SecurityProfile with the CustomIntercept configuration.</td>
+    <td>Optional. Reference to a `SecurityProfile` with the custom intercept configuration.</td>
 </tr>
 <tr>
     <td><CopyableCode code="customMirroringProfile" /></td>
     <td><code>string</code></td>
-    <td>Optional. Reference to a SecurityProfile with the CustomMirroring configuration.</td>
+    <td>Optional. Reference to a `SecurityProfile` with the custom mirroring configuration.</td>
 </tr>
 <tr>
     <td><CopyableCode code="dataPathId" /></td>
     <td><code>string (uint64)</code></td>
-    <td>Output only. Identifier used by the data-path. Unique within `&#123;container, location&#125;`.</td>
+    <td>Output only. Identifier used by the data path. Unique within `&#123;container, location&#125;`.</td>
 </tr>
 <tr>
     <td><CopyableCode code="description" /></td>
     <td><code>string</code></td>
-    <td>Optional. An optional description of the profile group. Max length 2048 characters.</td>
+    <td>Optional. An optional description of the profile group. The maximum length is 2048 characters.</td>
 </tr>
 <tr>
     <td><CopyableCode code="etag" /></td>
@@ -159,12 +164,12 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="labels" /></td>
     <td><code>object</code></td>
-    <td>Optional. Labels as key value pairs.</td>
+    <td>Optional. Labels as key-value pairs.</td>
 </tr>
 <tr>
     <td><CopyableCode code="threatPreventionProfile" /></td>
     <td><code>string</code></td>
-    <td>Optional. Reference to a SecurityProfile with the ThreatPrevention configuration.</td>
+    <td>Optional. Reference to a `SecurityProfile` with the threat prevention configuration.</td>
 </tr>
 <tr>
     <td><CopyableCode code="updateTime" /></td>
@@ -174,7 +179,12 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="urlFilteringProfile" /></td>
     <td><code>string</code></td>
-    <td>Optional. Reference to a SecurityProfile with the UrlFiltering configuration.</td>
+    <td>Optional. Reference to a `SecurityProfile` with the URL filtering configuration.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="wildfireAnalysisProfile" /></td>
+    <td><code>string</code></td>
+    <td>Optional. Reference to a `SecurityProfile` with the Advanced malware sandbox (WildFire) configuration.</td>
 </tr>
 </tbody>
 </table>
@@ -193,7 +203,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="name" /></td>
     <td><code>string</code></td>
-    <td>Immutable. Identifier. Name of the SecurityProfileGroup resource. It matches pattern `projects|organizations/*/locations/&#123;location&#125;/securityProfileGroups/&#123;security_profile_group&#125;`.</td>
+    <td>Immutable. Identifier. Name of the `SecurityProfileGroup` resource. Format: `organizations/&#123;organization&#125;/locations/&#123;location&#125;/securityProfileGroups/&#123;security_profile_group&#125;` or `projects/&#123;project&#125;/locations/&#123;location&#125;/securityProfileGroups/&#123;security_profile_group&#125;`.</td>
 </tr>
 <tr>
     <td><CopyableCode code="createTime" /></td>
@@ -203,22 +213,22 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="customInterceptProfile" /></td>
     <td><code>string</code></td>
-    <td>Optional. Reference to a SecurityProfile with the CustomIntercept configuration.</td>
+    <td>Optional. Reference to a `SecurityProfile` with the custom intercept configuration.</td>
 </tr>
 <tr>
     <td><CopyableCode code="customMirroringProfile" /></td>
     <td><code>string</code></td>
-    <td>Optional. Reference to a SecurityProfile with the CustomMirroring configuration.</td>
+    <td>Optional. Reference to a `SecurityProfile` with the custom mirroring configuration.</td>
 </tr>
 <tr>
     <td><CopyableCode code="dataPathId" /></td>
     <td><code>string (uint64)</code></td>
-    <td>Output only. Identifier used by the data-path. Unique within `&#123;container, location&#125;`.</td>
+    <td>Output only. Identifier used by the data path. Unique within `&#123;container, location&#125;`.</td>
 </tr>
 <tr>
     <td><CopyableCode code="description" /></td>
     <td><code>string</code></td>
-    <td>Optional. An optional description of the profile group. Max length 2048 characters.</td>
+    <td>Optional. An optional description of the profile group. The maximum length is 2048 characters.</td>
 </tr>
 <tr>
     <td><CopyableCode code="etag" /></td>
@@ -228,12 +238,12 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="labels" /></td>
     <td><code>object</code></td>
-    <td>Optional. Labels as key value pairs.</td>
+    <td>Optional. Labels as key-value pairs.</td>
 </tr>
 <tr>
     <td><CopyableCode code="threatPreventionProfile" /></td>
     <td><code>string</code></td>
-    <td>Optional. Reference to a SecurityProfile with the ThreatPrevention configuration.</td>
+    <td>Optional. Reference to a `SecurityProfile` with the threat prevention configuration.</td>
 </tr>
 <tr>
     <td><CopyableCode code="updateTime" /></td>
@@ -243,7 +253,12 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="urlFilteringProfile" /></td>
     <td><code>string</code></td>
-    <td>Optional. Reference to a SecurityProfile with the UrlFiltering configuration.</td>
+    <td>Optional. Reference to a `SecurityProfile` with the URL filtering configuration.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="wildfireAnalysisProfile" /></td>
+    <td><code>string</code></td>
+    <td>Optional. Reference to a `SecurityProfile` with the Advanced malware sandbox (WildFire) configuration.</td>
 </tr>
 </tbody>
 </table>
@@ -262,7 +277,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="name" /></td>
     <td><code>string</code></td>
-    <td>Immutable. Identifier. Name of the SecurityProfileGroup resource. It matches pattern `projects|organizations/*/locations/&#123;location&#125;/securityProfileGroups/&#123;security_profile_group&#125;`.</td>
+    <td>Immutable. Identifier. Name of the `SecurityProfileGroup` resource. Format: `organizations/&#123;organization&#125;/locations/&#123;location&#125;/securityProfileGroups/&#123;security_profile_group&#125;` or `projects/&#123;project&#125;/locations/&#123;location&#125;/securityProfileGroups/&#123;security_profile_group&#125;`.</td>
 </tr>
 <tr>
     <td><CopyableCode code="createTime" /></td>
@@ -272,22 +287,22 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="customInterceptProfile" /></td>
     <td><code>string</code></td>
-    <td>Optional. Reference to a SecurityProfile with the CustomIntercept configuration.</td>
+    <td>Optional. Reference to a `SecurityProfile` with the custom intercept configuration.</td>
 </tr>
 <tr>
     <td><CopyableCode code="customMirroringProfile" /></td>
     <td><code>string</code></td>
-    <td>Optional. Reference to a SecurityProfile with the CustomMirroring configuration.</td>
+    <td>Optional. Reference to a `SecurityProfile` with the custom mirroring configuration.</td>
 </tr>
 <tr>
     <td><CopyableCode code="dataPathId" /></td>
     <td><code>string (uint64)</code></td>
-    <td>Output only. Identifier used by the data-path. Unique within `&#123;container, location&#125;`.</td>
+    <td>Output only. Identifier used by the data path. Unique within `&#123;container, location&#125;`.</td>
 </tr>
 <tr>
     <td><CopyableCode code="description" /></td>
     <td><code>string</code></td>
-    <td>Optional. An optional description of the profile group. Max length 2048 characters.</td>
+    <td>Optional. An optional description of the profile group. The maximum length is 2048 characters.</td>
 </tr>
 <tr>
     <td><CopyableCode code="etag" /></td>
@@ -297,12 +312,12 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="labels" /></td>
     <td><code>object</code></td>
-    <td>Optional. Labels as key value pairs.</td>
+    <td>Optional. Labels as key-value pairs.</td>
 </tr>
 <tr>
     <td><CopyableCode code="threatPreventionProfile" /></td>
     <td><code>string</code></td>
-    <td>Optional. Reference to a SecurityProfile with the ThreatPrevention configuration.</td>
+    <td>Optional. Reference to a `SecurityProfile` with the threat prevention configuration.</td>
 </tr>
 <tr>
     <td><CopyableCode code="updateTime" /></td>
@@ -312,7 +327,12 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="urlFilteringProfile" /></td>
     <td><code>string</code></td>
-    <td>Optional. Reference to a SecurityProfile with the UrlFiltering configuration.</td>
+    <td>Optional. Reference to a `SecurityProfile` with the URL filtering configuration.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="wildfireAnalysisProfile" /></td>
+    <td><code>string</code></td>
+    <td>Optional. Reference to a `SecurityProfile` with the Advanced malware sandbox (WildFire) configuration.</td>
 </tr>
 </tbody>
 </table>
@@ -337,72 +357,72 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_locations_security_profile_groups_get"><CopyableCode code="organizations_locations_security_profile_groups_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-securityProfileGroupsId"><code>securityProfileGroupsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-security_profile_groups_id"><code>security_profile_groups_id</code></a></td>
     <td></td>
-    <td>Gets details of a single SecurityProfileGroup.</td>
+    <td>Gets details of a single security profile group.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_security_profile_groups_get"><CopyableCode code="projects_locations_security_profile_groups_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-securityProfileGroupsId"><code>securityProfileGroupsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-security_profile_groups_id"><code>security_profile_groups_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
-    <td>Gets details of a single SecurityProfileGroup.</td>
+    <td>Gets details of a single security profile group.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_security_profile_groups_list"><CopyableCode code="organizations_locations_security_profile_groups_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
-    <td>Lists SecurityProfileGroups in a given organization and location.</td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
+    <td>Lists security profile group resources in a given organization and location.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_security_profile_groups_list"><CopyableCode code="projects_locations_security_profile_groups_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
-    <td>Lists SecurityProfileGroups in a given project and location.</td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
+    <td>Lists security profile group resources in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_security_profile_groups_create"><CopyableCode code="organizations_locations_security_profile_groups_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-securityProfileGroupId"><code>securityProfileGroupId</code></a></td>
-    <td>Creates a new SecurityProfileGroup in a given organization and location.</td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
+    <td><a href="#parameter-security_profile_group_id"><code>security_profile_group_id</code></a></td>
+    <td>Creates a new security profile group in a given organization and location.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_security_profile_groups_create"><CopyableCode code="projects_locations_security_profile_groups_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-securityProfileGroupId"><code>securityProfileGroupId</code></a></td>
-    <td>Creates a new SecurityProfileGroup in a given project and location.</td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-security_profile_group_id"><code>security_profile_group_id</code></a></td>
+    <td>Creates a new security profile group in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_security_profile_groups_patch"><CopyableCode code="organizations_locations_security_profile_groups_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-securityProfileGroupsId"><code>securityProfileGroupsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
-    <td>Updates the parameters of a single SecurityProfileGroup.</td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-security_profile_groups_id"><code>security_profile_groups_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
+    <td>Updates the parameters of a single security profile group.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_security_profile_groups_patch"><CopyableCode code="projects_locations_security_profile_groups_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-securityProfileGroupsId"><code>securityProfileGroupsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
-    <td>Updates the parameters of a single SecurityProfileGroup.</td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-security_profile_groups_id"><code>security_profile_groups_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
+    <td>Updates the parameters of a single security profile group.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_security_profile_groups_delete"><CopyableCode code="organizations_locations_security_profile_groups_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-securityProfileGroupsId"><code>securityProfileGroupsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-security_profile_groups_id"><code>security_profile_groups_id</code></a></td>
     <td><a href="#parameter-etag"><code>etag</code></a></td>
-    <td>Deletes a single SecurityProfileGroup.</td>
+    <td>Deletes a single security profile group.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_security_profile_groups_delete"><CopyableCode code="projects_locations_security_profile_groups_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-securityProfileGroupsId"><code>securityProfileGroupsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-security_profile_groups_id"><code>security_profile_groups_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-etag"><code>etag</code></a></td>
-    <td>Deletes a single SecurityProfileGroup.</td>
+    <td>Deletes a single security profile group.</td>
 </tr>
 </tbody>
 </table>
@@ -420,50 +440,50 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-securityProfileGroupsId">
-    <td><CopyableCode code="securityProfileGroupsId" /></td>
+<tr id="parameter-security_profile_groups_id">
+    <td><CopyableCode code="security_profile_groups_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: securityProfileGroupsId)</td>
 </tr>
 <tr id="parameter-etag">
     <td><CopyableCode code="etag" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-securityProfileGroupId">
-    <td><CopyableCode code="securityProfileGroupId" /></td>
+<tr id="parameter-security_profile_group_id">
+    <td><CopyableCode code="security_profile_group_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: securityProfileGroupId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -481,7 +501,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="organizations_locations_security_profile_groups_get">
 
-Gets details of a single SecurityProfileGroup.
+Gets details of a single security profile group.
 
 ```sql
 SELECT
@@ -495,17 +515,18 @@ etag,
 labels,
 threatPreventionProfile,
 updateTime,
-urlFilteringProfile
+urlFilteringProfile,
+wildfireAnalysisProfile
 FROM google.networksecurity.security_profile_groups
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND securityProfileGroupsId = '{{ securityProfileGroupsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND security_profile_groups_id = '{{ security_profile_groups_id }}' -- required
 ;
 ```
 </TabItem>
 <TabItem value="projects_locations_security_profile_groups_get">
 
-Gets details of a single SecurityProfileGroup.
+Gets details of a single security profile group.
 
 ```sql
 SELECT
@@ -519,17 +540,18 @@ etag,
 labels,
 threatPreventionProfile,
 updateTime,
-urlFilteringProfile
+urlFilteringProfile,
+wildfireAnalysisProfile
 FROM google.networksecurity.security_profile_groups
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND securityProfileGroupsId = '{{ securityProfileGroupsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND security_profile_groups_id = '{{ security_profile_groups_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
 <TabItem value="organizations_locations_security_profile_groups_list">
 
-Lists SecurityProfileGroups in a given organization and location.
+Lists security profile group resources in a given organization and location.
 
 ```sql
 SELECT
@@ -543,18 +565,19 @@ etag,
 labels,
 threatPreventionProfile,
 updateTime,
-urlFilteringProfile
+urlFilteringProfile,
+wildfireAnalysisProfile
 FROM google.networksecurity.security_profile_groups
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
 <TabItem value="projects_locations_security_profile_groups_list">
 
-Lists SecurityProfileGroups in a given project and location.
+Lists security profile group resources in a given project and location.
 
 ```sql
 SELECT
@@ -568,12 +591,13 @@ etag,
 labels,
 threatPreventionProfile,
 updateTime,
-urlFilteringProfile
+urlFilteringProfile,
+wildfireAnalysisProfile
 FROM google.networksecurity.security_profile_groups
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -592,7 +616,7 @@ AND pageToken = '{{ pageToken }}'
 >
 <TabItem value="organizations_locations_security_profile_groups_create">
 
-Creates a new SecurityProfileGroup in a given organization and location.
+Creates a new security profile group in a given organization and location.
 
 ```sql
 INSERT INTO google.networksecurity.security_profile_groups (
@@ -603,9 +627,10 @@ data__labels,
 data__name,
 data__threatPreventionProfile,
 data__urlFilteringProfile,
-organizationsId,
-locationsId,
-securityProfileGroupId
+data__wildfireAnalysisProfile,
+organizations_id,
+locations_id,
+security_profile_group_id
 )
 SELECT 
 '{{ customInterceptProfile }}',
@@ -615,9 +640,10 @@ SELECT
 '{{ name }}',
 '{{ threatPreventionProfile }}',
 '{{ urlFilteringProfile }}',
-'{{ organizationsId }}',
-'{{ locationsId }}',
-'{{ securityProfileGroupId }}'
+'{{ wildfireAnalysisProfile }}',
+'{{ organizations_id }}',
+'{{ locations_id }}',
+'{{ security_profile_group_id }}'
 RETURNING
 name,
 done,
@@ -629,7 +655,7 @@ response
 </TabItem>
 <TabItem value="projects_locations_security_profile_groups_create">
 
-Creates a new SecurityProfileGroup in a given project and location.
+Creates a new security profile group in a given project and location.
 
 ```sql
 INSERT INTO google.networksecurity.security_profile_groups (
@@ -640,9 +666,10 @@ data__labels,
 data__name,
 data__threatPreventionProfile,
 data__urlFilteringProfile,
+data__wildfireAnalysisProfile,
+locations_id,
 projectsId,
-locationsId,
-securityProfileGroupId
+security_profile_group_id
 )
 SELECT 
 '{{ customInterceptProfile }}',
@@ -652,9 +679,10 @@ SELECT
 '{{ name }}',
 '{{ threatPreventionProfile }}',
 '{{ urlFilteringProfile }}',
+'{{ wildfireAnalysisProfile }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ securityProfileGroupId }}'
+'{{ security_profile_group_id }}'
 RETURNING
 name,
 done,
@@ -669,11 +697,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: security_profile_groups
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the security_profile_groups resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
+    - name: locations_id
+      value: "{{ locations_id }}"
       description: Required parameter for the security_profile_groups resource.
     - name: projectsId
       value: "{{ projectsId }}"
@@ -681,33 +709,37 @@ response
     - name: customInterceptProfile
       value: "{{ customInterceptProfile }}"
       description: |
-        Optional. Reference to a SecurityProfile with the CustomIntercept configuration.
+        Optional. Reference to a \`SecurityProfile\` with the custom intercept configuration.
     - name: customMirroringProfile
       value: "{{ customMirroringProfile }}"
       description: |
-        Optional. Reference to a SecurityProfile with the CustomMirroring configuration.
+        Optional. Reference to a \`SecurityProfile\` with the custom mirroring configuration.
     - name: description
       value: "{{ description }}"
       description: |
-        Optional. An optional description of the profile group. Max length 2048 characters.
+        Optional. An optional description of the profile group. The maximum length is 2048 characters.
     - name: labels
       value: "{{ labels }}"
       description: |
-        Optional. Labels as key value pairs.
+        Optional. Labels as key-value pairs.
     - name: name
       value: "{{ name }}"
       description: |
-        Immutable. Identifier. Name of the SecurityProfileGroup resource. It matches pattern \`projects|organizations/*/locations/{location}/securityProfileGroups/{security_profile_group}\`.
+        Immutable. Identifier. Name of the \`SecurityProfileGroup\` resource. Format: \`organizations/{organization}/locations/{location}/securityProfileGroups/{security_profile_group}\` or \`projects/{project}/locations/{location}/securityProfileGroups/{security_profile_group}\`.
     - name: threatPreventionProfile
       value: "{{ threatPreventionProfile }}"
       description: |
-        Optional. Reference to a SecurityProfile with the ThreatPrevention configuration.
+        Optional. Reference to a \`SecurityProfile\` with the threat prevention configuration.
     - name: urlFilteringProfile
       value: "{{ urlFilteringProfile }}"
       description: |
-        Optional. Reference to a SecurityProfile with the UrlFiltering configuration.
-    - name: securityProfileGroupId
-      value: "{{ securityProfileGroupId }}"
+        Optional. Reference to a \`SecurityProfile\` with the URL filtering configuration.
+    - name: wildfireAnalysisProfile
+      value: "{{ wildfireAnalysisProfile }}"
+      description: |
+        Optional. Reference to a \`SecurityProfile\` with the Advanced malware sandbox (WildFire) configuration.
+    - name: security_profile_group_id
+      value: "{{ security_profile_group_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -725,7 +757,7 @@ response
 >
 <TabItem value="organizations_locations_security_profile_groups_patch">
 
-Updates the parameters of a single SecurityProfileGroup.
+Updates the parameters of a single security profile group.
 
 ```sql
 UPDATE google.networksecurity.security_profile_groups
@@ -736,12 +768,13 @@ data__description = '{{ description }}',
 data__labels = '{{ labels }}',
 data__name = '{{ name }}',
 data__threatPreventionProfile = '{{ threatPreventionProfile }}',
-data__urlFilteringProfile = '{{ urlFilteringProfile }}'
+data__urlFilteringProfile = '{{ urlFilteringProfile }}',
+data__wildfireAnalysisProfile = '{{ wildfireAnalysisProfile }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND securityProfileGroupsId = '{{ securityProfileGroupsId }}' --required
-AND updateMask = '{{ updateMask}}'
+organizations_id = '{{ organizations_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND security_profile_groups_id = '{{ security_profile_groups_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -752,7 +785,7 @@ response;
 </TabItem>
 <TabItem value="projects_locations_security_profile_groups_patch">
 
-Updates the parameters of a single SecurityProfileGroup.
+Updates the parameters of a single security profile group.
 
 ```sql
 UPDATE google.networksecurity.security_profile_groups
@@ -763,12 +796,13 @@ data__description = '{{ description }}',
 data__labels = '{{ labels }}',
 data__name = '{{ name }}',
 data__threatPreventionProfile = '{{ threatPreventionProfile }}',
-data__urlFilteringProfile = '{{ urlFilteringProfile }}'
+data__urlFilteringProfile = '{{ urlFilteringProfile }}',
+data__wildfireAnalysisProfile = '{{ wildfireAnalysisProfile }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND securityProfileGroupsId = '{{ securityProfileGroupsId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND security_profile_groups_id = '{{ security_profile_groups_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -791,26 +825,26 @@ response;
 >
 <TabItem value="organizations_locations_security_profile_groups_delete">
 
-Deletes a single SecurityProfileGroup.
+Deletes a single security profile group.
 
 ```sql
 DELETE FROM google.networksecurity.security_profile_groups
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND securityProfileGroupsId = '{{ securityProfileGroupsId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND security_profile_groups_id = '{{ security_profile_groups_id }}' --required
 AND etag = '{{ etag }}'
 ;
 ```
 </TabItem>
 <TabItem value="projects_locations_security_profile_groups_delete">
 
-Deletes a single SecurityProfileGroup.
+Deletes a single security profile group.
 
 ```sql
 DELETE FROM google.networksecurity.security_profile_groups
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND securityProfileGroupsId = '{{ securityProfileGroupsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND security_profile_groups_id = '{{ security_profile_groups_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 AND etag = '{{ etag }}'
 ;
 ```

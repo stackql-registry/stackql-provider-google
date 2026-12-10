@@ -87,21 +87,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_vmware_clusters_vmware_node_pools_get_iam_policy"><CopyableCode code="projects_locations_vmware_clusters_vmware_node_pools_get_iam_policy" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-vmwareClustersId"><code>vmwareClustersId</code></a>, <a href="#parameter-vmwareNodePoolsId"><code>vmwareNodePoolsId</code></a></td>
-    <td><a href="#parameter-options.requestedPolicyVersion"><code>options.requestedPolicyVersion</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-vmware_clusters_id"><code>vmware_clusters_id</code></a>, <a href="#parameter-vmware_node_pools_id"><code>vmware_node_pools_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-options.requested_policy_version"><code>options.requested_policy_version</code></a></td>
     <td>Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_vmware_clusters_vmware_node_pools_set_iam_policy"><CopyableCode code="projects_locations_vmware_clusters_vmware_node_pools_set_iam_policy" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-vmwareClustersId"><code>vmwareClustersId</code></a>, <a href="#parameter-vmwareNodePoolsId"><code>vmwareNodePoolsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-vmware_clusters_id"><code>vmware_clusters_id</code></a>, <a href="#parameter-vmware_node_pools_id"><code>vmware_node_pools_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Sets the access control policy on the specified resource. Replaces any existing policy. Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_vmware_clusters_vmware_node_pools_test_iam_permissions"><CopyableCode code="projects_locations_vmware_clusters_vmware_node_pools_test_iam_permissions" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-vmwareClustersId"><code>vmwareClustersId</code></a>, <a href="#parameter-vmwareNodePoolsId"><code>vmwareNodePoolsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-vmwareClustersId"><code>vmwareClustersId</code></a>, <a href="#parameter-vmwareNodePoolsId"><code>vmwareNodePoolsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Returns permissions that a caller has on the specified resource. If the resource does not exist, this will return an empty set of permissions, not a `NOT_FOUND` error. Note: This operation is designed to be used for building permission-aware UIs and command-line tools, not for authorization checking. This operation may "fail open" without warning.</td>
 </tr>
@@ -126,10 +126,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-vmwareClustersId">
     <td><CopyableCode code="vmwareClustersId" /></td>
@@ -141,10 +146,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-options.requestedPolicyVersion">
-    <td><CopyableCode code="options.requestedPolicyVersion" /></td>
+<tr id="parameter-vmware_clusters_id">
+    <td><CopyableCode code="vmware_clusters_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: vmwareClustersId)</td>
+</tr>
+<tr id="parameter-vmware_node_pools_id">
+    <td><CopyableCode code="vmware_node_pools_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: vmwareNodePoolsId)</td>
+</tr>
+<tr id="parameter-options.requested_policy_version">
+    <td><CopyableCode code="options.requested_policy_version" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: options.requestedPolicyVersion)</td>
 </tr>
 </tbody>
 </table>
@@ -167,11 +182,11 @@ condition,
 members,
 role
 FROM google.gkeonprem.vmware_node_pools_iam_policies
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND vmwareClustersId = '{{ vmwareClustersId }}' -- required
-AND vmwareNodePoolsId = '{{ vmwareNodePoolsId }}' -- required
-AND options.requestedPolicyVersion = '{{ options.requestedPolicyVersion }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND vmware_clusters_id = '{{ vmware_clusters_id }}' -- required
+AND vmware_node_pools_id = '{{ vmware_node_pools_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND options.requested_policy_version = '{{ options.requested_policy_version }}'
 ;
 ```
 </TabItem>
@@ -195,10 +210,10 @@ REPLACE google.gkeonprem.vmware_node_pools_iam_policies
 SET 
 data__policy = '{{ policy }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND vmwareClustersId = '{{ vmwareClustersId }}' --required
-AND vmwareNodePoolsId = '{{ vmwareNodePoolsId }}' --required
+locations_id = '{{ locations_id }}' --required
+AND vmware_clusters_id = '{{ vmware_clusters_id }}' --required
+AND vmware_node_pools_id = '{{ vmware_node_pools_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 RETURNING
 bindings,
 etag,
@@ -209,6 +224,8 @@ version;
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_locations_vmware_clusters_vmware_node_pools_test_iam_permissions"
@@ -222,10 +239,10 @@ Returns permissions that a caller has on the specified resource. If the resource
 
 ```sql
 EXEC google.gkeonprem.vmware_node_pools_iam_policies.projects_locations_vmware_clusters_vmware_node_pools_test_iam_permissions 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @vmwareClustersId='{{ vmwareClustersId }}' --required, 
-@vmwareNodePoolsId='{{ vmwareNodePoolsId }}' --required 
+@vmwareNodePoolsId='{{ vmwareNodePoolsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "permissions": "{{ permissions }}"

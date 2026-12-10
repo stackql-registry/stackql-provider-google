@@ -167,7 +167,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-licenseCode"><code>licenseCode</code></a></td>
+    <td><a href="#parameter-license_code"><code>license_code</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td></td>
     <td>Return a specified license code. License codes are mirrored across<br />all projects that have permissions to read the License Code.<br /> *Caution* This resource is intended<br />for use only by third-party partners who are creatingCloud Marketplace<br />images.</td>
 </tr>
@@ -187,15 +187,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-licenseCode">
-    <td><CopyableCode code="licenseCode" /></td>
+<tr id="parameter-license_code">
+    <td><CopyableCode code="license_code" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: licenseCode)</td>
 </tr>
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 </tbody>
 </table>
@@ -234,8 +234,8 @@ state,
 transferable,
 updateTimestamp
 FROM google.compute.license_codes
-WHERE project = '{{ project }}' -- required
-AND licenseCode = '{{ licenseCode }}' -- required
+WHERE license_code = '{{ license_code }}' -- required
+AND project = '{{ project }}' -- required
 ;
 ```
 </TabItem>

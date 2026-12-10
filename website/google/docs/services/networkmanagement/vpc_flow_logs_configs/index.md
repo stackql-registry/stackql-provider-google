@@ -33,14 +33,15 @@ Creates, updates, deletes, gets or lists a <code>vpc_flow_logs_configs</code> re
 The following fields are returned by `SELECT` queries:
 
 <Tabs
-    defaultValue="get"
+    defaultValue="organizations_locations_vpc_flow_logs_configs_get"
     values={[
+        { label: 'organizations_locations_vpc_flow_logs_configs_get', value: 'organizations_locations_vpc_flow_logs_configs_get' },
         { label: 'get', value: 'get' },
-        { label: 'list', value: 'list' },
-        { label: 'query_org_vpc_flow_logs_configs', value: 'query_org_vpc_flow_logs_configs' }
+        { label: 'organizations_locations_vpc_flow_logs_configs_list', value: 'organizations_locations_vpc_flow_logs_configs_list' },
+        { label: 'list', value: 'list' }
     ]}
 >
-<TabItem value="get">
+<TabItem value="organizations_locations_vpc_flow_logs_configs_get">
 
 <table>
 <thead>
@@ -60,6 +61,11 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="aggregationInterval" /></td>
     <td><code>string</code></td>
     <td>Optional. The aggregation interval for the logs. Default value is INTERVAL_5_SEC. (AGGREGATION_INTERVAL_UNSPECIFIED, INTERVAL_5_SEC, INTERVAL_30_SEC, INTERVAL_1_MIN, INTERVAL_5_MIN, INTERVAL_10_MIN, INTERVAL_15_MIN)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="connectionLogging" /></td>
+    <td><code>string</code></td>
+    <td>Optional. Configures whether connection logging is enabled for VPC Flow Logs. (CONNECTION_LOGGING_UNSPECIFIED, CONNECTION_LOGGING_ENABLED, CONNECTION_LOGGING_DISABLED)</td>
 </tr>
 <tr>
     <td><CopyableCode code="createTime" /></td>
@@ -104,7 +110,215 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="metadataFields" /></td>
     <td><code>array</code></td>
-    <td>Optional. Custom metadata fields to include in the reported VPC flow logs. Can only be specified if "metadata" was set to CUSTOM_METADATA.</td>
+    <td>Optional. Custom metadata fields to include in the reported VPC flow logs. Can only be specified if "metadata" was set to CUSTOM_METADATA. If empty when "metadata" is CUSTOM_METADATA, only base fields are exported (matching EXCLUDE_ALL_METADATA).</td>
+</tr>
+<tr>
+    <td><CopyableCode code="network" /></td>
+    <td><code>string</code></td>
+    <td>Traffic will be logged from VMs, VPN tunnels and Interconnect Attachments within the network. Format: projects/&#123;project_id&#125;/global/networks/&#123;name&#125;</td>
+</tr>
+<tr>
+    <td><CopyableCode code="state" /></td>
+    <td><code>string</code></td>
+    <td>Optional. The state of the VPC Flow Log configuration. Default value is ENABLED. When creating a new configuration, it must be enabled. Setting state=DISABLED will pause the log generation for this config. (STATE_UNSPECIFIED, ENABLED, DISABLED)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="subnet" /></td>
+    <td><code>string</code></td>
+    <td>Traffic will be logged from VMs within the subnetwork. Format: projects/&#123;project_id&#125;/regions/&#123;region&#125;/subnetworks/&#123;name&#125;</td>
+</tr>
+<tr>
+    <td><CopyableCode code="targetResourceState" /></td>
+    <td><code>string</code></td>
+    <td>Output only. Describes the state of the configured target resource for diagnostic purposes. (TARGET_RESOURCE_STATE_UNSPECIFIED, TARGET_RESOURCE_EXISTS, TARGET_RESOURCE_DOES_NOT_EXIST)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="updateTime" /></td>
+    <td><code>string (google-datetime)</code></td>
+    <td>Output only. The time the config was updated.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="vpnTunnel" /></td>
+    <td><code>string</code></td>
+    <td>Traffic will be logged from the VPN Tunnel. Format: projects/&#123;project_id&#125;/regions/&#123;region&#125;/vpnTunnels/&#123;name&#125;</td>
+</tr>
+</tbody>
+</table>
+</TabItem>
+<TabItem value="get">
+
+<table>
+<thead>
+    <tr>
+    <th>Name</th>
+    <th>Datatype</th>
+    <th>Description</th>
+    </tr>
+</thead>
+<tbody>
+<tr>
+    <td><CopyableCode code="name" /></td>
+    <td><code>string</code></td>
+    <td>Identifier. Unique name of the configuration. The name can have one of the following forms: - For project-level configurations: `projects/&#123;project_id&#125;/locations/global/vpcFlowLogsConfigs/&#123;vpc_flow_logs_config_id&#125;` - For organization-level configurations: `organizations/&#123;organization_id&#125;/locations/global/vpcFlowLogsConfigs/&#123;vpc_flow_logs_config_id&#125;`</td>
+</tr>
+<tr>
+    <td><CopyableCode code="aggregationInterval" /></td>
+    <td><code>string</code></td>
+    <td>Optional. The aggregation interval for the logs. Default value is INTERVAL_5_SEC. (AGGREGATION_INTERVAL_UNSPECIFIED, INTERVAL_5_SEC, INTERVAL_30_SEC, INTERVAL_1_MIN, INTERVAL_5_MIN, INTERVAL_10_MIN, INTERVAL_15_MIN)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="connectionLogging" /></td>
+    <td><code>string</code></td>
+    <td>Optional. Configures whether connection logging is enabled for VPC Flow Logs. (CONNECTION_LOGGING_UNSPECIFIED, CONNECTION_LOGGING_ENABLED, CONNECTION_LOGGING_DISABLED)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="createTime" /></td>
+    <td><code>string (google-datetime)</code></td>
+    <td>Output only. The time the config was created.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="crossProjectMetadata" /></td>
+    <td><code>string</code></td>
+    <td>Optional. Determines whether to include cross project annotations in the logs. This field is available only for organization configurations. If not specified in org configs will be set to CROSS_PROJECT_METADATA_ENABLED. (CROSS_PROJECT_METADATA_UNSPECIFIED, CROSS_PROJECT_METADATA_ENABLED, CROSS_PROJECT_METADATA_DISABLED)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="description" /></td>
+    <td><code>string</code></td>
+    <td>Optional. The user-supplied description of the VPC Flow Logs configuration. Maximum of 512 characters.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="filterExpr" /></td>
+    <td><code>string</code></td>
+    <td>Optional. Export filter used to define which VPC Flow Logs should be logged.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="flowSampling" /></td>
+    <td><code>number (float)</code></td>
+    <td>Optional. The value of the field must be in (0, 1]. The sampling rate of VPC Flow Logs where 1.0 means all collected logs are reported. Setting the sampling rate to 0.0 is not allowed. If you want to disable VPC Flow Logs, use the state field instead. Default value is 1.0.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="interconnectAttachment" /></td>
+    <td><code>string</code></td>
+    <td>Traffic will be logged from the Interconnect Attachment. Format: projects/&#123;project_id&#125;/regions/&#123;region&#125;/interconnectAttachments/&#123;name&#125;</td>
+</tr>
+<tr>
+    <td><CopyableCode code="labels" /></td>
+    <td><code>object</code></td>
+    <td>Optional. Resource labels to represent user-provided metadata.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="metadata" /></td>
+    <td><code>string</code></td>
+    <td>Optional. Configures whether all, none or a subset of metadata fields should be added to the reported VPC flow logs. Default value is INCLUDE_ALL_METADATA. (METADATA_UNSPECIFIED, INCLUDE_ALL_METADATA, EXCLUDE_ALL_METADATA, CUSTOM_METADATA)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="metadataFields" /></td>
+    <td><code>array</code></td>
+    <td>Optional. Custom metadata fields to include in the reported VPC flow logs. Can only be specified if "metadata" was set to CUSTOM_METADATA. If empty when "metadata" is CUSTOM_METADATA, only base fields are exported (matching EXCLUDE_ALL_METADATA).</td>
+</tr>
+<tr>
+    <td><CopyableCode code="network" /></td>
+    <td><code>string</code></td>
+    <td>Traffic will be logged from VMs, VPN tunnels and Interconnect Attachments within the network. Format: projects/&#123;project_id&#125;/global/networks/&#123;name&#125;</td>
+</tr>
+<tr>
+    <td><CopyableCode code="state" /></td>
+    <td><code>string</code></td>
+    <td>Optional. The state of the VPC Flow Log configuration. Default value is ENABLED. When creating a new configuration, it must be enabled. Setting state=DISABLED will pause the log generation for this config. (STATE_UNSPECIFIED, ENABLED, DISABLED)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="subnet" /></td>
+    <td><code>string</code></td>
+    <td>Traffic will be logged from VMs within the subnetwork. Format: projects/&#123;project_id&#125;/regions/&#123;region&#125;/subnetworks/&#123;name&#125;</td>
+</tr>
+<tr>
+    <td><CopyableCode code="targetResourceState" /></td>
+    <td><code>string</code></td>
+    <td>Output only. Describes the state of the configured target resource for diagnostic purposes. (TARGET_RESOURCE_STATE_UNSPECIFIED, TARGET_RESOURCE_EXISTS, TARGET_RESOURCE_DOES_NOT_EXIST)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="updateTime" /></td>
+    <td><code>string (google-datetime)</code></td>
+    <td>Output only. The time the config was updated.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="vpnTunnel" /></td>
+    <td><code>string</code></td>
+    <td>Traffic will be logged from the VPN Tunnel. Format: projects/&#123;project_id&#125;/regions/&#123;region&#125;/vpnTunnels/&#123;name&#125;</td>
+</tr>
+</tbody>
+</table>
+</TabItem>
+<TabItem value="organizations_locations_vpc_flow_logs_configs_list">
+
+<table>
+<thead>
+    <tr>
+    <th>Name</th>
+    <th>Datatype</th>
+    <th>Description</th>
+    </tr>
+</thead>
+<tbody>
+<tr>
+    <td><CopyableCode code="name" /></td>
+    <td><code>string</code></td>
+    <td>Identifier. Unique name of the configuration. The name can have one of the following forms: - For project-level configurations: `projects/&#123;project_id&#125;/locations/global/vpcFlowLogsConfigs/&#123;vpc_flow_logs_config_id&#125;` - For organization-level configurations: `organizations/&#123;organization_id&#125;/locations/global/vpcFlowLogsConfigs/&#123;vpc_flow_logs_config_id&#125;`</td>
+</tr>
+<tr>
+    <td><CopyableCode code="aggregationInterval" /></td>
+    <td><code>string</code></td>
+    <td>Optional. The aggregation interval for the logs. Default value is INTERVAL_5_SEC. (AGGREGATION_INTERVAL_UNSPECIFIED, INTERVAL_5_SEC, INTERVAL_30_SEC, INTERVAL_1_MIN, INTERVAL_5_MIN, INTERVAL_10_MIN, INTERVAL_15_MIN)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="connectionLogging" /></td>
+    <td><code>string</code></td>
+    <td>Optional. Configures whether connection logging is enabled for VPC Flow Logs. (CONNECTION_LOGGING_UNSPECIFIED, CONNECTION_LOGGING_ENABLED, CONNECTION_LOGGING_DISABLED)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="createTime" /></td>
+    <td><code>string (google-datetime)</code></td>
+    <td>Output only. The time the config was created.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="crossProjectMetadata" /></td>
+    <td><code>string</code></td>
+    <td>Optional. Determines whether to include cross project annotations in the logs. This field is available only for organization configurations. If not specified in org configs will be set to CROSS_PROJECT_METADATA_ENABLED. (CROSS_PROJECT_METADATA_UNSPECIFIED, CROSS_PROJECT_METADATA_ENABLED, CROSS_PROJECT_METADATA_DISABLED)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="description" /></td>
+    <td><code>string</code></td>
+    <td>Optional. The user-supplied description of the VPC Flow Logs configuration. Maximum of 512 characters.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="filterExpr" /></td>
+    <td><code>string</code></td>
+    <td>Optional. Export filter used to define which VPC Flow Logs should be logged.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="flowSampling" /></td>
+    <td><code>number (float)</code></td>
+    <td>Optional. The value of the field must be in (0, 1]. The sampling rate of VPC Flow Logs where 1.0 means all collected logs are reported. Setting the sampling rate to 0.0 is not allowed. If you want to disable VPC Flow Logs, use the state field instead. Default value is 1.0.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="interconnectAttachment" /></td>
+    <td><code>string</code></td>
+    <td>Traffic will be logged from the Interconnect Attachment. Format: projects/&#123;project_id&#125;/regions/&#123;region&#125;/interconnectAttachments/&#123;name&#125;</td>
+</tr>
+<tr>
+    <td><CopyableCode code="labels" /></td>
+    <td><code>object</code></td>
+    <td>Optional. Resource labels to represent user-provided metadata.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="metadata" /></td>
+    <td><code>string</code></td>
+    <td>Optional. Configures whether all, none or a subset of metadata fields should be added to the reported VPC flow logs. Default value is INCLUDE_ALL_METADATA. (METADATA_UNSPECIFIED, INCLUDE_ALL_METADATA, EXCLUDE_ALL_METADATA, CUSTOM_METADATA)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="metadataFields" /></td>
+    <td><code>array</code></td>
+    <td>Optional. Custom metadata fields to include in the reported VPC flow logs. Can only be specified if "metadata" was set to CUSTOM_METADATA. If empty when "metadata" is CUSTOM_METADATA, only base fields are exported (matching EXCLUDE_ALL_METADATA).</td>
 </tr>
 <tr>
     <td><CopyableCode code="network" /></td>
@@ -161,6 +375,11 @@ The following fields are returned by `SELECT` queries:
     <td>Optional. The aggregation interval for the logs. Default value is INTERVAL_5_SEC. (AGGREGATION_INTERVAL_UNSPECIFIED, INTERVAL_5_SEC, INTERVAL_30_SEC, INTERVAL_1_MIN, INTERVAL_5_MIN, INTERVAL_10_MIN, INTERVAL_15_MIN)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="connectionLogging" /></td>
+    <td><code>string</code></td>
+    <td>Optional. Configures whether connection logging is enabled for VPC Flow Logs. (CONNECTION_LOGGING_UNSPECIFIED, CONNECTION_LOGGING_ENABLED, CONNECTION_LOGGING_DISABLED)</td>
+</tr>
+<tr>
     <td><CopyableCode code="createTime" /></td>
     <td><code>string (google-datetime)</code></td>
     <td>Output only. The time the config was created.</td>
@@ -203,7 +422,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="metadataFields" /></td>
     <td><code>array</code></td>
-    <td>Optional. Custom metadata fields to include in the reported VPC flow logs. Can only be specified if "metadata" was set to CUSTOM_METADATA.</td>
+    <td>Optional. Custom metadata fields to include in the reported VPC flow logs. Can only be specified if "metadata" was set to CUSTOM_METADATA. If empty when "metadata" is CUSTOM_METADATA, only base fields are exported (matching EXCLUDE_ALL_METADATA).</td>
 </tr>
 <tr>
     <td><CopyableCode code="network" /></td>
@@ -238,35 +457,6 @@ The following fields are returned by `SELECT` queries:
 </tbody>
 </table>
 </TabItem>
-<TabItem value="query_org_vpc_flow_logs_configs">
-
-<table>
-<thead>
-    <tr>
-    <th>Name</th>
-    <th>Datatype</th>
-    <th>Description</th>
-    </tr>
-</thead>
-<tbody>
-<tr>
-    <td><CopyableCode code="nextPageToken" /></td>
-    <td><code>string</code></td>
-    <td>Page token to fetch the next set of configurations.</td>
-</tr>
-<tr>
-    <td><CopyableCode code="unreachable" /></td>
-    <td><code>array</code></td>
-    <td>Locations that could not be reached (when querying all locations with `-`).</td>
-</tr>
-<tr>
-    <td><CopyableCode code="vpcFlowLogsConfigs" /></td>
-    <td><code>array</code></td>
-    <td>List of VPC Flow Log configurations.</td>
-</tr>
-</tbody>
-</table>
-</TabItem>
 </Tabs>
 
 ## Methods
@@ -285,51 +475,86 @@ The following methods are available for this resource:
 </thead>
 <tbody>
 <tr>
-    <td><a href="#get"><CopyableCode code="get" /></a></td>
+    <td><a href="#organizations_locations_vpc_flow_logs_configs_get"><CopyableCode code="organizations_locations_vpc_flow_logs_configs_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-vpcFlowLogsConfigsId"><code>vpcFlowLogsConfigsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-vpc_flow_logs_configs_id"><code>vpc_flow_logs_configs_id</code></a></td>
     <td></td>
     <td>Gets the details of a specific `VpcFlowLogsConfig`.</td>
 </tr>
 <tr>
+    <td><a href="#get"><CopyableCode code="get" /></a></td>
+    <td><CopyableCode code="select" /></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-vpc_flow_logs_configs_id"><code>vpc_flow_logs_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td></td>
+    <td>Gets the details of a specific `VpcFlowLogsConfig`.</td>
+</tr>
+<tr>
+    <td><a href="#organizations_locations_vpc_flow_logs_configs_list"><CopyableCode code="organizations_locations_vpc_flow_logs_configs_list" /></a></td>
+    <td><CopyableCode code="select" /></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
+    <td>Lists all `VpcFlowLogsConfigs` in a given organization.</td>
+</tr>
+<tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all `VpcFlowLogsConfigs` in a given project.</td>
 </tr>
 <tr>
-    <td><a href="#query_org_vpc_flow_logs_configs"><CopyableCode code="query_org_vpc_flow_logs_configs" /></a></td>
-    <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
-    <td>QueryOrgVpcFlowLogsConfigs returns a list of all organization-level VPC Flow Logs configurations applicable to the specified project.</td>
+    <td><a href="#organizations_locations_vpc_flow_logs_configs_create"><CopyableCode code="organizations_locations_vpc_flow_logs_configs_create" /></a></td>
+    <td><CopyableCode code="insert" /></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
+    <td><a href="#parameter-vpc_flow_logs_config_id"><code>vpc_flow_logs_config_id</code></a></td>
+    <td>Creates a new `VpcFlowLogsConfig`. If a configuration with the exact same settings already exists (even if the ID is different), the creation fails. Notes: 1. Creating a configuration with `state=DISABLED` will fail 2. The following fields are not considered as settings for the purpose of the check mentioned above, therefore - creating another configuration with the same fields but different values for the following fields will fail as well: * name * create_time * update_time * labels * description</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-vpcFlowLogsConfigId"><code>vpcFlowLogsConfigId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-vpc_flow_logs_config_id"><code>vpc_flow_logs_config_id</code></a></td>
     <td>Creates a new `VpcFlowLogsConfig`. If a configuration with the exact same settings already exists (even if the ID is different), the creation fails. Notes: 1. Creating a configuration with `state=DISABLED` will fail 2. The following fields are not considered as settings for the purpose of the check mentioned above, therefore - creating another configuration with the same fields but different values for the following fields will fail as well: * name * create_time * update_time * labels * description</td>
+</tr>
+<tr>
+    <td><a href="#organizations_locations_vpc_flow_logs_configs_patch"><CopyableCode code="organizations_locations_vpc_flow_logs_configs_patch" /></a></td>
+    <td><CopyableCode code="update" /></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-vpc_flow_logs_configs_id"><code>vpc_flow_logs_configs_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
+    <td>Updates an existing `VpcFlowLogsConfig`. If a configuration with the exact same settings already exists (even if the ID is different), the creation fails. Notes: 1. Updating a configuration with `state=DISABLED` will fail 2. The following fields are not considered as settings for the purpose of the check mentioned above, therefore - updating another configuration with the same fields but different values for the following fields will fail as well: * name * create_time * update_time * labels * description</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-vpcFlowLogsConfigsId"><code>vpcFlowLogsConfigsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-vpc_flow_logs_configs_id"><code>vpc_flow_logs_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates an existing `VpcFlowLogsConfig`. If a configuration with the exact same settings already exists (even if the ID is different), the creation fails. Notes: 1. Updating a configuration with `state=DISABLED` will fail. 2. The following fields are not considered as settings for the purpose of the check mentioned above, therefore - updating another configuration with the same fields but different values for the following fields will fail as well: * name * create_time * update_time * labels * description</td>
 </tr>
 <tr>
-    <td><a href="#delete"><CopyableCode code="delete" /></a></td>
+    <td><a href="#organizations_locations_vpc_flow_logs_configs_delete"><CopyableCode code="organizations_locations_vpc_flow_logs_configs_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-vpcFlowLogsConfigsId"><code>vpcFlowLogsConfigsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-vpc_flow_logs_configs_id"><code>vpc_flow_logs_configs_id</code></a></td>
     <td></td>
     <td>Deletes a specific `VpcFlowLogsConfig`.</td>
 </tr>
 <tr>
+    <td><a href="#delete"><CopyableCode code="delete" /></a></td>
+    <td><CopyableCode code="delete" /></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-vpc_flow_logs_configs_id"><code>vpc_flow_logs_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td></td>
+    <td>Deletes a specific `VpcFlowLogsConfig`.</td>
+</tr>
+<tr>
+    <td><a href="#query_org_vpc_flow_logs_configs"><CopyableCode code="query_org_vpc_flow_logs_configs" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td>QueryOrgVpcFlowLogsConfigs returns a list of all organization-level VPC Flow Logs configurations applicable to the specified project.</td>
+</tr>
+<tr>
     <td><a href="#show_effective_flow_logs_configs"><CopyableCode code="show_effective_flow_logs_configs" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-resource"><code>resource</code></a></td>
     <td>ShowEffectiveFlowLogsConfigs returns a list of all VPC Flow Logs configurations applicable to a specified resource.</td>
 </tr>
@@ -354,25 +579,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: organizationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-vpcFlowLogsConfigsId">
-    <td><CopyableCode code="vpcFlowLogsConfigsId" /></td>
+<tr id="parameter-vpc_flow_logs_configs_id">
+    <td><CopyableCode code="vpc_flow_logs_configs_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: vpcFlowLogsConfigsId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
 <tr id="parameter-pageSize">
     <td><CopyableCode code="pageSize" /></td>
@@ -384,20 +619,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
+    <td><code>integer (int32)</code></td>
+    <td> (wire: pageSize)</td>
+</tr>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
+    <td><code>string</code></td>
+    <td> (wire: pageToken)</td>
+</tr>
 <tr id="parameter-resource">
     <td><CopyableCode code="resource" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
-<tr id="parameter-vpcFlowLogsConfigId">
-    <td><CopyableCode code="vpcFlowLogsConfigId" /></td>
+<tr id="parameter-vpc_flow_logs_config_id">
+    <td><CopyableCode code="vpc_flow_logs_config_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: vpcFlowLogsConfigId)</td>
 </tr>
 </tbody>
 </table>
@@ -405,14 +650,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 ## `SELECT` examples
 
 <Tabs
-    defaultValue="get"
+    defaultValue="organizations_locations_vpc_flow_logs_configs_get"
     values={[
+        { label: 'organizations_locations_vpc_flow_logs_configs_get', value: 'organizations_locations_vpc_flow_logs_configs_get' },
         { label: 'get', value: 'get' },
-        { label: 'list', value: 'list' },
-        { label: 'query_org_vpc_flow_logs_configs', value: 'query_org_vpc_flow_logs_configs' }
+        { label: 'organizations_locations_vpc_flow_logs_configs_list', value: 'organizations_locations_vpc_flow_logs_configs_list' },
+        { label: 'list', value: 'list' }
     ]}
 >
-<TabItem value="get">
+<TabItem value="organizations_locations_vpc_flow_logs_configs_get">
 
 Gets the details of a specific `VpcFlowLogsConfig`.
 
@@ -420,6 +666,7 @@ Gets the details of a specific `VpcFlowLogsConfig`.
 SELECT
 name,
 aggregationInterval,
+connectionLogging,
 createTime,
 crossProjectMetadata,
 description,
@@ -436,9 +683,74 @@ targetResourceState,
 updateTime,
 vpnTunnel
 FROM google.networkmanagement.vpc_flow_logs_configs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND vpcFlowLogsConfigsId = '{{ vpcFlowLogsConfigsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND vpc_flow_logs_configs_id = '{{ vpc_flow_logs_configs_id }}' -- required
+;
+```
+</TabItem>
+<TabItem value="get">
+
+Gets the details of a specific `VpcFlowLogsConfig`.
+
+```sql
+SELECT
+name,
+aggregationInterval,
+connectionLogging,
+createTime,
+crossProjectMetadata,
+description,
+filterExpr,
+flowSampling,
+interconnectAttachment,
+labels,
+metadata,
+metadataFields,
+network,
+state,
+subnet,
+targetResourceState,
+updateTime,
+vpnTunnel
+FROM google.networkmanagement.vpc_flow_logs_configs
+WHERE locations_id = '{{ locations_id }}' -- required
+AND vpc_flow_logs_configs_id = '{{ vpc_flow_logs_configs_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+;
+```
+</TabItem>
+<TabItem value="organizations_locations_vpc_flow_logs_configs_list">
+
+Lists all `VpcFlowLogsConfigs` in a given organization.
+
+```sql
+SELECT
+name,
+aggregationInterval,
+connectionLogging,
+createTime,
+crossProjectMetadata,
+description,
+filterExpr,
+flowSampling,
+interconnectAttachment,
+labels,
+metadata,
+metadataFields,
+network,
+state,
+subnet,
+targetResourceState,
+updateTime,
+vpnTunnel
+FROM google.networkmanagement.vpc_flow_logs_configs
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND filter = '{{ filter }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -450,6 +762,7 @@ Lists all `VpcFlowLogsConfigs` in a given project.
 SELECT
 name,
 aggregationInterval,
+connectionLogging,
 createTime,
 crossProjectMetadata,
 description,
@@ -466,30 +779,12 @@ targetResourceState,
 updateTime,
 vpnTunnel
 FROM google.networkmanagement.vpc_flow_logs_configs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-;
-```
-</TabItem>
-<TabItem value="query_org_vpc_flow_logs_configs">
-
-QueryOrgVpcFlowLogsConfigs returns a list of all organization-level VPC Flow Logs configurations applicable to the specified project.
-
-```sql
-SELECT
-nextPageToken,
-unreachable,
-vpcFlowLogsConfigs
-FROM google.networkmanagement.vpc_flow_logs_configs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -499,19 +794,21 @@ AND pageToken = '{{ pageToken }}'
 ## `INSERT` examples
 
 <Tabs
-    defaultValue="create"
+    defaultValue="organizations_locations_vpc_flow_logs_configs_create"
     values={[
+        { label: 'organizations_locations_vpc_flow_logs_configs_create', value: 'organizations_locations_vpc_flow_logs_configs_create' },
         { label: 'create', value: 'create' },
         { label: 'Manifest', value: 'manifest' }
     ]}
 >
-<TabItem value="create">
+<TabItem value="organizations_locations_vpc_flow_logs_configs_create">
 
 Creates a new `VpcFlowLogsConfig`. If a configuration with the exact same settings already exists (even if the ID is different), the creation fails. Notes: 1. Creating a configuration with `state=DISABLED` will fail 2. The following fields are not considered as settings for the purpose of the check mentioned above, therefore - creating another configuration with the same fields but different values for the following fields will fail as well: * name * create_time * update_time * labels * description
 
 ```sql
 INSERT INTO google.networkmanagement.vpc_flow_logs_configs (
 data__aggregationInterval,
+data__connectionLogging,
 data__crossProjectMetadata,
 data__description,
 data__filterExpr,
@@ -525,12 +822,13 @@ data__network,
 data__state,
 data__subnet,
 data__vpnTunnel,
-projectsId,
-locationsId,
-vpcFlowLogsConfigId
+organizations_id,
+locations_id,
+vpc_flow_logs_config_id
 )
 SELECT 
 '{{ aggregationInterval }}',
+'{{ connectionLogging }}',
 '{{ crossProjectMetadata }}',
 '{{ description }}',
 '{{ filterExpr }}',
@@ -544,9 +842,62 @@ SELECT
 '{{ state }}',
 '{{ subnet }}',
 '{{ vpnTunnel }}',
+'{{ organizations_id }}',
+'{{ locations_id }}',
+'{{ vpc_flow_logs_config_id }}'
+RETURNING
+name,
+done,
+error,
+metadata,
+response
+;
+```
+</TabItem>
+<TabItem value="create">
+
+Creates a new `VpcFlowLogsConfig`. If a configuration with the exact same settings already exists (even if the ID is different), the creation fails. Notes: 1. Creating a configuration with `state=DISABLED` will fail 2. The following fields are not considered as settings for the purpose of the check mentioned above, therefore - creating another configuration with the same fields but different values for the following fields will fail as well: * name * create_time * update_time * labels * description
+
+```sql
+INSERT INTO google.networkmanagement.vpc_flow_logs_configs (
+data__aggregationInterval,
+data__connectionLogging,
+data__crossProjectMetadata,
+data__description,
+data__filterExpr,
+data__flowSampling,
+data__interconnectAttachment,
+data__labels,
+data__metadata,
+data__metadataFields,
+data__name,
+data__network,
+data__state,
+data__subnet,
+data__vpnTunnel,
+locations_id,
+projectsId,
+vpc_flow_logs_config_id
+)
+SELECT 
+'{{ aggregationInterval }}',
+'{{ connectionLogging }}',
+'{{ crossProjectMetadata }}',
+'{{ description }}',
+'{{ filterExpr }}',
+{{ flowSampling }},
+'{{ interconnectAttachment }}',
+'{{ labels }}',
+'{{ metadata }}',
+'{{ metadataFields }}',
+'{{ name }}',
+'{{ network }}',
+'{{ state }}',
+'{{ subnet }}',
+'{{ vpnTunnel }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ vpcFlowLogsConfigId }}'
+'{{ vpc_flow_logs_config_id }}'
 RETURNING
 name,
 done,
@@ -561,17 +912,25 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: vpc_flow_logs_configs
   props:
+    - name: organizations_id
+      value: "{{ organizations_id }}"
+      description: Required parameter for the vpc_flow_logs_configs resource.
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the vpc_flow_logs_configs resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the vpc_flow_logs_configs resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the vpc_flow_logs_configs resource.
     - name: aggregationInterval
       value: "{{ aggregationInterval }}"
       description: |
         Optional. The aggregation interval for the logs. Default value is INTERVAL_5_SEC.
       valid_values: ['AGGREGATION_INTERVAL_UNSPECIFIED', 'INTERVAL_5_SEC', 'INTERVAL_30_SEC', 'INTERVAL_1_MIN', 'INTERVAL_5_MIN', 'INTERVAL_10_MIN', 'INTERVAL_15_MIN']
+    - name: connectionLogging
+      value: "{{ connectionLogging }}"
+      description: |
+        Optional. Configures whether connection logging is enabled for VPC Flow Logs.
+      valid_values: ['CONNECTION_LOGGING_UNSPECIFIED', 'CONNECTION_LOGGING_ENABLED', 'CONNECTION_LOGGING_DISABLED']
     - name: crossProjectMetadata
       value: "{{ crossProjectMetadata }}"
       description: |
@@ -606,7 +965,7 @@ response
       value:
         - "{{ metadataFields }}"
       description: |
-        Optional. Custom metadata fields to include in the reported VPC flow logs. Can only be specified if "metadata" was set to CUSTOM_METADATA.
+        Optional. Custom metadata fields to include in the reported VPC flow logs. Can only be specified if "metadata" was set to CUSTOM_METADATA. If empty when "metadata" is CUSTOM_METADATA, only base fields are exported (matching EXCLUDE_ALL_METADATA).
     - name: name
       value: "{{ name }}"
       description: |
@@ -628,8 +987,8 @@ response
       value: "{{ vpnTunnel }}"
       description: |
         Traffic will be logged from the VPN Tunnel. Format: projects/{project_id}/regions/{region}/vpnTunnels/{name}
-    - name: vpcFlowLogsConfigId
-      value: "{{ vpcFlowLogsConfigId }}"
+    - name: vpc_flow_logs_config_id
+      value: "{{ vpc_flow_logs_config_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -639,19 +998,21 @@ response
 ## `UPDATE` examples
 
 <Tabs
-    defaultValue="patch"
+    defaultValue="organizations_locations_vpc_flow_logs_configs_patch"
     values={[
+        { label: 'organizations_locations_vpc_flow_logs_configs_patch', value: 'organizations_locations_vpc_flow_logs_configs_patch' },
         { label: 'patch', value: 'patch' }
     ]}
 >
-<TabItem value="patch">
+<TabItem value="organizations_locations_vpc_flow_logs_configs_patch">
 
-Updates an existing `VpcFlowLogsConfig`. If a configuration with the exact same settings already exists (even if the ID is different), the creation fails. Notes: 1. Updating a configuration with `state=DISABLED` will fail. 2. The following fields are not considered as settings for the purpose of the check mentioned above, therefore - updating another configuration with the same fields but different values for the following fields will fail as well: * name * create_time * update_time * labels * description
+Updates an existing `VpcFlowLogsConfig`. If a configuration with the exact same settings already exists (even if the ID is different), the creation fails. Notes: 1. Updating a configuration with `state=DISABLED` will fail 2. The following fields are not considered as settings for the purpose of the check mentioned above, therefore - updating another configuration with the same fields but different values for the following fields will fail as well: * name * create_time * update_time * labels * description
 
 ```sql
 UPDATE google.networkmanagement.vpc_flow_logs_configs
 SET 
 data__aggregationInterval = '{{ aggregationInterval }}',
+data__connectionLogging = '{{ connectionLogging }}',
 data__crossProjectMetadata = '{{ crossProjectMetadata }}',
 data__description = '{{ description }}',
 data__filterExpr = '{{ filterExpr }}',
@@ -666,10 +1027,45 @@ data__state = '{{ state }}',
 data__subnet = '{{ subnet }}',
 data__vpnTunnel = '{{ vpnTunnel }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND vpcFlowLogsConfigsId = '{{ vpcFlowLogsConfigsId }}' --required
-AND updateMask = '{{ updateMask}}'
+organizations_id = '{{ organizations_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND vpc_flow_logs_configs_id = '{{ vpc_flow_logs_configs_id }}' --required
+AND update_mask = '{{ update_mask}}'
+RETURNING
+name,
+done,
+error,
+metadata,
+response;
+```
+</TabItem>
+<TabItem value="patch">
+
+Updates an existing `VpcFlowLogsConfig`. If a configuration with the exact same settings already exists (even if the ID is different), the creation fails. Notes: 1. Updating a configuration with `state=DISABLED` will fail. 2. The following fields are not considered as settings for the purpose of the check mentioned above, therefore - updating another configuration with the same fields but different values for the following fields will fail as well: * name * create_time * update_time * labels * description
+
+```sql
+UPDATE google.networkmanagement.vpc_flow_logs_configs
+SET 
+data__aggregationInterval = '{{ aggregationInterval }}',
+data__connectionLogging = '{{ connectionLogging }}',
+data__crossProjectMetadata = '{{ crossProjectMetadata }}',
+data__description = '{{ description }}',
+data__filterExpr = '{{ filterExpr }}',
+data__flowSampling = {{ flowSampling }},
+data__interconnectAttachment = '{{ interconnectAttachment }}',
+data__labels = '{{ labels }}',
+data__metadata = '{{ metadata }}',
+data__metadataFields = '{{ metadataFields }}',
+data__name = '{{ name }}',
+data__network = '{{ network }}',
+data__state = '{{ state }}',
+data__subnet = '{{ subnet }}',
+data__vpnTunnel = '{{ vpnTunnel }}'
+WHERE 
+locations_id = '{{ locations_id }}' --required
+AND vpc_flow_logs_configs_id = '{{ vpc_flow_logs_configs_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -684,20 +1080,33 @@ response;
 ## `DELETE` examples
 
 <Tabs
-    defaultValue="delete"
+    defaultValue="organizations_locations_vpc_flow_logs_configs_delete"
     values={[
+        { label: 'organizations_locations_vpc_flow_logs_configs_delete', value: 'organizations_locations_vpc_flow_logs_configs_delete' },
         { label: 'delete', value: 'delete' }
     ]}
 >
+<TabItem value="organizations_locations_vpc_flow_logs_configs_delete">
+
+Deletes a specific `VpcFlowLogsConfig`.
+
+```sql
+DELETE FROM google.networkmanagement.vpc_flow_logs_configs
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND vpc_flow_logs_configs_id = '{{ vpc_flow_logs_configs_id }}' --required
+;
+```
+</TabItem>
 <TabItem value="delete">
 
 Deletes a specific `VpcFlowLogsConfig`.
 
 ```sql
 DELETE FROM google.networkmanagement.vpc_flow_logs_configs
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND vpcFlowLogsConfigsId = '{{ vpcFlowLogsConfigsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND vpc_flow_logs_configs_id = '{{ vpc_flow_logs_configs_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -706,20 +1115,37 @@ AND vpcFlowLogsConfigsId = '{{ vpcFlowLogsConfigsId }}' --required
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
-    defaultValue="show_effective_flow_logs_configs"
+    defaultValue="query_org_vpc_flow_logs_configs"
     values={[
+        { label: 'query_org_vpc_flow_logs_configs', value: 'query_org_vpc_flow_logs_configs' },
         { label: 'show_effective_flow_logs_configs', value: 'show_effective_flow_logs_configs' }
     ]}
 >
+<TabItem value="query_org_vpc_flow_logs_configs">
+
+QueryOrgVpcFlowLogsConfigs returns a list of all organization-level VPC Flow Logs configurations applicable to the specified project.
+
+```sql
+EXEC google.networkmanagement.vpc_flow_logs_configs.query_org_vpc_flow_logs_configs 
+@locationsId='{{ locationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required, 
+@filter='{{ filter }}', 
+@pageSize='{{ pageSize }}', 
+@pageToken='{{ pageToken }}'
+;
+```
+</TabItem>
 <TabItem value="show_effective_flow_logs_configs">
 
 ShowEffectiveFlowLogsConfigs returns a list of all VPC Flow Logs configurations applicable to a specified resource.
 
 ```sql
 EXEC google.networkmanagement.vpc_flow_logs_configs.show_effective_flow_logs_configs 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required, 
 @filter='{{ filter }}', 
 @pageSize='{{ pageSize }}', 
 @pageToken='{{ pageToken }}', 

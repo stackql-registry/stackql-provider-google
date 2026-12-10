@@ -222,7 +222,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-machineImage"><code>machineImage</code></a></td>
+    <td><a href="#parameter-machine_image"><code>machine_image</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td></td>
     <td>Returns the specified machine image.</td>
 </tr>
@@ -230,27 +230,27 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-project"><code>project</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a></td>
     <td>Retrieves a list of machine images that are contained within<br />the specified project.</td>
 </tr>
 <tr>
     <td><a href="#insert"><CopyableCode code="insert" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-project"><code>project</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-sourceInstance"><code>sourceInstance</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-source_instance"><code>source_instance</code></a></td>
     <td>Creates a machine image in the specified project using the<br />data that is included in the request. If you are creating a new machine<br />image to update an existing instance, your new machine image should use the<br />same network or, if applicable, the same subnetwork as the original<br />instance.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-machineImage"><code>machineImage</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-machine_image"><code>machine_image</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes the specified machine image. Deleting a machine image is permanent<br />and cannot be undone.</td>
 </tr>
 <tr>
     <td><a href="#set_labels"><CopyableCode code="set_labels" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-resource"><code>resource</code></a></td>
+    <td><a href="#parameter-resource"><code>resource</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td></td>
     <td>Sets the labels on a machine image. To learn more about labels, read theLabeling<br />Resources documentation.</td>
 </tr>
@@ -270,15 +270,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-machineImage">
-    <td><CopyableCode code="machineImage" /></td>
+<tr id="parameter-machine_image">
+    <td><CopyableCode code="machine_image" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: machineImage)</td>
 </tr>
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-resource">
     <td><CopyableCode code="resource" /></td>
@@ -290,35 +290,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
     <td><code>integer (uint32)</code></td>
-    <td></td>
+    <td> (wire: maxResults)</td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-returnPartialSuccess">
-    <td><CopyableCode code="returnPartialSuccess" /></td>
+<tr id="parameter-return_partial_success">
+    <td><CopyableCode code="return_partial_success" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: returnPartialSuccess)</td>
 </tr>
-<tr id="parameter-sourceInstance">
-    <td><CopyableCode code="sourceInstance" /></td>
+<tr id="parameter-source_instance">
+    <td><CopyableCode code="source_instance" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: sourceInstance)</td>
 </tr>
 </tbody>
 </table>
@@ -360,8 +360,8 @@ status,
 storageLocations,
 totalStorageBytes
 FROM google.compute.machine_images
-WHERE project = '{{ project }}' -- required
-AND machineImage = '{{ machineImage }}' -- required
+WHERE machine_image = '{{ machine_image }}' -- required
+AND project = '{{ project }}' -- required
 ;
 ```
 </TabItem>
@@ -380,10 +380,10 @@ warning
 FROM google.compute.machine_images
 WHERE project = '{{ project }}' -- required
 AND filter = '{{ filter }}'
-AND maxResults = '{{ maxResults }}'
-AND orderBy = '{{ orderBy }}'
-AND pageToken = '{{ pageToken }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
+AND max_results = '{{ max_results }}'
+AND order_by = '{{ order_by }}'
+AND page_token = '{{ page_token }}'
+AND return_partial_success = '{{ return_partial_success }}'
 ;
 ```
 </TabItem>
@@ -417,8 +417,8 @@ data__sourceDiskEncryptionKeys,
 data__sourceInstance,
 data__storageLocations,
 project,
-requestId,
-sourceInstance
+request_id,
+source_instance
 )
 SELECT 
 '{{ description }}',
@@ -433,8 +433,8 @@ SELECT
 '{{ sourceInstance }}',
 '{{ storageLocations }}',
 '{{ project }}',
-'{{ requestId }}',
-'{{ sourceInstance }}'
+'{{ request_id }}',
+'{{ source_instance }}'
 RETURNING
 id,
 name,
@@ -443,6 +443,7 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -619,6 +620,7 @@ zone
         scheduling:
           automaticRestart: {{ automaticRestart }}
           availabilityDomain: {{ availabilityDomain }}
+          exposeHostTopology: {{ exposeHostTopology }}
           gracefulShutdown:
             enabled: {{ enabled }}
             maxDuration:
@@ -739,10 +741,10 @@ zone
       description: |
         The regional or multi-regional Cloud Storage bucket location where themachine image is
         stored.
-    - name: requestId
-      value: "{{ requestId }}"
-    - name: sourceInstance
-      value: "{{ sourceInstance }}"
+    - name: request_id
+      value: "{{ request_id }}"
+    - name: source_instance
+      value: "{{ source_instance }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -763,9 +765,9 @@ Deletes the specified machine image. Deleting a machine image is permanent<br />
 
 ```sql
 DELETE FROM google.compute.machine_images
-WHERE project = '{{ project }}' --required
-AND machineImage = '{{ machineImage }}' --required
-AND requestId = '{{ requestId }}'
+WHERE machine_image = '{{ machine_image }}' --required
+AND project = '{{ project }}' --required
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>
@@ -773,6 +775,8 @@ AND requestId = '{{ requestId }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="set_labels"
@@ -786,8 +790,8 @@ Sets the labels on a machine image. To learn more about labels, read theLabeling
 
 ```sql
 EXEC google.compute.machine_images.set_labels 
-@project='{{ project }}' --required, 
-@resource='{{ resource }}' --required 
+@resource='{{ resource }}' --required, 
+@project='{{ project }}' --required 
 @@json=
 '{
 "labelFingerprint": "{{ labelFingerprint }}", 

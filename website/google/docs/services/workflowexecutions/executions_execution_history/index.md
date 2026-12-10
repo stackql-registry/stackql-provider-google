@@ -53,7 +53,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#delete_execution_history"><CopyableCode code="delete_execution_history" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workflowsId"><code>workflowsId</code></a>, <a href="#parameter-executionsId"><code>executionsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workflows_id"><code>workflows_id</code></a>, <a href="#parameter-executions_id"><code>executions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes all step entries for an execution.</td>
 </tr>
@@ -73,25 +73,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-executionsId">
-    <td><CopyableCode code="executionsId" /></td>
+<tr id="parameter-executions_id">
+    <td><CopyableCode code="executions_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: executionsId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-workflowsId">
-    <td><CopyableCode code="workflowsId" /></td>
+<tr id="parameter-workflows_id">
+    <td><CopyableCode code="workflows_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: workflowsId)</td>
 </tr>
 </tbody>
 </table>
@@ -110,10 +110,10 @@ Deletes all step entries for an execution.
 
 ```sql
 DELETE FROM google.workflowexecutions.executions_execution_history
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND workflowsId = '{{ workflowsId }}' --required
-AND executionsId = '{{ executionsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND workflows_id = '{{ workflows_id }}' --required
+AND executions_id = '{{ executions_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

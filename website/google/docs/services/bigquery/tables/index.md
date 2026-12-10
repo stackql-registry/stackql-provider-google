@@ -236,6 +236,11 @@ The following fields are returned by `SELECT` queries:
     <td>Optional. The partition information for all table formats, including managed partitioned tables, hive partitioned tables, iceberg partitioned, and metastore partitioned tables. This field is only populated for metastore partitioned tables. For other table formats, this is an output only field. (id: PartitioningDefinition)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="policyMember" /></td>
+    <td><code>object</code></td>
+    <td>Output only. Contains the resource identity token of the view that users can use to include in their policy bindings for authorization. This should be set only for views. (id: ResourcePolicyMember)</td>
+</tr>
+<tr>
     <td><CopyableCode code="rangePartitioning" /></td>
     <td><code>object</code></td>
     <td>If specified, configures range partitioning for this table. (id: RangePartitioning)</td>
@@ -412,42 +417,42 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-datasetId"><code>datasetId</code></a>, <a href="#parameter-tableId"><code>tableId</code></a></td>
-    <td><a href="#parameter-selectedFields"><code>selectedFields</code></a>, <a href="#parameter-view"><code>view</code></a></td>
+    <td><a href="#parameter-dataset_id"><code>dataset_id</code></a>, <a href="#parameter-table_id"><code>table_id</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
+    <td><a href="#parameter-selected_fields"><code>selected_fields</code></a>, <a href="#parameter-view"><code>view</code></a></td>
     <td>Gets the specified table resource by table ID. This method does not return the data in the table, it only returns the table resource, which describes the structure of this table. # IAM Permissions Requires the `bigquery.tables.get` permission on the table.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-datasetId"><code>datasetId</code></a></td>
-    <td><a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-dataset_id"><code>dataset_id</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
+    <td><a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all tables in the specified dataset. Requires the READER dataset role. # IAM Permissions Requires the `bigquery.tables.list` permission on the dataset.</td>
 </tr>
 <tr>
     <td><a href="#insert"><CopyableCode code="insert" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-datasetId"><code>datasetId</code></a></td>
+    <td><a href="#parameter-dataset_id"><code>dataset_id</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
     <td></td>
     <td>Creates a new, empty table in the dataset. # IAM Permissions Requires the `bigquery.tables.create` permission on the dataset.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-datasetId"><code>datasetId</code></a>, <a href="#parameter-tableId"><code>tableId</code></a></td>
+    <td><a href="#parameter-dataset_id"><code>dataset_id</code></a>, <a href="#parameter-table_id"><code>table_id</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
     <td><a href="#parameter-autodetect_schema"><code>autodetect_schema</code></a></td>
     <td>Updates information in an existing table. The update method replaces the entire table resource, whereas the patch method only replaces fields that are provided in the submitted table resource. This method supports RFC5789 patch semantics. # IAM Permissions Requires the following IAM permission(s) on the table: - `bigquery.tables.update` - `bigquery.tables.get`</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-datasetId"><code>datasetId</code></a>, <a href="#parameter-tableId"><code>tableId</code></a></td>
+    <td><a href="#parameter-dataset_id"><code>dataset_id</code></a>, <a href="#parameter-table_id"><code>table_id</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
     <td><a href="#parameter-autodetect_schema"><code>autodetect_schema</code></a></td>
     <td>Updates information in an existing table. The update method replaces the entire Table resource, whereas the patch method only replaces fields that are provided in the submitted Table resource. # IAM Permissions Requires the `bigquery.tables.update` permission on the table.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-datasetId"><code>datasetId</code></a>, <a href="#parameter-tableId"><code>tableId</code></a></td>
+    <td><a href="#parameter-dataset_id"><code>dataset_id</code></a>, <a href="#parameter-table_id"><code>table_id</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
     <td></td>
     <td>Deletes the table specified by tableId from the dataset. If the table contains data, all the data will be deleted. # IAM Permissions Requires the `bigquery.tables.delete` permission on the table.</td>
 </tr>
@@ -467,40 +472,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-datasetId">
-    <td><CopyableCode code="datasetId" /></td>
+<tr id="parameter-dataset_id">
+    <td><CopyableCode code="dataset_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: datasetId)</td>
 </tr>
 <tr id="parameter-projectId">
     <td><CopyableCode code="projectId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-tableId">
-    <td><CopyableCode code="tableId" /></td>
+<tr id="parameter-table_id">
+    <td><CopyableCode code="table_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: tableId)</td>
 </tr>
 <tr id="parameter-autodetect_schema">
     <td><CopyableCode code="autodetect_schema" /></td>
     <td><code>boolean</code></td>
     <td></td>
 </tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
     <td><code>integer (uint32)</code></td>
-    <td></td>
+    <td> (wire: maxResults)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-selectedFields">
-    <td><CopyableCode code="selectedFields" /></td>
+<tr id="parameter-selected_fields">
+    <td><CopyableCode code="selected_fields" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: selectedFields)</td>
 </tr>
 <tr id="parameter-view">
     <td><CopyableCode code="view" /></td>
@@ -562,6 +567,7 @@ numTimeTravelPhysicalBytes,
 numTotalLogicalBytes,
 numTotalPhysicalBytes,
 partitionDefinition,
+policyMember,
 rangePartitioning,
 replicas,
 requirePartitionFilter,
@@ -578,10 +584,10 @@ timePartitioning,
 type,
 view
 FROM google.bigquery.tables
-WHERE projectId = '{{ projectId }}' -- required
-AND datasetId = '{{ datasetId }}' -- required
-AND tableId = '{{ tableId }}' -- required
-AND selectedFields = '{{ selectedFields }}'
+WHERE dataset_id = '{{ dataset_id }}' -- required
+AND table_id = '{{ table_id }}' -- required
+AND projectId = '{{ projectId }}' -- required
+AND selected_fields = '{{ selected_fields }}'
 AND view = '{{ view }}'
 ;
 ```
@@ -606,10 +612,10 @@ timePartitioning,
 type,
 view
 FROM google.bigquery.tables
-WHERE projectId = '{{ projectId }}' -- required
-AND datasetId = '{{ datasetId }}' -- required
-AND maxResults = '{{ maxResults }}'
-AND pageToken = '{{ pageToken }}'
+WHERE dataset_id = '{{ dataset_id }}' -- required
+AND projectId = '{{ projectId }}' -- required
+AND max_results = '{{ max_results }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -657,8 +663,8 @@ data__tableReference,
 data__tableReplicationInfo,
 data__timePartitioning,
 data__view,
-projectId,
-datasetId
+dataset_id,
+projectId
 )
 SELECT 
 '{{ biglakeConfiguration }}',
@@ -687,8 +693,8 @@ SELECT
 '{{ tableReplicationInfo }}',
 '{{ timePartitioning }}',
 '{{ view }}',
-'{{ projectId }}',
-'{{ datasetId }}'
+'{{ dataset_id }}',
+'{{ projectId }}'
 RETURNING
 id,
 biglakeConfiguration,
@@ -727,6 +733,7 @@ numTimeTravelPhysicalBytes,
 numTotalLogicalBytes,
 numTotalPhysicalBytes,
 partitionDefinition,
+policyMember,
 rangePartitioning,
 replicas,
 requirePartitionFilter,
@@ -750,11 +757,11 @@ view
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: tables
   props:
+    - name: dataset_id
+      value: "{{ dataset_id }}"
+      description: Required parameter for the tables resource.
     - name: projectId
       value: "{{ projectId }}"
-      description: Required parameter for the tables resource.
-    - name: datasetId
-      value: "{{ datasetId }}"
       description: Required parameter for the tables resource.
     - name: biglakeConfiguration
       description: |
@@ -762,6 +769,7 @@ view
       value:
         connectionId: "{{ connectionId }}"
         fileFormat: "{{ fileFormat }}"
+        metadataExportMode: "{{ metadataExportMode }}"
         storageUri: "{{ storageUri }}"
         tableFormat: "{{ tableFormat }}"
     - name: clustering
@@ -1154,9 +1162,9 @@ data__tableReplicationInfo = '{{ tableReplicationInfo }}',
 data__timePartitioning = '{{ timePartitioning }}',
 data__view = '{{ view }}'
 WHERE 
-projectId = '{{ projectId }}' --required
-AND datasetId = '{{ datasetId }}' --required
-AND tableId = '{{ tableId }}' --required
+dataset_id = '{{ dataset_id }}' --required
+AND table_id = '{{ table_id }}' --required
+AND projectId = '{{ projectId }}' --required
 AND autodetect_schema = {{ autodetect_schema}}
 RETURNING
 id,
@@ -1196,6 +1204,7 @@ numTimeTravelPhysicalBytes,
 numTotalLogicalBytes,
 numTotalPhysicalBytes,
 partitionDefinition,
+policyMember,
 rangePartitioning,
 replicas,
 requirePartitionFilter,
@@ -1258,9 +1267,9 @@ data__tableReplicationInfo = '{{ tableReplicationInfo }}',
 data__timePartitioning = '{{ timePartitioning }}',
 data__view = '{{ view }}'
 WHERE 
-projectId = '{{ projectId }}' --required
-AND datasetId = '{{ datasetId }}' --required
-AND tableId = '{{ tableId }}' --required
+dataset_id = '{{ dataset_id }}' --required
+AND table_id = '{{ table_id }}' --required
+AND projectId = '{{ projectId }}' --required
 AND autodetect_schema = {{ autodetect_schema}}
 RETURNING
 id,
@@ -1300,6 +1309,7 @@ numTimeTravelPhysicalBytes,
 numTotalLogicalBytes,
 numTotalPhysicalBytes,
 partitionDefinition,
+policyMember,
 rangePartitioning,
 replicas,
 requirePartitionFilter,
@@ -1334,9 +1344,9 @@ Deletes the table specified by tableId from the dataset. If the table contains d
 
 ```sql
 DELETE FROM google.bigquery.tables
-WHERE projectId = '{{ projectId }}' --required
-AND datasetId = '{{ datasetId }}' --required
-AND tableId = '{{ tableId }}' --required
+WHERE dataset_id = '{{ dataset_id }}' --required
+AND table_id = '{{ table_id }}' --required
+AND projectId = '{{ projectId }}' --required
 ;
 ```
 </TabItem>

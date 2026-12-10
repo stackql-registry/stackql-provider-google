@@ -597,168 +597,168 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#folders_locations_mute_configs_get"><CopyableCode code="folders_locations_mute_configs_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-muteConfigsId"><code>muteConfigsId</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-mute_configs_id"><code>mute_configs_id</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_mute_configs_get"><CopyableCode code="organizations_locations_mute_configs_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-muteConfigsId"><code>muteConfigsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-mute_configs_id"><code>mute_configs_id</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_locations_mute_configs_get"><CopyableCode code="projects_locations_mute_configs_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-muteConfigsId"><code>muteConfigsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-mute_configs_id"><code>mute_configs_id</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#folders_mute_configs_get"><CopyableCode code="folders_mute_configs_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-muteConfigsId"><code>muteConfigsId</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-mute_configs_id"><code>mute_configs_id</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#organizations_mute_configs_get"><CopyableCode code="organizations_mute_configs_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-muteConfigsId"><code>muteConfigsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-mute_configs_id"><code>mute_configs_id</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_mute_configs_get"><CopyableCode code="projects_mute_configs_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-muteConfigsId"><code>muteConfigsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-mute_configs_id"><code>mute_configs_id</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#folders_mute_configs_list"><CopyableCode code="folders_mute_configs_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#organizations_mute_configs_list"><CopyableCode code="organizations_mute_configs_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_mute_configs_list"><CopyableCode code="projects_mute_configs_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#folders_mute_configs_create"><CopyableCode code="folders_mute_configs_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a></td>
-    <td><a href="#parameter-muteConfigId"><code>muteConfigId</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a></td>
+    <td><a href="#parameter-mute_config_id"><code>mute_config_id</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#organizations_mute_configs_create"><CopyableCode code="organizations_mute_configs_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
-    <td><a href="#parameter-muteConfigId"><code>muteConfigId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
+    <td><a href="#parameter-mute_config_id"><code>mute_config_id</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_mute_configs_create"><CopyableCode code="projects_mute_configs_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td><a href="#parameter-muteConfigId"><code>muteConfigId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a></td>
+    <td><a href="#parameter-mute_config_id"><code>mute_config_id</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#folders_locations_mute_configs_patch"><CopyableCode code="folders_locations_mute_configs_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-muteConfigsId"><code>muteConfigsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-mute_configs_id"><code>mute_configs_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_mute_configs_patch"><CopyableCode code="organizations_locations_mute_configs_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-muteConfigsId"><code>muteConfigsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-mute_configs_id"><code>mute_configs_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_locations_mute_configs_patch"><CopyableCode code="projects_locations_mute_configs_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-muteConfigsId"><code>muteConfigsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-mute_configs_id"><code>mute_configs_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#folders_mute_configs_patch"><CopyableCode code="folders_mute_configs_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-muteConfigsId"><code>muteConfigsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-mute_configs_id"><code>mute_configs_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#organizations_mute_configs_patch"><CopyableCode code="organizations_mute_configs_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-muteConfigsId"><code>muteConfigsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-mute_configs_id"><code>mute_configs_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_mute_configs_patch"><CopyableCode code="projects_mute_configs_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-muteConfigsId"><code>muteConfigsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-mute_configs_id"><code>mute_configs_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#folders_locations_mute_configs_delete"><CopyableCode code="folders_locations_mute_configs_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-muteConfigsId"><code>muteConfigsId</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-mute_configs_id"><code>mute_configs_id</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_mute_configs_delete"><CopyableCode code="organizations_locations_mute_configs_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-muteConfigsId"><code>muteConfigsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-mute_configs_id"><code>mute_configs_id</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_locations_mute_configs_delete"><CopyableCode code="projects_locations_mute_configs_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-muteConfigsId"><code>muteConfigsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-mute_configs_id"><code>mute_configs_id</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#folders_mute_configs_delete"><CopyableCode code="folders_mute_configs_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-muteConfigsId"><code>muteConfigsId</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-mute_configs_id"><code>mute_configs_id</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#organizations_mute_configs_delete"><CopyableCode code="organizations_mute_configs_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-muteConfigsId"><code>muteConfigsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-mute_configs_id"><code>mute_configs_id</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_mute_configs_delete"><CopyableCode code="projects_mute_configs_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-muteConfigsId"><code>muteConfigsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-mute_configs_id"><code>mute_configs_id</code></a></td>
     <td></td>
     <td></td>
 </tr>
@@ -778,50 +778,50 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-foldersId">
-    <td><CopyableCode code="foldersId" /></td>
+<tr id="parameter-folders_id">
+    <td><CopyableCode code="folders_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: foldersId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
-<tr id="parameter-muteConfigsId">
-    <td><CopyableCode code="muteConfigsId" /></td>
+<tr id="parameter-mute_configs_id">
+    <td><CopyableCode code="mute_configs_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: muteConfigsId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
 </tr>
-<tr id="parameter-muteConfigId">
-    <td><CopyableCode code="muteConfigId" /></td>
+<tr id="parameter-mute_config_id">
+    <td><CopyableCode code="mute_config_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: muteConfigId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -858,9 +858,9 @@ mostRecentEditor,
 type,
 updateTime
 FROM google.securitycenter.mute_configs
-WHERE foldersId = '{{ foldersId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND muteConfigsId = '{{ muteConfigsId }}' -- required
+WHERE folders_id = '{{ folders_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND mute_configs_id = '{{ mute_configs_id }}' -- required
 ;
 ```
 </TabItem>
@@ -880,9 +880,9 @@ mostRecentEditor,
 type,
 updateTime
 FROM google.securitycenter.mute_configs
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND muteConfigsId = '{{ muteConfigsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND mute_configs_id = '{{ mute_configs_id }}' -- required
 ;
 ```
 </TabItem>
@@ -902,9 +902,9 @@ mostRecentEditor,
 type,
 updateTime
 FROM google.securitycenter.mute_configs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND muteConfigsId = '{{ muteConfigsId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND mute_configs_id = '{{ mute_configs_id }}' -- required
 ;
 ```
 </TabItem>
@@ -924,8 +924,8 @@ mostRecentEditor,
 type,
 updateTime
 FROM google.securitycenter.mute_configs
-WHERE foldersId = '{{ foldersId }}' -- required
-AND muteConfigsId = '{{ muteConfigsId }}' -- required
+WHERE folders_id = '{{ folders_id }}' -- required
+AND mute_configs_id = '{{ mute_configs_id }}' -- required
 ;
 ```
 </TabItem>
@@ -945,8 +945,8 @@ mostRecentEditor,
 type,
 updateTime
 FROM google.securitycenter.mute_configs
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND muteConfigsId = '{{ muteConfigsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND mute_configs_id = '{{ mute_configs_id }}' -- required
 ;
 ```
 </TabItem>
@@ -966,8 +966,8 @@ mostRecentEditor,
 type,
 updateTime
 FROM google.securitycenter.mute_configs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND muteConfigsId = '{{ muteConfigsId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND mute_configs_id = '{{ mute_configs_id }}' -- required
 ;
 ```
 </TabItem>
@@ -987,9 +987,9 @@ mostRecentEditor,
 type,
 updateTime
 FROM google.securitycenter.mute_configs
-WHERE foldersId = '{{ foldersId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE folders_id = '{{ folders_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -1009,9 +1009,9 @@ mostRecentEditor,
 type,
 updateTime
 FROM google.securitycenter.mute_configs
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -1031,9 +1031,9 @@ mostRecentEditor,
 type,
 updateTime
 FROM google.securitycenter.mute_configs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE projects_id = '{{ projects_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -1063,8 +1063,8 @@ data__expiryTime,
 data__filter,
 data__name,
 data__type,
-foldersId,
-muteConfigId
+folders_id,
+mute_config_id
 )
 SELECT 
 '{{ description }}',
@@ -1073,8 +1073,8 @@ SELECT
 '{{ filter }}',
 '{{ name }}',
 '{{ type }}',
-'{{ foldersId }}',
-'{{ muteConfigId }}'
+'{{ folders_id }}',
+'{{ mute_config_id }}'
 RETURNING
 name,
 createTime,
@@ -1100,8 +1100,8 @@ data__expiryTime,
 data__filter,
 data__name,
 data__type,
-organizationsId,
-muteConfigId
+organizations_id,
+mute_config_id
 )
 SELECT 
 '{{ description }}',
@@ -1110,8 +1110,8 @@ SELECT
 '{{ filter }}',
 '{{ name }}',
 '{{ type }}',
-'{{ organizationsId }}',
-'{{ muteConfigId }}'
+'{{ organizations_id }}',
+'{{ mute_config_id }}'
 RETURNING
 name,
 createTime,
@@ -1137,8 +1137,8 @@ data__expiryTime,
 data__filter,
 data__name,
 data__type,
-projectsId,
-muteConfigId
+projects_id,
+mute_config_id
 )
 SELECT 
 '{{ description }}',
@@ -1147,8 +1147,8 @@ SELECT
 '{{ filter }}',
 '{{ name }}',
 '{{ type }}',
-'{{ projectsId }}',
-'{{ muteConfigId }}'
+'{{ projects_id }}',
+'{{ mute_config_id }}'
 RETURNING
 name,
 createTime,
@@ -1167,14 +1167,14 @@ updateTime
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: mute_configs
   props:
-    - name: foldersId
-      value: "{{ foldersId }}"
+    - name: folders_id
+      value: "{{ folders_id }}"
       description: Required parameter for the mute_configs resource.
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the mute_configs resource.
-    - name: projectsId
-      value: "{{ projectsId }}"
+    - name: projects_id
+      value: "{{ projects_id }}"
       description: Required parameter for the mute_configs resource.
     - name: description
       value: "{{ description }}"
@@ -1189,8 +1189,8 @@ updateTime
     - name: type
       value: "{{ type }}"
       valid_values: ['MUTE_CONFIG_TYPE_UNSPECIFIED', 'STATIC', 'DYNAMIC']
-    - name: muteConfigId
-      value: "{{ muteConfigId }}"
+    - name: mute_config_id
+      value: "{{ mute_config_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -1224,10 +1224,10 @@ data__filter = '{{ filter }}',
 data__name = '{{ name }}',
 data__type = '{{ type }}'
 WHERE 
-foldersId = '{{ foldersId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND muteConfigsId = '{{ muteConfigsId }}' --required
-AND updateMask = '{{ updateMask}}'
+folders_id = '{{ folders_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND mute_configs_id = '{{ mute_configs_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 createTime,
@@ -1254,10 +1254,10 @@ data__filter = '{{ filter }}',
 data__name = '{{ name }}',
 data__type = '{{ type }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND muteConfigsId = '{{ muteConfigsId }}' --required
-AND updateMask = '{{ updateMask}}'
+organizations_id = '{{ organizations_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND mute_configs_id = '{{ mute_configs_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 createTime,
@@ -1284,10 +1284,10 @@ data__filter = '{{ filter }}',
 data__name = '{{ name }}',
 data__type = '{{ type }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND muteConfigsId = '{{ muteConfigsId }}' --required
-AND updateMask = '{{ updateMask}}'
+projects_id = '{{ projects_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND mute_configs_id = '{{ mute_configs_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 createTime,
@@ -1314,9 +1314,9 @@ data__filter = '{{ filter }}',
 data__name = '{{ name }}',
 data__type = '{{ type }}'
 WHERE 
-foldersId = '{{ foldersId }}' --required
-AND muteConfigsId = '{{ muteConfigsId }}' --required
-AND updateMask = '{{ updateMask}}'
+folders_id = '{{ folders_id }}' --required
+AND mute_configs_id = '{{ mute_configs_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 createTime,
@@ -1343,9 +1343,9 @@ data__filter = '{{ filter }}',
 data__name = '{{ name }}',
 data__type = '{{ type }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND muteConfigsId = '{{ muteConfigsId }}' --required
-AND updateMask = '{{ updateMask}}'
+organizations_id = '{{ organizations_id }}' --required
+AND mute_configs_id = '{{ mute_configs_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 createTime,
@@ -1372,9 +1372,9 @@ data__filter = '{{ filter }}',
 data__name = '{{ name }}',
 data__type = '{{ type }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND muteConfigsId = '{{ muteConfigsId }}' --required
-AND updateMask = '{{ updateMask}}'
+projects_id = '{{ projects_id }}' --required
+AND mute_configs_id = '{{ mute_configs_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 createTime,
@@ -1409,9 +1409,9 @@ No description available.
 
 ```sql
 DELETE FROM google.securitycenter.mute_configs
-WHERE foldersId = '{{ foldersId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND muteConfigsId = '{{ muteConfigsId }}' --required
+WHERE folders_id = '{{ folders_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND mute_configs_id = '{{ mute_configs_id }}' --required
 ;
 ```
 </TabItem>
@@ -1421,9 +1421,9 @@ No description available.
 
 ```sql
 DELETE FROM google.securitycenter.mute_configs
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND muteConfigsId = '{{ muteConfigsId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND mute_configs_id = '{{ mute_configs_id }}' --required
 ;
 ```
 </TabItem>
@@ -1433,9 +1433,9 @@ No description available.
 
 ```sql
 DELETE FROM google.securitycenter.mute_configs
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND muteConfigsId = '{{ muteConfigsId }}' --required
+WHERE projects_id = '{{ projects_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND mute_configs_id = '{{ mute_configs_id }}' --required
 ;
 ```
 </TabItem>
@@ -1445,8 +1445,8 @@ No description available.
 
 ```sql
 DELETE FROM google.securitycenter.mute_configs
-WHERE foldersId = '{{ foldersId }}' --required
-AND muteConfigsId = '{{ muteConfigsId }}' --required
+WHERE folders_id = '{{ folders_id }}' --required
+AND mute_configs_id = '{{ mute_configs_id }}' --required
 ;
 ```
 </TabItem>
@@ -1456,8 +1456,8 @@ No description available.
 
 ```sql
 DELETE FROM google.securitycenter.mute_configs
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND muteConfigsId = '{{ muteConfigsId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND mute_configs_id = '{{ mute_configs_id }}' --required
 ;
 ```
 </TabItem>
@@ -1467,8 +1467,8 @@ No description available.
 
 ```sql
 DELETE FROM google.securitycenter.mute_configs
-WHERE projectsId = '{{ projectsId }}' --required
-AND muteConfigsId = '{{ muteConfigsId }}' --required
+WHERE projects_id = '{{ projects_id }}' --required
+AND mute_configs_id = '{{ mute_configs_id }}' --required
 ;
 ```
 </TabItem>

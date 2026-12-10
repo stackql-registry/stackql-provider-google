@@ -52,7 +52,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="name" /></td>
     <td><code>string</code></td>
-    <td>Identifier. The resource name of this Profile resource. Format: `users/&#123;user&#125;/profile` Example: `users/1234567890/profile` or `users/me/profile` The &#123;user&#125; ID is a system-generated Google Health API user ID, a string of 1-63 characters consisting of lowercase and uppercase letters, numbers, and hyphens. The literal `me` can also be used to refer to the authenticated user.</td>
+    <td>Identifier. The resource name of this Profile resource. Format: `users/&#123;user&#125;/profile` Example: `users/1234567890/profile` or `users/me/profile` The &#123;user&#125; ID is a system-generated Google Health API user ID, a string of 1-63 characters consisting of lowercase and uppercase letters, numbers, and hyphens. The literal `me` can also be used to refer to the authenticated user. This field is read-only.</td>
 </tr>
 <tr>
     <td><CopyableCode code="age" /></td>
@@ -62,12 +62,12 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="autoRunningStrideLengthMm" /></td>
     <td><code>integer (int32)</code></td>
-    <td>Output only. The automatically calculated running stride length, in millimeters. The user must consent to one of the following access scopes to access this field: - `https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly` - `https://www.googleapis.com/auth/googlehealth.activity_and_fitness`</td>
+    <td>Output only. The automatically calculated running stride length, in millimeters. The user must consent to the following access scope to access this field: - `https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly`</td>
 </tr>
 <tr>
     <td><CopyableCode code="autoWalkingStrideLengthMm" /></td>
     <td><code>integer (int32)</code></td>
-    <td>Output only. The automatically calculated walking stride length, in millimeters. The user must consent to one of the following access scopes to access this field: - `https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly` - `https://www.googleapis.com/auth/googlehealth.activity_and_fitness`</td>
+    <td>Output only. The automatically calculated walking stride length, in millimeters. The user must consent to the following access scope to access this field: - `https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly`</td>
 </tr>
 <tr>
     <td><CopyableCode code="membershipStartDate" /></td>
@@ -77,12 +77,12 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="userConfiguredRunningStrideLengthMm" /></td>
     <td><code>integer (int32)</code></td>
-    <td>Optional. The user's user configured running stride length, in millimeters. The user must consent to one of the following access scopes to access this field: - `https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly` - `https://www.googleapis.com/auth/googlehealth.activity_and_fitness`</td>
+    <td>Optional. The user's user configured running stride length, in millimeters. The user must consent to the following access scope to access this field: - `https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly`</td>
 </tr>
 <tr>
     <td><CopyableCode code="userConfiguredWalkingStrideLengthMm" /></td>
     <td><code>integer (int32)</code></td>
-    <td>Optional. The user's user configured walking stride length, in millimeters. The user must consent to one of the following access scopes to access this field: - `https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly` - `https://www.googleapis.com/auth/googlehealth.activity_and_fitness`</td>
+    <td>Optional. The user's user configured walking stride length, in millimeters. The user must consent to the following access scope to access this field: - `https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly`</td>
 </tr>
 </tbody>
 </table>
@@ -107,15 +107,15 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_profile"><CopyableCode code="get_profile" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-usersId"><code>usersId</code></a></td>
+    <td><a href="#parameter-users_id"><code>users_id</code></a></td>
     <td></td>
     <td>Returns user Profile details.</td>
 </tr>
 <tr>
     <td><a href="#update_profile"><CopyableCode code="update_profile" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-usersId"><code>usersId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-users_id"><code>users_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the user's profile details.</td>
 </tr>
 </tbody>
@@ -134,15 +134,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-usersId">
-    <td><CopyableCode code="usersId" /></td>
+<tr id="parameter-users_id">
+    <td><CopyableCode code="users_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: usersId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -169,7 +169,7 @@ membershipStartDate,
 userConfiguredRunningStrideLengthMm,
 userConfiguredWalkingStrideLengthMm
 FROM google.health.users_profile
-WHERE usersId = '{{ usersId }}' -- required
+WHERE users_id = '{{ users_id }}' -- required
 ;
 ```
 </TabItem>
@@ -196,8 +196,8 @@ data__name = '{{ name }}',
 data__userConfiguredRunningStrideLengthMm = {{ userConfiguredRunningStrideLengthMm }},
 data__userConfiguredWalkingStrideLengthMm = {{ userConfiguredWalkingStrideLengthMm }}
 WHERE 
-usersId = '{{ usersId }}' --required
-AND updateMask = '{{ updateMask}}'
+users_id = '{{ users_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 age,

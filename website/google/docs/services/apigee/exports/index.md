@@ -137,21 +137,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_environments_analytics_exports_get"><CopyableCode code="organizations_environments_analytics_exports_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-exportsId"><code>exportsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-exports_id"><code>exports_id</code></a></td>
     <td></td>
     <td>Gets the details and status of an analytics export job. If the export job is still in progress, its `state` is set to "running". After the export job has completed successfully, its `state` is set to "completed". If the export job fails, its `state` is set to `failed`.</td>
 </tr>
 <tr>
     <td><a href="#organizations_environments_analytics_exports_list"><CopyableCode code="organizations_environments_analytics_exports_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a></td>
     <td></td>
     <td>Lists the details and status of all analytics export jobs belonging to the parent organization and environment.</td>
 </tr>
 <tr>
     <td><a href="#organizations_environments_analytics_exports_create"><CopyableCode code="organizations_environments_analytics_exports_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a></td>
     <td></td>
     <td>Submit a data export job to be processed in the background. If the request is successful, the API returns a 201 status, a URI that can be used to retrieve the status of the export job, and the `state` value of "enqueued".</td>
 </tr>
@@ -171,20 +171,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-environmentsId">
-    <td><CopyableCode code="environmentsId" /></td>
+<tr id="parameter-environments_id">
+    <td><CopyableCode code="environments_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: environmentsId)</td>
 </tr>
-<tr id="parameter-exportsId">
-    <td><CopyableCode code="exportsId" /></td>
+<tr id="parameter-exports_id">
+    <td><CopyableCode code="exports_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: exportsId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
 </tbody>
 </table>
@@ -214,9 +214,9 @@ self,
 state,
 updated
 FROM google.apigee.exports
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND environmentsId = '{{ environmentsId }}' -- required
-AND exportsId = '{{ exportsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND environments_id = '{{ environments_id }}' -- required
+AND exports_id = '{{ exports_id }}' -- required
 ;
 ```
 </TabItem>
@@ -228,8 +228,8 @@ Lists the details and status of all analytics export jobs belonging to the paren
 SELECT
 exports
 FROM google.apigee.exports
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND environmentsId = '{{ environmentsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND environments_id = '{{ environments_id }}' -- required
 ;
 ```
 </TabItem>
@@ -257,8 +257,8 @@ data__dateRange,
 data__description,
 data__name,
 data__outputFormat,
-organizationsId,
-environmentsId
+organizations_id,
+environments_id
 )
 SELECT 
 '{{ csvDelimiter }}',
@@ -267,8 +267,8 @@ SELECT
 '{{ description }}',
 '{{ name }}',
 '{{ outputFormat }}',
-'{{ organizationsId }}',
-'{{ environmentsId }}'
+'{{ organizations_id }}',
+'{{ environments_id }}'
 RETURNING
 name,
 created,
@@ -287,11 +287,11 @@ updated
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: exports
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the exports resource.
-    - name: environmentsId
-      value: "{{ environmentsId }}"
+    - name: environments_id
+      value: "{{ environments_id }}"
       description: Required parameter for the exports resource.
     - name: csvDelimiter
       value: "{{ csvDelimiter }}"

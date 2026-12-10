@@ -177,36 +177,36 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_regions_clusters_get"><CopyableCode code="projects_regions_clusters_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-clusterName"><code>clusterName</code></a></td>
+    <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-cluster_name"><code>cluster_name</code></a></td>
     <td></td>
     <td>Gets the resource representation for a cluster in a project.</td>
 </tr>
 <tr>
     <td><a href="#projects_regions_clusters_list"><CopyableCode code="projects_regions_clusters_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-region"><code>region</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all regions/&#123;region&#125;/clusters in a project alphabetically.</td>
 </tr>
 <tr>
     <td><a href="#projects_regions_clusters_create"><CopyableCode code="projects_regions_clusters_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-region"><code>region</code></a></td>
-    <td><a href="#parameter-actionOnFailedPrimaryWorkers"><code>actionOnFailedPrimaryWorkers</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
+    <td><a href="#parameter-action_on_failed_primary_workers"><code>action_on_failed_primary_workers</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Creates a cluster in a project. The returned Operation.metadata will be ClusterOperationMetadata (https://cloud.google.com/dataproc/docs/reference/rpc/google.cloud.dataproc.v1#clusteroperationmetadata).</td>
 </tr>
 <tr>
     <td><a href="#projects_regions_clusters_patch"><CopyableCode code="projects_regions_clusters_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-clusterName"><code>clusterName</code></a></td>
-    <td><a href="#parameter-gracefulDecommissionTimeout"><code>gracefulDecommissionTimeout</code></a>, <a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-cluster_name"><code>cluster_name</code></a></td>
+    <td><a href="#parameter-graceful_decommission_timeout"><code>graceful_decommission_timeout</code></a>, <a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a cluster in a project. The returned Operation.metadata will be ClusterOperationMetadata (https://cloud.google.com/dataproc/docs/reference/rpc/google.cloud.dataproc.v1#clusteroperationmetadata). The cluster must be in a RUNNING state or an error is returned.</td>
 </tr>
 <tr>
     <td><a href="#projects_regions_clusters_delete"><CopyableCode code="projects_regions_clusters_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-clusterName"><code>clusterName</code></a></td>
-    <td><a href="#parameter-clusterUuid"><code>clusterUuid</code></a>, <a href="#parameter-gracefulTerminationTimeout"><code>gracefulTerminationTimeout</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-cluster_name"><code>cluster_name</code></a></td>
+    <td><a href="#parameter-cluster_uuid"><code>cluster_uuid</code></a>, <a href="#parameter-graceful_termination_timeout"><code>graceful_termination_timeout</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes a cluster in a project. The returned Operation.metadata will be ClusterOperationMetadata (https://cloud.google.com/dataproc/docs/reference/rpc/google.cloud.dataproc.v1#clusteroperationmetadata).</td>
 </tr>
 <tr>
@@ -219,7 +219,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_regions_clusters_inject_credentials"><CopyableCode code="projects_regions_clusters_inject_credentials" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-regionsId"><code>regionsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a></td>
+    <td><a href="#parameter-regionsId"><code>regionsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Inject encrypted credentials into all of the VMs in a cluster.The target cluster must be a personal auth cluster assigned to the user who is issuing the RPC.</td>
 </tr>
@@ -265,6 +265,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-cluster_name">
+    <td><CopyableCode code="cluster_name" /></td>
+    <td><code>string</code></td>
+    <td> (wire: clusterName)</td>
+</tr>
 <tr id="parameter-clustersId">
     <td><CopyableCode code="clustersId" /></td>
     <td><code>string</code></td>
@@ -275,10 +280,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-project_id">
+    <td><CopyableCode code="project_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: projectId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-region">
     <td><CopyableCode code="region" /></td>
@@ -290,50 +300,50 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-actionOnFailedPrimaryWorkers">
-    <td><CopyableCode code="actionOnFailedPrimaryWorkers" /></td>
+<tr id="parameter-action_on_failed_primary_workers">
+    <td><CopyableCode code="action_on_failed_primary_workers" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: actionOnFailedPrimaryWorkers)</td>
 </tr>
-<tr id="parameter-clusterUuid">
-    <td><CopyableCode code="clusterUuid" /></td>
+<tr id="parameter-cluster_uuid">
+    <td><CopyableCode code="cluster_uuid" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: clusterUuid)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-gracefulDecommissionTimeout">
-    <td><CopyableCode code="gracefulDecommissionTimeout" /></td>
+<tr id="parameter-graceful_decommission_timeout">
+    <td><CopyableCode code="graceful_decommission_timeout" /></td>
     <td><code>string (google-duration)</code></td>
-    <td></td>
+    <td> (wire: gracefulDecommissionTimeout)</td>
 </tr>
-<tr id="parameter-gracefulTerminationTimeout">
-    <td><CopyableCode code="gracefulTerminationTimeout" /></td>
+<tr id="parameter-graceful_termination_timeout">
+    <td><CopyableCode code="graceful_termination_timeout" /></td>
     <td><code>string (google-duration)</code></td>
-    <td></td>
+    <td> (wire: gracefulTerminationTimeout)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -363,9 +373,9 @@ status,
 statusHistory,
 virtualClusterConfig
 FROM google.dataproc.clusters
-WHERE projectId = '{{ projectId }}' -- required
+WHERE project_id = '{{ project_id }}' -- required
 AND region = '{{ region }}' -- required
-AND clusterName = '{{ clusterName }}' -- required
+AND cluster_name = '{{ cluster_name }}' -- required
 ;
 ```
 </TabItem>
@@ -385,11 +395,11 @@ status,
 statusHistory,
 virtualClusterConfig
 FROM google.dataproc.clusters
-WHERE projectId = '{{ projectId }}' -- required
+WHERE project_id = '{{ project_id }}' -- required
 AND region = '{{ region }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -416,10 +426,10 @@ data__config,
 data__labels,
 data__projectId,
 data__virtualClusterConfig,
-projectId,
+project_id,
 region,
-actionOnFailedPrimaryWorkers,
-requestId
+action_on_failed_primary_workers,
+request_id
 )
 SELECT 
 '{{ clusterName }}',
@@ -427,10 +437,10 @@ SELECT
 '{{ labels }}',
 '{{ projectId }}',
 '{{ virtualClusterConfig }}',
-'{{ projectId }}',
+'{{ project_id }}',
 '{{ region }}',
-'{{ actionOnFailedPrimaryWorkers }}',
-'{{ requestId }}'
+'{{ action_on_failed_primary_workers }}',
+'{{ request_id }}'
 RETURNING
 name,
 done,
@@ -445,11 +455,14 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: clusters
   props:
-    - name: projectId
-      value: "{{ projectId }}"
+    - name: project_id
+      value: "{{ project_id }}"
       description: Required parameter for the clusters resource.
     - name: region
       value: "{{ region }}"
+      description: Required parameter for the clusters resource.
+    - name: projectsId
+      value: "{{ projectsId }}"
       description: Required parameter for the clusters resource.
     - name: clusterName
       value: "{{ clusterName }}"
@@ -528,6 +541,8 @@ response
             enableConfidentialCompute: {{ enableConfidentialCompute }}
           internalIpOnly: {{ internalIpOnly }}
           metadata: "{{ metadata }}"
+          multiZoneConfig:
+            targetShape: "{{ targetShape }}"
           networkUri: "{{ networkUri }}"
           nodeGroupAffinity:
             nodeGroupUri: "{{ nodeGroupUri }}"
@@ -593,6 +608,7 @@ response
                 diskType: "{{ diskType }}"
                 provisionedIops: "{{ provisionedIops }}"
                 provisionedThroughput: "{{ provisionedThroughput }}"
+                type: "{{ type }}"
             bootDiskProvisionedIops: "{{ bootDiskProvisionedIops }}"
             bootDiskProvisionedThroughput: "{{ bootDiskProvisionedThroughput }}"
             bootDiskSizeGb: {{ bootDiskSizeGb }}
@@ -638,8 +654,16 @@ response
           preemptibility: "{{ preemptibility }}"
           startupConfig:
             requiredRegistrationFraction: {{ requiredRegistrationFraction }}
+        masterFlexibleConfig:
+          bootDiskSizeGb: {{ bootDiskSizeGb }}
+          coreCount: {{ coreCount }}
+          hardwareClass: "{{ hardwareClass }}"
+          numInstances: {{ numInstances }}
         metastoreConfig:
           dataprocMetastoreService: "{{ dataprocMetastoreService }}"
+        schedulingConfig:
+          requestedRunDuration: "{{ requestedRunDuration }}"
+          schedulingTimeout: "{{ schedulingTimeout }}"
         secondaryWorkerConfig:
           accelerators:
             - acceleratorCount: {{ acceleratorCount }}
@@ -650,6 +674,7 @@ response
                 diskType: "{{ diskType }}"
                 provisionedIops: "{{ provisionedIops }}"
                 provisionedThroughput: "{{ provisionedThroughput }}"
+                type: "{{ type }}"
             bootDiskProvisionedIops: "{{ bootDiskProvisionedIops }}"
             bootDiskProvisionedThroughput: "{{ bootDiskProvisionedThroughput }}"
             bootDiskSizeGb: {{ bootDiskSizeGb }}
@@ -695,6 +720,11 @@ response
           preemptibility: "{{ preemptibility }}"
           startupConfig:
             requiredRegistrationFraction: {{ requiredRegistrationFraction }}
+        secondaryWorkerFlexibleConfig:
+          bootDiskSizeGb: {{ bootDiskSizeGb }}
+          coreCount: {{ coreCount }}
+          hardwareClass: "{{ hardwareClass }}"
+          numInstances: {{ numInstances }}
         securityConfig:
           identityConfig:
             enableSsh: {{ enableSsh }}
@@ -731,6 +761,7 @@ response
                 diskType: "{{ diskType }}"
                 provisionedIops: "{{ provisionedIops }}"
                 provisionedThroughput: "{{ provisionedThroughput }}"
+                type: "{{ type }}"
             bootDiskProvisionedIops: "{{ bootDiskProvisionedIops }}"
             bootDiskProvisionedThroughput: "{{ bootDiskProvisionedThroughput }}"
             bootDiskSizeGb: {{ bootDiskSizeGb }}
@@ -776,6 +807,11 @@ response
           preemptibility: "{{ preemptibility }}"
           startupConfig:
             requiredRegistrationFraction: {{ requiredRegistrationFraction }}
+        workerFlexibleConfig:
+          bootDiskSizeGb: {{ bootDiskSizeGb }}
+          coreCount: {{ coreCount }}
+          hardwareClass: "{{ hardwareClass }}"
+          numInstances: {{ numInstances }}
     - name: labels
       value: "{{ labels }}"
       description: |
@@ -811,10 +847,10 @@ response
             componentVersion: "{{ componentVersion }}"
             properties: "{{ properties }}"
         stagingBucket: "{{ stagingBucket }}"
-    - name: actionOnFailedPrimaryWorkers
-      value: "{{ actionOnFailedPrimaryWorkers }}"
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: action_on_failed_primary_workers
+      value: "{{ action_on_failed_primary_workers }}"
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -842,12 +878,12 @@ data__labels = '{{ labels }}',
 data__projectId = '{{ projectId }}',
 data__virtualClusterConfig = '{{ virtualClusterConfig }}'
 WHERE 
-projectId = '{{ projectId }}' --required
+project_id = '{{ project_id }}' --required
 AND region = '{{ region }}' --required
-AND clusterName = '{{ clusterName }}' --required
-AND gracefulDecommissionTimeout = '{{ gracefulDecommissionTimeout}}'
-AND requestId = '{{ requestId}}'
-AND updateMask = '{{ updateMask}}'
+AND cluster_name = '{{ cluster_name }}' --required
+AND graceful_decommission_timeout = '{{ graceful_decommission_timeout}}'
+AND request_id = '{{ request_id}}'
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -873,12 +909,12 @@ Deletes a cluster in a project. The returned Operation.metadata will be ClusterO
 
 ```sql
 DELETE FROM google.dataproc.clusters
-WHERE projectId = '{{ projectId }}' --required
+WHERE project_id = '{{ project_id }}' --required
 AND region = '{{ region }}' --required
-AND clusterName = '{{ clusterName }}' --required
-AND clusterUuid = '{{ clusterUuid }}'
-AND gracefulTerminationTimeout = '{{ gracefulTerminationTimeout }}'
-AND requestId = '{{ requestId }}'
+AND cluster_name = '{{ cluster_name }}' --required
+AND cluster_uuid = '{{ cluster_uuid }}'
+AND graceful_termination_timeout = '{{ graceful_termination_timeout }}'
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>
@@ -886,6 +922,8 @@ AND requestId = '{{ requestId }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_regions_clusters_diagnose"
@@ -925,9 +963,9 @@ Inject encrypted credentials into all of the VMs in a cluster.The target cluster
 
 ```sql
 EXEC google.dataproc.clusters.projects_regions_clusters_inject_credentials 
-@projectsId='{{ projectsId }}' --required, 
 @regionsId='{{ regionsId }}' --required, 
-@clustersId='{{ clustersId }}' --required 
+@clustersId='{{ clustersId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "clusterUuid": "{{ clusterUuid }}", 

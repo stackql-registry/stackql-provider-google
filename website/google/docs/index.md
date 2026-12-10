@@ -22,8 +22,8 @@ Cloud services from Google.
 
 :::info[Provider Summary] 
 
-total services: __186__  
-total resources: __2357__  
+total services: __189__  
+total resources: __2405__  
 source project: __[stackql-provider-google](https://github.com/stackql-registry/stackql-provider-google)__  
 
 :::
@@ -92,6 +92,59 @@ or using PowerShell:
 $Auth = "{ 'google': { 'type': 'interactive' }}"
 stackql.exe shell --auth=$Auth
 ```
+
+## Default project
+
+Most services in this provider are project scoped, and the project is read from the <CopyableCode code="GOOGLE_PROJECT" /> environment variable when it is set:
+
+```bash
+export GOOGLE_PROJECT=my-project
+```
+
+```sql
+-- no WHERE clause needed for the project
+SELECT name, status, zone FROM google.compute.instances;
+```
+
+The project is still an ordinary parameter, so an explicit value always wins over the environment:
+
+```sql
+SELECT name, status, zone FROM google.compute.instances
+WHERE project = 'my-other-project';
+```
+
+With <CopyableCode code="GOOGLE_PROJECT" /> unset the project must be supplied. The parameter is named <CopyableCode code="project" /> or <CopyableCode code="projectsId" /> depending on the service - `SHOW METHODS IN google.<service>.<resource>` reports which.
+
+> Services addressed mainly at the organization or folder level - <CopyableCode code="storage" />, <CopyableCode code="logging" />, <CopyableCode code="cloudresourcemanager" />, <CopyableCode code="securitycenter" />, <CopyableCode code="appengine" /> and others - are not covered by <CopyableCode code="GOOGLE_PROJECT" />; supply the project on those queries as usual. Within a covered service, methods that address an organization or folder rather than a project take their own parameters, and the few that share their inputs with such a method keep the project as an explicit parameter.
+
+## One resource, every scope
+
+Where Google exposes the same thing at several scopes - organization, folder, project, billing account, or global, regional and zonal - this provider presents one resource, and the keys in the `WHERE` clause choose the operation. The IAM role bindings of any container in the hierarchy:
+
+```sql
+SELECT role, members FROM google.cloudresourcemanager.iam_policies
+WHERE organizationsId = '123456789012';
+
+SELECT role, members FROM google.cloudresourcemanager.iam_policies
+WHERE foldersId = '345678901234';
+
+SELECT role, members FROM google.cloudresourcemanager.iam_policies
+WHERE projectsId = 'my-project';
+```
+
+`SHOW METHODS IN google.<service>.<resource>` lists every operation behind a resource with the parameters it requires.
+
+## Parameter casing
+
+Parameters accept a `snake_case` alias as well as the API's native name, so both of these work and issue the identical request:
+
+```sql
+SELECT name FROM google.storage.buckets WHERE project = 'my-project' AND max_results = 2;
+SELECT name FROM google.storage.buckets WHERE project = 'my-project' AND maxResults = 2;
+```
+
+The native name is matched first and an alias never shadows a real parameter, so existing queries are unaffected. Columns returned by `SELECT` and `DESCRIBE` keep the API's native casing (for example <CopyableCode code="storageClass" />). Request body fields are documented in the native casing (<CopyableCode code="data__storageClass" />), which works on every stackql release; stackql 1.x also accepts the snake spelling (<CopyableCode code="data__storage_class" />).
+
 ## Example Queries
 
 Try the following queries using `stackql shell`, or run them from a script or CI pipeline with `stackql exec`.
@@ -184,6 +237,68 @@ FROM google.cloudresourcemanager.projects
 WHERE projectsId = 'my-project';
 ```
 
+### Walking the resource hierarchy
+
+Recursive CTEs (stackql v1.2.1028 and later) walk the organization, folder and project tree to any depth. The anchor seeds the walk with the organization - seed it with `'folders/<folder id>'` instead to cover one subtree - and each iteration joins the next level of folders, until an iteration finds no new folders.
+
+The folder tree of an organization:
+
+```sql
+SET org_id = '123456789012';
+
+WITH RECURSIVE folder_tree(name, path, depth) AS (
+  SELECT 'organizations/' || $org_id AS name, 'organizations/' || $org_id AS path, 0 AS depth
+  UNION ALL
+  SELECT f.name, t.path || ' / ' || f.displayName, t.depth + 1
+  FROM folder_tree AS t
+  JOIN google.cloudresourcemanager.folders AS f ON f.parent = t.name
+)
+SELECT depth, name, path
+FROM folder_tree
+ORDER BY path;
+```
+
+Every project in the organization, with the folder it sits in:
+
+```sql
+SET org_id = '123456789012';
+
+WITH RECURSIVE containers(name, display_name, depth) AS (
+  SELECT 'organizations/' || $org_id AS name, 'organization' AS display_name, 0 AS depth
+  UNION ALL
+  SELECT f.name, f.displayName, c.depth + 1
+  FROM containers AS c
+  JOIN google.cloudresourcemanager.folders AS f ON f.parent = c.name
+)
+SELECT c.depth, c.display_name AS container, p.projectId, p.state
+FROM containers AS c
+JOIN google.cloudresourcemanager.projects AS p ON p.parent = c.name
+ORDER BY c.depth, c.display_name, p.projectId;
+```
+
+Every Cloud Storage bucket in the organization, at any folder depth:
+
+```sql
+SET org_id = '123456789012';
+
+WITH RECURSIVE containers(parent_name) AS (
+  SELECT 'organizations/' || $org_id AS parent_name
+  UNION
+  SELECT f.name
+  FROM containers AS c
+  JOIN google.cloudresourcemanager.folders AS f ON f.parent = c.parent_name
+), project_inventory AS (
+  SELECT c.parent_name, p.projectId
+  FROM containers AS c
+  JOIN google.cloudresourcemanager.projects AS p ON p.parent = c.parent_name
+)
+SELECT p.parent_name, p.projectId, b.name AS bucket_name, b.location AS bucket_location
+FROM project_inventory AS p
+JOIN google.storage.buckets AS b ON b.project = p.projectId;
+```
+
+The walk needs `resourcemanager.folders.list` and `resourcemanager.projects.list` on the organization. See [Recursive CTEs](https://stackql.io/language-spec/with#recursive-ctes) for the full rules, including the iteration and row limits.
+
 ### Provision, mutate and tear down
 
 Mutations use the same SQL grammar - `INSERT` creates a resource, `UPDATE` patches it, `EXEC` invokes lifecycle methods and `DELETE` removes it. A bucket end to end:
@@ -238,6 +353,7 @@ EXEC google.compute.instances.start
 <a href="/services/areainsights/">areainsights</a><br />
 <a href="/services/artifactregistry/">artifactregistry</a><br />
 <a href="/services/assuredworkloads/">assuredworkloads</a><br />
+<a href="/services/auditmanager/">auditmanager</a><br />
 <a href="/services/backupdr/">backupdr</a><br />
 <a href="/services/baremetalsolution/">baremetalsolution</a><br />
 <a href="/services/batch/">batch</a><br />
@@ -281,7 +397,6 @@ EXEC google.compute.instances.start
 <a href="/services/contactcenterinsights/">contactcenterinsights</a><br />
 <a href="/services/container/">container</a><br />
 <a href="/services/containeranalysis/">containeranalysis</a><br />
-<a href="/services/contentwarehouse/">contentwarehouse</a><br />
 <a href="/services/databasecenter/">databasecenter</a><br />
 <a href="/services/datacatalog/">datacatalog</a><br />
 <a href="/services/dataflow/">dataflow</a><br />
@@ -294,9 +409,11 @@ EXEC google.compute.instances.start
 <a href="/services/dataproc/">dataproc</a><br />
 <a href="/services/datastore/">datastore</a><br />
 <a href="/services/datastream/">datastream</a><br />
+<a href="/services/deepreview/">deepreview</a><br />
 <a href="/services/deploymentmanager/">deploymentmanager</a><br />
 <a href="/services/developerconnect/">developerconnect</a><br />
 <a href="/services/developerknowledge/">developerknowledge</a><br />
+<a href="/services/devicerun/">devicerun</a><br />
 <a href="/services/dialogflow/">dialogflow</a><br />
 <a href="/services/discoveryengine/">discoveryengine</a><br />
 <a href="/services/dlp/">dlp</a><br />
@@ -307,11 +424,12 @@ EXEC google.compute.instances.start
 <a href="/services/eventarc/">eventarc</a><br />
 <a href="/services/file/">file</a><br />
 <a href="/services/firestore/">firestore</a><br />
+<a href="/services/ftp/">ftp</a><br />
 <a href="/services/geminicloudassist/">geminicloudassist</a><br />
 <a href="/services/gkebackup/">gkebackup</a><br />
-<a href="/services/gkehub/">gkehub</a><br />
 </div>
 <div class="providerDocColumn">
+<a href="/services/gkehub/">gkehub</a><br />
 <a href="/services/gkeonprem/">gkeonprem</a><br />
 <a href="/services/health/">health</a><br />
 <a href="/services/healthcare/">healthcare</a><br />
@@ -323,6 +441,7 @@ EXEC google.compute.instances.start
 <a href="/services/iap/">iap</a><br />
 <a href="/services/identitytoolkit/">identitytoolkit</a><br />
 <a href="/services/ids/">ids</a><br />
+<a href="/services/integrations/">integrations</a><br />
 <a href="/services/jobs/">jobs</a><br />
 <a href="/services/kmsinventory/">kmsinventory</a><br />
 <a href="/services/language/">language</a><br />
@@ -360,7 +479,6 @@ EXEC google.compute.instances.start
 <a href="/services/publicca/">publicca</a><br />
 <a href="/services/pubsub/">pubsub</a><br />
 <a href="/services/pubsublite/">pubsublite</a><br />
-<a href="/services/rapidmigrationassessment/">rapidmigrationassessment</a><br />
 <a href="/services/recaptchaenterprise/">recaptchaenterprise</a><br />
 <a href="/services/recommendationengine/">recommendationengine</a><br />
 <a href="/services/recommender/">recommender</a><br />

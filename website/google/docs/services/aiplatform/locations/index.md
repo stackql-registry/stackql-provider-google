@@ -137,7 +137,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets information about a location.</td>
 </tr>
@@ -145,83 +145,83 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td><a href="#parameter-extraLocationTypes"><code>extraLocationTypes</code></a>, <a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-extra_location_types"><code>extra_location_types</code></a>, <a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists information about the supported locations for this service. This method lists locations based on the resource scope provided in the ListLocationsRequest.name field: * **Global locations**: If `name` is empty, the method lists the public locations available to all projects. * **Project-specific locations**: If `name` follows the format `projects/&#123;project&#125;`, the method lists locations visible to that specific project. This includes public, private, or other project-specific locations enabled for the project. For gRPC and client library implementations, the resource name is passed as the `name` field. For direct service calls, the resource name is incorporated into the request path based on the specific service implementation and version.</td>
 </tr>
 <tr>
     <td><a href="#ask_contexts"><CopyableCode code="ask_contexts" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Agentic Retrieval Ask API for RAG.</td>
 </tr>
 <tr>
     <td><a href="#async_retrieve_contexts"><CopyableCode code="async_retrieve_contexts" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Asynchronous API to retrieves relevant contexts for a query.</td>
 </tr>
 <tr>
     <td><a href="#augment_prompt"><CopyableCode code="augment_prompt" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Given an input prompt, it returns augmented prompt from vertex rag store to guide LLM towards generating grounded responses.</td>
 </tr>
 <tr>
     <td><a href="#corroborate_content"><CopyableCode code="corroborate_content" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Given an input text, it returns a score that evaluates the factuality of the text. It also extracts and returns claims from the text and provides supporting facts.</td>
 </tr>
 <tr>
     <td><a href="#deploy"><CopyableCode code="deploy" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deploys a model to a new endpoint.</td>
 </tr>
 <tr>
     <td><a href="#evaluate_dataset"><CopyableCode code="evaluate_dataset" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Evaluates a dataset based on a set of given metrics.</td>
 </tr>
 <tr>
     <td><a href="#evaluate_instances"><CopyableCode code="evaluate_instances" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Evaluates instances based on a given metric.</td>
 </tr>
 <tr>
     <td><a href="#generate_instance_rubrics"><CopyableCode code="generate_instance_rubrics" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Generates rubrics for a given prompt. A rubric represents a single testable criterion for evaluation. One input prompt could have multiple rubrics This RPC allows users to get suggested rubrics based on provided prompt, which can then be reviewed and used for subsequent evaluations.</td>
 </tr>
 <tr>
     <td><a href="#generate_loss_clusters"><CopyableCode code="generate_loss_clusters" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Generates loss clusters from evaluation results. This is a statelss API method that would not modify the EvaluationSet resource.</td>
 </tr>
 <tr>
     <td><a href="#generate_synthetic_data"><CopyableCode code="generate_synthetic_data" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Generates synthetic (artificial) data based on a description</td>
 </tr>
 <tr>
     <td><a href="#generate_user_scenarios"><CopyableCode code="generate_user_scenarios" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Generates user scenarios for agent evaluation.</td>
 </tr>
@@ -246,30 +246,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-extraLocationTypes">
-    <td><CopyableCode code="extraLocationTypes" /></td>
+<tr id="parameter-extra_location_types">
+    <td><CopyableCode code="extra_location_types" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: extraLocationTypes)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -295,8 +300,8 @@ labels,
 locationId,
 metadata
 FROM google.aiplatform.locations
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -313,10 +318,10 @@ locationId,
 metadata
 FROM google.aiplatform.locations
 WHERE projectsId = '{{ projectsId }}' -- required
-AND extraLocationTypes = '{{ extraLocationTypes }}'
+AND extra_location_types = '{{ extra_location_types }}'
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -324,6 +329,8 @@ AND pageToken = '{{ pageToken }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="ask_contexts"
@@ -347,8 +354,8 @@ Agentic Retrieval Ask API for RAG.
 
 ```sql
 EXEC google.aiplatform.locations.ask_contexts 
-@projectsId='{{ projectsId }}' --required, 
-@locationsId='{{ locationsId }}' --required 
+@locationsId='{{ locationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "query": "{{ query }}", 
@@ -363,8 +370,8 @@ Asynchronous API to retrieves relevant contexts for a query.
 
 ```sql
 EXEC google.aiplatform.locations.async_retrieve_contexts 
-@projectsId='{{ projectsId }}' --required, 
-@locationsId='{{ locationsId }}' --required 
+@locationsId='{{ locationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "query": "{{ query }}", 
@@ -379,8 +386,8 @@ Given an input prompt, it returns augmented prompt from vertex rag store to guid
 
 ```sql
 EXEC google.aiplatform.locations.augment_prompt 
-@projectsId='{{ projectsId }}' --required, 
-@locationsId='{{ locationsId }}' --required 
+@locationsId='{{ locationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "contents": "{{ contents }}", 
@@ -396,8 +403,8 @@ Given an input text, it returns a score that evaluates the factuality of the tex
 
 ```sql
 EXEC google.aiplatform.locations.corroborate_content 
-@projectsId='{{ projectsId }}' --required, 
-@locationsId='{{ locationsId }}' --required 
+@locationsId='{{ locationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "content": "{{ content }}", 
@@ -413,8 +420,8 @@ Deploys a model to a new endpoint.
 
 ```sql
 EXEC google.aiplatform.locations.deploy 
-@projectsId='{{ projectsId }}' --required, 
-@locationsId='{{ locationsId }}' --required 
+@locationsId='{{ locationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "deployConfig": "{{ deployConfig }}", 
@@ -432,8 +439,8 @@ Evaluates a dataset based on a set of given metrics.
 
 ```sql
 EXEC google.aiplatform.locations.evaluate_dataset 
-@projectsId='{{ projectsId }}' --required, 
-@locationsId='{{ locationsId }}' --required 
+@locationsId='{{ locationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "autoraterConfig": "{{ autoraterConfig }}", 
@@ -451,10 +458,11 @@ Evaluates instances based on a given metric.
 
 ```sql
 EXEC google.aiplatform.locations.evaluate_instances 
-@projectsId='{{ projectsId }}' --required, 
-@locationsId='{{ locationsId }}' --required 
+@locationsId='{{ locationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
+"allowCrossRegionModel": {{ allowCrossRegionModel }}, 
 "autoraterConfig": "{{ autoraterConfig }}", 
 "bleuInput": "{{ bleuInput }}", 
 "coherenceInput": "{{ coherenceInput }}", 
@@ -502,11 +510,12 @@ Generates rubrics for a given prompt. A rubric represents a single testable crit
 
 ```sql
 EXEC google.aiplatform.locations.generate_instance_rubrics 
-@projectsId='{{ projectsId }}' --required, 
-@locationsId='{{ locationsId }}' --required 
+@locationsId='{{ locationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "agentConfig": "{{ agentConfig }}", 
+"allowCrossRegionModel": {{ allowCrossRegionModel }}, 
 "contents": "{{ contents }}", 
 "location": "{{ location }}", 
 "metricResourceName": "{{ metricResourceName }}", 
@@ -522,8 +531,8 @@ Generates loss clusters from evaluation results. This is a statelss API method t
 
 ```sql
 EXEC google.aiplatform.locations.generate_loss_clusters 
-@projectsId='{{ projectsId }}' --required, 
-@locationsId='{{ locationsId }}' --required 
+@locationsId='{{ locationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "configs": "{{ configs }}", 
@@ -539,8 +548,8 @@ Generates synthetic (artificial) data based on a description
 
 ```sql
 EXEC google.aiplatform.locations.generate_synthetic_data 
-@projectsId='{{ projectsId }}' --required, 
-@locationsId='{{ locationsId }}' --required 
+@locationsId='{{ locationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "count": {{ count }}, 
@@ -557,8 +566,8 @@ Generates user scenarios for agent evaluation.
 
 ```sql
 EXEC google.aiplatform.locations.generate_user_scenarios 
-@projectsId='{{ projectsId }}' --required, 
-@locationsId='{{ locationsId }}' --required 
+@locationsId='{{ locationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "agents": "{{ agents }}", 

@@ -53,7 +53,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_ranking_configs_rank"><CopyableCode code="projects_locations_ranking_configs_rank" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-rankingConfigsId"><code>rankingConfigsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-rankingConfigsId"><code>rankingConfigsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Ranks a list of text records based on the given input query.</td>
 </tr>
@@ -81,7 +81,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-rankingConfigsId">
     <td><CopyableCode code="rankingConfigsId" /></td>
@@ -92,6 +92,8 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 </table>
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_locations_ranking_configs_rank"
@@ -105,9 +107,9 @@ Ranks a list of text records based on the given input query.
 
 ```sql
 EXEC google.discoveryengine.ranking_configs.projects_locations_ranking_configs_rank 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@rankingConfigsId='{{ rankingConfigsId }}' --required 
+@rankingConfigsId='{{ rankingConfigsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "ignoreRecordDetailsInResponse": {{ ignoreRecordDetailsInResponse }}, 

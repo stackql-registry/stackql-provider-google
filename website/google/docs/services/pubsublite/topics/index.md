@@ -142,42 +142,42 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#admin_projects_locations_reservations_topics_list"><CopyableCode code="admin_projects_locations_reservations_topics_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-reservationsId"><code>reservationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-reservations_id"><code>reservations_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists the topics attached to the specified reservation.</td>
 </tr>
 <tr>
     <td><a href="#admin_projects_locations_topics_get"><CopyableCode code="admin_projects_locations_topics_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-topicsId"><code>topicsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-topics_id"><code>topics_id</code></a></td>
     <td></td>
     <td>Returns the topic configuration.</td>
 </tr>
 <tr>
     <td><a href="#admin_projects_locations_topics_list"><CopyableCode code="admin_projects_locations_topics_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Returns the list of topics for the given project.</td>
 </tr>
 <tr>
     <td><a href="#admin_projects_locations_topics_create"><CopyableCode code="admin_projects_locations_topics_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-topicId"><code>topicId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
+    <td><a href="#parameter-topic_id"><code>topic_id</code></a></td>
     <td>Creates a new topic.</td>
 </tr>
 <tr>
     <td><a href="#admin_projects_locations_topics_patch"><CopyableCode code="admin_projects_locations_topics_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-topicsId"><code>topicsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-topics_id"><code>topics_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates properties of the specified topic.</td>
 </tr>
 <tr>
     <td><a href="#admin_projects_locations_topics_delete"><CopyableCode code="admin_projects_locations_topics_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-topicsId"><code>topicsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-topics_id"><code>topics_id</code></a></td>
     <td></td>
     <td>Deletes the specified topic.</td>
 </tr>
@@ -223,40 +223,55 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-reservationsId">
-    <td><CopyableCode code="reservationsId" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
+</tr>
+<tr id="parameter-reservations_id">
+    <td><CopyableCode code="reservations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: reservationsId)</td>
 </tr>
 <tr id="parameter-topicsId">
     <td><CopyableCode code="topicsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-topics_id">
+    <td><CopyableCode code="topics_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: topicsId)</td>
+</tr>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-topicId">
-    <td><CopyableCode code="topicId" /></td>
+<tr id="parameter-topic_id">
+    <td><CopyableCode code="topic_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: topicId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -279,11 +294,11 @@ Lists the topics attached to the specified reservation.
 SELECT
 *
 FROM google.pubsublite.topics
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND reservationsId = '{{ reservationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE projects_id = '{{ projects_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND reservations_id = '{{ reservations_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -298,9 +313,9 @@ partitionConfig,
 reservationConfig,
 retentionConfig
 FROM google.pubsublite.topics
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND topicsId = '{{ topicsId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND topics_id = '{{ topics_id }}' -- required
 ;
 ```
 </TabItem>
@@ -315,10 +330,10 @@ partitionConfig,
 reservationConfig,
 retentionConfig
 FROM google.pubsublite.topics
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE projects_id = '{{ projects_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -344,18 +359,18 @@ data__name,
 data__partitionConfig,
 data__reservationConfig,
 data__retentionConfig,
-projectsId,
-locationsId,
-topicId
+projects_id,
+locations_id,
+topic_id
 )
 SELECT 
 '{{ name }}',
 '{{ partitionConfig }}',
 '{{ reservationConfig }}',
 '{{ retentionConfig }}',
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ topicId }}'
+'{{ projects_id }}',
+'{{ locations_id }}',
+'{{ topic_id }}'
 RETURNING
 name,
 partitionConfig,
@@ -369,11 +384,11 @@ retentionConfig
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: topics
   props:
-    - name: projectsId
-      value: "{{ projectsId }}"
+    - name: projects_id
+      value: "{{ projects_id }}"
       description: Required parameter for the topics resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
+    - name: locations_id
+      value: "{{ locations_id }}"
       description: Required parameter for the topics resource.
     - name: name
       value: "{{ name }}"
@@ -399,8 +414,8 @@ retentionConfig
       value:
         perPartitionBytes: "{{ perPartitionBytes }}"
         period: "{{ period }}"
-    - name: topicId
-      value: "{{ topicId }}"
+    - name: topic_id
+      value: "{{ topic_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -427,10 +442,10 @@ data__partitionConfig = '{{ partitionConfig }}',
 data__reservationConfig = '{{ reservationConfig }}',
 data__retentionConfig = '{{ retentionConfig }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND topicsId = '{{ topicsId }}' --required
-AND updateMask = '{{ updateMask}}'
+projects_id = '{{ projects_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND topics_id = '{{ topics_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 partitionConfig,
@@ -455,9 +470,9 @@ Deletes the specified topic.
 
 ```sql
 DELETE FROM google.pubsublite.topics
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND topicsId = '{{ topicsId }}' --required
+WHERE projects_id = '{{ projects_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND topics_id = '{{ topics_id }}' --required
 ;
 ```
 </TabItem>
@@ -465,6 +480,8 @@ AND topicsId = '{{ topicsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="topic_stats_projects_locations_topics_compute_head_cursor"

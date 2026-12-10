@@ -53,22 +53,22 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#folders_assets_update_security_marks"><CopyableCode code="folders_assets_update_security_marks" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-assetsId"><code>assetsId</code></a></td>
-    <td><a href="#parameter-startTime"><code>startTime</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-assets_id"><code>assets_id</code></a></td>
+    <td><a href="#parameter-start_time"><code>start_time</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#organizations_assets_update_security_marks"><CopyableCode code="organizations_assets_update_security_marks" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-assetsId"><code>assetsId</code></a></td>
-    <td><a href="#parameter-startTime"><code>startTime</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-assets_id"><code>assets_id</code></a></td>
+    <td><a href="#parameter-start_time"><code>start_time</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_assets_update_security_marks"><CopyableCode code="projects_assets_update_security_marks" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-assetsId"><code>assetsId</code></a></td>
-    <td><a href="#parameter-startTime"><code>startTime</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-assets_id"><code>assets_id</code></a></td>
+    <td><a href="#parameter-start_time"><code>start_time</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td></td>
 </tr>
 </tbody>
@@ -87,35 +87,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-assetsId">
-    <td><CopyableCode code="assetsId" /></td>
+<tr id="parameter-assets_id">
+    <td><CopyableCode code="assets_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: assetsId)</td>
 </tr>
-<tr id="parameter-foldersId">
-    <td><CopyableCode code="foldersId" /></td>
+<tr id="parameter-folders_id">
+    <td><CopyableCode code="folders_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: foldersId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
 </tr>
-<tr id="parameter-startTime">
-    <td><CopyableCode code="startTime" /></td>
+<tr id="parameter-start_time">
+    <td><CopyableCode code="start_time" /></td>
     <td><code>string (google-datetime)</code></td>
-    <td></td>
+    <td> (wire: startTime)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -141,10 +141,10 @@ data__canonicalName = '{{ canonicalName }}',
 data__marks = '{{ marks }}',
 data__name = '{{ name }}'
 WHERE 
-foldersId = '{{ foldersId }}' --required
-AND assetsId = '{{ assetsId }}' --required
-AND startTime = '{{ startTime}}'
-AND updateMask = '{{ updateMask}}'
+folders_id = '{{ folders_id }}' --required
+AND assets_id = '{{ assets_id }}' --required
+AND start_time = '{{ start_time}}'
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 canonicalName,
@@ -162,10 +162,10 @@ data__canonicalName = '{{ canonicalName }}',
 data__marks = '{{ marks }}',
 data__name = '{{ name }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND assetsId = '{{ assetsId }}' --required
-AND startTime = '{{ startTime}}'
-AND updateMask = '{{ updateMask}}'
+organizations_id = '{{ organizations_id }}' --required
+AND assets_id = '{{ assets_id }}' --required
+AND start_time = '{{ start_time}}'
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 canonicalName,
@@ -183,10 +183,10 @@ data__canonicalName = '{{ canonicalName }}',
 data__marks = '{{ marks }}',
 data__name = '{{ name }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND assetsId = '{{ assetsId }}' --required
-AND startTime = '{{ startTime}}'
-AND updateMask = '{{ updateMask}}'
+projects_id = '{{ projects_id }}' --required
+AND assets_id = '{{ assets_id }}' --required
+AND start_time = '{{ start_time}}'
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 canonicalName,

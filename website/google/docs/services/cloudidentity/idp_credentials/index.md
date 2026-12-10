@@ -127,28 +127,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-inboundSamlSsoProfilesId"><code>inboundSamlSsoProfilesId</code></a>, <a href="#parameter-idpCredentialsId"><code>idpCredentialsId</code></a></td>
+    <td><a href="#parameter-inbound_saml_sso_profiles_id"><code>inbound_saml_sso_profiles_id</code></a>, <a href="#parameter-idp_credentials_id"><code>idp_credentials_id</code></a></td>
     <td></td>
     <td>Gets an IdpCredential.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-inboundSamlSsoProfilesId"><code>inboundSamlSsoProfilesId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-inbound_saml_sso_profiles_id"><code>inbound_saml_sso_profiles_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Returns a list of IdpCredentials in an InboundSamlSsoProfile.</td>
 </tr>
 <tr>
     <td><a href="#add"><CopyableCode code="add" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-inboundSamlSsoProfilesId"><code>inboundSamlSsoProfilesId</code></a></td>
+    <td><a href="#parameter-inbound_saml_sso_profiles_id"><code>inbound_saml_sso_profiles_id</code></a></td>
     <td></td>
     <td>Adds an IdpCredential. Up to 2 credentials are allowed. When the target customer has enabled [Multi-party approval for sensitive actions](https://support.google.com/a/answer/13790448), the `Operation` in the response will have `"done": false`, it will not have a response, and the metadata will have `"state": "awaiting-multi-party-approval"`.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-inboundSamlSsoProfilesId"><code>inboundSamlSsoProfilesId</code></a>, <a href="#parameter-idpCredentialsId"><code>idpCredentialsId</code></a></td>
+    <td><a href="#parameter-inbound_saml_sso_profiles_id"><code>inbound_saml_sso_profiles_id</code></a>, <a href="#parameter-idp_credentials_id"><code>idp_credentials_id</code></a></td>
     <td></td>
     <td>Deletes an IdpCredential.</td>
 </tr>
@@ -168,25 +168,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-idpCredentialsId">
-    <td><CopyableCode code="idpCredentialsId" /></td>
+<tr id="parameter-idp_credentials_id">
+    <td><CopyableCode code="idp_credentials_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: idpCredentialsId)</td>
 </tr>
-<tr id="parameter-inboundSamlSsoProfilesId">
-    <td><CopyableCode code="inboundSamlSsoProfilesId" /></td>
+<tr id="parameter-inbound_saml_sso_profiles_id">
+    <td><CopyableCode code="inbound_saml_sso_profiles_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: inboundSamlSsoProfilesId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -211,8 +211,8 @@ dsaKeyInfo,
 rsaKeyInfo,
 updateTime
 FROM google.cloudidentity.idp_credentials
-WHERE inboundSamlSsoProfilesId = '{{ inboundSamlSsoProfilesId }}' -- required
-AND idpCredentialsId = '{{ idpCredentialsId }}' -- required
+WHERE inbound_saml_sso_profiles_id = '{{ inbound_saml_sso_profiles_id }}' -- required
+AND idp_credentials_id = '{{ idp_credentials_id }}' -- required
 ;
 ```
 </TabItem>
@@ -227,9 +227,9 @@ dsaKeyInfo,
 rsaKeyInfo,
 updateTime
 FROM google.cloudidentity.idp_credentials
-WHERE inboundSamlSsoProfilesId = '{{ inboundSamlSsoProfilesId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE inbound_saml_sso_profiles_id = '{{ inbound_saml_sso_profiles_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -252,11 +252,11 @@ Adds an IdpCredential. Up to 2 credentials are allowed. When the target customer
 ```sql
 INSERT INTO google.cloudidentity.idp_credentials (
 data__pemData,
-inboundSamlSsoProfilesId
+inbound_saml_sso_profiles_id
 )
 SELECT 
 '{{ pemData }}',
-'{{ inboundSamlSsoProfilesId }}'
+'{{ inbound_saml_sso_profiles_id }}'
 RETURNING
 name,
 done,
@@ -271,8 +271,8 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: idp_credentials
   props:
-    - name: inboundSamlSsoProfilesId
-      value: "{{ inboundSamlSsoProfilesId }}"
+    - name: inbound_saml_sso_profiles_id
+      value: "{{ inbound_saml_sso_profiles_id }}"
       description: Required parameter for the idp_credentials resource.
     - name: pemData
       value: "{{ pemData }}"
@@ -298,8 +298,8 @@ Deletes an IdpCredential.
 
 ```sql
 DELETE FROM google.cloudidentity.idp_credentials
-WHERE inboundSamlSsoProfilesId = '{{ inboundSamlSsoProfilesId }}' --required
-AND idpCredentialsId = '{{ idpCredentialsId }}' --required
+WHERE inbound_saml_sso_profiles_id = '{{ inbound_saml_sso_profiles_id }}' --required
+AND idp_credentials_id = '{{ idp_credentials_id }}' --required
 ;
 ```
 </TabItem>

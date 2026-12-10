@@ -327,63 +327,63 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#folders_get_access_approval_settings"><CopyableCode code="folders_get_access_approval_settings" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a></td>
     <td></td>
     <td>Gets the Access Approval settings associated with a project, folder, or organization.</td>
 </tr>
 <tr>
     <td><a href="#organizations_get_access_approval_settings"><CopyableCode code="organizations_get_access_approval_settings" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
     <td></td>
     <td>Gets the Access Approval settings associated with a project, folder, or organization.</td>
 </tr>
 <tr>
     <td><a href="#projects_get_access_approval_settings"><CopyableCode code="projects_get_access_approval_settings" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a></td>
     <td></td>
     <td>Gets the Access Approval settings associated with a project, folder, or organization.</td>
 </tr>
 <tr>
     <td><a href="#folders_update_access_approval_settings"><CopyableCode code="folders_update_access_approval_settings" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the settings associated with a project, folder, or organization. Settings to update are determined by the value of field_mask.</td>
 </tr>
 <tr>
     <td><a href="#organizations_update_access_approval_settings"><CopyableCode code="organizations_update_access_approval_settings" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the settings associated with a project, folder, or organization. Settings to update are determined by the value of field_mask.</td>
 </tr>
 <tr>
     <td><a href="#projects_update_access_approval_settings"><CopyableCode code="projects_update_access_approval_settings" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the settings associated with a project, folder, or organization. Settings to update are determined by the value of field_mask.</td>
 </tr>
 <tr>
     <td><a href="#folders_delete_access_approval_settings"><CopyableCode code="folders_delete_access_approval_settings" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a></td>
     <td></td>
     <td>Deletes the settings associated with a project, folder, or organization. This will have the effect of disabling Access Approval for the resource. Access Approval may remain active based on parent resource settings. To confirm the effective settings, call GetAccessApprovalSettings and verify effective setting is disabled.</td>
 </tr>
 <tr>
     <td><a href="#organizations_delete_access_approval_settings"><CopyableCode code="organizations_delete_access_approval_settings" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
     <td></td>
     <td>Deletes the settings associated with a project, folder, or organization. This will have the effect of disabling Access Approval for the resource. Access Approval may remain active based on parent resource settings. To confirm the effective settings, call GetAccessApprovalSettings and verify effective setting is disabled.</td>
 </tr>
 <tr>
     <td><a href="#projects_delete_access_approval_settings"><CopyableCode code="projects_delete_access_approval_settings" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a></td>
     <td></td>
     <td>Deletes the settings associated with a project, folder, or organization. This will have the effect of disabling Access Approval for the resource. Access Approval may remain active based on parent resource settings. To confirm the effective settings, call GetAccessApprovalSettings and verify effective setting is disabled.</td>
 </tr>
@@ -403,25 +403,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-foldersId">
-    <td><CopyableCode code="foldersId" /></td>
+<tr id="parameter-folders_id">
+    <td><CopyableCode code="folders_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: foldersId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -458,7 +458,7 @@ preferredRequestExpirationDays,
 requestScopeMaxWidthPreference,
 requireCustomerVisibleJustification
 FROM google.accessapproval.access_approval_settings
-WHERE foldersId = '{{ foldersId }}' -- required
+WHERE folders_id = '{{ folders_id }}' -- required
 ;
 ```
 </TabItem>
@@ -484,7 +484,7 @@ preferredRequestExpirationDays,
 requestScopeMaxWidthPreference,
 requireCustomerVisibleJustification
 FROM google.accessapproval.access_approval_settings
-WHERE organizationsId = '{{ organizationsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
 ;
 ```
 </TabItem>
@@ -510,7 +510,7 @@ preferredRequestExpirationDays,
 requestScopeMaxWidthPreference,
 requireCustomerVisibleJustification
 FROM google.accessapproval.access_approval_settings
-WHERE projectsId = '{{ projectsId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
 ;
 ```
 </TabItem>
@@ -545,8 +545,8 @@ data__preferredRequestExpirationDays = {{ preferredRequestExpirationDays }},
 data__requestScopeMaxWidthPreference = '{{ requestScopeMaxWidthPreference }}',
 data__requireCustomerVisibleJustification = {{ requireCustomerVisibleJustification }}
 WHERE 
-foldersId = '{{ foldersId }}' --required
-AND updateMask = '{{ updateMask}}'
+folders_id = '{{ folders_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 activeKeyVersion,
@@ -583,8 +583,8 @@ data__preferredRequestExpirationDays = {{ preferredRequestExpirationDays }},
 data__requestScopeMaxWidthPreference = '{{ requestScopeMaxWidthPreference }}',
 data__requireCustomerVisibleJustification = {{ requireCustomerVisibleJustification }}
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND updateMask = '{{ updateMask}}'
+organizations_id = '{{ organizations_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 activeKeyVersion,
@@ -621,8 +621,8 @@ data__preferredRequestExpirationDays = {{ preferredRequestExpirationDays }},
 data__requestScopeMaxWidthPreference = '{{ requestScopeMaxWidthPreference }}',
 data__requireCustomerVisibleJustification = {{ requireCustomerVisibleJustification }}
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND updateMask = '{{ updateMask}}'
+projects_id = '{{ projects_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 activeKeyVersion,
@@ -660,7 +660,7 @@ Deletes the settings associated with a project, folder, or organization. This wi
 
 ```sql
 DELETE FROM google.accessapproval.access_approval_settings
-WHERE foldersId = '{{ foldersId }}' --required
+WHERE folders_id = '{{ folders_id }}' --required
 ;
 ```
 </TabItem>
@@ -670,7 +670,7 @@ Deletes the settings associated with a project, folder, or organization. This wi
 
 ```sql
 DELETE FROM google.accessapproval.access_approval_settings
-WHERE organizationsId = '{{ organizationsId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
 ;
 ```
 </TabItem>
@@ -680,7 +680,7 @@ Deletes the settings associated with a project, folder, or organization. This wi
 
 ```sql
 DELETE FROM google.accessapproval.access_approval_settings
-WHERE projectsId = '{{ projectsId }}' --required
+WHERE projects_id = '{{ projects_id }}' --required
 ;
 ```
 </TabItem>

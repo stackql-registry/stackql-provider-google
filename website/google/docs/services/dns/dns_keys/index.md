@@ -197,15 +197,15 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-managedZone"><code>managedZone</code></a>, <a href="#parameter-dnsKeyId"><code>dnsKeyId</code></a></td>
-    <td><a href="#parameter-clientOperationId"><code>clientOperationId</code></a>, <a href="#parameter-digestType"><code>digestType</code></a></td>
+    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-managed_zone"><code>managed_zone</code></a>, <a href="#parameter-dns_key_id"><code>dns_key_id</code></a></td>
+    <td><a href="#parameter-client_operation_id"><code>client_operation_id</code></a>, <a href="#parameter-digest_type"><code>digest_type</code></a></td>
     <td>Fetches the representation of an existing DnsKey.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-managedZone"><code>managedZone</code></a></td>
-    <td><a href="#parameter-digestType"><code>digestType</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-managed_zone"><code>managed_zone</code></a></td>
+    <td><a href="#parameter-digest_type"><code>digest_type</code></a>, <a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Enumerates DnsKeys to a ResourceRecordSet collection.</td>
 </tr>
 </tbody>
@@ -224,40 +224,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-dnsKeyId">
-    <td><CopyableCode code="dnsKeyId" /></td>
+<tr id="parameter-dns_key_id">
+    <td><CopyableCode code="dns_key_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: dnsKeyId)</td>
 </tr>
-<tr id="parameter-managedZone">
-    <td><CopyableCode code="managedZone" /></td>
+<tr id="parameter-managed_zone">
+    <td><CopyableCode code="managed_zone" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: managedZone)</td>
 </tr>
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-clientOperationId">
-    <td><CopyableCode code="clientOperationId" /></td>
+<tr id="parameter-client_operation_id">
+    <td><CopyableCode code="client_operation_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: clientOperationId)</td>
 </tr>
-<tr id="parameter-digestType">
-    <td><CopyableCode code="digestType" /></td>
+<tr id="parameter-digest_type">
+    <td><CopyableCode code="digest_type" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: digestType)</td>
 </tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: maxResults)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -290,10 +290,10 @@ publicKey,
 type
 FROM google.dns.dns_keys
 WHERE project = '{{ project }}' -- required
-AND managedZone = '{{ managedZone }}' -- required
-AND dnsKeyId = '{{ dnsKeyId }}' -- required
-AND clientOperationId = '{{ clientOperationId }}'
-AND digestType = '{{ digestType }}'
+AND managed_zone = '{{ managed_zone }}' -- required
+AND dns_key_id = '{{ dns_key_id }}' -- required
+AND client_operation_id = '{{ client_operation_id }}'
+AND digest_type = '{{ digest_type }}'
 ;
 ```
 </TabItem>
@@ -316,10 +316,10 @@ publicKey,
 type
 FROM google.dns.dns_keys
 WHERE project = '{{ project }}' -- required
-AND managedZone = '{{ managedZone }}' -- required
-AND digestType = '{{ digestType }}'
-AND maxResults = '{{ maxResults }}'
-AND pageToken = '{{ pageToken }}'
+AND managed_zone = '{{ managed_zone }}' -- required
+AND digest_type = '{{ digest_type }}'
+AND max_results = '{{ max_results }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>

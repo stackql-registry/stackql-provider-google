@@ -53,49 +53,49 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_collections_data_stores_site_search_engine_batch_verify_target_sites"><CopyableCode code="projects_locations_collections_data_stores_site_search_engine_batch_verify_target_sites" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Verify target sites' ownership and validity. This API sends all the target sites under site search engine for verification.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_data_stores_site_search_engine_disable_advanced_site_search"><CopyableCode code="projects_locations_collections_data_stores_site_search_engine_disable_advanced_site_search" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Downgrade from advanced site search to basic site search.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_data_stores_site_search_engine_enable_advanced_site_search"><CopyableCode code="projects_locations_collections_data_stores_site_search_engine_enable_advanced_site_search" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Upgrade from basic site search to advanced site search.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_data_stores_site_search_engine_recrawl_uris"><CopyableCode code="projects_locations_collections_data_stores_site_search_engine_recrawl_uris" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Request on-demand recrawl for a list of URIs.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_stores_site_search_engine_disable_advanced_site_search"><CopyableCode code="projects_locations_data_stores_site_search_engine_disable_advanced_site_search" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Downgrade from advanced site search to basic site search.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_stores_site_search_engine_enable_advanced_site_search"><CopyableCode code="projects_locations_data_stores_site_search_engine_enable_advanced_site_search" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Upgrade from basic site search to advanced site search.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_stores_site_search_engine_recrawl_uris"><CopyableCode code="projects_locations_data_stores_site_search_engine_recrawl_uris" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Request on-demand recrawl for a list of URIs.</td>
 </tr>
@@ -133,12 +133,14 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 </tbody>
 </table>
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_locations_collections_data_stores_site_search_engine_batch_verify_target_sites"
@@ -158,10 +160,10 @@ Verify target sites' ownership and validity. This API sends all the target sites
 
 ```sql
 EXEC google.discoveryengine.site_search_engine.projects_locations_collections_data_stores_site_search_engine_batch_verify_target_sites 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @collectionsId='{{ collectionsId }}' --required, 
-@dataStoresId='{{ dataStoresId }}' --required
+@dataStoresId='{{ dataStoresId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -171,10 +173,10 @@ Downgrade from advanced site search to basic site search.
 
 ```sql
 EXEC google.discoveryengine.site_search_engine.projects_locations_collections_data_stores_site_search_engine_disable_advanced_site_search 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @collectionsId='{{ collectionsId }}' --required, 
-@dataStoresId='{{ dataStoresId }}' --required
+@dataStoresId='{{ dataStoresId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -184,10 +186,10 @@ Upgrade from basic site search to advanced site search.
 
 ```sql
 EXEC google.discoveryengine.site_search_engine.projects_locations_collections_data_stores_site_search_engine_enable_advanced_site_search 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @collectionsId='{{ collectionsId }}' --required, 
-@dataStoresId='{{ dataStoresId }}' --required
+@dataStoresId='{{ dataStoresId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -197,10 +199,10 @@ Request on-demand recrawl for a list of URIs.
 
 ```sql
 EXEC google.discoveryengine.site_search_engine.projects_locations_collections_data_stores_site_search_engine_recrawl_uris 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @collectionsId='{{ collectionsId }}' --required, 
-@dataStoresId='{{ dataStoresId }}' --required 
+@dataStoresId='{{ dataStoresId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "siteCredential": "{{ siteCredential }}", 
@@ -215,9 +217,9 @@ Downgrade from advanced site search to basic site search.
 
 ```sql
 EXEC google.discoveryengine.site_search_engine.projects_locations_data_stores_site_search_engine_disable_advanced_site_search 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@dataStoresId='{{ dataStoresId }}' --required
+@dataStoresId='{{ dataStoresId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -227,9 +229,9 @@ Upgrade from basic site search to advanced site search.
 
 ```sql
 EXEC google.discoveryengine.site_search_engine.projects_locations_data_stores_site_search_engine_enable_advanced_site_search 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@dataStoresId='{{ dataStoresId }}' --required
+@dataStoresId='{{ dataStoresId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -239,9 +241,9 @@ Request on-demand recrawl for a list of URIs.
 
 ```sql
 EXEC google.discoveryengine.site_search_engine.projects_locations_data_stores_site_search_engine_recrawl_uris 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@dataStoresId='{{ dataStoresId }}' --required 
+@dataStoresId='{{ dataStoresId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "siteCredential": "{{ siteCredential }}", 

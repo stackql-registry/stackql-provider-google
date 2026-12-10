@@ -33,12 +33,58 @@ Creates, updates, deletes, gets or lists a <code>firewall_policies_associations<
 The following fields are returned by `SELECT` queries:
 
 <Tabs
-    defaultValue="get_association"
+    defaultValue="region_network_firewall_policies_get_association"
     values={[
+        { label: 'region_network_firewall_policies_get_association', value: 'region_network_firewall_policies_get_association' },
         { label: 'get_association', value: 'get_association' },
+        { label: 'firewall_policies_get_association', value: 'firewall_policies_get_association' },
         { label: 'list_associations', value: 'list_associations' }
     ]}
 >
+<TabItem value="region_network_firewall_policies_get_association">
+
+<table>
+<thead>
+    <tr>
+    <th>Name</th>
+    <th>Datatype</th>
+    <th>Description</th>
+    </tr>
+</thead>
+<tbody>
+<tr>
+    <td><CopyableCode code="name" /></td>
+    <td><code>string</code></td>
+    <td>The name for an association.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="attachmentTarget" /></td>
+    <td><code>string</code></td>
+    <td>The target that the firewall policy is attached to.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="displayName" /></td>
+    <td><code>string</code></td>
+    <td>[Output Only] Deprecated, please use short name instead. The display name of the firewall policy of the association.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="firewallPolicyId" /></td>
+    <td><code>string</code></td>
+    <td>Output only. [Output Only] The firewall policy ID of the association.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="priority" /></td>
+    <td><code>integer (int32)</code></td>
+    <td>An integer indicating the priority of an association. The priority must be a positive value between 1 and 2147483647. Firewall Policies are evaluated from highest to lowest priority where 1 is the highest priority and 2147483647 is the lowest priority. The default value is `1000`. If two associations have the same priority then lexicographical order on association names is applied.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="shortName" /></td>
+    <td><code>string</code></td>
+    <td>Output only. [Output Only] The short name of the firewall policy of the association.</td>
+</tr>
+</tbody>
+</table>
+</TabItem>
 <TabItem value="get_association">
 
 <table>
@@ -69,6 +115,55 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="firewallPolicyId" /></td>
     <td><code>string</code></td>
     <td>Output only. [Output Only] The firewall policy ID of the association.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="priority" /></td>
+    <td><code>integer (int32)</code></td>
+    <td>An integer indicating the priority of an association. The priority must be a positive value between 1 and 2147483647. Firewall Policies are evaluated from highest to lowest priority where 1 is the highest priority and 2147483647 is the lowest priority. The default value is `1000`. If two associations have the same priority then lexicographical order on association names is applied.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="shortName" /></td>
+    <td><code>string</code></td>
+    <td>Output only. [Output Only] The short name of the firewall policy of the association.</td>
+</tr>
+</tbody>
+</table>
+</TabItem>
+<TabItem value="firewall_policies_get_association">
+
+<table>
+<thead>
+    <tr>
+    <th>Name</th>
+    <th>Datatype</th>
+    <th>Description</th>
+    </tr>
+</thead>
+<tbody>
+<tr>
+    <td><CopyableCode code="name" /></td>
+    <td><code>string</code></td>
+    <td>The name for an association.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="attachmentTarget" /></td>
+    <td><code>string</code></td>
+    <td>The target that the firewall policy is attached to.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="displayName" /></td>
+    <td><code>string</code></td>
+    <td>[Output Only] Deprecated, please use short name instead. The display name of the firewall policy of the association.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="firewallPolicyId" /></td>
+    <td><code>string</code></td>
+    <td>Output only. [Output Only] The firewall policy ID of the association.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="priority" /></td>
+    <td><code>integer (int32)</code></td>
+    <td>An integer indicating the priority of an association. The priority must be a positive value between 1 and 2147483647. Firewall Policies are evaluated from highest to lowest priority where 1 is the highest priority and 2147483647 is the lowest priority. The default value is `1000`. If two associations have the same priority then lexicographical order on association names is applied.</td>
 </tr>
 <tr>
     <td><CopyableCode code="shortName" /></td>
@@ -120,9 +215,23 @@ The following methods are available for this resource:
 </thead>
 <tbody>
 <tr>
+    <td><a href="#region_network_firewall_policies_get_association"><CopyableCode code="region_network_firewall_policies_get_association" /></a></td>
+    <td><CopyableCode code="select" /></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-firewall_policy"><code>firewall_policy</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-name"><code>name</code></a></td>
+    <td>Gets an association with the specified name.</td>
+</tr>
+<tr>
     <td><a href="#get_association"><CopyableCode code="get_association" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-firewallPolicy"><code>firewallPolicy</code></a></td>
+    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-firewall_policy"><code>firewall_policy</code></a></td>
+    <td><a href="#parameter-name"><code>name</code></a></td>
+    <td>Gets an association with the specified name.</td>
+</tr>
+<tr>
+    <td><a href="#firewall_policies_get_association"><CopyableCode code="firewall_policies_get_association" /></a></td>
+    <td><CopyableCode code="select" /></td>
+    <td><a href="#parameter-firewall_policy"><code>firewall_policy</code></a></td>
     <td><a href="#parameter-name"><code>name</code></a></td>
     <td>Gets an association with the specified name.</td>
 </tr>
@@ -130,21 +239,56 @@ The following methods are available for this resource:
     <td><a href="#list_associations"><CopyableCode code="list_associations" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
-    <td><a href="#parameter-includeInheritedPolicies"><code>includeInheritedPolicies</code></a>, <a href="#parameter-targetResource"><code>targetResource</code></a></td>
+    <td><a href="#parameter-include_inherited_policies"><code>include_inherited_policies</code></a>, <a href="#parameter-target_resource"><code>target_resource</code></a></td>
     <td>Lists associations of a specified target, i.e., organization or folder.</td>
+</tr>
+<tr>
+    <td><a href="#region_network_firewall_policies_add_association"><CopyableCode code="region_network_firewall_policies_add_association" /></a></td>
+    <td><CopyableCode code="insert" /></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-firewall_policy"><code>firewall_policy</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-associated_policy_to_be_replaced"><code>associated_policy_to_be_replaced</code></a>, <a href="#parameter-replace_existing_association"><code>replace_existing_association</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
+    <td>Inserts an association for the specified network firewall policy.</td>
 </tr>
 <tr>
     <td><a href="#add_association"><CopyableCode code="add_association" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-firewallPolicy"><code>firewallPolicy</code></a></td>
-    <td><a href="#parameter-replaceExistingAssociation"><code>replaceExistingAssociation</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-firewall_policy"><code>firewall_policy</code></a></td>
+    <td><a href="#parameter-replace_existing_association"><code>replace_existing_association</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Inserts an association for the specified firewall policy.</td>
+</tr>
+<tr>
+    <td><a href="#firewall_policies_add_association"><CopyableCode code="firewall_policies_add_association" /></a></td>
+    <td><CopyableCode code="insert" /></td>
+    <td><a href="#parameter-firewall_policy"><code>firewall_policy</code></a></td>
+    <td><a href="#parameter-replace_existing_association"><code>replace_existing_association</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
+    <td>Inserts an association for the specified firewall policy.</td>
+</tr>
+<tr>
+    <td><a href="#patch_association"><CopyableCode code="patch_association" /></a></td>
+    <td><CopyableCode code="update" /></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-firewall_policy"><code>firewall_policy</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
+    <td>Updates an association for the specified network firewall policy.</td>
+</tr>
+<tr>
+    <td><a href="#region_network_firewall_policies_remove_association"><CopyableCode code="region_network_firewall_policies_remove_association" /></a></td>
+    <td><CopyableCode code="delete" /></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-firewall_policy"><code>firewall_policy</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-name"><code>name</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
+    <td>Removes an association for the specified network firewall policy.</td>
 </tr>
 <tr>
     <td><a href="#remove_association"><CopyableCode code="remove_association" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-firewallPolicy"><code>firewallPolicy</code></a></td>
-    <td><a href="#parameter-name"><code>name</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-firewall_policy"><code>firewall_policy</code></a></td>
+    <td><a href="#parameter-name"><code>name</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
+    <td>Removes an association for the specified firewall policy.</td>
+</tr>
+<tr>
+    <td><a href="#firewall_policies_remove_association"><CopyableCode code="firewall_policies_remove_association" /></a></td>
+    <td><CopyableCode code="delete" /></td>
+    <td><a href="#parameter-firewall_policy"><code>firewall_policy</code></a></td>
+    <td><a href="#parameter-name"><code>name</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Removes an association for the specified firewall policy.</td>
 </tr>
 </tbody>
@@ -163,40 +307,50 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-firewallPolicy">
-    <td><CopyableCode code="firewallPolicy" /></td>
+<tr id="parameter-firewall_policy">
+    <td><CopyableCode code="firewall_policy" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: firewallPolicy)</td>
 </tr>
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
+</tr>
+<tr id="parameter-region">
+    <td><CopyableCode code="region" /></td>
+    <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-includeInheritedPolicies">
-    <td><CopyableCode code="includeInheritedPolicies" /></td>
+<tr id="parameter-associated_policy_to_be_replaced">
+    <td><CopyableCode code="associated_policy_to_be_replaced" /></td>
+    <td><code>string</code></td>
+    <td> (wire: associatedPolicyToBeReplaced)</td>
+</tr>
+<tr id="parameter-include_inherited_policies">
+    <td><CopyableCode code="include_inherited_policies" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: includeInheritedPolicies)</td>
 </tr>
 <tr id="parameter-name">
     <td><CopyableCode code="name" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-replaceExistingAssociation">
-    <td><CopyableCode code="replaceExistingAssociation" /></td>
+<tr id="parameter-replace_existing_association">
+    <td><CopyableCode code="replace_existing_association" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: replaceExistingAssociation)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-targetResource">
-    <td><CopyableCode code="targetResource" /></td>
+<tr id="parameter-target_resource">
+    <td><CopyableCode code="target_resource" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: targetResource)</td>
 </tr>
 </tbody>
 </table>
@@ -204,12 +358,34 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 ## `SELECT` examples
 
 <Tabs
-    defaultValue="get_association"
+    defaultValue="region_network_firewall_policies_get_association"
     values={[
+        { label: 'region_network_firewall_policies_get_association', value: 'region_network_firewall_policies_get_association' },
         { label: 'get_association', value: 'get_association' },
+        { label: 'firewall_policies_get_association', value: 'firewall_policies_get_association' },
         { label: 'list_associations', value: 'list_associations' }
     ]}
 >
+<TabItem value="region_network_firewall_policies_get_association">
+
+Gets an association with the specified name.
+
+```sql
+SELECT
+name,
+attachmentTarget,
+displayName,
+firewallPolicyId,
+priority,
+shortName
+FROM google.compute.firewall_policies_associations
+WHERE region = '{{ region }}' -- required
+AND firewall_policy = '{{ firewall_policy }}' -- required
+AND project = '{{ project }}' -- required
+AND name = '{{ name }}'
+;
+```
+</TabItem>
 <TabItem value="get_association">
 
 Gets an association with the specified name.
@@ -220,10 +396,29 @@ name,
 attachmentTarget,
 displayName,
 firewallPolicyId,
+priority,
 shortName
 FROM google.compute.firewall_policies_associations
 WHERE project = '{{ project }}' -- required
-AND firewallPolicy = '{{ firewallPolicy }}' -- required
+AND firewall_policy = '{{ firewall_policy }}' -- required
+AND name = '{{ name }}'
+;
+```
+</TabItem>
+<TabItem value="firewall_policies_get_association">
+
+Gets an association with the specified name.
+
+```sql
+SELECT
+name,
+attachmentTarget,
+displayName,
+firewallPolicyId,
+priority,
+shortName
+FROM google.compute.firewall_policies_associations
+WHERE firewall_policy = '{{ firewall_policy }}' -- required
 AND name = '{{ name }}'
 ;
 ```
@@ -237,8 +432,8 @@ SELECT
 associations,
 kind
 FROM google.compute.firewall_policies_associations
-WHERE includeInheritedPolicies = '{{ includeInheritedPolicies }}'
-AND targetResource = '{{ targetResource }}'
+WHERE include_inherited_policies = '{{ include_inherited_policies }}'
+AND target_resource = '{{ target_resource }}'
 ;
 ```
 </TabItem>
@@ -248,12 +443,74 @@ AND targetResource = '{{ targetResource }}'
 ## `INSERT` examples
 
 <Tabs
-    defaultValue="add_association"
+    defaultValue="region_network_firewall_policies_add_association"
     values={[
+        { label: 'region_network_firewall_policies_add_association', value: 'region_network_firewall_policies_add_association' },
         { label: 'add_association', value: 'add_association' },
+        { label: 'firewall_policies_add_association', value: 'firewall_policies_add_association' },
         { label: 'Manifest', value: 'manifest' }
     ]}
 >
+<TabItem value="region_network_firewall_policies_add_association">
+
+Inserts an association for the specified network firewall policy.
+
+```sql
+INSERT INTO google.compute.firewall_policies_associations (
+data__attachmentTarget,
+data__displayName,
+data__name,
+data__priority,
+region,
+firewall_policy,
+project,
+associated_policy_to_be_replaced,
+replace_existing_association,
+request_id
+)
+SELECT 
+'{{ attachmentTarget }}',
+'{{ displayName }}',
+'{{ name }}',
+{{ priority }},
+'{{ region }}',
+'{{ firewall_policy }}',
+'{{ project }}',
+'{{ associated_policy_to_be_replaced }}',
+'{{ replace_existing_association }}',
+'{{ request_id }}'
+RETURNING
+id,
+name,
+clientOperationId,
+creationTimestamp,
+description,
+endTime,
+error,
+getHealthOperationMetadata,
+getVersionOperationMetadata,
+httpErrorMessage,
+httpErrorStatusCode,
+insertTime,
+instancesBulkInsertOperationMetadata,
+kind,
+operationGroupId,
+operationType,
+progress,
+region,
+selfLink,
+setCommonInstanceMetadataOperationMetadata,
+startTime,
+status,
+statusMessage,
+targetId,
+targetLink,
+user,
+warnings,
+zone
+;
+```
+</TabItem>
 <TabItem value="add_association">
 
 Inserts an association for the specified firewall policy.
@@ -263,19 +520,21 @@ INSERT INTO google.compute.firewall_policies_associations (
 data__attachmentTarget,
 data__displayName,
 data__name,
+data__priority,
 project,
-firewallPolicy,
-replaceExistingAssociation,
-requestId
+firewall_policy,
+replace_existing_association,
+request_id
 )
 SELECT 
 '{{ attachmentTarget }}',
 '{{ displayName }}',
 '{{ name }}',
+{{ priority }},
 '{{ project }}',
-'{{ firewallPolicy }}',
-'{{ replaceExistingAssociation }}',
-'{{ requestId }}'
+'{{ firewall_policy }}',
+'{{ replace_existing_association }}',
+'{{ request_id }}'
 RETURNING
 id,
 name,
@@ -284,6 +543,61 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
+getVersionOperationMetadata,
+httpErrorMessage,
+httpErrorStatusCode,
+insertTime,
+instancesBulkInsertOperationMetadata,
+kind,
+operationGroupId,
+operationType,
+progress,
+region,
+selfLink,
+setCommonInstanceMetadataOperationMetadata,
+startTime,
+status,
+statusMessage,
+targetId,
+targetLink,
+user,
+warnings,
+zone
+;
+```
+</TabItem>
+<TabItem value="firewall_policies_add_association">
+
+Inserts an association for the specified firewall policy.
+
+```sql
+INSERT INTO google.compute.firewall_policies_associations (
+data__attachmentTarget,
+data__displayName,
+data__name,
+data__priority,
+firewall_policy,
+replace_existing_association,
+request_id
+)
+SELECT 
+'{{ attachmentTarget }}',
+'{{ displayName }}',
+'{{ name }}',
+{{ priority }},
+'{{ firewall_policy }}',
+'{{ replace_existing_association }}',
+'{{ request_id }}'
+RETURNING
+id,
+name,
+clientOperationId,
+creationTimestamp,
+description,
+endTime,
+error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -312,11 +626,14 @@ zone
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: firewall_policies_associations
   props:
+    - name: region
+      value: "{{ region }}"
+      description: Required parameter for the firewall_policies_associations resource.
+    - name: firewall_policy
+      value: "{{ firewall_policy }}"
+      description: Required parameter for the firewall_policies_associations resource.
     - name: project
       value: "{{ project }}"
-      description: Required parameter for the firewall_policies_associations resource.
-    - name: firewallPolicy
-      value: "{{ firewallPolicy }}"
       description: Required parameter for the firewall_policies_associations resource.
     - name: attachmentTarget
       value: "{{ attachmentTarget }}"
@@ -331,12 +648,81 @@ zone
       value: "{{ name }}"
       description: |
         The name for an association.
-    - name: replaceExistingAssociation
-      value: {{ replaceExistingAssociation }}
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: priority
+      value: {{ priority }}
+      description: |
+        An integer indicating the priority of an association. The priority
+        must be a positive value between 1 and 2147483647.
+        Firewall Policies are evaluated from highest to lowest priority where 1
+        is the highest priority and 2147483647 is the lowest priority.
+        The default value is \`1000\`. If two associations have the same priority
+        then lexicographical order on association names is applied.
+    - name: associated_policy_to_be_replaced
+      value: "{{ associated_policy_to_be_replaced }}"
+    - name: replace_existing_association
+      value: {{ replace_existing_association }}
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
+</TabItem>
+</Tabs>
+
+
+## `UPDATE` examples
+
+<Tabs
+    defaultValue="patch_association"
+    values={[
+        { label: 'patch_association', value: 'patch_association' }
+    ]}
+>
+<TabItem value="patch_association">
+
+Updates an association for the specified network firewall policy.
+
+```sql
+UPDATE google.compute.firewall_policies_associations
+SET 
+data__attachmentTarget = '{{ attachmentTarget }}',
+data__displayName = '{{ displayName }}',
+data__name = '{{ name }}',
+data__priority = {{ priority }}
+WHERE 
+region = '{{ region }}' --required
+AND firewall_policy = '{{ firewall_policy }}' --required
+AND project = '{{ project }}' --required
+AND request_id = '{{ request_id}}'
+RETURNING
+id,
+name,
+clientOperationId,
+creationTimestamp,
+description,
+endTime,
+error,
+getHealthOperationMetadata,
+getVersionOperationMetadata,
+httpErrorMessage,
+httpErrorStatusCode,
+insertTime,
+instancesBulkInsertOperationMetadata,
+kind,
+operationGroupId,
+operationType,
+progress,
+region,
+selfLink,
+setCommonInstanceMetadataOperationMetadata,
+startTime,
+status,
+statusMessage,
+targetId,
+targetLink,
+user,
+warnings,
+zone;
+```
 </TabItem>
 </Tabs>
 
@@ -344,11 +730,27 @@ zone
 ## `DELETE` examples
 
 <Tabs
-    defaultValue="remove_association"
+    defaultValue="region_network_firewall_policies_remove_association"
     values={[
-        { label: 'remove_association', value: 'remove_association' }
+        { label: 'region_network_firewall_policies_remove_association', value: 'region_network_firewall_policies_remove_association' },
+        { label: 'remove_association', value: 'remove_association' },
+        { label: 'firewall_policies_remove_association', value: 'firewall_policies_remove_association' }
     ]}
 >
+<TabItem value="region_network_firewall_policies_remove_association">
+
+Removes an association for the specified network firewall policy.
+
+```sql
+DELETE FROM google.compute.firewall_policies_associations
+WHERE region = '{{ region }}' --required
+AND firewall_policy = '{{ firewall_policy }}' --required
+AND project = '{{ project }}' --required
+AND name = '{{ name }}'
+AND request_id = '{{ request_id }}'
+;
+```
+</TabItem>
 <TabItem value="remove_association">
 
 Removes an association for the specified firewall policy.
@@ -356,9 +758,21 @@ Removes an association for the specified firewall policy.
 ```sql
 DELETE FROM google.compute.firewall_policies_associations
 WHERE project = '{{ project }}' --required
-AND firewallPolicy = '{{ firewallPolicy }}' --required
+AND firewall_policy = '{{ firewall_policy }}' --required
 AND name = '{{ name }}'
-AND requestId = '{{ requestId }}'
+AND request_id = '{{ request_id }}'
+;
+```
+</TabItem>
+<TabItem value="firewall_policies_remove_association">
+
+Removes an association for the specified firewall policy.
+
+```sql
+DELETE FROM google.compute.firewall_policies_associations
+WHERE firewall_policy = '{{ firewall_policy }}' --required
+AND name = '{{ name }}'
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>

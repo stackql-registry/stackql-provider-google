@@ -87,21 +87,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_regions_operations_get_iam_policy"><CopyableCode code="projects_regions_operations_get_iam_policy" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-regionsId"><code>regionsId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a></td>
+    <td><a href="#parameter-regions_id"><code>regions_id</code></a>, <a href="#parameter-operations_id"><code>operations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.</td>
 </tr>
 <tr>
     <td><a href="#projects_regions_operations_set_iam_policy"><CopyableCode code="projects_regions_operations_set_iam_policy" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-regionsId"><code>regionsId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a></td>
+    <td><a href="#parameter-regions_id"><code>regions_id</code></a>, <a href="#parameter-operations_id"><code>operations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Sets the access control policy on the specified resource. Replaces any existing policy.Can return NOT_FOUND, INVALID_ARGUMENT, and PERMISSION_DENIED errors.</td>
 </tr>
 <tr>
     <td><a href="#projects_regions_operations_test_iam_permissions"><CopyableCode code="projects_regions_operations_test_iam_permissions" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-regionsId"><code>regionsId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a></td>
+    <td><a href="#parameter-regionsId"><code>regionsId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Returns permissions that a caller has on the specified resource. If the resource does not exist, this will return an empty set of permissions, not a NOT_FOUND error.Note: This operation is designed to be used for building permission-aware UIs and command-line tools, not for authorization checking. This operation may "fail open" without warning.</td>
 </tr>
@@ -126,15 +126,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-operations_id">
+    <td><CopyableCode code="operations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: operationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-regionsId">
     <td><CopyableCode code="regionsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-regions_id">
+    <td><CopyableCode code="regions_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: regionsId)</td>
 </tr>
 </tbody>
 </table>
@@ -157,9 +167,9 @@ condition,
 members,
 role
 FROM google.dataproc.operations_iam_policies
-WHERE projectsId = '{{ projectsId }}' -- required
-AND regionsId = '{{ regionsId }}' -- required
-AND operationsId = '{{ operationsId }}' -- required
+WHERE regions_id = '{{ regions_id }}' -- required
+AND operations_id = '{{ operations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -183,9 +193,9 @@ REPLACE google.dataproc.operations_iam_policies
 SET 
 data__policy = '{{ policy }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND regionsId = '{{ regionsId }}' --required
-AND operationsId = '{{ operationsId }}' --required
+regions_id = '{{ regions_id }}' --required
+AND operations_id = '{{ operations_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 RETURNING
 bindings,
 etag,
@@ -196,6 +206,8 @@ version;
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_regions_operations_test_iam_permissions"
@@ -209,9 +221,9 @@ Returns permissions that a caller has on the specified resource. If the resource
 
 ```sql
 EXEC google.dataproc.operations_iam_policies.projects_regions_operations_test_iam_permissions 
-@projectsId='{{ projectsId }}' --required, 
 @regionsId='{{ regionsId }}' --required, 
-@operationsId='{{ operationsId }}' --required 
+@operationsId='{{ operationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "permissions": "{{ permissions }}"

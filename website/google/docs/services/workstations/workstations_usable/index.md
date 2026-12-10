@@ -127,7 +127,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="state" /></td>
     <td><code>string</code></td>
-    <td>Output only. Current state of the workstation. (STATE_UNSPECIFIED, STATE_STARTING, STATE_RUNNING, STATE_STOPPING, STATE_STOPPED)</td>
+    <td>Output only. Current state of the workstation. (STATE_UNSPECIFIED, STATE_STARTING, STATE_RUNNING, STATE_STOPPING, STATE_STOPPED, STATE_SUSPENDING, STATE_SUSPENDED)</td>
 </tr>
 <tr>
     <td><CopyableCode code="uid" /></td>
@@ -162,8 +162,8 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#list_usable"><CopyableCode code="list_usable" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workstationClustersId"><code>workstationClustersId</code></a>, <a href="#parameter-workstationConfigsId"><code>workstationConfigsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workstation_clusters_id"><code>workstation_clusters_id</code></a>, <a href="#parameter-workstation_configs_id"><code>workstation_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Returns all workstations using the specified workstation configuration on which the caller has the "workstations.workstations.use" permission.</td>
 </tr>
 </tbody>
@@ -182,35 +182,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-workstationClustersId">
-    <td><CopyableCode code="workstationClustersId" /></td>
+<tr id="parameter-workstation_clusters_id">
+    <td><CopyableCode code="workstation_clusters_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: workstationClustersId)</td>
 </tr>
-<tr id="parameter-workstationConfigsId">
-    <td><CopyableCode code="workstationConfigsId" /></td>
+<tr id="parameter-workstation_configs_id">
+    <td><CopyableCode code="workstation_configs_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: workstationConfigsId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -248,12 +248,12 @@ state,
 uid,
 updateTime
 FROM google.workstations.workstations_usable
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND workstationClustersId = '{{ workstationClustersId }}' -- required
-AND workstationConfigsId = '{{ workstationConfigsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND workstation_clusters_id = '{{ workstation_clusters_id }}' -- required
+AND workstation_configs_id = '{{ workstation_configs_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>

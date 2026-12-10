@@ -92,28 +92,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_environments_references_get"><CopyableCode code="organizations_environments_references_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-referencesId"><code>referencesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-references_id"><code>references_id</code></a></td>
     <td></td>
     <td>Gets a Reference resource.</td>
 </tr>
 <tr>
     <td><a href="#organizations_environments_references_create"><CopyableCode code="organizations_environments_references_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a></td>
     <td></td>
     <td>Creates a Reference in the specified environment.</td>
 </tr>
 <tr>
     <td><a href="#organizations_environments_references_update"><CopyableCode code="organizations_environments_references_update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-referencesId"><code>referencesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-references_id"><code>references_id</code></a></td>
     <td></td>
     <td>Updates an existing Reference. Note that this operation has PUT semantics; it will replace the entirety of the existing Reference with the resource in the request body.</td>
 </tr>
 <tr>
     <td><a href="#organizations_environments_references_delete"><CopyableCode code="organizations_environments_references_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-referencesId"><code>referencesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-references_id"><code>references_id</code></a></td>
     <td></td>
     <td>Deletes a Reference from an environment. Returns the deleted Reference resource.</td>
 </tr>
@@ -133,20 +133,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-environmentsId">
-    <td><CopyableCode code="environmentsId" /></td>
+<tr id="parameter-environments_id">
+    <td><CopyableCode code="environments_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: environmentsId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
-<tr id="parameter-referencesId">
-    <td><CopyableCode code="referencesId" /></td>
+<tr id="parameter-references_id">
+    <td><CopyableCode code="references_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: referencesId)</td>
 </tr>
 </tbody>
 </table>
@@ -170,9 +170,9 @@ description,
 refers,
 resourceType
 FROM google.apigee.references
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND environmentsId = '{{ environmentsId }}' -- required
-AND referencesId = '{{ referencesId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND environments_id = '{{ environments_id }}' -- required
+AND references_id = '{{ references_id }}' -- required
 ;
 ```
 </TabItem>
@@ -198,16 +198,16 @@ data__description,
 data__name,
 data__refers,
 data__resourceType,
-organizationsId,
-environmentsId
+organizations_id,
+environments_id
 )
 SELECT 
 '{{ description }}',
 '{{ name }}',
 '{{ refers }}',
 '{{ resourceType }}',
-'{{ organizationsId }}',
-'{{ environmentsId }}'
+'{{ organizations_id }}',
+'{{ environments_id }}'
 RETURNING
 name,
 description,
@@ -221,11 +221,11 @@ resourceType
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: references
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the references resource.
-    - name: environmentsId
-      value: "{{ environmentsId }}"
+    - name: environments_id
+      value: "{{ environments_id }}"
       description: Required parameter for the references resource.
     - name: description
       value: "{{ description }}"
@@ -269,9 +269,9 @@ data__name = '{{ name }}',
 data__refers = '{{ refers }}',
 data__resourceType = '{{ resourceType }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND environmentsId = '{{ environmentsId }}' --required
-AND referencesId = '{{ referencesId }}' --required
+organizations_id = '{{ organizations_id }}' --required
+AND environments_id = '{{ environments_id }}' --required
+AND references_id = '{{ references_id }}' --required
 RETURNING
 name,
 description,
@@ -296,9 +296,9 @@ Deletes a Reference from an environment. Returns the deleted Reference resource.
 
 ```sql
 DELETE FROM google.apigee.references
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND environmentsId = '{{ environmentsId }}' --required
-AND referencesId = '{{ referencesId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND environments_id = '{{ environments_id }}' --required
+AND references_id = '{{ references_id }}' --required
 ;
 ```
 </TabItem>

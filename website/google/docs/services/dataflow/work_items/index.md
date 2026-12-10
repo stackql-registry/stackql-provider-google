@@ -53,28 +53,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_jobs_work_items_lease"><CopyableCode code="projects_jobs_work_items_lease" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-jobId"><code>jobId</code></a></td>
+    <td><a href="#parameter-jobId"><code>jobId</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
     <td></td>
     <td>Leases a dataflow WorkItem to run.</td>
 </tr>
 <tr>
     <td><a href="#projects_jobs_work_items_report_status"><CopyableCode code="projects_jobs_work_items_report_status" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-jobId"><code>jobId</code></a></td>
+    <td><a href="#parameter-jobId"><code>jobId</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
     <td></td>
     <td>Reports the status of dataflow WorkItems leased by a worker.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_jobs_work_items_lease"><CopyableCode code="projects_locations_jobs_work_items_lease" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-location"><code>location</code></a>, <a href="#parameter-jobId"><code>jobId</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a>, <a href="#parameter-jobId"><code>jobId</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
     <td></td>
     <td>Leases a dataflow WorkItem to run.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_jobs_work_items_report_status"><CopyableCode code="projects_locations_jobs_work_items_report_status" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-location"><code>location</code></a>, <a href="#parameter-jobId"><code>jobId</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a>, <a href="#parameter-jobId"><code>jobId</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
     <td></td>
     <td>Reports the status of dataflow WorkItems leased by a worker.</td>
 </tr>
@@ -107,12 +107,14 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-projectId">
     <td><CopyableCode code="projectId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 </tbody>
 </table>
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_jobs_work_items_lease"
@@ -129,8 +131,8 @@ Leases a dataflow WorkItem to run.
 
 ```sql
 EXEC google.dataflow.work_items.projects_jobs_work_items_lease 
-@projectId='{{ projectId }}' --required, 
-@jobId='{{ jobId }}' --required 
+@jobId='{{ jobId }}' --required, 
+@projectId='{{ projectId }}' --required 
 @@json=
 '{
 "currentWorkerTime": "{{ currentWorkerTime }}", 
@@ -151,8 +153,8 @@ Reports the status of dataflow WorkItems leased by a worker.
 
 ```sql
 EXEC google.dataflow.work_items.projects_jobs_work_items_report_status 
-@projectId='{{ projectId }}' --required, 
-@jobId='{{ jobId }}' --required 
+@jobId='{{ jobId }}' --required, 
+@projectId='{{ projectId }}' --required 
 @@json=
 '{
 "currentWorkerTime": "{{ currentWorkerTime }}", 
@@ -171,9 +173,9 @@ Leases a dataflow WorkItem to run.
 
 ```sql
 EXEC google.dataflow.work_items.projects_locations_jobs_work_items_lease 
-@projectId='{{ projectId }}' --required, 
 @location='{{ location }}' --required, 
-@jobId='{{ jobId }}' --required 
+@jobId='{{ jobId }}' --required, 
+@projectId='{{ projectId }}' --required 
 @@json=
 '{
 "currentWorkerTime": "{{ currentWorkerTime }}", 
@@ -194,9 +196,9 @@ Reports the status of dataflow WorkItems leased by a worker.
 
 ```sql
 EXEC google.dataflow.work_items.projects_locations_jobs_work_items_report_status 
-@projectId='{{ projectId }}' --required, 
 @location='{{ location }}' --required, 
-@jobId='{{ jobId }}' --required 
+@jobId='{{ jobId }}' --required, 
+@projectId='{{ projectId }}' --required 
 @@json=
 '{
 "currentWorkerTime": "{{ currentWorkerTime }}", 

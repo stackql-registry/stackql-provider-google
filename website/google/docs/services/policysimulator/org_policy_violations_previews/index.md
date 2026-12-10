@@ -157,22 +157,22 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_locations_org_policy_violations_previews_get"><CopyableCode code="organizations_locations_org_policy_violations_previews_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-orgPolicyViolationsPreviewsId"><code>orgPolicyViolationsPreviewsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-org_policy_violations_previews_id"><code>org_policy_violations_previews_id</code></a></td>
     <td></td>
     <td>GetOrgPolicyViolationsPreview gets the specified OrgPolicyViolationsPreview. Each OrgPolicyViolationsPreview is available for at least 7 days.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_org_policy_violations_previews_list"><CopyableCode code="organizations_locations_org_policy_violations_previews_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>ListOrgPolicyViolationsPreviews lists each OrgPolicyViolationsPreview in an organization. Each OrgPolicyViolationsPreview is available for at least 7 days.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_org_policy_violations_previews_create"><CopyableCode code="organizations_locations_org_policy_violations_previews_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-orgPolicyViolationsPreviewId"><code>orgPolicyViolationsPreviewId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
+    <td><a href="#parameter-org_policy_violations_preview_id"><code>org_policy_violations_preview_id</code></a></td>
     <td>CreateOrgPolicyViolationsPreview creates an OrgPolicyViolationsPreview for the proposed changes in the provided OrgPolicyViolationsPreview.OrgPolicyOverlay. The changes to OrgPolicy are specified by this `OrgPolicyOverlay`. The resources to scan are inferred from these specified changes.</td>
 </tr>
 </tbody>
@@ -191,35 +191,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
-<tr id="parameter-orgPolicyViolationsPreviewsId">
-    <td><CopyableCode code="orgPolicyViolationsPreviewsId" /></td>
+<tr id="parameter-org_policy_violations_previews_id">
+    <td><CopyableCode code="org_policy_violations_previews_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orgPolicyViolationsPreviewsId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
-<tr id="parameter-orgPolicyViolationsPreviewId">
-    <td><CopyableCode code="orgPolicyViolationsPreviewId" /></td>
+<tr id="parameter-org_policy_violations_preview_id">
+    <td><CopyableCode code="org_policy_violations_preview_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orgPolicyViolationsPreviewId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -247,9 +247,9 @@ resourceCounts,
 state,
 violationsCount
 FROM google.policysimulator.org_policy_violations_previews
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND orgPolicyViolationsPreviewsId = '{{ orgPolicyViolationsPreviewsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND org_policy_violations_previews_id = '{{ org_policy_violations_previews_id }}' -- required
 ;
 ```
 </TabItem>
@@ -267,10 +267,10 @@ resourceCounts,
 state,
 violationsCount
 FROM google.policysimulator.org_policy_violations_previews
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -293,15 +293,15 @@ CreateOrgPolicyViolationsPreview creates an OrgPolicyViolationsPreview for the p
 ```sql
 INSERT INTO google.policysimulator.org_policy_violations_previews (
 data__overlay,
-organizationsId,
-locationsId,
-orgPolicyViolationsPreviewId
+organizations_id,
+locations_id,
+org_policy_violations_preview_id
 )
 SELECT 
 '{{ overlay }}',
-'{{ organizationsId }}',
-'{{ locationsId }}',
-'{{ orgPolicyViolationsPreviewId }}'
+'{{ organizations_id }}',
+'{{ locations_id }}',
+'{{ org_policy_violations_preview_id }}'
 RETURNING
 name,
 done,
@@ -316,11 +316,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: org_policy_violations_previews
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the org_policy_violations_previews resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
+    - name: locations_id
+      value: "{{ locations_id }}"
       description: Required parameter for the org_policy_violations_previews resource.
     - name: overlay
       description: |
@@ -388,8 +388,8 @@ response
                       deniedValues: "{{ deniedValues }}"
                 updateTime: "{{ updateTime }}"
             policyParent: "{{ policyParent }}"
-    - name: orgPolicyViolationsPreviewId
-      value: "{{ orgPolicyViolationsPreviewId }}"
+    - name: org_policy_violations_preview_id
+      value: "{{ org_policy_violations_preview_id }}"
 `}</CodeBlock>
 
 </TabItem>

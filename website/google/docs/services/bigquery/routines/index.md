@@ -297,35 +297,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-datasetId"><code>datasetId</code></a>, <a href="#parameter-routineId"><code>routineId</code></a></td>
-    <td><a href="#parameter-readMask"><code>readMask</code></a></td>
+    <td><a href="#parameter-dataset_id"><code>dataset_id</code></a>, <a href="#parameter-routine_id"><code>routine_id</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
+    <td><a href="#parameter-read_mask"><code>read_mask</code></a></td>
     <td>Gets the specified routine resource by routine ID. # IAM Permissions Requires the `bigquery.routines.get` permission on the routine.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-datasetId"><code>datasetId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-readMask"><code>readMask</code></a></td>
+    <td><a href="#parameter-dataset_id"><code>dataset_id</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-read_mask"><code>read_mask</code></a></td>
     <td>Lists all routines in the specified dataset. Requires the READER dataset role. # IAM Permissions Requires the `bigquery.routines.list` permission on the dataset.</td>
 </tr>
 <tr>
     <td><a href="#insert"><CopyableCode code="insert" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-datasetId"><code>datasetId</code></a></td>
+    <td><a href="#parameter-dataset_id"><code>dataset_id</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
     <td></td>
     <td>Creates a new routine in the dataset. # IAM Permissions Requires the `bigquery.routines.create` permission on the dataset.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-datasetId"><code>datasetId</code></a>, <a href="#parameter-routineId"><code>routineId</code></a></td>
+    <td><a href="#parameter-dataset_id"><code>dataset_id</code></a>, <a href="#parameter-routine_id"><code>routine_id</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
     <td></td>
     <td>Updates information in an existing routine. The update method replaces the entire Routine resource. # IAM Permissions Requires the `bigquery.routines.update` permission on the routine.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-datasetId"><code>datasetId</code></a>, <a href="#parameter-routineId"><code>routineId</code></a></td>
+    <td><a href="#parameter-dataset_id"><code>dataset_id</code></a>, <a href="#parameter-routine_id"><code>routine_id</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
     <td></td>
     <td>Deletes the routine specified by routineId from the dataset. # IAM Permissions Requires the `bigquery.routines.delete` permission on the routine.</td>
 </tr>
@@ -345,40 +345,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-datasetId">
-    <td><CopyableCode code="datasetId" /></td>
+<tr id="parameter-dataset_id">
+    <td><CopyableCode code="dataset_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: datasetId)</td>
 </tr>
 <tr id="parameter-projectId">
     <td><CopyableCode code="projectId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-routineId">
-    <td><CopyableCode code="routineId" /></td>
+<tr id="parameter-routine_id">
+    <td><CopyableCode code="routine_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: routineId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
     <td><code>integer (uint32)</code></td>
-    <td></td>
+    <td> (wire: maxResults)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-readMask">
-    <td><CopyableCode code="readMask" /></td>
+<tr id="parameter-read_mask">
+    <td><CopyableCode code="read_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: readMask)</td>
 </tr>
 </tbody>
 </table>
@@ -420,10 +420,10 @@ securityMode,
 sparkOptions,
 strictMode
 FROM google.bigquery.routines
-WHERE projectId = '{{ projectId }}' -- required
-AND datasetId = '{{ datasetId }}' -- required
-AND routineId = '{{ routineId }}' -- required
-AND readMask = '{{ readMask }}'
+WHERE dataset_id = '{{ dataset_id }}' -- required
+AND routine_id = '{{ routine_id }}' -- required
+AND projectId = '{{ projectId }}' -- required
+AND read_mask = '{{ read_mask }}'
 ;
 ```
 </TabItem>
@@ -455,12 +455,12 @@ securityMode,
 sparkOptions,
 strictMode
 FROM google.bigquery.routines
-WHERE projectId = '{{ projectId }}' -- required
-AND datasetId = '{{ datasetId }}' -- required
+WHERE dataset_id = '{{ dataset_id }}' -- required
+AND projectId = '{{ projectId }}' -- required
 AND filter = '{{ filter }}'
-AND maxResults = '{{ maxResults }}'
-AND pageToken = '{{ pageToken }}'
-AND readMask = '{{ readMask }}'
+AND max_results = '{{ max_results }}'
+AND page_token = '{{ page_token }}'
+AND read_mask = '{{ read_mask }}'
 ;
 ```
 </TabItem>
@@ -499,8 +499,8 @@ data__routineType,
 data__securityMode,
 data__sparkOptions,
 data__strictMode,
-projectId,
-datasetId
+dataset_id,
+projectId
 )
 SELECT 
 '{{ arguments }}',
@@ -520,8 +520,8 @@ SELECT
 '{{ securityMode }}',
 '{{ sparkOptions }}',
 {{ strictMode }},
-'{{ projectId }}',
-'{{ datasetId }}'
+'{{ dataset_id }}',
+'{{ projectId }}'
 RETURNING
 arguments,
 buildStatus,
@@ -552,11 +552,11 @@ strictMode
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: routines
   props:
+    - name: dataset_id
+      value: "{{ dataset_id }}"
+      description: Required parameter for the routines resource.
     - name: projectId
       value: "{{ projectId }}"
-      description: Required parameter for the routines resource.
-    - name: datasetId
-      value: "{{ datasetId }}"
       description: Required parameter for the routines resource.
     - name: arguments
       description: |
@@ -697,6 +697,9 @@ strictMode
         maxBatchingRows: "{{ maxBatchingRows }}"
         runtimeConnection: "{{ runtimeConnection }}"
         runtimeVersion: "{{ runtimeVersion }}"
+        volumeMounts:
+          - mountPath: "{{ mountPath }}"
+            sourcePath: "{{ sourcePath }}"
     - name: importedLibraries
       value:
         - "{{ importedLibraries }}"
@@ -711,7 +714,10 @@ strictMode
       description: |
         Optional. Options for the Python UDF. [Preview](https://cloud.google.com/products/#product-launch-stages)
       value:
+        buildConnection: "{{ buildConnection }}"
         entryPoint: "{{ entryPoint }}"
+        extraPackageRepositories:
+          - "{{ extraPackageRepositories }}"
         packages:
           - "{{ packages }}"
     - name: remoteFunctionOptions
@@ -1038,9 +1044,9 @@ data__securityMode = '{{ securityMode }}',
 data__sparkOptions = '{{ sparkOptions }}',
 data__strictMode = {{ strictMode }}
 WHERE 
-projectId = '{{ projectId }}' --required
-AND datasetId = '{{ datasetId }}' --required
-AND routineId = '{{ routineId }}' --required
+dataset_id = '{{ dataset_id }}' --required
+AND routine_id = '{{ routine_id }}' --required
+AND projectId = '{{ projectId }}' --required
 RETURNING
 arguments,
 buildStatus,
@@ -1082,9 +1088,9 @@ Deletes the routine specified by routineId from the dataset. # IAM Permissions R
 
 ```sql
 DELETE FROM google.bigquery.routines
-WHERE projectId = '{{ projectId }}' --required
-AND datasetId = '{{ datasetId }}' --required
-AND routineId = '{{ routineId }}' --required
+WHERE dataset_id = '{{ dataset_id }}' --required
+AND routine_id = '{{ routine_id }}' --required
+AND projectId = '{{ projectId }}' --required
 ;
 ```
 </TabItem>

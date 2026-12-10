@@ -53,7 +53,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_environments_caches_delete"><CopyableCode code="organizations_environments_caches_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-cachesId"><code>cachesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-caches_id"><code>caches_id</code></a></td>
     <td></td>
     <td>Deletes a cache.</td>
 </tr>
@@ -73,20 +73,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-cachesId">
-    <td><CopyableCode code="cachesId" /></td>
+<tr id="parameter-caches_id">
+    <td><CopyableCode code="caches_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: cachesId)</td>
 </tr>
-<tr id="parameter-environmentsId">
-    <td><CopyableCode code="environmentsId" /></td>
+<tr id="parameter-environments_id">
+    <td><CopyableCode code="environments_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: environmentsId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
 </tbody>
 </table>
@@ -105,9 +105,9 @@ Deletes a cache.
 
 ```sql
 DELETE FROM google.apigee.caches
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND environmentsId = '{{ environmentsId }}' --required
-AND cachesId = '{{ cachesId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND environments_id = '{{ environments_id }}' --required
+AND caches_id = '{{ caches_id }}' --required
 ;
 ```
 </TabItem>

@@ -53,7 +53,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="name" /></td>
     <td><code>string</code></td>
-    <td>Identifier. Data point name, only supported for the subset of identifiable data types. For the majority of the data types, individual data points do not need to be identified and this field would be empty. Format: `users/&#123;user&#125;/dataTypes/&#123;data_type&#125;/dataPoints/&#123;data_point&#125;` Example: `users/abcd1234/dataTypes/sleep/dataPoints/a1b2c3d4-e5f6-7890-1234-567890abcdef` The `&#123;user&#125;` ID is a system-generated identifier, as described in Identity.health_user_id. The `&#123;data_type&#125;` ID corresponds to the kebab-case version of the field names in the DataPoint data union field, e.g. `heart-rate` for the `heart_rate` field. The `&#123;data_point&#125;` ID can be client-provided or system-generated. If client-provided, it must be a string of 4-63 characters, containing only lowercase letters, numbers, and hyphens.</td>
+    <td>Identifier. Data point name, only supported for the subset of identifiable data types. For the majority of the data types, individual data points do not need to be identified and this field would be empty. Format: `users/&#123;user&#125;/dataTypes/&#123;data_type&#125;/dataPoints/&#123;data_point&#125;` ## Examples: ## `users/me/dataTypes/sleep/dataPoints/a1b2c3d4-e5f6-7890-1234-567890abcdef` `users/1234567890/dataTypes/sleep/dataPoints/a1b2c3d4-e5f6-7890-1234-567890abcdef` The `&#123;user&#125;` can be either the alias `me` or the authenticated user's numeric Health User ID, which can be retrieved by calling GetIdentity (see Identity.health_user_id). The `&#123;data_type&#125;` ID corresponds to the kebab-case version of the field names in the DataPoint data union field, e.g. `heart-rate` for the `heart_rate` field. The `&#123;data_point&#125;` ID is system-generated.</td>
 </tr>
 <tr>
     <td><CopyableCode code="activeEnergyBurned" /></td>
@@ -287,7 +287,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="name" /></td>
     <td><code>string</code></td>
-    <td>Identifier. Data point name, only supported for the subset of identifiable data types. For the majority of the data types, individual data points do not need to be identified and this field would be empty. Format: `users/&#123;user&#125;/dataTypes/&#123;data_type&#125;/dataPoints/&#123;data_point&#125;` Example: `users/abcd1234/dataTypes/sleep/dataPoints/a1b2c3d4-e5f6-7890-1234-567890abcdef` The `&#123;user&#125;` ID is a system-generated identifier, as described in Identity.health_user_id. The `&#123;data_type&#125;` ID corresponds to the kebab-case version of the field names in the DataPoint data union field, e.g. `heart-rate` for the `heart_rate` field. The `&#123;data_point&#125;` ID can be client-provided or system-generated. If client-provided, it must be a string of 4-63 characters, containing only lowercase letters, numbers, and hyphens.</td>
+    <td>Identifier. Data point name, only supported for the subset of identifiable data types. For the majority of the data types, individual data points do not need to be identified and this field would be empty. Format: `users/&#123;user&#125;/dataTypes/&#123;data_type&#125;/dataPoints/&#123;data_point&#125;` ## Examples: ## `users/me/dataTypes/sleep/dataPoints/a1b2c3d4-e5f6-7890-1234-567890abcdef` `users/1234567890/dataTypes/sleep/dataPoints/a1b2c3d4-e5f6-7890-1234-567890abcdef` The `&#123;user&#125;` can be either the alias `me` or the authenticated user's numeric Health User ID, which can be retrieved by calling GetIdentity (see Identity.health_user_id). The `&#123;data_type&#125;` ID corresponds to the kebab-case version of the field names in the DataPoint data union field, e.g. `heart-rate` for the `heart_rate` field. The `&#123;data_point&#125;` ID is system-generated.</td>
 </tr>
 <tr>
     <td><CopyableCode code="activeEnergyBurned" /></td>
@@ -527,35 +527,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-usersId"><code>usersId</code></a>, <a href="#parameter-dataTypesId"><code>dataTypesId</code></a>, <a href="#parameter-dataPointsId"><code>dataPointsId</code></a></td>
+    <td><a href="#parameter-users_id"><code>users_id</code></a>, <a href="#parameter-data_types_id"><code>data_types_id</code></a>, <a href="#parameter-data_points_id"><code>data_points_id</code></a></td>
     <td></td>
     <td>Get a single identifyable data point.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-usersId"><code>usersId</code></a>, <a href="#parameter-dataTypesId"><code>dataTypesId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-users_id"><code>users_id</code></a>, <a href="#parameter-data_types_id"><code>data_types_id</code></a></td>
+    <td><a href="#parameter-data_source_family"><code>data_source_family</code></a>, <a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Query user health and fitness data points.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-usersId"><code>usersId</code></a>, <a href="#parameter-dataTypesId"><code>dataTypesId</code></a></td>
+    <td><a href="#parameter-users_id"><code>users_id</code></a>, <a href="#parameter-data_types_id"><code>data_types_id</code></a></td>
     <td></td>
     <td>Creates a single identifiable data point.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-usersId"><code>usersId</code></a>, <a href="#parameter-dataTypesId"><code>dataTypesId</code></a>, <a href="#parameter-dataPointsId"><code>dataPointsId</code></a></td>
+    <td><a href="#parameter-users_id"><code>users_id</code></a>, <a href="#parameter-data_types_id"><code>data_types_id</code></a>, <a href="#parameter-data_points_id"><code>data_points_id</code></a></td>
     <td></td>
     <td>Updates a single identifiable data point. If a data point with the specified `name` is not found, the request will fail.</td>
 </tr>
 <tr>
     <td><a href="#batch_delete"><CopyableCode code="batch_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-usersId"><code>usersId</code></a>, <a href="#parameter-dataTypesId"><code>dataTypesId</code></a></td>
+    <td><a href="#parameter-users_id"><code>users_id</code></a>, <a href="#parameter-data_types_id"><code>data_types_id</code></a></td>
     <td></td>
     <td>Delete a batch of identifyable data points.</td>
 </tr>
@@ -571,7 +571,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-usersId"><code>usersId</code></a>, <a href="#parameter-dataTypesId"><code>dataTypesId</code></a>, <a href="#parameter-dataPointsId"><code>dataPointsId</code></a></td>
     <td><a href="#parameter-partialData"><code>partialData</code></a></td>
-    <td>Exports exercise data in TCX format. **IMPORTANT:** HTTP clients must append `?alt=media` to the request URL to download the raw TCX file. Example: `https://health.googleapis.com/v4/users/me/dataTypes/exercise/dataPoints/EXERCISE_ID:exportExerciseTcx?alt=media` Without `alt=media`, the server returns a JSON response (`ExportExerciseTcxResponse`) which is intended primarily for gRPC clients. **Note:** While the Authorization section below states that any one of the listed scopes is accepted, this specific method requires the user to provide both one of the `activity_and_fitness` scopes (`normal` or `readonly`) AND one of the `location` scopes (`normal` or `readonly`) in their access token to succeed.</td>
+    <td>Exports exercise data in TCX format. **IMPORTANT:** HTTP clients must append `?alt=media` to the request URL to download the raw TCX file. ## Examples: ## `https://health.googleapis.com/v4/users/me/dataTypes/exercise/dataPoints/EXERCISE_ID:exportExerciseTcx?alt=media` `https://health.googleapis.com/v4/users/1234567890/dataTypes/exercise/dataPoints/EXERCISE_ID:exportExerciseTcx?alt=media` Without `alt=media`, the server returns a JSON response (`ExportExerciseTcxResponse`) which is intended primarily for gRPC clients. **Note:** While the Authorization section below states that any one of the listed scopes is accepted, this specific method requires the user to provide both one of the `activity_and_fitness` scopes (`normal` or `readonly`) AND one of the `location` scopes (`normal` or `readonly`) in their access token to succeed.</td>
 </tr>
 <tr>
     <td><a href="#reconcile"><CopyableCode code="reconcile" /></a></td>
@@ -613,15 +613,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-data_points_id">
+    <td><CopyableCode code="data_points_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: dataPointsId)</td>
+</tr>
+<tr id="parameter-data_types_id">
+    <td><CopyableCode code="data_types_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: dataTypesId)</td>
+</tr>
 <tr id="parameter-usersId">
     <td><CopyableCode code="usersId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-users_id">
+    <td><CopyableCode code="users_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: usersId)</td>
+</tr>
 <tr id="parameter-dataSourceFamily">
     <td><CopyableCode code="dataSourceFamily" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-data_source_family">
+    <td><CopyableCode code="data_source_family" /></td>
+    <td><code>string</code></td>
+    <td> (wire: dataSourceFamily)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
@@ -637,6 +657,16 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><CopyableCode code="pageToken" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
+    <td><code>integer (int32)</code></td>
+    <td> (wire: pageSize)</td>
+</tr>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
+    <td><code>string</code></td>
+    <td> (wire: pageToken)</td>
 </tr>
 <tr id="parameter-partialData">
     <td><CopyableCode code="partialData" /></td>
@@ -706,9 +736,9 @@ timeInHeartRateZone,
 vo2Max,
 weight
 FROM google.health.data_points
-WHERE usersId = '{{ usersId }}' -- required
-AND dataTypesId = '{{ dataTypesId }}' -- required
-AND dataPointsId = '{{ dataPointsId }}' -- required
+WHERE users_id = '{{ users_id }}' -- required
+AND data_types_id = '{{ data_types_id }}' -- required
+AND data_points_id = '{{ data_points_id }}' -- required
 ;
 ```
 </TabItem>
@@ -763,11 +793,12 @@ timeInHeartRateZone,
 vo2Max,
 weight
 FROM google.health.data_points
-WHERE usersId = '{{ usersId }}' -- required
-AND dataTypesId = '{{ dataTypesId }}' -- required
+WHERE users_id = '{{ users_id }}' -- required
+AND data_types_id = '{{ data_types_id }}' -- required
+AND data_source_family = '{{ data_source_family }}'
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -833,8 +864,8 @@ data__symptoms,
 data__timeInHeartRateZone,
 data__vo2Max,
 data__weight,
-usersId,
-dataTypesId
+users_id,
+data_types_id
 )
 SELECT 
 '{{ activeEnergyBurned }}',
@@ -881,8 +912,8 @@ SELECT
 '{{ timeInHeartRateZone }}',
 '{{ vo2Max }}',
 '{{ weight }}',
-'{{ usersId }}',
-'{{ dataTypesId }}'
+'{{ users_id }}',
+'{{ data_types_id }}'
 RETURNING
 name,
 done,
@@ -897,11 +928,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: data_points
   props:
-    - name: usersId
-      value: "{{ usersId }}"
+    - name: users_id
+      value: "{{ users_id }}"
       description: Required parameter for the data_points resource.
-    - name: dataTypesId
-      value: "{{ dataTypesId }}"
+    - name: data_types_id
+      value: "{{ data_types_id }}"
       description: Required parameter for the data_points resource.
     - name: activeEnergyBurned
       description: |
@@ -1540,6 +1571,9 @@ response
       description: |
         Optional. Data for points in the \`heart-rate-variability\` sample data type collection.
       value:
+        metadata:
+          highFrequencyPower: {{ highFrequencyPower }}
+          lowFrequencyPower: {{ lowFrequencyPower }}
         rootMeanSquareOfSuccessiveDifferencesMilliseconds: {{ rootMeanSquareOfSuccessiveDifferencesMilliseconds }}
         sampleTime:
           civilTime:
@@ -1721,7 +1755,7 @@ response
     - name: name
       value: "{{ name }}"
       description: |
-        Identifier. Data point name, only supported for the subset of identifiable data types. For the majority of the data types, individual data points do not need to be identified and this field would be empty. Format: \`users/{user}/dataTypes/{data_type}/dataPoints/{data_point}\` Example: \`users/abcd1234/dataTypes/sleep/dataPoints/a1b2c3d4-e5f6-7890-1234-567890abcdef\` The \`{user}\` ID is a system-generated identifier, as described in Identity.health_user_id. The \`{data_type}\` ID corresponds to the kebab-case version of the field names in the DataPoint data union field, e.g. \`heart-rate\` for the \`heart_rate\` field. The \`{data_point}\` ID can be client-provided or system-generated. If client-provided, it must be a string of 4-63 characters, containing only lowercase letters, numbers, and hyphens.
+        Identifier. Data point name, only supported for the subset of identifiable data types. For the majority of the data types, individual data points do not need to be identified and this field would be empty. Format: \`users/{user}/dataTypes/{data_type}/dataPoints/{data_point}\` ## Examples: ## \`users/me/dataTypes/sleep/dataPoints/a1b2c3d4-e5f6-7890-1234-567890abcdef\` \`users/1234567890/dataTypes/sleep/dataPoints/a1b2c3d4-e5f6-7890-1234-567890abcdef\` The \`{user}\` can be either the alias \`me\` or the authenticated user's numeric Health User ID, which can be retrieved by calling GetIdentity (see Identity.health_user_id). The \`{data_type}\` ID corresponds to the kebab-case version of the field names in the DataPoint data union field, e.g. \`heart-rate\` for the \`heart_rate\` field. The \`{data_point}\` ID is system-generated.
     - name: nutritionLog
       description: |
         Optional. Data for points in the \`nutrition-log\` session data type collection.
@@ -1793,6 +1827,7 @@ response
               seconds: {{ seconds }}
           physicalTime: "{{ physicalTime }}"
           utcOffset: "{{ utcOffset }}"
+        testType: "{{ testType }}"
     - name: oxygenSaturation
       description: |
         Optional. Data for points in the \`oxygen-saturation\` sample data type collection.
@@ -2175,9 +2210,9 @@ data__timeInHeartRateZone = '{{ timeInHeartRateZone }}',
 data__vo2Max = '{{ vo2Max }}',
 data__weight = '{{ weight }}'
 WHERE 
-usersId = '{{ usersId }}' --required
-AND dataTypesId = '{{ dataTypesId }}' --required
-AND dataPointsId = '{{ dataPointsId }}' --required
+users_id = '{{ users_id }}' --required
+AND data_types_id = '{{ data_types_id }}' --required
+AND data_points_id = '{{ data_points_id }}' --required
 RETURNING
 name,
 done,
@@ -2203,8 +2238,8 @@ Delete a batch of identifyable data points.
 
 ```sql
 DELETE FROM google.health.data_points
-WHERE usersId = '{{ usersId }}' --required
-AND dataTypesId = '{{ dataTypesId }}' --required
+WHERE users_id = '{{ users_id }}' --required
+AND data_types_id = '{{ data_types_id }}' --required
 ;
 ```
 </TabItem>
@@ -2212,6 +2247,8 @@ AND dataTypesId = '{{ dataTypesId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="daily_roll_up"
@@ -2243,7 +2280,7 @@ EXEC google.health.data_points.daily_roll_up
 </TabItem>
 <TabItem value="export_exercise_tcx">
 
-Exports exercise data in TCX format. **IMPORTANT:** HTTP clients must append `?alt=media` to the request URL to download the raw TCX file. Example: `https://health.googleapis.com/v4/users/me/dataTypes/exercise/dataPoints/EXERCISE_ID:exportExerciseTcx?alt=media` Without `alt=media`, the server returns a JSON response (`ExportExerciseTcxResponse`) which is intended primarily for gRPC clients. **Note:** While the Authorization section below states that any one of the listed scopes is accepted, this specific method requires the user to provide both one of the `activity_and_fitness` scopes (`normal` or `readonly`) AND one of the `location` scopes (`normal` or `readonly`) in their access token to succeed.
+Exports exercise data in TCX format. **IMPORTANT:** HTTP clients must append `?alt=media` to the request URL to download the raw TCX file. ## Examples: ## `https://health.googleapis.com/v4/users/me/dataTypes/exercise/dataPoints/EXERCISE_ID:exportExerciseTcx?alt=media` `https://health.googleapis.com/v4/users/1234567890/dataTypes/exercise/dataPoints/EXERCISE_ID:exportExerciseTcx?alt=media` Without `alt=media`, the server returns a JSON response (`ExportExerciseTcxResponse`) which is intended primarily for gRPC clients. **Note:** While the Authorization section below states that any one of the listed scopes is accepted, this specific method requires the user to provide both one of the `activity_and_fitness` scopes (`normal` or `readonly`) AND one of the `location` scopes (`normal` or `readonly`) in their access token to succeed.
 
 ```sql
 EXEC google.health.data_points.export_exercise_tcx 

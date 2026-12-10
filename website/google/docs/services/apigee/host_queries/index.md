@@ -157,21 +157,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_host_queries_get"><CopyableCode code="organizations_host_queries_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-hostQueriesId"><code>hostQueriesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-host_queries_id"><code>host_queries_id</code></a></td>
     <td></td>
     <td>Get status of a query submitted at host level. If the query is still in progress, the `state` is set to "running" After the query has completed successfully, `state` is set to "completed"</td>
 </tr>
 <tr>
     <td><a href="#organizations_host_queries_list"><CopyableCode code="organizations_host_queries_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
-    <td><a href="#parameter-dataset"><code>dataset</code></a>, <a href="#parameter-envgroupHostname"><code>envgroupHostname</code></a>, <a href="#parameter-from"><code>from</code></a>, <a href="#parameter-inclQueriesWithoutReport"><code>inclQueriesWithoutReport</code></a>, <a href="#parameter-status"><code>status</code></a>, <a href="#parameter-submittedBy"><code>submittedBy</code></a>, <a href="#parameter-to"><code>to</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
+    <td><a href="#parameter-dataset"><code>dataset</code></a>, <a href="#parameter-envgroup_hostname"><code>envgroup_hostname</code></a>, <a href="#parameter-from"><code>from</code></a>, <a href="#parameter-incl_queries_without_report"><code>incl_queries_without_report</code></a>, <a href="#parameter-status"><code>status</code></a>, <a href="#parameter-submitted_by"><code>submitted_by</code></a>, <a href="#parameter-to"><code>to</code></a></td>
     <td>Return a list of Asynchronous Queries at host level.</td>
 </tr>
 <tr>
     <td><a href="#organizations_host_queries_create"><CopyableCode code="organizations_host_queries_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
     <td></td>
     <td>Submit a query at host level to be processed in the background. If the submission of the query succeeds, the API returns a 201 status and an ID that refer to the query. In addition to the HTTP status 201, the `state` of "enqueued" means that the request succeeded.</td>
 </tr>
@@ -191,45 +191,45 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-hostQueriesId">
-    <td><CopyableCode code="hostQueriesId" /></td>
+<tr id="parameter-host_queries_id">
+    <td><CopyableCode code="host_queries_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: hostQueriesId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
 <tr id="parameter-dataset">
     <td><CopyableCode code="dataset" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-envgroupHostname">
-    <td><CopyableCode code="envgroupHostname" /></td>
+<tr id="parameter-envgroup_hostname">
+    <td><CopyableCode code="envgroup_hostname" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: envgroupHostname)</td>
 </tr>
 <tr id="parameter-from">
     <td><CopyableCode code="from" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-inclQueriesWithoutReport">
-    <td><CopyableCode code="inclQueriesWithoutReport" /></td>
+<tr id="parameter-incl_queries_without_report">
+    <td><CopyableCode code="incl_queries_without_report" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: inclQueriesWithoutReport)</td>
 </tr>
 <tr id="parameter-status">
     <td><CopyableCode code="status" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-submittedBy">
-    <td><CopyableCode code="submittedBy" /></td>
+<tr id="parameter-submitted_by">
+    <td><CopyableCode code="submitted_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: submittedBy)</td>
 </tr>
 <tr id="parameter-to">
     <td><CopyableCode code="to" /></td>
@@ -268,8 +268,8 @@ self,
 state,
 updated
 FROM google.apigee.host_queries
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND hostQueriesId = '{{ hostQueriesId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND host_queries_id = '{{ host_queries_id }}' -- required
 ;
 ```
 </TabItem>
@@ -281,13 +281,13 @@ Return a list of Asynchronous Queries at host level.
 SELECT
 queries
 FROM google.apigee.host_queries
-WHERE organizationsId = '{{ organizationsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
 AND dataset = '{{ dataset }}'
-AND envgroupHostname = '{{ envgroupHostname }}'
+AND envgroup_hostname = '{{ envgroup_hostname }}'
 AND from = '{{ from }}'
-AND inclQueriesWithoutReport = '{{ inclQueriesWithoutReport }}'
+AND incl_queries_without_report = '{{ incl_queries_without_report }}'
 AND status = '{{ status }}'
-AND submittedBy = '{{ submittedBy }}'
+AND submitted_by = '{{ submitted_by }}'
 AND to = '{{ to }}'
 ;
 ```
@@ -321,7 +321,7 @@ data__name,
 data__outputFormat,
 data__reportDefinitionId,
 data__timeRange,
-organizationsId
+organizations_id
 )
 SELECT 
 '{{ csvDelimiter }}',
@@ -335,7 +335,7 @@ SELECT
 '{{ outputFormat }}',
 '{{ reportDefinitionId }}',
 '{{ timeRange }}',
-'{{ organizationsId }}'
+'{{ organizations_id }}'
 RETURNING
 name,
 created,
@@ -358,8 +358,8 @@ updated
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: host_queries
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the host_queries resource.
     - name: csvDelimiter
       value: "{{ csvDelimiter }}"

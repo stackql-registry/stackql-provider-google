@@ -127,56 +127,56 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-consentStoresId"><code>consentStoresId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-datasets_id"><code>datasets_id</code></a>, <a href="#parameter-consent_stores_id"><code>consent_stores_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the specified consent store.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-datasets_id"><code>datasets_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists the consent stores in the specified dataset.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a></td>
-    <td><a href="#parameter-consentStoreId"><code>consentStoreId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-datasets_id"><code>datasets_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-consent_store_id"><code>consent_store_id</code></a></td>
     <td>Creates a new consent store in the parent dataset. Attempting to create a consent store with the same ID as an existing store fails with an ALREADY_EXISTS error.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-consentStoresId"><code>consentStoresId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-datasets_id"><code>datasets_id</code></a>, <a href="#parameter-consent_stores_id"><code>consent_stores_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the specified consent store.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-consentStoresId"><code>consentStoresId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-datasets_id"><code>datasets_id</code></a>, <a href="#parameter-consent_stores_id"><code>consent_stores_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes the specified consent store and removes all the consent store's data.</td>
 </tr>
 <tr>
     <td><a href="#check_data_access"><CopyableCode code="check_data_access" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-consentStoresId"><code>consentStoresId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-consentStoresId"><code>consentStoresId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Checks if a particular data_id of a User data mapping in the specified consent store is consented for the specified use.</td>
 </tr>
 <tr>
     <td><a href="#evaluate_user_consents"><CopyableCode code="evaluate_user_consents" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-consentStoresId"><code>consentStoresId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-consentStoresId"><code>consentStoresId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Evaluates the user's Consents for all matching User data mappings. Note: User data mappings are indexed asynchronously, which can cause a slight delay between the time mappings are created or updated and when they are included in EvaluateUserConsents results.</td>
 </tr>
 <tr>
     <td><a href="#query_accessible_data"><CopyableCode code="query_accessible_data" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-consentStoresId"><code>consentStoresId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-consentStoresId"><code>consentStoresId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Queries all data_ids that are consented for a specified use in the given consent store and writes them to a specified destination. The returned Operation includes a progress counter for the number of User data mappings processed. If the request is successful, a detailed response is returned of type QueryAccessibleDataResponse, contained in the response field when the operation finishes. The metadata field type is OperationMetadata. Errors are logged to Cloud Logging (see [Viewing error logs in Cloud Logging](https://cloud.google.com/healthcare/docs/how-tos/logging)). For example, the following sample log entry shows a `failed to evaluate consent policy` error that occurred during a QueryAccessibleData call to consent store `projects/&#123;project_id&#125;/locations/&#123;location_id&#125;/datasets/&#123;dataset_id&#125;/consentStores/&#123;consent_store_id&#125;`. ```json jsonPayload: &#123; @type: "type.googleapis.com/google.cloud.healthcare.logging.QueryAccessibleDataLogEntry" error: &#123; code: 9 message: "failed to evaluate consent policy" &#125; resourceName: "projects/&#123;project_id&#125;/locations/&#123;location_id&#125;/datasets/&#123;dataset_id&#125;/consentStores/&#123;consent_store_id&#125;/consents/&#123;consent_id&#125;" &#125; logName: "projects/&#123;project_id&#125;/logs/healthcare.googleapis.com%2Fquery_accessible_data" operation: &#123; id: "projects/&#123;project_id&#125;/locations/&#123;location_id&#125;/datasets/&#123;dataset_id&#125;/operations/&#123;operation_id&#125;" producer: "healthcare.googleapis.com/QueryAccessibleData" &#125; receiveTimestamp: "TIMESTAMP" resource: &#123; labels: &#123; consent_store_id: "&#123;consent_store_id&#125;" dataset_id: "&#123;dataset_id&#125;" location: "&#123;location_id&#125;" project_id: "&#123;project_id&#125;" &#125; type: "healthcare_consent_store" &#125; severity: "ERROR" timestamp: "TIMESTAMP" ```</td>
 </tr>
@@ -201,45 +201,60 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-consent_stores_id">
+    <td><CopyableCode code="consent_stores_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: consentStoresId)</td>
+</tr>
 <tr id="parameter-datasetsId">
     <td><CopyableCode code="datasetsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-datasets_id">
+    <td><CopyableCode code="datasets_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: datasetsId)</td>
 </tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-consentStoreId">
-    <td><CopyableCode code="consentStoreId" /></td>
+<tr id="parameter-consent_store_id">
+    <td><CopyableCode code="consent_store_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: consentStoreId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -264,10 +279,10 @@ defaultConsentTtl,
 enableConsentCreateOnUpdate,
 labels
 FROM google.healthcare.consent_stores
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND datasetsId = '{{ datasetsId }}' -- required
-AND consentStoresId = '{{ consentStoresId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND datasets_id = '{{ datasets_id }}' -- required
+AND consent_stores_id = '{{ consent_stores_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -282,12 +297,12 @@ defaultConsentTtl,
 enableConsentCreateOnUpdate,
 labels
 FROM google.healthcare.consent_stores
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND datasetsId = '{{ datasetsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND datasets_id = '{{ datasets_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -313,20 +328,20 @@ data__defaultConsentTtl,
 data__enableConsentCreateOnUpdate,
 data__labels,
 data__name,
+locations_id,
+datasets_id,
 projectsId,
-locationsId,
-datasetsId,
-consentStoreId
+consent_store_id
 )
 SELECT 
 '{{ defaultConsentTtl }}',
 {{ enableConsentCreateOnUpdate }},
 '{{ labels }}',
 '{{ name }}',
+'{{ locations_id }}',
+'{{ datasets_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ datasetsId }}',
-'{{ consentStoreId }}'
+'{{ consent_store_id }}'
 RETURNING
 name,
 defaultConsentTtl,
@@ -340,14 +355,14 @@ labels
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: consent_stores
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the consent_stores resource.
+    - name: datasets_id
+      value: "{{ datasets_id }}"
+      description: Required parameter for the consent_stores resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the consent_stores resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the consent_stores resource.
-    - name: datasetsId
-      value: "{{ datasetsId }}"
       description: Required parameter for the consent_stores resource.
     - name: defaultConsentTtl
       value: "{{ defaultConsentTtl }}"
@@ -365,8 +380,8 @@ labels
       value: "{{ name }}"
       description: |
         Identifier. Resource name of the consent store, of the form \`projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/consentStores/{consent_store_id}\`. Cannot be changed after creation.
-    - name: consentStoreId
-      value: "{{ consentStoreId }}"
+    - name: consent_store_id
+      value: "{{ consent_store_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -393,11 +408,11 @@ data__enableConsentCreateOnUpdate = {{ enableConsentCreateOnUpdate }},
 data__labels = '{{ labels }}',
 data__name = '{{ name }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND datasetsId = '{{ datasetsId }}' --required
-AND consentStoresId = '{{ consentStoresId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND datasets_id = '{{ datasets_id }}' --required
+AND consent_stores_id = '{{ consent_stores_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 defaultConsentTtl,
@@ -422,10 +437,10 @@ Deletes the specified consent store and removes all the consent store's data.
 
 ```sql
 DELETE FROM google.healthcare.consent_stores
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND datasetsId = '{{ datasetsId }}' --required
-AND consentStoresId = '{{ consentStoresId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND datasets_id = '{{ datasets_id }}' --required
+AND consent_stores_id = '{{ consent_stores_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -433,6 +448,8 @@ AND consentStoresId = '{{ consentStoresId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="check_data_access"
@@ -448,10 +465,10 @@ Checks if a particular data_id of a User data mapping in the specified consent s
 
 ```sql
 EXEC google.healthcare.consent_stores.check_data_access 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @datasetsId='{{ datasetsId }}' --required, 
-@consentStoresId='{{ consentStoresId }}' --required 
+@consentStoresId='{{ consentStoresId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "consentList": "{{ consentList }}", 
@@ -468,10 +485,10 @@ Evaluates the user's Consents for all matching User data mappings. Note: User da
 
 ```sql
 EXEC google.healthcare.consent_stores.evaluate_user_consents 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @datasetsId='{{ datasetsId }}' --required, 
-@consentStoresId='{{ consentStoresId }}' --required 
+@consentStoresId='{{ consentStoresId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "consentList": "{{ consentList }}", 
@@ -491,10 +508,10 @@ Queries all data_ids that are consented for a specified use in the given consent
 
 ```sql
 EXEC google.healthcare.consent_stores.query_accessible_data 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @datasetsId='{{ datasetsId }}' --required, 
-@consentStoresId='{{ consentStoresId }}' --required 
+@consentStoresId='{{ consentStoresId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "gcsDestination": "{{ gcsDestination }}", 

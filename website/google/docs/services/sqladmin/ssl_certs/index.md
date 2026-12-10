@@ -142,28 +142,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-sha1Fingerprint"><code>sha1Fingerprint</code></a></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-sha_1_fingerprint"><code>sha_1_fingerprint</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td></td>
     <td>Retrieves a particular SSL certificate. Does not include the private key (required for usage). The private key must be saved from the response to initial creation.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td></td>
     <td>Lists all of the current SSL certificates for the instance.</td>
 </tr>
 <tr>
     <td><a href="#insert"><CopyableCode code="insert" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td></td>
     <td>Creates an SSL certificate and returns it along with the private key and server certificate authority. The new certificate will not be usable until the instance is restarted.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-sha1Fingerprint"><code>sha1Fingerprint</code></a></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-sha_1_fingerprint"><code>sha_1_fingerprint</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td></td>
     <td>Deletes the SSL certificate. For First Generation instances, the certificate remains valid until the instance is restarted.</td>
 </tr>
@@ -191,12 +191,12 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-sha1Fingerprint">
-    <td><CopyableCode code="sha1Fingerprint" /></td>
+<tr id="parameter-sha_1_fingerprint">
+    <td><CopyableCode code="sha_1_fingerprint" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: sha1Fingerprint)</td>
 </tr>
 </tbody>
 </table>
@@ -226,9 +226,9 @@ kind,
 selfLink,
 sha1Fingerprint
 FROM google.sqladmin.ssl_certs
-WHERE project = '{{ project }}' -- required
-AND instance = '{{ instance }}' -- required
-AND sha1Fingerprint = '{{ sha1Fingerprint }}' -- required
+WHERE instance = '{{ instance }}' -- required
+AND sha_1_fingerprint = '{{ sha_1_fingerprint }}' -- required
+AND project = '{{ project }}' -- required
 ;
 ```
 </TabItem>
@@ -241,8 +241,8 @@ SELECT
 items,
 kind
 FROM google.sqladmin.ssl_certs
-WHERE project = '{{ project }}' -- required
-AND instance = '{{ instance }}' -- required
+WHERE instance = '{{ instance }}' -- required
+AND project = '{{ project }}' -- required
 ;
 ```
 </TabItem>
@@ -265,13 +265,13 @@ Creates an SSL certificate and returns it along with the private key and server 
 ```sql
 INSERT INTO google.sqladmin.ssl_certs (
 data__commonName,
-project,
-instance
+instance,
+project
 )
 SELECT 
 '{{ commonName }}',
-'{{ project }}',
-'{{ instance }}'
+'{{ instance }}',
+'{{ project }}'
 RETURNING
 clientCert,
 kind,
@@ -285,11 +285,11 @@ serverCaCert
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: ssl_certs
   props:
-    - name: project
-      value: "{{ project }}"
-      description: Required parameter for the ssl_certs resource.
     - name: instance
       value: "{{ instance }}"
+      description: Required parameter for the ssl_certs resource.
+    - name: project
+      value: "{{ project }}"
       description: Required parameter for the ssl_certs resource.
     - name: commonName
       value: "{{ commonName }}"
@@ -315,9 +315,9 @@ Deletes the SSL certificate. For First Generation instances, the certificate rem
 
 ```sql
 DELETE FROM google.sqladmin.ssl_certs
-WHERE project = '{{ project }}' --required
-AND instance = '{{ instance }}' --required
-AND sha1Fingerprint = '{{ sha1Fingerprint }}' --required
+WHERE instance = '{{ instance }}' --required
+AND sha_1_fingerprint = '{{ sha_1_fingerprint }}' --required
+AND project = '{{ project }}' --required
 ;
 ```
 </TabItem>

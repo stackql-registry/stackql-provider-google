@@ -70,6 +70,11 @@ The following fields are returned by `SELECT` queries:
     <td></td>
 </tr>
 <tr>
+    <td><CopyableCode code="deletionNotificationsEnabled" /></td>
+    <td><code>boolean</code></td>
+    <td></td>
+</tr>
+<tr>
     <td><CopyableCode code="description" /></td>
     <td><code>string</code></td>
     <td></td>
@@ -121,6 +126,11 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="dataset" /></td>
     <td><code>string</code></td>
+    <td></td>
+</tr>
+<tr>
+    <td><CopyableCode code="deletionNotificationsEnabled" /></td>
+    <td><code>boolean</code></td>
     <td></td>
 </tr>
 <tr>
@@ -178,6 +188,11 @@ The following fields are returned by `SELECT` queries:
     <td></td>
 </tr>
 <tr>
+    <td><CopyableCode code="deletionNotificationsEnabled" /></td>
+    <td><code>boolean</code></td>
+    <td></td>
+</tr>
+<tr>
     <td><CopyableCode code="description" /></td>
     <td><code>string</code></td>
     <td></td>
@@ -229,6 +244,11 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="dataset" /></td>
     <td><code>string</code></td>
+    <td></td>
+</tr>
+<tr>
+    <td><CopyableCode code="deletionNotificationsEnabled" /></td>
+    <td><code>boolean</code></td>
     <td></td>
 </tr>
 <tr>
@@ -286,6 +306,11 @@ The following fields are returned by `SELECT` queries:
     <td></td>
 </tr>
 <tr>
+    <td><CopyableCode code="deletionNotificationsEnabled" /></td>
+    <td><code>boolean</code></td>
+    <td></td>
+</tr>
+<tr>
     <td><CopyableCode code="description" /></td>
     <td><code>string</code></td>
     <td></td>
@@ -337,6 +362,11 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="dataset" /></td>
     <td><code>string</code></td>
+    <td></td>
+</tr>
+<tr>
+    <td><CopyableCode code="deletionNotificationsEnabled" /></td>
+    <td><code>boolean</code></td>
     <td></td>
 </tr>
 <tr>
@@ -387,105 +417,105 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#folders_big_query_exports_get"><CopyableCode code="folders_big_query_exports_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-bigQueryExportsId"><code>bigQueryExportsId</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-big_query_exports_id"><code>big_query_exports_id</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#organizations_big_query_exports_get"><CopyableCode code="organizations_big_query_exports_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-bigQueryExportsId"><code>bigQueryExportsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-big_query_exports_id"><code>big_query_exports_id</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_big_query_exports_get"><CopyableCode code="projects_big_query_exports_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-bigQueryExportsId"><code>bigQueryExportsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-big_query_exports_id"><code>big_query_exports_id</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#folders_big_query_exports_list"><CopyableCode code="folders_big_query_exports_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#organizations_big_query_exports_list"><CopyableCode code="organizations_big_query_exports_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_big_query_exports_list"><CopyableCode code="projects_big_query_exports_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#folders_big_query_exports_create"><CopyableCode code="folders_big_query_exports_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a></td>
-    <td><a href="#parameter-bigQueryExportId"><code>bigQueryExportId</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a></td>
+    <td><a href="#parameter-big_query_export_id"><code>big_query_export_id</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#organizations_big_query_exports_create"><CopyableCode code="organizations_big_query_exports_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
-    <td><a href="#parameter-bigQueryExportId"><code>bigQueryExportId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
+    <td><a href="#parameter-big_query_export_id"><code>big_query_export_id</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_big_query_exports_create"><CopyableCode code="projects_big_query_exports_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td><a href="#parameter-bigQueryExportId"><code>bigQueryExportId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a></td>
+    <td><a href="#parameter-big_query_export_id"><code>big_query_export_id</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#folders_big_query_exports_patch"><CopyableCode code="folders_big_query_exports_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-bigQueryExportsId"><code>bigQueryExportsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-big_query_exports_id"><code>big_query_exports_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#organizations_big_query_exports_patch"><CopyableCode code="organizations_big_query_exports_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-bigQueryExportsId"><code>bigQueryExportsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-big_query_exports_id"><code>big_query_exports_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_big_query_exports_patch"><CopyableCode code="projects_big_query_exports_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-bigQueryExportsId"><code>bigQueryExportsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-big_query_exports_id"><code>big_query_exports_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#folders_big_query_exports_delete"><CopyableCode code="folders_big_query_exports_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-bigQueryExportsId"><code>bigQueryExportsId</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-big_query_exports_id"><code>big_query_exports_id</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#organizations_big_query_exports_delete"><CopyableCode code="organizations_big_query_exports_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-bigQueryExportsId"><code>bigQueryExportsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-big_query_exports_id"><code>big_query_exports_id</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_big_query_exports_delete"><CopyableCode code="projects_big_query_exports_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-bigQueryExportsId"><code>bigQueryExportsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-big_query_exports_id"><code>big_query_exports_id</code></a></td>
     <td></td>
     <td></td>
 </tr>
@@ -505,45 +535,45 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-bigQueryExportsId">
-    <td><CopyableCode code="bigQueryExportsId" /></td>
+<tr id="parameter-big_query_exports_id">
+    <td><CopyableCode code="big_query_exports_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: bigQueryExportsId)</td>
 </tr>
-<tr id="parameter-foldersId">
-    <td><CopyableCode code="foldersId" /></td>
+<tr id="parameter-folders_id">
+    <td><CopyableCode code="folders_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: foldersId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
 </tr>
-<tr id="parameter-bigQueryExportId">
-    <td><CopyableCode code="bigQueryExportId" /></td>
+<tr id="parameter-big_query_export_id">
+    <td><CopyableCode code="big_query_export_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: bigQueryExportId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -570,14 +600,15 @@ SELECT
 name,
 createTime,
 dataset,
+deletionNotificationsEnabled,
 description,
 filter,
 mostRecentEditor,
 principal,
 updateTime
 FROM google.securitycenter.big_query_exports
-WHERE foldersId = '{{ foldersId }}' -- required
-AND bigQueryExportsId = '{{ bigQueryExportsId }}' -- required
+WHERE folders_id = '{{ folders_id }}' -- required
+AND big_query_exports_id = '{{ big_query_exports_id }}' -- required
 ;
 ```
 </TabItem>
@@ -590,14 +621,15 @@ SELECT
 name,
 createTime,
 dataset,
+deletionNotificationsEnabled,
 description,
 filter,
 mostRecentEditor,
 principal,
 updateTime
 FROM google.securitycenter.big_query_exports
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND bigQueryExportsId = '{{ bigQueryExportsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND big_query_exports_id = '{{ big_query_exports_id }}' -- required
 ;
 ```
 </TabItem>
@@ -610,14 +642,15 @@ SELECT
 name,
 createTime,
 dataset,
+deletionNotificationsEnabled,
 description,
 filter,
 mostRecentEditor,
 principal,
 updateTime
 FROM google.securitycenter.big_query_exports
-WHERE projectsId = '{{ projectsId }}' -- required
-AND bigQueryExportsId = '{{ bigQueryExportsId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND big_query_exports_id = '{{ big_query_exports_id }}' -- required
 ;
 ```
 </TabItem>
@@ -630,15 +663,16 @@ SELECT
 name,
 createTime,
 dataset,
+deletionNotificationsEnabled,
 description,
 filter,
 mostRecentEditor,
 principal,
 updateTime
 FROM google.securitycenter.big_query_exports
-WHERE foldersId = '{{ foldersId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE folders_id = '{{ folders_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -651,15 +685,16 @@ SELECT
 name,
 createTime,
 dataset,
+deletionNotificationsEnabled,
 description,
 filter,
 mostRecentEditor,
 principal,
 updateTime
 FROM google.securitycenter.big_query_exports
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -672,15 +707,16 @@ SELECT
 name,
 createTime,
 dataset,
+deletionNotificationsEnabled,
 description,
 filter,
 mostRecentEditor,
 principal,
 updateTime
 FROM google.securitycenter.big_query_exports
-WHERE projectsId = '{{ projectsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE projects_id = '{{ projects_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -705,23 +741,26 @@ No description available.
 ```sql
 INSERT INTO google.securitycenter.big_query_exports (
 data__dataset,
+data__deletionNotificationsEnabled,
 data__description,
 data__filter,
 data__name,
-foldersId,
-bigQueryExportId
+folders_id,
+big_query_export_id
 )
 SELECT 
 '{{ dataset }}',
+{{ deletionNotificationsEnabled }},
 '{{ description }}',
 '{{ filter }}',
 '{{ name }}',
-'{{ foldersId }}',
-'{{ bigQueryExportId }}'
+'{{ folders_id }}',
+'{{ big_query_export_id }}'
 RETURNING
 name,
 createTime,
 dataset,
+deletionNotificationsEnabled,
 description,
 filter,
 mostRecentEditor,
@@ -737,23 +776,26 @@ No description available.
 ```sql
 INSERT INTO google.securitycenter.big_query_exports (
 data__dataset,
+data__deletionNotificationsEnabled,
 data__description,
 data__filter,
 data__name,
-organizationsId,
-bigQueryExportId
+organizations_id,
+big_query_export_id
 )
 SELECT 
 '{{ dataset }}',
+{{ deletionNotificationsEnabled }},
 '{{ description }}',
 '{{ filter }}',
 '{{ name }}',
-'{{ organizationsId }}',
-'{{ bigQueryExportId }}'
+'{{ organizations_id }}',
+'{{ big_query_export_id }}'
 RETURNING
 name,
 createTime,
 dataset,
+deletionNotificationsEnabled,
 description,
 filter,
 mostRecentEditor,
@@ -769,23 +811,26 @@ No description available.
 ```sql
 INSERT INTO google.securitycenter.big_query_exports (
 data__dataset,
+data__deletionNotificationsEnabled,
 data__description,
 data__filter,
 data__name,
-projectsId,
-bigQueryExportId
+projects_id,
+big_query_export_id
 )
 SELECT 
 '{{ dataset }}',
+{{ deletionNotificationsEnabled }},
 '{{ description }}',
 '{{ filter }}',
 '{{ name }}',
-'{{ projectsId }}',
-'{{ bigQueryExportId }}'
+'{{ projects_id }}',
+'{{ big_query_export_id }}'
 RETURNING
 name,
 createTime,
 dataset,
+deletionNotificationsEnabled,
 description,
 filter,
 mostRecentEditor,
@@ -799,25 +844,27 @@ updateTime
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: big_query_exports
   props:
-    - name: foldersId
-      value: "{{ foldersId }}"
+    - name: folders_id
+      value: "{{ folders_id }}"
       description: Required parameter for the big_query_exports resource.
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the big_query_exports resource.
-    - name: projectsId
-      value: "{{ projectsId }}"
+    - name: projects_id
+      value: "{{ projects_id }}"
       description: Required parameter for the big_query_exports resource.
     - name: dataset
       value: "{{ dataset }}"
+    - name: deletionNotificationsEnabled
+      value: {{ deletionNotificationsEnabled }}
     - name: description
       value: "{{ description }}"
     - name: filter
       value: "{{ filter }}"
     - name: name
       value: "{{ name }}"
-    - name: bigQueryExportId
-      value: "{{ bigQueryExportId }}"
+    - name: big_query_export_id
+      value: "{{ big_query_export_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -842,17 +889,19 @@ No description available.
 UPDATE google.securitycenter.big_query_exports
 SET 
 data__dataset = '{{ dataset }}',
+data__deletionNotificationsEnabled = {{ deletionNotificationsEnabled }},
 data__description = '{{ description }}',
 data__filter = '{{ filter }}',
 data__name = '{{ name }}'
 WHERE 
-foldersId = '{{ foldersId }}' --required
-AND bigQueryExportsId = '{{ bigQueryExportsId }}' --required
-AND updateMask = '{{ updateMask}}'
+folders_id = '{{ folders_id }}' --required
+AND big_query_exports_id = '{{ big_query_exports_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 createTime,
 dataset,
+deletionNotificationsEnabled,
 description,
 filter,
 mostRecentEditor,
@@ -868,17 +917,19 @@ No description available.
 UPDATE google.securitycenter.big_query_exports
 SET 
 data__dataset = '{{ dataset }}',
+data__deletionNotificationsEnabled = {{ deletionNotificationsEnabled }},
 data__description = '{{ description }}',
 data__filter = '{{ filter }}',
 data__name = '{{ name }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND bigQueryExportsId = '{{ bigQueryExportsId }}' --required
-AND updateMask = '{{ updateMask}}'
+organizations_id = '{{ organizations_id }}' --required
+AND big_query_exports_id = '{{ big_query_exports_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 createTime,
 dataset,
+deletionNotificationsEnabled,
 description,
 filter,
 mostRecentEditor,
@@ -894,17 +945,19 @@ No description available.
 UPDATE google.securitycenter.big_query_exports
 SET 
 data__dataset = '{{ dataset }}',
+data__deletionNotificationsEnabled = {{ deletionNotificationsEnabled }},
 data__description = '{{ description }}',
 data__filter = '{{ filter }}',
 data__name = '{{ name }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND bigQueryExportsId = '{{ bigQueryExportsId }}' --required
-AND updateMask = '{{ updateMask}}'
+projects_id = '{{ projects_id }}' --required
+AND big_query_exports_id = '{{ big_query_exports_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 createTime,
 dataset,
+deletionNotificationsEnabled,
 description,
 filter,
 mostRecentEditor,
@@ -931,8 +984,8 @@ No description available.
 
 ```sql
 DELETE FROM google.securitycenter.big_query_exports
-WHERE foldersId = '{{ foldersId }}' --required
-AND bigQueryExportsId = '{{ bigQueryExportsId }}' --required
+WHERE folders_id = '{{ folders_id }}' --required
+AND big_query_exports_id = '{{ big_query_exports_id }}' --required
 ;
 ```
 </TabItem>
@@ -942,8 +995,8 @@ No description available.
 
 ```sql
 DELETE FROM google.securitycenter.big_query_exports
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND bigQueryExportsId = '{{ bigQueryExportsId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND big_query_exports_id = '{{ big_query_exports_id }}' --required
 ;
 ```
 </TabItem>
@@ -953,8 +1006,8 @@ No description available.
 
 ```sql
 DELETE FROM google.securitycenter.big_query_exports
-WHERE projectsId = '{{ projectsId }}' --required
-AND bigQueryExportsId = '{{ bigQueryExportsId }}' --required
+WHERE projects_id = '{{ projects_id }}' --required
+AND big_query_exports_id = '{{ big_query_exports_id }}' --required
 ;
 ```
 </TabItem>

@@ -18,7 +18,7 @@ storage service documentation.
 
 :::info[Service Summary]
 
-total resources: __20__  
+total resources: __19__  
 
 :::
 
@@ -30,14 +30,13 @@ total resources: __20__
 <a href="/services/storage/buckets/">buckets</a><br />
 <a href="/services/storage/buckets_iam_policies/">buckets_iam_policies</a><br />
 <a href="/services/storage/buckets_storage_layout/">buckets_storage_layout</a><br />
-<a href="/services/storage/channels/">channels</a><br />
 <a href="/services/storage/default_object_access_controls/">default_object_access_controls</a><br />
 <a href="/services/storage/folders/">folders</a><br />
 <a href="/services/storage/hmac_keys/">hmac_keys</a><br />
-<a href="/services/storage/managed_folders/">managed_folders</a>
+<a href="/services/storage/managed_folders/">managed_folders</a><br />
+<a href="/services/storage/managed_folders_iam_policies/">managed_folders_iam_policies</a>
 </div>
 <div class="providerDocColumn">
-<a href="/services/storage/managed_folders_iam_policies/">managed_folders_iam_policies</a><br />
 <a href="/services/storage/notifications/">notifications</a><br />
 <a href="/services/storage/object_access_controls/">object_access_controls</a><br />
 <a href="/services/storage/objects/">objects</a><br />

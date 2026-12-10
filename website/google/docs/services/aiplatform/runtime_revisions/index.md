@@ -53,14 +53,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#query"><CopyableCode code="query" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-reasoningEnginesId"><code>reasoningEnginesId</code></a>, <a href="#parameter-runtimeRevisionsId"><code>runtimeRevisionsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-reasoningEnginesId"><code>reasoningEnginesId</code></a>, <a href="#parameter-runtimeRevisionsId"><code>runtimeRevisionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Queries using a reasoning engine.</td>
 </tr>
 <tr>
+    <td><a href="#reasoning_engines_runtime_revisions_query"><CopyableCode code="reasoning_engines_runtime_revisions_query" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-reasoningEnginesId"><code>reasoningEnginesId</code></a>, <a href="#parameter-runtimeRevisionsId"><code>runtimeRevisionsId</code></a></td>
+    <td></td>
+    <td>Queries using a reasoning engine.</td>
+</tr>
+<tr>
+    <td><a href="#reasoning_engines_runtime_revisions_stream_query"><CopyableCode code="reasoning_engines_runtime_revisions_stream_query" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-reasoningEnginesId"><code>reasoningEnginesId</code></a>, <a href="#parameter-runtimeRevisionsId"><code>runtimeRevisionsId</code></a></td>
+    <td></td>
+    <td>Streams queries using a reasoning engine.</td>
+</tr>
+<tr>
     <td><a href="#stream_query"><CopyableCode code="stream_query" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-reasoningEnginesId"><code>reasoningEnginesId</code></a>, <a href="#parameter-runtimeRevisionsId"><code>runtimeRevisionsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-reasoningEnginesId"><code>reasoningEnginesId</code></a>, <a href="#parameter-runtimeRevisionsId"><code>runtimeRevisionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Streams queries using a reasoning engine.</td>
 </tr>
@@ -88,7 +102,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-reasoningEnginesId">
     <td><CopyableCode code="reasoningEnginesId" /></td>
@@ -105,10 +119,14 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
     defaultValue="query"
     values={[
         { label: 'query', value: 'query' },
+        { label: 'reasoning_engines_runtime_revisions_query', value: 'reasoning_engines_runtime_revisions_query' },
+        { label: 'reasoning_engines_runtime_revisions_stream_query', value: 'reasoning_engines_runtime_revisions_stream_query' },
         { label: 'stream_query', value: 'stream_query' }
     ]}
 >
@@ -118,8 +136,40 @@ Queries using a reasoning engine.
 
 ```sql
 EXEC google.aiplatform.runtime_revisions.query 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
+@reasoningEnginesId='{{ reasoningEnginesId }}' --required, 
+@runtimeRevisionsId='{{ runtimeRevisionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
+@@json=
+'{
+"classMethod": "{{ classMethod }}", 
+"input": "{{ input }}"
+}'
+;
+```
+</TabItem>
+<TabItem value="reasoning_engines_runtime_revisions_query">
+
+Queries using a reasoning engine.
+
+```sql
+EXEC google.aiplatform.runtime_revisions.reasoning_engines_runtime_revisions_query 
+@reasoningEnginesId='{{ reasoningEnginesId }}' --required, 
+@runtimeRevisionsId='{{ runtimeRevisionsId }}' --required 
+@@json=
+'{
+"classMethod": "{{ classMethod }}", 
+"input": "{{ input }}"
+}'
+;
+```
+</TabItem>
+<TabItem value="reasoning_engines_runtime_revisions_stream_query">
+
+Streams queries using a reasoning engine.
+
+```sql
+EXEC google.aiplatform.runtime_revisions.reasoning_engines_runtime_revisions_stream_query 
 @reasoningEnginesId='{{ reasoningEnginesId }}' --required, 
 @runtimeRevisionsId='{{ runtimeRevisionsId }}' --required 
 @@json=
@@ -136,10 +186,10 @@ Streams queries using a reasoning engine.
 
 ```sql
 EXEC google.aiplatform.runtime_revisions.stream_query 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @reasoningEnginesId='{{ reasoningEnginesId }}' --required, 
-@runtimeRevisionsId='{{ runtimeRevisionsId }}' --required 
+@runtimeRevisionsId='{{ runtimeRevisionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "classMethod": "{{ classMethod }}", 

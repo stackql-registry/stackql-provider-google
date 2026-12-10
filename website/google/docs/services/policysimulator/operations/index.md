@@ -617,91 +617,91 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#folders_locations_access_policy_simulations_operations_get"><CopyableCode code="folders_locations_access_policy_simulations_operations_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-accessPolicySimulationsId"><code>accessPolicySimulationsId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-access_policy_simulations_id"><code>access_policy_simulations_id</code></a>, <a href="#parameter-operations_id"><code>operations_id</code></a></td>
     <td></td>
     <td>Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.</td>
 </tr>
 <tr>
     <td><a href="#folders_locations_org_policy_violations_previews_operations_get"><CopyableCode code="folders_locations_org_policy_violations_previews_operations_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-orgPolicyViolationsPreviewsId"><code>orgPolicyViolationsPreviewsId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-org_policy_violations_previews_id"><code>org_policy_violations_previews_id</code></a>, <a href="#parameter-operations_id"><code>operations_id</code></a></td>
     <td></td>
     <td>Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.</td>
 </tr>
 <tr>
     <td><a href="#folders_locations_replays_operations_get"><CopyableCode code="folders_locations_replays_operations_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-replaysId"><code>replaysId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-replays_id"><code>replays_id</code></a>, <a href="#parameter-operations_id"><code>operations_id</code></a></td>
     <td></td>
     <td>Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_access_policy_simulations_operations_get"><CopyableCode code="organizations_locations_access_policy_simulations_operations_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-accessPolicySimulationsId"><code>accessPolicySimulationsId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-access_policy_simulations_id"><code>access_policy_simulations_id</code></a>, <a href="#parameter-operations_id"><code>operations_id</code></a></td>
     <td></td>
     <td>Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_org_policy_violations_previews_operations_get"><CopyableCode code="organizations_locations_org_policy_violations_previews_operations_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-orgPolicyViolationsPreviewsId"><code>orgPolicyViolationsPreviewsId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-org_policy_violations_previews_id"><code>org_policy_violations_previews_id</code></a>, <a href="#parameter-operations_id"><code>operations_id</code></a></td>
     <td></td>
     <td>Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_replays_operations_get"><CopyableCode code="organizations_locations_replays_operations_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-replaysId"><code>replaysId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-replays_id"><code>replays_id</code></a>, <a href="#parameter-operations_id"><code>operations_id</code></a></td>
     <td></td>
     <td>Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_access_policy_simulations_operations_get"><CopyableCode code="projects_locations_access_policy_simulations_operations_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-accessPolicySimulationsId"><code>accessPolicySimulationsId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-access_policy_simulations_id"><code>access_policy_simulations_id</code></a>, <a href="#parameter-operations_id"><code>operations_id</code></a></td>
     <td></td>
     <td>Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_org_policy_violations_previews_operations_get"><CopyableCode code="projects_locations_org_policy_violations_previews_operations_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-orgPolicyViolationsPreviewsId"><code>orgPolicyViolationsPreviewsId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-org_policy_violations_previews_id"><code>org_policy_violations_previews_id</code></a>, <a href="#parameter-operations_id"><code>operations_id</code></a></td>
     <td></td>
     <td>Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_replays_operations_get"><CopyableCode code="projects_locations_replays_operations_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-replaysId"><code>replaysId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-replays_id"><code>replays_id</code></a>, <a href="#parameter-operations_id"><code>operations_id</code></a></td>
     <td></td>
     <td>Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.</td>
 </tr>
 <tr>
     <td><a href="#folders_locations_replays_operations_list"><CopyableCode code="folders_locations_replays_operations_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-replaysId"><code>replaysId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-replays_id"><code>replays_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a></td>
     <td>Lists operations that match the specified filter in the request. If the server doesn't support this method, it returns `UNIMPLEMENTED`.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_replays_operations_list"><CopyableCode code="organizations_locations_replays_operations_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-replaysId"><code>replaysId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-replays_id"><code>replays_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a></td>
     <td>Lists operations that match the specified filter in the request. If the server doesn't support this method, it returns `UNIMPLEMENTED`.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_replays_operations_list"><CopyableCode code="projects_locations_replays_operations_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-replaysId"><code>replaysId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-replays_id"><code>replays_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a></td>
     <td>Lists operations that match the specified filter in the request. If the server doesn't support this method, it returns `UNIMPLEMENTED`.</td>
 </tr>
 <tr>
     <td><a href="#operations_get"><CopyableCode code="operations_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-operationsId"><code>operationsId</code></a></td>
+    <td><a href="#parameter-operations_id"><code>operations_id</code></a></td>
     <td></td>
     <td>Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.</td>
 </tr>
@@ -709,7 +709,7 @@ The following methods are available for this resource:
     <td><a href="#operations_list"><CopyableCode code="operations_list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a></td>
     <td>Lists operations that match the specified filter in the request. If the server doesn't support this method, it returns `UNIMPLEMENTED`.</td>
 </tr>
 </tbody>
@@ -728,65 +728,65 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-accessPolicySimulationsId">
-    <td><CopyableCode code="accessPolicySimulationsId" /></td>
+<tr id="parameter-access_policy_simulations_id">
+    <td><CopyableCode code="access_policy_simulations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: accessPolicySimulationsId)</td>
 </tr>
-<tr id="parameter-foldersId">
-    <td><CopyableCode code="foldersId" /></td>
+<tr id="parameter-folders_id">
+    <td><CopyableCode code="folders_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: foldersId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
-<tr id="parameter-operationsId">
-    <td><CopyableCode code="operationsId" /></td>
+<tr id="parameter-operations_id">
+    <td><CopyableCode code="operations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: operationsId)</td>
 </tr>
-<tr id="parameter-orgPolicyViolationsPreviewsId">
-    <td><CopyableCode code="orgPolicyViolationsPreviewsId" /></td>
+<tr id="parameter-org_policy_violations_previews_id">
+    <td><CopyableCode code="org_policy_violations_previews_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orgPolicyViolationsPreviewsId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
 </tr>
-<tr id="parameter-replaysId">
-    <td><CopyableCode code="replaysId" /></td>
+<tr id="parameter-replays_id">
+    <td><CopyableCode code="replays_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: replaysId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-returnPartialSuccess">
-    <td><CopyableCode code="returnPartialSuccess" /></td>
+<tr id="parameter-return_partial_success">
+    <td><CopyableCode code="return_partial_success" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: returnPartialSuccess)</td>
 </tr>
 </tbody>
 </table>
@@ -824,10 +824,10 @@ error,
 metadata,
 response
 FROM google.policysimulator.operations
-WHERE foldersId = '{{ foldersId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND accessPolicySimulationsId = '{{ accessPolicySimulationsId }}' -- required
-AND operationsId = '{{ operationsId }}' -- required
+WHERE folders_id = '{{ folders_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND access_policy_simulations_id = '{{ access_policy_simulations_id }}' -- required
+AND operations_id = '{{ operations_id }}' -- required
 ;
 ```
 </TabItem>
@@ -843,10 +843,10 @@ error,
 metadata,
 response
 FROM google.policysimulator.operations
-WHERE foldersId = '{{ foldersId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND orgPolicyViolationsPreviewsId = '{{ orgPolicyViolationsPreviewsId }}' -- required
-AND operationsId = '{{ operationsId }}' -- required
+WHERE folders_id = '{{ folders_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND org_policy_violations_previews_id = '{{ org_policy_violations_previews_id }}' -- required
+AND operations_id = '{{ operations_id }}' -- required
 ;
 ```
 </TabItem>
@@ -862,10 +862,10 @@ error,
 metadata,
 response
 FROM google.policysimulator.operations
-WHERE foldersId = '{{ foldersId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND replaysId = '{{ replaysId }}' -- required
-AND operationsId = '{{ operationsId }}' -- required
+WHERE folders_id = '{{ folders_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND replays_id = '{{ replays_id }}' -- required
+AND operations_id = '{{ operations_id }}' -- required
 ;
 ```
 </TabItem>
@@ -881,10 +881,10 @@ error,
 metadata,
 response
 FROM google.policysimulator.operations
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND accessPolicySimulationsId = '{{ accessPolicySimulationsId }}' -- required
-AND operationsId = '{{ operationsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND access_policy_simulations_id = '{{ access_policy_simulations_id }}' -- required
+AND operations_id = '{{ operations_id }}' -- required
 ;
 ```
 </TabItem>
@@ -900,10 +900,10 @@ error,
 metadata,
 response
 FROM google.policysimulator.operations
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND orgPolicyViolationsPreviewsId = '{{ orgPolicyViolationsPreviewsId }}' -- required
-AND operationsId = '{{ operationsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND org_policy_violations_previews_id = '{{ org_policy_violations_previews_id }}' -- required
+AND operations_id = '{{ operations_id }}' -- required
 ;
 ```
 </TabItem>
@@ -919,10 +919,10 @@ error,
 metadata,
 response
 FROM google.policysimulator.operations
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND replaysId = '{{ replaysId }}' -- required
-AND operationsId = '{{ operationsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND replays_id = '{{ replays_id }}' -- required
+AND operations_id = '{{ operations_id }}' -- required
 ;
 ```
 </TabItem>
@@ -938,10 +938,10 @@ error,
 metadata,
 response
 FROM google.policysimulator.operations
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND accessPolicySimulationsId = '{{ accessPolicySimulationsId }}' -- required
-AND operationsId = '{{ operationsId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND access_policy_simulations_id = '{{ access_policy_simulations_id }}' -- required
+AND operations_id = '{{ operations_id }}' -- required
 ;
 ```
 </TabItem>
@@ -957,10 +957,10 @@ error,
 metadata,
 response
 FROM google.policysimulator.operations
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND orgPolicyViolationsPreviewsId = '{{ orgPolicyViolationsPreviewsId }}' -- required
-AND operationsId = '{{ operationsId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND org_policy_violations_previews_id = '{{ org_policy_violations_previews_id }}' -- required
+AND operations_id = '{{ operations_id }}' -- required
 ;
 ```
 </TabItem>
@@ -976,10 +976,10 @@ error,
 metadata,
 response
 FROM google.policysimulator.operations
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND replaysId = '{{ replaysId }}' -- required
-AND operationsId = '{{ operationsId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND replays_id = '{{ replays_id }}' -- required
+AND operations_id = '{{ operations_id }}' -- required
 ;
 ```
 </TabItem>
@@ -995,13 +995,13 @@ error,
 metadata,
 response
 FROM google.policysimulator.operations
-WHERE foldersId = '{{ foldersId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND replaysId = '{{ replaysId }}' -- required
+WHERE folders_id = '{{ folders_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND replays_id = '{{ replays_id }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND return_partial_success = '{{ return_partial_success }}'
 ;
 ```
 </TabItem>
@@ -1017,13 +1017,13 @@ error,
 metadata,
 response
 FROM google.policysimulator.operations
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND replaysId = '{{ replaysId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND replays_id = '{{ replays_id }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND return_partial_success = '{{ return_partial_success }}'
 ;
 ```
 </TabItem>
@@ -1039,13 +1039,13 @@ error,
 metadata,
 response
 FROM google.policysimulator.operations
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND replaysId = '{{ replaysId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND replays_id = '{{ replays_id }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND return_partial_success = '{{ return_partial_success }}'
 ;
 ```
 </TabItem>
@@ -1061,7 +1061,7 @@ error,
 metadata,
 response
 FROM google.policysimulator.operations
-WHERE operationsId = '{{ operationsId }}' -- required
+WHERE operations_id = '{{ operations_id }}' -- required
 ;
 ```
 </TabItem>
@@ -1078,9 +1078,9 @@ metadata,
 response
 FROM google.policysimulator.operations
 WHERE filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND return_partial_success = '{{ return_partial_success }}'
 ;
 ```
 </TabItem>

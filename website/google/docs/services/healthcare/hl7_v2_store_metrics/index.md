@@ -82,7 +82,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_hl7v2_store_metrics"><CopyableCode code="get_hl7v2_store_metrics" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-hl7V2StoresId"><code>hl7V2StoresId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-datasets_id"><code>datasets_id</code></a>, <a href="#parameter-hl_7_v2_stores_id"><code>hl_7_v2_stores_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets metrics associated with the HL7v2 store.</td>
 </tr>
@@ -102,25 +102,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-datasetsId">
-    <td><CopyableCode code="datasetsId" /></td>
+<tr id="parameter-datasets_id">
+    <td><CopyableCode code="datasets_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: datasetsId)</td>
 </tr>
-<tr id="parameter-hl7V2StoresId">
-    <td><CopyableCode code="hl7V2StoresId" /></td>
+<tr id="parameter-hl_7_v2_stores_id">
+    <td><CopyableCode code="hl_7_v2_stores_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: hl7V2StoresId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 </tbody>
 </table>
@@ -142,10 +142,10 @@ SELECT
 name,
 metrics
 FROM google.healthcare.hl7_v2_store_metrics
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND datasetsId = '{{ datasetsId }}' -- required
-AND hl7V2StoresId = '{{ hl7V2StoresId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND datasets_id = '{{ datasets_id }}' -- required
+AND hl_7_v2_stores_id = '{{ hl_7_v2_stores_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>

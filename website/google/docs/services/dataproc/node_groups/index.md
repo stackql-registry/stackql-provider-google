@@ -92,28 +92,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_regions_clusters_node_groups_get"><CopyableCode code="projects_regions_clusters_node_groups_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-regionsId"><code>regionsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a>, <a href="#parameter-nodeGroupsId"><code>nodeGroupsId</code></a></td>
+    <td><a href="#parameter-regions_id"><code>regions_id</code></a>, <a href="#parameter-clusters_id"><code>clusters_id</code></a>, <a href="#parameter-node_groups_id"><code>node_groups_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the resource representation for a node group in a cluster.</td>
 </tr>
 <tr>
     <td><a href="#projects_regions_clusters_node_groups_create"><CopyableCode code="projects_regions_clusters_node_groups_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-regionsId"><code>regionsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a></td>
-    <td><a href="#parameter-nodeGroupId"><code>nodeGroupId</code></a>, <a href="#parameter-parentOperationId"><code>parentOperationId</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-regions_id"><code>regions_id</code></a>, <a href="#parameter-clusters_id"><code>clusters_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-node_group_id"><code>node_group_id</code></a>, <a href="#parameter-parent_operation_id"><code>parent_operation_id</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Creates a node group in a cluster. The returned Operation.metadata is NodeGroupOperationMetadata (https://cloud.google.com/dataproc/docs/reference/rpc/google.cloud.dataproc.v1#nodegroupoperationmetadata).</td>
 </tr>
 <tr>
     <td><a href="#projects_regions_clusters_node_groups_repair"><CopyableCode code="projects_regions_clusters_node_groups_repair" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-regionsId"><code>regionsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a>, <a href="#parameter-nodeGroupsId"><code>nodeGroupsId</code></a></td>
+    <td><a href="#parameter-regionsId"><code>regionsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a>, <a href="#parameter-nodeGroupsId"><code>nodeGroupsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Repair nodes in a node group.</td>
 </tr>
 <tr>
     <td><a href="#projects_regions_clusters_node_groups_resize"><CopyableCode code="projects_regions_clusters_node_groups_resize" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-regionsId"><code>regionsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a>, <a href="#parameter-nodeGroupsId"><code>nodeGroupsId</code></a></td>
+    <td><a href="#parameter-regionsId"><code>regionsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a>, <a href="#parameter-nodeGroupsId"><code>nodeGroupsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Resizes a node group in a cluster. The returned Operation.metadata is NodeGroupOperationMetadata (https://cloud.google.com/dataproc/docs/reference/rpc/google.cloud.dataproc.v1#nodegroupoperationmetadata).</td>
 </tr>
@@ -138,35 +138,50 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-clusters_id">
+    <td><CopyableCode code="clusters_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: clustersId)</td>
+</tr>
 <tr id="parameter-nodeGroupsId">
     <td><CopyableCode code="nodeGroupsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-node_groups_id">
+    <td><CopyableCode code="node_groups_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: nodeGroupsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-regionsId">
     <td><CopyableCode code="regionsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-nodeGroupId">
-    <td><CopyableCode code="nodeGroupId" /></td>
+<tr id="parameter-regions_id">
+    <td><CopyableCode code="regions_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: regionsId)</td>
 </tr>
-<tr id="parameter-parentOperationId">
-    <td><CopyableCode code="parentOperationId" /></td>
+<tr id="parameter-node_group_id">
+    <td><CopyableCode code="node_group_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: nodeGroupId)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-parent_operation_id">
+    <td><CopyableCode code="parent_operation_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: parentOperationId)</td>
+</tr>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: requestId)</td>
 </tr>
 </tbody>
 </table>
@@ -190,10 +205,10 @@ labels,
 nodeGroupConfig,
 roles
 FROM google.dataproc.node_groups
-WHERE projectsId = '{{ projectsId }}' -- required
-AND regionsId = '{{ regionsId }}' -- required
-AND clustersId = '{{ clustersId }}' -- required
-AND nodeGroupsId = '{{ nodeGroupsId }}' -- required
+WHERE regions_id = '{{ regions_id }}' -- required
+AND clusters_id = '{{ clusters_id }}' -- required
+AND node_groups_id = '{{ node_groups_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -219,24 +234,24 @@ data__labels,
 data__name,
 data__nodeGroupConfig,
 data__roles,
+regions_id,
+clusters_id,
 projectsId,
-regionsId,
-clustersId,
-nodeGroupId,
-parentOperationId,
-requestId
+node_group_id,
+parent_operation_id,
+request_id
 )
 SELECT 
 '{{ labels }}',
 '{{ name }}',
 '{{ nodeGroupConfig }}',
 '{{ roles }}',
+'{{ regions_id }}',
+'{{ clusters_id }}',
 '{{ projectsId }}',
-'{{ regionsId }}',
-'{{ clustersId }}',
-'{{ nodeGroupId }}',
-'{{ parentOperationId }}',
-'{{ requestId }}'
+'{{ node_group_id }}',
+'{{ parent_operation_id }}',
+'{{ request_id }}'
 RETURNING
 name,
 done,
@@ -251,14 +266,14 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: node_groups
   props:
+    - name: regions_id
+      value: "{{ regions_id }}"
+      description: Required parameter for the node_groups resource.
+    - name: clusters_id
+      value: "{{ clusters_id }}"
+      description: Required parameter for the node_groups resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the node_groups resource.
-    - name: regionsId
-      value: "{{ regionsId }}"
-      description: Required parameter for the node_groups resource.
-    - name: clustersId
-      value: "{{ clustersId }}"
       description: Required parameter for the node_groups resource.
     - name: labels
       value: "{{ labels }}"
@@ -281,6 +296,7 @@ response
               diskType: "{{ diskType }}"
               provisionedIops: "{{ provisionedIops }}"
               provisionedThroughput: "{{ provisionedThroughput }}"
+              type: "{{ type }}"
           bootDiskProvisionedIops: "{{ bootDiskProvisionedIops }}"
           bootDiskProvisionedThroughput: "{{ bootDiskProvisionedThroughput }}"
           bootDiskSizeGb: {{ bootDiskSizeGb }}
@@ -297,6 +313,7 @@ response
                     diskType: "{{ diskType }}"
                     provisionedIops: "{{ provisionedIops }}"
                     provisionedThroughput: "{{ provisionedThroughput }}"
+                    type: "{{ type }}"
                 bootDiskProvisionedIops: "{{ bootDiskProvisionedIops }}"
                 bootDiskProvisionedThroughput: "{{ bootDiskProvisionedThroughput }}"
                 bootDiskSizeGb: {{ bootDiskSizeGb }}
@@ -335,12 +352,12 @@ response
         - "{{ roles }}"
       description: |
         Required. Node group roles.
-    - name: nodeGroupId
-      value: "{{ nodeGroupId }}"
-    - name: parentOperationId
-      value: "{{ parentOperationId }}"
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: node_group_id
+      value: "{{ node_group_id }}"
+    - name: parent_operation_id
+      value: "{{ parent_operation_id }}"
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -348,6 +365,8 @@ response
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_regions_clusters_node_groups_repair"
@@ -362,10 +381,10 @@ Repair nodes in a node group.
 
 ```sql
 EXEC google.dataproc.node_groups.projects_regions_clusters_node_groups_repair 
-@projectsId='{{ projectsId }}' --required, 
 @regionsId='{{ regionsId }}' --required, 
 @clustersId='{{ clustersId }}' --required, 
-@nodeGroupsId='{{ nodeGroupsId }}' --required 
+@nodeGroupsId='{{ nodeGroupsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "instanceNames": "{{ instanceNames }}", 
@@ -381,10 +400,10 @@ Resizes a node group in a cluster. The returned Operation.metadata is NodeGroupO
 
 ```sql
 EXEC google.dataproc.node_groups.projects_regions_clusters_node_groups_resize 
-@projectsId='{{ projectsId }}' --required, 
 @regionsId='{{ regionsId }}' --required, 
 @clustersId='{{ clustersId }}' --required, 
-@nodeGroupsId='{{ nodeGroupsId }}' --required 
+@nodeGroupsId='{{ nodeGroupsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "gracefulDecommissionTimeout": "{{ gracefulDecommissionTimeout }}", 

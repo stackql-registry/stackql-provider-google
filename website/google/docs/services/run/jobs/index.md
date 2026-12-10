@@ -111,6 +111,11 @@ The following fields are returned by `SELECT` queries:
     <td>Output only. For a deleted resource, the time after which it will be permamently deleted.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="functionalType" /></td>
+    <td><code>string</code></td>
+    <td>Optional. The functional type of the Job. (FUNCTIONAL_TYPE_UNSPECIFIED, FUNCTIONAL_TYPE_AGENT, FUNCTIONAL_TYPE_MCP_SERVER)</td>
+</tr>
+<tr>
     <td><CopyableCode code="generation" /></td>
     <td><code>string (int64)</code></td>
     <td>Output only. A number that monotonically increases every time the user modifies the desired state.</td>
@@ -255,6 +260,11 @@ The following fields are returned by `SELECT` queries:
     <td>Output only. For a deleted resource, the time after which it will be permamently deleted.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="functionalType" /></td>
+    <td><code>string</code></td>
+    <td>Optional. The functional type of the Job. (FUNCTIONAL_TYPE_UNSPECIFIED, FUNCTIONAL_TYPE_AGENT, FUNCTIONAL_TYPE_MCP_SERVER)</td>
+</tr>
+<tr>
     <td><CopyableCode code="generation" /></td>
     <td><code>string (int64)</code></td>
     <td>Output only. A number that monotonically increases every time the user modifies the desired state.</td>
@@ -347,42 +357,42 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-jobsId"><code>jobsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-jobs_id"><code>jobs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets information about a Job.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-showDeleted"><code>showDeleted</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-show_deleted"><code>show_deleted</code></a></td>
     <td>Lists Jobs. Results are sorted by creation time, descending.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-jobId"><code>jobId</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-job_id"><code>job_id</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Creates a Job.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-jobsId"><code>jobsId</code></a></td>
-    <td><a href="#parameter-allowMissing"><code>allowMissing</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-jobs_id"><code>jobs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-allow_missing"><code>allow_missing</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Updates a Job.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-jobsId"><code>jobsId</code></a></td>
-    <td><a href="#parameter-etag"><code>etag</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-jobs_id"><code>jobs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-etag"><code>etag</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Deletes a Job.</td>
 </tr>
 <tr>
     <td><a href="#run"><CopyableCode code="run" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-jobsId"><code>jobsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-jobsId"><code>jobsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Triggers creation of a new Execution of this Job.</td>
 </tr>
@@ -407,50 +417,60 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-jobs_id">
+    <td><CopyableCode code="jobs_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: jobsId)</td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-allowMissing">
-    <td><CopyableCode code="allowMissing" /></td>
+<tr id="parameter-allow_missing">
+    <td><CopyableCode code="allow_missing" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: allowMissing)</td>
 </tr>
 <tr id="parameter-etag">
     <td><CopyableCode code="etag" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-jobId">
-    <td><CopyableCode code="jobId" /></td>
+<tr id="parameter-job_id">
+    <td><CopyableCode code="job_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: jobId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-showDeleted">
-    <td><CopyableCode code="showDeleted" /></td>
+<tr id="parameter-show_deleted">
+    <td><CopyableCode code="show_deleted" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: showDeleted)</td>
 </tr>
-<tr id="parameter-validateOnly">
-    <td><CopyableCode code="validateOnly" /></td>
+<tr id="parameter-validate_only">
+    <td><CopyableCode code="validate_only" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: validateOnly)</td>
 </tr>
 </tbody>
 </table>
@@ -482,6 +502,7 @@ deleteTime,
 etag,
 executionCount,
 expireTime,
+functionalType,
 generation,
 labels,
 lastModifier,
@@ -497,9 +518,9 @@ terminalCondition,
 uid,
 updateTime
 FROM google.run.jobs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND jobsId = '{{ jobsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND jobs_id = '{{ jobs_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -521,6 +542,7 @@ deleteTime,
 etag,
 executionCount,
 expireTime,
+functionalType,
 generation,
 labels,
 lastModifier,
@@ -536,11 +558,11 @@ terminalCondition,
 uid,
 updateTime
 FROM google.run.jobs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND showDeleted = '{{ showDeleted }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND show_deleted = '{{ show_deleted }}'
 ;
 ```
 </TabItem>
@@ -567,16 +589,17 @@ data__binaryAuthorization,
 data__client,
 data__clientVersion,
 data__etag,
+data__functionalType,
 data__labels,
 data__launchStage,
 data__name,
 data__runExecutionToken,
 data__startExecutionToken,
 data__template,
+locations_id,
 projectsId,
-locationsId,
-jobId,
-validateOnly
+job_id,
+validate_only
 )
 SELECT 
 '{{ annotations }}',
@@ -584,16 +607,17 @@ SELECT
 '{{ client }}',
 '{{ clientVersion }}',
 '{{ etag }}',
+'{{ functionalType }}',
 '{{ labels }}',
 '{{ launchStage }}',
 '{{ name }}',
 '{{ runExecutionToken }}',
 '{{ startExecutionToken }}',
 '{{ template }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ jobId }}',
-'{{ validateOnly }}'
+'{{ job_id }}',
+'{{ validate_only }}'
 RETURNING
 name,
 done,
@@ -608,11 +632,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: jobs
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the jobs resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the jobs resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the jobs resource.
     - name: annotations
       value: "{{ annotations }}"
@@ -637,6 +661,11 @@ response
       value: "{{ etag }}"
       description: |
         Optional. A system-generated fingerprint for this version of the resource. May be used to detect modification conflict during updates.
+    - name: functionalType
+      value: "{{ functionalType }}"
+      description: |
+        Optional. The functional type of the Job.
+      valid_values: ['FUNCTIONAL_TYPE_UNSPECIFIED', 'FUNCTIONAL_TYPE_AGENT', 'FUNCTIONAL_TYPE_MCP_SERVER']
     - name: labels
       value: "{{ labels }}"
       description: |
@@ -673,6 +702,23 @@ response
           containers:
             - args: "{{ args }}"
               baseImageUri: "{{ baseImageUri }}"
+              buildConfig:
+                buildpacksBuild:
+                  buildBaseImageUri: "{{ buildBaseImageUri }}"
+                  cacheImageUri: "{{ cacheImageUri }}"
+                  environmentVariables: "{{ environmentVariables }}"
+                dockerBuild: "{{ dockerBuild }}"
+                environmentVariables:
+                  - name: "{{ name }}"
+                    value: "{{ value }}"
+                    valueSource:
+                      secretKeyRef: "{{ secretKeyRef }}"
+                imageRepositoryUri: "{{ imageRepositoryUri }}"
+                serviceAccount: "{{ serviceAccount }}"
+                tags:
+                  - "{{ tags }}"
+                workerConfiguration:
+                  cloudBuildWorkerConfiguration: "{{ cloudBuildWorkerConfiguration }}"
               buildInfo:
                 functionTarget: "{{ functionTarget }}"
                 sourceLocation: "{{ sourceLocation }}"
@@ -744,6 +790,15 @@ response
           maxRetries: {{ maxRetries }}
           nodeSelector:
             accelerator: "{{ accelerator }}"
+          sandboxes:
+            templates:
+              - args: "{{ args }}"
+                command: "{{ command }}"
+                env: "{{ env }}"
+                image: "{{ image }}"
+                name: "{{ name }}"
+                volumeMounts: "{{ volumeMounts }}"
+                workingDir: "{{ workingDir }}"
           serviceAccount: "{{ serviceAccount }}"
           timeout: "{{ timeout }}"
           volumes:
@@ -777,10 +832,14 @@ response
               - network: "{{ network }}"
                 subnetwork: "{{ subnetwork }}"
                 tags: "{{ tags }}"
-    - name: jobId
-      value: "{{ jobId }}"
-    - name: validateOnly
-      value: {{ validateOnly }}
+          workloadIdentityConfig:
+            identity: "{{ identity }}"
+            identityCertificateEnabled: {{ identityCertificateEnabled }}
+            identityType: "{{ identityType }}"
+    - name: job_id
+      value: "{{ job_id }}"
+    - name: validate_only
+      value: {{ validate_only }}
 `}</CodeBlock>
 
 </TabItem>
@@ -807,6 +866,7 @@ data__binaryAuthorization = '{{ binaryAuthorization }}',
 data__client = '{{ client }}',
 data__clientVersion = '{{ clientVersion }}',
 data__etag = '{{ etag }}',
+data__functionalType = '{{ functionalType }}',
 data__labels = '{{ labels }}',
 data__launchStage = '{{ launchStage }}',
 data__name = '{{ name }}',
@@ -814,11 +874,11 @@ data__runExecutionToken = '{{ runExecutionToken }}',
 data__startExecutionToken = '{{ startExecutionToken }}',
 data__template = '{{ template }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND jobsId = '{{ jobsId }}' --required
-AND allowMissing = {{ allowMissing}}
-AND validateOnly = {{ validateOnly}}
+locations_id = '{{ locations_id }}' --required
+AND jobs_id = '{{ jobs_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND allow_missing = {{ allow_missing}}
+AND validate_only = {{ validate_only}}
 RETURNING
 name,
 done,
@@ -844,11 +904,11 @@ Deletes a Job.
 
 ```sql
 DELETE FROM google.run.jobs
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND jobsId = '{{ jobsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND jobs_id = '{{ jobs_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 AND etag = '{{ etag }}'
-AND validateOnly = '{{ validateOnly }}'
+AND validate_only = '{{ validate_only }}'
 ;
 ```
 </TabItem>
@@ -856,6 +916,8 @@ AND validateOnly = '{{ validateOnly }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="run"
@@ -869,9 +931,9 @@ Triggers creation of a new Execution of this Job.
 
 ```sql
 EXEC google.run.jobs.run 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@jobsId='{{ jobsId }}' --required 
+@jobsId='{{ jobsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "etag": "{{ etag }}", 

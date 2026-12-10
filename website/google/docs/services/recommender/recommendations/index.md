@@ -697,57 +697,57 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#billing_accounts_locations_recommenders_recommendations_get"><CopyableCode code="billing_accounts_locations_recommenders_recommendations_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-billingAccountsId"><code>billingAccountsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-recommendersId"><code>recommendersId</code></a>, <a href="#parameter-recommendationsId"><code>recommendationsId</code></a></td>
+    <td><a href="#parameter-billing_accounts_id"><code>billing_accounts_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-recommenders_id"><code>recommenders_id</code></a>, <a href="#parameter-recommendations_id"><code>recommendations_id</code></a></td>
     <td></td>
     <td>Gets the requested recommendation. Requires the recommender.*.get IAM permission for the specified recommender.</td>
 </tr>
 <tr>
     <td><a href="#folders_locations_recommenders_recommendations_get"><CopyableCode code="folders_locations_recommenders_recommendations_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-recommendersId"><code>recommendersId</code></a>, <a href="#parameter-recommendationsId"><code>recommendationsId</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-recommenders_id"><code>recommenders_id</code></a>, <a href="#parameter-recommendations_id"><code>recommendations_id</code></a></td>
     <td></td>
     <td>Gets the requested recommendation. Requires the recommender.*.get IAM permission for the specified recommender.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_recommenders_recommendations_get"><CopyableCode code="organizations_locations_recommenders_recommendations_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-recommendersId"><code>recommendersId</code></a>, <a href="#parameter-recommendationsId"><code>recommendationsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-recommenders_id"><code>recommenders_id</code></a>, <a href="#parameter-recommendations_id"><code>recommendations_id</code></a></td>
     <td></td>
     <td>Gets the requested recommendation. Requires the recommender.*.get IAM permission for the specified recommender.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_recommenders_recommendations_get"><CopyableCode code="projects_locations_recommenders_recommendations_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-recommendersId"><code>recommendersId</code></a>, <a href="#parameter-recommendationsId"><code>recommendationsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-recommenders_id"><code>recommenders_id</code></a>, <a href="#parameter-recommendations_id"><code>recommendations_id</code></a></td>
     <td></td>
     <td>Gets the requested recommendation. Requires the recommender.*.get IAM permission for the specified recommender.</td>
 </tr>
 <tr>
     <td><a href="#billing_accounts_locations_recommenders_recommendations_list"><CopyableCode code="billing_accounts_locations_recommenders_recommendations_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-billingAccountsId"><code>billingAccountsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-recommendersId"><code>recommendersId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-billing_accounts_id"><code>billing_accounts_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-recommenders_id"><code>recommenders_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists recommendations for the specified Cloud Resource. Requires the recommender.*.list IAM permission for the specified recommender.</td>
 </tr>
 <tr>
     <td><a href="#folders_locations_recommenders_recommendations_list"><CopyableCode code="folders_locations_recommenders_recommendations_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-recommendersId"><code>recommendersId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-recommenders_id"><code>recommenders_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists recommendations for the specified Cloud Resource. Requires the recommender.*.list IAM permission for the specified recommender.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_recommenders_recommendations_list"><CopyableCode code="organizations_locations_recommenders_recommendations_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-recommendersId"><code>recommendersId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-recommenders_id"><code>recommenders_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists recommendations for the specified Cloud Resource. Requires the recommender.*.list IAM permission for the specified recommender.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_recommenders_recommendations_list"><CopyableCode code="projects_locations_recommenders_recommendations_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-recommendersId"><code>recommendersId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-recommenders_id"><code>recommenders_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists recommendations for the specified Cloud Resource. Requires the recommender.*.list IAM permission for the specified recommender.</td>
 </tr>
 <tr>
@@ -883,50 +883,85 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-billing_accounts_id">
+    <td><CopyableCode code="billing_accounts_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: billingAccountsId)</td>
+</tr>
 <tr id="parameter-foldersId">
     <td><CopyableCode code="foldersId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-folders_id">
+    <td><CopyableCode code="folders_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: foldersId)</td>
 </tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-organizationsId">
     <td><CopyableCode code="organizationsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: organizationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: projectsId)</td>
+</tr>
 <tr id="parameter-recommendationsId">
     <td><CopyableCode code="recommendationsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-recommendations_id">
+    <td><CopyableCode code="recommendations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: recommendationsId)</td>
 </tr>
 <tr id="parameter-recommendersId">
     <td><CopyableCode code="recommendersId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-recommenders_id">
+    <td><CopyableCode code="recommenders_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: recommendersId)</td>
+</tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -966,10 +1001,10 @@ stateInfo,
 targetResources,
 xorGroupId
 FROM google.recommender.recommendations
-WHERE billingAccountsId = '{{ billingAccountsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND recommendersId = '{{ recommendersId }}' -- required
-AND recommendationsId = '{{ recommendationsId }}' -- required
+WHERE billing_accounts_id = '{{ billing_accounts_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND recommenders_id = '{{ recommenders_id }}' -- required
+AND recommendations_id = '{{ recommendations_id }}' -- required
 ;
 ```
 </TabItem>
@@ -993,10 +1028,10 @@ stateInfo,
 targetResources,
 xorGroupId
 FROM google.recommender.recommendations
-WHERE foldersId = '{{ foldersId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND recommendersId = '{{ recommendersId }}' -- required
-AND recommendationsId = '{{ recommendationsId }}' -- required
+WHERE folders_id = '{{ folders_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND recommenders_id = '{{ recommenders_id }}' -- required
+AND recommendations_id = '{{ recommendations_id }}' -- required
 ;
 ```
 </TabItem>
@@ -1020,10 +1055,10 @@ stateInfo,
 targetResources,
 xorGroupId
 FROM google.recommender.recommendations
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND recommendersId = '{{ recommendersId }}' -- required
-AND recommendationsId = '{{ recommendationsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND recommenders_id = '{{ recommenders_id }}' -- required
+AND recommendations_id = '{{ recommendations_id }}' -- required
 ;
 ```
 </TabItem>
@@ -1047,10 +1082,10 @@ stateInfo,
 targetResources,
 xorGroupId
 FROM google.recommender.recommendations
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND recommendersId = '{{ recommendersId }}' -- required
-AND recommendationsId = '{{ recommendationsId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND recommenders_id = '{{ recommenders_id }}' -- required
+AND recommendations_id = '{{ recommendations_id }}' -- required
 ;
 ```
 </TabItem>
@@ -1074,12 +1109,12 @@ stateInfo,
 targetResources,
 xorGroupId
 FROM google.recommender.recommendations
-WHERE billingAccountsId = '{{ billingAccountsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND recommendersId = '{{ recommendersId }}' -- required
+WHERE billing_accounts_id = '{{ billing_accounts_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND recommenders_id = '{{ recommenders_id }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -1103,12 +1138,12 @@ stateInfo,
 targetResources,
 xorGroupId
 FROM google.recommender.recommendations
-WHERE foldersId = '{{ foldersId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND recommendersId = '{{ recommendersId }}' -- required
+WHERE folders_id = '{{ folders_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND recommenders_id = '{{ recommenders_id }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -1132,12 +1167,12 @@ stateInfo,
 targetResources,
 xorGroupId
 FROM google.recommender.recommendations
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND recommendersId = '{{ recommendersId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND recommenders_id = '{{ recommenders_id }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -1161,12 +1196,12 @@ stateInfo,
 targetResources,
 xorGroupId
 FROM google.recommender.recommendations
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND recommendersId = '{{ recommendersId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND recommenders_id = '{{ recommenders_id }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -1174,6 +1209,8 @@ AND pageToken = '{{ pageToken }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="billing_accounts_locations_recommenders_recommendations_mark_claimed"

@@ -147,35 +147,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-volumesId"><code>volumesId</code></a>, <a href="#parameter-snapshotsId"><code>snapshotsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-volumes_id"><code>volumes_id</code></a>, <a href="#parameter-snapshots_id"><code>snapshots_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Returns the specified snapshot resource. Returns INVALID_ARGUMENT if called for a non-boot volume.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-volumesId"><code>volumesId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-volumes_id"><code>volumes_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Retrieves the list of snapshots for the specified volume. Returns a response with an empty list of snapshots if called for a non-boot volume.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-volumesId"><code>volumesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-volumes_id"><code>volumes_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Takes a snapshot of a boot volume. Returns INVALID_ARGUMENT if called for a non-boot volume.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-volumesId"><code>volumesId</code></a>, <a href="#parameter-snapshotsId"><code>snapshotsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-volumes_id"><code>volumes_id</code></a>, <a href="#parameter-snapshots_id"><code>snapshots_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a volume snapshot. Returns INVALID_ARGUMENT if called for a non-boot volume.</td>
 </tr>
 <tr>
     <td><a href="#restore_volume_snapshot"><CopyableCode code="restore_volume_snapshot" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-volumesId"><code>volumesId</code></a>, <a href="#parameter-snapshotsId"><code>snapshotsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-volumesId"><code>volumesId</code></a>, <a href="#parameter-snapshotsId"><code>snapshotsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Uses the specified snapshot to restore its parent volume. Returns INVALID_ARGUMENT if called for a non-boot volume.</td>
 </tr>
@@ -200,30 +200,45 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-snapshotsId">
     <td><CopyableCode code="snapshotsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-snapshots_id">
+    <td><CopyableCode code="snapshots_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: snapshotsId)</td>
+</tr>
 <tr id="parameter-volumesId">
     <td><CopyableCode code="volumesId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
-    <td><code>integer (int32)</code></td>
-    <td></td>
-</tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-volumes_id">
+    <td><CopyableCode code="volumes_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: volumesId)</td>
+</tr>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
+    <td><code>integer (int32)</code></td>
+    <td> (wire: pageSize)</td>
+</tr>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
+    <td><code>string</code></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -250,10 +265,10 @@ description,
 storageVolume,
 type
 FROM google.baremetalsolution.snapshots
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND volumesId = '{{ volumesId }}' -- required
-AND snapshotsId = '{{ snapshotsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND volumes_id = '{{ volumes_id }}' -- required
+AND snapshots_id = '{{ snapshots_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -270,11 +285,11 @@ description,
 storageVolume,
 type
 FROM google.baremetalsolution.snapshots
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND volumesId = '{{ volumesId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND volumes_id = '{{ volumes_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -298,16 +313,16 @@ Takes a snapshot of a boot volume. Returns INVALID_ARGUMENT if called for a non-
 INSERT INTO google.baremetalsolution.snapshots (
 data__description,
 data__name,
-projectsId,
-locationsId,
-volumesId
+locations_id,
+volumes_id,
+projectsId
 )
 SELECT 
 '{{ description }}',
 '{{ name }}',
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ volumesId }}'
+'{{ locations_id }}',
+'{{ volumes_id }}',
+'{{ projectsId }}'
 RETURNING
 id,
 name,
@@ -323,14 +338,14 @@ type
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: snapshots
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the snapshots resource.
+    - name: volumes_id
+      value: "{{ volumes_id }}"
+      description: Required parameter for the snapshots resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the snapshots resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the snapshots resource.
-    - name: volumesId
-      value: "{{ volumesId }}"
       description: Required parameter for the snapshots resource.
     - name: description
       value: "{{ description }}"
@@ -360,10 +375,10 @@ Deletes a volume snapshot. Returns INVALID_ARGUMENT if called for a non-boot vol
 
 ```sql
 DELETE FROM google.baremetalsolution.snapshots
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND volumesId = '{{ volumesId }}' --required
-AND snapshotsId = '{{ snapshotsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND volumes_id = '{{ volumes_id }}' --required
+AND snapshots_id = '{{ snapshots_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -371,6 +386,8 @@ AND snapshotsId = '{{ snapshotsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="restore_volume_snapshot"
@@ -384,10 +401,10 @@ Uses the specified snapshot to restore its parent volume. Returns INVALID_ARGUME
 
 ```sql
 EXEC google.baremetalsolution.snapshots.restore_volume_snapshot 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @volumesId='{{ volumesId }}' --required, 
-@snapshotsId='{{ snapshotsId }}' --required
+@snapshotsId='{{ snapshotsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>

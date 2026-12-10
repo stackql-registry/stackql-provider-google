@@ -157,56 +157,56 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_taxonomies_get"><CopyableCode code="projects_locations_taxonomies_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-taxonomiesId"><code>taxonomiesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-taxonomies_id"><code>taxonomies_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a taxonomy.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_taxonomies_list"><CopyableCode code="projects_locations_taxonomies_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all taxonomies in a project in a particular location that you have a permission to view.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_taxonomies_create"><CopyableCode code="projects_locations_taxonomies_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates a taxonomy in a specified project. The taxonomy is initially empty, that is, it doesn't contain policy tags.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_taxonomies_patch"><CopyableCode code="projects_locations_taxonomies_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-taxonomiesId"><code>taxonomiesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-taxonomies_id"><code>taxonomies_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a taxonomy, including its display name, description, and activated policy types.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_taxonomies_replace"><CopyableCode code="projects_locations_taxonomies_replace" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-taxonomiesId"><code>taxonomiesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-taxonomies_id"><code>taxonomies_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Replaces (updates) a taxonomy and all its policy tags. The taxonomy and its entire hierarchy of policy tags must be represented literally by `SerializedTaxonomy` and the nested `SerializedPolicyTag` messages. This operation automatically does the following: - Deletes the existing policy tags that are missing from the `SerializedPolicyTag`. - Creates policy tags that don't have resource names. They are considered new. - Updates policy tags with valid resources names accordingly.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_taxonomies_delete"><CopyableCode code="projects_locations_taxonomies_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-taxonomiesId"><code>taxonomiesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-taxonomies_id"><code>taxonomies_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a taxonomy, including all policy tags in this taxonomy, their associated policies, and the policy tags references from BigQuery columns.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_taxonomies_export"><CopyableCode code="projects_locations_taxonomies_export" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-serializedTaxonomies"><code>serializedTaxonomies</code></a>, <a href="#parameter-taxonomies"><code>taxonomies</code></a></td>
     <td>Exports taxonomies in the requested type and returns them, including their policy tags. The requested taxonomies must belong to the same project. This method generates `SerializedTaxonomy` protocol buffers with nested policy tags that can be used as input for `ImportTaxonomies` calls.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_taxonomies_import"><CopyableCode code="projects_locations_taxonomies_import" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates new taxonomies (including their policy tags) in a given project by importing from inlined or cross-regional sources. For a cross-regional source, new taxonomies are created by copying from a source in another region. For an inlined source, taxonomies and policy tags are created in bulk using nested protocol buffer structures.</td>
 </tr>
@@ -231,30 +231,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-taxonomiesId">
-    <td><CopyableCode code="taxonomiesId" /></td>
+<tr id="parameter-taxonomies_id">
+    <td><CopyableCode code="taxonomies_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: taxonomiesId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 <tr id="parameter-serializedTaxonomies">
     <td><CopyableCode code="serializedTaxonomies" /></td>
@@ -266,10 +271,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -297,9 +302,9 @@ policyTagCount,
 service,
 taxonomyTimestamps
 FROM google.datacatalog.taxonomies
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND taxonomiesId = '{{ taxonomiesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND taxonomies_id = '{{ taxonomies_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -317,11 +322,11 @@ policyTagCount,
 service,
 taxonomyTimestamps
 FROM google.datacatalog.taxonomies
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -347,16 +352,16 @@ data__activatedPolicyTypes,
 data__description,
 data__displayName,
 data__name,
-projectsId,
-locationsId
+locations_id,
+projectsId
 )
 SELECT 
 '{{ activatedPolicyTypes }}',
 '{{ description }}',
 '{{ displayName }}',
 '{{ name }}',
-'{{ projectsId }}',
-'{{ locationsId }}'
+'{{ locations_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 activatedPolicyTypes,
@@ -373,11 +378,11 @@ taxonomyTimestamps
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: taxonomies
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the taxonomies resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the taxonomies resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the taxonomies resource.
     - name: activatedPolicyTypes
       value:
@@ -422,10 +427,10 @@ data__description = '{{ description }}',
 data__displayName = '{{ displayName }}',
 data__name = '{{ name }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND taxonomiesId = '{{ taxonomiesId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND taxonomies_id = '{{ taxonomies_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 activatedPolicyTypes,
@@ -456,9 +461,9 @@ REPLACE google.datacatalog.taxonomies
 SET 
 data__serializedTaxonomy = '{{ serializedTaxonomy }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND taxonomiesId = '{{ taxonomiesId }}' --required
+locations_id = '{{ locations_id }}' --required
+AND taxonomies_id = '{{ taxonomies_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 RETURNING
 name,
 activatedPolicyTypes,
@@ -486,9 +491,9 @@ Deletes a taxonomy, including all policy tags in this taxonomy, their associated
 
 ```sql
 DELETE FROM google.datacatalog.taxonomies
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND taxonomiesId = '{{ taxonomiesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND taxonomies_id = '{{ taxonomies_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -496,6 +501,8 @@ AND taxonomiesId = '{{ taxonomiesId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_locations_taxonomies_export"
@@ -510,8 +517,8 @@ Exports taxonomies in the requested type and returns them, including their polic
 
 ```sql
 EXEC google.datacatalog.taxonomies.projects_locations_taxonomies_export 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required, 
 @serializedTaxonomies={{ serializedTaxonomies }}, 
 @taxonomies='{{ taxonomies }}'
 ;
@@ -523,8 +530,8 @@ Creates new taxonomies (including their policy tags) in a given project by impor
 
 ```sql
 EXEC google.datacatalog.taxonomies.projects_locations_taxonomies_import 
-@projectsId='{{ projectsId }}' --required, 
-@locationsId='{{ locationsId }}' --required 
+@locationsId='{{ locationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "crossRegionalSource": "{{ crossRegionalSource }}", 

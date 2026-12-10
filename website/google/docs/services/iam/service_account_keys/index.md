@@ -207,49 +207,49 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-serviceAccountsId"><code>serviceAccountsId</code></a>, <a href="#parameter-keysId"><code>keysId</code></a></td>
-    <td><a href="#parameter-publicKeyType"><code>publicKeyType</code></a></td>
+    <td><a href="#parameter-service_accounts_id"><code>service_accounts_id</code></a>, <a href="#parameter-keys_id"><code>keys_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-public_key_type"><code>public_key_type</code></a></td>
     <td>Gets a ServiceAccountKey.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-serviceAccountsId"><code>serviceAccountsId</code></a></td>
-    <td><a href="#parameter-keyTypes"><code>keyTypes</code></a></td>
+    <td><a href="#parameter-service_accounts_id"><code>service_accounts_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-key_types"><code>key_types</code></a></td>
     <td>Lists every ServiceAccountKey for a service account.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-serviceAccountsId"><code>serviceAccountsId</code></a></td>
+    <td><a href="#parameter-service_accounts_id"><code>service_accounts_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates a ServiceAccountKey.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-serviceAccountsId"><code>serviceAccountsId</code></a>, <a href="#parameter-keysId"><code>keysId</code></a></td>
+    <td><a href="#parameter-service_accounts_id"><code>service_accounts_id</code></a>, <a href="#parameter-keys_id"><code>keys_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a ServiceAccountKey. Deleting a service account key does not revoke short-lived credentials that have been issued based on the service account key.</td>
 </tr>
 <tr>
     <td><a href="#disable"><CopyableCode code="disable" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-serviceAccountsId"><code>serviceAccountsId</code></a>, <a href="#parameter-keysId"><code>keysId</code></a></td>
+    <td><a href="#parameter-serviceAccountsId"><code>serviceAccountsId</code></a>, <a href="#parameter-keysId"><code>keysId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Disable a ServiceAccountKey. A disabled service account key can be re-enabled with EnableServiceAccountKey.</td>
 </tr>
 <tr>
     <td><a href="#enable"><CopyableCode code="enable" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-serviceAccountsId"><code>serviceAccountsId</code></a>, <a href="#parameter-keysId"><code>keysId</code></a></td>
+    <td><a href="#parameter-serviceAccountsId"><code>serviceAccountsId</code></a>, <a href="#parameter-keysId"><code>keysId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Enable a ServiceAccountKey.</td>
 </tr>
 <tr>
     <td><a href="#upload"><CopyableCode code="upload" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-serviceAccountsId"><code>serviceAccountsId</code></a></td>
+    <td><a href="#parameter-serviceAccountsId"><code>serviceAccountsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Uploads the public key portion of a key pair that you manage, and associates the public key with a ServiceAccount. After you upload the public key, you can use the private key from the key pair as a service account key.</td>
 </tr>
@@ -274,25 +274,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-keys_id">
+    <td><CopyableCode code="keys_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: keysId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-serviceAccountsId">
     <td><CopyableCode code="serviceAccountsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-keyTypes">
-    <td><CopyableCode code="keyTypes" /></td>
+<tr id="parameter-service_accounts_id">
+    <td><CopyableCode code="service_accounts_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: serviceAccountsId)</td>
 </tr>
-<tr id="parameter-publicKeyType">
-    <td><CopyableCode code="publicKeyType" /></td>
+<tr id="parameter-key_types">
+    <td><CopyableCode code="key_types" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: keyTypes)</td>
+</tr>
+<tr id="parameter-public_key_type">
+    <td><CopyableCode code="public_key_type" /></td>
+    <td><code>string</code></td>
+    <td> (wire: publicKeyType)</td>
 </tr>
 </tbody>
 </table>
@@ -325,10 +335,10 @@ publicKeyData,
 validAfterTime,
 validBeforeTime
 FROM google.iam.service_account_keys
-WHERE projectsId = '{{ projectsId }}' -- required
-AND serviceAccountsId = '{{ serviceAccountsId }}' -- required
-AND keysId = '{{ keysId }}' -- required
-AND publicKeyType = '{{ publicKeyType }}'
+WHERE service_accounts_id = '{{ service_accounts_id }}' -- required
+AND keys_id = '{{ keys_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND public_key_type = '{{ public_key_type }}'
 ;
 ```
 </TabItem>
@@ -351,9 +361,9 @@ publicKeyData,
 validAfterTime,
 validBeforeTime
 FROM google.iam.service_account_keys
-WHERE projectsId = '{{ projectsId }}' -- required
-AND serviceAccountsId = '{{ serviceAccountsId }}' -- required
-AND keyTypes = '{{ keyTypes }}'
+WHERE service_accounts_id = '{{ service_accounts_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND key_types = '{{ key_types }}'
 ;
 ```
 </TabItem>
@@ -377,14 +387,14 @@ Creates a ServiceAccountKey.
 INSERT INTO google.iam.service_account_keys (
 data__keyAlgorithm,
 data__privateKeyType,
-projectsId,
-serviceAccountsId
+service_accounts_id,
+projectsId
 )
 SELECT 
 '{{ keyAlgorithm }}',
 '{{ privateKeyType }}',
-'{{ projectsId }}',
-'{{ serviceAccountsId }}'
+'{{ service_accounts_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 disableReason,
@@ -406,11 +416,11 @@ validBeforeTime
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: service_account_keys
   props:
+    - name: service_accounts_id
+      value: "{{ service_accounts_id }}"
+      description: Required parameter for the service_account_keys resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the service_account_keys resource.
-    - name: serviceAccountsId
-      value: "{{ serviceAccountsId }}"
       description: Required parameter for the service_account_keys resource.
     - name: keyAlgorithm
       value: "{{ keyAlgorithm }}"
@@ -442,9 +452,9 @@ Deletes a ServiceAccountKey. Deleting a service account key does not revoke shor
 
 ```sql
 DELETE FROM google.iam.service_account_keys
-WHERE projectsId = '{{ projectsId }}' --required
-AND serviceAccountsId = '{{ serviceAccountsId }}' --required
-AND keysId = '{{ keysId }}' --required
+WHERE service_accounts_id = '{{ service_accounts_id }}' --required
+AND keys_id = '{{ keys_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -452,6 +462,8 @@ AND keysId = '{{ keysId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="disable"
@@ -467,9 +479,9 @@ Disable a ServiceAccountKey. A disabled service account key can be re-enabled wi
 
 ```sql
 EXEC google.iam.service_account_keys.disable 
-@projectsId='{{ projectsId }}' --required, 
 @serviceAccountsId='{{ serviceAccountsId }}' --required, 
-@keysId='{{ keysId }}' --required
+@keysId='{{ keysId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -479,9 +491,9 @@ Enable a ServiceAccountKey.
 
 ```sql
 EXEC google.iam.service_account_keys.enable 
-@projectsId='{{ projectsId }}' --required, 
 @serviceAccountsId='{{ serviceAccountsId }}' --required, 
-@keysId='{{ keysId }}' --required
+@keysId='{{ keysId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -491,8 +503,8 @@ Uploads the public key portion of a key pair that you manage, and associates the
 
 ```sql
 EXEC google.iam.service_account_keys.upload 
-@projectsId='{{ projectsId }}' --required, 
-@serviceAccountsId='{{ serviceAccountsId }}' --required 
+@serviceAccountsId='{{ serviceAccountsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "publicKeyData": "{{ publicKeyData }}"

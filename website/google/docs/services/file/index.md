@@ -18,7 +18,7 @@ file service documentation.
 
 :::info[Service Summary]
 
-total resources: __5__  
+total resources: __8__  
 
 :::
 
@@ -27,10 +27,13 @@ total resources: __5__
 <div class="providerDocColumn">
 <a href="/services/file/backups/">backups</a><br />
 <a href="/services/file/instances/">instances</a><br />
-<a href="/services/file/locations/">locations</a>
+<a href="/services/file/locations/">locations</a><br />
+<a href="/services/file/operations/">operations</a>
 </div>
 <div class="providerDocColumn">
-<a href="/services/file/operations/">operations</a><br />
-<a href="/services/file/snapshots/">snapshots</a>
+<a href="/services/file/snapshots/">snapshots</a><br />
+<a href="/services/file/volume_pools/">volume_pools</a><br />
+<a href="/services/file/volumes/">volumes</a><br />
+<a href="/services/file/volumes_from_source/">volumes_from_source</a>
 </div>
 </div>

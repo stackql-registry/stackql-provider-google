@@ -52,7 +52,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="name" /></td>
     <td><code>string</code></td>
-    <td>Required. The resource id of this target server. Values must match the regular expression </td>
+    <td>Required. The resource id of this target server. </td>
 </tr>
 <tr>
     <td><CopyableCode code="description" /></td>
@@ -107,28 +107,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_environments_targetservers_get"><CopyableCode code="organizations_environments_targetservers_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-targetserversId"><code>targetserversId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-targetservers_id"><code>targetservers_id</code></a></td>
     <td></td>
     <td>Gets a TargetServer resource.</td>
 </tr>
 <tr>
     <td><a href="#organizations_environments_targetservers_create"><CopyableCode code="organizations_environments_targetservers_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a></td>
     <td><a href="#parameter-name"><code>name</code></a></td>
     <td>Creates a TargetServer in the specified environment.</td>
 </tr>
 <tr>
     <td><a href="#organizations_environments_targetservers_update"><CopyableCode code="organizations_environments_targetservers_update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-targetserversId"><code>targetserversId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-targetservers_id"><code>targetservers_id</code></a></td>
     <td></td>
     <td>Updates an existing TargetServer. Note that this operation has PUT semantics; it will replace the entirety of the existing TargetServer with the resource in the request body.</td>
 </tr>
 <tr>
     <td><a href="#organizations_environments_targetservers_delete"><CopyableCode code="organizations_environments_targetservers_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-targetserversId"><code>targetserversId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-targetservers_id"><code>targetservers_id</code></a></td>
     <td></td>
     <td>Deletes a TargetServer from an environment. Returns the deleted TargetServer resource.</td>
 </tr>
@@ -148,20 +148,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-environmentsId">
-    <td><CopyableCode code="environmentsId" /></td>
+<tr id="parameter-environments_id">
+    <td><CopyableCode code="environments_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: environmentsId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
-<tr id="parameter-targetserversId">
-    <td><CopyableCode code="targetserversId" /></td>
+<tr id="parameter-targetservers_id">
+    <td><CopyableCode code="targetservers_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: targetserversId)</td>
 </tr>
 <tr id="parameter-name">
     <td><CopyableCode code="name" /></td>
@@ -193,9 +193,9 @@ port,
 protocol,
 sSLInfo
 FROM google.apigee.targetservers
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND environmentsId = '{{ environmentsId }}' -- required
-AND targetserversId = '{{ targetserversId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND environments_id = '{{ environments_id }}' -- required
+AND targetservers_id = '{{ targetservers_id }}' -- required
 ;
 ```
 </TabItem>
@@ -224,8 +224,8 @@ data__name,
 data__port,
 data__protocol,
 data__sSLInfo,
-organizationsId,
-environmentsId,
+organizations_id,
+environments_id,
 name
 )
 SELECT 
@@ -236,8 +236,8 @@ SELECT
 {{ port }},
 '{{ protocol }}',
 '{{ sSLInfo }}',
-'{{ organizationsId }}',
-'{{ environmentsId }}',
+'{{ organizations_id }}',
+'{{ environments_id }}',
 '{{ name }}'
 RETURNING
 name,
@@ -255,11 +255,11 @@ sSLInfo
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: targetservers
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the targetservers resource.
-    - name: environmentsId
-      value: "{{ environmentsId }}"
+    - name: environments_id
+      value: "{{ environments_id }}"
       description: Required parameter for the targetservers resource.
     - name: description
       value: "{{ description }}"
@@ -276,7 +276,7 @@ sSLInfo
     - name: name
       value: "{{ name }}"
       description: |
-        Required. The resource id of this target server. Values must match the regular expression
+        Required. The resource id of this target server.
     - name: port
       value: {{ port }}
       description: |
@@ -335,9 +335,9 @@ data__port = {{ port }},
 data__protocol = '{{ protocol }}',
 data__sSLInfo = '{{ sSLInfo }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND environmentsId = '{{ environmentsId }}' --required
-AND targetserversId = '{{ targetserversId }}' --required
+organizations_id = '{{ organizations_id }}' --required
+AND environments_id = '{{ environments_id }}' --required
+AND targetservers_id = '{{ targetservers_id }}' --required
 RETURNING
 name,
 description,
@@ -365,9 +365,9 @@ Deletes a TargetServer from an environment. Returns the deleted TargetServer res
 
 ```sql
 DELETE FROM google.apigee.targetservers
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND environmentsId = '{{ environmentsId }}' --required
-AND targetserversId = '{{ targetserversId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND environments_id = '{{ environments_id }}' --required
+AND targetservers_id = '{{ targetservers_id }}' --required
 ;
 ```
 </TabItem>

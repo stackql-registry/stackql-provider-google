@@ -53,15 +53,15 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#add_resource_policies"><CopyableCode code="add_resource_policies" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Adds existing resource policies to an instance. You can only add one<br />policy right now which will be applied to this instance for scheduling live<br />migrations.</td>
 </tr>
 <tr>
     <td><a href="#remove_resource_policies"><CopyableCode code="remove_resource_policies" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Removes resource policies from an instance.</td>
 </tr>
 </tbody>
@@ -88,17 +88,17 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-zone">
     <td><CopyableCode code="zone" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
 </tbody>
 </table>
@@ -119,17 +119,17 @@ Adds existing resource policies to an instance. You can only add one<br />policy
 ```sql
 INSERT INTO google.compute.instances_resource_policies (
 data__resourcePolicies,
-project,
 zone,
 instance,
-requestId
+project,
+request_id
 )
 SELECT 
 '{{ resourcePolicies }}',
-'{{ project }}',
 '{{ zone }}',
 '{{ instance }}',
-'{{ requestId }}'
+'{{ project }}',
+'{{ request_id }}'
 RETURNING
 id,
 name,
@@ -138,6 +138,7 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -166,22 +167,22 @@ zone
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: instances_resource_policies
   props:
-    - name: project
-      value: "{{ project }}"
-      description: Required parameter for the instances_resource_policies resource.
     - name: zone
       value: "{{ zone }}"
       description: Required parameter for the instances_resource_policies resource.
     - name: instance
       value: "{{ instance }}"
       description: Required parameter for the instances_resource_policies resource.
+    - name: project
+      value: "{{ project }}"
+      description: Required parameter for the instances_resource_policies resource.
     - name: resourcePolicies
       value:
         - "{{ resourcePolicies }}"
       description: |
         Resource policies to be added to this instance.
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -202,10 +203,10 @@ Removes resource policies from an instance.
 
 ```sql
 DELETE FROM google.compute.instances_resource_policies
-WHERE project = '{{ project }}' --required
-AND zone = '{{ zone }}' --required
+WHERE zone = '{{ zone }}' --required
 AND instance = '{{ instance }}' --required
-AND requestId = '{{ requestId }}'
+AND project = '{{ project }}' --required
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>

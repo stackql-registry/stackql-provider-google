@@ -136,6 +136,8 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
     defaultValue="create_backup"
     values={[
@@ -171,7 +173,7 @@ Deletes the backup.
 ```sql
 EXEC google.sqladmin.backups.delete_backup 
 @projectsId='{{ projectsId }}' --required, 
-@backupsId='{{ backupsId }}' --required
+@backupsId='{{ backupsId }}' --required 
 ;
 ```
 </TabItem>
@@ -182,7 +184,7 @@ Retrieves a resource containing information about a backup.
 ```sql
 EXEC google.sqladmin.backups.get_backup 
 @projectsId='{{ projectsId }}' --required, 
-@backupsId='{{ backupsId }}' --required
+@backupsId='{{ backupsId }}' --required 
 ;
 ```
 </TabItem>

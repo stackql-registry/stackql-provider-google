@@ -33,11 +33,61 @@ Creates, updates, deletes, gets or lists an <code>activities</code> resource.
 The following fields are returned by `SELECT` queries:
 
 <Tabs
-    defaultValue="query"
+    defaultValue="folders_locations_activity_types_activities_query"
     values={[
+        { label: 'folders_locations_activity_types_activities_query', value: 'folders_locations_activity_types_activities_query' },
+        { label: 'organizations_locations_activity_types_activities_query', value: 'organizations_locations_activity_types_activities_query' },
         { label: 'query', value: 'query' }
     ]}
 >
+<TabItem value="folders_locations_activity_types_activities_query">
+
+<table>
+<thead>
+    <tr>
+    <th>Name</th>
+    <th>Datatype</th>
+    <th>Description</th>
+    </tr>
+</thead>
+<tbody>
+<tr>
+    <td><CopyableCode code="activities" /></td>
+    <td><code>array</code></td>
+    <td>The set of activities that match the filter included in the request.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="nextPageToken" /></td>
+    <td><code>string</code></td>
+    <td>If there might be more results than those appearing in this response, then `nextPageToken` is included. To get the next set of results, call this method again using the value of `nextPageToken` as `pageToken`.</td>
+</tr>
+</tbody>
+</table>
+</TabItem>
+<TabItem value="organizations_locations_activity_types_activities_query">
+
+<table>
+<thead>
+    <tr>
+    <th>Name</th>
+    <th>Datatype</th>
+    <th>Description</th>
+    </tr>
+</thead>
+<tbody>
+<tr>
+    <td><CopyableCode code="activities" /></td>
+    <td><code>array</code></td>
+    <td>The set of activities that match the filter included in the request.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="nextPageToken" /></td>
+    <td><code>string</code></td>
+    <td>If there might be more results than those appearing in this response, then `nextPageToken` is included. To get the next set of results, call this method again using the value of `nextPageToken` as `pageToken`.</td>
+</tr>
+</tbody>
+</table>
+</TabItem>
 <TabItem value="query">
 
 <table>
@@ -80,10 +130,24 @@ The following methods are available for this resource:
 </thead>
 <tbody>
 <tr>
+    <td><a href="#folders_locations_activity_types_activities_query"><CopyableCode code="folders_locations_activity_types_activities_query" /></a></td>
+    <td><CopyableCode code="select" /></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-activity_types_id"><code>activity_types_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
+    <td>Queries policy activities on Google Cloud resources.</td>
+</tr>
+<tr>
+    <td><a href="#organizations_locations_activity_types_activities_query"><CopyableCode code="organizations_locations_activity_types_activities_query" /></a></td>
+    <td><CopyableCode code="select" /></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-activity_types_id"><code>activity_types_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
+    <td>Queries policy activities on Google Cloud resources.</td>
+</tr>
+<tr>
     <td><a href="#query"><CopyableCode code="query" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-activityTypesId"><code>activityTypesId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-activity_types_id"><code>activity_types_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Queries policy activities on Google Cloud resources.</td>
 </tr>
 </tbody>
@@ -102,35 +166,45 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-activityTypesId">
-    <td><CopyableCode code="activityTypesId" /></td>
+<tr id="parameter-activity_types_id">
+    <td><CopyableCode code="activity_types_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: activityTypesId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-folders_id">
+    <td><CopyableCode code="folders_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: foldersId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
+</tr>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: organizationsId)</td>
+</tr>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: projectsId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -138,11 +212,49 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 ## `SELECT` examples
 
 <Tabs
-    defaultValue="query"
+    defaultValue="folders_locations_activity_types_activities_query"
     values={[
+        { label: 'folders_locations_activity_types_activities_query', value: 'folders_locations_activity_types_activities_query' },
+        { label: 'organizations_locations_activity_types_activities_query', value: 'organizations_locations_activity_types_activities_query' },
         { label: 'query', value: 'query' }
     ]}
 >
+<TabItem value="folders_locations_activity_types_activities_query">
+
+Queries policy activities on Google Cloud resources.
+
+```sql
+SELECT
+activities,
+nextPageToken
+FROM google.policyanalyzer.activities
+WHERE folders_id = '{{ folders_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND activity_types_id = '{{ activity_types_id }}' -- required
+AND filter = '{{ filter }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+;
+```
+</TabItem>
+<TabItem value="organizations_locations_activity_types_activities_query">
+
+Queries policy activities on Google Cloud resources.
+
+```sql
+SELECT
+activities,
+nextPageToken
+FROM google.policyanalyzer.activities
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND activity_types_id = '{{ activity_types_id }}' -- required
+AND filter = '{{ filter }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+;
+```
+</TabItem>
 <TabItem value="query">
 
 Queries policy activities on Google Cloud resources.
@@ -152,12 +264,12 @@ SELECT
 activities,
 nextPageToken
 FROM google.policyanalyzer.activities
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND activityTypesId = '{{ activityTypesId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND activity_types_id = '{{ activity_types_id }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>

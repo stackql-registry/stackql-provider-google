@@ -83,7 +83,7 @@ The following methods are available for this resource:
     <td><a href="#list_associations"><CopyableCode code="list_associations" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
-    <td><a href="#parameter-targetResource"><code>targetResource</code></a></td>
+    <td><a href="#parameter-target_resource"><code>target_resource</code></a></td>
     <td>Lists associations of a specified target, i.e., organization or folder.<br /><br />Use this API to read Cloud Armor policies. Previously, alpha and beta<br />versions of this API were used to read firewall policies. This usage is<br />now disabled for most organizations. Use firewallPolicies.listAssociations<br />instead.</td>
 </tr>
 </tbody>
@@ -102,10 +102,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-targetResource">
-    <td><CopyableCode code="targetResource" /></td>
+<tr id="parameter-target_resource">
+    <td><CopyableCode code="target_resource" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: targetResource)</td>
 </tr>
 </tbody>
 </table>
@@ -127,7 +127,7 @@ SELECT
 associations,
 kind
 FROM google.compute.organization_security_policies_associations
-WHERE targetResource = '{{ targetResource }}'
+WHERE target_resource = '{{ target_resource }}'
 ;
 ```
 </TabItem>

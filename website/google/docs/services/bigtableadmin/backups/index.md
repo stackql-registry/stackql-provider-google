@@ -197,42 +197,42 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a>, <a href="#parameter-backupsId"><code>backupsId</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-clusters_id"><code>clusters_id</code></a>, <a href="#parameter-backups_id"><code>backups_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets metadata on a pending or completed Cloud Bigtable Backup.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-clusters_id"><code>clusters_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists Cloud Bigtable backups. Returns both completed and pending backups.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a></td>
-    <td><a href="#parameter-backupId"><code>backupId</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-clusters_id"><code>clusters_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-backup_id"><code>backup_id</code></a></td>
     <td>Starts creating a new Cloud Bigtable Backup. The returned backup long-running operation can be used to track creation of the backup. The metadata field type is CreateBackupMetadata. The response field type is Backup, if successful. Cancelling the returned operation will stop the creation and delete the backup.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a>, <a href="#parameter-backupsId"><code>backupsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-clusters_id"><code>clusters_id</code></a>, <a href="#parameter-backups_id"><code>backups_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a pending or completed Cloud Bigtable Backup.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a>, <a href="#parameter-backupsId"><code>backupsId</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-clusters_id"><code>clusters_id</code></a>, <a href="#parameter-backups_id"><code>backups_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a pending or completed Cloud Bigtable backup.</td>
 </tr>
 <tr>
     <td><a href="#copy"><CopyableCode code="copy" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a></td>
+    <td><a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Copy a Cloud Bigtable backup to a new backup in the destination cluster located in the destination instance and project.</td>
 </tr>
@@ -252,55 +252,65 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-backupsId">
-    <td><CopyableCode code="backupsId" /></td>
+<tr id="parameter-backups_id">
+    <td><CopyableCode code="backups_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: backupsId)</td>
 </tr>
 <tr id="parameter-clustersId">
     <td><CopyableCode code="clustersId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-clusters_id">
+    <td><CopyableCode code="clusters_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: clustersId)</td>
+</tr>
 <tr id="parameter-instancesId">
     <td><CopyableCode code="instancesId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-instances_id">
+    <td><CopyableCode code="instances_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: instancesId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-backupId">
-    <td><CopyableCode code="backupId" /></td>
+<tr id="parameter-backup_id">
+    <td><CopyableCode code="backup_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: backupId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -332,10 +342,10 @@ sourceTable,
 startTime,
 state
 FROM google.bigtableadmin.backups
-WHERE projectsId = '{{ projectsId }}' -- required
-AND instancesId = '{{ instancesId }}' -- required
-AND clustersId = '{{ clustersId }}' -- required
-AND backupsId = '{{ backupsId }}' -- required
+WHERE instances_id = '{{ instances_id }}' -- required
+AND clusters_id = '{{ clusters_id }}' -- required
+AND backups_id = '{{ backups_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -357,13 +367,13 @@ sourceTable,
 startTime,
 state
 FROM google.bigtableadmin.backups
-WHERE projectsId = '{{ projectsId }}' -- required
-AND instancesId = '{{ instancesId }}' -- required
-AND clustersId = '{{ clustersId }}' -- required
+WHERE instances_id = '{{ instances_id }}' -- required
+AND clusters_id = '{{ clusters_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -390,10 +400,10 @@ data__expireTime,
 data__hotToStandardTime,
 data__name,
 data__sourceTable,
+instances_id,
+clusters_id,
 projectsId,
-instancesId,
-clustersId,
-backupId
+backup_id
 )
 SELECT 
 '{{ backupType }}',
@@ -401,10 +411,10 @@ SELECT
 '{{ hotToStandardTime }}',
 '{{ name }}',
 '{{ sourceTable }}',
+'{{ instances_id }}',
+'{{ clusters_id }}',
 '{{ projectsId }}',
-'{{ instancesId }}',
-'{{ clustersId }}',
-'{{ backupId }}'
+'{{ backup_id }}'
 RETURNING
 name,
 done,
@@ -419,14 +429,14 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: backups
   props:
+    - name: instances_id
+      value: "{{ instances_id }}"
+      description: Required parameter for the backups resource.
+    - name: clusters_id
+      value: "{{ clusters_id }}"
+      description: Required parameter for the backups resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the backups resource.
-    - name: instancesId
-      value: "{{ instancesId }}"
-      description: Required parameter for the backups resource.
-    - name: clustersId
-      value: "{{ clustersId }}"
       description: Required parameter for the backups resource.
     - name: backupType
       value: "{{ backupType }}"
@@ -449,8 +459,8 @@ response
       value: "{{ sourceTable }}"
       description: |
         Required. Immutable. Name of the table from which this backup was created. This needs to be in the same instance as the backup. Values are of the form \`projects/{project}/instances/{instance}/tables/{source_table}\`.
-    - name: backupId
-      value: "{{ backupId }}"
+    - name: backup_id
+      value: "{{ backup_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -478,11 +488,11 @@ data__hotToStandardTime = '{{ hotToStandardTime }}',
 data__name = '{{ name }}',
 data__sourceTable = '{{ sourceTable }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND instancesId = '{{ instancesId }}' --required
-AND clustersId = '{{ clustersId }}' --required
-AND backupsId = '{{ backupsId }}' --required
-AND updateMask = '{{ updateMask}}'
+instances_id = '{{ instances_id }}' --required
+AND clusters_id = '{{ clusters_id }}' --required
+AND backups_id = '{{ backups_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 backupType,
@@ -514,10 +524,10 @@ Deletes a pending or completed Cloud Bigtable backup.
 
 ```sql
 DELETE FROM google.bigtableadmin.backups
-WHERE projectsId = '{{ projectsId }}' --required
-AND instancesId = '{{ instancesId }}' --required
-AND clustersId = '{{ clustersId }}' --required
-AND backupsId = '{{ backupsId }}' --required
+WHERE instances_id = '{{ instances_id }}' --required
+AND clusters_id = '{{ clusters_id }}' --required
+AND backups_id = '{{ backups_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -525,6 +535,8 @@ AND backupsId = '{{ backupsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="copy"
@@ -538,9 +550,9 @@ Copy a Cloud Bigtable backup to a new backup in the destination cluster located 
 
 ```sql
 EXEC google.bigtableadmin.backups.copy 
-@projectsId='{{ projectsId }}' --required, 
 @instancesId='{{ instancesId }}' --required, 
-@clustersId='{{ clustersId }}' --required 
+@clustersId='{{ clustersId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "backupId": "{{ backupId }}", 

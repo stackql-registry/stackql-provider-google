@@ -126,6 +126,11 @@ The following fields are returned by `SELECT` queries:
     <td>Output only. The current instance state. For CreateInstance, the state must be either omitted or set to `CREATING`. For UpdateInstance, the state must be either omitted or set to `READY`. (STATE_UNSPECIFIED, CREATING, READY)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="tags" /></td>
+    <td><code>object</code></td>
+    <td>Optional. Tag keys/values directly bound to this resource. For example: "123/environment": "prod", "123/costCenter": "marketing"</td>
+</tr>
+<tr>
     <td><CopyableCode code="updateTime" /></td>
     <td><code>string (google-datetime)</code></td>
     <td>Output only. The time at which the instance was most recently updated.</td>
@@ -220,6 +225,11 @@ The following fields are returned by `SELECT` queries:
     <td>Output only. The current instance state. For CreateInstance, the state must be either omitted or set to `CREATING`. For UpdateInstance, the state must be either omitted or set to `READY`. (STATE_UNSPECIFIED, CREATING, READY)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="tags" /></td>
+    <td><code>object</code></td>
+    <td>Optional. Tag keys/values directly bound to this resource. For example: "123/environment": "prod", "123/costCenter": "marketing"</td>
+</tr>
+<tr>
     <td><CopyableCode code="updateTime" /></td>
     <td><code>string (google-datetime)</code></td>
     <td>Output only. The time at which the instance was most recently updated.</td>
@@ -247,15 +257,15 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_instances_get"><CopyableCode code="projects_instances_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
-    <td><a href="#parameter-fieldMask"><code>fieldMask</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-field_mask"><code>field_mask</code></a></td>
     <td>Gets information about a particular instance.</td>
 </tr>
 <tr>
     <td><a href="#projects_instances_list"><CopyableCode code="projects_instances_list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-instanceDeadline"><code>instanceDeadline</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-instance_deadline"><code>instance_deadline</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all instances in the given project.</td>
 </tr>
 <tr>
@@ -268,21 +278,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_instances_patch"><CopyableCode code="projects_instances_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Updates an instance, and begins allocating or releasing resources as requested. The returned long-running operation can be used to track the progress of updating the instance. If the named instance does not exist, returns `NOT_FOUND`. Immediately upon completion of this request: * For resource types for which a decrease in the instance's allocation has been requested, billing is based on the newly-requested level. Until completion of the returned operation: * Cancelling the operation sets its metadata's cancel_time, and begins restoring resources to their pre-request values. The operation is guaranteed to succeed at undoing all resource changes, after which point it terminates with a `CANCELLED` status. * All other attempts to modify the instance are rejected. * Reading the instance via the API continues to give the pre-request resource levels. Upon completion of the returned operation: * Billing begins for all successfully-allocated resources (some types may have lower than the requested levels). * All newly-reserved resources are available for serving the instance's tables. * The instance's new resource levels are readable via the API. The returned long-running operation will have a name of the format `/operations/` and can be used to track the instance modification. The metadata field type is UpdateInstanceMetadata. The response field type is Instance, if successful. Authorization requires `spanner.instances.update` permission on the resource name.</td>
 </tr>
 <tr>
     <td><a href="#projects_instances_delete"><CopyableCode code="projects_instances_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes an instance. Immediately upon completion of the request: * Billing ceases for all of the instance's reserved resources. Soon afterward: * The instance and *all of its databases* immediately and irrevocably disappear from the API. All data in the databases is permanently deleted.</td>
 </tr>
 <tr>
     <td><a href="#projects_instances_move"><CopyableCode code="projects_instances_move" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
+    <td><a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Moves an instance to the target instance configuration. You can use the returned long-running operation to track the progress of moving the instance. `MoveInstance` returns `FAILED_PRECONDITION` if the instance meets any of the following criteria: * Is undergoing a move to a different instance configuration * Has backups * Has an ongoing update * Contains any CMEK-enabled databases * Is a free trial instance While the operation is pending: * All other attempts to modify the instance, including changes to its compute capacity, are rejected. * The following database and backup admin operations are rejected: * `DatabaseAdmin.CreateDatabase` * `DatabaseAdmin.UpdateDatabaseDdl` (disabled if default_leader is specified in the request.) * `DatabaseAdmin.RestoreDatabase` * `DatabaseAdmin.CreateBackup` * `DatabaseAdmin.CopyBackup` * Both the source and target instance configurations are subject to hourly compute and storage charges. * The instance might experience higher read-write latencies and a higher transaction abort rate. However, moving an instance doesn't cause any downtime. The returned long-running operation has a name of the format `/operations/` and can be used to track the move instance operation. The metadata field type is MoveInstanceMetadata. The response field type is Instance, if successful. Cancelling the operation sets its metadata's cancel_time. Cancellation is not immediate because it involves moving any data previously moved to the target instance configuration back to the original instance configuration. You can use this operation to track the progress of the cancellation. Upon successful completion of the cancellation, the operation terminates with `CANCELLED` status. If not cancelled, upon completion of the returned operation: * The instance successfully moves to the target instance configuration. * You are billed for compute and storage in target instance configuration. Authorization requires the `spanner.instances.update` permission on the resource instance. For more details, see [Move an instance](https://cloud.google.com/spanner/docs/move-instance).</td>
 </tr>
@@ -307,35 +317,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-instances_id">
+    <td><CopyableCode code="instances_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: instancesId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-fieldMask">
-    <td><CopyableCode code="fieldMask" /></td>
+<tr id="parameter-field_mask">
+    <td><CopyableCode code="field_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: fieldMask)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-instanceDeadline">
-    <td><CopyableCode code="instanceDeadline" /></td>
+<tr id="parameter-instance_deadline">
+    <td><CopyableCode code="instance_deadline" /></td>
     <td><code>string (google-datetime)</code></td>
-    <td></td>
+    <td> (wire: instanceDeadline)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -370,11 +385,12 @@ nodeCount,
 processingUnits,
 replicaComputeCapacity,
 state,
+tags,
 updateTime
 FROM google.spanner.instances
-WHERE projectsId = '{{ projectsId }}' -- required
-AND instancesId = '{{ instancesId }}' -- required
-AND fieldMask = '{{ fieldMask }}'
+WHERE instances_id = '{{ instances_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND field_mask = '{{ field_mask }}'
 ;
 ```
 </TabItem>
@@ -399,13 +415,14 @@ nodeCount,
 processingUnits,
 replicaComputeCapacity,
 state,
+tags,
 updateTime
 FROM google.spanner.instances
 WHERE projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND instanceDeadline = '{{ instanceDeadline }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND instance_deadline = '{{ instance_deadline }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -470,6 +487,7 @@ response
                 disableTotalCpuAutoscaling: {{ disableTotalCpuAutoscaling }}
               replicaSelection:
                 location: "{{ location }}"
+                replicaType: "{{ replicaType }}"
           autoscalingLimits:
             maxNodes: {{ maxNodes }}
             maxProcessingUnits: {{ maxProcessingUnits }}
@@ -500,7 +518,9 @@ response
             processingUnits: {{ processingUnits }}
             replicaSelection:
               location: "{{ location }}"
+              replicaType: "{{ replicaType }}"
         state: "{{ state }}"
+        tags: "{{ tags }}"
         updateTime: "{{ updateTime }}"
     - name: instanceId
       value: "{{ instanceId }}"
@@ -530,8 +550,8 @@ SET
 data__fieldMask = '{{ fieldMask }}',
 data__instance = '{{ instance }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND instancesId = '{{ instancesId }}' --required
+instances_id = '{{ instances_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 RETURNING
 name,
 done,
@@ -557,8 +577,8 @@ Deletes an instance. Immediately upon completion of the request: * Billing cease
 
 ```sql
 DELETE FROM google.spanner.instances
-WHERE projectsId = '{{ projectsId }}' --required
-AND instancesId = '{{ instancesId }}' --required
+WHERE instances_id = '{{ instances_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -566,6 +586,8 @@ AND instancesId = '{{ instancesId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_instances_move"
@@ -579,8 +601,8 @@ Moves an instance to the target instance configuration. You can use the returned
 
 ```sql
 EXEC google.spanner.instances.projects_instances_move 
-@projectsId='{{ projectsId }}' --required, 
-@instancesId='{{ instancesId }}' --required 
+@instancesId='{{ instancesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "targetConfig": "{{ targetConfig }}", 

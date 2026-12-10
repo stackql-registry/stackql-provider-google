@@ -102,14 +102,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-billingAccountsId"><code>billingAccountsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-billing_accounts_id"><code>billing_accounts_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists the billing accounts that the current authenticated user has permission to [view](https://cloud.google.com/billing/docs/how-to/billing-access).</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-billingAccountsId"><code>billingAccountsId</code></a></td>
+    <td><a href="#parameter-billing_accounts_id"><code>billing_accounts_id</code></a></td>
     <td></td>
     <td>This method creates [billing subaccounts](https://cloud.google.com/billing/docs/concepts#subaccounts). Google Cloud resellers should use the Channel Services APIs, [accounts.customers.create](https://cloud.google.com/channel/docs/reference/rest/v1/accounts.customers/create) and [accounts.customers.entitlements.create](https://cloud.google.com/channel/docs/reference/rest/v1/accounts.customers.entitlements/create). When creating a subaccount, the current authenticated user must have the `billing.accounts.update` IAM permission on the parent account, which is typically given to billing account [administrators](https://cloud.google.com/billing/docs/how-to/billing-access). This method will return an error if the parent account has not been provisioned for subaccounts.</td>
 </tr>
@@ -129,25 +129,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-billingAccountsId">
-    <td><CopyableCode code="billingAccountsId" /></td>
+<tr id="parameter-billing_accounts_id">
+    <td><CopyableCode code="billing_accounts_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: billingAccountsId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -173,10 +173,10 @@ masterBillingAccount,
 open,
 parent
 FROM google.cloudbilling.sub_accounts
-WHERE billingAccountsId = '{{ billingAccountsId }}' -- required
+WHERE billing_accounts_id = '{{ billing_accounts_id }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -201,13 +201,13 @@ INSERT INTO google.cloudbilling.sub_accounts (
 data__currencyCode,
 data__displayName,
 data__masterBillingAccount,
-billingAccountsId
+billing_accounts_id
 )
 SELECT 
 '{{ currencyCode }}',
 '{{ displayName }}',
 '{{ masterBillingAccount }}',
-'{{ billingAccountsId }}'
+'{{ billing_accounts_id }}'
 RETURNING
 name,
 currencyCode,
@@ -223,8 +223,8 @@ parent
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: sub_accounts
   props:
-    - name: billingAccountsId
-      value: "{{ billingAccountsId }}"
+    - name: billing_accounts_id
+      value: "{{ billing_accounts_id }}"
       description: Required parameter for the sub_accounts resource.
     - name: currencyCode
       value: "{{ currencyCode }}"

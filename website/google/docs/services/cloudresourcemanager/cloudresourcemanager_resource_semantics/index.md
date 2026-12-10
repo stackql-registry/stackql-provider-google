@@ -83,7 +83,7 @@ The following methods are available for this resource:
     <td><a href="#fetch_resource_semantics"><CopyableCode code="fetch_resource_semantics" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
-    <td><a href="#parameter-fullResourceName"><code>fullResourceName</code></a></td>
+    <td><a href="#parameter-full_resource_name"><code>full_resource_name</code></a></td>
     <td>Returns the semantics associated with the specified resource.</td>
 </tr>
 </tbody>
@@ -102,10 +102,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-fullResourceName">
-    <td><CopyableCode code="fullResourceName" /></td>
+<tr id="parameter-full_resource_name">
+    <td><CopyableCode code="full_resource_name" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: fullResourceName)</td>
 </tr>
 </tbody>
 </table>
@@ -127,7 +127,7 @@ SELECT
 fullResourceName,
 semantics
 FROM google.cloudresourcemanager.cloudresourcemanager_resource_semantics
-WHERE fullResourceName = '{{ fullResourceName }}'
+WHERE full_resource_name = '{{ full_resource_name }}'
 ;
 ```
 </TabItem>

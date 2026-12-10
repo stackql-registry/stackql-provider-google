@@ -144,6 +144,8 @@ FROM google.sasportal.policies
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
     defaultValue="policies_set"
     values={[

@@ -79,6 +79,11 @@ The following fields are returned by `SELECT` queries:
     <td><code>string</code></td>
     <td>The type of the bucket location.</td>
 </tr>
+<tr>
+    <td><CopyableCode code="rapidCacheInfo" /></td>
+    <td><code>object</code></td>
+    <td>The Rapid Cache configuration for the bucket.</td>
+</tr>
 </tbody>
 </table>
 </TabItem>
@@ -154,7 +159,8 @@ customPlacementConfig,
 hierarchicalNamespace,
 kind,
 location,
-locationType
+locationType,
+rapidCacheInfo
 FROM google.storage.buckets_storage_layout
 WHERE bucket = '{{ bucket }}' -- required
 AND prefix = '{{ prefix }}'

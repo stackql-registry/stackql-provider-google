@@ -287,56 +287,56 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_catalogs_serving_configs_get"><CopyableCode code="projects_locations_catalogs_serving_configs_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-servingConfigsId"><code>servingConfigsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-catalogs_id"><code>catalogs_id</code></a>, <a href="#parameter-serving_configs_id"><code>serving_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a ServingConfig. Returns a NotFound error if the ServingConfig does not exist.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_catalogs_serving_configs_list"><CopyableCode code="projects_locations_catalogs_serving_configs_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-catalogs_id"><code>catalogs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all ServingConfigs linked to this catalog.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_catalogs_serving_configs_create"><CopyableCode code="projects_locations_catalogs_serving_configs_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a></td>
-    <td><a href="#parameter-servingConfigId"><code>servingConfigId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-catalogs_id"><code>catalogs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-serving_config_id"><code>serving_config_id</code></a></td>
     <td>Creates a ServingConfig. A maximum of 100 ServingConfigs are allowed in a Catalog, otherwise a FAILED_PRECONDITION error is returned.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_catalogs_serving_configs_patch"><CopyableCode code="projects_locations_catalogs_serving_configs_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-servingConfigsId"><code>servingConfigsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-catalogs_id"><code>catalogs_id</code></a>, <a href="#parameter-serving_configs_id"><code>serving_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a ServingConfig.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_catalogs_serving_configs_delete"><CopyableCode code="projects_locations_catalogs_serving_configs_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-servingConfigsId"><code>servingConfigsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-catalogs_id"><code>catalogs_id</code></a>, <a href="#parameter-serving_configs_id"><code>serving_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a ServingConfig. Returns a NotFound error if the ServingConfig does not exist.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_catalogs_serving_configs_conversational_search"><CopyableCode code="projects_locations_catalogs_serving_configs_conversational_search" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-servingConfigsId"><code>servingConfigsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-servingConfigsId"><code>servingConfigsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Performs a conversational search. This feature is only available for users who have Conversational Search enabled.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_catalogs_serving_configs_predict"><CopyableCode code="projects_locations_catalogs_serving_configs_predict" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-servingConfigsId"><code>servingConfigsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-servingConfigsId"><code>servingConfigsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Makes a recommendation prediction.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_catalogs_serving_configs_search"><CopyableCode code="projects_locations_catalogs_serving_configs_search" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-servingConfigsId"><code>servingConfigsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-servingConfigsId"><code>servingConfigsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Performs a search. This feature is only available for users who have Retail Search enabled. Enable Retail Search on Cloud Console before using this feature.</td>
 </tr>
@@ -361,40 +361,55 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-catalogs_id">
+    <td><CopyableCode code="catalogs_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: catalogsId)</td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-servingConfigsId">
     <td><CopyableCode code="servingConfigsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-serving_configs_id">
+    <td><CopyableCode code="serving_configs_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: servingConfigsId)</td>
+</tr>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-servingConfigId">
-    <td><CopyableCode code="servingConfigId" /></td>
+<tr id="parameter-serving_config_id">
+    <td><CopyableCode code="serving_config_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: servingConfigId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -435,10 +450,10 @@ replacementControlIds,
 solutionTypes,
 twowaySynonymsControlIds
 FROM google.retail.serving_configs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND catalogsId = '{{ catalogsId }}' -- required
-AND servingConfigsId = '{{ servingConfigsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND catalogs_id = '{{ catalogs_id }}' -- required
+AND serving_configs_id = '{{ serving_configs_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -469,11 +484,11 @@ replacementControlIds,
 solutionTypes,
 twowaySynonymsControlIds
 FROM google.retail.serving_configs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND catalogsId = '{{ catalogsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND catalogs_id = '{{ catalogs_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -515,10 +530,10 @@ data__redirectControlIds,
 data__replacementControlIds,
 data__solutionTypes,
 data__twowaySynonymsControlIds,
+locations_id,
+catalogs_id,
 projectsId,
-locationsId,
-catalogsId,
-servingConfigId
+serving_config_id
 )
 SELECT 
 '{{ boostControlIds }}',
@@ -541,10 +556,10 @@ SELECT
 '{{ replacementControlIds }}',
 '{{ solutionTypes }}',
 '{{ twowaySynonymsControlIds }}',
+'{{ locations_id }}',
+'{{ catalogs_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ catalogsId }}',
-'{{ servingConfigId }}'
+'{{ serving_config_id }}'
 RETURNING
 name,
 boostControlIds,
@@ -574,14 +589,14 @@ twowaySynonymsControlIds
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: serving_configs
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the serving_configs resource.
+    - name: catalogs_id
+      value: "{{ catalogs_id }}"
+      description: Required parameter for the serving_configs resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the serving_configs resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the serving_configs resource.
-    - name: catalogsId
-      value: "{{ catalogsId }}"
       description: Required parameter for the serving_configs resource.
     - name: boostControlIds
       value:
@@ -676,8 +691,8 @@ twowaySynonymsControlIds
         - "{{ twowaySynonymsControlIds }}"
       description: |
         Condition synonyms specifications. If multiple syonyms conditions match, all matching synonyms control in the list will execute. Order of controls in the list will not matter. Maximum number of specifications is 100. Can only be set if solution_types is SOLUTION_TYPE_SEARCH.
-    - name: servingConfigId
-      value: "{{ servingConfigId }}"
+    - name: serving_config_id
+      value: "{{ serving_config_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -720,11 +735,11 @@ data__replacementControlIds = '{{ replacementControlIds }}',
 data__solutionTypes = '{{ solutionTypes }}',
 data__twowaySynonymsControlIds = '{{ twowaySynonymsControlIds }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND catalogsId = '{{ catalogsId }}' --required
-AND servingConfigsId = '{{ servingConfigsId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND catalogs_id = '{{ catalogs_id }}' --required
+AND serving_configs_id = '{{ serving_configs_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 boostControlIds,
@@ -765,10 +780,10 @@ Deletes a ServingConfig. Returns a NotFound error if the ServingConfig does not 
 
 ```sql
 DELETE FROM google.retail.serving_configs
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND catalogsId = '{{ catalogsId }}' --required
-AND servingConfigsId = '{{ servingConfigsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND catalogs_id = '{{ catalogs_id }}' --required
+AND serving_configs_id = '{{ serving_configs_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -776,6 +791,8 @@ AND servingConfigsId = '{{ servingConfigsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_locations_catalogs_serving_configs_conversational_search"
@@ -791,10 +808,10 @@ Performs a conversational search. This feature is only available for users who h
 
 ```sql
 EXEC google.retail.serving_configs.projects_locations_catalogs_serving_configs_conversational_search 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @catalogsId='{{ catalogsId }}' --required, 
-@servingConfigsId='{{ servingConfigsId }}' --required 
+@servingConfigsId='{{ servingConfigsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "branch": "{{ branch }}", 
@@ -817,10 +834,10 @@ Makes a recommendation prediction.
 
 ```sql
 EXEC google.retail.serving_configs.projects_locations_catalogs_serving_configs_predict 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @catalogsId='{{ catalogsId }}' --required, 
-@servingConfigsId='{{ servingConfigsId }}' --required 
+@servingConfigsId='{{ servingConfigsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "filter": "{{ filter }}", 
@@ -840,10 +857,10 @@ Performs a search. This feature is only available for users who have Retail Sear
 
 ```sql
 EXEC google.retail.serving_configs.projects_locations_catalogs_serving_configs_search 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @catalogsId='{{ catalogsId }}' --required, 
-@servingConfigsId='{{ servingConfigsId }}' --required 
+@servingConfigsId='{{ servingConfigsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "boostSpec": "{{ boostSpec }}", 

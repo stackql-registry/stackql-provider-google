@@ -387,42 +387,42 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_vmware_admin_clusters_get"><CopyableCode code="projects_locations_vmware_admin_clusters_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-vmwareAdminClustersId"><code>vmwareAdminClustersId</code></a></td>
-    <td><a href="#parameter-allowMissing"><code>allowMissing</code></a>, <a href="#parameter-view"><code>view</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-vmware_admin_clusters_id"><code>vmware_admin_clusters_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-allow_missing"><code>allow_missing</code></a>, <a href="#parameter-view"><code>view</code></a></td>
     <td>Gets details of a single VMware admin cluster.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_vmware_admin_clusters_list"><CopyableCode code="projects_locations_vmware_admin_clusters_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-allowMissing"><code>allowMissing</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-view"><code>view</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-allow_missing"><code>allow_missing</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-view"><code>view</code></a></td>
     <td>Lists VMware admin clusters in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_vmware_admin_clusters_create"><CopyableCode code="projects_locations_vmware_admin_clusters_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-allowPreflightFailure"><code>allowPreflightFailure</code></a>, <a href="#parameter-skipValidations"><code>skipValidations</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a>, <a href="#parameter-vmwareAdminClusterId"><code>vmwareAdminClusterId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-allow_preflight_failure"><code>allow_preflight_failure</code></a>, <a href="#parameter-skip_validations"><code>skip_validations</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a>, <a href="#parameter-vmware_admin_cluster_id"><code>vmware_admin_cluster_id</code></a></td>
     <td>Creates a new VMware admin cluster in a given project and location. The API needs to be combined with creating a bootstrap cluster to work.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_vmware_admin_clusters_patch"><CopyableCode code="projects_locations_vmware_admin_clusters_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-vmwareAdminClustersId"><code>vmwareAdminClustersId</code></a></td>
-    <td><a href="#parameter-skipValidations"><code>skipValidations</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-vmware_admin_clusters_id"><code>vmware_admin_clusters_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-skip_validations"><code>skip_validations</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Updates the parameters of a single VMware admin cluster.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_vmware_admin_clusters_enroll"><CopyableCode code="projects_locations_vmware_admin_clusters_enroll" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Enrolls an existing VMware admin cluster to the Anthos On-Prem API within a given project and location. Through enrollment, an existing admin cluster will become Anthos On-Prem API managed. The corresponding GCP resources will be created and all future modifications to the cluster will be expected to be performed through the API.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_vmware_admin_clusters_unenroll"><CopyableCode code="projects_locations_vmware_admin_clusters_unenroll" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-vmwareAdminClustersId"><code>vmwareAdminClustersId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-vmwareAdminClustersId"><code>vmwareAdminClustersId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-allowMissing"><code>allowMissing</code></a>, <a href="#parameter-etag"><code>etag</code></a>, <a href="#parameter-ignoreErrors"><code>ignoreErrors</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
     <td>Unenrolls an existing VMware admin cluster from the Anthos On-Prem API within a given project and location. Unenrollment removes the Cloud reference to the cluster without modifying the underlying OnPrem Resources. Clusters will continue to run; however, they will no longer be accessible through the Anthos On-Prem API or its clients.</td>
 </tr>
@@ -447,25 +447,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-vmwareAdminClustersId">
     <td><CopyableCode code="vmwareAdminClustersId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-vmware_admin_clusters_id">
+    <td><CopyableCode code="vmware_admin_clusters_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: vmwareAdminClustersId)</td>
+</tr>
 <tr id="parameter-allowMissing">
     <td><CopyableCode code="allowMissing" /></td>
     <td><code>boolean</code></td>
     <td></td>
 </tr>
-<tr id="parameter-allowPreflightFailure">
-    <td><CopyableCode code="allowPreflightFailure" /></td>
+<tr id="parameter-allow_missing">
+    <td><CopyableCode code="allow_missing" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: allowMissing)</td>
+</tr>
+<tr id="parameter-allow_preflight_failure">
+    <td><CopyableCode code="allow_preflight_failure" /></td>
+    <td><code>boolean</code></td>
+    <td> (wire: allowPreflightFailure)</td>
 </tr>
 <tr id="parameter-etag">
     <td><CopyableCode code="etag" /></td>
@@ -477,40 +492,45 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>boolean</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-skipValidations">
-    <td><CopyableCode code="skipValidations" /></td>
+<tr id="parameter-skip_validations">
+    <td><CopyableCode code="skip_validations" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: skipValidations)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 <tr id="parameter-validateOnly">
     <td><CopyableCode code="validateOnly" /></td>
     <td><code>boolean</code></td>
     <td></td>
 </tr>
+<tr id="parameter-validate_only">
+    <td><CopyableCode code="validate_only" /></td>
+    <td><code>boolean</code></td>
+    <td> (wire: validateOnly)</td>
+</tr>
 <tr id="parameter-view">
     <td><CopyableCode code="view" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-vmwareAdminClusterId">
-    <td><CopyableCode code="vmwareAdminClusterId" /></td>
+<tr id="parameter-vmware_admin_cluster_id">
+    <td><CopyableCode code="vmware_admin_cluster_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: vmwareAdminClusterId)</td>
 </tr>
 </tbody>
 </table>
@@ -561,10 +581,10 @@ updateTime,
 validationCheck,
 vcenter
 FROM google.gkeonprem.vmware_admin_clusters
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND vmwareAdminClustersId = '{{ vmwareAdminClustersId }}' -- required
-AND allowMissing = '{{ allowMissing }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND vmware_admin_clusters_id = '{{ vmware_admin_clusters_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND allow_missing = '{{ allow_missing }}'
 AND view = '{{ view }}'
 ;
 ```
@@ -606,11 +626,11 @@ updateTime,
 validationCheck,
 vcenter
 FROM google.gkeonprem.vmware_admin_clusters
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND allowMissing = '{{ allowMissing }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND allow_missing = '{{ allow_missing }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 AND view = '{{ view }}'
 ;
 ```
@@ -652,12 +672,12 @@ data__platformConfig,
 data__privateRegistryConfig,
 data__proxy,
 data__vcenter,
+locations_id,
 projectsId,
-locationsId,
-allowPreflightFailure,
-skipValidations,
-validateOnly,
-vmwareAdminClusterId
+allow_preflight_failure,
+skip_validations,
+validate_only,
+vmware_admin_cluster_id
 )
 SELECT 
 '{{ addonNode }}',
@@ -679,12 +699,12 @@ SELECT
 '{{ privateRegistryConfig }}',
 '{{ proxy }}',
 '{{ vcenter }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ allowPreflightFailure }}',
-'{{ skipValidations }}',
-'{{ validateOnly }}',
-'{{ vmwareAdminClusterId }}'
+'{{ allow_preflight_failure }}',
+'{{ skip_validations }}',
+'{{ validate_only }}',
+'{{ vmware_admin_cluster_id }}'
 RETURNING
 name,
 done,
@@ -699,11 +719,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: vmware_admin_clusters
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the vmware_admin_clusters resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the vmware_admin_clusters resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the vmware_admin_clusters resource.
     - name: addonNode
       description: |
@@ -885,14 +905,14 @@ response
         folder: "{{ folder }}"
         resourcePool: "{{ resourcePool }}"
         storagePolicyName: "{{ storagePolicyName }}"
-    - name: allowPreflightFailure
-      value: {{ allowPreflightFailure }}
-    - name: skipValidations
-      value: "{{ skipValidations }}"
-    - name: validateOnly
-      value: {{ validateOnly }}
-    - name: vmwareAdminClusterId
-      value: "{{ vmwareAdminClusterId }}"
+    - name: allow_preflight_failure
+      value: {{ allow_preflight_failure }}
+    - name: skip_validations
+      value: "{{ skip_validations }}"
+    - name: validate_only
+      value: {{ validate_only }}
+    - name: vmware_admin_cluster_id
+      value: "{{ vmware_admin_cluster_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -934,12 +954,12 @@ data__privateRegistryConfig = '{{ privateRegistryConfig }}',
 data__proxy = '{{ proxy }}',
 data__vcenter = '{{ vcenter }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND vmwareAdminClustersId = '{{ vmwareAdminClustersId }}' --required
-AND skipValidations = '{{ skipValidations}}'
-AND updateMask = '{{ updateMask}}'
-AND validateOnly = {{ validateOnly}}
+locations_id = '{{ locations_id }}' --required
+AND vmware_admin_clusters_id = '{{ vmware_admin_clusters_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND skip_validations = '{{ skip_validations}}'
+AND update_mask = '{{ update_mask}}'
+AND validate_only = {{ validate_only}}
 RETURNING
 name,
 done,
@@ -952,6 +972,8 @@ response;
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_locations_vmware_admin_clusters_enroll"
@@ -966,8 +988,8 @@ Enrolls an existing VMware admin cluster to the Anthos On-Prem API within a give
 
 ```sql
 EXEC google.gkeonprem.vmware_admin_clusters.projects_locations_vmware_admin_clusters_enroll 
-@projectsId='{{ projectsId }}' --required, 
-@locationsId='{{ locationsId }}' --required 
+@locationsId='{{ locationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "membership": "{{ membership }}", 
@@ -982,9 +1004,9 @@ Unenrolls an existing VMware admin cluster from the Anthos On-Prem API within a 
 
 ```sql
 EXEC google.gkeonprem.vmware_admin_clusters.projects_locations_vmware_admin_clusters_unenroll 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @vmwareAdminClustersId='{{ vmwareAdminClustersId }}' --required, 
+@projectsId='{{ projectsId }}' --required, 
 @allowMissing={{ allowMissing }}, 
 @etag='{{ etag }}', 
 @ignoreErrors={{ ignoreErrors }}, 

@@ -87,14 +87,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_subscriptions_get_iam_policy"><CopyableCode code="projects_locations_subscriptions_get_iam_policy" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-subscriptionsId"><code>subscriptionsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-subscriptions_id"><code>subscriptions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the IAM policy.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_subscriptions_set_iam_policy"><CopyableCode code="projects_locations_subscriptions_set_iam_policy" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-subscriptionsId"><code>subscriptionsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-subscriptions_id"><code>subscriptions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Sets the IAM policy.</td>
 </tr>
@@ -114,20 +114,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-subscriptionsId">
-    <td><CopyableCode code="subscriptionsId" /></td>
+<tr id="parameter-subscriptions_id">
+    <td><CopyableCode code="subscriptions_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: subscriptionsId)</td>
 </tr>
 </tbody>
 </table>
@@ -150,9 +150,9 @@ condition,
 members,
 role
 FROM google.analyticshub.subscriptions_iam_policies
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND subscriptionsId = '{{ subscriptionsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND subscriptions_id = '{{ subscriptions_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -177,9 +177,9 @@ SET
 data__policy = '{{ policy }}',
 data__updateMask = '{{ updateMask }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND subscriptionsId = '{{ subscriptionsId }}' --required
+locations_id = '{{ locations_id }}' --required
+AND subscriptions_id = '{{ subscriptions_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 RETURNING
 auditConfigs,
 bindings,

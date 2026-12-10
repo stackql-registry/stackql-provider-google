@@ -87,8 +87,8 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#list_server_cas"><CopyableCode code="list_server_cas" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
-    <td></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a></td>
     <td>Lists all of the trusted Certificate Authorities (CAs) for the specified instance. There can be up to three CAs listed: the CA that was used to sign the certificate that is currently in use, a CA that has been added but not yet used to sign a certificate, and a CA used to sign a certificate that has previously rotated out.</td>
 </tr>
 </tbody>
@@ -115,6 +115,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
+</tr>
+<tr id="parameter-location">
+    <td><CopyableCode code="location" /></td>
+    <td><code>string</code></td>
     <td></td>
 </tr>
 </tbody>
@@ -138,8 +143,9 @@ activeVersion,
 certs,
 kind
 FROM google.sqladmin.instances_server_cas
-WHERE project = '{{ project }}' -- required
-AND instance = '{{ instance }}' -- required
+WHERE instance = '{{ instance }}' -- required
+AND project = '{{ project }}' -- required
+AND location = '{{ location }}'
 ;
 ```
 </TabItem>

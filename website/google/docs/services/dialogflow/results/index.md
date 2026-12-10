@@ -137,15 +137,15 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_agents_test_cases_results_get"><CopyableCode code="projects_locations_agents_test_cases_results_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-testCasesId"><code>testCasesId</code></a>, <a href="#parameter-resultsId"><code>resultsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-agents_id"><code>agents_id</code></a>, <a href="#parameter-test_cases_id"><code>test_cases_id</code></a>, <a href="#parameter-results_id"><code>results_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_locations_agents_test_cases_results_list"><CopyableCode code="projects_locations_agents_test_cases_results_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-testCasesId"><code>testCasesId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-agents_id"><code>agents_id</code></a>, <a href="#parameter-test_cases_id"><code>test_cases_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td></td>
 </tr>
 </tbody>
@@ -164,45 +164,45 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-agentsId">
-    <td><CopyableCode code="agentsId" /></td>
+<tr id="parameter-agents_id">
+    <td><CopyableCode code="agents_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: agentsId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-resultsId">
-    <td><CopyableCode code="resultsId" /></td>
+<tr id="parameter-results_id">
+    <td><CopyableCode code="results_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: resultsId)</td>
 </tr>
-<tr id="parameter-testCasesId">
-    <td><CopyableCode code="testCasesId" /></td>
+<tr id="parameter-test_cases_id">
+    <td><CopyableCode code="test_cases_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: testCasesId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -228,11 +228,11 @@ environment,
 testResult,
 testTime
 FROM google.dialogflow.results
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND agentsId = '{{ agentsId }}' -- required
-AND testCasesId = '{{ testCasesId }}' -- required
-AND resultsId = '{{ resultsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND agents_id = '{{ agents_id }}' -- required
+AND test_cases_id = '{{ test_cases_id }}' -- required
+AND results_id = '{{ results_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -248,13 +248,13 @@ environment,
 testResult,
 testTime
 FROM google.dialogflow.results
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND agentsId = '{{ agentsId }}' -- required
-AND testCasesId = '{{ testCasesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND agents_id = '{{ agents_id }}' -- required
+AND test_cases_id = '{{ test_cases_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>

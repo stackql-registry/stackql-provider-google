@@ -53,7 +53,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_apis_revisions_update_api_proxy_revision"><CopyableCode code="organizations_apis_revisions_update_api_proxy_revision" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-apisId"><code>apisId</code></a>, <a href="#parameter-revisionsId"><code>revisionsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-apis_id"><code>apis_id</code></a>, <a href="#parameter-revisions_id"><code>revisions_id</code></a></td>
     <td><a href="#parameter-validate"><code>validate</code></a></td>
     <td>Updates an existing API proxy revision by uploading the API proxy configuration bundle as a zip file from your local machine. You can update only API proxy revisions that have never been deployed. After deployment, an API proxy revision becomes immutable, even if it is undeployed. Set the `Content-Type` header to either `multipart/form-data` or `application/octet-stream`.</td>
 </tr>
@@ -73,20 +73,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-apisId">
-    <td><CopyableCode code="apisId" /></td>
+<tr id="parameter-apis_id">
+    <td><CopyableCode code="apis_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: apisId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
-<tr id="parameter-revisionsId">
-    <td><CopyableCode code="revisionsId" /></td>
+<tr id="parameter-revisions_id">
+    <td><CopyableCode code="revisions_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: revisionsId)</td>
 </tr>
 <tr id="parameter-validate">
     <td><CopyableCode code="validate" /></td>
@@ -115,9 +115,9 @@ data__contentType = '{{ contentType }}',
 data__data = '{{ data }}',
 data__extensions = '{{ extensions }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND apisId = '{{ apisId }}' --required
-AND revisionsId = '{{ revisionsId }}' --required
+organizations_id = '{{ organizations_id }}' --required
+AND apis_id = '{{ apis_id }}' --required
+AND revisions_id = '{{ revisions_id }}' --required
 AND validate = {{ validate}}
 RETURNING
 name,

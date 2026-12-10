@@ -54,7 +54,7 @@ The following methods are available for this resource:
     <td><a href="#delete_recursive"><CopyableCode code="delete_recursive" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-bucket"><code>bucket</code></a>, <a href="#parameter-folder"><code>folder</code></a></td>
-    <td><a href="#parameter-ifMetagenerationMatch"><code>ifMetagenerationMatch</code></a>, <a href="#parameter-ifMetagenerationNotMatch"><code>ifMetagenerationNotMatch</code></a></td>
+    <td><a href="#parameter-if_metageneration_match"><code>if_metageneration_match</code></a>, <a href="#parameter-if_metageneration_not_match"><code>if_metageneration_not_match</code></a></td>
     <td>Deletes a folder recursively. Only applicable to buckets with hierarchical namespace enabled.</td>
 </tr>
 </tbody>
@@ -83,15 +83,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-ifMetagenerationMatch">
-    <td><CopyableCode code="ifMetagenerationMatch" /></td>
+<tr id="parameter-if_metageneration_match">
+    <td><CopyableCode code="if_metageneration_match" /></td>
     <td><code>string (int64)</code></td>
-    <td></td>
+    <td> (wire: ifMetagenerationMatch)</td>
 </tr>
-<tr id="parameter-ifMetagenerationNotMatch">
-    <td><CopyableCode code="ifMetagenerationNotMatch" /></td>
+<tr id="parameter-if_metageneration_not_match">
+    <td><CopyableCode code="if_metageneration_not_match" /></td>
     <td><code>string (int64)</code></td>
-    <td></td>
+    <td> (wire: ifMetagenerationNotMatch)</td>
 </tr>
 </tbody>
 </table>
@@ -112,8 +112,8 @@ Deletes a folder recursively. Only applicable to buckets with hierarchical names
 DELETE FROM google.storage.recursive
 WHERE bucket = '{{ bucket }}' --required
 AND folder = '{{ folder }}' --required
-AND ifMetagenerationMatch = '{{ ifMetagenerationMatch }}'
-AND ifMetagenerationNotMatch = '{{ ifMetagenerationNotMatch }}'
+AND if_metageneration_match = '{{ if_metageneration_match }}'
+AND if_metageneration_not_match = '{{ if_metageneration_not_match }}'
 ;
 ```
 </TabItem>

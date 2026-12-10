@@ -747,210 +747,210 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_collections_data_stores_serving_configs_get"><CopyableCode code="projects_locations_collections_data_stores_serving_configs_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-servingConfigsId"><code>servingConfigsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-data_stores_id"><code>data_stores_id</code></a>, <a href="#parameter-serving_configs_id"><code>serving_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a ServingConfig. Returns a NotFound error if the ServingConfig does not exist.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_engines_serving_configs_get"><CopyableCode code="projects_locations_collections_engines_serving_configs_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-enginesId"><code>enginesId</code></a>, <a href="#parameter-servingConfigsId"><code>servingConfigsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-engines_id"><code>engines_id</code></a>, <a href="#parameter-serving_configs_id"><code>serving_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a ServingConfig. Returns a NotFound error if the ServingConfig does not exist.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_data_stores_serving_configs_list"><CopyableCode code="projects_locations_collections_data_stores_serving_configs_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-data_stores_id"><code>data_stores_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all ServingConfigs linked to this dataStore.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_engines_serving_configs_list"><CopyableCode code="projects_locations_collections_engines_serving_configs_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-enginesId"><code>enginesId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-engines_id"><code>engines_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all ServingConfigs linked to this dataStore.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_stores_serving_configs_get"><CopyableCode code="projects_locations_data_stores_serving_configs_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-servingConfigsId"><code>servingConfigsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_stores_id"><code>data_stores_id</code></a>, <a href="#parameter-serving_configs_id"><code>serving_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a ServingConfig. Returns a NotFound error if the ServingConfig does not exist.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_stores_serving_configs_list"><CopyableCode code="projects_locations_data_stores_serving_configs_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_stores_id"><code>data_stores_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all ServingConfigs linked to this dataStore.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_data_stores_serving_configs_create"><CopyableCode code="projects_locations_collections_data_stores_serving_configs_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a></td>
-    <td><a href="#parameter-servingConfigId"><code>servingConfigId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-data_stores_id"><code>data_stores_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-serving_config_id"><code>serving_config_id</code></a></td>
     <td>Creates a ServingConfig. Note: The Google Cloud console works only with the default serving config. Additional ServingConfigs can be created and managed only via the API. A maximum of 100 ServingConfigs are allowed in an Engine, otherwise a RESOURCE_EXHAUSTED error is returned.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_engines_serving_configs_create"><CopyableCode code="projects_locations_collections_engines_serving_configs_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-enginesId"><code>enginesId</code></a></td>
-    <td><a href="#parameter-servingConfigId"><code>servingConfigId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-engines_id"><code>engines_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-serving_config_id"><code>serving_config_id</code></a></td>
     <td>Creates a ServingConfig. Note: The Google Cloud console works only with the default serving config. Additional ServingConfigs can be created and managed only via the API. A maximum of 100 ServingConfigs are allowed in an Engine, otherwise a RESOURCE_EXHAUSTED error is returned.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_stores_serving_configs_create"><CopyableCode code="projects_locations_data_stores_serving_configs_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a></td>
-    <td><a href="#parameter-servingConfigId"><code>servingConfigId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_stores_id"><code>data_stores_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-serving_config_id"><code>serving_config_id</code></a></td>
     <td>Creates a ServingConfig. Note: The Google Cloud console works only with the default serving config. Additional ServingConfigs can be created and managed only via the API. A maximum of 100 ServingConfigs are allowed in an Engine, otherwise a RESOURCE_EXHAUSTED error is returned.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_data_stores_serving_configs_patch"><CopyableCode code="projects_locations_collections_data_stores_serving_configs_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-servingConfigsId"><code>servingConfigsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-data_stores_id"><code>data_stores_id</code></a>, <a href="#parameter-serving_configs_id"><code>serving_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a ServingConfig. Returns a NOT_FOUND error if the ServingConfig does not exist.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_engines_serving_configs_patch"><CopyableCode code="projects_locations_collections_engines_serving_configs_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-enginesId"><code>enginesId</code></a>, <a href="#parameter-servingConfigsId"><code>servingConfigsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-engines_id"><code>engines_id</code></a>, <a href="#parameter-serving_configs_id"><code>serving_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a ServingConfig. Returns a NOT_FOUND error if the ServingConfig does not exist.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_stores_serving_configs_patch"><CopyableCode code="projects_locations_data_stores_serving_configs_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-servingConfigsId"><code>servingConfigsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_stores_id"><code>data_stores_id</code></a>, <a href="#parameter-serving_configs_id"><code>serving_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a ServingConfig. Returns a NOT_FOUND error if the ServingConfig does not exist.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_data_stores_serving_configs_delete"><CopyableCode code="projects_locations_collections_data_stores_serving_configs_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-servingConfigsId"><code>servingConfigsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-data_stores_id"><code>data_stores_id</code></a>, <a href="#parameter-serving_configs_id"><code>serving_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a ServingConfig. Returns a NOT_FOUND error if the ServingConfig does not exist.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_engines_serving_configs_delete"><CopyableCode code="projects_locations_collections_engines_serving_configs_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-enginesId"><code>enginesId</code></a>, <a href="#parameter-servingConfigsId"><code>servingConfigsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-engines_id"><code>engines_id</code></a>, <a href="#parameter-serving_configs_id"><code>serving_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a ServingConfig. Returns a NOT_FOUND error if the ServingConfig does not exist.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_stores_serving_configs_delete"><CopyableCode code="projects_locations_data_stores_serving_configs_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-servingConfigsId"><code>servingConfigsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_stores_id"><code>data_stores_id</code></a>, <a href="#parameter-serving_configs_id"><code>serving_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a ServingConfig. Returns a NOT_FOUND error if the ServingConfig does not exist.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_data_stores_serving_configs_answer"><CopyableCode code="projects_locations_collections_data_stores_serving_configs_answer" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-servingConfigsId"><code>servingConfigsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-servingConfigsId"><code>servingConfigsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Answer query method.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_data_stores_serving_configs_recommend"><CopyableCode code="projects_locations_collections_data_stores_serving_configs_recommend" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-servingConfigsId"><code>servingConfigsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-servingConfigsId"><code>servingConfigsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Makes a recommendation, which requires a contextual user event.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_data_stores_serving_configs_search"><CopyableCode code="projects_locations_collections_data_stores_serving_configs_search" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-servingConfigsId"><code>servingConfigsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-servingConfigsId"><code>servingConfigsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Performs a search.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_data_stores_serving_configs_search_lite"><CopyableCode code="projects_locations_collections_data_stores_serving_configs_search_lite" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-servingConfigsId"><code>servingConfigsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-servingConfigsId"><code>servingConfigsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Performs a search. Similar to the SearchService.Search method, but a lite version that allows API key for authentication, where OAuth and IAM checks are not required. Only public website search is supported by this method. If data stores and engines not associated with public website search are specified, a `FAILED_PRECONDITION` error is returned. This method can be used for easy onboarding without having to implement an authentication backend. However, it is strongly recommended to use SearchService.Search instead with required OAuth and IAM checks to provide better data security.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_data_stores_serving_configs_stream_answer"><CopyableCode code="projects_locations_collections_data_stores_serving_configs_stream_answer" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-servingConfigsId"><code>servingConfigsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-servingConfigsId"><code>servingConfigsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Answer query method (streaming). It takes one AnswerQueryRequest and returns multiple AnswerQueryResponse messages in a stream.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_engines_serving_configs_answer"><CopyableCode code="projects_locations_collections_engines_serving_configs_answer" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-enginesId"><code>enginesId</code></a>, <a href="#parameter-servingConfigsId"><code>servingConfigsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-enginesId"><code>enginesId</code></a>, <a href="#parameter-servingConfigsId"><code>servingConfigsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Answer query method.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_engines_serving_configs_recommend"><CopyableCode code="projects_locations_collections_engines_serving_configs_recommend" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-enginesId"><code>enginesId</code></a>, <a href="#parameter-servingConfigsId"><code>servingConfigsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-enginesId"><code>enginesId</code></a>, <a href="#parameter-servingConfigsId"><code>servingConfigsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Makes a recommendation, which requires a contextual user event.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_engines_serving_configs_search"><CopyableCode code="projects_locations_collections_engines_serving_configs_search" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-enginesId"><code>enginesId</code></a>, <a href="#parameter-servingConfigsId"><code>servingConfigsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-enginesId"><code>enginesId</code></a>, <a href="#parameter-servingConfigsId"><code>servingConfigsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Performs a search.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_engines_serving_configs_search_lite"><CopyableCode code="projects_locations_collections_engines_serving_configs_search_lite" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-enginesId"><code>enginesId</code></a>, <a href="#parameter-servingConfigsId"><code>servingConfigsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-enginesId"><code>enginesId</code></a>, <a href="#parameter-servingConfigsId"><code>servingConfigsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Performs a search. Similar to the SearchService.Search method, but a lite version that allows API key for authentication, where OAuth and IAM checks are not required. Only public website search is supported by this method. If data stores and engines not associated with public website search are specified, a `FAILED_PRECONDITION` error is returned. This method can be used for easy onboarding without having to implement an authentication backend. However, it is strongly recommended to use SearchService.Search instead with required OAuth and IAM checks to provide better data security.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_engines_serving_configs_stream_answer"><CopyableCode code="projects_locations_collections_engines_serving_configs_stream_answer" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-enginesId"><code>enginesId</code></a>, <a href="#parameter-servingConfigsId"><code>servingConfigsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-enginesId"><code>enginesId</code></a>, <a href="#parameter-servingConfigsId"><code>servingConfigsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Answer query method (streaming). It takes one AnswerQueryRequest and returns multiple AnswerQueryResponse messages in a stream.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_stores_serving_configs_answer"><CopyableCode code="projects_locations_data_stores_serving_configs_answer" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-servingConfigsId"><code>servingConfigsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-servingConfigsId"><code>servingConfigsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Answer query method.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_stores_serving_configs_recommend"><CopyableCode code="projects_locations_data_stores_serving_configs_recommend" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-servingConfigsId"><code>servingConfigsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-servingConfigsId"><code>servingConfigsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Makes a recommendation, which requires a contextual user event.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_stores_serving_configs_search"><CopyableCode code="projects_locations_data_stores_serving_configs_search" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-servingConfigsId"><code>servingConfigsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-servingConfigsId"><code>servingConfigsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Performs a search.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_stores_serving_configs_search_lite"><CopyableCode code="projects_locations_data_stores_serving_configs_search_lite" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-servingConfigsId"><code>servingConfigsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-servingConfigsId"><code>servingConfigsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Performs a search. Similar to the SearchService.Search method, but a lite version that allows API key for authentication, where OAuth and IAM checks are not required. Only public website search is supported by this method. If data stores and engines not associated with public website search are specified, a `FAILED_PRECONDITION` error is returned. This method can be used for easy onboarding without having to implement an authentication backend. However, it is strongly recommended to use SearchService.Search instead with required OAuth and IAM checks to provide better data security.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_stores_serving_configs_stream_answer"><CopyableCode code="projects_locations_data_stores_serving_configs_stream_answer" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-servingConfigsId"><code>servingConfigsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-servingConfigsId"><code>servingConfigsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Answer query method (streaming). It takes one AnswerQueryRequest and returns multiple AnswerQueryResponse messages in a stream.</td>
 </tr>
@@ -975,50 +975,75 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-collections_id">
+    <td><CopyableCode code="collections_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: collectionsId)</td>
+</tr>
 <tr id="parameter-dataStoresId">
     <td><CopyableCode code="dataStoresId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-data_stores_id">
+    <td><CopyableCode code="data_stores_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: dataStoresId)</td>
 </tr>
 <tr id="parameter-enginesId">
     <td><CopyableCode code="enginesId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-engines_id">
+    <td><CopyableCode code="engines_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: enginesId)</td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-servingConfigsId">
     <td><CopyableCode code="servingConfigsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-serving_configs_id">
+    <td><CopyableCode code="serving_configs_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: servingConfigsId)</td>
+</tr>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-servingConfigId">
-    <td><CopyableCode code="servingConfigId" /></td>
+<tr id="parameter-serving_config_id">
+    <td><CopyableCode code="serving_config_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: servingConfigId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -1063,11 +1088,11 @@ solutionType,
 synonymsControlIds,
 updateTime
 FROM google.discoveryengine.serving_configs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND collectionsId = '{{ collectionsId }}' -- required
-AND dataStoresId = '{{ dataStoresId }}' -- required
-AND servingConfigsId = '{{ servingConfigsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND collections_id = '{{ collections_id }}' -- required
+AND data_stores_id = '{{ data_stores_id }}' -- required
+AND serving_configs_id = '{{ serving_configs_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -1098,11 +1123,11 @@ solutionType,
 synonymsControlIds,
 updateTime
 FROM google.discoveryengine.serving_configs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND collectionsId = '{{ collectionsId }}' -- required
-AND enginesId = '{{ enginesId }}' -- required
-AND servingConfigsId = '{{ servingConfigsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND collections_id = '{{ collections_id }}' -- required
+AND engines_id = '{{ engines_id }}' -- required
+AND serving_configs_id = '{{ serving_configs_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -1133,12 +1158,12 @@ solutionType,
 synonymsControlIds,
 updateTime
 FROM google.discoveryengine.serving_configs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND collectionsId = '{{ collectionsId }}' -- required
-AND dataStoresId = '{{ dataStoresId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND collections_id = '{{ collections_id }}' -- required
+AND data_stores_id = '{{ data_stores_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -1169,12 +1194,12 @@ solutionType,
 synonymsControlIds,
 updateTime
 FROM google.discoveryengine.serving_configs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND collectionsId = '{{ collectionsId }}' -- required
-AND enginesId = '{{ enginesId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND collections_id = '{{ collections_id }}' -- required
+AND engines_id = '{{ engines_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -1205,10 +1230,10 @@ solutionType,
 synonymsControlIds,
 updateTime
 FROM google.discoveryengine.serving_configs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND dataStoresId = '{{ dataStoresId }}' -- required
-AND servingConfigsId = '{{ servingConfigsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND data_stores_id = '{{ data_stores_id }}' -- required
+AND serving_configs_id = '{{ serving_configs_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -1239,11 +1264,11 @@ solutionType,
 synonymsControlIds,
 updateTime
 FROM google.discoveryengine.serving_configs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND dataStoresId = '{{ dataStoresId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND data_stores_id = '{{ data_stores_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -1285,11 +1310,11 @@ data__redirectControlIds,
 data__replacementControlIds,
 data__solutionType,
 data__synonymsControlIds,
+locations_id,
+collections_id,
+data_stores_id,
 projectsId,
-locationsId,
-collectionsId,
-dataStoresId,
-servingConfigId
+serving_config_id
 )
 SELECT 
 '{{ answerGenerationSpec }}',
@@ -1310,11 +1335,11 @@ SELECT
 '{{ replacementControlIds }}',
 '{{ solutionType }}',
 '{{ synonymsControlIds }}',
+'{{ locations_id }}',
+'{{ collections_id }}',
+'{{ data_stores_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ collectionsId }}',
-'{{ dataStoresId }}',
-'{{ servingConfigId }}'
+'{{ serving_config_id }}'
 RETURNING
 name,
 answerGenerationSpec,
@@ -1363,11 +1388,11 @@ data__redirectControlIds,
 data__replacementControlIds,
 data__solutionType,
 data__synonymsControlIds,
+locations_id,
+collections_id,
+engines_id,
 projectsId,
-locationsId,
-collectionsId,
-enginesId,
-servingConfigId
+serving_config_id
 )
 SELECT 
 '{{ answerGenerationSpec }}',
@@ -1388,11 +1413,11 @@ SELECT
 '{{ replacementControlIds }}',
 '{{ solutionType }}',
 '{{ synonymsControlIds }}',
+'{{ locations_id }}',
+'{{ collections_id }}',
+'{{ engines_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ collectionsId }}',
-'{{ enginesId }}',
-'{{ servingConfigId }}'
+'{{ serving_config_id }}'
 RETURNING
 name,
 answerGenerationSpec,
@@ -1441,10 +1466,10 @@ data__redirectControlIds,
 data__replacementControlIds,
 data__solutionType,
 data__synonymsControlIds,
+locations_id,
+data_stores_id,
 projectsId,
-locationsId,
-dataStoresId,
-servingConfigId
+serving_config_id
 )
 SELECT 
 '{{ answerGenerationSpec }}',
@@ -1465,10 +1490,10 @@ SELECT
 '{{ replacementControlIds }}',
 '{{ solutionType }}',
 '{{ synonymsControlIds }}',
+'{{ locations_id }}',
+'{{ data_stores_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ dataStoresId }}',
-'{{ servingConfigId }}'
+'{{ serving_config_id }}'
 RETURNING
 name,
 answerGenerationSpec,
@@ -1498,20 +1523,20 @@ updateTime
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: serving_configs
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the serving_configs resource.
+    - name: collections_id
+      value: "{{ collections_id }}"
+      description: Required parameter for the serving_configs resource.
+    - name: data_stores_id
+      value: "{{ data_stores_id }}"
+      description: Required parameter for the serving_configs resource.
     - name: projectsId
       value: "{{ projectsId }}"
       description: Required parameter for the serving_configs resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the serving_configs resource.
-    - name: collectionsId
-      value: "{{ collectionsId }}"
-      description: Required parameter for the serving_configs resource.
-    - name: dataStoresId
-      value: "{{ dataStoresId }}"
-      description: Required parameter for the serving_configs resource.
-    - name: enginesId
-      value: "{{ enginesId }}"
+    - name: engines_id
+      value: "{{ engines_id }}"
       description: Required parameter for the serving_configs resource.
     - name: answerGenerationSpec
       description: |
@@ -1637,8 +1662,8 @@ updateTime
         - "{{ synonymsControlIds }}"
       description: |
         Condition synonyms specifications. If multiple synonyms conditions match, all matching synonyms controls in the list will execute. Maximum number of specifications is 100. Can only be set if SolutionType is SOLUTION_TYPE_SEARCH.
-    - name: servingConfigId
-      value: "{{ servingConfigId }}"
+    - name: serving_config_id
+      value: "{{ serving_config_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -1681,12 +1706,12 @@ data__replacementControlIds = '{{ replacementControlIds }}',
 data__solutionType = '{{ solutionType }}',
 data__synonymsControlIds = '{{ synonymsControlIds }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND collectionsId = '{{ collectionsId }}' --required
-AND dataStoresId = '{{ dataStoresId }}' --required
-AND servingConfigsId = '{{ servingConfigsId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND collections_id = '{{ collections_id }}' --required
+AND data_stores_id = '{{ data_stores_id }}' --required
+AND serving_configs_id = '{{ serving_configs_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 answerGenerationSpec,
@@ -1736,12 +1761,12 @@ data__replacementControlIds = '{{ replacementControlIds }}',
 data__solutionType = '{{ solutionType }}',
 data__synonymsControlIds = '{{ synonymsControlIds }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND collectionsId = '{{ collectionsId }}' --required
-AND enginesId = '{{ enginesId }}' --required
-AND servingConfigsId = '{{ servingConfigsId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND collections_id = '{{ collections_id }}' --required
+AND engines_id = '{{ engines_id }}' --required
+AND serving_configs_id = '{{ serving_configs_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 answerGenerationSpec,
@@ -1791,11 +1816,11 @@ data__replacementControlIds = '{{ replacementControlIds }}',
 data__solutionType = '{{ solutionType }}',
 data__synonymsControlIds = '{{ synonymsControlIds }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND dataStoresId = '{{ dataStoresId }}' --required
-AND servingConfigsId = '{{ servingConfigsId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND data_stores_id = '{{ data_stores_id }}' --required
+AND serving_configs_id = '{{ serving_configs_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 answerGenerationSpec,
@@ -1838,11 +1863,11 @@ Deletes a ServingConfig. Returns a NOT_FOUND error if the ServingConfig does not
 
 ```sql
 DELETE FROM google.discoveryengine.serving_configs
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND collectionsId = '{{ collectionsId }}' --required
-AND dataStoresId = '{{ dataStoresId }}' --required
-AND servingConfigsId = '{{ servingConfigsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND collections_id = '{{ collections_id }}' --required
+AND data_stores_id = '{{ data_stores_id }}' --required
+AND serving_configs_id = '{{ serving_configs_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -1852,11 +1877,11 @@ Deletes a ServingConfig. Returns a NOT_FOUND error if the ServingConfig does not
 
 ```sql
 DELETE FROM google.discoveryengine.serving_configs
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND collectionsId = '{{ collectionsId }}' --required
-AND enginesId = '{{ enginesId }}' --required
-AND servingConfigsId = '{{ servingConfigsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND collections_id = '{{ collections_id }}' --required
+AND engines_id = '{{ engines_id }}' --required
+AND serving_configs_id = '{{ serving_configs_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -1866,10 +1891,10 @@ Deletes a ServingConfig. Returns a NOT_FOUND error if the ServingConfig does not
 
 ```sql
 DELETE FROM google.discoveryengine.serving_configs
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND dataStoresId = '{{ dataStoresId }}' --required
-AND servingConfigsId = '{{ servingConfigsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND data_stores_id = '{{ data_stores_id }}' --required
+AND serving_configs_id = '{{ serving_configs_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -1877,6 +1902,8 @@ AND servingConfigsId = '{{ servingConfigsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_locations_collections_data_stores_serving_configs_answer"
@@ -1904,11 +1931,11 @@ Answer query method.
 
 ```sql
 EXEC google.discoveryengine.serving_configs.projects_locations_collections_data_stores_serving_configs_answer 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @collectionsId='{{ collectionsId }}' --required, 
 @dataStoresId='{{ dataStoresId }}' --required, 
-@servingConfigsId='{{ servingConfigsId }}' --required 
+@servingConfigsId='{{ servingConfigsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "answerGenerationSpec": "{{ answerGenerationSpec }}", 
@@ -1921,6 +1948,7 @@ EXEC google.discoveryengine.serving_configs.projects_locations_collections_data_
 "safetySpec": "{{ safetySpec }}", 
 "searchSpec": "{{ searchSpec }}", 
 "session": "{{ session }}", 
+"userInfo": "{{ userInfo }}", 
 "userLabels": "{{ userLabels }}", 
 "userPseudoId": "{{ userPseudoId }}"
 }'
@@ -1933,11 +1961,11 @@ Makes a recommendation, which requires a contextual user event.
 
 ```sql
 EXEC google.discoveryengine.serving_configs.projects_locations_collections_data_stores_serving_configs_recommend 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @collectionsId='{{ collectionsId }}' --required, 
 @dataStoresId='{{ dataStoresId }}' --required, 
-@servingConfigsId='{{ servingConfigsId }}' --required 
+@servingConfigsId='{{ servingConfigsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "filter": "{{ filter }}", 
@@ -1956,11 +1984,11 @@ Performs a search.
 
 ```sql
 EXEC google.discoveryengine.serving_configs.projects_locations_collections_data_stores_serving_configs_search 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @collectionsId='{{ collectionsId }}' --required, 
 @dataStoresId='{{ dataStoresId }}' --required, 
-@servingConfigsId='{{ servingConfigsId }}' --required 
+@servingConfigsId='{{ servingConfigsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "boostSpec": "{{ boostSpec }}", 
@@ -1987,12 +2015,14 @@ EXEC google.discoveryengine.serving_configs.projects_locations_collections_data_
 "params": "{{ params }}", 
 "query": "{{ query }}", 
 "queryExpansionSpec": "{{ queryExpansionSpec }}", 
+"queryKnowledgeEnhancement": "{{ queryKnowledgeEnhancement }}", 
 "rankingExpression": "{{ rankingExpression }}", 
 "rankingExpressionBackend": "{{ rankingExpressionBackend }}", 
 "relevanceFilterSpec": "{{ relevanceFilterSpec }}", 
 "relevanceScoreSpec": "{{ relevanceScoreSpec }}", 
 "relevanceThreshold": "{{ relevanceThreshold }}", 
 "safeSearch": {{ safeSearch }}, 
+"searchAddonSpec": "{{ searchAddonSpec }}", 
 "searchAsYouTypeSpec": "{{ searchAsYouTypeSpec }}", 
 "session": "{{ session }}", 
 "sessionSpec": "{{ sessionSpec }}", 
@@ -2010,11 +2040,11 @@ Performs a search. Similar to the SearchService.Search method, but a lite versio
 
 ```sql
 EXEC google.discoveryengine.serving_configs.projects_locations_collections_data_stores_serving_configs_search_lite 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @collectionsId='{{ collectionsId }}' --required, 
 @dataStoresId='{{ dataStoresId }}' --required, 
-@servingConfigsId='{{ servingConfigsId }}' --required 
+@servingConfigsId='{{ servingConfigsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "boostSpec": "{{ boostSpec }}", 
@@ -2041,12 +2071,14 @@ EXEC google.discoveryengine.serving_configs.projects_locations_collections_data_
 "params": "{{ params }}", 
 "query": "{{ query }}", 
 "queryExpansionSpec": "{{ queryExpansionSpec }}", 
+"queryKnowledgeEnhancement": "{{ queryKnowledgeEnhancement }}", 
 "rankingExpression": "{{ rankingExpression }}", 
 "rankingExpressionBackend": "{{ rankingExpressionBackend }}", 
 "relevanceFilterSpec": "{{ relevanceFilterSpec }}", 
 "relevanceScoreSpec": "{{ relevanceScoreSpec }}", 
 "relevanceThreshold": "{{ relevanceThreshold }}", 
 "safeSearch": {{ safeSearch }}, 
+"searchAddonSpec": "{{ searchAddonSpec }}", 
 "searchAsYouTypeSpec": "{{ searchAsYouTypeSpec }}", 
 "session": "{{ session }}", 
 "sessionSpec": "{{ sessionSpec }}", 
@@ -2064,11 +2096,11 @@ Answer query method (streaming). It takes one AnswerQueryRequest and returns mul
 
 ```sql
 EXEC google.discoveryengine.serving_configs.projects_locations_collections_data_stores_serving_configs_stream_answer 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @collectionsId='{{ collectionsId }}' --required, 
 @dataStoresId='{{ dataStoresId }}' --required, 
-@servingConfigsId='{{ servingConfigsId }}' --required 
+@servingConfigsId='{{ servingConfigsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "answerGenerationSpec": "{{ answerGenerationSpec }}", 
@@ -2081,6 +2113,7 @@ EXEC google.discoveryengine.serving_configs.projects_locations_collections_data_
 "safetySpec": "{{ safetySpec }}", 
 "searchSpec": "{{ searchSpec }}", 
 "session": "{{ session }}", 
+"userInfo": "{{ userInfo }}", 
 "userLabels": "{{ userLabels }}", 
 "userPseudoId": "{{ userPseudoId }}"
 }'
@@ -2093,11 +2126,11 @@ Answer query method.
 
 ```sql
 EXEC google.discoveryengine.serving_configs.projects_locations_collections_engines_serving_configs_answer 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @collectionsId='{{ collectionsId }}' --required, 
 @enginesId='{{ enginesId }}' --required, 
-@servingConfigsId='{{ servingConfigsId }}' --required 
+@servingConfigsId='{{ servingConfigsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "answerGenerationSpec": "{{ answerGenerationSpec }}", 
@@ -2110,6 +2143,7 @@ EXEC google.discoveryengine.serving_configs.projects_locations_collections_engin
 "safetySpec": "{{ safetySpec }}", 
 "searchSpec": "{{ searchSpec }}", 
 "session": "{{ session }}", 
+"userInfo": "{{ userInfo }}", 
 "userLabels": "{{ userLabels }}", 
 "userPseudoId": "{{ userPseudoId }}"
 }'
@@ -2122,11 +2156,11 @@ Makes a recommendation, which requires a contextual user event.
 
 ```sql
 EXEC google.discoveryengine.serving_configs.projects_locations_collections_engines_serving_configs_recommend 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @collectionsId='{{ collectionsId }}' --required, 
 @enginesId='{{ enginesId }}' --required, 
-@servingConfigsId='{{ servingConfigsId }}' --required 
+@servingConfigsId='{{ servingConfigsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "filter": "{{ filter }}", 
@@ -2145,11 +2179,11 @@ Performs a search.
 
 ```sql
 EXEC google.discoveryengine.serving_configs.projects_locations_collections_engines_serving_configs_search 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @collectionsId='{{ collectionsId }}' --required, 
 @enginesId='{{ enginesId }}' --required, 
-@servingConfigsId='{{ servingConfigsId }}' --required 
+@servingConfigsId='{{ servingConfigsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "boostSpec": "{{ boostSpec }}", 
@@ -2176,12 +2210,14 @@ EXEC google.discoveryengine.serving_configs.projects_locations_collections_engin
 "params": "{{ params }}", 
 "query": "{{ query }}", 
 "queryExpansionSpec": "{{ queryExpansionSpec }}", 
+"queryKnowledgeEnhancement": "{{ queryKnowledgeEnhancement }}", 
 "rankingExpression": "{{ rankingExpression }}", 
 "rankingExpressionBackend": "{{ rankingExpressionBackend }}", 
 "relevanceFilterSpec": "{{ relevanceFilterSpec }}", 
 "relevanceScoreSpec": "{{ relevanceScoreSpec }}", 
 "relevanceThreshold": "{{ relevanceThreshold }}", 
 "safeSearch": {{ safeSearch }}, 
+"searchAddonSpec": "{{ searchAddonSpec }}", 
 "searchAsYouTypeSpec": "{{ searchAsYouTypeSpec }}", 
 "session": "{{ session }}", 
 "sessionSpec": "{{ sessionSpec }}", 
@@ -2199,11 +2235,11 @@ Performs a search. Similar to the SearchService.Search method, but a lite versio
 
 ```sql
 EXEC google.discoveryengine.serving_configs.projects_locations_collections_engines_serving_configs_search_lite 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @collectionsId='{{ collectionsId }}' --required, 
 @enginesId='{{ enginesId }}' --required, 
-@servingConfigsId='{{ servingConfigsId }}' --required 
+@servingConfigsId='{{ servingConfigsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "boostSpec": "{{ boostSpec }}", 
@@ -2230,12 +2266,14 @@ EXEC google.discoveryengine.serving_configs.projects_locations_collections_engin
 "params": "{{ params }}", 
 "query": "{{ query }}", 
 "queryExpansionSpec": "{{ queryExpansionSpec }}", 
+"queryKnowledgeEnhancement": "{{ queryKnowledgeEnhancement }}", 
 "rankingExpression": "{{ rankingExpression }}", 
 "rankingExpressionBackend": "{{ rankingExpressionBackend }}", 
 "relevanceFilterSpec": "{{ relevanceFilterSpec }}", 
 "relevanceScoreSpec": "{{ relevanceScoreSpec }}", 
 "relevanceThreshold": "{{ relevanceThreshold }}", 
 "safeSearch": {{ safeSearch }}, 
+"searchAddonSpec": "{{ searchAddonSpec }}", 
 "searchAsYouTypeSpec": "{{ searchAsYouTypeSpec }}", 
 "session": "{{ session }}", 
 "sessionSpec": "{{ sessionSpec }}", 
@@ -2253,11 +2291,11 @@ Answer query method (streaming). It takes one AnswerQueryRequest and returns mul
 
 ```sql
 EXEC google.discoveryengine.serving_configs.projects_locations_collections_engines_serving_configs_stream_answer 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @collectionsId='{{ collectionsId }}' --required, 
 @enginesId='{{ enginesId }}' --required, 
-@servingConfigsId='{{ servingConfigsId }}' --required 
+@servingConfigsId='{{ servingConfigsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "answerGenerationSpec": "{{ answerGenerationSpec }}", 
@@ -2270,6 +2308,7 @@ EXEC google.discoveryengine.serving_configs.projects_locations_collections_engin
 "safetySpec": "{{ safetySpec }}", 
 "searchSpec": "{{ searchSpec }}", 
 "session": "{{ session }}", 
+"userInfo": "{{ userInfo }}", 
 "userLabels": "{{ userLabels }}", 
 "userPseudoId": "{{ userPseudoId }}"
 }'
@@ -2282,10 +2321,10 @@ Answer query method.
 
 ```sql
 EXEC google.discoveryengine.serving_configs.projects_locations_data_stores_serving_configs_answer 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @dataStoresId='{{ dataStoresId }}' --required, 
-@servingConfigsId='{{ servingConfigsId }}' --required 
+@servingConfigsId='{{ servingConfigsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "answerGenerationSpec": "{{ answerGenerationSpec }}", 
@@ -2298,6 +2337,7 @@ EXEC google.discoveryengine.serving_configs.projects_locations_data_stores_servi
 "safetySpec": "{{ safetySpec }}", 
 "searchSpec": "{{ searchSpec }}", 
 "session": "{{ session }}", 
+"userInfo": "{{ userInfo }}", 
 "userLabels": "{{ userLabels }}", 
 "userPseudoId": "{{ userPseudoId }}"
 }'
@@ -2310,10 +2350,10 @@ Makes a recommendation, which requires a contextual user event.
 
 ```sql
 EXEC google.discoveryengine.serving_configs.projects_locations_data_stores_serving_configs_recommend 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @dataStoresId='{{ dataStoresId }}' --required, 
-@servingConfigsId='{{ servingConfigsId }}' --required 
+@servingConfigsId='{{ servingConfigsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "filter": "{{ filter }}", 
@@ -2332,10 +2372,10 @@ Performs a search.
 
 ```sql
 EXEC google.discoveryengine.serving_configs.projects_locations_data_stores_serving_configs_search 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @dataStoresId='{{ dataStoresId }}' --required, 
-@servingConfigsId='{{ servingConfigsId }}' --required 
+@servingConfigsId='{{ servingConfigsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "boostSpec": "{{ boostSpec }}", 
@@ -2362,12 +2402,14 @@ EXEC google.discoveryengine.serving_configs.projects_locations_data_stores_servi
 "params": "{{ params }}", 
 "query": "{{ query }}", 
 "queryExpansionSpec": "{{ queryExpansionSpec }}", 
+"queryKnowledgeEnhancement": "{{ queryKnowledgeEnhancement }}", 
 "rankingExpression": "{{ rankingExpression }}", 
 "rankingExpressionBackend": "{{ rankingExpressionBackend }}", 
 "relevanceFilterSpec": "{{ relevanceFilterSpec }}", 
 "relevanceScoreSpec": "{{ relevanceScoreSpec }}", 
 "relevanceThreshold": "{{ relevanceThreshold }}", 
 "safeSearch": {{ safeSearch }}, 
+"searchAddonSpec": "{{ searchAddonSpec }}", 
 "searchAsYouTypeSpec": "{{ searchAsYouTypeSpec }}", 
 "session": "{{ session }}", 
 "sessionSpec": "{{ sessionSpec }}", 
@@ -2385,10 +2427,10 @@ Performs a search. Similar to the SearchService.Search method, but a lite versio
 
 ```sql
 EXEC google.discoveryengine.serving_configs.projects_locations_data_stores_serving_configs_search_lite 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @dataStoresId='{{ dataStoresId }}' --required, 
-@servingConfigsId='{{ servingConfigsId }}' --required 
+@servingConfigsId='{{ servingConfigsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "boostSpec": "{{ boostSpec }}", 
@@ -2415,12 +2457,14 @@ EXEC google.discoveryengine.serving_configs.projects_locations_data_stores_servi
 "params": "{{ params }}", 
 "query": "{{ query }}", 
 "queryExpansionSpec": "{{ queryExpansionSpec }}", 
+"queryKnowledgeEnhancement": "{{ queryKnowledgeEnhancement }}", 
 "rankingExpression": "{{ rankingExpression }}", 
 "rankingExpressionBackend": "{{ rankingExpressionBackend }}", 
 "relevanceFilterSpec": "{{ relevanceFilterSpec }}", 
 "relevanceScoreSpec": "{{ relevanceScoreSpec }}", 
 "relevanceThreshold": "{{ relevanceThreshold }}", 
 "safeSearch": {{ safeSearch }}, 
+"searchAddonSpec": "{{ searchAddonSpec }}", 
 "searchAsYouTypeSpec": "{{ searchAsYouTypeSpec }}", 
 "session": "{{ session }}", 
 "sessionSpec": "{{ sessionSpec }}", 
@@ -2438,10 +2482,10 @@ Answer query method (streaming). It takes one AnswerQueryRequest and returns mul
 
 ```sql
 EXEC google.discoveryengine.serving_configs.projects_locations_data_stores_serving_configs_stream_answer 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @dataStoresId='{{ dataStoresId }}' --required, 
-@servingConfigsId='{{ servingConfigsId }}' --required 
+@servingConfigsId='{{ servingConfigsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "answerGenerationSpec": "{{ answerGenerationSpec }}", 
@@ -2454,6 +2498,7 @@ EXEC google.discoveryengine.serving_configs.projects_locations_data_stores_servi
 "safetySpec": "{{ safetySpec }}", 
 "searchSpec": "{{ searchSpec }}", 
 "session": "{{ session }}", 
+"userInfo": "{{ userInfo }}", 
 "userLabels": "{{ userLabels }}", 
 "userPseudoId": "{{ userPseudoId }}"
 }'

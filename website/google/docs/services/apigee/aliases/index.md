@@ -87,28 +87,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_environments_keystores_aliases_get"><CopyableCode code="organizations_environments_keystores_aliases_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-keystoresId"><code>keystoresId</code></a>, <a href="#parameter-aliasesId"><code>aliasesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-keystores_id"><code>keystores_id</code></a>, <a href="#parameter-aliases_id"><code>aliases_id</code></a></td>
     <td></td>
     <td>Gets an alias.</td>
 </tr>
 <tr>
     <td><a href="#organizations_environments_keystores_aliases_create"><CopyableCode code="organizations_environments_keystores_aliases_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-keystoresId"><code>keystoresId</code></a></td>
-    <td><a href="#parameter-_password"><code>_password</code></a>, <a href="#parameter-alias"><code>alias</code></a>, <a href="#parameter-format"><code>format</code></a>, <a href="#parameter-ignoreExpiryValidation"><code>ignoreExpiryValidation</code></a>, <a href="#parameter-ignoreNewlineValidation"><code>ignoreNewlineValidation</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-keystores_id"><code>keystores_id</code></a></td>
+    <td><a href="#parameter-_password"><code>_password</code></a>, <a href="#parameter-alias"><code>alias</code></a>, <a href="#parameter-format"><code>format</code></a>, <a href="#parameter-ignore_expiry_validation"><code>ignore_expiry_validation</code></a>, <a href="#parameter-ignore_newline_validation"><code>ignore_newline_validation</code></a></td>
     <td>Creates an alias from a key/certificate pair. The structure of the request is controlled by the `format` query parameter: - `keycertfile` - Separate PEM-encoded key and certificate files are uploaded. Set `Content-Type: multipart/form-data` and include the `keyFile`, `certFile`, and `password` (if keys are encrypted) fields in the request body. If uploading to a truststore, omit `keyFile`. - `pkcs12` - A PKCS12 file is uploaded. Set `Content-Type: multipart/form-data`, provide the file in the `file` field, and include the `password` field if the file is encrypted in the request body. - `selfsignedcert` - A new private key and certificate are generated. Set `Content-Type: application/json` and include CertificateGenerationSpec in the request body.</td>
 </tr>
 <tr>
     <td><a href="#organizations_environments_keystores_aliases_update"><CopyableCode code="organizations_environments_keystores_aliases_update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-keystoresId"><code>keystoresId</code></a>, <a href="#parameter-aliasesId"><code>aliasesId</code></a></td>
-    <td><a href="#parameter-ignoreExpiryValidation"><code>ignoreExpiryValidation</code></a>, <a href="#parameter-ignoreNewlineValidation"><code>ignoreNewlineValidation</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-keystores_id"><code>keystores_id</code></a>, <a href="#parameter-aliases_id"><code>aliases_id</code></a></td>
+    <td><a href="#parameter-ignore_expiry_validation"><code>ignore_expiry_validation</code></a>, <a href="#parameter-ignore_newline_validation"><code>ignore_newline_validation</code></a></td>
     <td>Updates the certificate in an alias. The updated certificate must be in PEM- or DER-encoded X.509 format.</td>
 </tr>
 <tr>
     <td><a href="#organizations_environments_keystores_aliases_delete"><CopyableCode code="organizations_environments_keystores_aliases_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-keystoresId"><code>keystoresId</code></a>, <a href="#parameter-aliasesId"><code>aliasesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-keystores_id"><code>keystores_id</code></a>, <a href="#parameter-aliases_id"><code>aliases_id</code></a></td>
     <td></td>
     <td>Deletes an alias.</td>
 </tr>
@@ -140,20 +140,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-aliases_id">
+    <td><CopyableCode code="aliases_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: aliasesId)</td>
+</tr>
 <tr id="parameter-environmentsId">
     <td><CopyableCode code="environmentsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-environments_id">
+    <td><CopyableCode code="environments_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: environmentsId)</td>
 </tr>
 <tr id="parameter-keystoresId">
     <td><CopyableCode code="keystoresId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-keystores_id">
+    <td><CopyableCode code="keystores_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: keystoresId)</td>
+</tr>
 <tr id="parameter-organizationsId">
     <td><CopyableCode code="organizationsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: organizationsId)</td>
 </tr>
 <tr id="parameter-_password">
     <td><CopyableCode code="_password" /></td>
@@ -170,15 +190,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-ignoreExpiryValidation">
-    <td><CopyableCode code="ignoreExpiryValidation" /></td>
+<tr id="parameter-ignore_expiry_validation">
+    <td><CopyableCode code="ignore_expiry_validation" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: ignoreExpiryValidation)</td>
 </tr>
-<tr id="parameter-ignoreNewlineValidation">
-    <td><CopyableCode code="ignoreNewlineValidation" /></td>
+<tr id="parameter-ignore_newline_validation">
+    <td><CopyableCode code="ignore_newline_validation" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: ignoreNewlineValidation)</td>
 </tr>
 </tbody>
 </table>
@@ -201,10 +221,10 @@ alias,
 certsInfo,
 type
 FROM google.apigee.aliases
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND environmentsId = '{{ environmentsId }}' -- required
-AND keystoresId = '{{ keystoresId }}' -- required
-AND aliasesId = '{{ aliasesId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND environments_id = '{{ environments_id }}' -- required
+AND keystores_id = '{{ keystores_id }}' -- required
+AND aliases_id = '{{ aliases_id }}' -- required
 ;
 ```
 </TabItem>
@@ -229,27 +249,27 @@ INSERT INTO google.apigee.aliases (
 data__contentType,
 data__data,
 data__extensions,
-organizationsId,
-environmentsId,
-keystoresId,
+organizations_id,
+environments_id,
+keystores_id,
 _password,
 alias,
 format,
-ignoreExpiryValidation,
-ignoreNewlineValidation
+ignore_expiry_validation,
+ignore_newline_validation
 )
 SELECT 
 '{{ contentType }}',
 '{{ data }}',
 '{{ extensions }}',
-'{{ organizationsId }}',
-'{{ environmentsId }}',
-'{{ keystoresId }}',
+'{{ organizations_id }}',
+'{{ environments_id }}',
+'{{ keystores_id }}',
 '{{ _password }}',
 '{{ alias }}',
 '{{ format }}',
-'{{ ignoreExpiryValidation }}',
-'{{ ignoreNewlineValidation }}'
+'{{ ignore_expiry_validation }}',
+'{{ ignore_newline_validation }}'
 RETURNING
 alias,
 certsInfo,
@@ -262,14 +282,14 @@ type
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: aliases
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the aliases resource.
-    - name: environmentsId
-      value: "{{ environmentsId }}"
+    - name: environments_id
+      value: "{{ environments_id }}"
       description: Required parameter for the aliases resource.
-    - name: keystoresId
-      value: "{{ keystoresId }}"
+    - name: keystores_id
+      value: "{{ keystores_id }}"
       description: Required parameter for the aliases resource.
     - name: contentType
       value: "{{ contentType }}"
@@ -289,10 +309,10 @@ type
       value: "{{ alias }}"
     - name: format
       value: "{{ format }}"
-    - name: ignoreExpiryValidation
-      value: {{ ignoreExpiryValidation }}
-    - name: ignoreNewlineValidation
-      value: {{ ignoreNewlineValidation }}
+    - name: ignore_expiry_validation
+      value: {{ ignore_expiry_validation }}
+    - name: ignore_newline_validation
+      value: {{ ignore_newline_validation }}
 `}</CodeBlock>
 
 </TabItem>
@@ -318,12 +338,12 @@ data__contentType = '{{ contentType }}',
 data__data = '{{ data }}',
 data__extensions = '{{ extensions }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND environmentsId = '{{ environmentsId }}' --required
-AND keystoresId = '{{ keystoresId }}' --required
-AND aliasesId = '{{ aliasesId }}' --required
-AND ignoreExpiryValidation = {{ ignoreExpiryValidation}}
-AND ignoreNewlineValidation = {{ ignoreNewlineValidation}}
+organizations_id = '{{ organizations_id }}' --required
+AND environments_id = '{{ environments_id }}' --required
+AND keystores_id = '{{ keystores_id }}' --required
+AND aliases_id = '{{ aliases_id }}' --required
+AND ignore_expiry_validation = {{ ignore_expiry_validation}}
+AND ignore_newline_validation = {{ ignore_newline_validation}}
 RETURNING
 alias,
 certsInfo,
@@ -347,10 +367,10 @@ Deletes an alias.
 
 ```sql
 DELETE FROM google.apigee.aliases
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND environmentsId = '{{ environmentsId }}' --required
-AND keystoresId = '{{ keystoresId }}' --required
-AND aliasesId = '{{ aliasesId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND environments_id = '{{ environments_id }}' --required
+AND keystores_id = '{{ keystores_id }}' --required
+AND aliases_id = '{{ aliases_id }}' --required
 ;
 ```
 </TabItem>
@@ -358,6 +378,8 @@ AND aliasesId = '{{ aliasesId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="organizations_environments_keystores_aliases_csr"

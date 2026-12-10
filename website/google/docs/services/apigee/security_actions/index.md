@@ -207,35 +207,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_environments_security_actions_get"><CopyableCode code="organizations_environments_security_actions_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-securityActionsId"><code>securityActionsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-security_actions_id"><code>security_actions_id</code></a></td>
     <td></td>
     <td>Get a SecurityAction by name.</td>
 </tr>
 <tr>
     <td><a href="#organizations_environments_security_actions_list"><CopyableCode code="organizations_environments_security_actions_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Returns a list of SecurityActions. This returns both enabled and disabled actions.</td>
 </tr>
 <tr>
     <td><a href="#organizations_environments_security_actions_create"><CopyableCode code="organizations_environments_security_actions_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a></td>
-    <td><a href="#parameter-securityActionId"><code>securityActionId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a></td>
+    <td><a href="#parameter-security_action_id"><code>security_action_id</code></a></td>
     <td>CreateSecurityAction creates a SecurityAction.</td>
 </tr>
 <tr>
     <td><a href="#organizations_environments_security_actions_patch"><CopyableCode code="organizations_environments_security_actions_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-securityActionsId"><code>securityActionsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-security_actions_id"><code>security_actions_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Update a SecurityAction.</td>
 </tr>
 <tr>
     <td><a href="#organizations_environments_security_actions_delete"><CopyableCode code="organizations_environments_security_actions_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-securityActionsId"><code>securityActionsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-security_actions_id"><code>security_actions_id</code></a></td>
     <td></td>
     <td>Delete a SecurityAction.</td>
 </tr>
@@ -274,40 +274,55 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-environments_id">
+    <td><CopyableCode code="environments_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: environmentsId)</td>
+</tr>
 <tr id="parameter-organizationsId">
     <td><CopyableCode code="organizationsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: organizationsId)</td>
 </tr>
 <tr id="parameter-securityActionsId">
     <td><CopyableCode code="securityActionsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-security_actions_id">
+    <td><CopyableCode code="security_actions_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: securityActionsId)</td>
+</tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-securityActionId">
-    <td><CopyableCode code="securityActionId" /></td>
+<tr id="parameter-security_action_id">
+    <td><CopyableCode code="security_action_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: securityActionId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -340,9 +355,9 @@ state,
 ttl,
 updateTime
 FROM google.apigee.security_actions
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND environmentsId = '{{ environmentsId }}' -- required
-AND securityActionsId = '{{ securityActionsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND environments_id = '{{ environments_id }}' -- required
+AND security_actions_id = '{{ security_actions_id }}' -- required
 ;
 ```
 </TabItem>
@@ -365,11 +380,11 @@ state,
 ttl,
 updateTime
 FROM google.apigee.security_actions
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND environmentsId = '{{ environmentsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND environments_id = '{{ environments_id }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -401,9 +416,9 @@ data__flag,
 data__name,
 data__state,
 data__ttl,
-organizationsId,
-environmentsId,
-securityActionId
+organizations_id,
+environments_id,
+security_action_id
 )
 SELECT 
 '{{ allow }}',
@@ -416,9 +431,9 @@ SELECT
 '{{ name }}',
 '{{ state }}',
 '{{ ttl }}',
-'{{ organizationsId }}',
-'{{ environmentsId }}',
-'{{ securityActionId }}'
+'{{ organizations_id }}',
+'{{ environments_id }}',
+'{{ security_action_id }}'
 RETURNING
 name,
 allow,
@@ -440,11 +455,11 @@ updateTime
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: security_actions
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the security_actions resource.
-    - name: environmentsId
-      value: "{{ environmentsId }}"
+    - name: environments_id
+      value: "{{ environments_id }}"
       description: Required parameter for the security_actions resource.
     - name: allow
       value: "{{ allow }}"
@@ -514,8 +529,8 @@ updateTime
       value: "{{ ttl }}"
       description: |
         Input only. The TTL for this SecurityAction.
-    - name: securityActionId
-      value: "{{ securityActionId }}"
+    - name: security_action_id
+      value: "{{ security_action_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -548,10 +563,10 @@ data__name = '{{ name }}',
 data__state = '{{ state }}',
 data__ttl = '{{ ttl }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND environmentsId = '{{ environmentsId }}' --required
-AND securityActionsId = '{{ securityActionsId }}' --required
-AND updateMask = '{{ updateMask}}'
+organizations_id = '{{ organizations_id }}' --required
+AND environments_id = '{{ environments_id }}' --required
+AND security_actions_id = '{{ security_actions_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 allow,
@@ -584,9 +599,9 @@ Delete a SecurityAction.
 
 ```sql
 DELETE FROM google.apigee.security_actions
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND environmentsId = '{{ environmentsId }}' --required
-AND securityActionsId = '{{ securityActionsId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND environments_id = '{{ environments_id }}' --required
+AND security_actions_id = '{{ security_actions_id }}' --required
 ;
 ```
 </TabItem>
@@ -594,6 +609,8 @@ AND securityActionsId = '{{ securityActionsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="organizations_environments_security_actions_disable"

@@ -317,86 +317,86 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_collections_data_stores_site_search_engine_target_sites_get"><CopyableCode code="projects_locations_collections_data_stores_site_search_engine_target_sites_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-targetSitesId"><code>targetSitesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-data_stores_id"><code>data_stores_id</code></a>, <a href="#parameter-target_sites_id"><code>target_sites_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a TargetSite.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_data_stores_site_search_engine_target_sites_list"><CopyableCode code="projects_locations_collections_data_stores_site_search_engine_target_sites_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-data_stores_id"><code>data_stores_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Gets a list of TargetSites.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_stores_site_search_engine_target_sites_get"><CopyableCode code="projects_locations_data_stores_site_search_engine_target_sites_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-targetSitesId"><code>targetSitesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_stores_id"><code>data_stores_id</code></a>, <a href="#parameter-target_sites_id"><code>target_sites_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a TargetSite.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_stores_site_search_engine_target_sites_list"><CopyableCode code="projects_locations_data_stores_site_search_engine_target_sites_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_stores_id"><code>data_stores_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Gets a list of TargetSites.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_data_stores_site_search_engine_target_sites_batch_create"><CopyableCode code="projects_locations_collections_data_stores_site_search_engine_target_sites_batch_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-data_stores_id"><code>data_stores_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates TargetSite in a batch.</td>
-</tr>
-<tr>
-    <td><a href="#projects_locations_collections_data_stores_site_search_engine_target_sites_create"><CopyableCode code="projects_locations_collections_data_stores_site_search_engine_target_sites_create" /></a></td>
-    <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a></td>
-    <td></td>
-    <td>Creates a TargetSite.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_stores_site_search_engine_target_sites_batch_create"><CopyableCode code="projects_locations_data_stores_site_search_engine_target_sites_batch_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_stores_id"><code>data_stores_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates TargetSite in a batch.</td>
 </tr>
 <tr>
-    <td><a href="#projects_locations_data_stores_site_search_engine_target_sites_create"><CopyableCode code="projects_locations_data_stores_site_search_engine_target_sites_create" /></a></td>
-    <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a></td>
-    <td></td>
-    <td>Creates a TargetSite.</td>
-</tr>
-<tr>
     <td><a href="#projects_locations_collections_data_stores_site_search_engine_target_sites_patch"><CopyableCode code="projects_locations_collections_data_stores_site_search_engine_target_sites_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-targetSitesId"><code>targetSitesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-data_stores_id"><code>data_stores_id</code></a>, <a href="#parameter-target_sites_id"><code>target_sites_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Updates a TargetSite.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_stores_site_search_engine_target_sites_patch"><CopyableCode code="projects_locations_data_stores_site_search_engine_target_sites_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-targetSitesId"><code>targetSitesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_stores_id"><code>data_stores_id</code></a>, <a href="#parameter-target_sites_id"><code>target_sites_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Updates a TargetSite.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_data_stores_site_search_engine_target_sites_delete"><CopyableCode code="projects_locations_collections_data_stores_site_search_engine_target_sites_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-targetSitesId"><code>targetSitesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-data_stores_id"><code>data_stores_id</code></a>, <a href="#parameter-target_sites_id"><code>target_sites_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a TargetSite.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_stores_site_search_engine_target_sites_delete"><CopyableCode code="projects_locations_data_stores_site_search_engine_target_sites_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-targetSitesId"><code>targetSitesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_stores_id"><code>data_stores_id</code></a>, <a href="#parameter-target_sites_id"><code>target_sites_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a TargetSite.</td>
+</tr>
+<tr>
+    <td><a href="#projects_locations_collections_data_stores_site_search_engine_target_sites_create"><CopyableCode code="projects_locations_collections_data_stores_site_search_engine_target_sites_create" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td></td>
+    <td>Creates a TargetSite.</td>
+</tr>
+<tr>
+    <td><a href="#projects_locations_data_stores_site_search_engine_target_sites_create"><CopyableCode code="projects_locations_data_stores_site_search_engine_target_sites_create" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td></td>
+    <td>Creates a TargetSite.</td>
 </tr>
 </tbody>
 </table>
@@ -419,35 +419,50 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-collections_id">
+    <td><CopyableCode code="collections_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: collectionsId)</td>
+</tr>
 <tr id="parameter-dataStoresId">
     <td><CopyableCode code="dataStoresId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-data_stores_id">
+    <td><CopyableCode code="data_stores_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: dataStoresId)</td>
 </tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-targetSitesId">
-    <td><CopyableCode code="targetSitesId" /></td>
+<tr id="parameter-target_sites_id">
+    <td><CopyableCode code="target_sites_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: targetSitesId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -480,11 +495,11 @@ siteVerificationInfo,
 type,
 updateTime
 FROM google.discoveryengine.target_sites
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND collectionsId = '{{ collectionsId }}' -- required
-AND dataStoresId = '{{ dataStoresId }}' -- required
-AND targetSitesId = '{{ targetSitesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND collections_id = '{{ collections_id }}' -- required
+AND data_stores_id = '{{ data_stores_id }}' -- required
+AND target_sites_id = '{{ target_sites_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -505,12 +520,12 @@ siteVerificationInfo,
 type,
 updateTime
 FROM google.discoveryengine.target_sites
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND collectionsId = '{{ collectionsId }}' -- required
-AND dataStoresId = '{{ dataStoresId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND collections_id = '{{ collections_id }}' -- required
+AND data_stores_id = '{{ data_stores_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -531,10 +546,10 @@ siteVerificationInfo,
 type,
 updateTime
 FROM google.discoveryengine.target_sites
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND dataStoresId = '{{ dataStoresId }}' -- required
-AND targetSitesId = '{{ targetSitesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND data_stores_id = '{{ data_stores_id }}' -- required
+AND target_sites_id = '{{ target_sites_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -555,11 +570,11 @@ siteVerificationInfo,
 type,
 updateTime
 FROM google.discoveryengine.target_sites
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND dataStoresId = '{{ dataStoresId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND data_stores_id = '{{ data_stores_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -572,9 +587,7 @@ AND pageToken = '{{ pageToken }}'
     defaultValue="projects_locations_collections_data_stores_site_search_engine_target_sites_batch_create"
     values={[
         { label: 'projects_locations_collections_data_stores_site_search_engine_target_sites_batch_create', value: 'projects_locations_collections_data_stores_site_search_engine_target_sites_batch_create' },
-        { label: 'projects_locations_collections_data_stores_site_search_engine_target_sites_create', value: 'projects_locations_collections_data_stores_site_search_engine_target_sites_create' },
         { label: 'projects_locations_data_stores_site_search_engine_target_sites_batch_create', value: 'projects_locations_data_stores_site_search_engine_target_sites_batch_create' },
-        { label: 'projects_locations_data_stores_site_search_engine_target_sites_create', value: 'projects_locations_data_stores_site_search_engine_target_sites_create' },
         { label: 'Manifest', value: 'manifest' }
     ]}
 >
@@ -585,48 +598,17 @@ Creates TargetSite in a batch.
 ```sql
 INSERT INTO google.discoveryengine.target_sites (
 data__requests,
-projectsId,
-locationsId,
-collectionsId,
-dataStoresId
+locations_id,
+collections_id,
+data_stores_id,
+projectsId
 )
 SELECT 
 '{{ requests }}',
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ collectionsId }}',
-'{{ dataStoresId }}'
-RETURNING
-name,
-done,
-error,
-metadata,
-response
-;
-```
-</TabItem>
-<TabItem value="projects_locations_collections_data_stores_site_search_engine_target_sites_create">
-
-Creates a TargetSite.
-
-```sql
-INSERT INTO google.discoveryengine.target_sites (
-data__exactMatch,
-data__providedUriPattern,
-data__type,
-projectsId,
-locationsId,
-collectionsId,
-dataStoresId
-)
-SELECT 
-{{ exactMatch }},
-'{{ providedUriPattern }}',
-'{{ type }}',
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ collectionsId }}',
-'{{ dataStoresId }}'
+'{{ locations_id }}',
+'{{ collections_id }}',
+'{{ data_stores_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 done,
@@ -643,44 +625,15 @@ Creates TargetSite in a batch.
 ```sql
 INSERT INTO google.discoveryengine.target_sites (
 data__requests,
-projectsId,
-locationsId,
-dataStoresId
+locations_id,
+data_stores_id,
+projectsId
 )
 SELECT 
 '{{ requests }}',
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ dataStoresId }}'
-RETURNING
-name,
-done,
-error,
-metadata,
-response
-;
-```
-</TabItem>
-<TabItem value="projects_locations_data_stores_site_search_engine_target_sites_create">
-
-Creates a TargetSite.
-
-```sql
-INSERT INTO google.discoveryengine.target_sites (
-data__exactMatch,
-data__providedUriPattern,
-data__type,
-projectsId,
-locationsId,
-dataStoresId
-)
-SELECT 
-{{ exactMatch }},
-'{{ providedUriPattern }}',
-'{{ type }}',
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ dataStoresId }}'
+'{{ locations_id }}',
+'{{ data_stores_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 done,
@@ -695,17 +648,17 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: target_sites
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the target_sites resource.
+    - name: collections_id
+      value: "{{ collections_id }}"
+      description: Required parameter for the target_sites resource.
+    - name: data_stores_id
+      value: "{{ data_stores_id }}"
+      description: Required parameter for the target_sites resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the target_sites resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the target_sites resource.
-    - name: collectionsId
-      value: "{{ collectionsId }}"
-      description: Required parameter for the target_sites resource.
-    - name: dataStoresId
-      value: "{{ dataStoresId }}"
       description: Required parameter for the target_sites resource.
     - name: requests
       description: |
@@ -727,19 +680,6 @@ response
               verifyTime: "{{ verifyTime }}"
             type: "{{ type }}"
             updateTime: "{{ updateTime }}"
-    - name: exactMatch
-      value: {{ exactMatch }}
-      description: |
-        Immutable. If set to false, a uri_pattern is generated to include all pages whose address contains the provided_uri_pattern. If set to true, an uri_pattern is generated to try to be an exact match of the provided_uri_pattern or just the specific page if the provided_uri_pattern is a specific one. provided_uri_pattern is always normalized to generate the URI pattern to be used by the search engine.
-    - name: providedUriPattern
-      value: "{{ providedUriPattern }}"
-      description: |
-        Required. Input only. The user provided URI pattern from which the \`generated_uri_pattern\` is generated.
-    - name: type
-      value: "{{ type }}"
-      description: |
-        The type of the target site, e.g., whether the site is to be included or excluded.
-      valid_values: ['TYPE_UNSPECIFIED', 'INCLUDE', 'EXCLUDE']
 `}</CodeBlock>
 
 </TabItem>
@@ -766,11 +706,11 @@ data__exactMatch = {{ exactMatch }},
 data__providedUriPattern = '{{ providedUriPattern }}',
 data__type = '{{ type }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND collectionsId = '{{ collectionsId }}' --required
-AND dataStoresId = '{{ dataStoresId }}' --required
-AND targetSitesId = '{{ targetSitesId }}' --required
+locations_id = '{{ locations_id }}' --required
+AND collections_id = '{{ collections_id }}' --required
+AND data_stores_id = '{{ data_stores_id }}' --required
+AND target_sites_id = '{{ target_sites_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 RETURNING
 name,
 done,
@@ -790,10 +730,10 @@ data__exactMatch = {{ exactMatch }},
 data__providedUriPattern = '{{ providedUriPattern }}',
 data__type = '{{ type }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND dataStoresId = '{{ dataStoresId }}' --required
-AND targetSitesId = '{{ targetSitesId }}' --required
+locations_id = '{{ locations_id }}' --required
+AND data_stores_id = '{{ data_stores_id }}' --required
+AND target_sites_id = '{{ target_sites_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 RETURNING
 name,
 done,
@@ -820,11 +760,11 @@ Deletes a TargetSite.
 
 ```sql
 DELETE FROM google.discoveryengine.target_sites
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND collectionsId = '{{ collectionsId }}' --required
-AND dataStoresId = '{{ dataStoresId }}' --required
-AND targetSitesId = '{{ targetSitesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND collections_id = '{{ collections_id }}' --required
+AND data_stores_id = '{{ data_stores_id }}' --required
+AND target_sites_id = '{{ target_sites_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -834,10 +774,61 @@ Deletes a TargetSite.
 
 ```sql
 DELETE FROM google.discoveryengine.target_sites
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND dataStoresId = '{{ dataStoresId }}' --required
-AND targetSitesId = '{{ targetSitesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND data_stores_id = '{{ data_stores_id }}' --required
+AND target_sites_id = '{{ target_sites_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+;
+```
+</TabItem>
+</Tabs>
+
+
+## Lifecycle Methods
+
+EXEC variables use wire (API) names.
+
+<Tabs
+    defaultValue="projects_locations_collections_data_stores_site_search_engine_target_sites_create"
+    values={[
+        { label: 'projects_locations_collections_data_stores_site_search_engine_target_sites_create', value: 'projects_locations_collections_data_stores_site_search_engine_target_sites_create' },
+        { label: 'projects_locations_data_stores_site_search_engine_target_sites_create', value: 'projects_locations_data_stores_site_search_engine_target_sites_create' }
+    ]}
+>
+<TabItem value="projects_locations_collections_data_stores_site_search_engine_target_sites_create">
+
+Creates a TargetSite.
+
+```sql
+EXEC google.discoveryengine.target_sites.projects_locations_collections_data_stores_site_search_engine_target_sites_create 
+@locationsId='{{ locationsId }}' --required, 
+@collectionsId='{{ collectionsId }}' --required, 
+@dataStoresId='{{ dataStoresId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
+@@json=
+'{
+"exactMatch": {{ exactMatch }}, 
+"providedUriPattern": "{{ providedUriPattern }}", 
+"type": "{{ type }}"
+}'
+;
+```
+</TabItem>
+<TabItem value="projects_locations_data_stores_site_search_engine_target_sites_create">
+
+Creates a TargetSite.
+
+```sql
+EXEC google.discoveryengine.target_sites.projects_locations_data_stores_site_search_engine_target_sites_create 
+@locationsId='{{ locationsId }}' --required, 
+@dataStoresId='{{ dataStoresId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
+@@json=
+'{
+"exactMatch": {{ exactMatch }}, 
+"providedUriPattern": "{{ providedUriPattern }}", 
+"type": "{{ type }}"
+}'
 ;
 ```
 </TabItem>

@@ -132,35 +132,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_apis_get"><CopyableCode code="organizations_apis_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-apisId"><code>apisId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-apis_id"><code>apis_id</code></a></td>
     <td></td>
     <td>Gets an API proxy including a list of existing revisions.</td>
 </tr>
 <tr>
     <td><a href="#organizations_apis_list"><CopyableCode code="organizations_apis_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
-    <td><a href="#parameter-includeMetaData"><code>includeMetaData</code></a>, <a href="#parameter-includeRevisions"><code>includeRevisions</code></a>, <a href="#parameter-space"><code>space</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
+    <td><a href="#parameter-include_meta_data"><code>include_meta_data</code></a>, <a href="#parameter-include_revisions"><code>include_revisions</code></a>, <a href="#parameter-space"><code>space</code></a></td>
     <td>Lists the names of all API proxies in an organization. The names returned correspond to the names defined in the configuration files for each API proxy. If the resource has the `space` attribute set, the response may not return all resources. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview).</td>
 </tr>
 <tr>
     <td><a href="#organizations_apis_create"><CopyableCode code="organizations_apis_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
     <td><a href="#parameter-action"><code>action</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-space"><code>space</code></a>, <a href="#parameter-validate"><code>validate</code></a></td>
     <td>Creates an API proxy. The API proxy created will not be accessible at runtime until it is deployed to an environment. Create a new API proxy by setting the `name` query parameter to the name of the API proxy. Import an API proxy configuration bundle stored in zip format on your local machine to your organization by doing the following: * Set the `name` query parameter to the name of the API proxy. * Set the `action` query parameter to `import`. * Set the `Content-Type` header to `multipart/form-data`. * Pass as a file the name of API proxy configuration bundle stored in zip format on your local machine using the `file` form field. **Note**: To validate the API proxy configuration bundle only without importing it, set the `action` query parameter to `validate`. When importing an API proxy configuration bundle, if the API proxy does not exist, it will be created. If the API proxy exists, then a new revision is created. Invalid API proxy configurations are rejected, and a list of validation errors is returned to the client.</td>
 </tr>
 <tr>
     <td><a href="#organizations_apis_patch"><CopyableCode code="organizations_apis_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-apisId"><code>apisId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-apis_id"><code>apis_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates an existing API proxy.</td>
 </tr>
 <tr>
     <td><a href="#organizations_apis_delete"><CopyableCode code="organizations_apis_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-apisId"><code>apisId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-apis_id"><code>apis_id</code></a></td>
     <td></td>
     <td>Deletes an API proxy and all associated endpoints, policies, resources, and revisions. The API proxy must be undeployed before you can delete it.</td>
 </tr>
@@ -192,25 +192,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-apis_id">
+    <td><CopyableCode code="apis_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: apisId)</td>
+</tr>
 <tr id="parameter-organizationsId">
     <td><CopyableCode code="organizationsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: organizationsId)</td>
 </tr>
 <tr id="parameter-action">
     <td><CopyableCode code="action" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-includeMetaData">
-    <td><CopyableCode code="includeMetaData" /></td>
+<tr id="parameter-include_meta_data">
+    <td><CopyableCode code="include_meta_data" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: includeMetaData)</td>
 </tr>
-<tr id="parameter-includeRevisions">
-    <td><CopyableCode code="includeRevisions" /></td>
+<tr id="parameter-include_revisions">
+    <td><CopyableCode code="include_revisions" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: includeRevisions)</td>
 </tr>
 <tr id="parameter-name">
     <td><CopyableCode code="name" /></td>
@@ -222,10 +232,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 <tr id="parameter-validate">
     <td><CopyableCode code="validate" /></td>
@@ -259,8 +269,8 @@ readOnly,
 revision,
 space
 FROM google.apigee.apis
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND apisId = '{{ apisId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND apis_id = '{{ apis_id }}' -- required
 ;
 ```
 </TabItem>
@@ -272,9 +282,9 @@ Lists the names of all API proxies in an organization. The names returned corres
 SELECT
 proxies
 FROM google.apigee.apis
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND includeMetaData = '{{ includeMetaData }}'
-AND includeRevisions = '{{ includeRevisions }}'
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND include_meta_data = '{{ include_meta_data }}'
+AND include_revisions = '{{ include_revisions }}'
 AND space = '{{ space }}'
 ;
 ```
@@ -300,7 +310,7 @@ INSERT INTO google.apigee.apis (
 data__contentType,
 data__data,
 data__extensions,
-organizationsId,
+organizations_id,
 action,
 name,
 space,
@@ -310,7 +320,7 @@ SELECT
 '{{ contentType }}',
 '{{ data }}',
 '{{ extensions }}',
-'{{ organizationsId }}',
+'{{ organizations_id }}',
 '{{ action }}',
 '{{ name }}',
 '{{ space }}',
@@ -350,8 +360,8 @@ type
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: apis
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the apis resource.
     - name: contentType
       value: "{{ contentType }}"
@@ -397,9 +407,9 @@ SET
 data__labels = '{{ labels }}',
 data__space = '{{ space }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND apisId = '{{ apisId }}' --required
-AND updateMask = '{{ updateMask}}'
+organizations_id = '{{ organizations_id }}' --required
+AND apis_id = '{{ apis_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 apiProxyType,
@@ -428,8 +438,8 @@ Deletes an API proxy and all associated endpoints, policies, resources, and revi
 
 ```sql
 DELETE FROM google.apigee.apis
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND apisId = '{{ apisId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND apis_id = '{{ apis_id }}' --required
 ;
 ```
 </TabItem>
@@ -437,6 +447,8 @@ AND apisId = '{{ apisId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="organizations_apis_move"

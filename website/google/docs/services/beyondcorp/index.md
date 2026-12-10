@@ -18,24 +18,18 @@ beyondcorp service documentation.
 
 :::info[Service Summary]
 
-total resources: __12__  
+total resources: __6__  
 
 :::
 
 ## Resources
 <div class="row">
 <div class="providerDocColumn">
-<a href="/services/beyondcorp/app_connections/">app_connections</a><br />
-<a href="/services/beyondcorp/app_connections_iam_policies/">app_connections_iam_policies</a><br />
-<a href="/services/beyondcorp/app_connectors/">app_connectors</a><br />
-<a href="/services/beyondcorp/app_connectors_iam_policies/">app_connectors_iam_policies</a><br />
-<a href="/services/beyondcorp/app_gateways/">app_gateways</a><br />
-<a href="/services/beyondcorp/app_gateways_iam_policies/">app_gateways_iam_policies</a>
-</div>
-<div class="providerDocColumn">
 <a href="/services/beyondcorp/applications/">applications</a><br />
 <a href="/services/beyondcorp/applications_iam_policies/">applications_iam_policies</a><br />
-<a href="/services/beyondcorp/locations/">locations</a><br />
+<a href="/services/beyondcorp/locations/">locations</a>
+</div>
+<div class="providerDocColumn">
 <a href="/services/beyondcorp/operations/">operations</a><br />
 <a href="/services/beyondcorp/security_gateways/">security_gateways</a><br />
 <a href="/services/beyondcorp/security_gateways_iam_policies/">security_gateways_iam_policies</a>

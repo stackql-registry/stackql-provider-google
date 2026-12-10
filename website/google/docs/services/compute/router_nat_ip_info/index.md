@@ -77,8 +77,8 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_nat_ip_info"><CopyableCode code="get_nat_ip_info" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-router"><code>router</code></a></td>
-    <td><a href="#parameter-natName"><code>natName</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-router"><code>router</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-nat_name"><code>nat_name</code></a></td>
     <td>Retrieves runtime NAT IP information.</td>
 </tr>
 </tbody>
@@ -100,7 +100,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-region">
     <td><CopyableCode code="region" /></td>
@@ -112,10 +112,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-natName">
-    <td><CopyableCode code="natName" /></td>
+<tr id="parameter-nat_name">
+    <td><CopyableCode code="nat_name" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: natName)</td>
 </tr>
 </tbody>
 </table>
@@ -136,10 +136,10 @@ Retrieves runtime NAT IP information.
 SELECT
 result
 FROM google.compute.router_nat_ip_info
-WHERE project = '{{ project }}' -- required
-AND region = '{{ region }}' -- required
+WHERE region = '{{ region }}' -- required
 AND router = '{{ router }}' -- required
-AND natName = '{{ natName }}'
+AND project = '{{ project }}' -- required
+AND nat_name = '{{ nat_name }}'
 ;
 ```
 </TabItem>

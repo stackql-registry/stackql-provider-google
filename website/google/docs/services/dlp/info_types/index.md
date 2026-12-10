@@ -137,29 +137,29 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_locations_info_types_list"><CopyableCode code="organizations_locations_info_types_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-languageCode"><code>languageCode</code></a>, <a href="#parameter-locationId"><code>locationId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-language_code"><code>language_code</code></a>, <a href="#parameter-location_id"><code>location_id</code></a></td>
     <td>Returns a list of the sensitive information types that the DLP API supports. See https://docs.cloud.google.com/sensitive-data-protection/docs/infotypes-reference to learn more.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_info_types_list"><CopyableCode code="projects_locations_info_types_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-languageCode"><code>languageCode</code></a>, <a href="#parameter-locationId"><code>locationId</code></a></td>
+    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-language_code"><code>language_code</code></a>, <a href="#parameter-location_id"><code>location_id</code></a></td>
     <td>Returns a list of the sensitive information types that the DLP API supports. See https://docs.cloud.google.com/sensitive-data-protection/docs/infotypes-reference to learn more.</td>
 </tr>
 <tr>
     <td><a href="#locations_info_types_list"><CopyableCode code="locations_info_types_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-languageCode"><code>languageCode</code></a>, <a href="#parameter-locationId"><code>locationId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-language_code"><code>language_code</code></a>, <a href="#parameter-location_id"><code>location_id</code></a></td>
     <td>Returns a list of the sensitive information types that the DLP API supports. See https://docs.cloud.google.com/sensitive-data-protection/docs/infotypes-reference to learn more.</td>
 </tr>
 <tr>
     <td><a href="#info_types_list"><CopyableCode code="info_types_list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-languageCode"><code>languageCode</code></a>, <a href="#parameter-locationId"><code>locationId</code></a>, <a href="#parameter-parent"><code>parent</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-language_code"><code>language_code</code></a>, <a href="#parameter-location_id"><code>location_id</code></a>, <a href="#parameter-parent"><code>parent</code></a></td>
     <td>Returns a list of the sensitive information types that the DLP API supports. See https://docs.cloud.google.com/sensitive-data-protection/docs/infotypes-reference to learn more.</td>
 </tr>
 </tbody>
@@ -178,35 +178,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-languageCode">
-    <td><CopyableCode code="languageCode" /></td>
+<tr id="parameter-language_code">
+    <td><CopyableCode code="language_code" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: languageCode)</td>
 </tr>
-<tr id="parameter-locationId">
-    <td><CopyableCode code="locationId" /></td>
+<tr id="parameter-location_id">
+    <td><CopyableCode code="location_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationId)</td>
 </tr>
 <tr id="parameter-parent">
     <td><CopyableCode code="parent" /></td>
@@ -235,11 +235,11 @@ Returns a list of the sensitive information types that the DLP API supports. See
 SELECT
 infoTypes
 FROM google.dlp.info_types
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
 AND filter = '{{ filter }}'
-AND languageCode = '{{ languageCode }}'
-AND locationId = '{{ locationId }}'
+AND language_code = '{{ language_code }}'
+AND location_id = '{{ location_id }}'
 ;
 ```
 </TabItem>
@@ -252,10 +252,10 @@ SELECT
 infoTypes
 FROM google.dlp.info_types
 WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
 AND filter = '{{ filter }}'
-AND languageCode = '{{ languageCode }}'
-AND locationId = '{{ locationId }}'
+AND language_code = '{{ language_code }}'
+AND location_id = '{{ location_id }}'
 ;
 ```
 </TabItem>
@@ -267,10 +267,10 @@ Returns a list of the sensitive information types that the DLP API supports. See
 SELECT
 infoTypes
 FROM google.dlp.info_types
-WHERE locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
 AND filter = '{{ filter }}'
-AND languageCode = '{{ languageCode }}'
-AND locationId = '{{ locationId }}'
+AND language_code = '{{ language_code }}'
+AND location_id = '{{ location_id }}'
 ;
 ```
 </TabItem>
@@ -283,8 +283,8 @@ SELECT
 infoTypes
 FROM google.dlp.info_types
 WHERE filter = '{{ filter }}'
-AND languageCode = '{{ languageCode }}'
-AND locationId = '{{ locationId }}'
+AND language_code = '{{ language_code }}'
+AND location_id = '{{ location_id }}'
 AND parent = '{{ parent }}'
 ;
 ```

@@ -58,12 +58,12 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="assetType" /></td>
     <td><code>string</code></td>
-    <td>The asset type of this authorized orgs desc. Valid values are `ASSET_TYPE_DEVICE`, and `ASSET_TYPE_CREDENTIAL_STRENGTH`. (ASSET_TYPE_UNSPECIFIED, ASSET_TYPE_DEVICE, ASSET_TYPE_CREDENTIAL_STRENGTH)</td>
+    <td>The asset type of this authorized orgs desc. Valid values are `ASSET_TYPE_DEVICE` and `ASSET_TYPE_CREDENTIAL_STRENGTH`. (ASSET_TYPE_UNSPECIFIED, ASSET_TYPE_DEVICE, ASSET_TYPE_CREDENTIAL_STRENGTH)</td>
 </tr>
 <tr>
     <td><CopyableCode code="authorizationDirection" /></td>
     <td><code>string</code></td>
-    <td>The direction of the authorization relationship between this organization and the organizations listed in the `orgs` field. The valid values for this field include the following: `AUTHORIZATION_DIRECTION_FROM`: Allows this organization to evaluate traffic in the organizations listed in the `orgs` field. `AUTHORIZATION_DIRECTION_TO`: Allows the organizations listed in the `orgs` field to evaluate the traffic in this organization. For the authorization relationship to take effect, all of the organizations must authorize and specify the appropriate relationship direction. For example, if organization A authorized organization B and C to evaluate its traffic, by specifying `AUTHORIZATION_DIRECTION_TO` as the authorization direction, organizations B and C must specify `AUTHORIZATION_DIRECTION_FROM` as the authorization direction in their `AuthorizedOrgsDesc` resource. (AUTHORIZATION_DIRECTION_UNSPECIFIED, AUTHORIZATION_DIRECTION_TO, AUTHORIZATION_DIRECTION_FROM)</td>
+    <td>The direction of the authorization relationship between this organization and the organizations listed in the `orgs` field. The valid values for this field include the following: `AUTHORIZATION_DIRECTION_FROM`: Allows this organization to evaluate traffic in the organizations listed in the `orgs` field. `AUTHORIZATION_DIRECTION_TO`: Allows the organizations listed in the `orgs` field to evaluate the traffic in this organization. For the authorization relationship to take effect, all of the organizations must authorize and specify the appropriate relationship direction. For example, if organization A authorizes organizations B and C to evaluate its traffic by specifying `AUTHORIZATION_DIRECTION_TO` as the authorization direction, organizations B and C must specify `AUTHORIZATION_DIRECTION_FROM` as the authorization direction in their `AuthorizedOrgsDesc` resource. (AUTHORIZATION_DIRECTION_UNSPECIFIED, AUTHORIZATION_DIRECTION_TO, AUTHORIZATION_DIRECTION_FROM)</td>
 </tr>
 <tr>
     <td><CopyableCode code="authorizationType" /></td>
@@ -73,7 +73,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="orgs" /></td>
     <td><code>array</code></td>
-    <td>The list of organization ids in this AuthorizedOrgsDesc. Format: `organizations/` Example: `organizations/123456`</td>
+    <td>The list of organization IDs in this `AuthorizedOrgsDesc`. Format: `organizations/&#123;org_number&#125;` Example: `organizations/123456`</td>
 </tr>
 </tbody>
 </table>
@@ -97,12 +97,12 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="assetType" /></td>
     <td><code>string</code></td>
-    <td>The asset type of this authorized orgs desc. Valid values are `ASSET_TYPE_DEVICE`, and `ASSET_TYPE_CREDENTIAL_STRENGTH`. (ASSET_TYPE_UNSPECIFIED, ASSET_TYPE_DEVICE, ASSET_TYPE_CREDENTIAL_STRENGTH)</td>
+    <td>The asset type of this authorized orgs desc. Valid values are `ASSET_TYPE_DEVICE` and `ASSET_TYPE_CREDENTIAL_STRENGTH`. (ASSET_TYPE_UNSPECIFIED, ASSET_TYPE_DEVICE, ASSET_TYPE_CREDENTIAL_STRENGTH)</td>
 </tr>
 <tr>
     <td><CopyableCode code="authorizationDirection" /></td>
     <td><code>string</code></td>
-    <td>The direction of the authorization relationship between this organization and the organizations listed in the `orgs` field. The valid values for this field include the following: `AUTHORIZATION_DIRECTION_FROM`: Allows this organization to evaluate traffic in the organizations listed in the `orgs` field. `AUTHORIZATION_DIRECTION_TO`: Allows the organizations listed in the `orgs` field to evaluate the traffic in this organization. For the authorization relationship to take effect, all of the organizations must authorize and specify the appropriate relationship direction. For example, if organization A authorized organization B and C to evaluate its traffic, by specifying `AUTHORIZATION_DIRECTION_TO` as the authorization direction, organizations B and C must specify `AUTHORIZATION_DIRECTION_FROM` as the authorization direction in their `AuthorizedOrgsDesc` resource. (AUTHORIZATION_DIRECTION_UNSPECIFIED, AUTHORIZATION_DIRECTION_TO, AUTHORIZATION_DIRECTION_FROM)</td>
+    <td>The direction of the authorization relationship between this organization and the organizations listed in the `orgs` field. The valid values for this field include the following: `AUTHORIZATION_DIRECTION_FROM`: Allows this organization to evaluate traffic in the organizations listed in the `orgs` field. `AUTHORIZATION_DIRECTION_TO`: Allows the organizations listed in the `orgs` field to evaluate the traffic in this organization. For the authorization relationship to take effect, all of the organizations must authorize and specify the appropriate relationship direction. For example, if organization A authorizes organizations B and C to evaluate its traffic by specifying `AUTHORIZATION_DIRECTION_TO` as the authorization direction, organizations B and C must specify `AUTHORIZATION_DIRECTION_FROM` as the authorization direction in their `AuthorizedOrgsDesc` resource. (AUTHORIZATION_DIRECTION_UNSPECIFIED, AUTHORIZATION_DIRECTION_TO, AUTHORIZATION_DIRECTION_FROM)</td>
 </tr>
 <tr>
     <td><CopyableCode code="authorizationType" /></td>
@@ -112,7 +112,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="orgs" /></td>
     <td><code>array</code></td>
-    <td>The list of organization ids in this AuthorizedOrgsDesc. Format: `organizations/` Example: `organizations/123456`</td>
+    <td>The list of organization IDs in this `AuthorizedOrgsDesc`. Format: `organizations/&#123;org_number&#125;` Example: `organizations/123456`</td>
 </tr>
 </tbody>
 </table>
@@ -137,35 +137,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-accessPoliciesId"><code>accessPoliciesId</code></a>, <a href="#parameter-authorizedOrgsDescsId"><code>authorizedOrgsDescsId</code></a></td>
+    <td><a href="#parameter-access_policies_id"><code>access_policies_id</code></a>, <a href="#parameter-authorized_orgs_descs_id"><code>authorized_orgs_descs_id</code></a></td>
     <td></td>
     <td>Gets an authorized orgs desc based on the resource name.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-accessPoliciesId"><code>accessPoliciesId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-access_policies_id"><code>access_policies_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all authorized orgs descs for an access policy.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-accessPoliciesId"><code>accessPoliciesId</code></a></td>
+    <td><a href="#parameter-access_policies_id"><code>access_policies_id</code></a></td>
     <td></td>
-    <td>Creates an authorized orgs desc. The long-running operation from this RPC has a successful status after the authorized orgs desc propagates to long-lasting storage. If a authorized orgs desc contains errors, an error response is returned for the first error encountered. The name of this `AuthorizedOrgsDesc` will be assigned during creation.</td>
+    <td>Creates an authorized orgs desc. The long-running operation from this RPC has a successful status after the authorized orgs desc propagates to long-lasting storage. If an authorized orgs desc contains errors, an error response is returned for the first error encountered. The name of this `AuthorizedOrgsDesc` will be assigned during creation.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-accessPoliciesId"><code>accessPoliciesId</code></a>, <a href="#parameter-authorizedOrgsDescsId"><code>authorizedOrgsDescsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
-    <td>Updates an authorized orgs desc. The long-running operation from this RPC has a successful status after the authorized orgs desc propagates to long-lasting storage. If a authorized orgs desc contains errors, an error response is returned for the first error encountered. Only the organization list in `AuthorizedOrgsDesc` can be updated. The name, authorization_type, asset_type and authorization_direction cannot be updated.</td>
+    <td><a href="#parameter-access_policies_id"><code>access_policies_id</code></a>, <a href="#parameter-authorized_orgs_descs_id"><code>authorized_orgs_descs_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
+    <td>Updates an authorized orgs desc. The long-running operation from this RPC has a successful status after the authorized orgs desc propagates to long-lasting storage. If an authorized orgs desc contains errors, an error response is returned for the first error encountered. Only the organization list in `AuthorizedOrgsDesc` can be updated. The `name`, `authorization_type`, `asset_type`, and `authorization_direction` cannot be updated.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-accessPoliciesId"><code>accessPoliciesId</code></a>, <a href="#parameter-authorizedOrgsDescsId"><code>authorizedOrgsDescsId</code></a></td>
+    <td><a href="#parameter-access_policies_id"><code>access_policies_id</code></a>, <a href="#parameter-authorized_orgs_descs_id"><code>authorized_orgs_descs_id</code></a></td>
     <td></td>
     <td>Deletes an authorized orgs desc based on the resource name. The long-running operation from this RPC has a successful status after the authorized orgs desc is removed from long-lasting storage.</td>
 </tr>
@@ -185,30 +185,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-accessPoliciesId">
-    <td><CopyableCode code="accessPoliciesId" /></td>
+<tr id="parameter-access_policies_id">
+    <td><CopyableCode code="access_policies_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: accessPoliciesId)</td>
 </tr>
-<tr id="parameter-authorizedOrgsDescsId">
-    <td><CopyableCode code="authorizedOrgsDescsId" /></td>
+<tr id="parameter-authorized_orgs_descs_id">
+    <td><CopyableCode code="authorized_orgs_descs_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: authorizedOrgsDescsId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -234,8 +234,8 @@ authorizationDirection,
 authorizationType,
 orgs
 FROM google.accesscontextmanager.authorized_orgs_descs
-WHERE accessPoliciesId = '{{ accessPoliciesId }}' -- required
-AND authorizedOrgsDescsId = '{{ authorizedOrgsDescsId }}' -- required
+WHERE access_policies_id = '{{ access_policies_id }}' -- required
+AND authorized_orgs_descs_id = '{{ authorized_orgs_descs_id }}' -- required
 ;
 ```
 </TabItem>
@@ -251,9 +251,9 @@ authorizationDirection,
 authorizationType,
 orgs
 FROM google.accesscontextmanager.authorized_orgs_descs
-WHERE accessPoliciesId = '{{ accessPoliciesId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE access_policies_id = '{{ access_policies_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -271,7 +271,7 @@ AND pageToken = '{{ pageToken }}'
 >
 <TabItem value="create">
 
-Creates an authorized orgs desc. The long-running operation from this RPC has a successful status after the authorized orgs desc propagates to long-lasting storage. If a authorized orgs desc contains errors, an error response is returned for the first error encountered. The name of this `AuthorizedOrgsDesc` will be assigned during creation.
+Creates an authorized orgs desc. The long-running operation from this RPC has a successful status after the authorized orgs desc propagates to long-lasting storage. If an authorized orgs desc contains errors, an error response is returned for the first error encountered. The name of this `AuthorizedOrgsDesc` will be assigned during creation.
 
 ```sql
 INSERT INTO google.accesscontextmanager.authorized_orgs_descs (
@@ -280,7 +280,7 @@ data__authorizationDirection,
 data__authorizationType,
 data__name,
 data__orgs,
-accessPoliciesId
+access_policies_id
 )
 SELECT 
 '{{ assetType }}',
@@ -288,7 +288,7 @@ SELECT
 '{{ authorizationType }}',
 '{{ name }}',
 '{{ orgs }}',
-'{{ accessPoliciesId }}'
+'{{ access_policies_id }}'
 RETURNING
 name,
 done,
@@ -303,18 +303,18 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: authorized_orgs_descs
   props:
-    - name: accessPoliciesId
-      value: "{{ accessPoliciesId }}"
+    - name: access_policies_id
+      value: "{{ access_policies_id }}"
       description: Required parameter for the authorized_orgs_descs resource.
     - name: assetType
       value: "{{ assetType }}"
       description: |
-        The asset type of this authorized orgs desc. Valid values are \`ASSET_TYPE_DEVICE\`, and \`ASSET_TYPE_CREDENTIAL_STRENGTH\`.
+        The asset type of this authorized orgs desc. Valid values are \`ASSET_TYPE_DEVICE\` and \`ASSET_TYPE_CREDENTIAL_STRENGTH\`.
       valid_values: ['ASSET_TYPE_UNSPECIFIED', 'ASSET_TYPE_DEVICE', 'ASSET_TYPE_CREDENTIAL_STRENGTH']
     - name: authorizationDirection
       value: "{{ authorizationDirection }}"
       description: |
-        The direction of the authorization relationship between this organization and the organizations listed in the \`orgs\` field. The valid values for this field include the following: \`AUTHORIZATION_DIRECTION_FROM\`: Allows this organization to evaluate traffic in the organizations listed in the \`orgs\` field. \`AUTHORIZATION_DIRECTION_TO\`: Allows the organizations listed in the \`orgs\` field to evaluate the traffic in this organization. For the authorization relationship to take effect, all of the organizations must authorize and specify the appropriate relationship direction. For example, if organization A authorized organization B and C to evaluate its traffic, by specifying \`AUTHORIZATION_DIRECTION_TO\` as the authorization direction, organizations B and C must specify \`AUTHORIZATION_DIRECTION_FROM\` as the authorization direction in their \`AuthorizedOrgsDesc\` resource.
+        The direction of the authorization relationship between this organization and the organizations listed in the \`orgs\` field. The valid values for this field include the following: \`AUTHORIZATION_DIRECTION_FROM\`: Allows this organization to evaluate traffic in the organizations listed in the \`orgs\` field. \`AUTHORIZATION_DIRECTION_TO\`: Allows the organizations listed in the \`orgs\` field to evaluate the traffic in this organization. For the authorization relationship to take effect, all of the organizations must authorize and specify the appropriate relationship direction. For example, if organization A authorizes organizations B and C to evaluate its traffic by specifying \`AUTHORIZATION_DIRECTION_TO\` as the authorization direction, organizations B and C must specify \`AUTHORIZATION_DIRECTION_FROM\` as the authorization direction in their \`AuthorizedOrgsDesc\` resource.
       valid_values: ['AUTHORIZATION_DIRECTION_UNSPECIFIED', 'AUTHORIZATION_DIRECTION_TO', 'AUTHORIZATION_DIRECTION_FROM']
     - name: authorizationType
       value: "{{ authorizationType }}"
@@ -329,7 +329,7 @@ response
       value:
         - "{{ orgs }}"
       description: |
-        The list of organization ids in this AuthorizedOrgsDesc. Format: \`organizations/\` Example: \`organizations/123456\`
+        The list of organization IDs in this \`AuthorizedOrgsDesc\`. Format: \`organizations/{org_number}\` Example: \`organizations/123456\`
 `}</CodeBlock>
 
 </TabItem>
@@ -346,7 +346,7 @@ response
 >
 <TabItem value="patch">
 
-Updates an authorized orgs desc. The long-running operation from this RPC has a successful status after the authorized orgs desc propagates to long-lasting storage. If a authorized orgs desc contains errors, an error response is returned for the first error encountered. Only the organization list in `AuthorizedOrgsDesc` can be updated. The name, authorization_type, asset_type and authorization_direction cannot be updated.
+Updates an authorized orgs desc. The long-running operation from this RPC has a successful status after the authorized orgs desc propagates to long-lasting storage. If an authorized orgs desc contains errors, an error response is returned for the first error encountered. Only the organization list in `AuthorizedOrgsDesc` can be updated. The `name`, `authorization_type`, `asset_type`, and `authorization_direction` cannot be updated.
 
 ```sql
 UPDATE google.accesscontextmanager.authorized_orgs_descs
@@ -357,9 +357,9 @@ data__authorizationType = '{{ authorizationType }}',
 data__name = '{{ name }}',
 data__orgs = '{{ orgs }}'
 WHERE 
-accessPoliciesId = '{{ accessPoliciesId }}' --required
-AND authorizedOrgsDescsId = '{{ authorizedOrgsDescsId }}' --required
-AND updateMask = '{{ updateMask}}'
+access_policies_id = '{{ access_policies_id }}' --required
+AND authorized_orgs_descs_id = '{{ authorized_orgs_descs_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -385,8 +385,8 @@ Deletes an authorized orgs desc based on the resource name. The long-running ope
 
 ```sql
 DELETE FROM google.accesscontextmanager.authorized_orgs_descs
-WHERE accessPoliciesId = '{{ accessPoliciesId }}' --required
-AND authorizedOrgsDescsId = '{{ authorizedOrgsDescsId }}' --required
+WHERE access_policies_id = '{{ access_policies_id }}' --required
+AND authorized_orgs_descs_id = '{{ authorized_orgs_descs_id }}' --required
 ;
 ```
 </TabItem>

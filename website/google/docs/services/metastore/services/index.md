@@ -96,6 +96,11 @@ The following fields are returned by `SELECT` queries:
     <td>User-defined labels for the metastore service.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="lakehouseProxyConfig" /></td>
+    <td><code>object</code></td>
+    <td>Output only. The Lakehouse proxy routing configuration for the metastore service. (id: LakehouseProxyConfig)</td>
+</tr>
+<tr>
     <td><CopyableCode code="maintenanceWindow" /></td>
     <td><code>object</code></td>
     <td>Optional. The one hour maintenance window of the metastore service. This specifies when the service can be restarted for maintenance purposes in UTC time. Maintenance window is not needed for services with the SPANNER database type. (id: MaintenanceWindow)</td>
@@ -235,6 +240,11 @@ The following fields are returned by `SELECT` queries:
     <td>User-defined labels for the metastore service.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="lakehouseProxyConfig" /></td>
+    <td><code>object</code></td>
+    <td>Output only. The Lakehouse proxy routing configuration for the metastore service. (id: LakehouseProxyConfig)</td>
+</tr>
+<tr>
     <td><CopyableCode code="maintenanceWindow" /></td>
     <td><code>object</code></td>
     <td>Optional. The one hour maintenance window of the metastore service. This specifies when the service can be restarted for maintenance purposes in UTC time. Maintenance window is not needed for services with the SPANNER database type. (id: MaintenanceWindow)</td>
@@ -337,98 +347,98 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-services_id"><code>services_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the details of a single service.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists services in a project and location.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-serviceId"><code>serviceId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-service_id"><code>service_id</code></a></td>
     <td>Creates a metastore service in a project and location.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-services_id"><code>services_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the parameters of a single service.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-services_id"><code>services_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes a single service.</td>
 </tr>
 <tr>
     <td><a href="#alter_location"><CopyableCode code="alter_location" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Alter metadata resource location. The metadata resource can be a database, table, or partition. This functionality only updates the parent directory for the respective metadata resource and does not transfer any existing data to the new location.</td>
 </tr>
 <tr>
     <td><a href="#alter_table_properties"><CopyableCode code="alter_table_properties" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Alter metadata table properties.</td>
 </tr>
 <tr>
     <td><a href="#cancel_migration"><CopyableCode code="cancel_migration" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Cancels the ongoing Managed Migration process.</td>
 </tr>
 <tr>
     <td><a href="#complete_migration"><CopyableCode code="complete_migration" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Completes the managed migration process. The Dataproc Metastore service will switch to using its own backend database after successful migration.</td>
 </tr>
 <tr>
     <td><a href="#export_metadata"><CopyableCode code="export_metadata" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Exports metadata from a service.</td>
 </tr>
 <tr>
     <td><a href="#move_table_to_database"><CopyableCode code="move_table_to_database" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Move a table to another database.</td>
 </tr>
 <tr>
     <td><a href="#query_metadata"><CopyableCode code="query_metadata" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Query Dataproc Metastore metadata.</td>
 </tr>
 <tr>
     <td><a href="#restore"><CopyableCode code="restore" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Restores a service from a backup.</td>
 </tr>
 <tr>
     <td><a href="#start_migration"><CopyableCode code="start_migration" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Starts the Managed Migration process.</td>
 </tr>
@@ -453,50 +463,60 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-servicesId">
     <td><CopyableCode code="servicesId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-services_id">
+    <td><CopyableCode code="services_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: servicesId)</td>
+</tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-serviceId">
-    <td><CopyableCode code="serviceId" /></td>
+<tr id="parameter-service_id">
+    <td><CopyableCode code="service_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: serviceId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -525,6 +545,7 @@ encryptionConfig,
 endpointUri,
 hiveMetastoreConfig,
 labels,
+lakehouseProxyConfig,
 maintenanceWindow,
 metadataIntegration,
 metadataManagementActivity,
@@ -542,9 +563,9 @@ tier,
 uid,
 updateTime
 FROM google.metastore.services
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND servicesId = '{{ servicesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND services_id = '{{ services_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -563,6 +584,7 @@ encryptionConfig,
 endpointUri,
 hiveMetastoreConfig,
 labels,
+lakehouseProxyConfig,
 maintenanceWindow,
 metadataIntegration,
 metadataManagementActivity,
@@ -580,12 +602,12 @@ tier,
 uid,
 updateTime
 FROM google.metastore.services
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -624,10 +646,10 @@ data__scheduledBackup,
 data__tags,
 data__telemetryConfig,
 data__tier,
+locations_id,
 projectsId,
-locationsId,
-requestId,
-serviceId
+request_id,
+service_id
 )
 SELECT 
 '{{ databaseType }}',
@@ -647,10 +669,10 @@ SELECT
 '{{ tags }}',
 '{{ telemetryConfig }}',
 '{{ tier }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ requestId }}',
-'{{ serviceId }}'
+'{{ request_id }}',
+'{{ service_id }}'
 RETURNING
 name,
 done,
@@ -665,11 +687,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: services
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the services resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the services resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the services resource.
     - name: databaseType
       value: "{{ databaseType }}"
@@ -779,10 +801,10 @@ response
       description: |
         Optional. The tier of the service.
       valid_values: ['TIER_UNSPECIFIED', 'DEVELOPER', 'ENTERPRISE']
-    - name: requestId
-      value: "{{ requestId }}"
-    - name: serviceId
-      value: "{{ serviceId }}"
+    - name: request_id
+      value: "{{ request_id }}"
+    - name: service_id
+      value: "{{ service_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -822,11 +844,11 @@ data__tags = '{{ tags }}',
 data__telemetryConfig = '{{ telemetryConfig }}',
 data__tier = '{{ tier }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND servicesId = '{{ servicesId }}' --required
-AND requestId = '{{ requestId}}'
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND services_id = '{{ services_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id}}'
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -852,10 +874,10 @@ Deletes a single service.
 
 ```sql
 DELETE FROM google.metastore.services
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND servicesId = '{{ servicesId }}' --required
-AND requestId = '{{ requestId }}'
+WHERE locations_id = '{{ locations_id }}' --required
+AND services_id = '{{ services_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>
@@ -863,6 +885,8 @@ AND requestId = '{{ requestId }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="alter_location"
@@ -884,9 +908,9 @@ Alter metadata resource location. The metadata resource can be a database, table
 
 ```sql
 EXEC google.metastore.services.alter_location 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@servicesId='{{ servicesId }}' --required 
+@servicesId='{{ servicesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "locationUri": "{{ locationUri }}", 
@@ -901,9 +925,9 @@ Alter metadata table properties.
 
 ```sql
 EXEC google.metastore.services.alter_table_properties 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@servicesId='{{ servicesId }}' --required 
+@servicesId='{{ servicesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "properties": "{{ properties }}", 
@@ -919,9 +943,9 @@ Cancels the ongoing Managed Migration process.
 
 ```sql
 EXEC google.metastore.services.cancel_migration 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@servicesId='{{ servicesId }}' --required
+@servicesId='{{ servicesId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -931,9 +955,9 @@ Completes the managed migration process. The Dataproc Metastore service will swi
 
 ```sql
 EXEC google.metastore.services.complete_migration 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@servicesId='{{ servicesId }}' --required
+@servicesId='{{ servicesId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -943,9 +967,9 @@ Exports metadata from a service.
 
 ```sql
 EXEC google.metastore.services.export_metadata 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@servicesId='{{ servicesId }}' --required 
+@servicesId='{{ servicesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "databaseDumpType": "{{ databaseDumpType }}", 
@@ -961,9 +985,9 @@ Move a table to another database.
 
 ```sql
 EXEC google.metastore.services.move_table_to_database 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@servicesId='{{ servicesId }}' --required 
+@servicesId='{{ servicesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "dbName": "{{ dbName }}", 
@@ -979,9 +1003,9 @@ Query Dataproc Metastore metadata.
 
 ```sql
 EXEC google.metastore.services.query_metadata 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@servicesId='{{ servicesId }}' --required 
+@servicesId='{{ servicesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "query": "{{ query }}"
@@ -995,9 +1019,9 @@ Restores a service from a backup.
 
 ```sql
 EXEC google.metastore.services.restore 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@servicesId='{{ servicesId }}' --required 
+@servicesId='{{ servicesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "backup": "{{ backup }}", 
@@ -1014,12 +1038,13 @@ Starts the Managed Migration process.
 
 ```sql
 EXEC google.metastore.services.start_migration 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@servicesId='{{ servicesId }}' --required 
+@servicesId='{{ servicesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "migrationExecution": "{{ migrationExecution }}", 
+"migrationExecutionId": "{{ migrationExecutionId }}", 
 "requestId": "{{ requestId }}"
 }'
 ;

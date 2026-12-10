@@ -82,7 +82,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#retrieve_google_domains_forwarding_config"><CopyableCode code="retrieve_google_domains_forwarding_config" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-registrationsId"><code>registrationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-registrations_id"><code>registrations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Lists the deprecated domain and email forwarding configurations you set up in the deprecated Google Domains UI. The configuration is present only for domains with the `google_domains_redirects_data_available` set to `true` in the `Registration`'s `dns_settings`. A forwarding configuration might not work correctly if required DNS records are not present in the domain's authoritative DNS Zone.</td>
 </tr>
@@ -102,20 +102,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-registrationsId">
-    <td><CopyableCode code="registrationsId" /></td>
+<tr id="parameter-registrations_id">
+    <td><CopyableCode code="registrations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: registrationsId)</td>
 </tr>
 </tbody>
 </table>
@@ -137,9 +137,9 @@ SELECT
 domainForwardings,
 emailForwardings
 FROM google.domains.registrations_google_domains_forwarding_config
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND registrationsId = '{{ registrationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND registrations_id = '{{ registrations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>

@@ -64,6 +64,11 @@ The following fields are returned by `SELECT` queries:
     <td><code>array</code></td>
     <td>Optional. Array of service accounts to grant access to control plane resources (for the Synchronizer component). The service accounts must have **Apigee Synchronizer Manager** role. See also [Create service accounts](https://cloud.google.com/apigee/docs/hybrid/latest/sa-about#create-the-service-accounts).</td>
 </tr>
+<tr>
+    <td><CopyableCode code="watcherIdentities" /></td>
+    <td><code>array</code></td>
+    <td>Optional. Service accounts granted access to control plane resources for the apigee-watcher component.</td>
+</tr>
 </tbody>
 </table>
 </TabItem>
@@ -87,15 +92,15 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_get_control_plane_access"><CopyableCode code="organizations_get_control_plane_access" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
     <td></td>
     <td>Lists the service accounts allowed to access Apigee control plane directly for limited functionality. **Note**: Available to Apigee hybrid only.</td>
 </tr>
 <tr>
     <td><a href="#organizations_update_control_plane_access"><CopyableCode code="organizations_update_control_plane_access" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the permissions required to allow Apigee runtime-plane components access to the control plane. Currently, the permissions required are to: 1. Allow runtime components to publish analytics data to the control plane. **Note**: Available to Apigee hybrid only.</td>
 </tr>
 </tbody>
@@ -114,15 +119,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -143,9 +148,10 @@ Lists the service accounts allowed to access Apigee control plane directly for l
 SELECT
 name,
 analyticsPublisherIdentities,
-synchronizerIdentities
+synchronizerIdentities,
+watcherIdentities
 FROM google.apigee.control_plane_access
-WHERE organizationsId = '{{ organizationsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
 ;
 ```
 </TabItem>
@@ -169,10 +175,11 @@ UPDATE google.apigee.control_plane_access
 SET 
 data__analyticsPublisherIdentities = '{{ analyticsPublisherIdentities }}',
 data__name = '{{ name }}',
-data__synchronizerIdentities = '{{ synchronizerIdentities }}'
+data__synchronizerIdentities = '{{ synchronizerIdentities }}',
+data__watcherIdentities = '{{ watcherIdentities }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND updateMask = '{{ updateMask}}'
+organizations_id = '{{ organizations_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,

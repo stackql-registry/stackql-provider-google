@@ -177,28 +177,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-repositoriesId"><code>repositoriesId</code></a>, <a href="#parameter-attachmentsId"><code>attachmentsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-repositories_id"><code>repositories_id</code></a>, <a href="#parameter-attachments_id"><code>attachments_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets an attachment.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-repositoriesId"><code>repositoriesId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-repositories_id"><code>repositories_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists attachments.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-repositoriesId"><code>repositoriesId</code></a></td>
-    <td><a href="#parameter-attachmentId"><code>attachmentId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-repositories_id"><code>repositories_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-attachment_id"><code>attachment_id</code></a></td>
     <td>Creates an attachment. The returned Operation will finish once the attachment has been created. Its response will be the created attachment.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-repositoriesId"><code>repositoriesId</code></a>, <a href="#parameter-attachmentsId"><code>attachmentsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-repositories_id"><code>repositories_id</code></a>, <a href="#parameter-attachments_id"><code>attachments_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes an attachment. The returned Operation will finish once the attachments has been deleted. It will not have any Operation metadata and will return a `google.protobuf.Empty` response.</td>
 </tr>
@@ -218,45 +218,45 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-attachmentsId">
-    <td><CopyableCode code="attachmentsId" /></td>
+<tr id="parameter-attachments_id">
+    <td><CopyableCode code="attachments_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: attachmentsId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-repositoriesId">
-    <td><CopyableCode code="repositoriesId" /></td>
+<tr id="parameter-repositories_id">
+    <td><CopyableCode code="repositories_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: repositoriesId)</td>
 </tr>
-<tr id="parameter-attachmentId">
-    <td><CopyableCode code="attachmentId" /></td>
+<tr id="parameter-attachment_id">
+    <td><CopyableCode code="attachment_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: attachmentId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -286,10 +286,10 @@ target,
 type,
 updateTime
 FROM google.artifactregistry.attachments
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND repositoriesId = '{{ repositoriesId }}' -- required
-AND attachmentsId = '{{ attachmentsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND repositories_id = '{{ repositories_id }}' -- required
+AND attachments_id = '{{ attachments_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -309,12 +309,12 @@ target,
 type,
 updateTime
 FROM google.artifactregistry.attachments
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND repositoriesId = '{{ repositoriesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND repositories_id = '{{ repositories_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -342,10 +342,10 @@ data__files,
 data__name,
 data__target,
 data__type,
+locations_id,
+repositories_id,
 projectsId,
-locationsId,
-repositoriesId,
-attachmentId
+attachment_id
 )
 SELECT 
 '{{ annotations }}',
@@ -354,10 +354,10 @@ SELECT
 '{{ name }}',
 '{{ target }}',
 '{{ type }}',
+'{{ locations_id }}',
+'{{ repositories_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ repositoriesId }}',
-'{{ attachmentId }}'
+'{{ attachment_id }}'
 RETURNING
 name,
 done,
@@ -372,14 +372,14 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: attachments
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the attachments resource.
+    - name: repositories_id
+      value: "{{ repositories_id }}"
+      description: Required parameter for the attachments resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the attachments resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the attachments resource.
-    - name: repositoriesId
-      value: "{{ repositoriesId }}"
       description: Required parameter for the attachments resource.
     - name: annotations
       value: "{{ annotations }}"
@@ -406,8 +406,8 @@ response
       value: "{{ type }}"
       description: |
         Type of attachment. E.g. \`application/vnd.spdx+json\`
-    - name: attachmentId
-      value: "{{ attachmentId }}"
+    - name: attachment_id
+      value: "{{ attachment_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -428,10 +428,10 @@ Deletes an attachment. The returned Operation will finish once the attachments h
 
 ```sql
 DELETE FROM google.artifactregistry.attachments
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND repositoriesId = '{{ repositoriesId }}' --required
-AND attachmentsId = '{{ attachmentsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND repositories_id = '{{ repositories_id }}' --required
+AND attachments_id = '{{ attachments_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

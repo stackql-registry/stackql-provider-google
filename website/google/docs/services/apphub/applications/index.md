@@ -56,6 +56,16 @@ The following fields are returned by `SELECT` queries:
     <td>Identifier. The resource name of an Application. Format: `"projects/&#123;host-project-id&#125;/locations/&#123;location&#125;/applications/&#123;application-id&#125;"`</td>
 </tr>
 <tr>
+    <td><CopyableCode code="applicationProperties" /></td>
+    <td><code>object</code></td>
+    <td>Output only. Properties of an underlying cloud resource that can comprise an Application. (id: ApplicationProperties)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="applicationType" /></td>
+    <td><code>object</code></td>
+    <td>Output only. Application type. (id: ApplicationType)</td>
+</tr>
+<tr>
     <td><CopyableCode code="attributes" /></td>
     <td><code>object</code></td>
     <td>Optional. Consumer provided attributes. (id: Attributes)</td>
@@ -113,6 +123,16 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="name" /></td>
     <td><code>string</code></td>
     <td>Identifier. The resource name of an Application. Format: `"projects/&#123;host-project-id&#125;/locations/&#123;location&#125;/applications/&#123;application-id&#125;"`</td>
+</tr>
+<tr>
+    <td><CopyableCode code="applicationProperties" /></td>
+    <td><code>object</code></td>
+    <td>Output only. Properties of an underlying cloud resource that can comprise an Application. (id: ApplicationProperties)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="applicationType" /></td>
+    <td><code>object</code></td>
+    <td>Output only. Application type. (id: ApplicationType)</td>
 </tr>
 <tr>
     <td><CopyableCode code="attributes" /></td>
@@ -177,36 +197,36 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-applicationsId"><code>applicationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-applications_id"><code>applications_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets an Application in a host project and location.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists Applications in a host project and location.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-applicationId"><code>applicationId</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-application_id"><code>application_id</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Creates an Application in a host project and location.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-applicationsId"><code>applicationsId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-applications_id"><code>applications_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates an Application in a host project and location.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-applicationsId"><code>applicationsId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-applications_id"><code>applications_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes an Application in a host project and location.</td>
 </tr>
 </tbody>
@@ -225,55 +245,55 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-applicationsId">
-    <td><CopyableCode code="applicationsId" /></td>
+<tr id="parameter-applications_id">
+    <td><CopyableCode code="applications_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: applicationsId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-applicationId">
-    <td><CopyableCode code="applicationId" /></td>
+<tr id="parameter-application_id">
+    <td><CopyableCode code="application_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: applicationId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -294,6 +314,8 @@ Gets an Application in a host project and location.
 ```sql
 SELECT
 name,
+applicationProperties,
+applicationType,
 attributes,
 createTime,
 description,
@@ -303,9 +325,9 @@ state,
 uid,
 updateTime
 FROM google.apphub.applications
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND applicationsId = '{{ applicationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND applications_id = '{{ applications_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -316,6 +338,8 @@ Lists Applications in a host project and location.
 ```sql
 SELECT
 name,
+applicationProperties,
+applicationType,
 attributes,
 createTime,
 description,
@@ -325,12 +349,12 @@ state,
 uid,
 updateTime
 FROM google.apphub.applications
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -357,10 +381,10 @@ data__description,
 data__displayName,
 data__name,
 data__scope,
+locations_id,
 projectsId,
-locationsId,
-applicationId,
-requestId
+application_id,
+request_id
 )
 SELECT 
 '{{ attributes }}',
@@ -368,10 +392,10 @@ SELECT
 '{{ displayName }}',
 '{{ name }}',
 '{{ scope }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ applicationId }}',
-'{{ requestId }}'
+'{{ application_id }}',
+'{{ request_id }}'
 RETURNING
 name,
 done,
@@ -386,11 +410,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: applications
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the applications resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the applications resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the applications resource.
     - name: attributes
       description: |
@@ -426,10 +450,10 @@ response
         Required. Immutable. Defines what data can be included into this Application. Limits which Services and Workloads can be registered.
       value:
         type: "{{ type }}"
-    - name: applicationId
-      value: "{{ applicationId }}"
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: application_id
+      value: "{{ application_id }}"
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -457,11 +481,11 @@ data__displayName = '{{ displayName }}',
 data__name = '{{ name }}',
 data__scope = '{{ scope }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND applicationsId = '{{ applicationsId }}' --required
-AND requestId = '{{ requestId}}'
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND applications_id = '{{ applications_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id}}'
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -487,10 +511,10 @@ Deletes an Application in a host project and location.
 
 ```sql
 DELETE FROM google.apphub.applications
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND applicationsId = '{{ applicationsId }}' --required
-AND requestId = '{{ requestId }}'
+WHERE locations_id = '{{ locations_id }}' --required
+AND applications_id = '{{ applications_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>

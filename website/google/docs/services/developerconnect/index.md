@@ -18,7 +18,7 @@ developerconnect service documentation.
 
 :::info[Service Summary]
 
-total resources: __16__  
+total resources: __23__  
 
 :::
 
@@ -30,11 +30,18 @@ total resources: __16__
 <a href="/services/developerconnect/connections/">connections</a><br />
 <a href="/services/developerconnect/deployment_events/">deployment_events</a><br />
 <a href="/services/developerconnect/git_repository_links/">git_repository_links</a><br />
+<a href="/services/developerconnect/git_repository_links_commit/">git_repository_links_commit</a><br />
+<a href="/services/developerconnect/git_repository_links_commit_list/">git_repository_links_commit_list</a><br />
+<a href="/services/developerconnect/git_repository_links_file_blame/">git_repository_links_file_blame</a><br />
 <a href="/services/developerconnect/git_repository_links_git_refs/">git_repository_links_git_refs</a><br />
-<a href="/services/developerconnect/git_repository_links_read_token/">git_repository_links_read_token</a><br />
-<a href="/services/developerconnect/git_repository_links_read_write_token/">git_repository_links_read_write_token</a>
+<a href="/services/developerconnect/git_repository_links_pull_request/">git_repository_links_pull_request</a><br />
+<a href="/services/developerconnect/git_repository_links_pull_request_comment/">git_repository_links_pull_request_comment</a><br />
+<a href="/services/developerconnect/git_repository_links_pull_request_list/">git_repository_links_pull_request_list</a>
 </div>
 <div class="providerDocColumn">
+<a href="/services/developerconnect/git_repository_links_pull_request_review_comment/">git_repository_links_pull_request_review_comment</a><br />
+<a href="/services/developerconnect/git_repository_links_read_token/">git_repository_links_read_token</a><br />
+<a href="/services/developerconnect/git_repository_links_read_write_token/">git_repository_links_read_write_token</a><br />
 <a href="/services/developerconnect/github_installations/">github_installations</a><br />
 <a href="/services/developerconnect/insights_configs/">insights_configs</a><br />
 <a href="/services/developerconnect/linkable_git_repositories/">linkable_git_repositories</a><br />

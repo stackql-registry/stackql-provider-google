@@ -107,7 +107,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_envgroups_get_deployed_ingress_config"><CopyableCode code="organizations_envgroups_get_deployed_ingress_config" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-envgroupsId"><code>envgroupsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-envgroups_id"><code>envgroups_id</code></a></td>
     <td><a href="#parameter-view"><code>view</code></a></td>
     <td>Gets the deployed ingress configuration for an environment group.</td>
 </tr>
@@ -127,15 +127,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-envgroupsId">
-    <td><CopyableCode code="envgroupsId" /></td>
+<tr id="parameter-envgroups_id">
+    <td><CopyableCode code="envgroups_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: envgroupsId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
 <tr id="parameter-view">
     <td><CopyableCode code="view" /></td>
@@ -167,8 +167,8 @@ revisionId,
 routingRules,
 uid
 FROM google.apigee.envgroup_config
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND envgroupsId = '{{ envgroupsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND envgroups_id = '{{ envgroups_id }}' -- required
 AND view = '{{ view }}'
 ;
 ```

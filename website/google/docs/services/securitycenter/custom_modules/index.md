@@ -252,63 +252,49 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#folders_event_threat_detection_settings_custom_modules_get"><CopyableCode code="folders_event_threat_detection_settings_custom_modules_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-customModulesId"><code>customModulesId</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-custom_modules_id"><code>custom_modules_id</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#organizations_event_threat_detection_settings_custom_modules_get"><CopyableCode code="organizations_event_threat_detection_settings_custom_modules_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-customModulesId"><code>customModulesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-custom_modules_id"><code>custom_modules_id</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_event_threat_detection_settings_custom_modules_get"><CopyableCode code="projects_event_threat_detection_settings_custom_modules_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-customModulesId"><code>customModulesId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-custom_modules_id"><code>custom_modules_id</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#folders_event_threat_detection_settings_custom_modules_patch"><CopyableCode code="folders_event_threat_detection_settings_custom_modules_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-customModulesId"><code>customModulesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
-    <td></td>
-</tr>
-<tr>
-    <td><a href="#folders_security_health_analytics_settings_custom_modules_patch"><CopyableCode code="folders_security_health_analytics_settings_custom_modules_patch" /></a></td>
-    <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-customModulesId"><code>customModulesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-custom_modules_id"><code>custom_modules_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#organizations_event_threat_detection_settings_custom_modules_patch"><CopyableCode code="organizations_event_threat_detection_settings_custom_modules_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-customModulesId"><code>customModulesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
-    <td></td>
-</tr>
-<tr>
-    <td><a href="#organizations_security_health_analytics_settings_custom_modules_patch"><CopyableCode code="organizations_security_health_analytics_settings_custom_modules_patch" /></a></td>
-    <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-customModulesId"><code>customModulesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-custom_modules_id"><code>custom_modules_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_event_threat_detection_settings_custom_modules_patch"><CopyableCode code="projects_event_threat_detection_settings_custom_modules_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-customModulesId"><code>customModulesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-custom_modules_id"><code>custom_modules_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td></td>
 </tr>
 <tr>
-    <td><a href="#projects_security_health_analytics_settings_custom_modules_patch"><CopyableCode code="projects_security_health_analytics_settings_custom_modules_patch" /></a></td>
-    <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-customModulesId"><code>customModulesId</code></a></td>
+    <td><a href="#folders_security_health_analytics_settings_custom_modules_patch"><CopyableCode code="folders_security_health_analytics_settings_custom_modules_patch" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-customModulesId"><code>customModulesId</code></a></td>
     <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
     <td></td>
 </tr>
@@ -320,10 +306,24 @@ The following methods are available for this resource:
     <td></td>
 </tr>
 <tr>
+    <td><a href="#organizations_security_health_analytics_settings_custom_modules_patch"><CopyableCode code="organizations_security_health_analytics_settings_custom_modules_patch" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-customModulesId"><code>customModulesId</code></a></td>
+    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td></td>
+</tr>
+<tr>
     <td><a href="#organizations_security_health_analytics_settings_custom_modules_simulate"><CopyableCode code="organizations_security_health_analytics_settings_custom_modules_simulate" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
     <td></td>
+    <td></td>
+</tr>
+<tr>
+    <td><a href="#projects_security_health_analytics_settings_custom_modules_patch"><CopyableCode code="projects_security_health_analytics_settings_custom_modules_patch" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-customModulesId"><code>customModulesId</code></a></td>
+    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
     <td></td>
 </tr>
 <tr>
@@ -354,25 +354,50 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-custom_modules_id">
+    <td><CopyableCode code="custom_modules_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: customModulesId)</td>
+</tr>
 <tr id="parameter-foldersId">
     <td><CopyableCode code="foldersId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-folders_id">
+    <td><CopyableCode code="folders_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: foldersId)</td>
 </tr>
 <tr id="parameter-organizationsId">
     <td><CopyableCode code="organizationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: organizationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: projectsId)</td>
+</tr>
 <tr id="parameter-updateMask">
     <td><CopyableCode code="updateMask" /></td>
     <td><code>string (google-fieldmask)</code></td>
     <td></td>
+</tr>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
+    <td><code>string (google-fieldmask)</code></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -404,8 +429,8 @@ lastEditor,
 type,
 updateTime
 FROM google.securitycenter.custom_modules
-WHERE foldersId = '{{ foldersId }}' -- required
-AND customModulesId = '{{ customModulesId }}' -- required
+WHERE folders_id = '{{ folders_id }}' -- required
+AND custom_modules_id = '{{ custom_modules_id }}' -- required
 ;
 ```
 </TabItem>
@@ -426,8 +451,8 @@ lastEditor,
 type,
 updateTime
 FROM google.securitycenter.custom_modules
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND customModulesId = '{{ customModulesId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND custom_modules_id = '{{ custom_modules_id }}' -- required
 ;
 ```
 </TabItem>
@@ -448,8 +473,8 @@ lastEditor,
 type,
 updateTime
 FROM google.securitycenter.custom_modules
-WHERE projectsId = '{{ projectsId }}' -- required
-AND customModulesId = '{{ customModulesId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND custom_modules_id = '{{ custom_modules_id }}' -- required
 ;
 ```
 </TabItem>
@@ -462,11 +487,8 @@ AND customModulesId = '{{ customModulesId }}' -- required
     defaultValue="folders_event_threat_detection_settings_custom_modules_patch"
     values={[
         { label: 'folders_event_threat_detection_settings_custom_modules_patch', value: 'folders_event_threat_detection_settings_custom_modules_patch' },
-        { label: 'folders_security_health_analytics_settings_custom_modules_patch', value: 'folders_security_health_analytics_settings_custom_modules_patch' },
         { label: 'organizations_event_threat_detection_settings_custom_modules_patch', value: 'organizations_event_threat_detection_settings_custom_modules_patch' },
-        { label: 'organizations_security_health_analytics_settings_custom_modules_patch', value: 'organizations_security_health_analytics_settings_custom_modules_patch' },
-        { label: 'projects_event_threat_detection_settings_custom_modules_patch', value: 'projects_event_threat_detection_settings_custom_modules_patch' },
-        { label: 'projects_security_health_analytics_settings_custom_modules_patch', value: 'projects_security_health_analytics_settings_custom_modules_patch' }
+        { label: 'projects_event_threat_detection_settings_custom_modules_patch', value: 'projects_event_threat_detection_settings_custom_modules_patch' }
     ]}
 >
 <TabItem value="folders_event_threat_detection_settings_custom_modules_patch">
@@ -484,9 +506,9 @@ data__enablementState = '{{ enablementState }}',
 data__name = '{{ name }}',
 data__type = '{{ type }}'
 WHERE 
-foldersId = '{{ foldersId }}' --required
-AND customModulesId = '{{ customModulesId }}' --required
-AND updateMask = '{{ updateMask}}'
+folders_id = '{{ folders_id }}' --required
+AND custom_modules_id = '{{ custom_modules_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 ancestorModule,
@@ -497,33 +519,6 @@ displayName,
 enablementState,
 lastEditor,
 type,
-updateTime;
-```
-</TabItem>
-<TabItem value="folders_security_health_analytics_settings_custom_modules_patch">
-
-No description available.
-
-```sql
-UPDATE google.securitycenter.custom_modules
-SET 
-data__cloudProvider = '{{ cloudProvider }}',
-data__customConfig = '{{ customConfig }}',
-data__displayName = '{{ displayName }}',
-data__enablementState = '{{ enablementState }}',
-data__name = '{{ name }}'
-WHERE 
-foldersId = '{{ foldersId }}' --required
-AND customModulesId = '{{ customModulesId }}' --required
-AND updateMask = '{{ updateMask}}'
-RETURNING
-name,
-ancestorModule,
-cloudProvider,
-customConfig,
-displayName,
-enablementState,
-lastEditor,
 updateTime;
 ```
 </TabItem>
@@ -542,9 +537,9 @@ data__enablementState = '{{ enablementState }}',
 data__name = '{{ name }}',
 data__type = '{{ type }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND customModulesId = '{{ customModulesId }}' --required
-AND updateMask = '{{ updateMask}}'
+organizations_id = '{{ organizations_id }}' --required
+AND custom_modules_id = '{{ custom_modules_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 ancestorModule,
@@ -555,33 +550,6 @@ displayName,
 enablementState,
 lastEditor,
 type,
-updateTime;
-```
-</TabItem>
-<TabItem value="organizations_security_health_analytics_settings_custom_modules_patch">
-
-No description available.
-
-```sql
-UPDATE google.securitycenter.custom_modules
-SET 
-data__cloudProvider = '{{ cloudProvider }}',
-data__customConfig = '{{ customConfig }}',
-data__displayName = '{{ displayName }}',
-data__enablementState = '{{ enablementState }}',
-data__name = '{{ name }}'
-WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND customModulesId = '{{ customModulesId }}' --required
-AND updateMask = '{{ updateMask}}'
-RETURNING
-name,
-ancestorModule,
-cloudProvider,
-customConfig,
-displayName,
-enablementState,
-lastEditor,
 updateTime;
 ```
 </TabItem>
@@ -600,9 +568,9 @@ data__enablementState = '{{ enablementState }}',
 data__name = '{{ name }}',
 data__type = '{{ type }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND customModulesId = '{{ customModulesId }}' --required
-AND updateMask = '{{ updateMask}}'
+projects_id = '{{ projects_id }}' --required
+AND custom_modules_id = '{{ custom_modules_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 ancestorModule,
@@ -616,46 +584,44 @@ type,
 updateTime;
 ```
 </TabItem>
-<TabItem value="projects_security_health_analytics_settings_custom_modules_patch">
-
-No description available.
-
-```sql
-UPDATE google.securitycenter.custom_modules
-SET 
-data__cloudProvider = '{{ cloudProvider }}',
-data__customConfig = '{{ customConfig }}',
-data__displayName = '{{ displayName }}',
-data__enablementState = '{{ enablementState }}',
-data__name = '{{ name }}'
-WHERE 
-projectsId = '{{ projectsId }}' --required
-AND customModulesId = '{{ customModulesId }}' --required
-AND updateMask = '{{ updateMask}}'
-RETURNING
-name,
-ancestorModule,
-cloudProvider,
-customConfig,
-displayName,
-enablementState,
-lastEditor,
-updateTime;
-```
-</TabItem>
 </Tabs>
 
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
-    defaultValue="folders_security_health_analytics_settings_custom_modules_simulate"
+    defaultValue="folders_security_health_analytics_settings_custom_modules_patch"
     values={[
+        { label: 'folders_security_health_analytics_settings_custom_modules_patch', value: 'folders_security_health_analytics_settings_custom_modules_patch' },
         { label: 'folders_security_health_analytics_settings_custom_modules_simulate', value: 'folders_security_health_analytics_settings_custom_modules_simulate' },
+        { label: 'organizations_security_health_analytics_settings_custom_modules_patch', value: 'organizations_security_health_analytics_settings_custom_modules_patch' },
         { label: 'organizations_security_health_analytics_settings_custom_modules_simulate', value: 'organizations_security_health_analytics_settings_custom_modules_simulate' },
+        { label: 'projects_security_health_analytics_settings_custom_modules_patch', value: 'projects_security_health_analytics_settings_custom_modules_patch' },
         { label: 'projects_security_health_analytics_settings_custom_modules_simulate', value: 'projects_security_health_analytics_settings_custom_modules_simulate' }
     ]}
 >
+<TabItem value="folders_security_health_analytics_settings_custom_modules_patch">
+
+Successful response
+
+```sql
+EXEC google.securitycenter.custom_modules.folders_security_health_analytics_settings_custom_modules_patch 
+@foldersId='{{ foldersId }}' --required, 
+@customModulesId='{{ customModulesId }}' --required, 
+@updateMask='{{ updateMask }}' 
+@@json=
+'{
+"cloudProvider": "{{ cloudProvider }}", 
+"customConfig": "{{ customConfig }}", 
+"displayName": "{{ displayName }}", 
+"enablementState": "{{ enablementState }}", 
+"name": "{{ name }}"
+}'
+;
+```
+</TabItem>
 <TabItem value="folders_security_health_analytics_settings_custom_modules_simulate">
 
 Successful response
@@ -671,6 +637,26 @@ EXEC google.securitycenter.custom_modules.folders_security_health_analytics_sett
 ;
 ```
 </TabItem>
+<TabItem value="organizations_security_health_analytics_settings_custom_modules_patch">
+
+Successful response
+
+```sql
+EXEC google.securitycenter.custom_modules.organizations_security_health_analytics_settings_custom_modules_patch 
+@organizationsId='{{ organizationsId }}' --required, 
+@customModulesId='{{ customModulesId }}' --required, 
+@updateMask='{{ updateMask }}' 
+@@json=
+'{
+"cloudProvider": "{{ cloudProvider }}", 
+"customConfig": "{{ customConfig }}", 
+"displayName": "{{ displayName }}", 
+"enablementState": "{{ enablementState }}", 
+"name": "{{ name }}"
+}'
+;
+```
+</TabItem>
 <TabItem value="organizations_security_health_analytics_settings_custom_modules_simulate">
 
 Successful response
@@ -682,6 +668,26 @@ EXEC google.securitycenter.custom_modules.organizations_security_health_analytic
 '{
 "customConfig": "{{ customConfig }}", 
 "resource": "{{ resource }}"
+}'
+;
+```
+</TabItem>
+<TabItem value="projects_security_health_analytics_settings_custom_modules_patch">
+
+Successful response
+
+```sql
+EXEC google.securitycenter.custom_modules.projects_security_health_analytics_settings_custom_modules_patch 
+@projectsId='{{ projectsId }}' --required, 
+@customModulesId='{{ customModulesId }}' --required, 
+@updateMask='{{ updateMask }}' 
+@@json=
+'{
+"cloudProvider": "{{ cloudProvider }}", 
+"customConfig": "{{ customConfig }}", 
+"displayName": "{{ displayName }}", 
+"enablementState": "{{ enablementState }}", 
+"name": "{{ name }}"
 }'
 ;
 ```

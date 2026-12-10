@@ -111,6 +111,11 @@ The following fields are returned by `SELECT` queries:
     <td>Optional. The data stores associated with this engine. For SOLUTION_TYPE_SEARCH and SOLUTION_TYPE_RECOMMENDATION type of engines, they can only associate with at most one data store. If solution_type is SOLUTION_TYPE_CHAT, multiple DataStores in the same Collection can be associated here. Note that when used in CreateEngineRequest, one DataStore id must be provided as the system will use it for necessary initializations.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="delayedGlobalFeatureToggleStateAllowed" /></td>
+    <td><code>boolean</code></td>
+    <td>Output only. Whether the project is allowed to set `global_feature_toggle_state` to `DELAYED`.</td>
+</tr>
+<tr>
     <td><CopyableCode code="disableAnalytics" /></td>
     <td><code>boolean</code></td>
     <td>Optional. Whether to disable analytics for searches performed on this engine.</td>
@@ -121,9 +126,24 @@ The following fields are returned by `SELECT` queries:
     <td>Required. The display name of the engine. Should be human readable. UTF-8 encoded string with limit of 1024 characters.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="effectiveFeatures" /></td>
+    <td><code>object</code></td>
+    <td>Output only. The complete, server-resolved state of every known feature toggle. Unlike `features`, which stores only explicit admin overrides, this map always contains an entry for every toggle. Clients should read toggle state from this field.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="featurePolicies" /></td>
+    <td><code>object</code></td>
+    <td>Optional. Per-feature access policies, keyed by feature toggle name (see `features`). A feature with no entry is available to every user when it is on. Only features that support access policies are accepted.</td>
+</tr>
+<tr>
     <td><CopyableCode code="features" /></td>
     <td><code>object</code></td>
-    <td>Optional. Feature config for the engine to opt in or opt out of features. Supported keys: * `*`: all features, if it's present, all other feature state settings are ignored. * `agent-gallery` * `no-code-agent-builder` * `prompt-gallery` * `model-selector` * `notebook-lm` * `people-search` * `people-search-org-chart` * `bi-directional-audio` * `speech-to-text` * `feedback` * `session-sharing` * `personalization-memory` * `personalization-suggested-highlights` * `mobile-app-access` * `disable-agent-sharing` * `disable-image-generation` * `disable-video-generation` * `disable-onedrive-upload` * `disable-talk-to-content` * `disable-google-drive-upload` * `disable-welcome-emails` * `disable-canvas` * `canvas-workspace` * `skills` * `skill-sharing` * `skill-sharing-without-admin-approval` * `disable-projects` * `sobi` * `enable-end-user-sharing-with-groups` * `single-agent-orchestration` * `multi-agent-orchestration` * `cross-product-intelligence` * `workflow-agents` * `in-app-notifications`</td>
+    <td>Optional. Feature config for the engine to opt in or opt out of features. Supported keys: * `*`: all features, if it's present, all other feature state settings are ignored. * `agent-gallery` * `no-code-agent-builder` * `prompt-gallery` * `model-selector` * `notebook-lm` * `people-search` * `people-search-org-chart` * `bi-directional-audio` * `speech-to-text` * `feedback` * `session-sharing` * `personalization-memory` * `personalization-suggested-highlights` * `mobile-app-access` * `disable-agent-sharing` * `disable-image-generation` * `disable-video-generation` * `music-generation` * `speech-generation` * `disable-onedrive-upload` * `disable-talk-to-content` * `disable-google-drive-upload` * `disable-welcome-emails` * `disable-canvas` * `canvas-workspace` * `canvas-app-builder` * `skills` * `skill-sharing` * `skill-sharing-without-admin-approval` * `skill-security-scan` * `disable-projects` * `sobi` * `enable-end-user-sharing-with-groups` * `single-agent-orchestration` * `multi-agent-orchestration` * `cross-product-intelligence` * `workflow-agents` * `in-app-notifications` * `code-extraction` * `remote-vm` * `license-tier-badge` * `canvas-app-sharing` * `agent-marketplace` * `agent-scheduling` * `preview-agents` * `plugins`</td>
+</tr>
+<tr>
+    <td><CopyableCode code="globalFeatureToggleState" /></td>
+    <td><code>string</code></td>
+    <td>Optional. Controls the global feature toggle state for the engine. (GLOBAL_FEATURE_TOGGLE_STATE_UNSPECIFIED, DELAYED, SCHEDULED, GENERAL, EARLY)</td>
 </tr>
 <tr>
     <td><CopyableCode code="industryVertical" /></td>
@@ -164,6 +184,11 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="searchEngineConfig" /></td>
     <td><code>object</code></td>
     <td>Configurations for the Search Engine. Only applicable if solution_type is SOLUTION_TYPE_SEARCH. (id: GoogleCloudDiscoveryengineV1EngineSearchEngineConfig)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="sessionConfig" /></td>
+    <td><code>object</code></td>
+    <td>Optional. Non-empty default. Session config for the engine. (id: GoogleCloudDiscoveryengineV1SessionConfig)</td>
 </tr>
 <tr>
     <td><CopyableCode code="solutionType" /></td>
@@ -250,6 +275,11 @@ The following fields are returned by `SELECT` queries:
     <td>Optional. The data stores associated with this engine. For SOLUTION_TYPE_SEARCH and SOLUTION_TYPE_RECOMMENDATION type of engines, they can only associate with at most one data store. If solution_type is SOLUTION_TYPE_CHAT, multiple DataStores in the same Collection can be associated here. Note that when used in CreateEngineRequest, one DataStore id must be provided as the system will use it for necessary initializations.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="delayedGlobalFeatureToggleStateAllowed" /></td>
+    <td><code>boolean</code></td>
+    <td>Output only. Whether the project is allowed to set `global_feature_toggle_state` to `DELAYED`.</td>
+</tr>
+<tr>
     <td><CopyableCode code="disableAnalytics" /></td>
     <td><code>boolean</code></td>
     <td>Optional. Whether to disable analytics for searches performed on this engine.</td>
@@ -260,9 +290,24 @@ The following fields are returned by `SELECT` queries:
     <td>Required. The display name of the engine. Should be human readable. UTF-8 encoded string with limit of 1024 characters.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="effectiveFeatures" /></td>
+    <td><code>object</code></td>
+    <td>Output only. The complete, server-resolved state of every known feature toggle. Unlike `features`, which stores only explicit admin overrides, this map always contains an entry for every toggle. Clients should read toggle state from this field.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="featurePolicies" /></td>
+    <td><code>object</code></td>
+    <td>Optional. Per-feature access policies, keyed by feature toggle name (see `features`). A feature with no entry is available to every user when it is on. Only features that support access policies are accepted.</td>
+</tr>
+<tr>
     <td><CopyableCode code="features" /></td>
     <td><code>object</code></td>
-    <td>Optional. Feature config for the engine to opt in or opt out of features. Supported keys: * `*`: all features, if it's present, all other feature state settings are ignored. * `agent-gallery` * `no-code-agent-builder` * `prompt-gallery` * `model-selector` * `notebook-lm` * `people-search` * `people-search-org-chart` * `bi-directional-audio` * `speech-to-text` * `feedback` * `session-sharing` * `personalization-memory` * `personalization-suggested-highlights` * `mobile-app-access` * `disable-agent-sharing` * `disable-image-generation` * `disable-video-generation` * `disable-onedrive-upload` * `disable-talk-to-content` * `disable-google-drive-upload` * `disable-welcome-emails` * `disable-canvas` * `canvas-workspace` * `skills` * `skill-sharing` * `skill-sharing-without-admin-approval` * `disable-projects` * `sobi` * `enable-end-user-sharing-with-groups` * `single-agent-orchestration` * `multi-agent-orchestration` * `cross-product-intelligence` * `workflow-agents` * `in-app-notifications`</td>
+    <td>Optional. Feature config for the engine to opt in or opt out of features. Supported keys: * `*`: all features, if it's present, all other feature state settings are ignored. * `agent-gallery` * `no-code-agent-builder` * `prompt-gallery` * `model-selector` * `notebook-lm` * `people-search` * `people-search-org-chart` * `bi-directional-audio` * `speech-to-text` * `feedback` * `session-sharing` * `personalization-memory` * `personalization-suggested-highlights` * `mobile-app-access` * `disable-agent-sharing` * `disable-image-generation` * `disable-video-generation` * `music-generation` * `speech-generation` * `disable-onedrive-upload` * `disable-talk-to-content` * `disable-google-drive-upload` * `disable-welcome-emails` * `disable-canvas` * `canvas-workspace` * `canvas-app-builder` * `skills` * `skill-sharing` * `skill-sharing-without-admin-approval` * `skill-security-scan` * `disable-projects` * `sobi` * `enable-end-user-sharing-with-groups` * `single-agent-orchestration` * `multi-agent-orchestration` * `cross-product-intelligence` * `workflow-agents` * `in-app-notifications` * `code-extraction` * `remote-vm` * `license-tier-badge` * `canvas-app-sharing` * `agent-marketplace` * `agent-scheduling` * `preview-agents` * `plugins`</td>
+</tr>
+<tr>
+    <td><CopyableCode code="globalFeatureToggleState" /></td>
+    <td><code>string</code></td>
+    <td>Optional. Controls the global feature toggle state for the engine. (GLOBAL_FEATURE_TOGGLE_STATE_UNSPECIFIED, DELAYED, SCHEDULED, GENERAL, EARLY)</td>
 </tr>
 <tr>
     <td><CopyableCode code="industryVertical" /></td>
@@ -305,6 +350,11 @@ The following fields are returned by `SELECT` queries:
     <td>Configurations for the Search Engine. Only applicable if solution_type is SOLUTION_TYPE_SEARCH. (id: GoogleCloudDiscoveryengineV1EngineSearchEngineConfig)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="sessionConfig" /></td>
+    <td><code>object</code></td>
+    <td>Optional. Non-empty default. Session config for the engine. (id: GoogleCloudDiscoveryengineV1SessionConfig)</td>
+</tr>
+<tr>
     <td><CopyableCode code="solutionType" /></td>
     <td><code>string</code></td>
     <td>Required. The solutions of the engine. (SOLUTION_TYPE_UNSPECIFIED, SOLUTION_TYPE_RECOMMENDATION, SOLUTION_TYPE_SEARCH, SOLUTION_TYPE_CHAT, SOLUTION_TYPE_GENERATIVE_CHAT, SOLUTION_TYPE_AI_MODE)</td>
@@ -337,35 +387,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_collections_engines_get"><CopyableCode code="projects_locations_collections_engines_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-enginesId"><code>enginesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-engines_id"><code>engines_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets an Engine.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_engines_list"><CopyableCode code="projects_locations_collections_engines_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all the Engines associated with the project.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_engines_create"><CopyableCode code="projects_locations_collections_engines_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a></td>
-    <td><a href="#parameter-engineId"><code>engineId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-engine_id"><code>engine_id</code></a></td>
     <td>Creates an Engine.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_engines_patch"><CopyableCode code="projects_locations_collections_engines_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-enginesId"><code>enginesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-engines_id"><code>engines_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates an Engine</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_engines_delete"><CopyableCode code="projects_locations_collections_engines_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-enginesId"><code>enginesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-engines_id"><code>engines_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes an Engine.</td>
 </tr>
@@ -385,50 +435,50 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-collectionsId">
-    <td><CopyableCode code="collectionsId" /></td>
+<tr id="parameter-collections_id">
+    <td><CopyableCode code="collections_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: collectionsId)</td>
 </tr>
-<tr id="parameter-enginesId">
-    <td><CopyableCode code="enginesId" /></td>
+<tr id="parameter-engines_id">
+    <td><CopyableCode code="engines_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: enginesId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-engineId">
-    <td><CopyableCode code="engineId" /></td>
+<tr id="parameter-engine_id">
+    <td><CopyableCode code="engine_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: engineId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -460,9 +510,13 @@ configurableBillingApproach,
 connectorTenantInfo,
 createTime,
 dataStoreIds,
+delayedGlobalFeatureToggleStateAllowed,
 disableAnalytics,
 displayName,
+effectiveFeatures,
+featurePolicies,
 features,
+globalFeatureToggleState,
 industryVertical,
 knowledgeGraphConfig,
 marketplaceAgentVisibility,
@@ -471,13 +525,14 @@ modelConfigs,
 observabilityConfig,
 procurementContactEmails,
 searchEngineConfig,
+sessionConfig,
 solutionType,
 updateTime
 FROM google.discoveryengine.engines
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND collectionsId = '{{ collectionsId }}' -- required
-AND enginesId = '{{ enginesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND collections_id = '{{ collections_id }}' -- required
+AND engines_id = '{{ engines_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -499,9 +554,13 @@ configurableBillingApproach,
 connectorTenantInfo,
 createTime,
 dataStoreIds,
+delayedGlobalFeatureToggleStateAllowed,
 disableAnalytics,
 displayName,
+effectiveFeatures,
+featurePolicies,
 features,
+globalFeatureToggleState,
 industryVertical,
 knowledgeGraphConfig,
 marketplaceAgentVisibility,
@@ -510,15 +569,16 @@ modelConfigs,
 observabilityConfig,
 procurementContactEmails,
 searchEngineConfig,
+sessionConfig,
 solutionType,
 updateTime
 FROM google.discoveryengine.engines
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND collectionsId = '{{ collectionsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND collections_id = '{{ collections_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -549,7 +609,9 @@ data__connectorTenantInfo,
 data__dataStoreIds,
 data__disableAnalytics,
 data__displayName,
+data__featurePolicies,
 data__features,
+data__globalFeatureToggleState,
 data__industryVertical,
 data__knowledgeGraphConfig,
 data__marketplaceAgentVisibility,
@@ -559,11 +621,12 @@ data__name,
 data__observabilityConfig,
 data__procurementContactEmails,
 data__searchEngineConfig,
+data__sessionConfig,
 data__solutionType,
+locations_id,
+collections_id,
 projectsId,
-locationsId,
-collectionsId,
-engineId
+engine_id
 )
 SELECT 
 '{{ agentGatewaySetting }}',
@@ -575,7 +638,9 @@ SELECT
 '{{ dataStoreIds }}',
 {{ disableAnalytics }},
 '{{ displayName }}',
+'{{ featurePolicies }}',
 '{{ features }}',
+'{{ globalFeatureToggleState }}',
 '{{ industryVertical }}',
 '{{ knowledgeGraphConfig }}',
 '{{ marketplaceAgentVisibility }}',
@@ -585,11 +650,12 @@ SELECT
 '{{ observabilityConfig }}',
 '{{ procurementContactEmails }}',
 '{{ searchEngineConfig }}',
+'{{ sessionConfig }}',
 '{{ solutionType }}',
+'{{ locations_id }}',
+'{{ collections_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ collectionsId }}',
-'{{ engineId }}'
+'{{ engine_id }}'
 RETURNING
 name,
 done,
@@ -604,14 +670,14 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: engines
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the engines resource.
+    - name: collections_id
+      value: "{{ collections_id }}"
+      description: Required parameter for the engines resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the engines resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the engines resource.
-    - name: collectionsId
-      value: "{{ collectionsId }}"
       description: Required parameter for the engines resource.
     - name: agentGatewaySetting
       description: |
@@ -662,10 +728,19 @@ response
       value: "{{ displayName }}"
       description: |
         Required. The display name of the engine. Should be human readable. UTF-8 encoded string with limit of 1024 characters.
+    - name: featurePolicies
+      value: "{{ featurePolicies }}"
+      description: |
+        Optional. Per-feature access policies, keyed by feature toggle name (see \`features\`). A feature with no entry is available to every user when it is on. Only features that support access policies are accepted.
     - name: features
       value: "{{ features }}"
       description: |
-        Optional. Feature config for the engine to opt in or opt out of features. Supported keys: * \`*\`: all features, if it's present, all other feature state settings are ignored. * \`agent-gallery\` * \`no-code-agent-builder\` * \`prompt-gallery\` * \`model-selector\` * \`notebook-lm\` * \`people-search\` * \`people-search-org-chart\` * \`bi-directional-audio\` * \`speech-to-text\` * \`feedback\` * \`session-sharing\` * \`personalization-memory\` * \`personalization-suggested-highlights\` * \`mobile-app-access\` * \`disable-agent-sharing\` * \`disable-image-generation\` * \`disable-video-generation\` * \`disable-onedrive-upload\` * \`disable-talk-to-content\` * \`disable-google-drive-upload\` * \`disable-welcome-emails\` * \`disable-canvas\` * \`canvas-workspace\` * \`skills\` * \`skill-sharing\` * \`skill-sharing-without-admin-approval\` * \`disable-projects\` * \`sobi\` * \`enable-end-user-sharing-with-groups\` * \`single-agent-orchestration\` * \`multi-agent-orchestration\` * \`cross-product-intelligence\` * \`workflow-agents\` * \`in-app-notifications\`
+        Optional. Feature config for the engine to opt in or opt out of features. Supported keys: * \`*\`: all features, if it's present, all other feature state settings are ignored. * \`agent-gallery\` * \`no-code-agent-builder\` * \`prompt-gallery\` * \`model-selector\` * \`notebook-lm\` * \`people-search\` * \`people-search-org-chart\` * \`bi-directional-audio\` * \`speech-to-text\` * \`feedback\` * \`session-sharing\` * \`personalization-memory\` * \`personalization-suggested-highlights\` * \`mobile-app-access\` * \`disable-agent-sharing\` * \`disable-image-generation\` * \`disable-video-generation\` * \`music-generation\` * \`speech-generation\` * \`disable-onedrive-upload\` * \`disable-talk-to-content\` * \`disable-google-drive-upload\` * \`disable-welcome-emails\` * \`disable-canvas\` * \`canvas-workspace\` * \`canvas-app-builder\` * \`skills\` * \`skill-sharing\` * \`skill-sharing-without-admin-approval\` * \`skill-security-scan\` * \`disable-projects\` * \`sobi\` * \`enable-end-user-sharing-with-groups\` * \`single-agent-orchestration\` * \`multi-agent-orchestration\` * \`cross-product-intelligence\` * \`workflow-agents\` * \`in-app-notifications\` * \`code-extraction\` * \`remote-vm\` * \`license-tier-badge\` * \`canvas-app-sharing\` * \`agent-marketplace\` * \`agent-scheduling\` * \`preview-agents\` * \`plugins\`
+    - name: globalFeatureToggleState
+      value: "{{ globalFeatureToggleState }}"
+      description: |
+        Optional. Controls the global feature toggle state for the engine.
+      valid_values: ['GLOBAL_FEATURE_TOGGLE_STATE_UNSPECIFIED', 'DELAYED', 'SCHEDULED', 'GENERAL', 'EARLY']
     - name: industryVertical
       value: "{{ industryVertical }}"
       description: |
@@ -733,13 +808,20 @@ response
         searchAddOns:
           - "{{ searchAddOns }}"
         searchTier: "{{ searchTier }}"
+    - name: sessionConfig
+      description: |
+        Optional. Non-empty default. Session config for the engine.
+      value:
+        sessionManagementPolicy: "{{ sessionManagementPolicy }}"
+        sessionTtl:
+          days: {{ days }}
     - name: solutionType
       value: "{{ solutionType }}"
       description: |
         Required. The solutions of the engine.
       valid_values: ['SOLUTION_TYPE_UNSPECIFIED', 'SOLUTION_TYPE_RECOMMENDATION', 'SOLUTION_TYPE_SEARCH', 'SOLUTION_TYPE_CHAT', 'SOLUTION_TYPE_GENERATIVE_CHAT', 'SOLUTION_TYPE_AI_MODE']
-    - name: engineId
-      value: "{{ engineId }}"
+    - name: engine_id
+      value: "{{ engine_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -770,7 +852,9 @@ data__connectorTenantInfo = '{{ connectorTenantInfo }}',
 data__dataStoreIds = '{{ dataStoreIds }}',
 data__disableAnalytics = {{ disableAnalytics }},
 data__displayName = '{{ displayName }}',
+data__featurePolicies = '{{ featurePolicies }}',
 data__features = '{{ features }}',
+data__globalFeatureToggleState = '{{ globalFeatureToggleState }}',
 data__industryVertical = '{{ industryVertical }}',
 data__knowledgeGraphConfig = '{{ knowledgeGraphConfig }}',
 data__marketplaceAgentVisibility = '{{ marketplaceAgentVisibility }}',
@@ -780,13 +864,14 @@ data__name = '{{ name }}',
 data__observabilityConfig = '{{ observabilityConfig }}',
 data__procurementContactEmails = '{{ procurementContactEmails }}',
 data__searchEngineConfig = '{{ searchEngineConfig }}',
+data__sessionConfig = '{{ sessionConfig }}',
 data__solutionType = '{{ solutionType }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND collectionsId = '{{ collectionsId }}' --required
-AND enginesId = '{{ enginesId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND collections_id = '{{ collections_id }}' --required
+AND engines_id = '{{ engines_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 agentGatewaySetting,
@@ -800,9 +885,13 @@ configurableBillingApproach,
 connectorTenantInfo,
 createTime,
 dataStoreIds,
+delayedGlobalFeatureToggleStateAllowed,
 disableAnalytics,
 displayName,
+effectiveFeatures,
+featurePolicies,
 features,
+globalFeatureToggleState,
 industryVertical,
 knowledgeGraphConfig,
 marketplaceAgentVisibility,
@@ -811,6 +900,7 @@ modelConfigs,
 observabilityConfig,
 procurementContactEmails,
 searchEngineConfig,
+sessionConfig,
 solutionType,
 updateTime;
 ```
@@ -832,10 +922,10 @@ Deletes an Engine.
 
 ```sql
 DELETE FROM google.discoveryengine.engines
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND collectionsId = '{{ collectionsId }}' --required
-AND enginesId = '{{ enginesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND collections_id = '{{ collections_id }}' --required
+AND engines_id = '{{ engines_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

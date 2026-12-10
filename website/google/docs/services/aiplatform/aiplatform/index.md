@@ -92,6 +92,8 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
     defaultValue="evaluate_dataset"
     values={[
@@ -125,6 +127,7 @@ Evaluates instances based on a given metric.
 EXEC google.aiplatform.aiplatform.evaluate_instances 
 @@json=
 '{
+"allowCrossRegionModel": {{ allowCrossRegionModel }}, 
 "autoraterConfig": "{{ autoraterConfig }}", 
 "bleuInput": "{{ bleuInput }}", 
 "coherenceInput": "{{ coherenceInput }}", 
@@ -175,6 +178,7 @@ EXEC google.aiplatform.aiplatform.generate_instance_rubrics
 @@json=
 '{
 "agentConfig": "{{ agentConfig }}", 
+"allowCrossRegionModel": {{ allowCrossRegionModel }}, 
 "contents": "{{ contents }}", 
 "location": "{{ location }}", 
 "metricResourceName": "{{ metricResourceName }}", 

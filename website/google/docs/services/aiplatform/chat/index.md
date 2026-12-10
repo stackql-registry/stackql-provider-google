@@ -53,7 +53,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#completions"><CopyableCode code="completions" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-endpointsId"><code>endpointsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-endpointsId"><code>endpointsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td></td>
+    <td>Exposes an OpenAI-compatible endpoint for chat completions.</td>
+</tr>
+<tr>
+    <td><a href="#endpoints_chat_completions"><CopyableCode code="endpoints_chat_completions" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-endpointsId"><code>endpointsId</code></a></td>
     <td></td>
     <td>Exposes an OpenAI-compatible endpoint for chat completions.</td>
 </tr>
@@ -86,17 +93,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 </tbody>
 </table>
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
     defaultValue="completions"
     values={[
-        { label: 'completions', value: 'completions' }
+        { label: 'completions', value: 'completions' },
+        { label: 'endpoints_chat_completions', value: 'endpoints_chat_completions' }
     ]}
 >
 <TabItem value="completions">
@@ -105,8 +115,24 @@ Exposes an OpenAI-compatible endpoint for chat completions.
 
 ```sql
 EXEC google.aiplatform.chat.completions 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
+@endpointsId='{{ endpointsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
+@@json=
+'{
+"contentType": "{{ contentType }}", 
+"data": "{{ data }}", 
+"extensions": "{{ extensions }}"
+}'
+;
+```
+</TabItem>
+<TabItem value="endpoints_chat_completions">
+
+Exposes an OpenAI-compatible endpoint for chat completions.
+
+```sql
+EXEC google.aiplatform.chat.endpoints_chat_completions 
 @endpointsId='{{ endpointsId }}' --required 
 @@json=
 '{

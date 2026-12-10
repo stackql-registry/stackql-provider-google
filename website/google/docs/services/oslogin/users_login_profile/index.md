@@ -87,8 +87,8 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_login_profile"><CopyableCode code="get_login_profile" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-usersId"><code>usersId</code></a></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-systemId"><code>systemId</code></a></td>
+    <td><a href="#parameter-users_id"><code>users_id</code></a></td>
+    <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-system_id"><code>system_id</code></a></td>
     <td>Retrieves the profile information used for logging in to a virtual machine on Google Compute Engine.</td>
 </tr>
 </tbody>
@@ -107,20 +107,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-usersId">
-    <td><CopyableCode code="usersId" /></td>
+<tr id="parameter-users_id">
+    <td><CopyableCode code="users_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: usersId)</td>
 </tr>
-<tr id="parameter-projectId">
-    <td><CopyableCode code="projectId" /></td>
+<tr id="parameter-project_id">
+    <td><CopyableCode code="project_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectId)</td>
 </tr>
-<tr id="parameter-systemId">
-    <td><CopyableCode code="systemId" /></td>
+<tr id="parameter-system_id">
+    <td><CopyableCode code="system_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: systemId)</td>
 </tr>
 </tbody>
 </table>
@@ -143,9 +143,9 @@ name,
 posixAccounts,
 sshPublicKeys
 FROM google.oslogin.users_login_profile
-WHERE usersId = '{{ usersId }}' -- required
-AND projectId = '{{ projectId }}'
-AND systemId = '{{ systemId }}'
+WHERE users_id = '{{ users_id }}' -- required
+AND project_id = '{{ project_id }}'
+AND system_id = '{{ system_id }}'
 ;
 ```
 </TabItem>

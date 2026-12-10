@@ -197,14 +197,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_environments_apis_revisions_get_deployments"><CopyableCode code="organizations_environments_apis_revisions_get_deployments" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-apisId"><code>apisId</code></a>, <a href="#parameter-revisionsId"><code>revisionsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-apis_id"><code>apis_id</code></a>, <a href="#parameter-revisions_id"><code>revisions_id</code></a></td>
     <td></td>
     <td>Gets the deployment of an API proxy revision and actual state reported by runtime pods.</td>
 </tr>
 <tr>
     <td><a href="#organizations_environments_sharedflows_revisions_get_deployments"><CopyableCode code="organizations_environments_sharedflows_revisions_get_deployments" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-sharedflowsId"><code>sharedflowsId</code></a>, <a href="#parameter-revisionsId"><code>revisionsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-sharedflows_id"><code>sharedflows_id</code></a>, <a href="#parameter-revisions_id"><code>revisions_id</code></a></td>
     <td></td>
     <td>Gets the deployment of a shared flow revision and actual state reported by runtime pods.</td>
 </tr>
@@ -224,30 +224,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-apisId">
-    <td><CopyableCode code="apisId" /></td>
+<tr id="parameter-apis_id">
+    <td><CopyableCode code="apis_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: apisId)</td>
 </tr>
-<tr id="parameter-environmentsId">
-    <td><CopyableCode code="environmentsId" /></td>
+<tr id="parameter-environments_id">
+    <td><CopyableCode code="environments_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: environmentsId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
-<tr id="parameter-revisionsId">
-    <td><CopyableCode code="revisionsId" /></td>
+<tr id="parameter-revisions_id">
+    <td><CopyableCode code="revisions_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: revisionsId)</td>
 </tr>
-<tr id="parameter-sharedflowsId">
-    <td><CopyableCode code="sharedflowsId" /></td>
+<tr id="parameter-sharedflows_id">
+    <td><CopyableCode code="sharedflows_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: sharedflowsId)</td>
 </tr>
 </tbody>
 </table>
@@ -279,10 +279,10 @@ routeConflicts,
 serviceAccount,
 state
 FROM google.apigee.revisions_deployments
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND environmentsId = '{{ environmentsId }}' -- required
-AND apisId = '{{ apisId }}' -- required
-AND revisionsId = '{{ revisionsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND environments_id = '{{ environments_id }}' -- required
+AND apis_id = '{{ apis_id }}' -- required
+AND revisions_id = '{{ revisions_id }}' -- required
 ;
 ```
 </TabItem>
@@ -304,10 +304,10 @@ routeConflicts,
 serviceAccount,
 state
 FROM google.apigee.revisions_deployments
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND environmentsId = '{{ environmentsId }}' -- required
-AND sharedflowsId = '{{ sharedflowsId }}' -- required
-AND revisionsId = '{{ revisionsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND environments_id = '{{ environments_id }}' -- required
+AND sharedflows_id = '{{ sharedflows_id }}' -- required
+AND revisions_id = '{{ revisions_id }}' -- required
 ;
 ```
 </TabItem>

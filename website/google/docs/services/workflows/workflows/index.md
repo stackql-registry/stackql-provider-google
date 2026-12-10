@@ -277,35 +277,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workflowsId"><code>workflowsId</code></a></td>
-    <td><a href="#parameter-revisionId"><code>revisionId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workflows_id"><code>workflows_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-revision_id"><code>revision_id</code></a></td>
     <td>Gets details of a single workflow.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists workflows in a given project and location. The default order is not specified.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-workflowId"><code>workflowId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-workflow_id"><code>workflow_id</code></a></td>
     <td>Creates a new workflow. If a workflow with the specified name already exists in the specified project and location, the long running operation returns a ALREADY_EXISTS error.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workflowsId"><code>workflowsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workflows_id"><code>workflows_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates an existing workflow. Running this method has no impact on already running executions of the workflow. A new revision of the workflow might be created as a result of a successful update operation. In that case, the new revision is used in new workflow executions.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workflowsId"><code>workflowsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workflows_id"><code>workflows_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a workflow with the specified name. This method also cancels and deletes all running executions of the workflow.</td>
 </tr>
@@ -325,55 +325,55 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-workflowsId">
-    <td><CopyableCode code="workflowsId" /></td>
+<tr id="parameter-workflows_id">
+    <td><CopyableCode code="workflows_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: workflowsId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-revisionId">
-    <td><CopyableCode code="revisionId" /></td>
+<tr id="parameter-revision_id">
+    <td><CopyableCode code="revision_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: revisionId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
-<tr id="parameter-workflowId">
-    <td><CopyableCode code="workflowId" /></td>
+<tr id="parameter-workflow_id">
+    <td><CopyableCode code="workflow_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: workflowId)</td>
 </tr>
 </tbody>
 </table>
@@ -413,10 +413,10 @@ tags,
 updateTime,
 userEnvVars
 FROM google.workflows.workflows
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND workflowsId = '{{ workflowsId }}' -- required
-AND revisionId = '{{ revisionId }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND workflows_id = '{{ workflows_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND revision_id = '{{ revision_id }}'
 ;
 ```
 </TabItem>
@@ -446,12 +446,12 @@ tags,
 updateTime,
 userEnvVars
 FROM google.workflows.workflows
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -483,9 +483,9 @@ data__serviceAccount,
 data__sourceContents,
 data__tags,
 data__userEnvVars,
+locations_id,
 projectsId,
-locationsId,
-workflowId
+workflow_id
 )
 SELECT 
 '{{ callLogLevel }}',
@@ -498,9 +498,9 @@ SELECT
 '{{ sourceContents }}',
 '{{ tags }}',
 '{{ userEnvVars }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ workflowId }}'
+'{{ workflow_id }}'
 RETURNING
 name,
 done,
@@ -515,11 +515,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: workflows
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the workflows resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the workflows resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the workflows resource.
     - name: callLogLevel
       value: "{{ callLogLevel }}"
@@ -563,8 +563,8 @@ response
       value: "{{ userEnvVars }}"
       description: |
         Optional. User-defined environment variables associated with this workflow revision. This map has a maximum length of 20. Each string can take up to 4KiB. Keys cannot be empty strings and cannot start with "GOOGLE" or "WORKFLOWS".
-    - name: workflowId
-      value: "{{ workflowId }}"
+    - name: workflow_id
+      value: "{{ workflow_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -597,10 +597,10 @@ data__sourceContents = '{{ sourceContents }}',
 data__tags = '{{ tags }}',
 data__userEnvVars = '{{ userEnvVars }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND workflowsId = '{{ workflowsId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND workflows_id = '{{ workflows_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -626,9 +626,9 @@ Deletes a workflow with the specified name. This method also cancels and deletes
 
 ```sql
 DELETE FROM google.workflows.workflows
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND workflowsId = '{{ workflowsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND workflows_id = '{{ workflows_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

@@ -247,56 +247,56 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-recognizersId"><code>recognizersId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-recognizers_id"><code>recognizers_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Returns the requested Recognizer. Fails with NOT_FOUND if the requested Recognizer doesn't exist.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-showDeleted"><code>showDeleted</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-show_deleted"><code>show_deleted</code></a></td>
     <td>Lists Recognizers.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-recognizerId"><code>recognizerId</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-recognizer_id"><code>recognizer_id</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Creates a Recognizer.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-recognizersId"><code>recognizersId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-recognizers_id"><code>recognizers_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Updates the Recognizer.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-recognizersId"><code>recognizersId</code></a></td>
-    <td><a href="#parameter-allowMissing"><code>allowMissing</code></a>, <a href="#parameter-etag"><code>etag</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-recognizers_id"><code>recognizers_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-allow_missing"><code>allow_missing</code></a>, <a href="#parameter-etag"><code>etag</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Deletes the Recognizer.</td>
 </tr>
 <tr>
     <td><a href="#batch_recognize"><CopyableCode code="batch_recognize" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-recognizersId"><code>recognizersId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-recognizersId"><code>recognizersId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Performs batch asynchronous speech recognition: send a request with N audio files and receive a long running operation that can be polled to see when the transcriptions are finished.</td>
 </tr>
 <tr>
     <td><a href="#recognize"><CopyableCode code="recognize" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-recognizersId"><code>recognizersId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-recognizersId"><code>recognizersId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Performs synchronous Speech recognition: receive results after all audio has been sent and processed.</td>
 </tr>
 <tr>
     <td><a href="#undelete"><CopyableCode code="undelete" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-recognizersId"><code>recognizersId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-recognizersId"><code>recognizersId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Undeletes the Recognizer.</td>
 </tr>
@@ -321,55 +321,65 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-recognizersId">
     <td><CopyableCode code="recognizersId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-allowMissing">
-    <td><CopyableCode code="allowMissing" /></td>
+<tr id="parameter-recognizers_id">
+    <td><CopyableCode code="recognizers_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: recognizersId)</td>
+</tr>
+<tr id="parameter-allow_missing">
+    <td><CopyableCode code="allow_missing" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: allowMissing)</td>
 </tr>
 <tr id="parameter-etag">
     <td><CopyableCode code="etag" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-recognizerId">
-    <td><CopyableCode code="recognizerId" /></td>
+<tr id="parameter-recognizer_id">
+    <td><CopyableCode code="recognizer_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: recognizerId)</td>
 </tr>
-<tr id="parameter-showDeleted">
-    <td><CopyableCode code="showDeleted" /></td>
+<tr id="parameter-show_deleted">
+    <td><CopyableCode code="show_deleted" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: showDeleted)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
-<tr id="parameter-validateOnly">
-    <td><CopyableCode code="validateOnly" /></td>
+<tr id="parameter-validate_only">
+    <td><CopyableCode code="validate_only" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: validateOnly)</td>
 </tr>
 </tbody>
 </table>
@@ -406,9 +416,9 @@ state,
 uid,
 updateTime
 FROM google.speechv2.recognizers
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND recognizersId = '{{ recognizersId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND recognizers_id = '{{ recognizers_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -435,11 +445,11 @@ state,
 uid,
 updateTime
 FROM google.speechv2.recognizers
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND showDeleted = '{{ showDeleted }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND show_deleted = '{{ show_deleted }}'
 ;
 ```
 </TabItem>
@@ -466,10 +476,10 @@ data__defaultRecognitionConfig,
 data__displayName,
 data__languageCodes,
 data__model,
+locations_id,
 projectsId,
-locationsId,
-recognizerId,
-validateOnly
+recognizer_id,
+validate_only
 )
 SELECT 
 '{{ annotations }}',
@@ -477,10 +487,10 @@ SELECT
 '{{ displayName }}',
 '{{ languageCodes }}',
 '{{ model }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ recognizerId }}',
-'{{ validateOnly }}'
+'{{ recognizer_id }}',
+'{{ validate_only }}'
 RETURNING
 name,
 done,
@@ -495,11 +505,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: recognizers
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the recognizers resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the recognizers resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the recognizers resource.
     - name: annotations
       value: "{{ annotations }}"
@@ -590,10 +600,10 @@ response
       value: "{{ model }}"
       description: |
         Optional. This field is now deprecated. Prefer the \`model\` field in the \`RecognitionConfig\` message. Which model to use for recognition requests. Select the model best suited to your domain to get best results. Guidance for choosing which model to use can be found in the [Transcription Models Documentation](https://cloud.google.com/speech-to-text/v2/docs/transcription-model) and the models supported in each region can be found in the [Table Of Supported Models](https://cloud.google.com/speech-to-text/v2/docs/speech-to-text-supported-languages).
-    - name: recognizerId
-      value: "{{ recognizerId }}"
-    - name: validateOnly
-      value: {{ validateOnly }}
+    - name: recognizer_id
+      value: "{{ recognizer_id }}"
+    - name: validate_only
+      value: {{ validate_only }}
 `}</CodeBlock>
 
 </TabItem>
@@ -621,11 +631,11 @@ data__displayName = '{{ displayName }}',
 data__languageCodes = '{{ languageCodes }}',
 data__model = '{{ model }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND recognizersId = '{{ recognizersId }}' --required
-AND updateMask = '{{ updateMask}}'
-AND validateOnly = {{ validateOnly}}
+locations_id = '{{ locations_id }}' --required
+AND recognizers_id = '{{ recognizers_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
+AND validate_only = {{ validate_only}}
 RETURNING
 name,
 done,
@@ -651,12 +661,12 @@ Deletes the Recognizer.
 
 ```sql
 DELETE FROM google.speechv2.recognizers
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND recognizersId = '{{ recognizersId }}' --required
-AND allowMissing = '{{ allowMissing }}'
+WHERE locations_id = '{{ locations_id }}' --required
+AND recognizers_id = '{{ recognizers_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND allow_missing = '{{ allow_missing }}'
 AND etag = '{{ etag }}'
-AND validateOnly = '{{ validateOnly }}'
+AND validate_only = '{{ validate_only }}'
 ;
 ```
 </TabItem>
@@ -664,6 +674,8 @@ AND validateOnly = '{{ validateOnly }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="batch_recognize"
@@ -679,9 +691,9 @@ Performs batch asynchronous speech recognition: send a request with N audio file
 
 ```sql
 EXEC google.speechv2.recognizers.batch_recognize 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@recognizersId='{{ recognizersId }}' --required 
+@recognizersId='{{ recognizersId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "config": "{{ config }}", 
@@ -700,9 +712,9 @@ Performs synchronous Speech recognition: receive results after all audio has bee
 
 ```sql
 EXEC google.speechv2.recognizers.recognize 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@recognizersId='{{ recognizersId }}' --required 
+@recognizersId='{{ recognizersId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "config": "{{ config }}", 
@@ -719,9 +731,9 @@ Undeletes the Recognizer.
 
 ```sql
 EXEC google.speechv2.recognizers.undelete 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@recognizersId='{{ recognizersId }}' --required 
+@recognizersId='{{ recognizersId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "etag": "{{ etag }}", 

@@ -117,28 +117,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_apis_revisions_get"><CopyableCode code="organizations_apis_revisions_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-apisId"><code>apisId</code></a>, <a href="#parameter-revisionsId"><code>revisionsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-apis_id"><code>apis_id</code></a>, <a href="#parameter-revisions_id"><code>revisions_id</code></a></td>
     <td><a href="#parameter-format"><code>format</code></a></td>
     <td>Gets an API proxy revision. To download the API proxy configuration bundle for the specified revision as a zip file, set the `format` query parameter to `bundle`. If you are using curl, specify `-o filename.zip` to save the output to a file; otherwise, it displays to `stdout`. Then, develop the API proxy configuration locally and upload the updated API proxy configuration revision, as described in [updateApiProxyRevision](https://cloud.google.com/apigee/docs/reference/apis/apigee/rest/v1/organizations.apis.revisions/updateApiProxyRevision).</td>
 </tr>
 <tr>
     <td><a href="#organizations_sharedflows_revisions_get"><CopyableCode code="organizations_sharedflows_revisions_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-sharedflowsId"><code>sharedflowsId</code></a>, <a href="#parameter-revisionsId"><code>revisionsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-sharedflows_id"><code>sharedflows_id</code></a>, <a href="#parameter-revisions_id"><code>revisions_id</code></a></td>
     <td><a href="#parameter-format"><code>format</code></a></td>
     <td>Gets a revision of a shared flow. To download the shared flow configuration bundle for the specified revision as a zip file, set the `format` query parameter to `bundle`. If you are using curl, specify `-o filename.zip` to save the output to a file; otherwise, it displays to `stdout`. Then, develop the shared flow configuration locally and upload the updated sharedFlow configuration revision, as described in [updateSharedFlowRevision](https://cloud.google.com/apigee/docs/reference/apis/apigee/rest/v1/organizations.sharedflows.revisions/updateSharedFlowRevision).</td>
 </tr>
 <tr>
     <td><a href="#organizations_apis_revisions_delete"><CopyableCode code="organizations_apis_revisions_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-apisId"><code>apisId</code></a>, <a href="#parameter-revisionsId"><code>revisionsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-apis_id"><code>apis_id</code></a>, <a href="#parameter-revisions_id"><code>revisions_id</code></a></td>
     <td></td>
     <td>Deletes an API proxy revision and all policies, resources, endpoints, and revisions associated with it. The API proxy revision must be undeployed before you can delete it.</td>
 </tr>
 <tr>
     <td><a href="#organizations_sharedflows_revisions_delete"><CopyableCode code="organizations_sharedflows_revisions_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-sharedflowsId"><code>sharedflowsId</code></a>, <a href="#parameter-revisionsId"><code>revisionsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-sharedflows_id"><code>sharedflows_id</code></a>, <a href="#parameter-revisions_id"><code>revisions_id</code></a></td>
     <td></td>
     <td>Deletes a shared flow and all associated policies, resources, and revisions. You must undeploy the shared flow before deleting it.</td>
 </tr>
@@ -191,6 +191,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-apis_id">
+    <td><CopyableCode code="apis_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: apisId)</td>
+</tr>
 <tr id="parameter-environmentsId">
     <td><CopyableCode code="environmentsId" /></td>
     <td><code>string</code></td>
@@ -201,15 +206,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: organizationsId)</td>
+</tr>
 <tr id="parameter-revisionsId">
     <td><CopyableCode code="revisionsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-revisions_id">
+    <td><CopyableCode code="revisions_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: revisionsId)</td>
+</tr>
 <tr id="parameter-sharedflowsId">
     <td><CopyableCode code="sharedflowsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-sharedflows_id">
+    <td><CopyableCode code="sharedflows_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: sharedflowsId)</td>
 </tr>
 <tr id="parameter-format">
     <td><CopyableCode code="format" /></td>
@@ -253,9 +273,9 @@ contentType,
 data,
 extensions
 FROM google.apigee.revisions
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND apisId = '{{ apisId }}' -- required
-AND revisionsId = '{{ revisionsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND apis_id = '{{ apis_id }}' -- required
+AND revisions_id = '{{ revisions_id }}' -- required
 AND format = '{{ format }}'
 ;
 ```
@@ -270,9 +290,9 @@ contentType,
 data,
 extensions
 FROM google.apigee.revisions
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND sharedflowsId = '{{ sharedflowsId }}' -- required
-AND revisionsId = '{{ revisionsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND sharedflows_id = '{{ sharedflows_id }}' -- required
+AND revisions_id = '{{ revisions_id }}' -- required
 AND format = '{{ format }}'
 ;
 ```
@@ -295,9 +315,9 @@ Deletes an API proxy revision and all policies, resources, endpoints, and revisi
 
 ```sql
 DELETE FROM google.apigee.revisions
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND apisId = '{{ apisId }}' --required
-AND revisionsId = '{{ revisionsId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND apis_id = '{{ apis_id }}' --required
+AND revisions_id = '{{ revisions_id }}' --required
 ;
 ```
 </TabItem>
@@ -307,9 +327,9 @@ Deletes a shared flow and all associated policies, resources, and revisions. You
 
 ```sql
 DELETE FROM google.apigee.revisions
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND sharedflowsId = '{{ sharedflowsId }}' --required
-AND revisionsId = '{{ revisionsId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND sharedflows_id = '{{ sharedflows_id }}' --required
+AND revisions_id = '{{ revisions_id }}' --required
 ;
 ```
 </TabItem>
@@ -317,6 +337,8 @@ AND revisionsId = '{{ revisionsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="organizations_environments_apis_revisions_deploy"

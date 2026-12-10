@@ -18,7 +18,7 @@ apigee service documentation.
 
 :::info[Service Summary]
 
-total resources: __94__  
+total resources: __95__  
 
 :::
 
@@ -71,10 +71,10 @@ total resources: __94__
 <a href="/services/apigee/host_queries/">host_queries</a><br />
 <a href="/services/apigee/host_queries_result/">host_queries_result</a><br />
 <a href="/services/apigee/host_queries_result_view/">host_queries_result_view</a><br />
-<a href="/services/apigee/host_security_reports/">host_security_reports</a>
+<a href="/services/apigee/host_security_reports/">host_security_reports</a><br />
+<a href="/services/apigee/host_security_reports_result/">host_security_reports_result</a>
 </div>
 <div class="providerDocColumn">
-<a href="/services/apigee/host_security_reports_result/">host_security_reports_result</a><br />
 <a href="/services/apigee/host_security_reports_result_view/">host_security_reports_result_view</a><br />
 <a href="/services/apigee/host_stats/">host_stats</a><br />
 <a href="/services/apigee/ingress_config/">ingress_config</a><br />
@@ -83,6 +83,7 @@ total resources: __94__
 <a href="/services/apigee/keys/">keys</a><br />
 <a href="/services/apigee/keystores/">keystores</a><br />
 <a href="/services/apigee/keyvaluemaps/">keyvaluemaps</a><br />
+<a href="/services/apigee/mcp_server_config/">mcp_server_config</a><br />
 <a href="/services/apigee/nat_addresses/">nat_addresses</a><br />
 <a href="/services/apigee/operations/">operations</a><br />
 <a href="/services/apigee/optimized_stats/">optimized_stats</a><br />

@@ -87,21 +87,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_iam_policy"><CopyableCode code="get_iam_policy" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-hubsId"><code>hubsId</code></a>, <a href="#parameter-groupsId"><code>groupsId</code></a></td>
-    <td><a href="#parameter-options.requestedPolicyVersion"><code>options.requestedPolicyVersion</code></a></td>
+    <td><a href="#parameter-hubs_id"><code>hubs_id</code></a>, <a href="#parameter-groups_id"><code>groups_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-options.requested_policy_version"><code>options.requested_policy_version</code></a></td>
     <td>Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.</td>
 </tr>
 <tr>
     <td><a href="#set_iam_policy"><CopyableCode code="set_iam_policy" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-hubsId"><code>hubsId</code></a>, <a href="#parameter-groupsId"><code>groupsId</code></a></td>
+    <td><a href="#parameter-hubs_id"><code>hubs_id</code></a>, <a href="#parameter-groups_id"><code>groups_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Sets the access control policy on the specified resource. Replaces any existing policy. Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors.</td>
 </tr>
 <tr>
     <td><a href="#test_iam_permissions"><CopyableCode code="test_iam_permissions" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-hubsId"><code>hubsId</code></a>, <a href="#parameter-groupsId"><code>groupsId</code></a></td>
+    <td><a href="#parameter-hubsId"><code>hubsId</code></a>, <a href="#parameter-groupsId"><code>groupsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Returns permissions that a caller has on the specified resource. If the resource does not exist, this will return an empty set of permissions, not a `NOT_FOUND` error. Note: This operation is designed to be used for building permission-aware UIs and command-line tools, not for authorization checking. This operation may "fail open" without warning.</td>
 </tr>
@@ -126,20 +126,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-groups_id">
+    <td><CopyableCode code="groups_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: groupsId)</td>
+</tr>
 <tr id="parameter-hubsId">
     <td><CopyableCode code="hubsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-hubs_id">
+    <td><CopyableCode code="hubs_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: hubsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-options.requestedPolicyVersion">
-    <td><CopyableCode code="options.requestedPolicyVersion" /></td>
+<tr id="parameter-options.requested_policy_version">
+    <td><CopyableCode code="options.requested_policy_version" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: options.requestedPolicyVersion)</td>
 </tr>
 </tbody>
 </table>
@@ -162,10 +172,10 @@ condition,
 members,
 role
 FROM google.networkconnectivity.groups_iam_policies
-WHERE projectsId = '{{ projectsId }}' -- required
-AND hubsId = '{{ hubsId }}' -- required
-AND groupsId = '{{ groupsId }}' -- required
-AND options.requestedPolicyVersion = '{{ options.requestedPolicyVersion }}'
+WHERE hubs_id = '{{ hubs_id }}' -- required
+AND groups_id = '{{ groups_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND options.requested_policy_version = '{{ options.requested_policy_version }}'
 ;
 ```
 </TabItem>
@@ -190,9 +200,9 @@ SET
 data__policy = '{{ policy }}',
 data__updateMask = '{{ updateMask }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND hubsId = '{{ hubsId }}' --required
-AND groupsId = '{{ groupsId }}' --required
+hubs_id = '{{ hubs_id }}' --required
+AND groups_id = '{{ groups_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 RETURNING
 auditConfigs,
 bindings,
@@ -204,6 +214,8 @@ version;
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="test_iam_permissions"
@@ -217,9 +229,9 @@ Returns permissions that a caller has on the specified resource. If the resource
 
 ```sql
 EXEC google.networkconnectivity.groups_iam_policies.test_iam_permissions 
-@projectsId='{{ projectsId }}' --required, 
 @hubsId='{{ hubsId }}' --required, 
-@groupsId='{{ groupsId }}' --required 
+@groupsId='{{ groupsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "permissions": "{{ permissions }}"

@@ -157,35 +157,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_adaptive_mt_datasets_get"><CopyableCode code="projects_locations_adaptive_mt_datasets_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-adaptiveMtDatasetsId"><code>adaptiveMtDatasetsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-adaptive_mt_datasets_id"><code>adaptive_mt_datasets_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the Adaptive MT dataset.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_adaptive_mt_datasets_list"><CopyableCode code="projects_locations_adaptive_mt_datasets_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all Adaptive MT datasets for which the caller has read permission.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_adaptive_mt_datasets_create"><CopyableCode code="projects_locations_adaptive_mt_datasets_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates an Adaptive MT dataset.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_adaptive_mt_datasets_delete"><CopyableCode code="projects_locations_adaptive_mt_datasets_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-adaptiveMtDatasetsId"><code>adaptiveMtDatasetsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-adaptive_mt_datasets_id"><code>adaptive_mt_datasets_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes an Adaptive MT dataset, including all its entries and associated metadata.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_adaptive_mt_datasets_import_adaptive_mt_file"><CopyableCode code="projects_locations_adaptive_mt_datasets_import_adaptive_mt_file" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-adaptiveMtDatasetsId"><code>adaptiveMtDatasetsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-adaptiveMtDatasetsId"><code>adaptiveMtDatasetsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Imports an AdaptiveMtFile and adds all of its sentences into the AdaptiveMtDataset.</td>
 </tr>
@@ -210,30 +210,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-adaptive_mt_datasets_id">
+    <td><CopyableCode code="adaptive_mt_datasets_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: adaptiveMtDatasetsId)</td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -261,9 +271,9 @@ sourceLanguageCode,
 targetLanguageCode,
 updateTime
 FROM google.translate.adaptive_mt_datasets
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND adaptiveMtDatasetsId = '{{ adaptiveMtDatasetsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND adaptive_mt_datasets_id = '{{ adaptive_mt_datasets_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -281,11 +291,11 @@ sourceLanguageCode,
 targetLanguageCode,
 updateTime
 FROM google.translate.adaptive_mt_datasets
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -312,8 +322,8 @@ data__exampleCount,
 data__name,
 data__sourceLanguageCode,
 data__targetLanguageCode,
-projectsId,
-locationsId
+locations_id,
+projectsId
 )
 SELECT 
 '{{ displayName }}',
@@ -321,8 +331,8 @@ SELECT
 '{{ name }}',
 '{{ sourceLanguageCode }}',
 '{{ targetLanguageCode }}',
-'{{ projectsId }}',
-'{{ locationsId }}'
+'{{ locations_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 createTime,
@@ -339,11 +349,11 @@ updateTime
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: adaptive_mt_datasets
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the adaptive_mt_datasets resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the adaptive_mt_datasets resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the adaptive_mt_datasets resource.
     - name: displayName
       value: "{{ displayName }}"
@@ -385,9 +395,9 @@ Deletes an Adaptive MT dataset, including all its entries and associated metadat
 
 ```sql
 DELETE FROM google.translate.adaptive_mt_datasets
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND adaptiveMtDatasetsId = '{{ adaptiveMtDatasetsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND adaptive_mt_datasets_id = '{{ adaptive_mt_datasets_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -395,6 +405,8 @@ AND adaptiveMtDatasetsId = '{{ adaptiveMtDatasetsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_locations_adaptive_mt_datasets_import_adaptive_mt_file"
@@ -408,9 +420,9 @@ Imports an AdaptiveMtFile and adds all of its sentences into the AdaptiveMtDatas
 
 ```sql
 EXEC google.translate.adaptive_mt_datasets.projects_locations_adaptive_mt_datasets_import_adaptive_mt_file 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@adaptiveMtDatasetsId='{{ adaptiveMtDatasetsId }}' --required 
+@adaptiveMtDatasetsId='{{ adaptiveMtDatasetsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "fileInputSource": "{{ fileInputSource }}", 

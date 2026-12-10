@@ -53,7 +53,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-tenantsId"><code>tenantsId</code></a></td>
+    <td><a href="#parameter-tenants_id"><code>tenants_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Report events issued when end user interacts with customer's application that uses Cloud Talent Solution. You may inspect the created events in [self service tools](https://console.cloud.google.com/talent-solution/overview). [Learn more](https://cloud.google.com/talent-solution/docs/management-tools) about self service tools.</td>
 </tr>
@@ -76,12 +76,12 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-tenantsId">
-    <td><CopyableCode code="tenantsId" /></td>
+<tr id="parameter-tenants_id">
+    <td><CopyableCode code="tenants_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: tenantsId)</td>
 </tr>
 </tbody>
 </table>
@@ -106,8 +106,8 @@ data__eventId,
 data__eventNotes,
 data__jobEvent,
 data__requestId,
-projectsId,
-tenantsId
+tenants_id,
+projectsId
 )
 SELECT 
 '{{ createTime }}',
@@ -115,8 +115,8 @@ SELECT
 '{{ eventNotes }}',
 '{{ jobEvent }}',
 '{{ requestId }}',
-'{{ projectsId }}',
-'{{ tenantsId }}'
+'{{ tenants_id }}',
+'{{ projectsId }}'
 RETURNING
 createTime,
 eventId,
@@ -131,11 +131,11 @@ requestId
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: client_events
   props:
+    - name: tenants_id
+      value: "{{ tenants_id }}"
+      description: Required parameter for the client_events resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the client_events resource.
-    - name: tenantsId
-      value: "{{ tenantsId }}"
       description: Required parameter for the client_events resource.
     - name: createTime
       value: "{{ createTime }}"

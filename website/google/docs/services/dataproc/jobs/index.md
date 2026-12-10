@@ -307,28 +307,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_regions_jobs_get"><CopyableCode code="projects_regions_jobs_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-jobId"><code>jobId</code></a></td>
+    <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-job_id"><code>job_id</code></a></td>
     <td></td>
     <td>Gets the resource representation for a job in a project.</td>
 </tr>
 <tr>
     <td><a href="#projects_regions_jobs_list"><CopyableCode code="projects_regions_jobs_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-region"><code>region</code></a></td>
-    <td><a href="#parameter-clusterName"><code>clusterName</code></a>, <a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-jobStateMatcher"><code>jobStateMatcher</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
+    <td><a href="#parameter-cluster_name"><code>cluster_name</code></a>, <a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-job_state_matcher"><code>job_state_matcher</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists regions/&#123;region&#125;/jobs in a project.</td>
 </tr>
 <tr>
     <td><a href="#projects_regions_jobs_patch"><CopyableCode code="projects_regions_jobs_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-jobId"><code>jobId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-job_id"><code>job_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a job in a project.</td>
 </tr>
 <tr>
     <td><a href="#projects_regions_jobs_delete"><CopyableCode code="projects_regions_jobs_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-jobId"><code>jobId</code></a></td>
+    <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-job_id"><code>job_id</code></a></td>
     <td></td>
     <td>Deletes the job from the project. If the job is active, the delete fails, and the response returns FAILED_PRECONDITION.</td>
 </tr>
@@ -374,45 +374,55 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-job_id">
+    <td><CopyableCode code="job_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: jobId)</td>
+</tr>
 <tr id="parameter-projectId">
     <td><CopyableCode code="projectId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-project_id">
+    <td><CopyableCode code="project_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: projectId)</td>
 </tr>
 <tr id="parameter-region">
     <td><CopyableCode code="region" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-clusterName">
-    <td><CopyableCode code="clusterName" /></td>
+<tr id="parameter-cluster_name">
+    <td><CopyableCode code="cluster_name" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: clusterName)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-jobStateMatcher">
-    <td><CopyableCode code="jobStateMatcher" /></td>
+<tr id="parameter-job_state_matcher">
+    <td><CopyableCode code="job_state_matcher" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: jobStateMatcher)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -455,9 +465,9 @@ statusHistory,
 trinoJob,
 yarnApplications
 FROM google.dataproc.jobs
-WHERE projectId = '{{ projectId }}' -- required
+WHERE project_id = '{{ project_id }}' -- required
 AND region = '{{ region }}' -- required
-AND jobId = '{{ jobId }}' -- required
+AND job_id = '{{ job_id }}' -- required
 ;
 ```
 </TabItem>
@@ -490,13 +500,13 @@ statusHistory,
 trinoJob,
 yarnApplications
 FROM google.dataproc.jobs
-WHERE projectId = '{{ projectId }}' -- required
+WHERE project_id = '{{ project_id }}' -- required
 AND region = '{{ region }}' -- required
-AND clusterName = '{{ clusterName }}'
+AND cluster_name = '{{ cluster_name }}'
 AND filter = '{{ filter }}'
-AND jobStateMatcher = '{{ jobStateMatcher }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND job_state_matcher = '{{ job_state_matcher }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -534,10 +544,10 @@ data__sparkRJob = '{{ sparkRJob }}',
 data__sparkSqlJob = '{{ sparkSqlJob }}',
 data__trinoJob = '{{ trinoJob }}'
 WHERE 
-projectId = '{{ projectId }}' --required
+project_id = '{{ project_id }}' --required
 AND region = '{{ region }}' --required
-AND jobId = '{{ jobId }}' --required
-AND updateMask = '{{ updateMask}}'
+AND job_id = '{{ job_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 done,
 driverControlFilesUri,
@@ -580,9 +590,9 @@ Deletes the job from the project. If the job is active, the delete fails, and th
 
 ```sql
 DELETE FROM google.dataproc.jobs
-WHERE projectId = '{{ projectId }}' --required
+WHERE project_id = '{{ project_id }}' --required
 AND region = '{{ region }}' --required
-AND jobId = '{{ jobId }}' --required
+AND job_id = '{{ job_id }}' --required
 ;
 ```
 </TabItem>
@@ -590,6 +600,8 @@ AND jobId = '{{ jobId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_regions_jobs_cancel"
@@ -607,7 +619,7 @@ Starts a job cancellation request. To access the job resource after cancellation
 EXEC google.dataproc.jobs.projects_regions_jobs_cancel 
 @projectId='{{ projectId }}' --required, 
 @region='{{ region }}' --required, 
-@jobId='{{ jobId }}' --required
+@jobId='{{ jobId }}' --required 
 ;
 ```
 </TabItem>

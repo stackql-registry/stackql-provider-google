@@ -88,7 +88,7 @@ The following methods are available for this resource:
     <td><a href="#get_iam_policy"><CopyableCode code="get_iam_policy" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-resource"><code>resource</code></a></td>
-    <td><a href="#parameter-header.bypassBillingFilter"><code>header.bypassBillingFilter</code></a>, <a href="#parameter-optionsRequestedPolicyVersion"><code>optionsRequestedPolicyVersion</code></a></td>
+    <td><a href="#parameter-header.bypass_billing_filter"><code>header.bypass_billing_filter</code></a>, <a href="#parameter-options_requested_policy_version"><code>options_requested_policy_version</code></a></td>
     <td>Gets the access control policy for a resource. May be empty if no such policy or resource exists.</td>
 </tr>
 <tr>
@@ -136,10 +136,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>boolean</code></td>
     <td></td>
 </tr>
-<tr id="parameter-optionsRequestedPolicyVersion">
-    <td><CopyableCode code="optionsRequestedPolicyVersion" /></td>
+<tr id="parameter-header.bypass_billing_filter">
+    <td><CopyableCode code="header.bypass_billing_filter" /></td>
+    <td><code>boolean</code></td>
+    <td> (wire: header.bypassBillingFilter)</td>
+</tr>
+<tr id="parameter-options_requested_policy_version">
+    <td><CopyableCode code="options_requested_policy_version" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: optionsRequestedPolicyVersion)</td>
 </tr>
 </tbody>
 </table>
@@ -164,8 +169,8 @@ role
 FROM google.deploymentmanager.deployments_iam_policies
 WHERE project = '{{ project }}' -- required
 AND resource = '{{ resource }}' -- required
-AND header.bypassBillingFilter = '{{ header.bypassBillingFilter }}'
-AND optionsRequestedPolicyVersion = '{{ optionsRequestedPolicyVersion }}'
+AND header.bypass_billing_filter = '{{ header.bypass_billing_filter }}'
+AND options_requested_policy_version = '{{ options_requested_policy_version }}'
 ;
 ```
 </TabItem>
@@ -205,6 +210,8 @@ version;
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="test_iam_permissions"

@@ -87,14 +87,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_iam_policy"><CopyableCode code="get_iam_policy" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-tagValuesId"><code>tagValuesId</code></a></td>
+    <td><a href="#parameter-tag_values_id"><code>tag_values_id</code></a></td>
     <td></td>
     <td>Gets the access control policy for a TagValue. The returned policy may be empty if no such policy or resource exists. The `resource` field should be the TagValue's resource name. For example: `tagValues/1234`. The caller must have the `cloudresourcemanager.googleapis.com/tagValues.getIamPolicy` permission on the identified TagValue to get the access control policy.</td>
 </tr>
 <tr>
     <td><a href="#set_iam_policy"><CopyableCode code="set_iam_policy" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-tagValuesId"><code>tagValuesId</code></a></td>
+    <td><a href="#parameter-tag_values_id"><code>tag_values_id</code></a></td>
     <td></td>
     <td>Sets the access control policy on a TagValue, replacing any existing policy. The `resource` field should be the TagValue's resource name. For example: `tagValues/1234`. The caller must have `resourcemanager.tagValues.setIamPolicy` permission on the identified tagValue.</td>
 </tr>
@@ -126,6 +126,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-tag_values_id">
+    <td><CopyableCode code="tag_values_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: tagValuesId)</td>
+</tr>
 </tbody>
 </table>
 
@@ -147,7 +152,7 @@ condition,
 members,
 role
 FROM google.cloudresourcemanager.tag_values_iam_policies
-WHERE tagValuesId = '{{ tagValuesId }}' -- required
+WHERE tag_values_id = '{{ tag_values_id }}' -- required
 ;
 ```
 </TabItem>
@@ -172,7 +177,7 @@ SET
 data__policy = '{{ policy }}',
 data__updateMask = '{{ updateMask }}'
 WHERE 
-tagValuesId = '{{ tagValuesId }}' --required
+tag_values_id = '{{ tag_values_id }}' --required
 RETURNING
 auditConfigs,
 bindings,
@@ -184,6 +189,8 @@ version;
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="test_iam_permissions"

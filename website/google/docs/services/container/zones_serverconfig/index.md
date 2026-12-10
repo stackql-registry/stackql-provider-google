@@ -102,7 +102,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_zones_get_serverconfig"><CopyableCode code="projects_zones_get_serverconfig" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-zone"><code>zone</code></a></td>
+    <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-zone"><code>zone</code></a></td>
     <td><a href="#parameter-name"><code>name</code></a></td>
     <td>Returns configuration info about the Google Kubernetes Engine service.</td>
 </tr>
@@ -122,10 +122,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-projectId">
-    <td><CopyableCode code="projectId" /></td>
+<tr id="parameter-project_id">
+    <td><CopyableCode code="project_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectId)</td>
 </tr>
 <tr id="parameter-zone">
     <td><CopyableCode code="zone" /></td>
@@ -161,7 +161,7 @@ validImageTypes,
 validMasterVersions,
 validNodeVersions
 FROM google.container.zones_serverconfig
-WHERE projectId = '{{ projectId }}' -- required
+WHERE project_id = '{{ project_id }}' -- required
 AND zone = '{{ zone }}' -- required
 AND name = '{{ name }}'
 ;

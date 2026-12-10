@@ -18,7 +18,7 @@ cloudtasks service documentation.
 
 :::info[Service Summary]
 
-total resources: __5__  
+total resources: __6__  
 
 :::
 
@@ -27,9 +27,10 @@ total resources: __5__
 <div class="providerDocColumn">
 <a href="/services/cloudtasks/cmek_config/">cmek_config</a><br />
 <a href="/services/cloudtasks/locations/">locations</a><br />
-<a href="/services/cloudtasks/queues/">queues</a>
+<a href="/services/cloudtasks/operations/">operations</a>
 </div>
 <div class="providerDocColumn">
+<a href="/services/cloudtasks/queues/">queues</a><br />
 <a href="/services/cloudtasks/queues_iam_policies/">queues_iam_policies</a><br />
 <a href="/services/cloudtasks/tasks/">tasks</a>
 </div>

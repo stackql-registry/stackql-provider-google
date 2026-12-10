@@ -18,7 +18,7 @@ dataplex service documentation.
 
 :::info[Service Summary]
 
-total resources: __50__  
+total resources: __49__  
 
 :::
 
@@ -26,11 +26,11 @@ total resources: __50__
 <div class="row">
 <div class="providerDocColumn">
 <a href="/services/dataplex/actions/">actions</a><br />
+<a href="/services/dataplex/agent_tasks_iam_policies/">agent_tasks_iam_policies</a><br />
 <a href="/services/dataplex/aspect_types/">aspect_types</a><br />
 <a href="/services/dataplex/aspect_types_iam_policies/">aspect_types_iam_policies</a><br />
 <a href="/services/dataplex/assets/">assets</a><br />
 <a href="/services/dataplex/assets_iam_policies/">assets_iam_policies</a><br />
-<a href="/services/dataplex/attributes/">attributes</a><br />
 <a href="/services/dataplex/attributes_iam_policies/">attributes_iam_policies</a><br />
 <a href="/services/dataplex/bindings/">bindings</a><br />
 <a href="/services/dataplex/categories/">categories</a><br />
@@ -38,7 +38,6 @@ total resources: __50__
 <a href="/services/dataplex/change_requests/">change_requests</a><br />
 <a href="/services/dataplex/change_requests_iam_policies/">change_requests_iam_policies</a><br />
 <a href="/services/dataplex/data_assets/">data_assets</a><br />
-<a href="/services/dataplex/data_attribute_bindings/">data_attribute_bindings</a><br />
 <a href="/services/dataplex/data_attribute_bindings_iam_policies/">data_attribute_bindings_iam_policies</a><br />
 <a href="/services/dataplex/data_domains/">data_domains</a><br />
 <a href="/services/dataplex/data_domains_iam_policies/">data_domains_iam_policies</a><br />
@@ -46,16 +45,16 @@ total resources: __50__
 <a href="/services/dataplex/data_products_iam_policies/">data_products_iam_policies</a><br />
 <a href="/services/dataplex/data_scans/">data_scans</a><br />
 <a href="/services/dataplex/data_scans_iam_policies/">data_scans_iam_policies</a><br />
-<a href="/services/dataplex/data_taxonomies/">data_taxonomies</a><br />
 <a href="/services/dataplex/data_taxonomies_iam_policies/">data_taxonomies_iam_policies</a><br />
 <a href="/services/dataplex/encryption_configs/">encryption_configs</a><br />
-<a href="/services/dataplex/encryption_configs_iam_policies/">encryption_configs_iam_policies</a>
+<a href="/services/dataplex/encryption_configs_iam_policies/">encryption_configs_iam_policies</a><br />
+<a href="/services/dataplex/entities/">entities</a><br />
+<a href="/services/dataplex/entries/">entries</a>
 </div>
 <div class="providerDocColumn">
-<a href="/services/dataplex/entities/">entities</a><br />
-<a href="/services/dataplex/entries/">entries</a><br />
 <a href="/services/dataplex/entry_groups/">entry_groups</a><br />
 <a href="/services/dataplex/entry_groups_iam_policies/">entry_groups_iam_policies</a><br />
+<a href="/services/dataplex/entry_link_types/">entry_link_types</a><br />
 <a href="/services/dataplex/entry_link_types_iam_policies/">entry_link_types_iam_policies</a><br />
 <a href="/services/dataplex/entry_links/">entry_links</a><br />
 <a href="/services/dataplex/entry_types/">entry_types</a><br />

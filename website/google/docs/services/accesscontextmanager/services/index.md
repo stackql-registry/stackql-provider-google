@@ -78,12 +78,12 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="supportedMethods" /></td>
     <td><code>array</code></td>
-    <td>The list of the supported methods. This field exists only in response to GetSupportedService</td>
+    <td>The list of supported methods. This field exists only in response to GetSupportedService.</td>
 </tr>
 <tr>
     <td><CopyableCode code="title" /></td>
     <td><code>string</code></td>
-    <td>The name of the supported product, such as 'Cloud Product API'.</td>
+    <td>The name of the supported product, such as `'Cloud Product API'`.</td>
 </tr>
 </tbody>
 </table>
@@ -127,12 +127,12 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="supportedMethods" /></td>
     <td><code>array</code></td>
-    <td>The list of the supported methods. This field exists only in response to GetSupportedService</td>
+    <td>The list of supported methods. This field exists only in response to GetSupportedService.</td>
 </tr>
 <tr>
     <td><CopyableCode code="title" /></td>
     <td><code>string</code></td>
-    <td>The name of the supported product, such as 'Cloud Product API'.</td>
+    <td>The name of the supported product, such as `'Cloud Product API'`.</td>
 </tr>
 </tbody>
 </table>
@@ -165,7 +165,7 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all VPC-SC supported services. **IAM Permissions**: Requires the following IAM permissions to use this method: - `serviceusage.services.use` on the project.</td>
 </tr>
 </tbody>
@@ -189,15 +189,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -243,8 +243,8 @@ supportStage,
 supportedMethods,
 title
 FROM google.accesscontextmanager.services
-WHERE pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>

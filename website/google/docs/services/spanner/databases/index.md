@@ -71,6 +71,16 @@ The following fields are returned by `SELECT` queries:
     <td>Output only. The read-write region which contains the database's leader replicas. This is the same as the value of default_leader database option set using DatabaseAdmin.CreateDatabase or DatabaseAdmin.UpdateDatabaseDdl. If not explicitly set, this is empty.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="defaultReadLockMode" /></td>
+    <td><code>string</code></td>
+    <td>Output only. The default read lock mode for transactions. If not configured via DDL, `READ_LOCK_MODE_UNSPECIFIED` will be returned. For transactions, if lock mode is unspecified, it defaults to `PESSIMISTIC` for `SERIALIZABLE` isolation and `OPTIMISTIC` for `REPEATABLE_READ` isolation. (READ_LOCK_MODE_UNSPECIFIED, PESSIMISTIC, OPTIMISTIC)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="defaultTransactionIsolation" /></td>
+    <td><code>string</code></td>
+    <td>Output only. The default isolation level for transactions in this database. If not configured via DDL, `ISOLATION_LEVEL_UNSPECIFIED` will be returned. For transactions, if isolation level is unspecified, it defaults to `SERIALIZABLE`. (ISOLATION_LEVEL_UNSPECIFIED, SERIALIZABLE, REPEATABLE_READ)</td>
+</tr>
+<tr>
     <td><CopyableCode code="earliestVersionTime" /></td>
     <td><code>string (google-datetime)</code></td>
     <td>Output only. Earliest timestamp at which older versions of the data can be read. This value is continuously updated by Cloud Spanner and becomes stale the moment it is queried. If you are using this value to recover data, make sure to account for the time from the moment when the value is queried to the moment when you initiate the recovery.</td>
@@ -150,6 +160,16 @@ The following fields are returned by `SELECT` queries:
     <td>Output only. The read-write region which contains the database's leader replicas. This is the same as the value of default_leader database option set using DatabaseAdmin.CreateDatabase or DatabaseAdmin.UpdateDatabaseDdl. If not explicitly set, this is empty.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="defaultReadLockMode" /></td>
+    <td><code>string</code></td>
+    <td>Output only. The default read lock mode for transactions. If not configured via DDL, `READ_LOCK_MODE_UNSPECIFIED` will be returned. For transactions, if lock mode is unspecified, it defaults to `PESSIMISTIC` for `SERIALIZABLE` isolation and `OPTIMISTIC` for `REPEATABLE_READ` isolation. (READ_LOCK_MODE_UNSPECIFIED, PESSIMISTIC, OPTIMISTIC)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="defaultTransactionIsolation" /></td>
+    <td><code>string</code></td>
+    <td>Output only. The default isolation level for transactions in this database. If not configured via DDL, `ISOLATION_LEVEL_UNSPECIFIED` will be returned. For transactions, if isolation level is unspecified, it defaults to `SERIALIZABLE`. (ISOLATION_LEVEL_UNSPECIFIED, SERIALIZABLE, REPEATABLE_READ)</td>
+</tr>
+<tr>
     <td><CopyableCode code="earliestVersionTime" /></td>
     <td><code>string (google-datetime)</code></td>
     <td>Output only. Earliest timestamp at which older versions of the data can be read. This value is continuously updated by Cloud Spanner and becomes stale the moment it is queried. If you are using this value to recover data, make sure to account for the time from the moment when the value is queried to the moment when you initiate the recovery.</td>
@@ -217,49 +237,49 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_instances_databases_get"><CopyableCode code="projects_instances_databases_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-databases_id"><code>databases_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the state of a Cloud Spanner database.</td>
 </tr>
 <tr>
     <td><a href="#projects_instances_databases_list"><CopyableCode code="projects_instances_databases_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists Cloud Spanner databases.</td>
 </tr>
 <tr>
     <td><a href="#projects_instances_databases_create"><CopyableCode code="projects_instances_databases_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates a new Spanner database and starts to prepare it for serving. The returned long-running operation will have a name of the format `/operations/` and can be used to track preparation of the database. The metadata field type is CreateDatabaseMetadata. The response field type is Database, if successful.</td>
 </tr>
 <tr>
     <td><a href="#projects_instances_databases_patch"><CopyableCode code="projects_instances_databases_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-databases_id"><code>databases_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a Cloud Spanner database. The returned long-running operation can be used to track the progress of updating the database. If the named database does not exist, returns `NOT_FOUND`. While the operation is pending: * The database's reconciling field is set to true. * Cancelling the operation is best-effort. If the cancellation succeeds, the operation metadata's cancel_time is set, the updates are reverted, and the operation terminates with a `CANCELLED` status. * New UpdateDatabase requests will return a `FAILED_PRECONDITION` error until the pending operation is done (returns successfully or with error). * Reading the database via the API continues to give the pre-request values. Upon completion of the returned operation: * The new values are in effect and readable via the API. * The database's reconciling field becomes false. The returned long-running operation will have a name of the format `projects//instances//databases//operations/` and can be used to track the database modification. The metadata field type is UpdateDatabaseMetadata. The response field type is Database, if successful.</td>
 </tr>
 <tr>
     <td><a href="#projects_instances_databases_drop_database"><CopyableCode code="projects_instances_databases_drop_database" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-databases_id"><code>databases_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Drops (aka deletes) a Cloud Spanner database. Completed backups for the database will be retained according to their `expire_time`. Note: Cloud Spanner might continue to accept requests for a few seconds after the database has been deleted.</td>
 </tr>
 <tr>
     <td><a href="#projects_instances_databases_changequorum"><CopyableCode code="projects_instances_databases_changequorum" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a></td>
+    <td><a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>`ChangeQuorum` is strictly restricted to databases that use dual-region instance configurations. Initiates a background operation to change the quorum of a database from dual-region mode to single-region mode or vice versa. The returned long-running operation has a name of the format `projects//instances//databases//operations/` and can be used to track execution of the `ChangeQuorum`. The metadata field type is ChangeQuorumMetadata. Authorization requires `spanner.databases.changequorum` permission on the resource database.</td>
 </tr>
 <tr>
     <td><a href="#projects_instances_databases_restore"><CopyableCode code="projects_instances_databases_restore" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
+    <td><a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Create a new database by restoring from a completed backup. The new database must be in the same project and in an instance with the same instance configuration as the instance containing the backup. The returned database long-running operation has a name of the format `projects//instances//databases//operations/`, and can be used to track the progress of the operation, and to cancel it. The metadata field type is RestoreDatabaseMetadata. The response type is Database, if successful. Cancelling the returned operation will stop the restore and delete the database. There can be only one database being restored into an instance at a time. Once the restore operation completes, a new restore operation can be initiated, without waiting for the optimize operation associated with the first restore to complete.</td>
 </tr>
@@ -284,30 +304,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-databases_id">
+    <td><CopyableCode code="databases_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: databasesId)</td>
+</tr>
 <tr id="parameter-instancesId">
     <td><CopyableCode code="instancesId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-instances_id">
+    <td><CopyableCode code="instances_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: instancesId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -331,6 +361,8 @@ name,
 createTime,
 databaseDialect,
 defaultLeader,
+defaultReadLockMode,
+defaultTransactionIsolation,
 earliestVersionTime,
 enableDropProtection,
 encryptionConfig,
@@ -341,9 +373,9 @@ restoreInfo,
 state,
 versionRetentionPeriod
 FROM google.spanner.databases
-WHERE projectsId = '{{ projectsId }}' -- required
-AND instancesId = '{{ instancesId }}' -- required
-AND databasesId = '{{ databasesId }}' -- required
+WHERE instances_id = '{{ instances_id }}' -- required
+AND databases_id = '{{ databases_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -357,6 +389,8 @@ name,
 createTime,
 databaseDialect,
 defaultLeader,
+defaultReadLockMode,
+defaultTransactionIsolation,
 earliestVersionTime,
 enableDropProtection,
 encryptionConfig,
@@ -367,10 +401,10 @@ restoreInfo,
 state,
 versionRetentionPeriod
 FROM google.spanner.databases
-WHERE projectsId = '{{ projectsId }}' -- required
-AND instancesId = '{{ instancesId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE instances_id = '{{ instances_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -397,8 +431,8 @@ data__databaseDialect,
 data__encryptionConfig,
 data__extraStatements,
 data__protoDescriptors,
-projectsId,
-instancesId
+instances_id,
+projectsId
 )
 SELECT 
 '{{ createStatement }}',
@@ -406,8 +440,8 @@ SELECT
 '{{ encryptionConfig }}',
 '{{ extraStatements }}',
 '{{ protoDescriptors }}',
-'{{ projectsId }}',
-'{{ instancesId }}'
+'{{ instances_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 done,
@@ -422,11 +456,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: databases
   props:
+    - name: instances_id
+      value: "{{ instances_id }}"
+      description: Required parameter for the databases resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the databases resource.
-    - name: instancesId
-      value: "{{ instancesId }}"
       description: Required parameter for the databases resource.
     - name: createStatement
       value: "{{ createStatement }}"
@@ -477,10 +511,10 @@ SET
 data__enableDropProtection = {{ enableDropProtection }},
 data__name = '{{ name }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND instancesId = '{{ instancesId }}' --required
-AND databasesId = '{{ databasesId }}' --required
-AND updateMask = '{{ updateMask}}'
+instances_id = '{{ instances_id }}' --required
+AND databases_id = '{{ databases_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -506,9 +540,9 @@ Drops (aka deletes) a Cloud Spanner database. Completed backups for the database
 
 ```sql
 DELETE FROM google.spanner.databases
-WHERE projectsId = '{{ projectsId }}' --required
-AND instancesId = '{{ instancesId }}' --required
-AND databasesId = '{{ databasesId }}' --required
+WHERE instances_id = '{{ instances_id }}' --required
+AND databases_id = '{{ databases_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -516,6 +550,8 @@ AND databasesId = '{{ databasesId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_instances_databases_changequorum"
@@ -530,9 +566,9 @@ AND databasesId = '{{ databasesId }}' --required
 
 ```sql
 EXEC google.spanner.databases.projects_instances_databases_changequorum 
-@projectsId='{{ projectsId }}' --required, 
 @instancesId='{{ instancesId }}' --required, 
-@databasesId='{{ databasesId }}' --required 
+@databasesId='{{ databasesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "etag": "{{ etag }}", 
@@ -548,8 +584,8 @@ Create a new database by restoring from a completed backup. The new database mus
 
 ```sql
 EXEC google.spanner.databases.projects_instances_databases_restore 
-@projectsId='{{ projectsId }}' --required, 
-@instancesId='{{ instancesId }}' --required 
+@instancesId='{{ instancesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "backup": "{{ backup }}", 

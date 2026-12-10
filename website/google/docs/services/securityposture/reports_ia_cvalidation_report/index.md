@@ -53,7 +53,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#create_ia_cvalidation_report"><CopyableCode code="create_ia_cvalidation_report" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
     <td></td>
     <td>Validates a specified infrastructure-as-code (IaC) configuration, and creates a Report with the validation results. Only Terraform configurations are supported. Only modified assets are validated.</td>
 </tr>
@@ -73,15 +73,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
 </tbody>
 </table>
@@ -102,13 +102,13 @@ Validates a specified infrastructure-as-code (IaC) configuration, and creates a 
 ```sql
 INSERT INTO google.securityposture.reports_ia_cvalidation_report (
 data__iac,
-organizationsId,
-locationsId
+organizations_id,
+locations_id
 )
 SELECT 
 '{{ iac }}',
-'{{ organizationsId }}',
-'{{ locationsId }}'
+'{{ organizations_id }}',
+'{{ locations_id }}'
 RETURNING
 name,
 done,
@@ -123,11 +123,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: reports_ia_cvalidation_report
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the reports_ia_cvalidation_report resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
+    - name: locations_id
+      value: "{{ locations_id }}"
       description: Required parameter for the reports_ia_cvalidation_report resource.
     - name: iac
       description: |

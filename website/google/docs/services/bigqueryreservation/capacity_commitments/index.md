@@ -197,49 +197,49 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-capacityCommitmentsId"><code>capacityCommitmentsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-capacity_commitments_id"><code>capacity_commitments_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Returns information about the capacity commitment.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all the capacity commitments for the admin project.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-capacityCommitmentId"><code>capacityCommitmentId</code></a>, <a href="#parameter-enforceSingleAdminProjectPerOrg"><code>enforceSingleAdminProjectPerOrg</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-capacity_commitment_id"><code>capacity_commitment_id</code></a>, <a href="#parameter-enforce_single_admin_project_per_org"><code>enforce_single_admin_project_per_org</code></a></td>
     <td>Creates a new capacity commitment resource.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-capacityCommitmentsId"><code>capacityCommitmentsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-capacity_commitments_id"><code>capacity_commitments_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates an existing capacity commitment. Only `plan` and `renewal_plan` fields can be updated. Plan can only be changed to a plan of a longer commitment period. Attempting to change to a plan with shorter commitment period will fail with the error code `google.rpc.Code.FAILED_PRECONDITION`.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-capacityCommitmentsId"><code>capacityCommitmentsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-capacity_commitments_id"><code>capacity_commitments_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-force"><code>force</code></a></td>
     <td>Deletes a capacity commitment. Attempting to delete capacity commitment before its commitment_end_time will fail with the error code `google.rpc.Code.FAILED_PRECONDITION`.</td>
 </tr>
 <tr>
     <td><a href="#merge"><CopyableCode code="merge" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Merges capacity commitments of the same plan into a single commitment. The resulting capacity commitment has the greater commitment_end_time out of the to-be-merged capacity commitments. Attempting to merge capacity commitments of different plan will fail with the error code `google.rpc.Code.FAILED_PRECONDITION`.</td>
 </tr>
 <tr>
     <td><a href="#split"><CopyableCode code="split" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-capacityCommitmentsId"><code>capacityCommitmentsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-capacityCommitmentsId"><code>capacityCommitmentsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Splits capacity commitment to two commitments of the same plan and `commitment_end_time`. A common use case is to enable downgrading commitments. For example, in order to downgrade from 10000 slots to 8000, you might split a 10000 capacity commitment into commitments of 2000 and 8000. Then, you delete the first one after the commitment end time passes.</td>
 </tr>
@@ -264,45 +264,55 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-capacity_commitments_id">
+    <td><CopyableCode code="capacity_commitments_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: capacityCommitmentsId)</td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-capacityCommitmentId">
-    <td><CopyableCode code="capacityCommitmentId" /></td>
+<tr id="parameter-capacity_commitment_id">
+    <td><CopyableCode code="capacity_commitment_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: capacityCommitmentId)</td>
 </tr>
-<tr id="parameter-enforceSingleAdminProjectPerOrg">
-    <td><CopyableCode code="enforceSingleAdminProjectPerOrg" /></td>
+<tr id="parameter-enforce_single_admin_project_per_org">
+    <td><CopyableCode code="enforce_single_admin_project_per_org" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: enforceSingleAdminProjectPerOrg)</td>
 </tr>
 <tr id="parameter-force">
     <td><CopyableCode code="force" /></td>
     <td><code>boolean</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -334,9 +344,9 @@ renewalPlan,
 slotCount,
 state
 FROM google.bigqueryreservation.capacity_commitments
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND capacityCommitmentsId = '{{ capacityCommitmentsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND capacity_commitments_id = '{{ capacity_commitments_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -358,10 +368,10 @@ renewalPlan,
 slotCount,
 state
 FROM google.bigqueryreservation.capacity_commitments
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -388,10 +398,10 @@ data__multiRegionAuxiliary,
 data__plan,
 data__renewalPlan,
 data__slotCount,
+locations_id,
 projectsId,
-locationsId,
-capacityCommitmentId,
-enforceSingleAdminProjectPerOrg
+capacity_commitment_id,
+enforce_single_admin_project_per_org
 )
 SELECT 
 '{{ edition }}',
@@ -399,10 +409,10 @@ SELECT
 '{{ plan }}',
 '{{ renewalPlan }}',
 '{{ slotCount }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ capacityCommitmentId }}',
-'{{ enforceSingleAdminProjectPerOrg }}'
+'{{ capacity_commitment_id }}',
+'{{ enforce_single_admin_project_per_org }}'
 RETURNING
 name,
 commitmentEndTime,
@@ -423,11 +433,11 @@ state
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: capacity_commitments
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the capacity_commitments resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the capacity_commitments resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the capacity_commitments resource.
     - name: edition
       value: "{{ edition }}"
@@ -452,10 +462,10 @@ state
       value: "{{ slotCount }}"
       description: |
         Optional. Number of slots in this commitment.
-    - name: capacityCommitmentId
-      value: "{{ capacityCommitmentId }}"
-    - name: enforceSingleAdminProjectPerOrg
-      value: {{ enforceSingleAdminProjectPerOrg }}
+    - name: capacity_commitment_id
+      value: "{{ capacity_commitment_id }}"
+    - name: enforce_single_admin_project_per_org
+      value: {{ enforce_single_admin_project_per_org }}
 `}</CodeBlock>
 
 </TabItem>
@@ -483,10 +493,10 @@ data__plan = '{{ plan }}',
 data__renewalPlan = '{{ renewalPlan }}',
 data__slotCount = '{{ slotCount }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND capacityCommitmentsId = '{{ capacityCommitmentsId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND capacity_commitments_id = '{{ capacity_commitments_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 commitmentEndTime,
@@ -518,9 +528,9 @@ Deletes a capacity commitment. Attempting to delete capacity commitment before i
 
 ```sql
 DELETE FROM google.bigqueryreservation.capacity_commitments
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND capacityCommitmentsId = '{{ capacityCommitmentsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND capacity_commitments_id = '{{ capacity_commitments_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 AND force = '{{ force }}'
 ;
 ```
@@ -529,6 +539,8 @@ AND force = '{{ force }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="merge"
@@ -543,8 +555,8 @@ Merges capacity commitments of the same plan into a single commitment. The resul
 
 ```sql
 EXEC google.bigqueryreservation.capacity_commitments.merge 
-@projectsId='{{ projectsId }}' --required, 
-@locationsId='{{ locationsId }}' --required 
+@locationsId='{{ locationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "capacityCommitmentId": "{{ capacityCommitmentId }}", 
@@ -559,9 +571,9 @@ Splits capacity commitment to two commitments of the same plan and `commitment_e
 
 ```sql
 EXEC google.bigqueryreservation.capacity_commitments.split 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@capacityCommitmentsId='{{ capacityCommitmentsId }}' --required 
+@capacityCommitmentsId='{{ capacityCommitmentsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "slotCount": "{{ slotCount }}"

@@ -112,15 +112,15 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-parentType"><code>parentType</code></a>, <a href="#parameter-parent"><code>parent</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-parent_type"><code>parent_type</code></a>, <a href="#parameter-parent"><code>parent</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all saved queries in a parent project/folder/organization.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-parentType"><code>parentType</code></a>, <a href="#parameter-parent"><code>parent</code></a></td>
-    <td><a href="#parameter-savedQueryId"><code>savedQueryId</code></a></td>
+    <td><a href="#parameter-parent_type"><code>parent_type</code></a>, <a href="#parameter-parent"><code>parent</code></a></td>
+    <td><a href="#parameter-saved_query_id"><code>saved_query_id</code></a></td>
     <td>Creates a saved query in a parent project/folder/organization.</td>
 </tr>
 </tbody>
@@ -144,30 +144,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-parentType">
-    <td><CopyableCode code="parentType" /></td>
+<tr id="parameter-parent_type">
+    <td><CopyableCode code="parent_type" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: parentType)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-savedQueryId">
-    <td><CopyableCode code="savedQueryId" /></td>
+<tr id="parameter-saved_query_id">
+    <td><CopyableCode code="saved_query_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: savedQueryId)</td>
 </tr>
 </tbody>
 </table>
@@ -195,11 +195,11 @@ labels,
 lastUpdateTime,
 lastUpdater
 FROM google.cloudasset.saved_queries
-WHERE parentType = '{{ parentType }}' -- required
+WHERE parent_type = '{{ parent_type }}' -- required
 AND parent = '{{ parent }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -225,18 +225,18 @@ data__content,
 data__description,
 data__labels,
 data__name,
-parentType,
+parent_type,
 parent,
-savedQueryId
+saved_query_id
 )
 SELECT 
 '{{ content }}',
 '{{ description }}',
 '{{ labels }}',
 '{{ name }}',
-'{{ parentType }}',
+'{{ parent_type }}',
 '{{ parent }}',
-'{{ savedQueryId }}'
+'{{ saved_query_id }}'
 RETURNING
 name,
 content,
@@ -254,8 +254,8 @@ lastUpdater
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: saved_queries
   props:
-    - name: parentType
-      value: "{{ parentType }}"
+    - name: parent_type
+      value: "{{ parent_type }}"
       description: Required parameter for the saved_queries resource.
     - name: parent
       value: "{{ parent }}"
@@ -296,8 +296,8 @@ lastUpdater
       value: "{{ name }}"
       description: |
         The resource name of the saved query. The format must be: * projects/project_number/savedQueries/saved_query_id * folders/folder_number/savedQueries/saved_query_id * organizations/organization_number/savedQueries/saved_query_id
-    - name: savedQueryId
-      value: "{{ savedQueryId }}"
+    - name: saved_query_id
+      value: "{{ saved_query_id }}"
 `}</CodeBlock>
 
 </TabItem>

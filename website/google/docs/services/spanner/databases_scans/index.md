@@ -97,8 +97,8 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_instances_databases_get_scans"><CopyableCode code="projects_instances_databases_get_scans" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a></td>
-    <td><a href="#parameter-endTime"><code>endTime</code></a>, <a href="#parameter-startTime"><code>startTime</code></a>, <a href="#parameter-view"><code>view</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-databases_id"><code>databases_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-end_time"><code>end_time</code></a>, <a href="#parameter-start_time"><code>start_time</code></a>, <a href="#parameter-view"><code>view</code></a></td>
     <td>Request a specific scan with Database-specific data for Cloud Key Visualizer.</td>
 </tr>
 </tbody>
@@ -117,30 +117,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-databasesId">
-    <td><CopyableCode code="databasesId" /></td>
+<tr id="parameter-databases_id">
+    <td><CopyableCode code="databases_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: databasesId)</td>
 </tr>
-<tr id="parameter-instancesId">
-    <td><CopyableCode code="instancesId" /></td>
+<tr id="parameter-instances_id">
+    <td><CopyableCode code="instances_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: instancesId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-endTime">
-    <td><CopyableCode code="endTime" /></td>
+<tr id="parameter-end_time">
+    <td><CopyableCode code="end_time" /></td>
     <td><code>string (google-datetime)</code></td>
-    <td></td>
+    <td> (wire: endTime)</td>
 </tr>
-<tr id="parameter-startTime">
-    <td><CopyableCode code="startTime" /></td>
+<tr id="parameter-start_time">
+    <td><CopyableCode code="start_time" /></td>
     <td><code>string (google-datetime)</code></td>
-    <td></td>
+    <td> (wire: startTime)</td>
 </tr>
 <tr id="parameter-view">
     <td><CopyableCode code="view" /></td>
@@ -170,11 +170,11 @@ endTime,
 scanData,
 startTime
 FROM google.spanner.databases_scans
-WHERE projectsId = '{{ projectsId }}' -- required
-AND instancesId = '{{ instancesId }}' -- required
-AND databasesId = '{{ databasesId }}' -- required
-AND endTime = '{{ endTime }}'
-AND startTime = '{{ startTime }}'
+WHERE instances_id = '{{ instances_id }}' -- required
+AND databases_id = '{{ databases_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND end_time = '{{ end_time }}'
+AND start_time = '{{ start_time }}'
 AND view = '{{ view }}'
 ;
 ```

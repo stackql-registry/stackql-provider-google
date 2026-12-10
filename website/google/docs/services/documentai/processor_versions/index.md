@@ -227,63 +227,63 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_processors_processor_versions_get"><CopyableCode code="projects_locations_processors_processor_versions_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-processorsId"><code>processorsId</code></a>, <a href="#parameter-processorVersionsId"><code>processorVersionsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-processors_id"><code>processors_id</code></a>, <a href="#parameter-processor_versions_id"><code>processor_versions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a processor version detail.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_processors_processor_versions_list"><CopyableCode code="projects_locations_processors_processor_versions_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-processorsId"><code>processorsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-processors_id"><code>processors_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all versions of a processor.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_processors_processor_versions_delete"><CopyableCode code="projects_locations_processors_processor_versions_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-processorsId"><code>processorsId</code></a>, <a href="#parameter-processorVersionsId"><code>processorVersionsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-processors_id"><code>processors_id</code></a>, <a href="#parameter-processor_versions_id"><code>processor_versions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes the processor version, all artifacts under the processor version will be deleted.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_processors_processor_versions_batch_process"><CopyableCode code="projects_locations_processors_processor_versions_batch_process" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-processorsId"><code>processorsId</code></a>, <a href="#parameter-processorVersionsId"><code>processorVersionsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-processorsId"><code>processorsId</code></a>, <a href="#parameter-processorVersionsId"><code>processorVersionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>LRO endpoint to batch process many documents. The output is written to Cloud Storage as JSON in the [Document] format.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_processors_processor_versions_deploy"><CopyableCode code="projects_locations_processors_processor_versions_deploy" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-processorsId"><code>processorsId</code></a>, <a href="#parameter-processorVersionsId"><code>processorVersionsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-processorsId"><code>processorsId</code></a>, <a href="#parameter-processorVersionsId"><code>processorVersionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deploys the processor version.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_processors_processor_versions_evaluate_processor_version"><CopyableCode code="projects_locations_processors_processor_versions_evaluate_processor_version" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-processorsId"><code>processorsId</code></a>, <a href="#parameter-processorVersionsId"><code>processorVersionsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-processorsId"><code>processorsId</code></a>, <a href="#parameter-processorVersionsId"><code>processorVersionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Evaluates a ProcessorVersion against annotated documents, producing an Evaluation.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_processors_processor_versions_process"><CopyableCode code="projects_locations_processors_processor_versions_process" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-processorsId"><code>processorsId</code></a>, <a href="#parameter-processorVersionsId"><code>processorVersionsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-processorsId"><code>processorsId</code></a>, <a href="#parameter-processorVersionsId"><code>processorVersionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Processes a single document.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_processors_processor_versions_train"><CopyableCode code="projects_locations_processors_processor_versions_train" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-processorsId"><code>processorsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-processorsId"><code>processorsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Trains a new processor version. Operation metadata is returned as TrainProcessorVersionMetadata.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_processors_processor_versions_undeploy"><CopyableCode code="projects_locations_processors_processor_versions_undeploy" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-processorsId"><code>processorsId</code></a>, <a href="#parameter-processorVersionsId"><code>processorVersionsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-processorsId"><code>processorsId</code></a>, <a href="#parameter-processorVersionsId"><code>processorVersionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Undeploys the processor version.</td>
 </tr>
@@ -308,30 +308,45 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-processorVersionsId">
     <td><CopyableCode code="processorVersionsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-processor_versions_id">
+    <td><CopyableCode code="processor_versions_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: processorVersionsId)</td>
 </tr>
 <tr id="parameter-processorsId">
     <td><CopyableCode code="processorsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-processors_id">
+    <td><CopyableCode code="processors_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: processorsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -366,10 +381,10 @@ satisfiesPzi,
 satisfiesPzs,
 state
 FROM google.documentai.processor_versions
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND processorsId = '{{ processorsId }}' -- required
-AND processorVersionsId = '{{ processorVersionsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND processors_id = '{{ processors_id }}' -- required
+AND processor_versions_id = '{{ processor_versions_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -394,11 +409,11 @@ satisfiesPzi,
 satisfiesPzs,
 state
 FROM google.documentai.processor_versions
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND processorsId = '{{ processorsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND processors_id = '{{ processors_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -419,10 +434,10 @@ Deletes the processor version, all artifacts under the processor version will be
 
 ```sql
 DELETE FROM google.documentai.processor_versions
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND processorsId = '{{ processorsId }}' --required
-AND processorVersionsId = '{{ processorVersionsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND processors_id = '{{ processors_id }}' --required
+AND processor_versions_id = '{{ processor_versions_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -430,6 +445,8 @@ AND processorVersionsId = '{{ processorVersionsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_locations_processors_processor_versions_batch_process"
@@ -448,10 +465,10 @@ LRO endpoint to batch process many documents. The output is written to Cloud Sto
 
 ```sql
 EXEC google.documentai.processor_versions.projects_locations_processors_processor_versions_batch_process 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @processorsId='{{ processorsId }}' --required, 
-@processorVersionsId='{{ processorVersionsId }}' --required 
+@processorVersionsId='{{ processorVersionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "documentOutputConfig": "{{ documentOutputConfig }}", 
@@ -469,10 +486,10 @@ Deploys the processor version.
 
 ```sql
 EXEC google.documentai.processor_versions.projects_locations_processors_processor_versions_deploy 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @processorsId='{{ processorsId }}' --required, 
-@processorVersionsId='{{ processorVersionsId }}' --required
+@processorVersionsId='{{ processorVersionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -482,10 +499,10 @@ Evaluates a ProcessorVersion against annotated documents, producing an Evaluatio
 
 ```sql
 EXEC google.documentai.processor_versions.projects_locations_processors_processor_versions_evaluate_processor_version 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @processorsId='{{ processorsId }}' --required, 
-@processorVersionsId='{{ processorVersionsId }}' --required 
+@processorVersionsId='{{ processorVersionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "evaluationDocuments": "{{ evaluationDocuments }}"
@@ -499,10 +516,10 @@ Processes a single document.
 
 ```sql
 EXEC google.documentai.processor_versions.projects_locations_processors_processor_versions_process 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @processorsId='{{ processorsId }}' --required, 
-@processorVersionsId='{{ processorVersionsId }}' --required 
+@processorVersionsId='{{ processorVersionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "fieldMask": "{{ fieldMask }}", 
@@ -523,9 +540,9 @@ Trains a new processor version. Operation metadata is returned as TrainProcessor
 
 ```sql
 EXEC google.documentai.processor_versions.projects_locations_processors_processor_versions_train 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@processorsId='{{ processorsId }}' --required 
+@processorsId='{{ processorsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "baseProcessorVersion": "{{ baseProcessorVersion }}", 
@@ -544,10 +561,10 @@ Undeploys the processor version.
 
 ```sql
 EXEC google.documentai.processor_versions.projects_locations_processors_processor_versions_undeploy 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @processorsId='{{ processorsId }}' --required, 
-@processorVersionsId='{{ processorVersionsId }}' --required
+@processorVersionsId='{{ processorVersionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>

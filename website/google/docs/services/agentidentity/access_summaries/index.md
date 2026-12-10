@@ -53,32 +53,32 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="name" /></td>
     <td><code>string</code></td>
-    <td>Output only. Identifier. Name of the AccessSummary</td>
+    <td>Output only. Identifier. The resource name of the access summary.</td>
 </tr>
 <tr>
     <td><CopyableCode code="authProvider" /></td>
     <td><code>string</code></td>
-    <td>Output only. The auth_provider that this access summary is associated with.</td>
+    <td>Output only. The auth provider that this access summary is associated with.</td>
 </tr>
 <tr>
     <td><CopyableCode code="authProviderType" /></td>
     <td><code>string</code></td>
-    <td>Output only. The type of the connector that was used to create this access summary. (AUTH_PROVIDER_TYPE_UNSPECIFIED, AUTH_PROVIDER_TYPE_THREE_LEGGED_OAUTH, AUTH_PROVIDER_TYPE_TWO_LEGGED_OAUTH, AUTH_PROVIDER_TYPE_API_KEY, AUTH_PROVIDER_TYPE_GEMINI_ENTERPRISE)</td>
+    <td>Output only. The auth provider type used to create this access summary. (AUTH_PROVIDER_TYPE_UNSPECIFIED, AUTH_PROVIDER_TYPE_THREE_LEGGED_OAUTH, AUTH_PROVIDER_TYPE_TWO_LEGGED_OAUTH, AUTH_PROVIDER_TYPE_API_KEY, AUTH_PROVIDER_TYPE_GEMINI_ENTERPRISE, AUTH_PROVIDER_TYPE_CROSS_APP_ACCESS, AUTH_PROVIDER_TYPE_CONNECTOR_REFERENCE)</td>
 </tr>
 <tr>
     <td><CopyableCode code="firstAccessTime" /></td>
     <td><code>string (google-datetime)</code></td>
-    <td>Output only. The first time this user has interacted with this workload. Rounded to the previous hour.</td>
+    <td>Output only. The first time this user interacted with this workload, rounded to the previous hour.</td>
 </tr>
 <tr>
     <td><CopyableCode code="labels" /></td>
     <td><code>object</code></td>
-    <td>Optional. Labels as key value pairs</td>
+    <td>Optional. Labels as key-value pairs.</td>
 </tr>
 <tr>
     <td><CopyableCode code="lastAccessTime" /></td>
     <td><code>string (google-datetime)</code></td>
-    <td>Output only. The most recent time this user has interacted with this workload. Rounded to the previous hour.</td>
+    <td>Output only. The most recent time this user interacted with this workload, rounded to the previous hour.</td>
 </tr>
 <tr>
     <td><CopyableCode code="purgeTime" /></td>
@@ -93,17 +93,17 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="tokenUrl" /></td>
     <td><code>string</code></td>
-    <td>Output only. The url of the authentication server that was accessed.</td>
+    <td>Output only. The URL of the authentication server that was accessed.</td>
 </tr>
 <tr>
     <td><CopyableCode code="userId" /></td>
     <td><code>string</code></td>
-    <td>Output only. The user_id provided by the workload application for this user. Not verified by Google.</td>
+    <td>Output only. The user ID provided by the workload application for this user. Not verified by Google.</td>
 </tr>
 <tr>
     <td><CopyableCode code="workloadId" /></td>
     <td><code>string</code></td>
-    <td>Output only. The identity bound to the workload that this user interacted with to produce this AccessSummary. Will typically be an agentic spiffe id</td>
+    <td>Output only. The identity bound to the workload that this user interacted with to produce this access summary. Typically an agentic SPIFFE ID.</td>
 </tr>
 </tbody>
 </table>
@@ -122,32 +122,32 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="name" /></td>
     <td><code>string</code></td>
-    <td>Output only. Identifier. Name of the AccessSummary</td>
+    <td>Output only. Identifier. The resource name of the access summary.</td>
 </tr>
 <tr>
     <td><CopyableCode code="authProvider" /></td>
     <td><code>string</code></td>
-    <td>Output only. The auth_provider that this access summary is associated with.</td>
+    <td>Output only. The auth provider that this access summary is associated with.</td>
 </tr>
 <tr>
     <td><CopyableCode code="authProviderType" /></td>
     <td><code>string</code></td>
-    <td>Output only. The type of the connector that was used to create this access summary. (AUTH_PROVIDER_TYPE_UNSPECIFIED, AUTH_PROVIDER_TYPE_THREE_LEGGED_OAUTH, AUTH_PROVIDER_TYPE_TWO_LEGGED_OAUTH, AUTH_PROVIDER_TYPE_API_KEY, AUTH_PROVIDER_TYPE_GEMINI_ENTERPRISE)</td>
+    <td>Output only. The auth provider type used to create this access summary. (AUTH_PROVIDER_TYPE_UNSPECIFIED, AUTH_PROVIDER_TYPE_THREE_LEGGED_OAUTH, AUTH_PROVIDER_TYPE_TWO_LEGGED_OAUTH, AUTH_PROVIDER_TYPE_API_KEY, AUTH_PROVIDER_TYPE_GEMINI_ENTERPRISE, AUTH_PROVIDER_TYPE_CROSS_APP_ACCESS, AUTH_PROVIDER_TYPE_CONNECTOR_REFERENCE)</td>
 </tr>
 <tr>
     <td><CopyableCode code="firstAccessTime" /></td>
     <td><code>string (google-datetime)</code></td>
-    <td>Output only. The first time this user has interacted with this workload. Rounded to the previous hour.</td>
+    <td>Output only. The first time this user interacted with this workload, rounded to the previous hour.</td>
 </tr>
 <tr>
     <td><CopyableCode code="labels" /></td>
     <td><code>object</code></td>
-    <td>Optional. Labels as key value pairs</td>
+    <td>Optional. Labels as key-value pairs.</td>
 </tr>
 <tr>
     <td><CopyableCode code="lastAccessTime" /></td>
     <td><code>string (google-datetime)</code></td>
-    <td>Output only. The most recent time this user has interacted with this workload. Rounded to the previous hour.</td>
+    <td>Output only. The most recent time this user interacted with this workload, rounded to the previous hour.</td>
 </tr>
 <tr>
     <td><CopyableCode code="purgeTime" /></td>
@@ -162,17 +162,17 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="tokenUrl" /></td>
     <td><code>string</code></td>
-    <td>Output only. The url of the authentication server that was accessed.</td>
+    <td>Output only. The URL of the authentication server that was accessed.</td>
 </tr>
 <tr>
     <td><CopyableCode code="userId" /></td>
     <td><code>string</code></td>
-    <td>Output only. The user_id provided by the workload application for this user. Not verified by Google.</td>
+    <td>Output only. The user ID provided by the workload application for this user. Not verified by Google.</td>
 </tr>
 <tr>
     <td><CopyableCode code="workloadId" /></td>
     <td><code>string</code></td>
-    <td>Output only. The identity bound to the workload that this user interacted with to produce this AccessSummary. Will typically be an agentic spiffe id</td>
+    <td>Output only. The identity bound to the workload that this user interacted with to produce this access summary. Typically an agentic SPIFFE ID.</td>
 </tr>
 </tbody>
 </table>
@@ -197,16 +197,16 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-accessSummariesId"><code>accessSummariesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-access_summaries_id"><code>access_summaries_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
-    <td>Gets details of a single AccessSummary.</td>
+    <td>Gets details of a single access summary.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
-    <td>Lists AccessSummaries in a given project and location. Supported Filters: - `workload_id`: Filter by the SPIFFE ID of the agent. Example: `workload_id="spiffe://example.com/ns/default/sa/my-agent"`</td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
+    <td>Lists access summaries in a given project and location. Supported filters: - `workload_id`: Filter by the SPIFFE ID of the agent. Example: `workload_id="spiffe://example.com/ns/default/sa/my-agent"`</td>
 </tr>
 </tbody>
 </table>
@@ -224,40 +224,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-accessSummariesId">
-    <td><CopyableCode code="accessSummariesId" /></td>
+<tr id="parameter-access_summaries_id">
+    <td><CopyableCode code="access_summaries_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: accessSummariesId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -273,7 +273,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Gets details of a single AccessSummary.
+Gets details of a single access summary.
 
 ```sql
 SELECT
@@ -289,15 +289,15 @@ tokenUrl,
 userId,
 workloadId
 FROM google.agentidentity.access_summaries
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND accessSummariesId = '{{ accessSummariesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND access_summaries_id = '{{ access_summaries_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
 <TabItem value="list">
 
-Lists AccessSummaries in a given project and location. Supported Filters: - `workload_id`: Filter by the SPIFFE ID of the agent. Example: `workload_id="spiffe://example.com/ns/default/sa/my-agent"`
+Lists access summaries in a given project and location. Supported filters: - `workload_id`: Filter by the SPIFFE ID of the agent. Example: `workload_id="spiffe://example.com/ns/default/sa/my-agent"`
 
 ```sql
 SELECT
@@ -313,12 +313,12 @@ tokenUrl,
 userId,
 workloadId
 FROM google.agentidentity.access_summaries
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>

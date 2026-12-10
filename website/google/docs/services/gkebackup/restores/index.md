@@ -287,35 +287,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-restorePlansId"><code>restorePlansId</code></a>, <a href="#parameter-restoresId"><code>restoresId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-restore_plans_id"><code>restore_plans_id</code></a>, <a href="#parameter-restores_id"><code>restores_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Retrieves the details of a single Restore.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-restorePlansId"><code>restorePlansId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-restore_plans_id"><code>restore_plans_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists the Restores for a given RestorePlan.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-restorePlansId"><code>restorePlansId</code></a></td>
-    <td><a href="#parameter-restoreId"><code>restoreId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-restore_plans_id"><code>restore_plans_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-restore_id"><code>restore_id</code></a></td>
     <td>Creates a new Restore for the given RestorePlan.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-restorePlansId"><code>restorePlansId</code></a>, <a href="#parameter-restoresId"><code>restoresId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-restore_plans_id"><code>restore_plans_id</code></a>, <a href="#parameter-restores_id"><code>restores_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Update a Restore.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-restorePlansId"><code>restorePlansId</code></a>, <a href="#parameter-restoresId"><code>restoresId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-restore_plans_id"><code>restore_plans_id</code></a>, <a href="#parameter-restores_id"><code>restores_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-etag"><code>etag</code></a>, <a href="#parameter-force"><code>force</code></a></td>
     <td>Deletes an existing Restore.</td>
 </tr>
@@ -335,25 +335,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-restorePlansId">
-    <td><CopyableCode code="restorePlansId" /></td>
+<tr id="parameter-restore_plans_id">
+    <td><CopyableCode code="restore_plans_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: restorePlansId)</td>
 </tr>
-<tr id="parameter-restoresId">
-    <td><CopyableCode code="restoresId" /></td>
+<tr id="parameter-restores_id">
+    <td><CopyableCode code="restores_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: restoresId)</td>
 </tr>
 <tr id="parameter-etag">
     <td><CopyableCode code="etag" /></td>
@@ -370,30 +370,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>boolean</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-restoreId">
-    <td><CopyableCode code="restoreId" /></td>
+<tr id="parameter-restore_id">
+    <td><CopyableCode code="restore_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: restoreId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -434,10 +434,10 @@ updateTime,
 volumeDataRestorePolicyOverrides,
 volumesRestoredCount
 FROM google.gkebackup.restores
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND restorePlansId = '{{ restorePlansId }}' -- required
-AND restoresId = '{{ restoresId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND restore_plans_id = '{{ restore_plans_id }}' -- required
+AND restores_id = '{{ restores_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -468,13 +468,13 @@ updateTime,
 volumeDataRestorePolicyOverrides,
 volumesRestoredCount
 FROM google.gkebackup.restores
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND restorePlansId = '{{ restorePlansId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND restore_plans_id = '{{ restore_plans_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -501,10 +501,10 @@ data__description,
 data__filter,
 data__labels,
 data__volumeDataRestorePolicyOverrides,
+locations_id,
+restore_plans_id,
 projectsId,
-locationsId,
-restorePlansId,
-restoreId
+restore_id
 )
 SELECT 
 '{{ backup }}',
@@ -512,10 +512,10 @@ SELECT
 '{{ filter }}',
 '{{ labels }}',
 '{{ volumeDataRestorePolicyOverrides }}',
+'{{ locations_id }}',
+'{{ restore_plans_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ restorePlansId }}',
-'{{ restoreId }}'
+'{{ restore_id }}'
 RETURNING
 name,
 done,
@@ -530,14 +530,14 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: restores
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the restores resource.
+    - name: restore_plans_id
+      value: "{{ restore_plans_id }}"
+      description: Required parameter for the restores resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the restores resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the restores resource.
-    - name: restorePlansId
-      value: "{{ restorePlansId }}"
       description: Required parameter for the restores resource.
     - name: backup
       value: "{{ backup }}"
@@ -578,8 +578,8 @@ response
             namespacedNames:
               - name: "{{ name }}"
                 namespace: "{{ namespace }}"
-    - name: restoreId
-      value: "{{ restoreId }}"
+    - name: restore_id
+      value: "{{ restore_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -607,11 +607,11 @@ data__filter = '{{ filter }}',
 data__labels = '{{ labels }}',
 data__volumeDataRestorePolicyOverrides = '{{ volumeDataRestorePolicyOverrides }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND restorePlansId = '{{ restorePlansId }}' --required
-AND restoresId = '{{ restoresId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND restore_plans_id = '{{ restore_plans_id }}' --required
+AND restores_id = '{{ restores_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -637,10 +637,10 @@ Deletes an existing Restore.
 
 ```sql
 DELETE FROM google.gkebackup.restores
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND restorePlansId = '{{ restorePlansId }}' --required
-AND restoresId = '{{ restoresId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND restore_plans_id = '{{ restore_plans_id }}' --required
+AND restores_id = '{{ restores_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 AND etag = '{{ etag }}'
 AND force = '{{ force }}'
 ;

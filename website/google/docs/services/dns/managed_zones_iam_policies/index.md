@@ -87,14 +87,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_iam_policy"><CopyableCode code="get_iam_policy" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-managedZonesId"><code>managedZonesId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-managed_zones_id"><code>managed_zones_id</code></a></td>
     <td></td>
     <td>Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.</td>
 </tr>
 <tr>
     <td><a href="#set_iam_policy"><CopyableCode code="set_iam_policy" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-managedZonesId"><code>managedZonesId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-managed_zones_id"><code>managed_zones_id</code></a></td>
     <td></td>
     <td>Sets the access control policy on the specified resource. Replaces any existing policy. Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors.</td>
 </tr>
@@ -126,10 +126,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-managed_zones_id">
+    <td><CopyableCode code="managed_zones_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: managedZonesId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: projectsId)</td>
 </tr>
 </tbody>
 </table>
@@ -152,8 +162,8 @@ condition,
 members,
 role
 FROM google.dns.managed_zones_iam_policies
-WHERE projectsId = '{{ projectsId }}' -- required
-AND managedZonesId = '{{ managedZonesId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND managed_zones_id = '{{ managed_zones_id }}' -- required
 ;
 ```
 </TabItem>
@@ -178,8 +188,8 @@ SET
 data__policy = '{{ policy }}',
 data__updateMask = '{{ updateMask }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND managedZonesId = '{{ managedZonesId }}' --required
+projects_id = '{{ projects_id }}' --required
+AND managed_zones_id = '{{ managed_zones_id }}' --required
 RETURNING
 auditConfigs,
 bindings,
@@ -191,6 +201,8 @@ version;
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="test_iam_permissions"

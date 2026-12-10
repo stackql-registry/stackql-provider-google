@@ -297,105 +297,105 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#folders_locations_log_scopes_get"><CopyableCode code="folders_locations_log_scopes_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-logScopesId"><code>logScopesId</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-log_scopes_id"><code>log_scopes_id</code></a></td>
     <td></td>
     <td>Gets a log scope.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_log_scopes_get"><CopyableCode code="organizations_locations_log_scopes_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-logScopesId"><code>logScopesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-log_scopes_id"><code>log_scopes_id</code></a></td>
     <td></td>
     <td>Gets a log scope.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_log_scopes_get"><CopyableCode code="projects_locations_log_scopes_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-logScopesId"><code>logScopesId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-log_scopes_id"><code>log_scopes_id</code></a></td>
     <td></td>
     <td>Gets a log scope.</td>
 </tr>
 <tr>
     <td><a href="#folders_locations_log_scopes_list"><CopyableCode code="folders_locations_log_scopes_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists log scopes.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_log_scopes_list"><CopyableCode code="organizations_locations_log_scopes_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists log scopes.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_log_scopes_list"><CopyableCode code="projects_locations_log_scopes_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists log scopes.</td>
 </tr>
 <tr>
     <td><a href="#folders_locations_log_scopes_create"><CopyableCode code="folders_locations_log_scopes_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-logScopeId"><code>logScopeId</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
+    <td><a href="#parameter-log_scope_id"><code>log_scope_id</code></a></td>
     <td>Creates a log scope.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_log_scopes_create"><CopyableCode code="organizations_locations_log_scopes_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-logScopeId"><code>logScopeId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
+    <td><a href="#parameter-log_scope_id"><code>log_scope_id</code></a></td>
     <td>Creates a log scope.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_log_scopes_create"><CopyableCode code="projects_locations_log_scopes_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-logScopeId"><code>logScopeId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
+    <td><a href="#parameter-log_scope_id"><code>log_scope_id</code></a></td>
     <td>Creates a log scope.</td>
 </tr>
 <tr>
     <td><a href="#folders_locations_log_scopes_patch"><CopyableCode code="folders_locations_log_scopes_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-logScopesId"><code>logScopesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-log_scopes_id"><code>log_scopes_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a log scope.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_log_scopes_patch"><CopyableCode code="organizations_locations_log_scopes_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-logScopesId"><code>logScopesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-log_scopes_id"><code>log_scopes_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a log scope.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_log_scopes_patch"><CopyableCode code="projects_locations_log_scopes_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-logScopesId"><code>logScopesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-log_scopes_id"><code>log_scopes_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a log scope.</td>
 </tr>
 <tr>
     <td><a href="#folders_locations_log_scopes_delete"><CopyableCode code="folders_locations_log_scopes_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-logScopesId"><code>logScopesId</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-log_scopes_id"><code>log_scopes_id</code></a></td>
     <td></td>
     <td>Deletes a log scope.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_log_scopes_delete"><CopyableCode code="organizations_locations_log_scopes_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-logScopesId"><code>logScopesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-log_scopes_id"><code>log_scopes_id</code></a></td>
     <td></td>
     <td>Deletes a log scope.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_log_scopes_delete"><CopyableCode code="projects_locations_log_scopes_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-logScopesId"><code>logScopesId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-log_scopes_id"><code>log_scopes_id</code></a></td>
     <td></td>
     <td>Deletes a log scope.</td>
 </tr>
@@ -415,50 +415,50 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-foldersId">
-    <td><CopyableCode code="foldersId" /></td>
+<tr id="parameter-folders_id">
+    <td><CopyableCode code="folders_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: foldersId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
-<tr id="parameter-logScopesId">
-    <td><CopyableCode code="logScopesId" /></td>
+<tr id="parameter-log_scopes_id">
+    <td><CopyableCode code="log_scopes_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: logScopesId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
 </tr>
-<tr id="parameter-logScopeId">
-    <td><CopyableCode code="logScopeId" /></td>
+<tr id="parameter-log_scope_id">
+    <td><CopyableCode code="log_scope_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: logScopeId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -488,9 +488,9 @@ description,
 resourceNames,
 updateTime
 FROM google.logging.log_scopes
-WHERE foldersId = '{{ foldersId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND logScopesId = '{{ logScopesId }}' -- required
+WHERE folders_id = '{{ folders_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND log_scopes_id = '{{ log_scopes_id }}' -- required
 ;
 ```
 </TabItem>
@@ -506,9 +506,9 @@ description,
 resourceNames,
 updateTime
 FROM google.logging.log_scopes
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND logScopesId = '{{ logScopesId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND log_scopes_id = '{{ log_scopes_id }}' -- required
 ;
 ```
 </TabItem>
@@ -524,9 +524,9 @@ description,
 resourceNames,
 updateTime
 FROM google.logging.log_scopes
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND logScopesId = '{{ logScopesId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND log_scopes_id = '{{ log_scopes_id }}' -- required
 ;
 ```
 </TabItem>
@@ -542,10 +542,10 @@ description,
 resourceNames,
 updateTime
 FROM google.logging.log_scopes
-WHERE foldersId = '{{ foldersId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE folders_id = '{{ folders_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -561,10 +561,10 @@ description,
 resourceNames,
 updateTime
 FROM google.logging.log_scopes
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -580,10 +580,10 @@ description,
 resourceNames,
 updateTime
 FROM google.logging.log_scopes
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE projects_id = '{{ projects_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -609,16 +609,16 @@ Creates a log scope.
 INSERT INTO google.logging.log_scopes (
 data__description,
 data__resourceNames,
-foldersId,
-locationsId,
-logScopeId
+folders_id,
+locations_id,
+log_scope_id
 )
 SELECT 
 '{{ description }}',
 '{{ resourceNames }}',
-'{{ foldersId }}',
-'{{ locationsId }}',
-'{{ logScopeId }}'
+'{{ folders_id }}',
+'{{ locations_id }}',
+'{{ log_scope_id }}'
 RETURNING
 name,
 createTime,
@@ -636,16 +636,16 @@ Creates a log scope.
 INSERT INTO google.logging.log_scopes (
 data__description,
 data__resourceNames,
-organizationsId,
-locationsId,
-logScopeId
+organizations_id,
+locations_id,
+log_scope_id
 )
 SELECT 
 '{{ description }}',
 '{{ resourceNames }}',
-'{{ organizationsId }}',
-'{{ locationsId }}',
-'{{ logScopeId }}'
+'{{ organizations_id }}',
+'{{ locations_id }}',
+'{{ log_scope_id }}'
 RETURNING
 name,
 createTime,
@@ -663,16 +663,16 @@ Creates a log scope.
 INSERT INTO google.logging.log_scopes (
 data__description,
 data__resourceNames,
-projectsId,
-locationsId,
-logScopeId
+projects_id,
+locations_id,
+log_scope_id
 )
 SELECT 
 '{{ description }}',
 '{{ resourceNames }}',
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ logScopeId }}'
+'{{ projects_id }}',
+'{{ locations_id }}',
+'{{ log_scope_id }}'
 RETURNING
 name,
 createTime,
@@ -687,17 +687,17 @@ updateTime
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: log_scopes
   props:
-    - name: foldersId
-      value: "{{ foldersId }}"
+    - name: folders_id
+      value: "{{ folders_id }}"
       description: Required parameter for the log_scopes resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
+    - name: locations_id
+      value: "{{ locations_id }}"
       description: Required parameter for the log_scopes resource.
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the log_scopes resource.
-    - name: projectsId
-      value: "{{ projectsId }}"
+    - name: projects_id
+      value: "{{ projects_id }}"
       description: Required parameter for the log_scopes resource.
     - name: description
       value: "{{ description }}"
@@ -708,8 +708,8 @@ updateTime
         - "{{ resourceNames }}"
       description: |
         Required. Names of one or more parent resources (organizations and folders are not supported.): projects/[PROJECT_ID]May alternatively be one or more views: projects/[PROJECT_ID]/locations/[LOCATION_ID]/buckets/[BUCKET_ID]/views/[VIEW_ID]A log scope can include a maximum of 5 projects and a maximum of 100 resources in total.
-    - name: logScopeId
-      value: "{{ logScopeId }}"
+    - name: log_scope_id
+      value: "{{ log_scope_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -736,10 +736,10 @@ SET
 data__description = '{{ description }}',
 data__resourceNames = '{{ resourceNames }}'
 WHERE 
-foldersId = '{{ foldersId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND logScopesId = '{{ logScopesId }}' --required
-AND updateMask = '{{ updateMask}}'
+folders_id = '{{ folders_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND log_scopes_id = '{{ log_scopes_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 createTime,
@@ -758,10 +758,10 @@ SET
 data__description = '{{ description }}',
 data__resourceNames = '{{ resourceNames }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND logScopesId = '{{ logScopesId }}' --required
-AND updateMask = '{{ updateMask}}'
+organizations_id = '{{ organizations_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND log_scopes_id = '{{ log_scopes_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 createTime,
@@ -780,10 +780,10 @@ SET
 data__description = '{{ description }}',
 data__resourceNames = '{{ resourceNames }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND logScopesId = '{{ logScopesId }}' --required
-AND updateMask = '{{ updateMask}}'
+projects_id = '{{ projects_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND log_scopes_id = '{{ log_scopes_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 createTime,
@@ -811,9 +811,9 @@ Deletes a log scope.
 
 ```sql
 DELETE FROM google.logging.log_scopes
-WHERE foldersId = '{{ foldersId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND logScopesId = '{{ logScopesId }}' --required
+WHERE folders_id = '{{ folders_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND log_scopes_id = '{{ log_scopes_id }}' --required
 ;
 ```
 </TabItem>
@@ -823,9 +823,9 @@ Deletes a log scope.
 
 ```sql
 DELETE FROM google.logging.log_scopes
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND logScopesId = '{{ logScopesId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND log_scopes_id = '{{ log_scopes_id }}' --required
 ;
 ```
 </TabItem>
@@ -835,9 +835,9 @@ Deletes a log scope.
 
 ```sql
 DELETE FROM google.logging.log_scopes
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND logScopesId = '{{ logScopesId }}' --required
+WHERE projects_id = '{{ projects_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND log_scopes_id = '{{ log_scopes_id }}' --required
 ;
 ```
 </TabItem>

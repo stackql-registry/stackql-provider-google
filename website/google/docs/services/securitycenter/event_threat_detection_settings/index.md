@@ -107,6 +107,8 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
     defaultValue="folders_event_threat_detection_settings_validate_custom_module"
     values={[

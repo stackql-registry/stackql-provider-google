@@ -63,6 +63,11 @@ The following fields are returned by `SELECT` queries:
     <td>Optional. The user-specified Dataflow job name. Only one active job with a given name can exist in a project within one region at any given time. Jobs in different regions can have the same name. If a caller attempts to create a job with the same name as an active job that already exists, the attempt returns the existing job. The name must match the regular expression `[a-z]([-a-z0-9]&#123;0,1022&#125;[a-z0-9])?`</td>
 </tr>
 <tr>
+    <td><CopyableCode code="autoVmSelectionEnabled" /></td>
+    <td><code>boolean</code></td>
+    <td>Output only. Indicates whether [Auto VM Selection](https://cloud.google.com/dataflow/docs/guides/auto-vm-selection) is enabled for the job. Set to `true` on a best-effort basis once any worker pool of the job was created with Auto VM Selection. Populated for `ListJobs` and all `GetJob` views `SUMMARY` and higher.</td>
+</tr>
+<tr>
     <td><CopyableCode code="clientRequestId" /></td>
     <td><code>string</code></td>
     <td>The client's unique identifier of the job, re-used across retried attempts. If this field is set, the service will ensure its uniqueness. The request to create a job will fail if the service has knowledge of a previously submitted job with the same client's ID and job name. The caller may use this field to ensure idempotence of job creation across retried attempts to create a job. By default, the field is empty and, in that case, the service ignores it.</td>
@@ -100,7 +105,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="jobMetadata" /></td>
     <td><code>object</code></td>
-    <td>This field is populated by the Dataflow service to support filtering jobs by the metadata values provided here. Populated for ListJobs and all GetJob views SUMMARY and higher. (id: JobMetadata)</td>
+    <td>This field is populated by the Dataflow service to support filtering jobs by the metadata values provided here. Populated for `ListJobs` and all `GetJob` views `SUMMARY` and higher. (id: JobMetadata)</td>
 </tr>
 <tr>
     <td><CopyableCode code="labels" /></td>
@@ -120,7 +125,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="pipelineDescription" /></td>
     <td><code>object</code></td>
-    <td>Preliminary field: The format of this data may change at any time. A description of the user pipeline and stages through which it is executed. Created by Cloud Dataflow service. Only retrieved with JOB_VIEW_DESCRIPTION or JOB_VIEW_ALL. (id: PipelineDescription)</td>
+    <td>Preliminary field: The format of this data may change at any time. A description of the user pipeline and stages through which it is executed. Created by Cloud Dataflow service. Only retrieved with `JOB_VIEW_DESCRIPTION` or `JOB_VIEW_ALL`. (id: PipelineDescription)</td>
 </tr>
 <tr>
     <td><CopyableCode code="projectId" /></td>
@@ -175,7 +180,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="steps" /></td>
     <td><code>array</code></td>
-    <td>Exactly one of step or steps_location should be specified. The top-level steps that constitute the entire job. Only retrieved with JOB_VIEW_ALL.</td>
+    <td>Exactly one of step or steps_location should be specified. The top-level steps that constitute the entire job. Only retrieved with `JOB_VIEW_ALL`.</td>
 </tr>
 <tr>
     <td><CopyableCode code="stepsLocation" /></td>
@@ -222,6 +227,11 @@ The following fields are returned by `SELECT` queries:
     <td>Optional. The user-specified Dataflow job name. Only one active job with a given name can exist in a project within one region at any given time. Jobs in different regions can have the same name. If a caller attempts to create a job with the same name as an active job that already exists, the attempt returns the existing job. The name must match the regular expression `[a-z]([-a-z0-9]&#123;0,1022&#125;[a-z0-9])?`</td>
 </tr>
 <tr>
+    <td><CopyableCode code="autoVmSelectionEnabled" /></td>
+    <td><code>boolean</code></td>
+    <td>Output only. Indicates whether [Auto VM Selection](https://cloud.google.com/dataflow/docs/guides/auto-vm-selection) is enabled for the job. Set to `true` on a best-effort basis once any worker pool of the job was created with Auto VM Selection. Populated for `ListJobs` and all `GetJob` views `SUMMARY` and higher.</td>
+</tr>
+<tr>
     <td><CopyableCode code="clientRequestId" /></td>
     <td><code>string</code></td>
     <td>The client's unique identifier of the job, re-used across retried attempts. If this field is set, the service will ensure its uniqueness. The request to create a job will fail if the service has knowledge of a previously submitted job with the same client's ID and job name. The caller may use this field to ensure idempotence of job creation across retried attempts to create a job. By default, the field is empty and, in that case, the service ignores it.</td>
@@ -259,7 +269,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="jobMetadata" /></td>
     <td><code>object</code></td>
-    <td>This field is populated by the Dataflow service to support filtering jobs by the metadata values provided here. Populated for ListJobs and all GetJob views SUMMARY and higher. (id: JobMetadata)</td>
+    <td>This field is populated by the Dataflow service to support filtering jobs by the metadata values provided here. Populated for `ListJobs` and all `GetJob` views `SUMMARY` and higher. (id: JobMetadata)</td>
 </tr>
 <tr>
     <td><CopyableCode code="labels" /></td>
@@ -279,7 +289,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="pipelineDescription" /></td>
     <td><code>object</code></td>
-    <td>Preliminary field: The format of this data may change at any time. A description of the user pipeline and stages through which it is executed. Created by Cloud Dataflow service. Only retrieved with JOB_VIEW_DESCRIPTION or JOB_VIEW_ALL. (id: PipelineDescription)</td>
+    <td>Preliminary field: The format of this data may change at any time. A description of the user pipeline and stages through which it is executed. Created by Cloud Dataflow service. Only retrieved with `JOB_VIEW_DESCRIPTION` or `JOB_VIEW_ALL`. (id: PipelineDescription)</td>
 </tr>
 <tr>
     <td><CopyableCode code="projectId" /></td>
@@ -334,7 +344,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="steps" /></td>
     <td><code>array</code></td>
-    <td>Exactly one of step or steps_location should be specified. The top-level steps that constitute the entire job. Only retrieved with JOB_VIEW_ALL.</td>
+    <td>Exactly one of step or steps_location should be specified. The top-level steps that constitute the entire job. Only retrieved with `JOB_VIEW_ALL`.</td>
 </tr>
 <tr>
     <td><CopyableCode code="stepsLocation" /></td>
@@ -381,6 +391,11 @@ The following fields are returned by `SELECT` queries:
     <td>Optional. The user-specified Dataflow job name. Only one active job with a given name can exist in a project within one region at any given time. Jobs in different regions can have the same name. If a caller attempts to create a job with the same name as an active job that already exists, the attempt returns the existing job. The name must match the regular expression `[a-z]([-a-z0-9]&#123;0,1022&#125;[a-z0-9])?`</td>
 </tr>
 <tr>
+    <td><CopyableCode code="autoVmSelectionEnabled" /></td>
+    <td><code>boolean</code></td>
+    <td>Output only. Indicates whether [Auto VM Selection](https://cloud.google.com/dataflow/docs/guides/auto-vm-selection) is enabled for the job. Set to `true` on a best-effort basis once any worker pool of the job was created with Auto VM Selection. Populated for `ListJobs` and all `GetJob` views `SUMMARY` and higher.</td>
+</tr>
+<tr>
     <td><CopyableCode code="clientRequestId" /></td>
     <td><code>string</code></td>
     <td>The client's unique identifier of the job, re-used across retried attempts. If this field is set, the service will ensure its uniqueness. The request to create a job will fail if the service has knowledge of a previously submitted job with the same client's ID and job name. The caller may use this field to ensure idempotence of job creation across retried attempts to create a job. By default, the field is empty and, in that case, the service ignores it.</td>
@@ -418,7 +433,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="jobMetadata" /></td>
     <td><code>object</code></td>
-    <td>This field is populated by the Dataflow service to support filtering jobs by the metadata values provided here. Populated for ListJobs and all GetJob views SUMMARY and higher. (id: JobMetadata)</td>
+    <td>This field is populated by the Dataflow service to support filtering jobs by the metadata values provided here. Populated for `ListJobs` and all `GetJob` views `SUMMARY` and higher. (id: JobMetadata)</td>
 </tr>
 <tr>
     <td><CopyableCode code="labels" /></td>
@@ -438,7 +453,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="pipelineDescription" /></td>
     <td><code>object</code></td>
-    <td>Preliminary field: The format of this data may change at any time. A description of the user pipeline and stages through which it is executed. Created by Cloud Dataflow service. Only retrieved with JOB_VIEW_DESCRIPTION or JOB_VIEW_ALL. (id: PipelineDescription)</td>
+    <td>Preliminary field: The format of this data may change at any time. A description of the user pipeline and stages through which it is executed. Created by Cloud Dataflow service. Only retrieved with `JOB_VIEW_DESCRIPTION` or `JOB_VIEW_ALL`. (id: PipelineDescription)</td>
 </tr>
 <tr>
     <td><CopyableCode code="projectId" /></td>
@@ -493,7 +508,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="steps" /></td>
     <td><code>array</code></td>
-    <td>Exactly one of step or steps_location should be specified. The top-level steps that constitute the entire job. Only retrieved with JOB_VIEW_ALL.</td>
+    <td>Exactly one of step or steps_location should be specified. The top-level steps that constitute the entire job. Only retrieved with `JOB_VIEW_ALL`.</td>
 </tr>
 <tr>
     <td><CopyableCode code="stepsLocation" /></td>
@@ -540,6 +555,11 @@ The following fields are returned by `SELECT` queries:
     <td>Optional. The user-specified Dataflow job name. Only one active job with a given name can exist in a project within one region at any given time. Jobs in different regions can have the same name. If a caller attempts to create a job with the same name as an active job that already exists, the attempt returns the existing job. The name must match the regular expression `[a-z]([-a-z0-9]&#123;0,1022&#125;[a-z0-9])?`</td>
 </tr>
 <tr>
+    <td><CopyableCode code="autoVmSelectionEnabled" /></td>
+    <td><code>boolean</code></td>
+    <td>Output only. Indicates whether [Auto VM Selection](https://cloud.google.com/dataflow/docs/guides/auto-vm-selection) is enabled for the job. Set to `true` on a best-effort basis once any worker pool of the job was created with Auto VM Selection. Populated for `ListJobs` and all `GetJob` views `SUMMARY` and higher.</td>
+</tr>
+<tr>
     <td><CopyableCode code="clientRequestId" /></td>
     <td><code>string</code></td>
     <td>The client's unique identifier of the job, re-used across retried attempts. If this field is set, the service will ensure its uniqueness. The request to create a job will fail if the service has knowledge of a previously submitted job with the same client's ID and job name. The caller may use this field to ensure idempotence of job creation across retried attempts to create a job. By default, the field is empty and, in that case, the service ignores it.</td>
@@ -577,7 +597,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="jobMetadata" /></td>
     <td><code>object</code></td>
-    <td>This field is populated by the Dataflow service to support filtering jobs by the metadata values provided here. Populated for ListJobs and all GetJob views SUMMARY and higher. (id: JobMetadata)</td>
+    <td>This field is populated by the Dataflow service to support filtering jobs by the metadata values provided here. Populated for `ListJobs` and all `GetJob` views `SUMMARY` and higher. (id: JobMetadata)</td>
 </tr>
 <tr>
     <td><CopyableCode code="labels" /></td>
@@ -597,7 +617,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="pipelineDescription" /></td>
     <td><code>object</code></td>
-    <td>Preliminary field: The format of this data may change at any time. A description of the user pipeline and stages through which it is executed. Created by Cloud Dataflow service. Only retrieved with JOB_VIEW_DESCRIPTION or JOB_VIEW_ALL. (id: PipelineDescription)</td>
+    <td>Preliminary field: The format of this data may change at any time. A description of the user pipeline and stages through which it is executed. Created by Cloud Dataflow service. Only retrieved with `JOB_VIEW_DESCRIPTION` or `JOB_VIEW_ALL`. (id: PipelineDescription)</td>
 </tr>
 <tr>
     <td><CopyableCode code="projectId" /></td>
@@ -652,7 +672,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="steps" /></td>
     <td><code>array</code></td>
-    <td>Exactly one of step or steps_location should be specified. The top-level steps that constitute the entire job. Only retrieved with JOB_VIEW_ALL.</td>
+    <td>Exactly one of step or steps_location should be specified. The top-level steps that constitute the entire job. Only retrieved with `JOB_VIEW_ALL`.</td>
 </tr>
 <tr>
     <td><CopyableCode code="stepsLocation" /></td>
@@ -697,77 +717,77 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_jobs_get"><CopyableCode code="projects_locations_jobs_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-location"><code>location</code></a>, <a href="#parameter-jobId"><code>jobId</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a>, <a href="#parameter-job_id"><code>job_id</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
     <td><a href="#parameter-view"><code>view</code></a></td>
     <td>Gets the state of the specified Cloud Dataflow job. To get the state of a job, we recommend using `projects.locations.jobs.get` with a [regional endpoint] (https://cloud.google.com/dataflow/docs/concepts/regional-endpoints). Using `projects.jobs.get` is not recommended, as you can only get the state of jobs that are running in `us-central1`. # IAM Permissions Requires the `dataflow.jobs.get` permission on the job.</td>
 </tr>
 <tr>
     <td><a href="#projects_jobs_get"><CopyableCode code="projects_jobs_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-jobId"><code>jobId</code></a></td>
+    <td><a href="#parameter-job_id"><code>job_id</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
     <td><a href="#parameter-location"><code>location</code></a>, <a href="#parameter-view"><code>view</code></a></td>
     <td>Gets the state of the specified Cloud Dataflow job. To get the state of a job, we recommend using `projects.locations.jobs.get` with a [regional endpoint] (https://cloud.google.com/dataflow/docs/concepts/regional-endpoints). Using `projects.jobs.get` is not recommended, as you can only get the state of jobs that are running in `us-central1`. # IAM Permissions Requires the `dataflow.jobs.get` permission on the job.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_jobs_list"><CopyableCode code="projects_locations_jobs_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-location"><code>location</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-view"><code>view</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
+    <td><a href="#parameter-create_time_range.end_time"><code>create_time_range.end_time</code></a>, <a href="#parameter-create_time_range.start_time"><code>create_time_range.start_time</code></a>, <a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-filter_expression"><code>filter_expression</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-regional_fanout_requested"><code>regional_fanout_requested</code></a>, <a href="#parameter-termination_time_range.end_time"><code>termination_time_range.end_time</code></a>, <a href="#parameter-termination_time_range.start_time"><code>termination_time_range.start_time</code></a>, <a href="#parameter-view"><code>view</code></a></td>
     <td>List the jobs of a project. To list the jobs of a project in a region, we recommend using `projects.locations.jobs.list` with a [regional endpoint] (https://cloud.google.com/dataflow/docs/concepts/regional-endpoints). To list the all jobs across all regions, use `projects.jobs.aggregated`. Using `projects.jobs.list` is not recommended, because you can only get the list of jobs that are running in `us-central1`. `projects.locations.jobs.list` and `projects.jobs.list` support filtering the list of jobs by name. Filtering by name isn't supported by `projects.jobs.aggregated`. # IAM Permissions Requires the `dataflow.jobs.list` permission on the project.</td>
 </tr>
 <tr>
     <td><a href="#projects_jobs_list"><CopyableCode code="projects_jobs_list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-projectId"><code>projectId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-location"><code>location</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-view"><code>view</code></a></td>
+    <td><a href="#parameter-create_time_range.end_time"><code>create_time_range.end_time</code></a>, <a href="#parameter-create_time_range.start_time"><code>create_time_range.start_time</code></a>, <a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-filter_expression"><code>filter_expression</code></a>, <a href="#parameter-location"><code>location</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-regional_fanout_requested"><code>regional_fanout_requested</code></a>, <a href="#parameter-termination_time_range.end_time"><code>termination_time_range.end_time</code></a>, <a href="#parameter-termination_time_range.start_time"><code>termination_time_range.start_time</code></a>, <a href="#parameter-view"><code>view</code></a></td>
     <td>List the jobs of a project. To list the jobs of a project in a region, we recommend using `projects.locations.jobs.list` with a [regional endpoint] (https://cloud.google.com/dataflow/docs/concepts/regional-endpoints). To list the all jobs across all regions, use `projects.jobs.aggregated`. Using `projects.jobs.list` is not recommended, because you can only get the list of jobs that are running in `us-central1`. `projects.locations.jobs.list` and `projects.jobs.list` support filtering the list of jobs by name. Filtering by name isn't supported by `projects.jobs.aggregated`. # IAM Permissions Requires the `dataflow.jobs.list` permission on the project.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_jobs_create"><CopyableCode code="projects_locations_jobs_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-location"><code>location</code></a></td>
-    <td><a href="#parameter-replaceJobId"><code>replaceJobId</code></a>, <a href="#parameter-view"><code>view</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
+    <td><a href="#parameter-replace_job_id"><code>replace_job_id</code></a>, <a href="#parameter-view"><code>view</code></a></td>
     <td>Creates a Dataflow job. To create a job, we recommend using `projects.locations.jobs.create` with a [regional endpoint] (https://cloud.google.com/dataflow/docs/concepts/regional-endpoints). Using `projects.jobs.create` is not recommended, as your job will always start in `us-central1`. Do not enter confidential information when you supply string values using the API. # IAM Permissions 1. Requires the `dataflow.jobs.create` permission on the project. 2. `resourcemanager.projects.get` (Specifically required for regional endpoints to resolve regional resource metadata)</td>
 </tr>
 <tr>
     <td><a href="#projects_jobs_create"><CopyableCode code="projects_jobs_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-projectId"><code>projectId</code></a></td>
-    <td><a href="#parameter-location"><code>location</code></a>, <a href="#parameter-replaceJobId"><code>replaceJobId</code></a>, <a href="#parameter-view"><code>view</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a>, <a href="#parameter-replace_job_id"><code>replace_job_id</code></a>, <a href="#parameter-view"><code>view</code></a></td>
     <td>Creates a Dataflow job. To create a job, we recommend using `projects.locations.jobs.create` with a [regional endpoint] (https://cloud.google.com/dataflow/docs/concepts/regional-endpoints). Using `projects.jobs.create` is not recommended, as your job will always start in `us-central1`. Do not enter confidential information when you supply string values using the API. # IAM Permissions 1. Requires the `dataflow.jobs.create` permission on the project. 2. `resourcemanager.projects.get` (Specifically required for regional endpoints to resolve regional resource metadata)</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_jobs_update"><CopyableCode code="projects_locations_jobs_update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-location"><code>location</code></a>, <a href="#parameter-jobId"><code>jobId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a>, <a href="#parameter-job_id"><code>job_id</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the state of an existing Cloud Dataflow job. To update the state of an existing job, we recommend using `projects.locations.jobs.update` with a [regional endpoint] (https://cloud.google.com/dataflow/docs/concepts/regional-endpoints). Using `projects.jobs.update` is not recommended, as you can only update the state of jobs that are running in `us-central1`. # IAM Permissions 1. Requires the `dataflow.jobs.cancel` permission to cancel a job. 2. Requires the `dataflow.jobs.updateContents` permission to update runtime parameters.</td>
 </tr>
 <tr>
     <td><a href="#projects_jobs_update"><CopyableCode code="projects_jobs_update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-jobId"><code>jobId</code></a></td>
-    <td><a href="#parameter-location"><code>location</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-job_id"><code>job_id</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the state of an existing Cloud Dataflow job. To update the state of an existing job, we recommend using `projects.locations.jobs.update` with a [regional endpoint] (https://cloud.google.com/dataflow/docs/concepts/regional-endpoints). Using `projects.jobs.update` is not recommended, as you can only update the state of jobs that are running in `us-central1`. # IAM Permissions 1. Requires the `dataflow.jobs.cancel` permission to cancel a job. 2. Requires the `dataflow.jobs.updateContents` permission to update runtime parameters.</td>
 </tr>
 <tr>
     <td><a href="#projects_jobs_aggregated"><CopyableCode code="projects_jobs_aggregated" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-projectId"><code>projectId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-location"><code>location</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-view"><code>view</code></a></td>
+    <td><a href="#parameter-createTimeRange.endTime"><code>createTimeRange.endTime</code></a>, <a href="#parameter-createTimeRange.startTime"><code>createTimeRange.startTime</code></a>, <a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-filterExpression"><code>filterExpression</code></a>, <a href="#parameter-location"><code>location</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-regionalFanoutRequested"><code>regionalFanoutRequested</code></a>, <a href="#parameter-terminationTimeRange.endTime"><code>terminationTimeRange.endTime</code></a>, <a href="#parameter-terminationTimeRange.startTime"><code>terminationTimeRange.startTime</code></a>, <a href="#parameter-view"><code>view</code></a></td>
     <td>List the jobs of a project across all regions. **Note:** This method doesn't support filtering the list of jobs by name. # IAM Permissions Requires the `dataflow.jobs.list` permission on the project.</td>
 </tr>
 <tr>
     <td><a href="#projects_jobs_snapshot"><CopyableCode code="projects_jobs_snapshot" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-jobId"><code>jobId</code></a></td>
+    <td><a href="#parameter-jobId"><code>jobId</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
     <td></td>
     <td>Snapshot the state of a streaming job. # IAM Permissions Requires the `dataflow.jobs.snapshot` permission on the job.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_jobs_snapshot"><CopyableCode code="projects_locations_jobs_snapshot" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-location"><code>location</code></a>, <a href="#parameter-jobId"><code>jobId</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a>, <a href="#parameter-jobId"><code>jobId</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
     <td></td>
     <td>Snapshot the state of a streaming job. # IAM Permissions Requires the `dataflow.jobs.snapshot` permission on the job.</td>
 </tr>
@@ -792,6 +812,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-job_id">
+    <td><CopyableCode code="job_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: jobId)</td>
+</tr>
 <tr id="parameter-location">
     <td><CopyableCode code="location" /></td>
     <td><code>string</code></td>
@@ -800,12 +825,42 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-projectId">
     <td><CopyableCode code="projectId" /></td>
     <td><code>string</code></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
+</tr>
+<tr id="parameter-createTimeRange.endTime">
+    <td><CopyableCode code="createTimeRange.endTime" /></td>
+    <td><code>string (google-datetime)</code></td>
     <td></td>
+</tr>
+<tr id="parameter-createTimeRange.startTime">
+    <td><CopyableCode code="createTimeRange.startTime" /></td>
+    <td><code>string (google-datetime)</code></td>
+    <td></td>
+</tr>
+<tr id="parameter-create_time_range.end_time">
+    <td><CopyableCode code="create_time_range.end_time" /></td>
+    <td><code>string (google-datetime)</code></td>
+    <td> (wire: createTimeRange.endTime)</td>
+</tr>
+<tr id="parameter-create_time_range.start_time">
+    <td><CopyableCode code="create_time_range.start_time" /></td>
+    <td><code>string (google-datetime)</code></td>
+    <td> (wire: createTimeRange.startTime)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-filterExpression">
+    <td><CopyableCode code="filterExpression" /></td>
+    <td><code>string</code></td>
+    <td></td>
+</tr>
+<tr id="parameter-filter_expression">
+    <td><CopyableCode code="filter_expression" /></td>
+    <td><code>string</code></td>
+    <td> (wire: filterExpression)</td>
 </tr>
 <tr id="parameter-location">
     <td><CopyableCode code="location" /></td>
@@ -827,15 +882,55 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-replaceJobId">
-    <td><CopyableCode code="replaceJobId" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
+    <td><code>integer (int32)</code></td>
+    <td> (wire: pageSize)</td>
+</tr>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
+    <td> (wire: pageToken)</td>
+</tr>
+<tr id="parameter-regionalFanoutRequested">
+    <td><CopyableCode code="regionalFanoutRequested" /></td>
+    <td><code>boolean</code></td>
     <td></td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
-    <td><code>string (google-fieldmask)</code></td>
+<tr id="parameter-regional_fanout_requested">
+    <td><CopyableCode code="regional_fanout_requested" /></td>
+    <td><code>boolean</code></td>
+    <td> (wire: regionalFanoutRequested)</td>
+</tr>
+<tr id="parameter-replace_job_id">
+    <td><CopyableCode code="replace_job_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: replaceJobId)</td>
+</tr>
+<tr id="parameter-terminationTimeRange.endTime">
+    <td><CopyableCode code="terminationTimeRange.endTime" /></td>
+    <td><code>string (google-datetime)</code></td>
     <td></td>
+</tr>
+<tr id="parameter-terminationTimeRange.startTime">
+    <td><CopyableCode code="terminationTimeRange.startTime" /></td>
+    <td><code>string (google-datetime)</code></td>
+    <td></td>
+</tr>
+<tr id="parameter-termination_time_range.end_time">
+    <td><CopyableCode code="termination_time_range.end_time" /></td>
+    <td><code>string (google-datetime)</code></td>
+    <td> (wire: terminationTimeRange.endTime)</td>
+</tr>
+<tr id="parameter-termination_time_range.start_time">
+    <td><CopyableCode code="termination_time_range.start_time" /></td>
+    <td><code>string (google-datetime)</code></td>
+    <td> (wire: terminationTimeRange.startTime)</td>
+</tr>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
+    <td><code>string (google-fieldmask)</code></td>
+    <td> (wire: updateMask)</td>
 </tr>
 <tr id="parameter-view">
     <td><CopyableCode code="view" /></td>
@@ -864,6 +959,7 @@ Gets the state of the specified Cloud Dataflow job. To get the state of a job, w
 SELECT
 id,
 name,
+autoVmSelectionEnabled,
 clientRequestId,
 createTime,
 createdFromSnapshotId,
@@ -892,9 +988,9 @@ tempFiles,
 transformNameMapping,
 type
 FROM google.dataflow.jobs
-WHERE projectId = '{{ projectId }}' -- required
-AND location = '{{ location }}' -- required
-AND jobId = '{{ jobId }}' -- required
+WHERE location = '{{ location }}' -- required
+AND job_id = '{{ job_id }}' -- required
+AND projectId = '{{ projectId }}' -- required
 AND view = '{{ view }}'
 ;
 ```
@@ -907,6 +1003,7 @@ Gets the state of the specified Cloud Dataflow job. To get the state of a job, w
 SELECT
 id,
 name,
+autoVmSelectionEnabled,
 clientRequestId,
 createTime,
 createdFromSnapshotId,
@@ -935,8 +1032,8 @@ tempFiles,
 transformNameMapping,
 type
 FROM google.dataflow.jobs
-WHERE projectId = '{{ projectId }}' -- required
-AND jobId = '{{ jobId }}' -- required
+WHERE job_id = '{{ job_id }}' -- required
+AND projectId = '{{ projectId }}' -- required
 AND location = '{{ location }}'
 AND view = '{{ view }}'
 ;
@@ -950,6 +1047,7 @@ List the jobs of a project. To list the jobs of a project in a region, we recomm
 SELECT
 id,
 name,
+autoVmSelectionEnabled,
 clientRequestId,
 createTime,
 createdFromSnapshotId,
@@ -978,12 +1076,18 @@ tempFiles,
 transformNameMapping,
 type
 FROM google.dataflow.jobs
-WHERE projectId = '{{ projectId }}' -- required
-AND location = '{{ location }}' -- required
+WHERE location = '{{ location }}' -- required
+AND projectId = '{{ projectId }}' -- required
+AND create_time_range.end_time = '{{ create_time_range.end_time }}'
+AND create_time_range.start_time = '{{ create_time_range.start_time }}'
 AND filter = '{{ filter }}'
+AND filter_expression = '{{ filter_expression }}'
 AND name = '{{ name }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND regional_fanout_requested = '{{ regional_fanout_requested }}'
+AND termination_time_range.end_time = '{{ termination_time_range.end_time }}'
+AND termination_time_range.start_time = '{{ termination_time_range.start_time }}'
 AND view = '{{ view }}'
 ;
 ```
@@ -996,6 +1100,7 @@ List the jobs of a project. To list the jobs of a project in a region, we recomm
 SELECT
 id,
 name,
+autoVmSelectionEnabled,
 clientRequestId,
 createTime,
 createdFromSnapshotId,
@@ -1025,11 +1130,17 @@ transformNameMapping,
 type
 FROM google.dataflow.jobs
 WHERE projectId = '{{ projectId }}' -- required
+AND create_time_range.end_time = '{{ create_time_range.end_time }}'
+AND create_time_range.start_time = '{{ create_time_range.start_time }}'
 AND filter = '{{ filter }}'
+AND filter_expression = '{{ filter_expression }}'
 AND location = '{{ location }}'
 AND name = '{{ name }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND regional_fanout_requested = '{{ regional_fanout_requested }}'
+AND termination_time_range.end_time = '{{ termination_time_range.end_time }}'
+AND termination_time_range.start_time = '{{ termination_time_range.start_time }}'
 AND view = '{{ view }}'
 ;
 ```
@@ -1079,9 +1190,9 @@ data__stepsLocation,
 data__tempFiles,
 data__transformNameMapping,
 data__type,
-projectId,
 location,
-replaceJobId,
+projectId,
+replace_job_id,
 view
 )
 SELECT 
@@ -1111,13 +1222,14 @@ SELECT
 '{{ tempFiles }}',
 '{{ transformNameMapping }}',
 '{{ type }}',
-'{{ projectId }}',
 '{{ location }}',
-'{{ replaceJobId }}',
+'{{ projectId }}',
+'{{ replace_job_id }}',
 '{{ view }}'
 RETURNING
 id,
 name,
+autoVmSelectionEnabled,
 clientRequestId,
 createTime,
 createdFromSnapshotId,
@@ -1182,7 +1294,7 @@ data__transformNameMapping,
 data__type,
 projectId,
 location,
-replaceJobId,
+replace_job_id,
 view
 )
 SELECT 
@@ -1214,11 +1326,12 @@ SELECT
 '{{ type }}',
 '{{ projectId }}',
 '{{ location }}',
-'{{ replaceJobId }}',
+'{{ replace_job_id }}',
 '{{ view }}'
 RETURNING
 id,
 name,
+autoVmSelectionEnabled,
 clientRequestId,
 createTime,
 createdFromSnapshotId,
@@ -1254,11 +1367,11 @@ type
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: jobs
   props:
-    - name: projectId
-      value: "{{ projectId }}"
-      description: Required parameter for the jobs resource.
     - name: location
       value: "{{ location }}"
+      description: Required parameter for the jobs resource.
+    - name: projectId
+      value: "{{ projectId }}"
       description: Required parameter for the jobs resource.
     - name: clientRequestId
       value: "{{ clientRequestId }}"
@@ -1374,7 +1487,7 @@ type
         The unique ID of this job. This field is set by the Dataflow service when the job is created, and is immutable for the life of the job.
     - name: jobMetadata
       description: |
-        This field is populated by the Dataflow service to support filtering jobs by the metadata values provided here. Populated for ListJobs and all GetJob views SUMMARY and higher.
+        This field is populated by the Dataflow service to support filtering jobs by the metadata values provided here. Populated for \`ListJobs\` and all \`GetJob\` views \`SUMMARY\` and higher.
       value:
         bigTableDetails:
           - instanceId: "{{ instanceId }}"
@@ -1420,7 +1533,7 @@ type
         Optional. The user-specified Dataflow job name. Only one active job with a given name can exist in a project within one region at any given time. Jobs in different regions can have the same name. If a caller attempts to create a job with the same name as an active job that already exists, the attempt returns the existing job. The name must match the regular expression \`[a-z]([-a-z0-9]{0,1022}[a-z0-9])?\`
     - name: pipelineDescription
       description: |
-        Preliminary field: The format of this data may change at any time. A description of the user pipeline and stages through which it is executed. Created by Cloud Dataflow service. Only retrieved with JOB_VIEW_DESCRIPTION or JOB_VIEW_ALL.
+        Preliminary field: The format of this data may change at any time. A description of the user pipeline and stages through which it is executed. Created by Cloud Dataflow service. Only retrieved with \`JOB_VIEW_DESCRIPTION\` or \`JOB_VIEW_ALL\`.
       value:
         displayData:
           - boolValue: {{ boolValue }}
@@ -1508,7 +1621,7 @@ type
         The timestamp when the job was started (transitioned to JOB_STATE_PENDING). Flexible resource scheduling jobs are started with some delay after job creation, so start_time is unset before start and is updated when the job is started by the Cloud Dataflow service. For other jobs, start_time always equals to create_time and is immutable and set by the Cloud Dataflow service.
     - name: steps
       description: |
-        Exactly one of step or steps_location should be specified. The top-level steps that constitute the entire job. Only retrieved with JOB_VIEW_ALL.
+        Exactly one of step or steps_location should be specified. The top-level steps that constitute the entire job. Only retrieved with \`JOB_VIEW_ALL\`.
       value:
         - kind: "{{ kind }}"
           name: "{{ name }}"
@@ -1531,8 +1644,8 @@ type
       description: |
         Optional. The type of Dataflow job.
       valid_values: ['JOB_TYPE_UNKNOWN', 'JOB_TYPE_BATCH', 'JOB_TYPE_STREAMING']
-    - name: replaceJobId
-      value: "{{ replaceJobId }}"
+    - name: replace_job_id
+      value: "{{ replace_job_id }}"
     - name: view
       value: "{{ view }}"
 `}</CodeBlock>
@@ -1584,13 +1697,14 @@ data__tempFiles = '{{ tempFiles }}',
 data__transformNameMapping = '{{ transformNameMapping }}',
 data__type = '{{ type }}'
 WHERE 
-projectId = '{{ projectId }}' --required
-AND location = '{{ location }}' --required
-AND jobId = '{{ jobId }}' --required
-AND updateMask = '{{ updateMask}}'
+location = '{{ location }}' --required
+AND job_id = '{{ job_id }}' --required
+AND projectId = '{{ projectId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 id,
 name,
+autoVmSelectionEnabled,
 clientRequestId,
 createTime,
 createdFromSnapshotId,
@@ -1654,13 +1768,14 @@ data__tempFiles = '{{ tempFiles }}',
 data__transformNameMapping = '{{ transformNameMapping }}',
 data__type = '{{ type }}'
 WHERE 
-projectId = '{{ projectId }}' --required
-AND jobId = '{{ jobId }}' --required
+job_id = '{{ job_id }}' --required
+AND projectId = '{{ projectId }}' --required
 AND location = '{{ location}}'
-AND updateMask = '{{ updateMask}}'
+AND update_mask = '{{ update_mask}}'
 RETURNING
 id,
 name,
+autoVmSelectionEnabled,
 clientRequestId,
 createTime,
 createdFromSnapshotId,
@@ -1695,6 +1810,8 @@ type;
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
     defaultValue="projects_jobs_aggregated"
     values={[
@@ -1710,11 +1827,17 @@ List the jobs of a project across all regions. **Note:** This method doesn't sup
 ```sql
 EXEC google.dataflow.jobs.projects_jobs_aggregated 
 @projectId='{{ projectId }}' --required, 
+@createTimeRange.endTime='{{ createTimeRange.endTime }}', 
+@createTimeRange.startTime='{{ createTimeRange.startTime }}', 
 @filter='{{ filter }}', 
+@filterExpression='{{ filterExpression }}', 
 @location='{{ location }}', 
 @name='{{ name }}', 
 @pageSize='{{ pageSize }}', 
 @pageToken='{{ pageToken }}', 
+@regionalFanoutRequested={{ regionalFanoutRequested }}, 
+@terminationTimeRange.endTime='{{ terminationTimeRange.endTime }}', 
+@terminationTimeRange.startTime='{{ terminationTimeRange.startTime }}', 
 @view='{{ view }}'
 ;
 ```
@@ -1725,8 +1848,8 @@ Snapshot the state of a streaming job. # IAM Permissions Requires the `dataflow.
 
 ```sql
 EXEC google.dataflow.jobs.projects_jobs_snapshot 
-@projectId='{{ projectId }}' --required, 
-@jobId='{{ jobId }}' --required 
+@jobId='{{ jobId }}' --required, 
+@projectId='{{ projectId }}' --required 
 @@json=
 '{
 "description": "{{ description }}", 
@@ -1743,9 +1866,9 @@ Snapshot the state of a streaming job. # IAM Permissions Requires the `dataflow.
 
 ```sql
 EXEC google.dataflow.jobs.projects_locations_jobs_snapshot 
-@projectId='{{ projectId }}' --required, 
 @location='{{ location }}' --required, 
-@jobId='{{ jobId }}' --required 
+@jobId='{{ jobId }}' --required, 
+@projectId='{{ projectId }}' --required 
 @@json=
 '{
 "description": "{{ description }}", 

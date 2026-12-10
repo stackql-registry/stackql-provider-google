@@ -102,21 +102,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_collections_engines_assistants_agents_a2a_v1_tasks_get"><CopyableCode code="projects_locations_collections_engines_assistants_agents_a2a_v1_tasks_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-enginesId"><code>enginesId</code></a>, <a href="#parameter-assistantsId"><code>assistantsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-tasksId"><code>tasksId</code></a></td>
-    <td><a href="#parameter-historyLength"><code>historyLength</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-engines_id"><code>engines_id</code></a>, <a href="#parameter-assistants_id"><code>assistants_id</code></a>, <a href="#parameter-agents_id"><code>agents_id</code></a>, <a href="#parameter-tasks_id"><code>tasks_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-history_length"><code>history_length</code></a></td>
     <td>Get the current state of a task from the agent.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_engines_assistants_agents_a2a_v1_tasks_cancel"><CopyableCode code="projects_locations_collections_engines_assistants_agents_a2a_v1_tasks_cancel" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-enginesId"><code>enginesId</code></a>, <a href="#parameter-assistantsId"><code>assistantsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-tasksId"><code>tasksId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-enginesId"><code>enginesId</code></a>, <a href="#parameter-assistantsId"><code>assistantsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-tasksId"><code>tasksId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Cancel a task from the agent. If supported one should expect no more task updates for the task.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_engines_assistants_agents_a2a_v1_tasks_subscribe"><CopyableCode code="projects_locations_collections_engines_assistants_agents_a2a_v1_tasks_subscribe" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-enginesId"><code>enginesId</code></a>, <a href="#parameter-assistantsId"><code>assistantsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-tasksId"><code>tasksId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-enginesId"><code>enginesId</code></a>, <a href="#parameter-assistantsId"><code>assistantsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-tasksId"><code>tasksId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>TaskSubscription is a streaming call that will return a stream of task update events. This attaches the stream to an existing in process task. If the task is complete the stream will return the completed task (like GetTask) and close the stream.</td>
 </tr>
@@ -141,40 +141,70 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-agents_id">
+    <td><CopyableCode code="agents_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: agentsId)</td>
+</tr>
 <tr id="parameter-assistantsId">
     <td><CopyableCode code="assistantsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-assistants_id">
+    <td><CopyableCode code="assistants_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: assistantsId)</td>
 </tr>
 <tr id="parameter-collectionsId">
     <td><CopyableCode code="collectionsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-collections_id">
+    <td><CopyableCode code="collections_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: collectionsId)</td>
+</tr>
 <tr id="parameter-enginesId">
     <td><CopyableCode code="enginesId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-engines_id">
+    <td><CopyableCode code="engines_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: enginesId)</td>
 </tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-tasksId">
     <td><CopyableCode code="tasksId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-historyLength">
-    <td><CopyableCode code="historyLength" /></td>
+<tr id="parameter-tasks_id">
+    <td><CopyableCode code="tasks_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: tasksId)</td>
+</tr>
+<tr id="parameter-history_length">
+    <td><CopyableCode code="history_length" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: historyLength)</td>
 </tr>
 </tbody>
 </table>
@@ -200,14 +230,14 @@ history,
 metadata,
 status
 FROM google.discoveryengine.tasks
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND collectionsId = '{{ collectionsId }}' -- required
-AND enginesId = '{{ enginesId }}' -- required
-AND assistantsId = '{{ assistantsId }}' -- required
-AND agentsId = '{{ agentsId }}' -- required
-AND tasksId = '{{ tasksId }}' -- required
-AND historyLength = '{{ historyLength }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND collections_id = '{{ collections_id }}' -- required
+AND engines_id = '{{ engines_id }}' -- required
+AND assistants_id = '{{ assistants_id }}' -- required
+AND agents_id = '{{ agents_id }}' -- required
+AND tasks_id = '{{ tasks_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND history_length = '{{ history_length }}'
 ;
 ```
 </TabItem>
@@ -215,6 +245,8 @@ AND historyLength = '{{ historyLength }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_locations_collections_engines_assistants_agents_a2a_v1_tasks_cancel"
@@ -229,13 +261,13 @@ Cancel a task from the agent. If supported one should expect no more task update
 
 ```sql
 EXEC google.discoveryengine.tasks.projects_locations_collections_engines_assistants_agents_a2a_v1_tasks_cancel 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @collectionsId='{{ collectionsId }}' --required, 
 @enginesId='{{ enginesId }}' --required, 
 @assistantsId='{{ assistantsId }}' --required, 
 @agentsId='{{ agentsId }}' --required, 
-@tasksId='{{ tasksId }}' --required
+@tasksId='{{ tasksId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -245,13 +277,13 @@ TaskSubscription is a streaming call that will return a stream of task update ev
 
 ```sql
 EXEC google.discoveryengine.tasks.projects_locations_collections_engines_assistants_agents_a2a_v1_tasks_subscribe 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @collectionsId='{{ collectionsId }}' --required, 
 @enginesId='{{ enginesId }}' --required, 
 @assistantsId='{{ assistantsId }}' --required, 
 @agentsId='{{ agentsId }}' --required, 
-@tasksId='{{ tasksId }}' --required
+@tasksId='{{ tasksId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>

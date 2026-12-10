@@ -51,9 +51,16 @@ The following methods are available for this resource:
 </thead>
 <tbody>
 <tr>
+    <td><a href="#global_addresses_test_iam_permissions"><CopyableCode code="global_addresses_test_iam_permissions" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-resource"><code>resource</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td></td>
+    <td>Returns permissions that a caller has on the specified resource.</td>
+</tr>
+<tr>
     <td><a href="#test_iam_permissions"><CopyableCode code="test_iam_permissions" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-resource"><code>resource</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-resource"><code>resource</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td></td>
     <td>Returns permissions that a caller has on the specified resource.</td>
 </tr>
@@ -76,7 +83,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-region">
     <td><CopyableCode code="region" /></td>
@@ -93,21 +100,39 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
-    defaultValue="test_iam_permissions"
+    defaultValue="global_addresses_test_iam_permissions"
     values={[
+        { label: 'global_addresses_test_iam_permissions', value: 'global_addresses_test_iam_permissions' },
         { label: 'test_iam_permissions', value: 'test_iam_permissions' }
     ]}
 >
+<TabItem value="global_addresses_test_iam_permissions">
+
+Returns permissions that a caller has on the specified resource.
+
+```sql
+EXEC google.compute.addresses_iam_policies.global_addresses_test_iam_permissions 
+@resource='{{ resource }}' --required, 
+@project='{{ project }}' --required 
+@@json=
+'{
+"permissions": "{{ permissions }}"
+}'
+;
+```
+</TabItem>
 <TabItem value="test_iam_permissions">
 
 Returns permissions that a caller has on the specified resource.
 
 ```sql
 EXEC google.compute.addresses_iam_policies.test_iam_permissions 
-@project='{{ project }}' --required, 
 @region='{{ region }}' --required, 
-@resource='{{ resource }}' --required 
+@resource='{{ resource }}' --required, 
+@project='{{ project }}' --required 
 @@json=
 '{
 "permissions": "{{ permissions }}"

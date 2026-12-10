@@ -162,35 +162,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_developers_get"><CopyableCode code="organizations_developers_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-developersId"><code>developersId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-developers_id"><code>developers_id</code></a></td>
     <td><a href="#parameter-action"><code>action</code></a></td>
     <td>Returns the developer details, including the developer's name, email address, apps, and other information. **Note**: The response includes only the first 100 developer apps.</td>
 </tr>
 <tr>
     <td><a href="#organizations_developers_list"><CopyableCode code="organizations_developers_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
-    <td><a href="#parameter-app"><code>app</code></a>, <a href="#parameter-count"><code>count</code></a>, <a href="#parameter-expand"><code>expand</code></a>, <a href="#parameter-ids"><code>ids</code></a>, <a href="#parameter-includeCompany"><code>includeCompany</code></a>, <a href="#parameter-startKey"><code>startKey</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
+    <td><a href="#parameter-app"><code>app</code></a>, <a href="#parameter-count"><code>count</code></a>, <a href="#parameter-expand"><code>expand</code></a>, <a href="#parameter-ids"><code>ids</code></a>, <a href="#parameter-include_company"><code>include_company</code></a>, <a href="#parameter-start_key"><code>start_key</code></a></td>
     <td>Lists all developers in an organization by email address. By default, the response does not include company developers. Set the `includeCompany` query parameter to `true` to include company developers. **Note**: A maximum of 1000 developers are returned in the response. You paginate the list of developers returned using the `startKey` and `count` query parameters.</td>
 </tr>
 <tr>
     <td><a href="#organizations_developers_create"><CopyableCode code="organizations_developers_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
     <td></td>
     <td>Creates a developer. Once created, the developer can register an app and obtain an API key. At creation time, a developer is set as `active`. To change the developer status, use the SetDeveloperStatus API.</td>
 </tr>
 <tr>
     <td><a href="#organizations_developers_update"><CopyableCode code="organizations_developers_update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-developersId"><code>developersId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-developers_id"><code>developers_id</code></a></td>
     <td></td>
     <td>Updates a developer. This API replaces the existing developer details with those specified in the request. Include or exclude any existing details that you want to retain or delete, respectively. The custom attribute limit is 18. **Note**: OAuth access tokens and Key Management Service (KMS) entities (apps, developers, and API products) are cached for 180 seconds (current default). Any custom attributes associated with these entities are cached for at least 180 seconds after the entity is accessed at runtime. Therefore, an `ExpiresIn` element on the OAuthV2 policy won't be able to expire an access token in less than 180 seconds. **Note:** We recommend that you avoid making concurrent update requests for the same resource. Near-simultaneous writes to the same entity can result in conflicts and unexpected behavior. Ensure operations are sequential when modifying a single resource.</td>
 </tr>
 <tr>
     <td><a href="#organizations_developers_delete"><CopyableCode code="organizations_developers_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-developersId"><code>developersId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-developers_id"><code>developers_id</code></a></td>
     <td></td>
     <td>Deletes a developer. All apps and API keys associated with the developer are also removed. **Warning**: This API will permanently delete the developer and related artifacts. To avoid permanently deleting developers and their artifacts, set the developer status to `inactive` using the SetDeveloperStatus API. **Note**: The delete operation is asynchronous. The developer is deleted immediately, but its associated resources, such as apps and API keys, may take anywhere from a few seconds to a few minutes to be deleted.</td>
 </tr>
@@ -229,10 +229,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-developers_id">
+    <td><CopyableCode code="developers_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: developersId)</td>
+</tr>
 <tr id="parameter-organizationsId">
     <td><CopyableCode code="organizationsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: organizationsId)</td>
 </tr>
 <tr id="parameter-action">
     <td><CopyableCode code="action" /></td>
@@ -259,15 +269,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-includeCompany">
-    <td><CopyableCode code="includeCompany" /></td>
+<tr id="parameter-include_company">
+    <td><CopyableCode code="include_company" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: includeCompany)</td>
 </tr>
-<tr id="parameter-startKey">
-    <td><CopyableCode code="startKey" /></td>
+<tr id="parameter-start_key">
+    <td><CopyableCode code="start_key" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: startKey)</td>
 </tr>
 </tbody>
 </table>
@@ -302,8 +312,8 @@ organizationName,
 status,
 userName
 FROM google.apigee.developers
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND developersId = '{{ developersId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND developers_id = '{{ developers_id }}' -- required
 AND action = '{{ action }}'
 ;
 ```
@@ -316,13 +326,13 @@ Lists all developers in an organization by email address. By default, the respon
 SELECT
 developer
 FROM google.apigee.developers
-WHERE organizationsId = '{{ organizationsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
 AND app = '{{ app }}'
 AND count = '{{ count }}'
 AND expand = '{{ expand }}'
 AND ids = '{{ ids }}'
-AND includeCompany = '{{ includeCompany }}'
-AND startKey = '{{ startKey }}'
+AND include_company = '{{ include_company }}'
+AND start_key = '{{ start_key }}'
 ;
 ```
 </TabItem>
@@ -354,7 +364,7 @@ data__email,
 data__firstName,
 data__lastName,
 data__userName,
-organizationsId
+organizations_id
 )
 SELECT 
 '{{ accessType }}',
@@ -367,7 +377,7 @@ SELECT
 '{{ firstName }}',
 '{{ lastName }}',
 '{{ userName }}',
-'{{ organizationsId }}'
+'{{ organizations_id }}'
 RETURNING
 accessType,
 appFamily,
@@ -391,8 +401,8 @@ userName
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: developers
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the developers resource.
     - name: accessType
       value: "{{ accessType }}"
@@ -470,8 +480,8 @@ data__firstName = '{{ firstName }}',
 data__lastName = '{{ lastName }}',
 data__userName = '{{ userName }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND developersId = '{{ developersId }}' --required
+organizations_id = '{{ organizations_id }}' --required
+AND developers_id = '{{ developers_id }}' --required
 RETURNING
 accessType,
 appFamily,
@@ -506,8 +516,8 @@ Deletes a developer. All apps and API keys associated with the developer are als
 
 ```sql
 DELETE FROM google.apigee.developers
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND developersId = '{{ developersId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND developers_id = '{{ developers_id }}' --required
 ;
 ```
 </TabItem>
@@ -515,6 +525,8 @@ AND developersId = '{{ developersId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="organizations_developers_attributes"

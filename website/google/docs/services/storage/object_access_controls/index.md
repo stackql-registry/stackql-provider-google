@@ -163,42 +163,42 @@ The following methods are available for this resource:
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-bucket"><code>bucket</code></a>, <a href="#parameter-object"><code>object</code></a>, <a href="#parameter-entity"><code>entity</code></a></td>
-    <td><a href="#parameter-generation"><code>generation</code></a>, <a href="#parameter-userProject"><code>userProject</code></a></td>
+    <td><a href="#parameter-generation"><code>generation</code></a>, <a href="#parameter-user_project"><code>user_project</code></a></td>
     <td>Returns the ACL entry for the specified entity on the specified object.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-bucket"><code>bucket</code></a>, <a href="#parameter-object"><code>object</code></a></td>
-    <td><a href="#parameter-generation"><code>generation</code></a>, <a href="#parameter-userProject"><code>userProject</code></a></td>
+    <td><a href="#parameter-generation"><code>generation</code></a>, <a href="#parameter-user_project"><code>user_project</code></a></td>
     <td>Retrieves ACL entries on the specified object.</td>
 </tr>
 <tr>
     <td><a href="#insert"><CopyableCode code="insert" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-bucket"><code>bucket</code></a>, <a href="#parameter-object"><code>object</code></a></td>
-    <td><a href="#parameter-generation"><code>generation</code></a>, <a href="#parameter-userProject"><code>userProject</code></a></td>
+    <td><a href="#parameter-generation"><code>generation</code></a>, <a href="#parameter-user_project"><code>user_project</code></a></td>
     <td>Creates a new ACL entry on the specified object.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-bucket"><code>bucket</code></a>, <a href="#parameter-object"><code>object</code></a>, <a href="#parameter-entity"><code>entity</code></a></td>
-    <td><a href="#parameter-generation"><code>generation</code></a>, <a href="#parameter-userProject"><code>userProject</code></a></td>
+    <td><a href="#parameter-generation"><code>generation</code></a>, <a href="#parameter-user_project"><code>user_project</code></a></td>
     <td>Patches an ACL entry on the specified object.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-bucket"><code>bucket</code></a>, <a href="#parameter-object"><code>object</code></a>, <a href="#parameter-entity"><code>entity</code></a></td>
-    <td><a href="#parameter-generation"><code>generation</code></a>, <a href="#parameter-userProject"><code>userProject</code></a></td>
+    <td><a href="#parameter-generation"><code>generation</code></a>, <a href="#parameter-user_project"><code>user_project</code></a></td>
     <td>Updates an ACL entry on the specified object.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-bucket"><code>bucket</code></a>, <a href="#parameter-object"><code>object</code></a>, <a href="#parameter-entity"><code>entity</code></a></td>
-    <td><a href="#parameter-generation"><code>generation</code></a>, <a href="#parameter-userProject"><code>userProject</code></a></td>
+    <td><a href="#parameter-generation"><code>generation</code></a>, <a href="#parameter-user_project"><code>user_project</code></a></td>
     <td>Permanently deletes the ACL entry for the specified entity on the specified object.</td>
 </tr>
 </tbody>
@@ -237,10 +237,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string (int64)</code></td>
     <td></td>
 </tr>
-<tr id="parameter-userProject">
-    <td><CopyableCode code="userProject" /></td>
+<tr id="parameter-user_project">
+    <td><CopyableCode code="user_project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: userProject)</td>
 </tr>
 </tbody>
 </table>
@@ -278,7 +278,7 @@ WHERE bucket = '{{ bucket }}' -- required
 AND object = '{{ object }}' -- required
 AND entity = '{{ entity }}' -- required
 AND generation = '{{ generation }}'
-AND userProject = '{{ userProject }}'
+AND user_project = '{{ user_project }}'
 ;
 ```
 </TabItem>
@@ -294,7 +294,7 @@ FROM google.storage.object_access_controls
 WHERE bucket = '{{ bucket }}' -- required
 AND object = '{{ object }}' -- required
 AND generation = '{{ generation }}'
-AND userProject = '{{ userProject }}'
+AND user_project = '{{ user_project }}'
 ;
 ```
 </TabItem>
@@ -332,7 +332,7 @@ data__selfLink,
 bucket,
 object,
 generation,
-userProject
+user_project
 )
 SELECT 
 '{{ bucket }}',
@@ -351,7 +351,7 @@ SELECT
 '{{ bucket }}',
 '{{ object }}',
 '{{ generation }}',
-'{{ userProject }}'
+'{{ user_project }}'
 RETURNING
 id,
 bucket,
@@ -448,8 +448,8 @@ selfLink
         The link to this access-control entry.
     - name: generation
       value: "{{ generation }}"
-    - name: userProject
-      value: "{{ userProject }}"
+    - name: user_project
+      value: "{{ user_project }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -489,7 +489,7 @@ bucket = '{{ bucket }}' --required
 AND object = '{{ object }}' --required
 AND entity = '{{ entity }}' --required
 AND generation = '{{ generation}}'
-AND userProject = '{{ userProject}}'
+AND user_project = '{{ user_project}}'
 RETURNING
 id,
 bucket,
@@ -542,7 +542,7 @@ bucket = '{{ bucket }}' --required
 AND object = '{{ object }}' --required
 AND entity = '{{ entity }}' --required
 AND generation = '{{ generation}}'
-AND userProject = '{{ userProject}}'
+AND user_project = '{{ user_project}}'
 RETURNING
 id,
 bucket,
@@ -580,7 +580,7 @@ WHERE bucket = '{{ bucket }}' --required
 AND object = '{{ object }}' --required
 AND entity = '{{ entity }}' --required
 AND generation = '{{ generation }}'
-AND userProject = '{{ userProject }}'
+AND user_project = '{{ user_project }}'
 ;
 ```
 </TabItem>

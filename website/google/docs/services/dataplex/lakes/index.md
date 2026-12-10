@@ -207,35 +207,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_lakes_get"><CopyableCode code="projects_locations_lakes_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-lakesId"><code>lakesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-lakes_id"><code>lakes_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Retrieves a lake resource.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_lakes_list"><CopyableCode code="projects_locations_lakes_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists lake resources in a project and location.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_lakes_create"><CopyableCode code="projects_locations_lakes_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-lakeId"><code>lakeId</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-lake_id"><code>lake_id</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Creates a lake resource.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_lakes_patch"><CopyableCode code="projects_locations_lakes_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-lakesId"><code>lakesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-lakes_id"><code>lakes_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Updates a lake resource.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_lakes_delete"><CopyableCode code="projects_locations_lakes_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-lakesId"><code>lakesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-lakes_id"><code>lakes_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a lake resource. All zones within the lake must be deleted before the lake can be deleted.</td>
 </tr>
@@ -255,55 +255,55 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-lakesId">
-    <td><CopyableCode code="lakesId" /></td>
+<tr id="parameter-lakes_id">
+    <td><CopyableCode code="lakes_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: lakesId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-lakeId">
-    <td><CopyableCode code="lakeId" /></td>
+<tr id="parameter-lake_id">
+    <td><CopyableCode code="lake_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: lakeId)</td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
-<tr id="parameter-validateOnly">
-    <td><CopyableCode code="validateOnly" /></td>
+<tr id="parameter-validate_only">
+    <td><CopyableCode code="validate_only" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: validateOnly)</td>
 </tr>
 </tbody>
 </table>
@@ -336,9 +336,9 @@ state,
 uid,
 updateTime
 FROM google.dataplex.lakes
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND lakesId = '{{ lakesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND lakes_id = '{{ lakes_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -361,12 +361,12 @@ state,
 uid,
 updateTime
 FROM google.dataplex.lakes
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -392,20 +392,20 @@ data__description,
 data__displayName,
 data__labels,
 data__metastore,
+locations_id,
 projectsId,
-locationsId,
-lakeId,
-validateOnly
+lake_id,
+validate_only
 )
 SELECT 
 '{{ description }}',
 '{{ displayName }}',
 '{{ labels }}',
 '{{ metastore }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ lakeId }}',
-'{{ validateOnly }}'
+'{{ lake_id }}',
+'{{ validate_only }}'
 RETURNING
 name,
 done,
@@ -420,11 +420,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: lakes
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the lakes resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the lakes resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the lakes resource.
     - name: description
       value: "{{ description }}"
@@ -443,10 +443,10 @@ response
         Optional. Settings to manage lake and Dataproc Metastore service instance association.
       value:
         service: "{{ service }}"
-    - name: lakeId
-      value: "{{ lakeId }}"
-    - name: validateOnly
-      value: {{ validateOnly }}
+    - name: lake_id
+      value: "{{ lake_id }}"
+    - name: validate_only
+      value: {{ validate_only }}
 `}</CodeBlock>
 
 </TabItem>
@@ -473,11 +473,11 @@ data__displayName = '{{ displayName }}',
 data__labels = '{{ labels }}',
 data__metastore = '{{ metastore }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND lakesId = '{{ lakesId }}' --required
-AND updateMask = '{{ updateMask}}'
-AND validateOnly = {{ validateOnly}}
+locations_id = '{{ locations_id }}' --required
+AND lakes_id = '{{ lakes_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
+AND validate_only = {{ validate_only}}
 RETURNING
 name,
 done,
@@ -503,9 +503,9 @@ Deletes a lake resource. All zones within the lake must be deleted before the la
 
 ```sql
 DELETE FROM google.dataplex.lakes
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND lakesId = '{{ lakesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND lakes_id = '{{ lakes_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

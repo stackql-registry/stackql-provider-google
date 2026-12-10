@@ -87,7 +87,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-effectiveTagBindingCollectionsId"><code>effectiveTagBindingCollectionsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-effective_tag_binding_collections_id"><code>effective_tag_binding_collections_id</code></a></td>
     <td></td>
     <td>Returns effective tag bindings on a GCP resource.</td>
 </tr>
@@ -107,15 +107,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-effectiveTagBindingCollectionsId">
-    <td><CopyableCode code="effectiveTagBindingCollectionsId" /></td>
+<tr id="parameter-effective_tag_binding_collections_id">
+    <td><CopyableCode code="effective_tag_binding_collections_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: effectiveTagBindingCollectionsId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 </tbody>
 </table>
@@ -138,8 +138,8 @@ name,
 effectiveTags,
 fullResourceName
 FROM google.cloudresourcemanager.effective_tag_binding_collections
-WHERE locationsId = '{{ locationsId }}' -- required
-AND effectiveTagBindingCollectionsId = '{{ effectiveTagBindingCollectionsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND effective_tag_binding_collections_id = '{{ effective_tag_binding_collections_id }}' -- required
 ;
 ```
 </TabItem>

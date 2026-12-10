@@ -147,35 +147,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a>, <a href="#parameter-aclsId"><code>aclsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-clusters_id"><code>clusters_id</code></a>, <a href="#parameter-acls_id"><code>acls_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Returns the properties of a single acl.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-clusters_id"><code>clusters_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists the acls in a given cluster.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a></td>
-    <td><a href="#parameter-aclId"><code>aclId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-clusters_id"><code>clusters_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-acl_id"><code>acl_id</code></a></td>
     <td>Creates a new acl in the given project, location, and cluster.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a>, <a href="#parameter-aclsId"><code>aclsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-clusters_id"><code>clusters_id</code></a>, <a href="#parameter-acls_id"><code>acls_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the properties of a single acl.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a>, <a href="#parameter-aclsId"><code>aclsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-clusters_id"><code>clusters_id</code></a>, <a href="#parameter-acls_id"><code>acls_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes an acl.</td>
 </tr>
@@ -195,45 +195,45 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-aclsId">
-    <td><CopyableCode code="aclsId" /></td>
+<tr id="parameter-acls_id">
+    <td><CopyableCode code="acls_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: aclsId)</td>
 </tr>
-<tr id="parameter-clustersId">
-    <td><CopyableCode code="clustersId" /></td>
+<tr id="parameter-clusters_id">
+    <td><CopyableCode code="clusters_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: clustersId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-aclId">
-    <td><CopyableCode code="aclId" /></td>
+<tr id="parameter-acl_id">
+    <td><CopyableCode code="acl_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: aclId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -260,10 +260,10 @@ patternType,
 resourceName,
 resourceType
 FROM google.managedkafka.acls
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND clustersId = '{{ clustersId }}' -- required
-AND aclsId = '{{ aclsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND clusters_id = '{{ clusters_id }}' -- required
+AND acls_id = '{{ acls_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -280,11 +280,11 @@ patternType,
 resourceName,
 resourceType
 FROM google.managedkafka.acls
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND clustersId = '{{ clustersId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND clusters_id = '{{ clusters_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -309,19 +309,19 @@ INSERT INTO google.managedkafka.acls (
 data__aclEntries,
 data__etag,
 data__name,
+locations_id,
+clusters_id,
 projectsId,
-locationsId,
-clustersId,
-aclId
+acl_id
 )
 SELECT 
 '{{ aclEntries }}',
 '{{ etag }}',
 '{{ name }}',
+'{{ locations_id }}',
+'{{ clusters_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ clustersId }}',
-'{{ aclId }}'
+'{{ acl_id }}'
 RETURNING
 name,
 aclEntries,
@@ -337,14 +337,14 @@ resourceType
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: acls
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the acls resource.
+    - name: clusters_id
+      value: "{{ clusters_id }}"
+      description: Required parameter for the acls resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the acls resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the acls resource.
-    - name: clustersId
-      value: "{{ clustersId }}"
       description: Required parameter for the acls resource.
     - name: aclEntries
       description: |
@@ -362,8 +362,8 @@ resourceType
       value: "{{ name }}"
       description: |
         Identifier. The name for the acl. Represents a single Resource Pattern. Structured like: projects/{project}/locations/{location}/clusters/{cluster}/acls/{acl_id} The structure of \`acl_id\` defines the Resource Pattern (resource_type, resource_name, pattern_type) of the acl. \`acl_id\` is structured like one of the following: For acls on the cluster: \`cluster\` For acls on a single resource within the cluster: \`topic/{resource_name}\` \`consumerGroup/{resource_name}\` \`transactionalId/{resource_name}\` For acls on all resources that match a prefix: \`topicPrefixed/{resource_name}\` \`consumerGroupPrefixed/{resource_name}\` \`transactionalIdPrefixed/{resource_name}\` For acls on all resources of a given type (i.e. the wildcard literal "*"): \`allTopics\` (represents \`topic/*\`) \`allConsumerGroups\` (represents \`consumerGroup/*\`) \`allTransactionalIds\` (represents \`transactionalId/*\`)
-    - name: aclId
-      value: "{{ aclId }}"
+    - name: acl_id
+      value: "{{ acl_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -389,11 +389,11 @@ data__aclEntries = '{{ aclEntries }}',
 data__etag = '{{ etag }}',
 data__name = '{{ name }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND clustersId = '{{ clustersId }}' --required
-AND aclsId = '{{ aclsId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND clusters_id = '{{ clusters_id }}' --required
+AND acls_id = '{{ acls_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 aclEntries,
@@ -420,10 +420,10 @@ Deletes an acl.
 
 ```sql
 DELETE FROM google.managedkafka.acls
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND clustersId = '{{ clustersId }}' --required
-AND aclsId = '{{ aclsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND clusters_id = '{{ clusters_id }}' --required
+AND acls_id = '{{ acls_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

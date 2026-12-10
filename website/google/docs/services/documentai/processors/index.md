@@ -207,63 +207,63 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_processors_get"><CopyableCode code="projects_locations_processors_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-processorsId"><code>processorsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-processors_id"><code>processors_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a processor detail.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_processors_list"><CopyableCode code="projects_locations_processors_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all processors which belong to this project.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_processors_create"><CopyableCode code="projects_locations_processors_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates a processor from the ProcessorType provided. The processor will be at `ENABLED` state by default after its creation. Note that this method requires the `documentai.processors.create` permission on the project, which is highly privileged. A user or service account with this permission can create new processors that can interact with any gcs bucket in your project.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_processors_delete"><CopyableCode code="projects_locations_processors_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-processorsId"><code>processorsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-processors_id"><code>processors_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes the processor, unloads all deployed model artifacts if it was enabled and then deletes all artifacts associated with this processor.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_processors_batch_process"><CopyableCode code="projects_locations_processors_batch_process" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-processorsId"><code>processorsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-processorsId"><code>processorsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>LRO endpoint to batch process many documents. The output is written to Cloud Storage as JSON in the [Document] format.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_processors_disable"><CopyableCode code="projects_locations_processors_disable" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-processorsId"><code>processorsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-processorsId"><code>processorsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Disables a processor</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_processors_enable"><CopyableCode code="projects_locations_processors_enable" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-processorsId"><code>processorsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-processorsId"><code>processorsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Enables a processor</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_processors_process"><CopyableCode code="projects_locations_processors_process" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-processorsId"><code>processorsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-processorsId"><code>processorsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Processes a single document.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_processors_set_default_processor_version"><CopyableCode code="projects_locations_processors_set_default_processor_version" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-processorsId"><code>processorsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-processorsId"><code>processorsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Set the default (active) version of a Processor that will be used in ProcessDocument and BatchProcessDocuments.</td>
 </tr>
@@ -288,25 +288,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-processorsId">
     <td><CopyableCode code="processorsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-processors_id">
+    <td><CopyableCode code="processors_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: processorsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -339,9 +349,9 @@ satisfiesPzs,
 state,
 type
 FROM google.documentai.processors
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND processorsId = '{{ processorsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND processors_id = '{{ processors_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -364,10 +374,10 @@ satisfiesPzs,
 state,
 type
 FROM google.documentai.processors
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -394,8 +404,8 @@ data__defaultProcessorVersion,
 data__displayName,
 data__kmsKeyName,
 data__type,
-projectsId,
-locationsId
+locations_id,
+projectsId
 )
 SELECT 
 '{{ activeSchemaVersion }}',
@@ -403,8 +413,8 @@ SELECT
 '{{ displayName }}',
 '{{ kmsKeyName }}',
 '{{ type }}',
-'{{ projectsId }}',
-'{{ locationsId }}'
+'{{ locations_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 activeSchemaVersion,
@@ -426,11 +436,11 @@ type
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: processors
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the processors resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the processors resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the processors resource.
     - name: activeSchemaVersion
       value: "{{ activeSchemaVersion }}"
@@ -472,9 +482,9 @@ Deletes the processor, unloads all deployed model artifacts if it was enabled an
 
 ```sql
 DELETE FROM google.documentai.processors
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND processorsId = '{{ processorsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND processors_id = '{{ processors_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -482,6 +492,8 @@ AND processorsId = '{{ processorsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_locations_processors_batch_process"
@@ -499,9 +511,9 @@ LRO endpoint to batch process many documents. The output is written to Cloud Sto
 
 ```sql
 EXEC google.documentai.processors.projects_locations_processors_batch_process 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@processorsId='{{ processorsId }}' --required 
+@processorsId='{{ processorsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "documentOutputConfig": "{{ documentOutputConfig }}", 
@@ -519,9 +531,9 @@ Disables a processor
 
 ```sql
 EXEC google.documentai.processors.projects_locations_processors_disable 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@processorsId='{{ processorsId }}' --required
+@processorsId='{{ processorsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -531,9 +543,9 @@ Enables a processor
 
 ```sql
 EXEC google.documentai.processors.projects_locations_processors_enable 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@processorsId='{{ processorsId }}' --required
+@processorsId='{{ processorsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -543,9 +555,9 @@ Processes a single document.
 
 ```sql
 EXEC google.documentai.processors.projects_locations_processors_process 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@processorsId='{{ processorsId }}' --required 
+@processorsId='{{ processorsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "fieldMask": "{{ fieldMask }}", 
@@ -566,9 +578,9 @@ Set the default (active) version of a Processor that will be used in ProcessDocu
 
 ```sql
 EXEC google.documentai.processors.projects_locations_processors_set_default_processor_version 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@processorsId='{{ processorsId }}' --required 
+@processorsId='{{ processorsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "defaultProcessorVersion": "{{ defaultProcessorVersion }}"

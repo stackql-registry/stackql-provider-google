@@ -157,36 +157,36 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_security_profiles_v2_get"><CopyableCode code="organizations_security_profiles_v2_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-securityProfilesV2Id"><code>securityProfilesV2Id</code></a></td>
-    <td><a href="#parameter-riskAssessmentType"><code>riskAssessmentType</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-security_profiles_v2_id"><code>security_profiles_v2_id</code></a></td>
+    <td><a href="#parameter-risk_assessment_type"><code>risk_assessment_type</code></a></td>
     <td>Get a security profile v2.</td>
 </tr>
 <tr>
     <td><a href="#organizations_security_profiles_v2_list"><CopyableCode code="organizations_security_profiles_v2_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-riskAssessmentType"><code>riskAssessmentType</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-risk_assessment_type"><code>risk_assessment_type</code></a></td>
     <td>List security profiles v2.</td>
 </tr>
 <tr>
     <td><a href="#organizations_security_profiles_v2_create"><CopyableCode code="organizations_security_profiles_v2_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
-    <td><a href="#parameter-securityProfileV2Id"><code>securityProfileV2Id</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
+    <td><a href="#parameter-security_profile_v2_id"><code>security_profile_v2_id</code></a></td>
     <td>Create a security profile v2.</td>
 </tr>
 <tr>
     <td><a href="#organizations_security_profiles_v2_patch"><CopyableCode code="organizations_security_profiles_v2_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-securityProfilesV2Id"><code>securityProfilesV2Id</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-security_profiles_v2_id"><code>security_profiles_v2_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Update a security profile V2.</td>
 </tr>
 <tr>
     <td><a href="#organizations_security_profiles_v2_delete"><CopyableCode code="organizations_security_profiles_v2_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-securityProfilesV2Id"><code>securityProfilesV2Id</code></a></td>
-    <td><a href="#parameter-riskAssessmentType"><code>riskAssessmentType</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-security_profiles_v2_id"><code>security_profiles_v2_id</code></a></td>
+    <td><a href="#parameter-risk_assessment_type"><code>risk_assessment_type</code></a></td>
     <td>Delete a security profile v2.</td>
 </tr>
 </tbody>
@@ -205,40 +205,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
-<tr id="parameter-securityProfilesV2Id">
-    <td><CopyableCode code="securityProfilesV2Id" /></td>
+<tr id="parameter-security_profiles_v2_id">
+    <td><CopyableCode code="security_profiles_v2_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: securityProfilesV2Id)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-riskAssessmentType">
-    <td><CopyableCode code="riskAssessmentType" /></td>
+<tr id="parameter-risk_assessment_type">
+    <td><CopyableCode code="risk_assessment_type" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: riskAssessmentType)</td>
 </tr>
-<tr id="parameter-securityProfileV2Id">
-    <td><CopyableCode code="securityProfileV2Id" /></td>
+<tr id="parameter-security_profile_v2_id">
+    <td><CopyableCode code="security_profile_v2_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: securityProfileV2Id)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -266,9 +266,9 @@ profileAssessmentConfigs,
 riskAssessmentType,
 updateTime
 FROM google.apigee.security_profiles_v2
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND securityProfilesV2Id = '{{ securityProfilesV2Id }}' -- required
-AND riskAssessmentType = '{{ riskAssessmentType }}'
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND security_profiles_v2_id = '{{ security_profiles_v2_id }}' -- required
+AND risk_assessment_type = '{{ risk_assessment_type }}'
 ;
 ```
 </TabItem>
@@ -286,10 +286,10 @@ profileAssessmentConfigs,
 riskAssessmentType,
 updateTime
 FROM google.apigee.security_profiles_v2
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND riskAssessmentType = '{{ riskAssessmentType }}'
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND risk_assessment_type = '{{ risk_assessment_type }}'
 ;
 ```
 </TabItem>
@@ -315,16 +315,16 @@ data__description,
 data__name,
 data__profileAssessmentConfigs,
 data__riskAssessmentType,
-organizationsId,
-securityProfileV2Id
+organizations_id,
+security_profile_v2_id
 )
 SELECT 
 '{{ description }}',
 '{{ name }}',
 '{{ profileAssessmentConfigs }}',
 '{{ riskAssessmentType }}',
-'{{ organizationsId }}',
-'{{ securityProfileV2Id }}'
+'{{ organizations_id }}',
+'{{ security_profile_v2_id }}'
 RETURNING
 name,
 createTime,
@@ -341,8 +341,8 @@ updateTime
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: security_profiles_v2
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the security_profiles_v2 resource.
     - name: description
       value: "{{ description }}"
@@ -361,8 +361,8 @@ updateTime
       description: |
         Optional. The risk assessment type of the security profile. Defaults to ADVANCED_API_SECURITY.
       valid_values: ['RISK_ASSESSMENT_TYPE_UNSPECIFIED', 'APIGEE', 'API_HUB']
-    - name: securityProfileV2Id
-      value: "{{ securityProfileV2Id }}"
+    - name: security_profile_v2_id
+      value: "{{ security_profile_v2_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -389,9 +389,9 @@ data__name = '{{ name }}',
 data__profileAssessmentConfigs = '{{ profileAssessmentConfigs }}',
 data__riskAssessmentType = '{{ riskAssessmentType }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND securityProfilesV2Id = '{{ securityProfilesV2Id }}' --required
-AND updateMask = '{{ updateMask}}'
+organizations_id = '{{ organizations_id }}' --required
+AND security_profiles_v2_id = '{{ security_profiles_v2_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 createTime,
@@ -419,9 +419,9 @@ Delete a security profile v2.
 
 ```sql
 DELETE FROM google.apigee.security_profiles_v2
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND securityProfilesV2Id = '{{ securityProfilesV2Id }}' --required
-AND riskAssessmentType = '{{ riskAssessmentType }}'
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND security_profiles_v2_id = '{{ security_profiles_v2_id }}' --required
+AND risk_assessment_type = '{{ risk_assessment_type }}'
 ;
 ```
 </TabItem>

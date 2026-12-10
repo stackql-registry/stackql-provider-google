@@ -117,28 +117,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_studies_get"><CopyableCode code="projects_locations_studies_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-studiesId"><code>studiesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-studies_id"><code>studies_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a study.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_studies_list"><CopyableCode code="projects_locations_studies_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Lists all the studies in a region for an associated project.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_studies_create"><CopyableCode code="projects_locations_studies_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-studyId"><code>studyId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-study_id"><code>study_id</code></a></td>
     <td>Creates a study.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_studies_delete"><CopyableCode code="projects_locations_studies_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-studiesId"><code>studiesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-studies_id"><code>studies_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a study.</td>
 </tr>
@@ -158,25 +158,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-studiesId">
-    <td><CopyableCode code="studiesId" /></td>
+<tr id="parameter-studies_id">
+    <td><CopyableCode code="studies_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: studiesId)</td>
 </tr>
-<tr id="parameter-studyId">
-    <td><CopyableCode code="studyId" /></td>
+<tr id="parameter-study_id">
+    <td><CopyableCode code="study_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: studyId)</td>
 </tr>
 </tbody>
 </table>
@@ -202,9 +202,9 @@ inactiveReason,
 state,
 studyConfig
 FROM google.ml.studies
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND studiesId = '{{ studiesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND studies_id = '{{ studies_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -216,8 +216,8 @@ Lists all the studies in a region for an associated project.
 SELECT
 studies
 FROM google.ml.studies
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -240,15 +240,15 @@ Creates a study.
 ```sql
 INSERT INTO google.ml.studies (
 data__studyConfig,
+locations_id,
 projectsId,
-locationsId,
-studyId
+study_id
 )
 SELECT 
 '{{ studyConfig }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ studyId }}'
+'{{ study_id }}'
 RETURNING
 name,
 createTime,
@@ -263,11 +263,11 @@ studyConfig
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: studies
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the studies resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the studies resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the studies resource.
     - name: studyConfig
       description: |
@@ -308,8 +308,8 @@ studyConfig
                 - "{{ values }}"
             scaleType: "{{ scaleType }}"
             type: "{{ type }}"
-    - name: studyId
-      value: "{{ studyId }}"
+    - name: study_id
+      value: "{{ study_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -330,9 +330,9 @@ Deletes a study.
 
 ```sql
 DELETE FROM google.ml.studies
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND studiesId = '{{ studiesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND studies_id = '{{ studies_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

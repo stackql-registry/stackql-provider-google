@@ -157,28 +157,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-channelConnectionsId"><code>channelConnectionsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-channel_connections_id"><code>channel_connections_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Get a single ChannelConnection.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>List channel connections.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-channelConnectionId"><code>channelConnectionId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-channel_connection_id"><code>channel_connection_id</code></a></td>
     <td>Create a new ChannelConnection in a particular project and location.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-channelConnectionsId"><code>channelConnectionsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-channel_connections_id"><code>channel_connections_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Delete a single ChannelConnection.</td>
 </tr>
@@ -198,35 +198,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-channelConnectionsId">
-    <td><CopyableCode code="channelConnectionsId" /></td>
+<tr id="parameter-channel_connections_id">
+    <td><CopyableCode code="channel_connections_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: channelConnectionsId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-channelConnectionId">
-    <td><CopyableCode code="channelConnectionId" /></td>
+<tr id="parameter-channel_connection_id">
+    <td><CopyableCode code="channel_connection_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: channelConnectionId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -254,9 +254,9 @@ labels,
 uid,
 updateTime
 FROM google.eventarc.channel_connections
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND channelConnectionsId = '{{ channelConnectionsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND channel_connections_id = '{{ channel_connections_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -274,10 +274,10 @@ labels,
 uid,
 updateTime
 FROM google.eventarc.channel_connections
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -303,18 +303,18 @@ data__activationToken,
 data__channel,
 data__labels,
 data__name,
+locations_id,
 projectsId,
-locationsId,
-channelConnectionId
+channel_connection_id
 )
 SELECT 
 '{{ activationToken }}',
 '{{ channel }}',
 '{{ labels }}',
 '{{ name }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ channelConnectionId }}'
+'{{ channel_connection_id }}'
 RETURNING
 name,
 done,
@@ -329,11 +329,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: channel_connections
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the channel_connections resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the channel_connections resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the channel_connections resource.
     - name: activationToken
       value: "{{ activationToken }}"
@@ -351,8 +351,8 @@ response
       value: "{{ name }}"
       description: |
         Required. The name of the connection.
-    - name: channelConnectionId
-      value: "{{ channelConnectionId }}"
+    - name: channel_connection_id
+      value: "{{ channel_connection_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -373,9 +373,9 @@ Delete a single ChannelConnection.
 
 ```sql
 DELETE FROM google.eventarc.channel_connections
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND channelConnectionsId = '{{ channelConnectionsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND channel_connections_id = '{{ channel_connections_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

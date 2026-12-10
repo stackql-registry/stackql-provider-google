@@ -36,8 +36,7 @@ The following fields are returned by `SELECT` queries:
     defaultValue="projects_locations_processor_types_get"
     values={[
         { label: 'projects_locations_processor_types_get', value: 'projects_locations_processor_types_get' },
-        { label: 'projects_locations_fetch_processor_types', value: 'projects_locations_fetch_processor_types' },
-        { label: 'projects_locations_processor_types_list', value: 'projects_locations_processor_types_list' }
+        { label: 'projects_locations_fetch_processor_types', value: 'projects_locations_fetch_processor_types' }
     ]}
 >
 <TabItem value="projects_locations_processor_types_get">
@@ -108,55 +107,6 @@ The following fields are returned by `SELECT` queries:
 </tbody>
 </table>
 </TabItem>
-<TabItem value="projects_locations_processor_types_list">
-
-<table>
-<thead>
-    <tr>
-    <th>Name</th>
-    <th>Datatype</th>
-    <th>Description</th>
-    </tr>
-</thead>
-<tbody>
-<tr>
-    <td><CopyableCode code="name" /></td>
-    <td><code>string</code></td>
-    <td>The resource name of the processor type. Format: `projects/&#123;project&#125;/processorTypes/&#123;processor_type&#125;`</td>
-</tr>
-<tr>
-    <td><CopyableCode code="allowCreation" /></td>
-    <td><code>boolean</code></td>
-    <td>Whether the processor type allows creation. If true, users can create a processor of this processor type. Otherwise, users need to request access.</td>
-</tr>
-<tr>
-    <td><CopyableCode code="availableLocations" /></td>
-    <td><code>array</code></td>
-    <td>The locations in which this processor is available.</td>
-</tr>
-<tr>
-    <td><CopyableCode code="category" /></td>
-    <td><code>string</code></td>
-    <td>The processor category, used by UI to group processor types.</td>
-</tr>
-<tr>
-    <td><CopyableCode code="launchStage" /></td>
-    <td><code>string</code></td>
-    <td>Launch stage of the processor type (LAUNCH_STAGE_UNSPECIFIED, UNIMPLEMENTED, PRELAUNCH, EARLY_ACCESS, ALPHA, BETA, GA, DEPRECATED)</td>
-</tr>
-<tr>
-    <td><CopyableCode code="sampleDocumentUris" /></td>
-    <td><code>array</code></td>
-    <td>A set of Cloud Storage URIs of sample documents for this processor.</td>
-</tr>
-<tr>
-    <td><CopyableCode code="type" /></td>
-    <td><code>string</code></td>
-    <td>The processor type, such as: `OCR_PROCESSOR`, `INVOICE_PROCESSOR`.</td>
-</tr>
-</tbody>
-</table>
-</TabItem>
 </Tabs>
 
 ## Methods
@@ -177,21 +127,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_processor_types_get"><CopyableCode code="projects_locations_processor_types_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-processorTypesId"><code>processorTypesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-processor_types_id"><code>processor_types_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a processor type detail.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_fetch_processor_types"><CopyableCode code="projects_locations_fetch_processor_types" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Fetches processor types. Note that we don't use ListProcessorTypes here, because it isn't paginated.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_processor_types_list"><CopyableCode code="projects_locations_processor_types_list" /></a></td>
-    <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
     <td>Lists the processor types that exist.</td>
 </tr>
@@ -216,15 +166,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-processorTypesId">
-    <td><CopyableCode code="processorTypesId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
+</tr>
+<tr id="parameter-processor_types_id">
+    <td><CopyableCode code="processor_types_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: processorTypesId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-pageSize">
     <td><CopyableCode code="pageSize" /></td>
@@ -245,8 +200,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     defaultValue="projects_locations_processor_types_get"
     values={[
         { label: 'projects_locations_processor_types_get', value: 'projects_locations_processor_types_get' },
-        { label: 'projects_locations_fetch_processor_types', value: 'projects_locations_fetch_processor_types' },
-        { label: 'projects_locations_processor_types_list', value: 'projects_locations_processor_types_list' }
+        { label: 'projects_locations_fetch_processor_types', value: 'projects_locations_fetch_processor_types' }
     ]}
 >
 <TabItem value="projects_locations_processor_types_get">
@@ -263,9 +217,9 @@ launchStage,
 sampleDocumentUris,
 type
 FROM google.documentai.processor_types
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND processorTypesId = '{{ processorTypesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND processor_types_id = '{{ processor_types_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -277,29 +231,34 @@ Fetches processor types. Note that we don't use ListProcessorTypes here, because
 SELECT
 processorTypes
 FROM google.documentai.processor_types
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
+</Tabs>
+
+
+## Lifecycle Methods
+
+EXEC variables use wire (API) names.
+
+<Tabs
+    defaultValue="projects_locations_processor_types_list"
+    values={[
+        { label: 'projects_locations_processor_types_list', value: 'projects_locations_processor_types_list' }
+    ]}
+>
 <TabItem value="projects_locations_processor_types_list">
 
 Lists the processor types that exist.
 
 ```sql
-SELECT
-name,
-allowCreation,
-availableLocations,
-category,
-launchStage,
-sampleDocumentUris,
-type
-FROM google.documentai.processor_types
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+EXEC google.documentai.processor_types.projects_locations_processor_types_list 
+@locationsId='{{ locationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required, 
+@pageSize='{{ pageSize }}', 
+@pageToken='{{ pageToken }}'
 ;
 ```
 </TabItem>

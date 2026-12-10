@@ -87,7 +87,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_identity"><CopyableCode code="get_identity" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-usersId"><code>usersId</code></a></td>
+    <td><a href="#parameter-users_id"><code>users_id</code></a></td>
     <td></td>
     <td>Gets the user's identity. It includes the legacy Fitbit user ID and the Google user ID and it can be used by migrating clients to map identifiers between the two systems.</td>
 </tr>
@@ -107,10 +107,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-usersId">
-    <td><CopyableCode code="usersId" /></td>
+<tr id="parameter-users_id">
+    <td><CopyableCode code="users_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: usersId)</td>
 </tr>
 </tbody>
 </table>
@@ -133,7 +133,7 @@ name,
 healthUserId,
 legacyUserId
 FROM google.health.users_identity
-WHERE usersId = '{{ usersId }}' -- required
+WHERE users_id = '{{ users_id }}' -- required
 ;
 ```
 </TabItem>

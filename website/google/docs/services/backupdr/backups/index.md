@@ -151,6 +151,11 @@ The following fields are returned by `SELECT` queries:
     <td>Optional. Resource labels to represent user provided metadata. No labels currently defined.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="netappVolumeBackupProperties" /></td>
+    <td><code>object</code></td>
+    <td>Output only. NetApp Volume specific backup properties. (id: NetAppVolumeBackupProperties)</td>
+</tr>
+<tr>
     <td><CopyableCode code="resourceSizeBytes" /></td>
     <td><code>string (int64)</code></td>
     <td>Output only. source resource size in bytes at the time of the backup.</td>
@@ -179,6 +184,11 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="updateTime" /></td>
     <td><code>string (google-datetime)</code></td>
     <td>Output only. The time when the instance was updated.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="verificationSummary" /></td>
+    <td><code>object</code></td>
+    <td>Output only. The restore verification status of the backup. (id: VerificationSummary)</td>
 </tr>
 </tbody>
 </table>
@@ -295,6 +305,11 @@ The following fields are returned by `SELECT` queries:
     <td>Optional. Resource labels to represent user provided metadata. No labels currently defined.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="netappVolumeBackupProperties" /></td>
+    <td><code>object</code></td>
+    <td>Output only. NetApp Volume specific backup properties. (id: NetAppVolumeBackupProperties)</td>
+</tr>
+<tr>
     <td><CopyableCode code="resourceSizeBytes" /></td>
     <td><code>string (int64)</code></td>
     <td>Output only. source resource size in bytes at the time of the backup.</td>
@@ -324,6 +339,11 @@ The following fields are returned by `SELECT` queries:
     <td><code>string (google-datetime)</code></td>
     <td>Output only. The time when the instance was updated.</td>
 </tr>
+<tr>
+    <td><CopyableCode code="verificationSummary" /></td>
+    <td><code>object</code></td>
+    <td>Output only. The restore verification status of the backup. (id: VerificationSummary)</td>
+</tr>
 </tbody>
 </table>
 </TabItem>
@@ -347,35 +367,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-backupVaultsId"><code>backupVaultsId</code></a>, <a href="#parameter-dataSourcesId"><code>dataSourcesId</code></a>, <a href="#parameter-backupsId"><code>backupsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-backup_vaults_id"><code>backup_vaults_id</code></a>, <a href="#parameter-data_sources_id"><code>data_sources_id</code></a>, <a href="#parameter-backups_id"><code>backups_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-view"><code>view</code></a></td>
     <td>Gets details of a Backup.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-backupVaultsId"><code>backupVaultsId</code></a>, <a href="#parameter-dataSourcesId"><code>dataSourcesId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-view"><code>view</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-backup_vaults_id"><code>backup_vaults_id</code></a>, <a href="#parameter-data_sources_id"><code>data_sources_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-view"><code>view</code></a></td>
     <td>Lists Backups in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-backupVaultsId"><code>backupVaultsId</code></a>, <a href="#parameter-dataSourcesId"><code>dataSourcesId</code></a>, <a href="#parameter-backupsId"><code>backupsId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-backup_vaults_id"><code>backup_vaults_id</code></a>, <a href="#parameter-data_sources_id"><code>data_sources_id</code></a>, <a href="#parameter-backups_id"><code>backups_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the settings of a Backup.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-backupVaultsId"><code>backupVaultsId</code></a>, <a href="#parameter-dataSourcesId"><code>dataSourcesId</code></a>, <a href="#parameter-backupsId"><code>backupsId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-backup_vaults_id"><code>backup_vaults_id</code></a>, <a href="#parameter-data_sources_id"><code>data_sources_id</code></a>, <a href="#parameter-backups_id"><code>backups_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes a Backup.</td>
 </tr>
 <tr>
     <td><a href="#restore"><CopyableCode code="restore" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-backupVaultsId"><code>backupVaultsId</code></a>, <a href="#parameter-dataSourcesId"><code>dataSourcesId</code></a>, <a href="#parameter-backupsId"><code>backupsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-backupVaultsId"><code>backupVaultsId</code></a>, <a href="#parameter-dataSourcesId"><code>dataSourcesId</code></a>, <a href="#parameter-backupsId"><code>backupsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Restore from a Backup</td>
 </tr>
@@ -400,55 +420,75 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-backup_vaults_id">
+    <td><CopyableCode code="backup_vaults_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: backupVaultsId)</td>
+</tr>
 <tr id="parameter-backupsId">
     <td><CopyableCode code="backupsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-backups_id">
+    <td><CopyableCode code="backups_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: backupsId)</td>
 </tr>
 <tr id="parameter-dataSourcesId">
     <td><CopyableCode code="dataSourcesId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-data_sources_id">
+    <td><CopyableCode code="data_sources_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: dataSourcesId)</td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 <tr id="parameter-view">
     <td><CopyableCode code="view" /></td>
@@ -493,18 +533,20 @@ gcpBackupPlanInfo,
 gcpResource,
 kmsKeyVersions,
 labels,
+netappVolumeBackupProperties,
 resourceSizeBytes,
 satisfiesPzi,
 satisfiesPzs,
 serviceLocks,
 state,
-updateTime
+updateTime,
+verificationSummary
 FROM google.backupdr.backups
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND backupVaultsId = '{{ backupVaultsId }}' -- required
-AND dataSourcesId = '{{ dataSourcesId }}' -- required
-AND backupsId = '{{ backupsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND backup_vaults_id = '{{ backup_vaults_id }}' -- required
+AND data_sources_id = '{{ data_sources_id }}' -- required
+AND backups_id = '{{ backups_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND view = '{{ view }}'
 ;
 ```
@@ -535,21 +577,23 @@ gcpBackupPlanInfo,
 gcpResource,
 kmsKeyVersions,
 labels,
+netappVolumeBackupProperties,
 resourceSizeBytes,
 satisfiesPzi,
 satisfiesPzs,
 serviceLocks,
 state,
-updateTime
+updateTime,
+verificationSummary
 FROM google.backupdr.backups
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND backupVaultsId = '{{ backupVaultsId }}' -- required
-AND dataSourcesId = '{{ dataSourcesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND backup_vaults_id = '{{ backup_vaults_id }}' -- required
+AND data_sources_id = '{{ data_sources_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 AND view = '{{ view }}'
 ;
 ```
@@ -578,13 +622,13 @@ data__etag = '{{ etag }}',
 data__expireTime = '{{ expireTime }}',
 data__labels = '{{ labels }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND backupVaultsId = '{{ backupVaultsId }}' --required
-AND dataSourcesId = '{{ dataSourcesId }}' --required
-AND backupsId = '{{ backupsId }}' --required
-AND requestId = '{{ requestId}}'
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND backup_vaults_id = '{{ backup_vaults_id }}' --required
+AND data_sources_id = '{{ data_sources_id }}' --required
+AND backups_id = '{{ backups_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id}}'
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -610,12 +654,12 @@ Deletes a Backup.
 
 ```sql
 DELETE FROM google.backupdr.backups
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND backupVaultsId = '{{ backupVaultsId }}' --required
-AND dataSourcesId = '{{ dataSourcesId }}' --required
-AND backupsId = '{{ backupsId }}' --required
-AND requestId = '{{ requestId }}'
+WHERE locations_id = '{{ locations_id }}' --required
+AND backup_vaults_id = '{{ backup_vaults_id }}' --required
+AND data_sources_id = '{{ data_sources_id }}' --required
+AND backups_id = '{{ backups_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>
@@ -623,6 +667,8 @@ AND requestId = '{{ requestId }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="restore"
@@ -636,11 +682,11 @@ Restore from a Backup
 
 ```sql
 EXEC google.backupdr.backups.restore 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @backupVaultsId='{{ backupVaultsId }}' --required, 
 @dataSourcesId='{{ dataSourcesId }}' --required, 
-@backupsId='{{ backupsId }}' --required 
+@backupsId='{{ backupsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "clearOverridesFieldMask": "{{ clearOverridesFieldMask }}", 

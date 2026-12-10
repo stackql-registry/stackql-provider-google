@@ -93,12 +93,12 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="errorLogs" /></td>
     <td><code>string</code></td>
-    <td>Output only. Location of Terraform error logs in Google Cloud Storage. Format: `gs://&#123;bucket&#125;/&#123;object&#125;`.</td>
+    <td>Output only. Location of actuation engine error logs in Google Cloud Storage. Format: `gs://&#123;bucket&#125;/&#123;object&#125;`.</td>
 </tr>
 <tr>
     <td><CopyableCode code="importExistingResources" /></td>
     <td><code>boolean</code></td>
-    <td>By default, Infra Manager will return a failure when Terraform encounters a 409 code (resource conflict error) during actuation. If this flag is set to true, Infra Manager will instead attempt to automatically import the resource into the Terraform state (for supported resource types) and continue actuation. Not all resource types are supported, refer to documentation.</td>
+    <td>By default, Infra Manager will return a failure when the actuation engine encounters a 409 code (resource conflict error) during actuation. If this flag is set to true, Infra Manager will instead attempt to automatically import the resource into the state (for supported resource types) and continue actuation. Not all resource types are supported, refer to documentation.</td>
 </tr>
 <tr>
     <td><CopyableCode code="labels" /></td>
@@ -123,7 +123,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="quotaValidation" /></td>
     <td><code>string</code></td>
-    <td>Optional. Input to control quota checks for resources in terraform configuration files. There are limited resources on which quota validation applies. (QUOTA_VALIDATION_UNSPECIFIED, ENABLED, ENFORCED)</td>
+    <td>Optional. Input to control quota checks for resources in configuration files. There are limited resources on which quota validation applies. (QUOTA_VALIDATION_UNSPECIFIED, ENABLED, ENFORCED)</td>
 </tr>
 <tr>
     <td><CopyableCode code="serviceAccount" /></td>
@@ -227,12 +227,12 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="errorLogs" /></td>
     <td><code>string</code></td>
-    <td>Output only. Location of Terraform error logs in Google Cloud Storage. Format: `gs://&#123;bucket&#125;/&#123;object&#125;`.</td>
+    <td>Output only. Location of actuation engine error logs in Google Cloud Storage. Format: `gs://&#123;bucket&#125;/&#123;object&#125;`.</td>
 </tr>
 <tr>
     <td><CopyableCode code="importExistingResources" /></td>
     <td><code>boolean</code></td>
-    <td>By default, Infra Manager will return a failure when Terraform encounters a 409 code (resource conflict error) during actuation. If this flag is set to true, Infra Manager will instead attempt to automatically import the resource into the Terraform state (for supported resource types) and continue actuation. Not all resource types are supported, refer to documentation.</td>
+    <td>By default, Infra Manager will return a failure when the actuation engine encounters a 409 code (resource conflict error) during actuation. If this flag is set to true, Infra Manager will instead attempt to automatically import the resource into the state (for supported resource types) and continue actuation. Not all resource types are supported, refer to documentation.</td>
 </tr>
 <tr>
     <td><CopyableCode code="labels" /></td>
@@ -257,7 +257,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="quotaValidation" /></td>
     <td><code>string</code></td>
-    <td>Optional. Input to control quota checks for resources in terraform configuration files. There are limited resources on which quota validation applies. (QUOTA_VALIDATION_UNSPECIFIED, ENABLED, ENFORCED)</td>
+    <td>Optional. Input to control quota checks for resources in configuration files. There are limited resources on which quota validation applies. (QUOTA_VALIDATION_UNSPECIFIED, ENABLED, ENFORCED)</td>
 </tr>
 <tr>
     <td><CopyableCode code="serviceAccount" /></td>
@@ -327,77 +327,77 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-deploymentsId"><code>deploymentsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-deployments_id"><code>deployments_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets details about a Deployment.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists Deployments in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-deploymentId"><code>deploymentId</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-deployment_id"><code>deployment_id</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Creates a Deployment.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-deploymentsId"><code>deploymentsId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-deployments_id"><code>deployments_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a Deployment.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-deploymentsId"><code>deploymentsId</code></a></td>
-    <td><a href="#parameter-deletePolicy"><code>deletePolicy</code></a>, <a href="#parameter-force"><code>force</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-deployments_id"><code>deployments_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-delete_policy"><code>delete_policy</code></a>, <a href="#parameter-force"><code>force</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes a Deployment.</td>
 </tr>
 <tr>
     <td><a href="#delete_state"><CopyableCode code="delete_state" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-deploymentsId"><code>deploymentsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-deploymentsId"><code>deploymentsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
-    <td>Deletes Terraform state file in a given deployment.</td>
+    <td>Deletes state file in a given deployment.</td>
 </tr>
 <tr>
     <td><a href="#export_lock"><CopyableCode code="export_lock" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-deploymentsId"><code>deploymentsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-deploymentsId"><code>deploymentsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Exports the lock info on a locked deployment.</td>
 </tr>
 <tr>
     <td><a href="#export_state"><CopyableCode code="export_state" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-deploymentsId"><code>deploymentsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-deploymentsId"><code>deploymentsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
-    <td>Exports Terraform state file from a given deployment.</td>
+    <td>Exports state file from a given deployment.</td>
 </tr>
 <tr>
     <td><a href="#import_state"><CopyableCode code="import_state" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-deploymentsId"><code>deploymentsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-deploymentsId"><code>deploymentsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
-    <td>Imports Terraform state file in a given deployment. The state file does not take effect until the Deployment has been unlocked.</td>
+    <td>Imports state file in a given deployment. The state file does not take effect until the Deployment has been unlocked.</td>
 </tr>
 <tr>
     <td><a href="#lock"><CopyableCode code="lock" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-deploymentsId"><code>deploymentsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-deploymentsId"><code>deploymentsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Locks a deployment.</td>
 </tr>
 <tr>
     <td><a href="#unlock"><CopyableCode code="unlock" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-deploymentsId"><code>deploymentsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-deploymentsId"><code>deploymentsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Unlocks a locked deployment.</td>
 </tr>
@@ -422,25 +422,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-deployments_id">
+    <td><CopyableCode code="deployments_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: deploymentsId)</td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-deletePolicy">
-    <td><CopyableCode code="deletePolicy" /></td>
+<tr id="parameter-delete_policy">
+    <td><CopyableCode code="delete_policy" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: deletePolicy)</td>
 </tr>
-<tr id="parameter-deploymentId">
-    <td><CopyableCode code="deploymentId" /></td>
+<tr id="parameter-deployment_id">
+    <td><CopyableCode code="deployment_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: deploymentId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
@@ -452,30 +462,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>boolean</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -520,9 +530,9 @@ tfVersionConstraint,
 updateTime,
 workerPool
 FROM google.config.deployments
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND deploymentsId = '{{ deploymentsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND deployments_id = '{{ deployments_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -557,12 +567,12 @@ tfVersionConstraint,
 updateTime,
 workerPool
 FROM google.config.deployments
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -595,10 +605,10 @@ data__serviceAccount,
 data__terraformBlueprint,
 data__tfVersionConstraint,
 data__workerPool,
+locations_id,
 projectsId,
-locationsId,
-deploymentId,
-requestId
+deployment_id,
+request_id
 )
 SELECT 
 '{{ annotations }}',
@@ -612,10 +622,10 @@ SELECT
 '{{ terraformBlueprint }}',
 '{{ tfVersionConstraint }}',
 '{{ workerPool }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ deploymentId }}',
-'{{ requestId }}'
+'{{ deployment_id }}',
+'{{ request_id }}'
 RETURNING
 name,
 done,
@@ -630,11 +640,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: deployments
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the deployments resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the deployments resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the deployments resource.
     - name: annotations
       value: "{{ annotations }}"
@@ -647,7 +657,7 @@ response
     - name: importExistingResources
       value: {{ importExistingResources }}
       description: |
-        By default, Infra Manager will return a failure when Terraform encounters a 409 code (resource conflict error) during actuation. If this flag is set to true, Infra Manager will instead attempt to automatically import the resource into the Terraform state (for supported resource types) and continue actuation. Not all resource types are supported, refer to documentation.
+        By default, Infra Manager will return a failure when the actuation engine encounters a 409 code (resource conflict error) during actuation. If this flag is set to true, Infra Manager will instead attempt to automatically import the resource into the state (for supported resource types) and continue actuation. Not all resource types are supported, refer to documentation.
     - name: labels
       value: "{{ labels }}"
       description: |
@@ -664,7 +674,7 @@ response
     - name: quotaValidation
       value: "{{ quotaValidation }}"
       description: |
-        Optional. Input to control quota checks for resources in terraform configuration files. There are limited resources on which quota validation applies.
+        Optional. Input to control quota checks for resources in configuration files. There are limited resources on which quota validation applies.
       valid_values: ['QUOTA_VALIDATION_UNSPECIFIED', 'ENABLED', 'ENFORCED']
     - name: serviceAccount
       value: "{{ serviceAccount }}"
@@ -689,10 +699,10 @@ response
       value: "{{ workerPool }}"
       description: |
         The user-specified Cloud Build worker pool resource in which the Cloud Build job will execute. Format: \`projects/{project}/locations/{location}/workerPools/{workerPoolId}\`. If this field is unspecified, the default Cloud Build worker pool will be used.
-    - name: deploymentId
-      value: "{{ deploymentId }}"
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: deployment_id
+      value: "{{ deployment_id }}"
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -726,11 +736,11 @@ data__terraformBlueprint = '{{ terraformBlueprint }}',
 data__tfVersionConstraint = '{{ tfVersionConstraint }}',
 data__workerPool = '{{ workerPool }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND deploymentsId = '{{ deploymentsId }}' --required
-AND requestId = '{{ requestId}}'
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND deployments_id = '{{ deployments_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id}}'
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -756,12 +766,12 @@ Deletes a Deployment.
 
 ```sql
 DELETE FROM google.config.deployments
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND deploymentsId = '{{ deploymentsId }}' --required
-AND deletePolicy = '{{ deletePolicy }}'
+WHERE locations_id = '{{ locations_id }}' --required
+AND deployments_id = '{{ deployments_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND delete_policy = '{{ delete_policy }}'
 AND force = '{{ force }}'
-AND requestId = '{{ requestId }}'
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>
@@ -769,6 +779,8 @@ AND requestId = '{{ requestId }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="delete_state"
@@ -783,13 +795,13 @@ AND requestId = '{{ requestId }}'
 >
 <TabItem value="delete_state">
 
-Deletes Terraform state file in a given deployment.
+Deletes state file in a given deployment.
 
 ```sql
 EXEC google.config.deployments.delete_state 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@deploymentsId='{{ deploymentsId }}' --required 
+@deploymentsId='{{ deploymentsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "lockId": "{{ lockId }}"
@@ -803,21 +815,21 @@ Exports the lock info on a locked deployment.
 
 ```sql
 EXEC google.config.deployments.export_lock 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@deploymentsId='{{ deploymentsId }}' --required
+@deploymentsId='{{ deploymentsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
 <TabItem value="export_state">
 
-Exports Terraform state file from a given deployment.
+Exports state file from a given deployment.
 
 ```sql
 EXEC google.config.deployments.export_state 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@deploymentsId='{{ deploymentsId }}' --required 
+@deploymentsId='{{ deploymentsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "draft": {{ draft }}
@@ -827,13 +839,13 @@ EXEC google.config.deployments.export_state
 </TabItem>
 <TabItem value="import_state">
 
-Imports Terraform state file in a given deployment. The state file does not take effect until the Deployment has been unlocked.
+Imports state file in a given deployment. The state file does not take effect until the Deployment has been unlocked.
 
 ```sql
 EXEC google.config.deployments.import_state 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@deploymentsId='{{ deploymentsId }}' --required 
+@deploymentsId='{{ deploymentsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "lockId": "{{ lockId }}"
@@ -847,9 +859,9 @@ Locks a deployment.
 
 ```sql
 EXEC google.config.deployments.lock 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@deploymentsId='{{ deploymentsId }}' --required
+@deploymentsId='{{ deploymentsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -859,9 +871,9 @@ Unlocks a locked deployment.
 
 ```sql
 EXEC google.config.deployments.unlock 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@deploymentsId='{{ deploymentsId }}' --required 
+@deploymentsId='{{ deploymentsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "lockId": "{{ lockId }}"

@@ -18,18 +18,20 @@ secretmanager service documentation.
 
 :::info[Service Summary]
 
-total resources: __5__  
+total resources: __7__  
 
 :::
 
 ## Resources
 <div class="row">
 <div class="providerDocColumn">
+<a href="/services/secretmanager/backups/">backups</a><br />
 <a href="/services/secretmanager/locations/">locations</a><br />
-<a href="/services/secretmanager/secrets/">secrets</a><br />
-<a href="/services/secretmanager/secrets_iam_policies/">secrets_iam_policies</a>
+<a href="/services/secretmanager/operations/">operations</a><br />
+<a href="/services/secretmanager/secrets/">secrets</a>
 </div>
 <div class="providerDocColumn">
+<a href="/services/secretmanager/secrets_iam_policies/">secrets_iam_policies</a><br />
 <a href="/services/secretmanager/secrets_version/">secrets_version</a><br />
 <a href="/services/secretmanager/versions/">versions</a>
 </div>

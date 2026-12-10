@@ -63,7 +63,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="earlyTerminated" /></td>
     <td><code>boolean</code></td>
-    <td>Output only. Indication of whether the subscription is terminated earlier than the expiration date. This is usually terminated by pipeline once the subscription gets terminated from subsv3.</td>
+    <td>Output only. Indication of whether the subscription is terminated earlier than the expiration date.</td>
 </tr>
 <tr>
     <td><CopyableCode code="earlyTerminationDate" /></td>
@@ -142,7 +142,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="earlyTerminated" /></td>
     <td><code>boolean</code></td>
-    <td>Output only. Indication of whether the subscription is terminated earlier than the expiration date. This is usually terminated by pipeline once the subscription gets terminated from subsv3.</td>
+    <td>Output only. Indication of whether the subscription is terminated earlier than the expiration date.</td>
 </tr>
 <tr>
     <td><CopyableCode code="earlyTerminationDate" /></td>
@@ -217,29 +217,29 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_license_configs_get"><CopyableCode code="projects_locations_license_configs_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-licenseConfigsId"><code>licenseConfigsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-license_configs_id"><code>license_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a LicenseConfig.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_license_configs_list"><CopyableCode code="projects_locations_license_configs_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all the LicenseConfigs associated with the project.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_license_configs_create"><CopyableCode code="projects_locations_license_configs_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-licenseConfigId"><code>licenseConfigId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-license_config_id"><code>license_config_id</code></a></td>
     <td>Creates a LicenseConfig This method should only be used for creating NotebookLm licenses or Gemini Enterprise free trial licenses.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_license_configs_patch"><CopyableCode code="projects_locations_license_configs_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-licenseConfigsId"><code>licenseConfigsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-license_configs_id"><code>license_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the LicenseConfig</td>
 </tr>
 </tbody>
@@ -258,45 +258,45 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-licenseConfigsId">
-    <td><CopyableCode code="licenseConfigsId" /></td>
+<tr id="parameter-license_configs_id">
+    <td><CopyableCode code="license_configs_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: licenseConfigsId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-licenseConfigId">
-    <td><CopyableCode code="licenseConfigId" /></td>
+<tr id="parameter-license_config_id">
+    <td><CopyableCode code="license_config_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: licenseConfigId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -330,9 +330,9 @@ state,
 subscriptionTerm,
 subscriptionTier
 FROM google.discoveryengine.license_configs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND licenseConfigsId = '{{ licenseConfigsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND license_configs_id = '{{ license_configs_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -356,11 +356,11 @@ state,
 subscriptionTerm,
 subscriptionTier
 FROM google.discoveryengine.license_configs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -391,9 +391,9 @@ data__name,
 data__startDate,
 data__subscriptionTerm,
 data__subscriptionTier,
+locations_id,
 projectsId,
-locationsId,
-licenseConfigId
+license_config_id
 )
 SELECT 
 {{ autoRenew }},
@@ -405,9 +405,9 @@ SELECT
 '{{ startDate }}',
 '{{ subscriptionTerm }}',
 '{{ subscriptionTier }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ licenseConfigId }}'
+'{{ license_config_id }}'
 RETURNING
 name,
 autoRenew,
@@ -430,11 +430,11 @@ subscriptionTier
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: license_configs
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the license_configs resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the license_configs resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the license_configs resource.
     - name: autoRenew
       value: {{ autoRenew }}
@@ -480,8 +480,8 @@ subscriptionTier
       description: |
         Required. Subscription tier information for the license config.
       valid_values: ['SUBSCRIPTION_TIER_UNSPECIFIED', 'SUBSCRIPTION_TIER_SEARCH', 'SUBSCRIPTION_TIER_SEARCH_AND_ASSISTANT', 'SUBSCRIPTION_TIER_NOTEBOOK_LM', 'SUBSCRIPTION_TIER_FRONTLINE_WORKER', 'SUBSCRIPTION_TIER_AGENTSPACE_STARTER', 'SUBSCRIPTION_TIER_AGENTSPACE_BUSINESS', 'SUBSCRIPTION_TIER_ENTERPRISE', 'SUBSCRIPTION_TIER_ENTERPRISE_EMERGING', 'SUBSCRIPTION_TIER_EDU', 'SUBSCRIPTION_TIER_EDU_PRO', 'SUBSCRIPTION_TIER_EDU_EMERGING', 'SUBSCRIPTION_TIER_EDU_PRO_EMERGING', 'SUBSCRIPTION_TIER_FRONTLINE_STARTER', 'SUBSCRIPTION_TIER_CONSUMPTION_ONLY', 'SUBSCRIPTION_TIER_EDU_GOV_EMERGING']
-    - name: licenseConfigId
-      value: "{{ licenseConfigId }}"
+    - name: license_config_id
+      value: "{{ license_config_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -513,10 +513,10 @@ data__startDate = '{{ startDate }}',
 data__subscriptionTerm = '{{ subscriptionTerm }}',
 data__subscriptionTier = '{{ subscriptionTier }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND licenseConfigsId = '{{ licenseConfigsId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND license_configs_id = '{{ license_configs_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 autoRenew,

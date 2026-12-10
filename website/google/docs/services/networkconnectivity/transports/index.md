@@ -61,6 +61,11 @@ The following fields are returned by `SELECT` queries:
     <td>Optional. List of IP Prefixes that will be advertised to the remote provider. Both IPv4 and IPv6 addresses are supported.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="autoAccept" /></td>
+    <td><code>boolean</code></td>
+    <td>Optional. Immutable. Controls whether resources proposed by the Transport are automatically accepted on behalf of the user. List of actions that can be automatically accepted are: 1. VPC Peering creation 2. Routing VPC Spoke creation 3. Hybrid Spoke creation</td>
+</tr>
+<tr>
     <td><CopyableCode code="bandwidth" /></td>
     <td><code>string</code></td>
     <td>Optional. Bandwidth of the Transport. This must be one of the supported bandwidths for the remote profile, and must be set when no activation key is being provided. (BANDWIDTH_UNSPECIFIED, BPS_50M, BPS_100M, BPS_200M, BPS_300M, BPS_400M, BPS_500M, BPS_1G, BPS_2G, BPS_5G, BPS_10G, BPS_20G, BPS_50G, BPS_100G)</td>
@@ -79,6 +84,11 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="generatedActivationKey" /></td>
     <td><code>string</code></td>
     <td>Output only. Google-generated activation key. This is only output if the selected profile supports an OUTPUT key flow. Inputting this to the provider is only valid while the resource is in a PENDING_KEY state. Once the provider has accepted the key, the resource will move to the CONFIGURING state.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="hub" /></td>
+    <td><code>string</code></td>
+    <td>Optional. Immutable. The NCC Hub that the Transport should attach to. The hub must be in the same project as the Transport. Format: `&#123;hub&#125;` or `projects/&#123;project&#125;/locations/global/hubs/&#123;hub&#125;`</td>
 </tr>
 <tr>
     <td><CopyableCode code="labels" /></td>
@@ -106,6 +116,11 @@ The following fields are returned by `SELECT` queries:
     <td>Optional. Immutable. Key used for establishing a connection with the remote transport. This key can only be provided if the profile supports an INPUT key flow and the resource is in the PENDING_KEY state.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="pscRoutingEnabled" /></td>
+    <td><code>boolean</code></td>
+    <td>Optional. Immutable. Controls whether a Routing VPC Spoke should be created and attached to the NCC Hub. This will provide Private Service Connect (PSC) connectivity through NCC. This can only be set when the Transport is first created.</td>
+</tr>
+<tr>
     <td><CopyableCode code="remoteAccountId" /></td>
     <td><code>string</code></td>
     <td>Optional. Immutable. The user supplied account id for the CSP associated with the remote profile.</td>
@@ -123,7 +138,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="state" /></td>
     <td><code>string</code></td>
-    <td>Output only. State of the underlying connectivity. (STATE_UNSPECIFIED, CREATING, PENDING_CONFIG, PENDING_KEY, ACTIVE, DELETING, DEPROVISIONED)</td>
+    <td>Output only. State of the underlying connectivity. (STATE_UNSPECIFIED, CREATING, PENDING_CONFIG, PENDING_KEY, ACTIVE, DELETING, DEPROVISIONED, SUSPENDED)</td>
 </tr>
 <tr>
     <td><CopyableCode code="updateTime" /></td>
@@ -155,6 +170,11 @@ The following fields are returned by `SELECT` queries:
     <td>Optional. List of IP Prefixes that will be advertised to the remote provider. Both IPv4 and IPv6 addresses are supported.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="autoAccept" /></td>
+    <td><code>boolean</code></td>
+    <td>Optional. Immutable. Controls whether resources proposed by the Transport are automatically accepted on behalf of the user. List of actions that can be automatically accepted are: 1. VPC Peering creation 2. Routing VPC Spoke creation 3. Hybrid Spoke creation</td>
+</tr>
+<tr>
     <td><CopyableCode code="bandwidth" /></td>
     <td><code>string</code></td>
     <td>Optional. Bandwidth of the Transport. This must be one of the supported bandwidths for the remote profile, and must be set when no activation key is being provided. (BANDWIDTH_UNSPECIFIED, BPS_50M, BPS_100M, BPS_200M, BPS_300M, BPS_400M, BPS_500M, BPS_1G, BPS_2G, BPS_5G, BPS_10G, BPS_20G, BPS_50G, BPS_100G)</td>
@@ -173,6 +193,11 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="generatedActivationKey" /></td>
     <td><code>string</code></td>
     <td>Output only. Google-generated activation key. This is only output if the selected profile supports an OUTPUT key flow. Inputting this to the provider is only valid while the resource is in a PENDING_KEY state. Once the provider has accepted the key, the resource will move to the CONFIGURING state.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="hub" /></td>
+    <td><code>string</code></td>
+    <td>Optional. Immutable. The NCC Hub that the Transport should attach to. The hub must be in the same project as the Transport. Format: `&#123;hub&#125;` or `projects/&#123;project&#125;/locations/global/hubs/&#123;hub&#125;`</td>
 </tr>
 <tr>
     <td><CopyableCode code="labels" /></td>
@@ -200,6 +225,11 @@ The following fields are returned by `SELECT` queries:
     <td>Optional. Immutable. Key used for establishing a connection with the remote transport. This key can only be provided if the profile supports an INPUT key flow and the resource is in the PENDING_KEY state.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="pscRoutingEnabled" /></td>
+    <td><code>boolean</code></td>
+    <td>Optional. Immutable. Controls whether a Routing VPC Spoke should be created and attached to the NCC Hub. This will provide Private Service Connect (PSC) connectivity through NCC. This can only be set when the Transport is first created.</td>
+</tr>
+<tr>
     <td><CopyableCode code="remoteAccountId" /></td>
     <td><code>string</code></td>
     <td>Optional. Immutable. The user supplied account id for the CSP associated with the remote profile.</td>
@@ -217,7 +247,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="state" /></td>
     <td><code>string</code></td>
-    <td>Output only. State of the underlying connectivity. (STATE_UNSPECIFIED, CREATING, PENDING_CONFIG, PENDING_KEY, ACTIVE, DELETING, DEPROVISIONED)</td>
+    <td>Output only. State of the underlying connectivity. (STATE_UNSPECIFIED, CREATING, PENDING_CONFIG, PENDING_KEY, ACTIVE, DELETING, DEPROVISIONED, SUSPENDED)</td>
 </tr>
 <tr>
     <td><CopyableCode code="updateTime" /></td>
@@ -247,36 +277,36 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-transportsId"><code>transportsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-transports_id"><code>transports_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets details of a single Transport.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists Transports in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-transportId"><code>transportId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-transport_id"><code>transport_id</code></a></td>
     <td>Creates a new Transport in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-transportsId"><code>transportsId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-transports_id"><code>transports_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the parameters of a single Transport.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-transportsId"><code>transportsId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-transports_id"><code>transports_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes a single Transport.</td>
 </tr>
 </tbody>
@@ -295,55 +325,55 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-transportsId">
-    <td><CopyableCode code="transportsId" /></td>
+<tr id="parameter-transports_id">
+    <td><CopyableCode code="transports_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: transportsId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-transportId">
-    <td><CopyableCode code="transportId" /></td>
+<tr id="parameter-transport_id">
+    <td><CopyableCode code="transport_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: transportId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -365,24 +395,27 @@ Gets details of a single Transport.
 SELECT
 name,
 advertisedRoutes,
+autoAccept,
 bandwidth,
 createTime,
 description,
 generatedActivationKey,
+hub,
 labels,
 mtuLimit,
 network,
 peeringNetwork,
 providedActivationKey,
+pscRoutingEnabled,
 remoteAccountId,
 remoteProfile,
 stackType,
 state,
 updateTime
 FROM google.networkconnectivity.transports
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND transportsId = '{{ transportsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND transports_id = '{{ transports_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -394,27 +427,30 @@ Lists Transports in a given project and location.
 SELECT
 name,
 advertisedRoutes,
+autoAccept,
 bandwidth,
 createTime,
 description,
 generatedActivationKey,
+hub,
 labels,
 mtuLimit,
 network,
 peeringNetwork,
 providedActivationKey,
+pscRoutingEnabled,
 remoteAccountId,
 remoteProfile,
 stackType,
 state,
 updateTime
 FROM google.networkconnectivity.transports
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -437,35 +473,41 @@ Creates a new Transport in a given project and location.
 ```sql
 INSERT INTO google.networkconnectivity.transports (
 data__advertisedRoutes,
+data__autoAccept,
 data__bandwidth,
 data__description,
+data__hub,
 data__labels,
 data__name,
 data__network,
 data__providedActivationKey,
+data__pscRoutingEnabled,
 data__remoteAccountId,
 data__remoteProfile,
 data__stackType,
+locations_id,
 projectsId,
-locationsId,
-requestId,
-transportId
+request_id,
+transport_id
 )
 SELECT 
 '{{ advertisedRoutes }}',
+{{ autoAccept }},
 '{{ bandwidth }}',
 '{{ description }}',
+'{{ hub }}',
 '{{ labels }}',
 '{{ name }}',
 '{{ network }}',
 '{{ providedActivationKey }}',
+{{ pscRoutingEnabled }},
 '{{ remoteAccountId }}',
 '{{ remoteProfile }}',
 '{{ stackType }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ requestId }}',
-'{{ transportId }}'
+'{{ request_id }}',
+'{{ transport_id }}'
 RETURNING
 name,
 done,
@@ -480,17 +522,21 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: transports
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the transports resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the transports resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the transports resource.
     - name: advertisedRoutes
       value:
         - "{{ advertisedRoutes }}"
       description: |
         Optional. List of IP Prefixes that will be advertised to the remote provider. Both IPv4 and IPv6 addresses are supported.
+    - name: autoAccept
+      value: {{ autoAccept }}
+      description: |
+        Optional. Immutable. Controls whether resources proposed by the Transport are automatically accepted on behalf of the user. List of actions that can be automatically accepted are: 1. VPC Peering creation 2. Routing VPC Spoke creation 3. Hybrid Spoke creation
     - name: bandwidth
       value: "{{ bandwidth }}"
       description: |
@@ -500,6 +546,10 @@ response
       value: "{{ description }}"
       description: |
         Optional. Description of the Transport.
+    - name: hub
+      value: "{{ hub }}"
+      description: |
+        Optional. Immutable. The NCC Hub that the Transport should attach to. The hub must be in the same project as the Transport. Format: \`{hub}\` or \`projects/{project}/locations/global/hubs/{hub}\`
     - name: labels
       value: "{{ labels }}"
       description: |
@@ -516,6 +566,10 @@ response
       value: "{{ providedActivationKey }}"
       description: |
         Optional. Immutable. Key used for establishing a connection with the remote transport. This key can only be provided if the profile supports an INPUT key flow and the resource is in the PENDING_KEY state.
+    - name: pscRoutingEnabled
+      value: {{ pscRoutingEnabled }}
+      description: |
+        Optional. Immutable. Controls whether a Routing VPC Spoke should be created and attached to the NCC Hub. This will provide Private Service Connect (PSC) connectivity through NCC. This can only be set when the Transport is first created.
     - name: remoteAccountId
       value: "{{ remoteAccountId }}"
       description: |
@@ -529,10 +583,10 @@ response
       description: |
         Optional. IP version stack for the established connectivity.
       valid_values: ['STACK_TYPE_UNSPECIFIED', 'IPV4_ONLY', 'IPV4_IPV6']
-    - name: requestId
-      value: "{{ requestId }}"
-    - name: transportId
-      value: "{{ transportId }}"
+    - name: request_id
+      value: "{{ request_id }}"
+    - name: transport_id
+      value: "{{ transport_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -555,21 +609,24 @@ Updates the parameters of a single Transport.
 UPDATE google.networkconnectivity.transports
 SET 
 data__advertisedRoutes = '{{ advertisedRoutes }}',
+data__autoAccept = {{ autoAccept }},
 data__bandwidth = '{{ bandwidth }}',
 data__description = '{{ description }}',
+data__hub = '{{ hub }}',
 data__labels = '{{ labels }}',
 data__name = '{{ name }}',
 data__network = '{{ network }}',
 data__providedActivationKey = '{{ providedActivationKey }}',
+data__pscRoutingEnabled = {{ pscRoutingEnabled }},
 data__remoteAccountId = '{{ remoteAccountId }}',
 data__remoteProfile = '{{ remoteProfile }}',
 data__stackType = '{{ stackType }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND transportsId = '{{ transportsId }}' --required
-AND requestId = '{{ requestId}}'
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND transports_id = '{{ transports_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id}}'
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -595,10 +652,10 @@ Deletes a single Transport.
 
 ```sql
 DELETE FROM google.networkconnectivity.transports
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND transportsId = '{{ transportsId }}' --required
-AND requestId = '{{ requestId }}'
+WHERE locations_id = '{{ locations_id }}' --required
+AND transports_id = '{{ transports_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>

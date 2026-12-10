@@ -53,7 +53,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#update_backup_config"><CopyableCode code="update_backup_config" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-storagePoolsId"><code>storagePoolsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-storage_pools_id"><code>storage_pools_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Updates the backup configuration for an ONTAP-mode volume.</td>
 </tr>
@@ -73,20 +73,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-storagePoolsId">
-    <td><CopyableCode code="storagePoolsId" /></td>
+<tr id="parameter-storage_pools_id">
+    <td><CopyableCode code="storage_pools_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: storagePoolsId)</td>
 </tr>
 </tbody>
 </table>
@@ -110,9 +110,9 @@ data__backupConfig = '{{ backupConfig }}',
 data__updateMask = '{{ updateMask }}',
 data__volumeUuid = '{{ volumeUuid }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND storagePoolsId = '{{ storagePoolsId }}' --required
+locations_id = '{{ locations_id }}' --required
+AND storage_pools_id = '{{ storage_pools_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 RETURNING
 name,
 done,

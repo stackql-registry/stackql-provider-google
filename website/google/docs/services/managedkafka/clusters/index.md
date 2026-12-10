@@ -56,6 +56,16 @@ The following fields are returned by `SELECT` queries:
     <td>Identifier. The name of the cluster. Structured like: projects/&#123;project_number&#125;/locations/&#123;location&#125;/clusters/&#123;cluster_id&#125;</td>
 </tr>
 <tr>
+    <td><CopyableCode code="bootstrapAddress" /></td>
+    <td><code>string</code></td>
+    <td>Output only. The bootstrap address of the Kafka cluster. The returned address format is: `bootstrap-...managedkafka.s.cloud.goog` or `bootstrap...managedkafka..cloud.goog` (legacy format). ## Examples: `bootstrap-nol2mecj8p94jhx2ge2rg54579a.c0aad26f.europe-west1.managedkafka.s.cloud.goog` - `bootstrap.my-cluster.us-central1.managedkafka.my-project.cloud.goog` The port number is omitted so clients can connect to their target listener (for example, `:9092` for TLS or `:9094` for mTLS).</td>
+</tr>
+<tr>
+    <td><CopyableCode code="brokerCapacityConfig" /></td>
+    <td><code>object</code></td>
+    <td>Optional. Capacity configuration at a per-broker level within the Kafka cluster. The config will be appled to each broker in the cluster. (id: BrokerCapacityConfig)</td>
+</tr>
+<tr>
     <td><CopyableCode code="brokerDetails" /></td>
     <td><code>array</code></td>
     <td>Output only. Only populated when FULL view is requested. Details of each broker in the cluster.</td>
@@ -71,6 +81,11 @@ The following fields are returned by `SELECT` queries:
     <td>Output only. The time when the cluster was created.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="effectiveCapacityConfig" /></td>
+    <td><code>object</code></td>
+    <td>Output only. Only populated when FULL view is requested. The effective capacity configuration of the cluster. (id: EffectiveCapacityConfig)</td>
+</tr>
+<tr>
     <td><CopyableCode code="gcpConfig" /></td>
     <td><code>object</code></td>
     <td>Required. Configuration properties for a Kafka cluster deployed to Google Cloud Platform. (id: GcpConfig)</td>
@@ -78,12 +93,17 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="kafkaVersion" /></td>
     <td><code>string</code></td>
-    <td>Output only. Only populated when FULL view is requested. The Kafka version of the cluster.</td>
+    <td>Optional. The Apache Kafka version of the cluster. Specifically, this value is the finalized metadata version. If not specified during cluster creation, defaults to `3.7.x`. Supported values: `3.7.x`.</td>
 </tr>
 <tr>
     <td><CopyableCode code="labels" /></td>
     <td><code>object</code></td>
     <td>Optional. Labels as key value pairs.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="publicClusterDetails" /></td>
+    <td><code>object</code></td>
+    <td>Output only. Details of the public cluster feature for the Kafka cluster. (id: PublicClusterDetails)</td>
 </tr>
 <tr>
     <td><CopyableCode code="rebalanceConfig" /></td>
@@ -140,6 +160,16 @@ The following fields are returned by `SELECT` queries:
     <td>Identifier. The name of the cluster. Structured like: projects/&#123;project_number&#125;/locations/&#123;location&#125;/clusters/&#123;cluster_id&#125;</td>
 </tr>
 <tr>
+    <td><CopyableCode code="bootstrapAddress" /></td>
+    <td><code>string</code></td>
+    <td>Output only. The bootstrap address of the Kafka cluster. The returned address format is: `bootstrap-...managedkafka.s.cloud.goog` or `bootstrap...managedkafka..cloud.goog` (legacy format). ## Examples: `bootstrap-nol2mecj8p94jhx2ge2rg54579a.c0aad26f.europe-west1.managedkafka.s.cloud.goog` - `bootstrap.my-cluster.us-central1.managedkafka.my-project.cloud.goog` The port number is omitted so clients can connect to their target listener (for example, `:9092` for TLS or `:9094` for mTLS).</td>
+</tr>
+<tr>
+    <td><CopyableCode code="brokerCapacityConfig" /></td>
+    <td><code>object</code></td>
+    <td>Optional. Capacity configuration at a per-broker level within the Kafka cluster. The config will be appled to each broker in the cluster. (id: BrokerCapacityConfig)</td>
+</tr>
+<tr>
     <td><CopyableCode code="brokerDetails" /></td>
     <td><code>array</code></td>
     <td>Output only. Only populated when FULL view is requested. Details of each broker in the cluster.</td>
@@ -155,6 +185,11 @@ The following fields are returned by `SELECT` queries:
     <td>Output only. The time when the cluster was created.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="effectiveCapacityConfig" /></td>
+    <td><code>object</code></td>
+    <td>Output only. Only populated when FULL view is requested. The effective capacity configuration of the cluster. (id: EffectiveCapacityConfig)</td>
+</tr>
+<tr>
     <td><CopyableCode code="gcpConfig" /></td>
     <td><code>object</code></td>
     <td>Required. Configuration properties for a Kafka cluster deployed to Google Cloud Platform. (id: GcpConfig)</td>
@@ -162,12 +197,17 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="kafkaVersion" /></td>
     <td><code>string</code></td>
-    <td>Output only. Only populated when FULL view is requested. The Kafka version of the cluster.</td>
+    <td>Optional. The Apache Kafka version of the cluster. Specifically, this value is the finalized metadata version. If not specified during cluster creation, defaults to `3.7.x`. Supported values: `3.7.x`.</td>
 </tr>
 <tr>
     <td><CopyableCode code="labels" /></td>
     <td><code>object</code></td>
     <td>Optional. Labels as key value pairs.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="publicClusterDetails" /></td>
+    <td><code>object</code></td>
+    <td>Output only. Details of the public cluster feature for the Kafka cluster. (id: PublicClusterDetails)</td>
 </tr>
 <tr>
     <td><CopyableCode code="rebalanceConfig" /></td>
@@ -227,36 +267,36 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-clusters_id"><code>clusters_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-view"><code>view</code></a></td>
     <td>Returns the properties of a single cluster.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists the clusters in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-clusterId"><code>clusterId</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-cluster_id"><code>cluster_id</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Creates a new cluster in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-clusters_id"><code>clusters_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the properties of a single cluster.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-clusters_id"><code>clusters_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes a single cluster.</td>
 </tr>
 </tbody>
@@ -275,55 +315,55 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-clustersId">
-    <td><CopyableCode code="clustersId" /></td>
+<tr id="parameter-clusters_id">
+    <td><CopyableCode code="clusters_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: clustersId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-clusterId">
-    <td><CopyableCode code="clusterId" /></td>
+<tr id="parameter-cluster_id">
+    <td><CopyableCode code="cluster_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: clusterId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 <tr id="parameter-view">
     <td><CopyableCode code="view" /></td>
@@ -349,12 +389,16 @@ Returns the properties of a single cluster.
 ```sql
 SELECT
 name,
+bootstrapAddress,
+brokerCapacityConfig,
 brokerDetails,
 capacityConfig,
 createTime,
+effectiveCapacityConfig,
 gcpConfig,
 kafkaVersion,
 labels,
+publicClusterDetails,
 rebalanceConfig,
 satisfiesPzi,
 satisfiesPzs,
@@ -363,9 +407,9 @@ tlsConfig,
 updateOptions,
 updateTime
 FROM google.managedkafka.clusters
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND clustersId = '{{ clustersId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND clusters_id = '{{ clusters_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND view = '{{ view }}'
 ;
 ```
@@ -377,12 +421,16 @@ Lists the clusters in a given project and location.
 ```sql
 SELECT
 name,
+bootstrapAddress,
+brokerCapacityConfig,
 brokerDetails,
 capacityConfig,
 createTime,
+effectiveCapacityConfig,
 gcpConfig,
 kafkaVersion,
 labels,
+publicClusterDetails,
 rebalanceConfig,
 satisfiesPzi,
 satisfiesPzs,
@@ -391,12 +439,12 @@ tlsConfig,
 updateOptions,
 updateTime
 FROM google.managedkafka.clusters
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -418,30 +466,34 @@ Creates a new cluster in a given project and location.
 
 ```sql
 INSERT INTO google.managedkafka.clusters (
+data__brokerCapacityConfig,
 data__capacityConfig,
 data__gcpConfig,
+data__kafkaVersion,
 data__labels,
 data__name,
 data__rebalanceConfig,
 data__tlsConfig,
 data__updateOptions,
+locations_id,
 projectsId,
-locationsId,
-clusterId,
-requestId
+cluster_id,
+request_id
 )
 SELECT 
+'{{ brokerCapacityConfig }}',
 '{{ capacityConfig }}',
 '{{ gcpConfig }}',
+'{{ kafkaVersion }}',
 '{{ labels }}',
 '{{ name }}',
 '{{ rebalanceConfig }}',
 '{{ tlsConfig }}',
 '{{ updateOptions }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ clusterId }}',
-'{{ requestId }}'
+'{{ cluster_id }}',
+'{{ request_id }}'
 RETURNING
 name,
 done,
@@ -456,12 +508,17 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: clusters
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the clusters resource.
     - name: projectsId
       value: "{{ projectsId }}"
       description: Required parameter for the clusters resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the clusters resource.
+    - name: brokerCapacityConfig
+      description: |
+        Optional. Capacity configuration at a per-broker level within the Kafka cluster. The config will be appled to each broker in the cluster.
+      value:
+        diskSizeGib: "{{ diskSizeGib }}"
     - name: capacityConfig
       description: |
         Required. Capacity configuration for the Kafka cluster.
@@ -475,7 +532,14 @@ response
         accessConfig:
           networkConfigs:
             - subnet: "{{ subnet }}"
+          publicClusterConfig:
+            allowedSourceIpRanges:
+              - "{{ allowedSourceIpRanges }}"
         kmsKey: "{{ kmsKey }}"
+    - name: kafkaVersion
+      value: "{{ kafkaVersion }}"
+      description: |
+        Optional. The Apache Kafka version of the cluster. Specifically, this value is the finalized metadata version. If not specified during cluster creation, defaults to \`3.7.x\`. Supported values: \`3.7.x\`.
     - name: labels
       value: "{{ labels }}"
       description: |
@@ -502,10 +566,10 @@ response
         Optional. UpdateOptions represents options that control how updates to the cluster are applied.
       value:
         allowBrokerDownscaleOnClusterUpscale: {{ allowBrokerDownscaleOnClusterUpscale }}
-    - name: clusterId
-      value: "{{ clusterId }}"
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: cluster_id
+      value: "{{ cluster_id }}"
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -527,19 +591,21 @@ Updates the properties of a single cluster.
 ```sql
 UPDATE google.managedkafka.clusters
 SET 
+data__brokerCapacityConfig = '{{ brokerCapacityConfig }}',
 data__capacityConfig = '{{ capacityConfig }}',
 data__gcpConfig = '{{ gcpConfig }}',
+data__kafkaVersion = '{{ kafkaVersion }}',
 data__labels = '{{ labels }}',
 data__name = '{{ name }}',
 data__rebalanceConfig = '{{ rebalanceConfig }}',
 data__tlsConfig = '{{ tlsConfig }}',
 data__updateOptions = '{{ updateOptions }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND clustersId = '{{ clustersId }}' --required
-AND requestId = '{{ requestId}}'
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND clusters_id = '{{ clusters_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id}}'
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -565,10 +631,10 @@ Deletes a single cluster.
 
 ```sql
 DELETE FROM google.managedkafka.clusters
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND clustersId = '{{ clustersId }}' --required
-AND requestId = '{{ requestId }}'
+WHERE locations_id = '{{ locations_id }}' --required
+AND clusters_id = '{{ clusters_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>

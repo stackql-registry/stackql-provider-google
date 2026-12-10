@@ -18,7 +18,7 @@ observability service documentation.
 
 :::info[Service Summary]
 
-total resources: __9__  
+total resources: __10__  
 
 :::
 
@@ -32,6 +32,7 @@ total resources: __9__
 <a href="/services/observability/operations/">operations</a>
 </div>
 <div class="providerDocColumn">
+<a href="/services/observability/reports/">reports</a><br />
 <a href="/services/observability/scopes/">scopes</a><br />
 <a href="/services/observability/settings/">settings</a><br />
 <a href="/services/observability/trace_scopes/">trace_scopes</a><br />

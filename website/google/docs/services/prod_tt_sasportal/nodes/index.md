@@ -117,49 +117,49 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#nodes_nodes_nodes_list"><CopyableCode code="nodes_nodes_nodes_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-nodesId"><code>nodesId</code></a>, <a href="#parameter-nodesId1"><code>nodesId1</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-nodes_id"><code>nodes_id</code></a>, <a href="#parameter-nodes_id_1"><code>nodes_id_1</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists nodes.</td>
 </tr>
 <tr>
     <td><a href="#nodes_nodes_list"><CopyableCode code="nodes_nodes_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-nodesId"><code>nodesId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-nodes_id"><code>nodes_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists nodes.</td>
 </tr>
 <tr>
     <td><a href="#nodes_nodes_nodes_create"><CopyableCode code="nodes_nodes_nodes_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-nodesId"><code>nodesId</code></a>, <a href="#parameter-nodesId1"><code>nodesId1</code></a></td>
+    <td><a href="#parameter-nodes_id"><code>nodes_id</code></a>, <a href="#parameter-nodes_id_1"><code>nodes_id_1</code></a></td>
     <td></td>
     <td>Creates a new node.</td>
 </tr>
 <tr>
     <td><a href="#nodes_nodes_create"><CopyableCode code="nodes_nodes_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-nodesId"><code>nodesId</code></a></td>
+    <td><a href="#parameter-nodes_id"><code>nodes_id</code></a></td>
     <td></td>
     <td>Creates a new node.</td>
 </tr>
 <tr>
     <td><a href="#customers_nodes_patch"><CopyableCode code="customers_nodes_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-customersId"><code>customersId</code></a>, <a href="#parameter-nodesId"><code>nodesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-customers_id"><code>customers_id</code></a>, <a href="#parameter-nodes_id"><code>nodes_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates an existing node.</td>
 </tr>
 <tr>
     <td><a href="#nodes_nodes_patch"><CopyableCode code="nodes_nodes_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-nodesId"><code>nodesId</code></a>, <a href="#parameter-nodesId1"><code>nodesId1</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-nodes_id"><code>nodes_id</code></a>, <a href="#parameter-nodes_id_1"><code>nodes_id_1</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates an existing node.</td>
 </tr>
 <tr>
     <td><a href="#nodes_nodes_delete"><CopyableCode code="nodes_nodes_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-nodesId"><code>nodesId</code></a>, <a href="#parameter-nodesId1"><code>nodesId1</code></a></td>
+    <td><a href="#parameter-nodes_id"><code>nodes_id</code></a>, <a href="#parameter-nodes_id_1"><code>nodes_id_1</code></a></td>
     <td></td>
     <td>Deletes a node.</td>
 </tr>
@@ -198,6 +198,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-customers_id">
+    <td><CopyableCode code="customers_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: customersId)</td>
+</tr>
 <tr id="parameter-nodesId">
     <td><CopyableCode code="nodesId" /></td>
     <td><code>string</code></td>
@@ -208,25 +213,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-nodes_id">
+    <td><CopyableCode code="nodes_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: nodesId)</td>
+</tr>
+<tr id="parameter-nodes_id_1">
+    <td><CopyableCode code="nodes_id_1" /></td>
+    <td><code>string</code></td>
+    <td> (wire: nodesId1)</td>
+</tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -250,11 +265,11 @@ name,
 displayName,
 sasUserIds
 FROM google.prod_tt_sasportal.nodes
-WHERE nodesId = '{{ nodesId }}' -- required
-AND nodesId1 = '{{ nodesId1 }}' -- required
+WHERE nodes_id = '{{ nodes_id }}' -- required
+AND nodes_id_1 = '{{ nodes_id_1 }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -268,10 +283,10 @@ name,
 displayName,
 sasUserIds
 FROM google.prod_tt_sasportal.nodes
-WHERE nodesId = '{{ nodesId }}' -- required
+WHERE nodes_id = '{{ nodes_id }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -297,15 +312,15 @@ INSERT INTO google.prod_tt_sasportal.nodes (
 data__displayName,
 data__name,
 data__sasUserIds,
-nodesId,
-nodesId1
+nodes_id,
+nodes_id_1
 )
 SELECT 
 '{{ displayName }}',
 '{{ name }}',
 '{{ sasUserIds }}',
-'{{ nodesId }}',
-'{{ nodesId1 }}'
+'{{ nodes_id }}',
+'{{ nodes_id_1 }}'
 RETURNING
 name,
 displayName,
@@ -322,13 +337,13 @@ INSERT INTO google.prod_tt_sasportal.nodes (
 data__displayName,
 data__name,
 data__sasUserIds,
-nodesId
+nodes_id
 )
 SELECT 
 '{{ displayName }}',
 '{{ name }}',
 '{{ sasUserIds }}',
-'{{ nodesId }}'
+'{{ nodes_id }}'
 RETURNING
 name,
 displayName,
@@ -341,11 +356,11 @@ sasUserIds
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: nodes
   props:
-    - name: nodesId
-      value: "{{ nodesId }}"
+    - name: nodes_id
+      value: "{{ nodes_id }}"
       description: Required parameter for the nodes resource.
-    - name: nodesId1
-      value: "{{ nodesId1 }}"
+    - name: nodes_id_1
+      value: "{{ nodes_id_1 }}"
       description: Required parameter for the nodes resource.
     - name: displayName
       value: "{{ displayName }}"
@@ -386,9 +401,9 @@ data__displayName = '{{ displayName }}',
 data__name = '{{ name }}',
 data__sasUserIds = '{{ sasUserIds }}'
 WHERE 
-customersId = '{{ customersId }}' --required
-AND nodesId = '{{ nodesId }}' --required
-AND updateMask = '{{ updateMask}}'
+customers_id = '{{ customers_id }}' --required
+AND nodes_id = '{{ nodes_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 displayName,
@@ -406,9 +421,9 @@ data__displayName = '{{ displayName }}',
 data__name = '{{ name }}',
 data__sasUserIds = '{{ sasUserIds }}'
 WHERE 
-nodesId = '{{ nodesId }}' --required
-AND nodesId1 = '{{ nodesId1 }}' --required
-AND updateMask = '{{ updateMask}}'
+nodes_id = '{{ nodes_id }}' --required
+AND nodes_id_1 = '{{ nodes_id_1 }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 displayName,
@@ -432,8 +447,8 @@ Deletes a node.
 
 ```sql
 DELETE FROM google.prod_tt_sasportal.nodes
-WHERE nodesId = '{{ nodesId }}' --required
-AND nodesId1 = '{{ nodesId1 }}' --required
+WHERE nodes_id = '{{ nodes_id }}' --required
+AND nodes_id_1 = '{{ nodes_id_1 }}' --required
 ;
 ```
 </TabItem>
@@ -441,6 +456,8 @@ AND nodesId1 = '{{ nodesId1 }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="customers_nodes_move"

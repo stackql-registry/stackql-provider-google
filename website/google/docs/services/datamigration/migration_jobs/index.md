@@ -148,12 +148,12 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="performanceConfig" /></td>
     <td><code>object</code></td>
-    <td>Optional. Data dump parallelism settings used by the migration. (id: PerformanceConfig)</td>
+    <td>Optional. Data dump and load parallelism settings used by the migration. (id: PerformanceConfig)</td>
 </tr>
 <tr>
     <td><CopyableCode code="phase" /></td>
     <td><code>string</code></td>
-    <td>Output only. The current migration job phase. (PHASE_UNSPECIFIED, FULL_DUMP, CDC, PROMOTE_IN_PROGRESS, WAITING_FOR_SOURCE_WRITES_TO_STOP, PREPARING_THE_DUMP, READY_FOR_PROMOTE)</td>
+    <td>Output only. The current migration job phase. (PHASE_UNSPECIFIED, FULL_DUMP, CDC, PROMOTE_IN_PROGRESS, WAITING_FOR_SOURCE_WRITES_TO_STOP, PREPARING_THE_DUMP, READY_FOR_PROMOTE, PHASE_FAILBACK)</td>
 </tr>
 <tr>
     <td><CopyableCode code="postgresHomogeneousConfig" /></td>
@@ -342,12 +342,12 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="performanceConfig" /></td>
     <td><code>object</code></td>
-    <td>Optional. Data dump parallelism settings used by the migration. (id: PerformanceConfig)</td>
+    <td>Optional. Data dump and load parallelism settings used by the migration. (id: PerformanceConfig)</td>
 </tr>
 <tr>
     <td><CopyableCode code="phase" /></td>
     <td><code>string</code></td>
-    <td>Output only. The current migration job phase. (PHASE_UNSPECIFIED, FULL_DUMP, CDC, PROMOTE_IN_PROGRESS, WAITING_FOR_SOURCE_WRITES_TO_STOP, PREPARING_THE_DUMP, READY_FOR_PROMOTE)</td>
+    <td>Output only. The current migration job phase. (PHASE_UNSPECIFIED, FULL_DUMP, CDC, PROMOTE_IN_PROGRESS, WAITING_FOR_SOURCE_WRITES_TO_STOP, PREPARING_THE_DUMP, READY_FOR_PROMOTE, PHASE_FAILBACK)</td>
 </tr>
 <tr>
     <td><CopyableCode code="postgresHomogeneousConfig" /></td>
@@ -447,105 +447,105 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-migrationJobsId"><code>migrationJobsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-migration_jobs_id"><code>migration_jobs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets details of a single migration job.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists migration jobs in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-migrationJobId"><code>migrationJobId</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-migration_job_id"><code>migration_job_id</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Creates a new migration job in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-migrationJobsId"><code>migrationJobsId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-migration_jobs_id"><code>migration_jobs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the parameters of a single migration job.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-migrationJobsId"><code>migrationJobsId</code></a></td>
-    <td><a href="#parameter-force"><code>force</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-migration_jobs_id"><code>migration_jobs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-force"><code>force</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes a single migration job.</td>
 </tr>
 <tr>
     <td><a href="#demote_destination"><CopyableCode code="demote_destination" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-migrationJobsId"><code>migrationJobsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-migrationJobsId"><code>migrationJobsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Demotes the destination database to become a read replica of the source. This is applicable for the following migrations: 1. MySQL to Cloud SQL for MySQL 2. PostgreSQL to Cloud SQL for PostgreSQL 3. PostgreSQL to AlloyDB for PostgreSQL.</td>
 </tr>
 <tr>
     <td><a href="#fetch_source_objects"><CopyableCode code="fetch_source_objects" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-migrationJobsId"><code>migrationJobsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-migrationJobsId"><code>migrationJobsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Retrieves objects from the source database that can be selected for data migration. This is applicable for the following migrations: 1. PostgreSQL to Cloud SQL for PostgreSQL 2. PostgreSQL to AlloyDB for PostgreSQL.</td>
 </tr>
 <tr>
     <td><a href="#generate_ssh_script"><CopyableCode code="generate_ssh_script" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-migrationJobsId"><code>migrationJobsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-migrationJobsId"><code>migrationJobsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Generate a SSH configuration script to configure the reverse SSH connectivity.</td>
 </tr>
 <tr>
     <td><a href="#generate_tcp_proxy_script"><CopyableCode code="generate_tcp_proxy_script" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-migrationJobsId"><code>migrationJobsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-migrationJobsId"><code>migrationJobsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Generate a TCP Proxy configuration script to configure a cloud-hosted VM running a TCP Proxy.</td>
 </tr>
 <tr>
     <td><a href="#promote"><CopyableCode code="promote" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-migrationJobsId"><code>migrationJobsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-migrationJobsId"><code>migrationJobsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Promote a migration job, stopping replication to the destination and promoting the destination to be a standalone database.</td>
 </tr>
 <tr>
     <td><a href="#restart"><CopyableCode code="restart" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-migrationJobsId"><code>migrationJobsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-migrationJobsId"><code>migrationJobsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Restart a stopped or failed migration job, resetting the destination instance to its original state and starting the migration process from scratch.</td>
 </tr>
 <tr>
     <td><a href="#resume"><CopyableCode code="resume" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-migrationJobsId"><code>migrationJobsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-migrationJobsId"><code>migrationJobsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Resume a migration job that is currently stopped and is resumable (was stopped during CDC phase).</td>
 </tr>
 <tr>
     <td><a href="#start"><CopyableCode code="start" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-migrationJobsId"><code>migrationJobsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-migrationJobsId"><code>migrationJobsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Start an already created migration job.</td>
 </tr>
 <tr>
     <td><a href="#stop"><CopyableCode code="stop" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-migrationJobsId"><code>migrationJobsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-migrationJobsId"><code>migrationJobsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Stops a running migration job.</td>
 </tr>
 <tr>
     <td><a href="#verify"><CopyableCode code="verify" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-migrationJobsId"><code>migrationJobsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-migrationJobsId"><code>migrationJobsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Verify a migration job, making sure the destination can reach the source and that all configuration and prerequisites are met.</td>
 </tr>
@@ -570,15 +570,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-migrationJobsId">
     <td><CopyableCode code="migrationJobsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-migration_jobs_id">
+    <td><CopyableCode code="migration_jobs_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: migrationJobsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
@@ -590,35 +600,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>boolean</code></td>
     <td></td>
 </tr>
-<tr id="parameter-migrationJobId">
-    <td><CopyableCode code="migrationJobId" /></td>
+<tr id="parameter-migration_job_id">
+    <td><CopyableCode code="migration_job_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: migrationJobId)</td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -675,9 +685,9 @@ type,
 updateTime,
 vpcPeeringConnectivity
 FROM google.datamigration.migration_jobs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND migrationJobsId = '{{ migrationJobsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND migration_jobs_id = '{{ migration_jobs_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -724,12 +734,12 @@ type,
 updateTime,
 vpcPeeringConnectivity
 FROM google.datamigration.migration_jobs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -778,10 +788,10 @@ data__state,
 data__staticIpConnectivity,
 data__type,
 data__vpcPeeringConnectivity,
+locations_id,
 projectsId,
-locationsId,
-migrationJobId,
-requestId
+migration_job_id,
+request_id
 )
 SELECT 
 '{{ cmekKeyName }}',
@@ -811,10 +821,10 @@ SELECT
 '{{ staticIpConnectivity }}',
 '{{ type }}',
 '{{ vpcPeeringConnectivity }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ migrationJobId }}',
-'{{ requestId }}'
+'{{ migration_job_id }}',
+'{{ request_id }}'
 RETURNING
 name,
 done,
@@ -829,11 +839,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: migration_jobs
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the migration_jobs resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the migration_jobs resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the migration_jobs resource.
     - name: cmekKeyName
       value: "{{ cmekKeyName }}"
@@ -897,6 +907,12 @@ response
         Optional. The objects that need to be migrated.
       value:
         sourceObjectsConfig:
+          excludedObjectConfigs:
+            - objectIdentifier:
+                database: "{{ database }}"
+                schema: "{{ schema }}"
+                table: "{{ table }}"
+                type: "{{ type }}"
           objectConfigs:
             - objectIdentifier:
                 database: "{{ database }}"
@@ -928,15 +944,17 @@ response
         Optional. A failback replication pointer to the resource name (URI) of the original migration job.
     - name: performanceConfig
       description: |
-        Optional. Data dump parallelism settings used by the migration.
+        Optional. Data dump and load parallelism settings used by the migration.
       value:
         dumpParallelLevel: "{{ dumpParallelLevel }}"
+        loadParallelLevel: "{{ loadParallelLevel }}"
     - name: postgresHomogeneousConfig
       description: |
         Optional. Configuration for PostgreSQL homogeneous migration.
       value:
         isNativeLogical: {{ isNativeLogical }}
         maxAdditionalSubscriptions: {{ maxAdditionalSubscriptions }}
+        skipBinaryReplication: {{ skipBinaryReplication }}
     - name: postgresToSqlserverConfig
       description: |
         Configuration for heterogeneous failback migrations from **PostgreSQL to SQL Server**.
@@ -972,6 +990,7 @@ response
         dagConfig:
           linkedServer: "{{ linkedServer }}"
           sourceAg: "{{ sourceAg }}"
+          useManualSeeding: {{ useManualSeeding }}
         databaseBackups:
           - database: "{{ database }}"
             encryptionOptions:
@@ -1011,10 +1030,10 @@ response
         The details of the VPC network that the source database is located in.
       value:
         vpc: "{{ vpc }}"
-    - name: migrationJobId
-      value: "{{ migrationJobId }}"
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: migration_job_id
+      value: "{{ migration_job_id }}"
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -1064,11 +1083,11 @@ data__staticIpConnectivity = '{{ staticIpConnectivity }}',
 data__type = '{{ type }}',
 data__vpcPeeringConnectivity = '{{ vpcPeeringConnectivity }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND migrationJobsId = '{{ migrationJobsId }}' --required
-AND requestId = '{{ requestId}}'
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND migration_jobs_id = '{{ migration_jobs_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id}}'
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -1094,11 +1113,11 @@ Deletes a single migration job.
 
 ```sql
 DELETE FROM google.datamigration.migration_jobs
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND migrationJobsId = '{{ migrationJobsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND migration_jobs_id = '{{ migration_jobs_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 AND force = '{{ force }}'
-AND requestId = '{{ requestId }}'
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>
@@ -1106,6 +1125,8 @@ AND requestId = '{{ requestId }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="demote_destination"
@@ -1128,9 +1149,9 @@ Demotes the destination database to become a read replica of the source. This is
 
 ```sql
 EXEC google.datamigration.migration_jobs.demote_destination 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@migrationJobsId='{{ migrationJobsId }}' --required
+@migrationJobsId='{{ migrationJobsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -1140,9 +1161,9 @@ Retrieves objects from the source database that can be selected for data migrati
 
 ```sql
 EXEC google.datamigration.migration_jobs.fetch_source_objects 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@migrationJobsId='{{ migrationJobsId }}' --required
+@migrationJobsId='{{ migrationJobsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -1152,9 +1173,9 @@ Generate a SSH configuration script to configure the reverse SSH connectivity.
 
 ```sql
 EXEC google.datamigration.migration_jobs.generate_ssh_script 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@migrationJobsId='{{ migrationJobsId }}' --required 
+@migrationJobsId='{{ migrationJobsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "vm": "{{ vm }}", 
@@ -1171,9 +1192,9 @@ Generate a TCP Proxy configuration script to configure a cloud-hosted VM running
 
 ```sql
 EXEC google.datamigration.migration_jobs.generate_tcp_proxy_script 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@migrationJobsId='{{ migrationJobsId }}' --required 
+@migrationJobsId='{{ migrationJobsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "vmMachineType": "{{ vmMachineType }}", 
@@ -1190,11 +1211,12 @@ Promote a migration job, stopping replication to the destination and promoting t
 
 ```sql
 EXEC google.datamigration.migration_jobs.promote 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@migrationJobsId='{{ migrationJobsId }}' --required 
+@migrationJobsId='{{ migrationJobsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
+"failback": {{ failback }}, 
 "objectsFilter": "{{ objectsFilter }}"
 }'
 ;
@@ -1206,9 +1228,9 @@ Restart a stopped or failed migration job, resetting the destination instance to
 
 ```sql
 EXEC google.datamigration.migration_jobs.restart 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@migrationJobsId='{{ migrationJobsId }}' --required 
+@migrationJobsId='{{ migrationJobsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "objectsFilter": "{{ objectsFilter }}", 
@@ -1224,9 +1246,9 @@ Resume a migration job that is currently stopped and is resumable (was stopped d
 
 ```sql
 EXEC google.datamigration.migration_jobs.resume 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@migrationJobsId='{{ migrationJobsId }}' --required 
+@migrationJobsId='{{ migrationJobsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "skipValidation": {{ skipValidation }}
@@ -1240,9 +1262,9 @@ Start an already created migration job.
 
 ```sql
 EXEC google.datamigration.migration_jobs.start 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@migrationJobsId='{{ migrationJobsId }}' --required 
+@migrationJobsId='{{ migrationJobsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "skipValidation": {{ skipValidation }}
@@ -1256,9 +1278,9 @@ Stops a running migration job.
 
 ```sql
 EXEC google.datamigration.migration_jobs.stop 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@migrationJobsId='{{ migrationJobsId }}' --required
+@migrationJobsId='{{ migrationJobsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -1268,9 +1290,9 @@ Verify a migration job, making sure the destination can reach the source and tha
 
 ```sql
 EXEC google.datamigration.migration_jobs.verify 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@migrationJobsId='{{ migrationJobsId }}' --required 
+@migrationJobsId='{{ migrationJobsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "migrationJob": "{{ migrationJob }}", 

@@ -82,7 +82,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#list_collection_ids"><CopyableCode code="list_collection_ids" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a>, <a href="#parameter-documentsId"><code>documentsId</code></a>, <a href="#parameter-documentsId1"><code>documentsId1</code></a></td>
+    <td><a href="#parameter-databases_id"><code>databases_id</code></a>, <a href="#parameter-documents_id"><code>documents_id</code></a>, <a href="#parameter-documents_id_1"><code>documents_id_1</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Lists all the collection IDs underneath a document.</td>
 </tr>
@@ -102,25 +102,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-databasesId">
-    <td><CopyableCode code="databasesId" /></td>
+<tr id="parameter-databases_id">
+    <td><CopyableCode code="databases_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: databasesId)</td>
 </tr>
-<tr id="parameter-documentsId">
-    <td><CopyableCode code="documentsId" /></td>
+<tr id="parameter-documents_id">
+    <td><CopyableCode code="documents_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: documentsId)</td>
 </tr>
-<tr id="parameter-documentsId1">
-    <td><CopyableCode code="documentsId1" /></td>
+<tr id="parameter-documents_id_1">
+    <td><CopyableCode code="documents_id_1" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: documentsId1)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 </tbody>
 </table>
@@ -142,10 +142,10 @@ SELECT
 collectionIds,
 nextPageToken
 FROM google.firestore.documents_collection_ids
-WHERE projectsId = '{{ projectsId }}' -- required
-AND databasesId = '{{ databasesId }}' -- required
-AND documentsId = '{{ documentsId }}' -- required
-AND documentsId1 = '{{ documentsId1 }}' -- required
+WHERE databases_id = '{{ databases_id }}' -- required
+AND documents_id = '{{ documents_id }}' -- required
+AND documents_id_1 = '{{ documents_id_1 }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>

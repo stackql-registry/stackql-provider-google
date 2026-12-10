@@ -87,14 +87,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_iam_policy"><CopyableCode code="get_iam_policy" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-tagKeysId"><code>tagKeysId</code></a></td>
+    <td><a href="#parameter-tag_keys_id"><code>tag_keys_id</code></a></td>
     <td></td>
     <td>Gets the access control policy for a TagKey. The returned policy may be empty if no such policy or resource exists. The `resource` field should be the TagKey's resource name. For example, "tagKeys/1234". The caller must have `cloudresourcemanager.googleapis.com/tagKeys.getIamPolicy` permission on the specified TagKey.</td>
 </tr>
 <tr>
     <td><a href="#set_iam_policy"><CopyableCode code="set_iam_policy" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-tagKeysId"><code>tagKeysId</code></a></td>
+    <td><a href="#parameter-tag_keys_id"><code>tag_keys_id</code></a></td>
     <td></td>
     <td>Sets the access control policy on a TagKey, replacing any existing policy. The `resource` field should be the TagKey's resource name. For example, "tagKeys/1234". The caller must have `resourcemanager.tagKeys.setIamPolicy` permission on the identified tagValue.</td>
 </tr>
@@ -126,6 +126,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-tag_keys_id">
+    <td><CopyableCode code="tag_keys_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: tagKeysId)</td>
+</tr>
 </tbody>
 </table>
 
@@ -147,7 +152,7 @@ condition,
 members,
 role
 FROM google.cloudresourcemanager.tag_keys_iam_policies
-WHERE tagKeysId = '{{ tagKeysId }}' -- required
+WHERE tag_keys_id = '{{ tag_keys_id }}' -- required
 ;
 ```
 </TabItem>
@@ -172,7 +177,7 @@ SET
 data__policy = '{{ policy }}',
 data__updateMask = '{{ updateMask }}'
 WHERE 
-tagKeysId = '{{ tagKeysId }}' --required
+tag_keys_id = '{{ tag_keys_id }}' --required
 RETURNING
 auditConfigs,
 bindings,
@@ -184,6 +189,8 @@ version;
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="test_iam_permissions"

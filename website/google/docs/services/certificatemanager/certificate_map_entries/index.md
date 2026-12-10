@@ -177,35 +177,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-certificateMapsId"><code>certificateMapsId</code></a>, <a href="#parameter-certificateMapEntriesId"><code>certificateMapEntriesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-certificate_maps_id"><code>certificate_maps_id</code></a>, <a href="#parameter-certificate_map_entries_id"><code>certificate_map_entries_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets details of a single CertificateMapEntry.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-certificateMapsId"><code>certificateMapsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-certificate_maps_id"><code>certificate_maps_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists CertificateMapEntries in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-certificateMapsId"><code>certificateMapsId</code></a></td>
-    <td><a href="#parameter-certificateMapEntryId"><code>certificateMapEntryId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-certificate_maps_id"><code>certificate_maps_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-certificate_map_entry_id"><code>certificate_map_entry_id</code></a></td>
     <td>Creates a new CertificateMapEntry in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-certificateMapsId"><code>certificateMapsId</code></a>, <a href="#parameter-certificateMapEntriesId"><code>certificateMapEntriesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-certificate_maps_id"><code>certificate_maps_id</code></a>, <a href="#parameter-certificate_map_entries_id"><code>certificate_map_entries_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a CertificateMapEntry.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-certificateMapsId"><code>certificateMapsId</code></a>, <a href="#parameter-certificateMapEntriesId"><code>certificateMapEntriesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-certificate_maps_id"><code>certificate_maps_id</code></a>, <a href="#parameter-certificate_map_entries_id"><code>certificate_map_entries_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a single CertificateMapEntry.</td>
 </tr>
@@ -225,55 +225,55 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-certificateMapEntriesId">
-    <td><CopyableCode code="certificateMapEntriesId" /></td>
+<tr id="parameter-certificate_map_entries_id">
+    <td><CopyableCode code="certificate_map_entries_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: certificateMapEntriesId)</td>
 </tr>
-<tr id="parameter-certificateMapsId">
-    <td><CopyableCode code="certificateMapsId" /></td>
+<tr id="parameter-certificate_maps_id">
+    <td><CopyableCode code="certificate_maps_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: certificateMapsId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-certificateMapEntryId">
-    <td><CopyableCode code="certificateMapEntryId" /></td>
+<tr id="parameter-certificate_map_entry_id">
+    <td><CopyableCode code="certificate_map_entry_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: certificateMapEntryId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -303,10 +303,10 @@ matcher,
 state,
 updateTime
 FROM google.certificatemanager.certificate_map_entries
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND certificateMapsId = '{{ certificateMapsId }}' -- required
-AND certificateMapEntriesId = '{{ certificateMapEntriesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND certificate_maps_id = '{{ certificate_maps_id }}' -- required
+AND certificate_map_entries_id = '{{ certificate_map_entries_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -326,13 +326,13 @@ matcher,
 state,
 updateTime
 FROM google.certificatemanager.certificate_map_entries
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND certificateMapsId = '{{ certificateMapsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND certificate_maps_id = '{{ certificate_maps_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -360,10 +360,10 @@ data__hostname,
 data__labels,
 data__matcher,
 data__name,
+locations_id,
+certificate_maps_id,
 projectsId,
-locationsId,
-certificateMapsId,
-certificateMapEntryId
+certificate_map_entry_id
 )
 SELECT 
 '{{ certificates }}',
@@ -372,10 +372,10 @@ SELECT
 '{{ labels }}',
 '{{ matcher }}',
 '{{ name }}',
+'{{ locations_id }}',
+'{{ certificate_maps_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ certificateMapsId }}',
-'{{ certificateMapEntryId }}'
+'{{ certificate_map_entry_id }}'
 RETURNING
 name,
 done,
@@ -390,14 +390,14 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: certificate_map_entries
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the certificate_map_entries resource.
+    - name: certificate_maps_id
+      value: "{{ certificate_maps_id }}"
+      description: Required parameter for the certificate_map_entries resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the certificate_map_entries resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the certificate_map_entries resource.
-    - name: certificateMapsId
-      value: "{{ certificateMapsId }}"
       description: Required parameter for the certificate_map_entries resource.
     - name: certificates
       value:
@@ -425,8 +425,8 @@ response
       value: "{{ name }}"
       description: |
         Identifier. A user-defined name of the Certificate Map Entry. Certificate Map Entry names must be unique globally and match pattern \`projects/*/locations/*/certificateMaps/*/certificateMapEntries/*\`.
-    - name: certificateMapEntryId
-      value: "{{ certificateMapEntryId }}"
+    - name: certificate_map_entry_id
+      value: "{{ certificate_map_entry_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -455,11 +455,11 @@ data__labels = '{{ labels }}',
 data__matcher = '{{ matcher }}',
 data__name = '{{ name }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND certificateMapsId = '{{ certificateMapsId }}' --required
-AND certificateMapEntriesId = '{{ certificateMapEntriesId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND certificate_maps_id = '{{ certificate_maps_id }}' --required
+AND certificate_map_entries_id = '{{ certificate_map_entries_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -485,10 +485,10 @@ Deletes a single CertificateMapEntry.
 
 ```sql
 DELETE FROM google.certificatemanager.certificate_map_entries
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND certificateMapsId = '{{ certificateMapsId }}' --required
-AND certificateMapEntriesId = '{{ certificateMapEntriesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND certificate_maps_id = '{{ certificate_maps_id }}' --required
+AND certificate_map_entries_id = '{{ certificate_map_entries_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

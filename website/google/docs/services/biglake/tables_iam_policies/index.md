@@ -87,21 +87,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_iam_policy"><CopyableCode code="get_iam_policy" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-namespacesId"><code>namespacesId</code></a>, <a href="#parameter-tablesId"><code>tablesId</code></a></td>
-    <td><a href="#parameter-options.requestedPolicyVersion"><code>options.requestedPolicyVersion</code></a></td>
+    <td><a href="#parameter-catalogs_id"><code>catalogs_id</code></a>, <a href="#parameter-namespaces_id"><code>namespaces_id</code></a>, <a href="#parameter-tables_id"><code>tables_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-options.requested_policy_version"><code>options.requested_policy_version</code></a></td>
     <td>Gets the IAM policy for the specified Catalog.</td>
 </tr>
 <tr>
     <td><a href="#set_iam_policy"><CopyableCode code="set_iam_policy" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-namespacesId"><code>namespacesId</code></a>, <a href="#parameter-tablesId"><code>tablesId</code></a></td>
+    <td><a href="#parameter-catalogs_id"><code>catalogs_id</code></a>, <a href="#parameter-namespaces_id"><code>namespaces_id</code></a>, <a href="#parameter-tables_id"><code>tables_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Sets the IAM policy for the specified catalog.</td>
 </tr>
 <tr>
     <td><a href="#test_iam_permissions"><CopyableCode code="test_iam_permissions" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-namespacesId"><code>namespacesId</code></a>, <a href="#parameter-tablesId"><code>tablesId</code></a></td>
+    <td><a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-namespacesId"><code>namespacesId</code></a>, <a href="#parameter-tablesId"><code>tablesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Tests the IAM permissions for the specified table.</td>
 </tr>
@@ -126,25 +126,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-catalogs_id">
+    <td><CopyableCode code="catalogs_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: catalogsId)</td>
+</tr>
 <tr id="parameter-namespacesId">
     <td><CopyableCode code="namespacesId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-namespaces_id">
+    <td><CopyableCode code="namespaces_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: namespacesId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-tablesId">
     <td><CopyableCode code="tablesId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-options.requestedPolicyVersion">
-    <td><CopyableCode code="options.requestedPolicyVersion" /></td>
+<tr id="parameter-tables_id">
+    <td><CopyableCode code="tables_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: tablesId)</td>
+</tr>
+<tr id="parameter-options.requested_policy_version">
+    <td><CopyableCode code="options.requested_policy_version" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: options.requestedPolicyVersion)</td>
 </tr>
 </tbody>
 </table>
@@ -167,11 +182,11 @@ condition,
 members,
 role
 FROM google.biglake.tables_iam_policies
-WHERE projectsId = '{{ projectsId }}' -- required
-AND catalogsId = '{{ catalogsId }}' -- required
-AND namespacesId = '{{ namespacesId }}' -- required
-AND tablesId = '{{ tablesId }}' -- required
-AND options.requestedPolicyVersion = '{{ options.requestedPolicyVersion }}'
+WHERE catalogs_id = '{{ catalogs_id }}' -- required
+AND namespaces_id = '{{ namespaces_id }}' -- required
+AND tables_id = '{{ tables_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND options.requested_policy_version = '{{ options.requested_policy_version }}'
 ;
 ```
 </TabItem>
@@ -196,10 +211,10 @@ SET
 data__policy = '{{ policy }}',
 data__updateMask = '{{ updateMask }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND catalogsId = '{{ catalogsId }}' --required
-AND namespacesId = '{{ namespacesId }}' --required
-AND tablesId = '{{ tablesId }}' --required
+catalogs_id = '{{ catalogs_id }}' --required
+AND namespaces_id = '{{ namespaces_id }}' --required
+AND tables_id = '{{ tables_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 RETURNING
 auditConfigs,
 bindings,
@@ -211,6 +226,8 @@ version;
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="test_iam_permissions"
@@ -224,10 +241,10 @@ Tests the IAM permissions for the specified table.
 
 ```sql
 EXEC google.biglake.tables_iam_policies.test_iam_permissions 
-@projectsId='{{ projectsId }}' --required, 
 @catalogsId='{{ catalogsId }}' --required, 
 @namespacesId='{{ namespacesId }}' --required, 
-@tablesId='{{ tablesId }}' --required 
+@tablesId='{{ tablesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "permissions": "{{ permissions }}"

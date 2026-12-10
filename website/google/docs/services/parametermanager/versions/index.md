@@ -36,10 +36,61 @@ The following fields are returned by `SELECT` queries:
     defaultValue="get"
     values={[
         { label: 'get', value: 'get' },
-        { label: 'list', value: 'list' }
+        { label: 'projects_locations_templates_versions_get', value: 'projects_locations_templates_versions_get' },
+        { label: 'list', value: 'list' },
+        { label: 'projects_locations_templates_versions_list', value: 'projects_locations_templates_versions_list' }
     ]}
 >
 <TabItem value="get">
+
+<table>
+<thead>
+    <tr>
+    <th>Name</th>
+    <th>Datatype</th>
+    <th>Description</th>
+    </tr>
+</thead>
+<tbody>
+<tr>
+    <td><CopyableCode code="name" /></td>
+    <td><code>string</code></td>
+    <td>Identifier. The resource name of the ParameterVersion in the format `projects/*/locations/*/parameters/*/versions/*`.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="checksumSource" /></td>
+    <td><code>string</code></td>
+    <td>Optional. Output only. The source of the checksum. (CHECKSUM_SOURCE_UNSPECIFIED, SERVER_GENERATED, USER_SPECIFIED)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="createTime" /></td>
+    <td><code>string (google-datetime)</code></td>
+    <td>Output only. Create time stamp</td>
+</tr>
+<tr>
+    <td><CopyableCode code="disabled" /></td>
+    <td><code>boolean</code></td>
+    <td>Optional. Disabled boolean to determine if a ParameterVersion acts as a metadata only resource (payload is never returned if disabled is true). If true any calls will always default to BASIC view even if the user explicitly passes FULL view as part of the request. A render call on a disabled resource fails with an error. Default value is False.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="kmsKeyVersion" /></td>
+    <td><code>string</code></td>
+    <td>Optional. Output only. The resource name of the KMS key version used to encrypt the ParameterVersion payload. This field is populated only if the Parameter resource has customer managed encryption key (CMEK) configured.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="payload" /></td>
+    <td><code>object</code></td>
+    <td>Required. Immutable. Payload content of a ParameterVersion resource. This is only returned when the request provides the View value of FULL (default for GET request). (id: ParameterVersionPayload)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="updateTime" /></td>
+    <td><code>string (google-datetime)</code></td>
+    <td>Output only. Update time stamp</td>
+</tr>
+</tbody>
+</table>
+</TabItem>
+<TabItem value="projects_locations_templates_versions_get">
 
 <table>
 <thead>
@@ -79,6 +130,55 @@ The following fields are returned by `SELECT` queries:
 </table>
 </TabItem>
 <TabItem value="list">
+
+<table>
+<thead>
+    <tr>
+    <th>Name</th>
+    <th>Datatype</th>
+    <th>Description</th>
+    </tr>
+</thead>
+<tbody>
+<tr>
+    <td><CopyableCode code="name" /></td>
+    <td><code>string</code></td>
+    <td>Identifier. The resource name of the ParameterVersion in the format `projects/*/locations/*/parameters/*/versions/*`.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="checksumSource" /></td>
+    <td><code>string</code></td>
+    <td>Optional. Output only. The source of the checksum. (CHECKSUM_SOURCE_UNSPECIFIED, SERVER_GENERATED, USER_SPECIFIED)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="createTime" /></td>
+    <td><code>string (google-datetime)</code></td>
+    <td>Output only. Create time stamp</td>
+</tr>
+<tr>
+    <td><CopyableCode code="disabled" /></td>
+    <td><code>boolean</code></td>
+    <td>Optional. Disabled boolean to determine if a ParameterVersion acts as a metadata only resource (payload is never returned if disabled is true). If true any calls will always default to BASIC view even if the user explicitly passes FULL view as part of the request. A render call on a disabled resource fails with an error. Default value is False.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="kmsKeyVersion" /></td>
+    <td><code>string</code></td>
+    <td>Optional. Output only. The resource name of the KMS key version used to encrypt the ParameterVersion payload. This field is populated only if the Parameter resource has customer managed encryption key (CMEK) configured.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="payload" /></td>
+    <td><code>object</code></td>
+    <td>Required. Immutable. Payload content of a ParameterVersion resource. This is only returned when the request provides the View value of FULL (default for GET request). (id: ParameterVersionPayload)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="updateTime" /></td>
+    <td><code>string (google-datetime)</code></td>
+    <td>Output only. Update time stamp</td>
+</tr>
+</tbody>
+</table>
+</TabItem>
+<TabItem value="projects_locations_templates_versions_list">
 
 <table>
 <thead>
@@ -137,44 +237,86 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-templatesId"><code>templatesId</code></a>, <a href="#parameter-versionsId"><code>versionsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-parameters_id"><code>parameters_id</code></a>, <a href="#parameter-versions_id"><code>versions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-view"><code>view</code></a></td>
+    <td>Gets details of a single ParameterVersion.</td>
+</tr>
+<tr>
+    <td><a href="#projects_locations_templates_versions_get"><CopyableCode code="projects_locations_templates_versions_get" /></a></td>
+    <td><CopyableCode code="select" /></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-templates_id"><code>templates_id</code></a>, <a href="#parameter-versions_id"><code>versions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-view"><code>view</code></a></td>
     <td>Gets details of a single TemplateVersion.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-templatesId"><code>templatesId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-parameters_id"><code>parameters_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
+    <td>Lists ParameterVersions in a given project, location, and parameter.</td>
+</tr>
+<tr>
+    <td><a href="#projects_locations_templates_versions_list"><CopyableCode code="projects_locations_templates_versions_list" /></a></td>
+    <td><CopyableCode code="select" /></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-templates_id"><code>templates_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists TemplateVersions in a given project, location, and template.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-templatesId"><code>templatesId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-templateVersionId"><code>templateVersionId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-parameters_id"><code>parameters_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-parameter_version_id"><code>parameter_version_id</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
+    <td>Creates a new ParameterVersion in a given project, location, and parameter.</td>
+</tr>
+<tr>
+    <td><a href="#projects_locations_templates_versions_create"><CopyableCode code="projects_locations_templates_versions_create" /></a></td>
+    <td><CopyableCode code="insert" /></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-templates_id"><code>templates_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-template_version_id"><code>template_version_id</code></a></td>
     <td>Creates a new TemplateVersion in a given project, location, and template.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-templatesId"><code>templatesId</code></a>, <a href="#parameter-versionsId"><code>versionsId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-parameters_id"><code>parameters_id</code></a>, <a href="#parameter-versions_id"><code>versions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
+    <td>Updates a single ParameterVersion.</td>
+</tr>
+<tr>
+    <td><a href="#projects_locations_templates_versions_patch"><CopyableCode code="projects_locations_templates_versions_patch" /></a></td>
+    <td><CopyableCode code="update" /></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-templates_id"><code>templates_id</code></a>, <a href="#parameter-versions_id"><code>versions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a single TemplateVersion.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-templatesId"><code>templatesId</code></a>, <a href="#parameter-versionsId"><code>versionsId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-parameters_id"><code>parameters_id</code></a>, <a href="#parameter-versions_id"><code>versions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
+    <td>Deletes a single ParameterVersion.</td>
+</tr>
+<tr>
+    <td><a href="#projects_locations_templates_versions_delete"><CopyableCode code="projects_locations_templates_versions_delete" /></a></td>
+    <td><CopyableCode code="delete" /></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-templates_id"><code>templates_id</code></a>, <a href="#parameter-versions_id"><code>versions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes a single TemplateVersion.</td>
+</tr>
+<tr>
+    <td><a href="#projects_locations_templates_versions_render"><CopyableCode code="projects_locations_templates_versions_render" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-templatesId"><code>templatesId</code></a>, <a href="#parameter-versionsId"><code>versionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-parameterVersion"><code>parameterVersion</code></a></td>
+    <td>Gets rendered version of a TemplateVersion.</td>
 </tr>
 <tr>
     <td><a href="#render"><CopyableCode code="render" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-templatesId"><code>templatesId</code></a>, <a href="#parameter-versionsId"><code>versionsId</code></a></td>
-    <td><a href="#parameter-parameterVersion"><code>parameterVersion</code></a></td>
-    <td>Gets rendered version of a TemplateVersion.</td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-parametersId"><code>parametersId</code></a>, <a href="#parameter-versionsId"><code>versionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td></td>
+    <td>Gets rendered version of a ParameterVersion.</td>
 </tr>
 </tbody>
 </table>
@@ -197,60 +339,90 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
+<tr id="parameter-parametersId">
+    <td><CopyableCode code="parametersId" /></td>
+    <td><code>string</code></td>
+    <td></td>
+</tr>
+<tr id="parameter-parameters_id">
+    <td><CopyableCode code="parameters_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: parametersId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-templatesId">
     <td><CopyableCode code="templatesId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-templates_id">
+    <td><CopyableCode code="templates_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: templatesId)</td>
+</tr>
 <tr id="parameter-versionsId">
     <td><CopyableCode code="versionsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-versions_id">
+    <td><CopyableCode code="versions_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: versionsId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 <tr id="parameter-parameterVersion">
     <td><CopyableCode code="parameterVersion" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-parameter_version_id">
+    <td><CopyableCode code="parameter_version_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: parameterVersionId)</td>
 </tr>
-<tr id="parameter-templateVersionId">
-    <td><CopyableCode code="templateVersionId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-template_version_id">
+    <td><CopyableCode code="template_version_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: templateVersionId)</td>
+</tr>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 <tr id="parameter-view">
     <td><CopyableCode code="view" /></td>
@@ -266,10 +438,34 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     defaultValue="get"
     values={[
         { label: 'get', value: 'get' },
-        { label: 'list', value: 'list' }
+        { label: 'projects_locations_templates_versions_get', value: 'projects_locations_templates_versions_get' },
+        { label: 'list', value: 'list' },
+        { label: 'projects_locations_templates_versions_list', value: 'projects_locations_templates_versions_list' }
     ]}
 >
 <TabItem value="get">
+
+Gets details of a single ParameterVersion.
+
+```sql
+SELECT
+name,
+checksumSource,
+createTime,
+disabled,
+kmsKeyVersion,
+payload,
+updateTime
+FROM google.parametermanager.versions
+WHERE locations_id = '{{ locations_id }}' -- required
+AND parameters_id = '{{ parameters_id }}' -- required
+AND versions_id = '{{ versions_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND view = '{{ view }}'
+;
+```
+</TabItem>
+<TabItem value="projects_locations_templates_versions_get">
 
 Gets details of a single TemplateVersion.
 
@@ -281,15 +477,39 @@ disabled,
 payload,
 updateTime
 FROM google.parametermanager.versions
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND templatesId = '{{ templatesId }}' -- required
-AND versionsId = '{{ versionsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND templates_id = '{{ templates_id }}' -- required
+AND versions_id = '{{ versions_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND view = '{{ view }}'
 ;
 ```
 </TabItem>
 <TabItem value="list">
+
+Lists ParameterVersions in a given project, location, and parameter.
+
+```sql
+SELECT
+name,
+checksumSource,
+createTime,
+disabled,
+kmsKeyVersion,
+payload,
+updateTime
+FROM google.parametermanager.versions
+WHERE locations_id = '{{ locations_id }}' -- required
+AND parameters_id = '{{ parameters_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND filter = '{{ filter }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+;
+```
+</TabItem>
+<TabItem value="projects_locations_templates_versions_list">
 
 Lists TemplateVersions in a given project, location, and template.
 
@@ -301,13 +521,13 @@ disabled,
 payload,
 updateTime
 FROM google.parametermanager.versions
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND templatesId = '{{ templatesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND templates_id = '{{ templates_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -320,10 +540,46 @@ AND pageToken = '{{ pageToken }}'
     defaultValue="create"
     values={[
         { label: 'create', value: 'create' },
+        { label: 'projects_locations_templates_versions_create', value: 'projects_locations_templates_versions_create' },
         { label: 'Manifest', value: 'manifest' }
     ]}
 >
 <TabItem value="create">
+
+Creates a new ParameterVersion in a given project, location, and parameter.
+
+```sql
+INSERT INTO google.parametermanager.versions (
+data__disabled,
+data__name,
+data__payload,
+locations_id,
+parameters_id,
+projectsId,
+parameter_version_id,
+request_id
+)
+SELECT 
+{{ disabled }},
+'{{ name }}',
+'{{ payload }}',
+'{{ locations_id }}',
+'{{ parameters_id }}',
+'{{ projectsId }}',
+'{{ parameter_version_id }}',
+'{{ request_id }}'
+RETURNING
+name,
+checksumSource,
+createTime,
+disabled,
+kmsKeyVersion,
+payload,
+updateTime
+;
+```
+</TabItem>
+<TabItem value="projects_locations_templates_versions_create">
 
 Creates a new TemplateVersion in a given project, location, and template.
 
@@ -332,21 +588,21 @@ INSERT INTO google.parametermanager.versions (
 data__disabled,
 data__name,
 data__payload,
+locations_id,
+templates_id,
 projectsId,
-locationsId,
-templatesId,
-requestId,
-templateVersionId
+request_id,
+template_version_id
 )
 SELECT 
 {{ disabled }},
 '{{ name }}',
 '{{ payload }}',
+'{{ locations_id }}',
+'{{ templates_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ templatesId }}',
-'{{ requestId }}',
-'{{ templateVersionId }}'
+'{{ request_id }}',
+'{{ template_version_id }}'
 RETURNING
 name,
 createTime,
@@ -361,14 +617,17 @@ updateTime
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: versions
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the versions resource.
+    - name: parameters_id
+      value: "{{ parameters_id }}"
+      description: Required parameter for the versions resource.
     - name: projectsId
       value: "{{ projectsId }}"
       description: Required parameter for the versions resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the versions resource.
-    - name: templatesId
-      value: "{{ templatesId }}"
+    - name: templates_id
+      value: "{{ templates_id }}"
       description: Required parameter for the versions resource.
     - name: disabled
       value: {{ disabled }}
@@ -383,10 +642,12 @@ updateTime
         Required. Immutable. Payload content of a TemplateVersion resource.
       value:
         data: "{{ data }}"
-    - name: requestId
-      value: "{{ requestId }}"
-    - name: templateVersionId
-      value: "{{ templateVersionId }}"
+    - name: parameter_version_id
+      value: "{{ parameter_version_id }}"
+    - name: request_id
+      value: "{{ request_id }}"
+    - name: template_version_id
+      value: "{{ template_version_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -398,10 +659,38 @@ updateTime
 <Tabs
     defaultValue="patch"
     values={[
-        { label: 'patch', value: 'patch' }
+        { label: 'patch', value: 'patch' },
+        { label: 'projects_locations_templates_versions_patch', value: 'projects_locations_templates_versions_patch' }
     ]}
 >
 <TabItem value="patch">
+
+Updates a single ParameterVersion.
+
+```sql
+UPDATE google.parametermanager.versions
+SET 
+data__disabled = {{ disabled }},
+data__name = '{{ name }}',
+data__payload = '{{ payload }}'
+WHERE 
+locations_id = '{{ locations_id }}' --required
+AND parameters_id = '{{ parameters_id }}' --required
+AND versions_id = '{{ versions_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id}}'
+AND update_mask = '{{ update_mask}}'
+RETURNING
+name,
+checksumSource,
+createTime,
+disabled,
+kmsKeyVersion,
+payload,
+updateTime;
+```
+</TabItem>
+<TabItem value="projects_locations_templates_versions_patch">
 
 Updates a single TemplateVersion.
 
@@ -412,12 +701,12 @@ data__disabled = {{ disabled }},
 data__name = '{{ name }}',
 data__payload = '{{ payload }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND templatesId = '{{ templatesId }}' --required
-AND versionsId = '{{ versionsId }}' --required
-AND requestId = '{{ requestId}}'
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND templates_id = '{{ templates_id }}' --required
+AND versions_id = '{{ versions_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id}}'
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 createTime,
@@ -434,20 +723,35 @@ updateTime;
 <Tabs
     defaultValue="delete"
     values={[
-        { label: 'delete', value: 'delete' }
+        { label: 'delete', value: 'delete' },
+        { label: 'projects_locations_templates_versions_delete', value: 'projects_locations_templates_versions_delete' }
     ]}
 >
 <TabItem value="delete">
+
+Deletes a single ParameterVersion.
+
+```sql
+DELETE FROM google.parametermanager.versions
+WHERE locations_id = '{{ locations_id }}' --required
+AND parameters_id = '{{ parameters_id }}' --required
+AND versions_id = '{{ versions_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id }}'
+;
+```
+</TabItem>
+<TabItem value="projects_locations_templates_versions_delete">
 
 Deletes a single TemplateVersion.
 
 ```sql
 DELETE FROM google.parametermanager.versions
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND templatesId = '{{ templatesId }}' --required
-AND versionsId = '{{ versionsId }}' --required
-AND requestId = '{{ requestId }}'
+WHERE locations_id = '{{ locations_id }}' --required
+AND templates_id = '{{ templates_id }}' --required
+AND versions_id = '{{ versions_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>
@@ -456,23 +760,39 @@ AND requestId = '{{ requestId }}'
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
-    defaultValue="render"
+    defaultValue="projects_locations_templates_versions_render"
     values={[
+        { label: 'projects_locations_templates_versions_render', value: 'projects_locations_templates_versions_render' },
         { label: 'render', value: 'render' }
     ]}
 >
-<TabItem value="render">
+<TabItem value="projects_locations_templates_versions_render">
 
 Gets rendered version of a TemplateVersion.
 
 ```sql
-EXEC google.parametermanager.versions.render 
-@projectsId='{{ projectsId }}' --required, 
+EXEC google.parametermanager.versions.projects_locations_templates_versions_render 
 @locationsId='{{ locationsId }}' --required, 
 @templatesId='{{ templatesId }}' --required, 
 @versionsId='{{ versionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required, 
 @parameterVersion='{{ parameterVersion }}'
+;
+```
+</TabItem>
+<TabItem value="render">
+
+Gets rendered version of a ParameterVersion.
+
+```sql
+EXEC google.parametermanager.versions.render 
+@locationsId='{{ locationsId }}' --required, 
+@parametersId='{{ parametersId }}' --required, 
+@versionsId='{{ versionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>

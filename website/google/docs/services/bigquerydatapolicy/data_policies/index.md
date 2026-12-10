@@ -86,6 +86,11 @@ The following fields are returned by `SELECT` queries:
     <td>Optional. The list of IAM principals that have Fine Grained Access to the underlying data goverened by this data policy. Uses the [IAM V2 principal syntax](https://cloud.google.com/iam/docs/principal-identifiers#v2) Only supports principal types users, groups, serviceaccounts, cloudidentity. This field is supported in V2 Data Policy only. In case of V1 data policies (i.e. verion = 1 and policy_tag is set), this field is not populated.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="matchingCondition" /></td>
+    <td><code>string</code></td>
+    <td>Optional. Matching condition specified as a SQL expression string. Data Governance Tag matcher functions are: `COLUMN_HAS_TAG_KEY(keyName STRING) -> BOOL` `COLUMN_MATCH_TAG(keyName STRING, valueShortName STRING) -> BOOL` For example: `COLUMN_HAS_TAG_KEY('project-id/pii') AND COLUMN_MATCH_TAG('project-id/pii', 'ssn')`</td>
+</tr>
+<tr>
     <td><CopyableCode code="policyTag" /></td>
     <td><code>string</code></td>
     <td>Output only. Policy tag resource name, in the format of `projects/&#123;project_number&#125;/locations/&#123;location_id&#125;/taxonomies/&#123;taxonomy_id&#125;/policyTags/&#123;policyTag_id&#125;`. policy_tag is supported only for V1 data policies.</td>
@@ -145,6 +150,11 @@ The following fields are returned by `SELECT` queries:
     <td>Optional. The list of IAM principals that have Fine Grained Access to the underlying data goverened by this data policy. Uses the [IAM V2 principal syntax](https://cloud.google.com/iam/docs/principal-identifiers#v2) Only supports principal types users, groups, serviceaccounts, cloudidentity. This field is supported in V2 Data Policy only. In case of V1 data policies (i.e. verion = 1 and policy_tag is set), this field is not populated.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="matchingCondition" /></td>
+    <td><code>string</code></td>
+    <td>Optional. Matching condition specified as a SQL expression string. Data Governance Tag matcher functions are: `COLUMN_HAS_TAG_KEY(keyName STRING) -> BOOL` `COLUMN_MATCH_TAG(keyName STRING, valueShortName STRING) -> BOOL` For example: `COLUMN_HAS_TAG_KEY('project-id/pii') AND COLUMN_MATCH_TAG('project-id/pii', 'ssn')`</td>
+</tr>
+<tr>
     <td><CopyableCode code="policyTag" /></td>
     <td><code>string</code></td>
     <td>Output only. Policy tag resource name, in the format of `projects/&#123;project_number&#125;/locations/&#123;location_id&#125;/taxonomies/&#123;taxonomy_id&#125;/policyTags/&#123;policyTag_id&#125;`. policy_tag is supported only for V1 data policies.</td>
@@ -177,35 +187,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataPoliciesId"><code>dataPoliciesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_policies_id"><code>data_policies_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the data policy specified by its resource name.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>List all of the data policies in the specified parent project.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates a new data policy under a project with the given `data_policy_id` (used as the display name), and data policy type.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataPoliciesId"><code>dataPoliciesId</code></a></td>
-    <td><a href="#parameter-allowMissing"><code>allowMissing</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_policies_id"><code>data_policies_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-allow_missing"><code>allow_missing</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the metadata for an existing data policy. The target data policy can be specified by the resource name.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataPoliciesId"><code>dataPoliciesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_policies_id"><code>data_policies_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes the data policy specified by its resource name.</td>
 </tr>
@@ -225,45 +235,45 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-dataPoliciesId">
-    <td><CopyableCode code="dataPoliciesId" /></td>
+<tr id="parameter-data_policies_id">
+    <td><CopyableCode code="data_policies_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: dataPoliciesId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-allowMissing">
-    <td><CopyableCode code="allowMissing" /></td>
+<tr id="parameter-allow_missing">
+    <td><CopyableCode code="allow_missing" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: allowMissing)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -290,12 +300,13 @@ dataPolicyId,
 dataPolicyType,
 etag,
 grantees,
+matchingCondition,
 policyTag,
 version
 FROM google.bigquerydatapolicy.data_policies
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND dataPoliciesId = '{{ dataPoliciesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND data_policies_id = '{{ data_policies_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -312,14 +323,15 @@ dataPolicyId,
 dataPolicyType,
 etag,
 grantees,
+matchingCondition,
 policyTag,
 version
 FROM google.bigquerydatapolicy.data_policies
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -343,14 +355,14 @@ Creates a new data policy under a project with the given `data_policy_id` (used 
 INSERT INTO google.bigquerydatapolicy.data_policies (
 data__dataPolicy,
 data__dataPolicyId,
-projectsId,
-locationsId
+locations_id,
+projectsId
 )
 SELECT 
 '{{ dataPolicy }}',
 '{{ dataPolicyId }}',
-'{{ projectsId }}',
-'{{ locationsId }}'
+'{{ locations_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 dataGovernanceTag,
@@ -359,6 +371,7 @@ dataPolicyId,
 dataPolicyType,
 etag,
 grantees,
+matchingCondition,
 policyTag,
 version
 ;
@@ -369,11 +382,11 @@ version
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: data_policies
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the data_policies resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the data_policies resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the data_policies resource.
     - name: dataPolicy
       description: |
@@ -390,6 +403,7 @@ version
         etag: "{{ etag }}"
         grantees:
           - "{{ grantees }}"
+        matchingCondition: "{{ matchingCondition }}"
         name: "{{ name }}"
         policyTag: "{{ policyTag }}"
         version: "{{ version }}"
@@ -423,13 +437,14 @@ data__dataMaskingPolicy = '{{ dataMaskingPolicy }}',
 data__dataPolicyType = '{{ dataPolicyType }}',
 data__etag = '{{ etag }}',
 data__grantees = '{{ grantees }}',
+data__matchingCondition = '{{ matchingCondition }}',
 data__name = '{{ name }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND dataPoliciesId = '{{ dataPoliciesId }}' --required
-AND allowMissing = {{ allowMissing}}
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND data_policies_id = '{{ data_policies_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND allow_missing = {{ allow_missing}}
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 dataGovernanceTag,
@@ -438,6 +453,7 @@ dataPolicyId,
 dataPolicyType,
 etag,
 grantees,
+matchingCondition,
 policyTag,
 version;
 ```
@@ -459,9 +475,9 @@ Deletes the data policy specified by its resource name.
 
 ```sql
 DELETE FROM google.bigquerydatapolicy.data_policies
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND dataPoliciesId = '{{ dataPoliciesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND data_policies_id = '{{ data_policies_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

@@ -61,6 +61,11 @@ The following fields are returned by `SELECT` queries:
     <td>Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when modifying objects. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations</td>
 </tr>
 <tr>
+    <td><CopyableCode code="application" /></td>
+    <td><code>string</code></td>
+    <td>Optional. Reference to the AppHub Application this unit belongs to. All resources deployed in this Unit will be associated with the specified Application.</td>
+</tr>
+<tr>
     <td><CopyableCode code="conditions" /></td>
     <td><code>array</code></td>
     <td>Optional. Output only. A set of conditions which indicate the various conditions this resource can have.</td>
@@ -84,11 +89,6 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="etag" /></td>
     <td><code>string</code></td>
     <td>Output only. An opaque value that uniquely identifies a version or generation of a resource. It can be used to confirm that the client and server agree on the ordering of a resource being written.</td>
-</tr>
-<tr>
-    <td><CopyableCode code="flagRevisions" /></td>
-    <td><code>array</code></td>
-    <td>Optional. Output only. Flag revisions used by this Unit.</td>
 </tr>
 <tr>
     <td><CopyableCode code="inputVariables" /></td>
@@ -118,7 +118,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="outputVariables" /></td>
     <td><code>array</code></td>
-    <td>Optional. Output only. Set of key/value pairs corresponding to output variables from execution of actuation templates. The variables are declared in actuation configs (e.g in helm chart or terraform) and the values are fetched and returned by the actuation engine upon completion of execution.</td>
+    <td>Optional. Output only. Set of key/value pairs corresponding to output variables from execution of actuation templates. The variables are declared in actuation configs (in Terraform for example) and the values are fetched and returned by the actuation engine upon completion of execution.</td>
 </tr>
 <tr>
     <td><CopyableCode code="pendingOperations" /></td>
@@ -205,6 +205,11 @@ The following fields are returned by `SELECT` queries:
     <td>Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when modifying objects. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations</td>
 </tr>
 <tr>
+    <td><CopyableCode code="application" /></td>
+    <td><code>string</code></td>
+    <td>Optional. Reference to the AppHub Application this unit belongs to. All resources deployed in this Unit will be associated with the specified Application.</td>
+</tr>
+<tr>
     <td><CopyableCode code="conditions" /></td>
     <td><code>array</code></td>
     <td>Optional. Output only. A set of conditions which indicate the various conditions this resource can have.</td>
@@ -228,11 +233,6 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="etag" /></td>
     <td><code>string</code></td>
     <td>Output only. An opaque value that uniquely identifies a version or generation of a resource. It can be used to confirm that the client and server agree on the ordering of a resource being written.</td>
-</tr>
-<tr>
-    <td><CopyableCode code="flagRevisions" /></td>
-    <td><code>array</code></td>
-    <td>Optional. Output only. Flag revisions used by this Unit.</td>
 </tr>
 <tr>
     <td><CopyableCode code="inputVariables" /></td>
@@ -262,7 +262,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="outputVariables" /></td>
     <td><code>array</code></td>
-    <td>Optional. Output only. Set of key/value pairs corresponding to output variables from execution of actuation templates. The variables are declared in actuation configs (e.g in helm chart or terraform) and the values are fetched and returned by the actuation engine upon completion of execution.</td>
+    <td>Optional. Output only. Set of key/value pairs corresponding to output variables from execution of actuation templates. The variables are declared in actuation configs (in Terraform for example) and the values are fetched and returned by the actuation engine upon completion of execution.</td>
 </tr>
 <tr>
     <td><CopyableCode code="pendingOperations" /></td>
@@ -347,36 +347,36 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-unitsId"><code>unitsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-units_id"><code>units_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Retrieve a single unit.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Retrieve a collection of units.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-unitId"><code>unitId</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-unit_id"><code>unit_id</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Create a new unit.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-unitsId"><code>unitsId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-units_id"><code>units_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Update a single unit.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-unitsId"><code>unitsId</code></a></td>
-    <td><a href="#parameter-etag"><code>etag</code></a>, <a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-units_id"><code>units_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-etag"><code>etag</code></a>, <a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Delete a single unit.</td>
 </tr>
 </tbody>
@@ -395,20 +395,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-unitsId">
-    <td><CopyableCode code="unitsId" /></td>
+<tr id="parameter-units_id">
+    <td><CopyableCode code="units_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: unitsId)</td>
 </tr>
 <tr id="parameter-etag">
     <td><CopyableCode code="etag" /></td>
@@ -420,40 +420,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-unitId">
-    <td><CopyableCode code="unitId" /></td>
+<tr id="parameter-unit_id">
+    <td><CopyableCode code="unit_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: unitId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
-<tr id="parameter-validateOnly">
-    <td><CopyableCode code="validateOnly" /></td>
+<tr id="parameter-validate_only">
+    <td><CopyableCode code="validate_only" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: validateOnly)</td>
 </tr>
 </tbody>
 </table>
@@ -475,12 +475,12 @@ Retrieve a single unit.
 SELECT
 name,
 annotations,
+application,
 conditions,
 createTime,
 dependencies,
 dependents,
 etag,
-flagRevisions,
 inputVariables,
 labels,
 maintenance,
@@ -500,9 +500,9 @@ uid,
 unitKind,
 updateTime
 FROM google.saasservicemgmt.units
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND unitsId = '{{ unitsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND units_id = '{{ units_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -514,12 +514,12 @@ Retrieve a collection of units.
 SELECT
 name,
 annotations,
+application,
 conditions,
 createTime,
 dependencies,
 dependents,
 etag,
-flagRevisions,
 inputVariables,
 labels,
 maintenance,
@@ -539,12 +539,12 @@ uid,
 unitKind,
 updateTime
 FROM google.saasservicemgmt.units
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -567,40 +567,42 @@ Create a new unit.
 ```sql
 INSERT INTO google.saasservicemgmt.units (
 data__annotations,
+data__application,
 data__labels,
 data__maintenance,
 data__managementMode,
 data__name,
 data__tenant,
 data__unitKind,
+locations_id,
 projectsId,
-locationsId,
-requestId,
-unitId,
-validateOnly
+request_id,
+unit_id,
+validate_only
 )
 SELECT 
 '{{ annotations }}',
+'{{ application }}',
 '{{ labels }}',
 '{{ maintenance }}',
 '{{ managementMode }}',
 '{{ name }}',
 '{{ tenant }}',
 '{{ unitKind }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ requestId }}',
-'{{ unitId }}',
-'{{ validateOnly }}'
+'{{ request_id }}',
+'{{ unit_id }}',
+'{{ validate_only }}'
 RETURNING
 name,
 annotations,
+application,
 conditions,
 createTime,
 dependencies,
 dependents,
 etag,
-flagRevisions,
 inputVariables,
 labels,
 maintenance,
@@ -627,16 +629,20 @@ updateTime
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: units
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the units resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the units resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the units resource.
     - name: annotations
       value: "{{ annotations }}"
       description: |
         Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when modifying objects. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations
+    - name: application
+      value: "{{ application }}"
+      description: |
+        Optional. Reference to the AppHub Application this unit belongs to. All resources deployed in this Unit will be associated with the specified Application.
     - name: labels
       value: "{{ labels }}"
       description: |
@@ -663,12 +669,12 @@ updateTime
       value: "{{ unitKind }}"
       description: |
         Optional. Reference to the UnitKind this Unit belongs to. Immutable once set.
-    - name: requestId
-      value: "{{ requestId }}"
-    - name: unitId
-      value: "{{ unitId }}"
-    - name: validateOnly
-      value: {{ validateOnly }}
+    - name: request_id
+      value: "{{ request_id }}"
+    - name: unit_id
+      value: "{{ unit_id }}"
+    - name: validate_only
+      value: {{ validate_only }}
 `}</CodeBlock>
 
 </TabItem>
@@ -691,6 +697,7 @@ Update a single unit.
 UPDATE google.saasservicemgmt.units
 SET 
 data__annotations = '{{ annotations }}',
+data__application = '{{ application }}',
 data__labels = '{{ labels }}',
 data__maintenance = '{{ maintenance }}',
 data__managementMode = '{{ managementMode }}',
@@ -698,21 +705,21 @@ data__name = '{{ name }}',
 data__tenant = '{{ tenant }}',
 data__unitKind = '{{ unitKind }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND unitsId = '{{ unitsId }}' --required
-AND requestId = '{{ requestId}}'
-AND updateMask = '{{ updateMask}}'
-AND validateOnly = {{ validateOnly}}
+locations_id = '{{ locations_id }}' --required
+AND units_id = '{{ units_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id}}'
+AND update_mask = '{{ update_mask}}'
+AND validate_only = {{ validate_only}}
 RETURNING
 name,
 annotations,
+application,
 conditions,
 createTime,
 dependencies,
 dependents,
 etag,
-flagRevisions,
 inputVariables,
 labels,
 maintenance,
@@ -750,12 +757,12 @@ Delete a single unit.
 
 ```sql
 DELETE FROM google.saasservicemgmt.units
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND unitsId = '{{ unitsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND units_id = '{{ units_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 AND etag = '{{ etag }}'
-AND requestId = '{{ requestId }}'
-AND validateOnly = '{{ validateOnly }}'
+AND request_id = '{{ request_id }}'
+AND validate_only = '{{ validate_only }}'
 ;
 ```
 </TabItem>

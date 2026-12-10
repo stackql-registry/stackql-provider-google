@@ -53,56 +53,56 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#check_readiness"><CopyableCode code="check_readiness" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectionsId"><code>connectionsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectionsId"><code>connectionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Reports readiness status of the connector. Similar logic to GetStatus but modified for kubernetes health check to understand.</td>
 </tr>
 <tr>
     <td><a href="#check_status"><CopyableCode code="check_status" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectionsId"><code>connectionsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectionsId"><code>connectionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-executionConfig.headers"><code>executionConfig.headers</code></a></td>
     <td>Reports the status of the connection. Note that when the connection is in a state that is not ACTIVE, the implementation of this RPC method must return a Status with the corresponding State instead of returning a gRPC status code that is not "OK", which indicates that ConnectionStatus itself, not the connection, failed.</td>
 </tr>
 <tr>
     <td><a href="#exchange_auth_code"><CopyableCode code="exchange_auth_code" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectionsId"><code>connectionsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectionsId"><code>connectionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>ExchangeAuthCode exchanges the OAuth authorization code (and other necessary data) for an access token (and associated credentials).</td>
 </tr>
 <tr>
     <td><a href="#execute_http_request"><CopyableCode code="execute_http_request" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectionsId"><code>connectionsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectionsId"><code>connectionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Executes a generic HTTP request. This supports all payload formats including REST/JSON, GraphQL, XML, SOAP, and Multipart by passing the rendered payload as raw bytes.</td>
 </tr>
 <tr>
     <td><a href="#execute_sql_query"><CopyableCode code="execute_sql_query" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectionsId"><code>connectionsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectionsId"><code>connectionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Executes a SQL statement specified in the body of the request. An example of this SQL statement in the case of Salesforce connector would be 'select * from Account a, Order o where a.Id = o.AccountId'.</td>
 </tr>
 <tr>
     <td><a href="#generate_connection_toolspec_override"><CopyableCode code="generate_connection_toolspec_override" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectionsId"><code>connectionsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectionsId"><code>connectionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Generate toolspec override for the given list of toolNames.</td>
 </tr>
 <tr>
     <td><a href="#refresh_access_token"><CopyableCode code="refresh_access_token" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectionsId"><code>connectionsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectionsId"><code>connectionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>RefreshAccessToken exchanges the OAuth refresh token (and other necessary data) for a new access token (and new associated credentials).</td>
 </tr>
 <tr>
     <td><a href="#tools"><CopyableCode code="tools" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectionsId"><code>connectionsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectionsId"><code>connectionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Lists all available tools with POST.</td>
 </tr>
@@ -135,7 +135,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-executionConfig.headers">
     <td><CopyableCode code="executionConfig.headers" /></td>
@@ -146,6 +146,8 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 </table>
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="check_readiness"
@@ -166,9 +168,9 @@ Reports readiness status of the connector. Similar logic to GetStatus but modifi
 
 ```sql
 EXEC google.connectors.connections.check_readiness 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@connectionsId='{{ connectionsId }}' --required
+@connectionsId='{{ connectionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -178,9 +180,9 @@ Reports the status of the connection. Note that when the connection is in a stat
 
 ```sql
 EXEC google.connectors.connections.check_status 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @connectionsId='{{ connectionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required, 
 @executionConfig.headers='{{ executionConfig.headers }}'
 ;
 ```
@@ -191,9 +193,9 @@ ExchangeAuthCode exchanges the OAuth authorization code (and other necessary dat
 
 ```sql
 EXEC google.connectors.connections.exchange_auth_code 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@connectionsId='{{ connectionsId }}' --required 
+@connectionsId='{{ connectionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "authCodeData": "{{ authCodeData }}", 
@@ -209,9 +211,9 @@ Executes a generic HTTP request. This supports all payload formats including RES
 
 ```sql
 EXEC google.connectors.connections.execute_http_request 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@connectionsId='{{ connectionsId }}' --required 
+@connectionsId='{{ connectionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "headers": "{{ headers }}", 
@@ -228,9 +230,9 @@ Executes a SQL statement specified in the body of the request. An example of thi
 
 ```sql
 EXEC google.connectors.connections.execute_sql_query 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@connectionsId='{{ connectionsId }}' --required 
+@connectionsId='{{ connectionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "query": "{{ query }}"
@@ -244,9 +246,9 @@ Generate toolspec override for the given list of toolNames.
 
 ```sql
 EXEC google.connectors.connections.generate_connection_toolspec_override 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@connectionsId='{{ connectionsId }}' --required 
+@connectionsId='{{ connectionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "toolNames": "{{ toolNames }}"
@@ -260,9 +262,9 @@ RefreshAccessToken exchanges the OAuth refresh token (and other necessary data) 
 
 ```sql
 EXEC google.connectors.connections.refresh_access_token 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@connectionsId='{{ connectionsId }}' --required 
+@connectionsId='{{ connectionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "executionConfig": "{{ executionConfig }}", 
@@ -278,9 +280,9 @@ Lists all available tools with POST.
 
 ```sql
 EXEC google.connectors.connections.tools 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@connectionsId='{{ connectionsId }}' --required 
+@connectionsId='{{ connectionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "executionConfig": "{{ executionConfig }}", 

@@ -71,6 +71,11 @@ The following fields are returned by `SELECT` queries:
     <td>Optional. User-defined labels for this environment. The labels map can contain no more than 64 entries. Entries of the labels map are UTF8 strings that comply with the following restrictions: * Keys must conform to regexp: \p&#123;Ll&#125;\p&#123;Lo&#125;&#123;0,62&#125; * Values must conform to regexp: [\p&#123;Ll&#125;\p&#123;Lo&#125;\p&#123;N&#125;_-]&#123;0,63&#125; * Both keys and values are additionally constrained to be &lt;= 128 bytes in size.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="mode" /></td>
+    <td><code>string</code></td>
+    <td>Optional. Selects the environment mode that determines what settings are customizable and what features are available in the environment. (MODE_UNSPECIFIED, DEVELOPMENT)</td>
+</tr>
+<tr>
     <td><CopyableCode code="satisfiesPzi" /></td>
     <td><code>boolean</code></td>
     <td>Output only. Reserved for future use.</td>
@@ -83,7 +88,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="state" /></td>
     <td><code>string</code></td>
-    <td>The current state of the environment. (STATE_UNSPECIFIED, CREATING, RUNNING, UPDATING, DELETING, ERROR)</td>
+    <td>The current state of the environment. (STATE_UNSPECIFIED, CREATING, RUNNING, UPDATING, HIBERNATED, DELETING, ERROR)</td>
 </tr>
 <tr>
     <td><CopyableCode code="storageConfig" /></td>
@@ -135,6 +140,11 @@ The following fields are returned by `SELECT` queries:
     <td>Optional. User-defined labels for this environment. The labels map can contain no more than 64 entries. Entries of the labels map are UTF8 strings that comply with the following restrictions: * Keys must conform to regexp: \p&#123;Ll&#125;\p&#123;Lo&#125;&#123;0,62&#125; * Values must conform to regexp: [\p&#123;Ll&#125;\p&#123;Lo&#125;\p&#123;N&#125;_-]&#123;0,63&#125; * Both keys and values are additionally constrained to be &lt;= 128 bytes in size.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="mode" /></td>
+    <td><code>string</code></td>
+    <td>Optional. Selects the environment mode that determines what settings are customizable and what features are available in the environment. (MODE_UNSPECIFIED, DEVELOPMENT)</td>
+</tr>
+<tr>
     <td><CopyableCode code="satisfiesPzi" /></td>
     <td><code>boolean</code></td>
     <td>Output only. Reserved for future use.</td>
@@ -147,7 +157,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="state" /></td>
     <td><code>string</code></td>
-    <td>The current state of the environment. (STATE_UNSPECIFIED, CREATING, RUNNING, UPDATING, DELETING, ERROR)</td>
+    <td>The current state of the environment. (STATE_UNSPECIFIED, CREATING, RUNNING, UPDATING, HIBERNATED, DELETING, ERROR)</td>
 </tr>
 <tr>
     <td><CopyableCode code="storageConfig" /></td>
@@ -187,91 +197,105 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Get an existing environment.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>List environments.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Create a new environment.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Update an environment.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Delete an environment.</td>
 </tr>
 <tr>
     <td><a href="#check_upgrade"><CopyableCode code="check_upgrade" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Check if an upgrade operation on the environment will succeed. In case of problems detailed info can be found in the returned Operation.</td>
 </tr>
 <tr>
     <td><a href="#database_failover"><CopyableCode code="database_failover" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Triggers database failover (only for highly resilient environments).</td>
 </tr>
 <tr>
     <td><a href="#execute_airflow_command"><CopyableCode code="execute_airflow_command" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Executes Airflow CLI command.</td>
 </tr>
 <tr>
+    <td><a href="#hibernate"><CopyableCode code="hibernate" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td></td>
+    <td>Hibernates (pauses) a running environment. It requests the environment to switch to the `HIBERNATED` state, keeping its data and minimizing cost, but not running any DAGs. This method is supported for Cloud Composer environments in development mode in versions composer-3-airflow-*.*.*-build.* and newer.</td>
+</tr>
+<tr>
     <td><a href="#load_snapshot"><CopyableCode code="load_snapshot" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Loads a snapshot of a Cloud Composer environment. As a result of this operation, a snapshot of environment's specified in LoadSnapshotRequest is loaded into the environment.</td>
 </tr>
 <tr>
     <td><a href="#poll_airflow_command"><CopyableCode code="poll_airflow_command" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Polls Airflow CLI command execution and fetches logs.</td>
 </tr>
 <tr>
     <td><a href="#restart_web_server"><CopyableCode code="restart_web_server" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Restart Airflow web server.</td>
 </tr>
 <tr>
+    <td><a href="#resume"><CopyableCode code="resume" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td></td>
+    <td>Resumes (unpauses) a hibernated environment. It requests the environment to switch to the `RUNNING` state, so that it is ready to use and run DAGs. This method is supported for Cloud Composer environments in development mode in versions composer-3-airflow-*.*.*-build.* and newer.</td>
+</tr>
+<tr>
     <td><a href="#save_snapshot"><CopyableCode code="save_snapshot" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates a snapshots of a Cloud Composer environment. As a result of this operation, snapshot of environment's state is stored in a location specified in the SaveSnapshotRequest.</td>
 </tr>
 <tr>
     <td><a href="#stop_airflow_command"><CopyableCode code="stop_airflow_command" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Stops Airflow CLI command execution.</td>
 </tr>
@@ -296,30 +320,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-environments_id">
+    <td><CopyableCode code="environments_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: environmentsId)</td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -343,6 +377,7 @@ name,
 config,
 createTime,
 labels,
+mode,
 satisfiesPzi,
 satisfiesPzs,
 state,
@@ -350,9 +385,9 @@ storageConfig,
 updateTime,
 uuid
 FROM google.composer.environments
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND environmentsId = '{{ environmentsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND environments_id = '{{ environments_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -366,6 +401,7 @@ name,
 config,
 createTime,
 labels,
+mode,
 satisfiesPzi,
 satisfiesPzs,
 state,
@@ -373,10 +409,10 @@ storageConfig,
 updateTime,
 uuid
 FROM google.composer.environments
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -401,25 +437,27 @@ INSERT INTO google.composer.environments (
 data__config,
 data__createTime,
 data__labels,
+data__mode,
 data__name,
 data__state,
 data__storageConfig,
 data__updateTime,
 data__uuid,
-projectsId,
-locationsId
+locations_id,
+projectsId
 )
 SELECT 
 '{{ config }}',
 '{{ createTime }}',
 '{{ labels }}',
+'{{ mode }}',
 '{{ name }}',
 '{{ state }}',
 '{{ storageConfig }}',
 '{{ updateTime }}',
 '{{ uuid }}',
-'{{ projectsId }}',
-'{{ locationsId }}'
+'{{ locations_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 done,
@@ -434,11 +472,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: environments
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the environments resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the environments resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the environments resource.
     - name: config
       description: |
@@ -516,11 +554,18 @@ response
         resilienceMode: "{{ resilienceMode }}"
         softwareConfig:
           airflowConfigOverrides: "{{ airflowConfigOverrides }}"
+          airflowRbacConfig:
+            bindings:
+              - members: "{{ members }}"
+                role: "{{ role }}"
           auditLogsReplicationMode: "{{ auditLogsReplicationMode }}"
           cloudDataLineageIntegration:
             enabled: {{ enabled }}
           envVariables: "{{ envVariables }}"
           imageVersion: "{{ imageVersion }}"
+          imageVersionRollbackTargets:
+            - imageVersion: "{{ imageVersion }}"
+              lastActiveTime: "{{ lastActiveTime }}"
           pypiPackages: "{{ pypiPackages }}"
           pythonVersion: "{{ pythonVersion }}"
           schedulerCount: {{ schedulerCount }}
@@ -564,6 +609,11 @@ response
       value: "{{ labels }}"
       description: |
         Optional. User-defined labels for this environment. The labels map can contain no more than 64 entries. Entries of the labels map are UTF8 strings that comply with the following restrictions: * Keys must conform to regexp: p{Ll}p{Lo}{0,62} * Values must conform to regexp: [p{Ll}p{Lo}p{N}_-]{0,63} * Both keys and values are additionally constrained to be <= 128 bytes in size.
+    - name: mode
+      value: "{{ mode }}"
+      description: |
+        Optional. Selects the environment mode that determines what settings are customizable and what features are available in the environment.
+      valid_values: ['MODE_UNSPECIFIED', 'DEVELOPMENT']
     - name: name
       value: "{{ name }}"
       description: |
@@ -572,7 +622,7 @@ response
       value: "{{ state }}"
       description: |
         The current state of the environment.
-      valid_values: ['STATE_UNSPECIFIED', 'CREATING', 'RUNNING', 'UPDATING', 'DELETING', 'ERROR']
+      valid_values: ['STATE_UNSPECIFIED', 'CREATING', 'RUNNING', 'UPDATING', 'HIBERNATED', 'DELETING', 'ERROR']
     - name: storageConfig
       description: |
         Optional. Storage configuration for this environment.
@@ -610,16 +660,17 @@ SET
 data__config = '{{ config }}',
 data__createTime = '{{ createTime }}',
 data__labels = '{{ labels }}',
+data__mode = '{{ mode }}',
 data__name = '{{ name }}',
 data__state = '{{ state }}',
 data__storageConfig = '{{ storageConfig }}',
 data__updateTime = '{{ updateTime }}',
 data__uuid = '{{ uuid }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND environmentsId = '{{ environmentsId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND environments_id = '{{ environments_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -645,9 +696,9 @@ Delete an environment.
 
 ```sql
 DELETE FROM google.composer.environments
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND environmentsId = '{{ environmentsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND environments_id = '{{ environments_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -656,15 +707,19 @@ AND environmentsId = '{{ environmentsId }}' --required
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
     defaultValue="check_upgrade"
     values={[
         { label: 'check_upgrade', value: 'check_upgrade' },
         { label: 'database_failover', value: 'database_failover' },
         { label: 'execute_airflow_command', value: 'execute_airflow_command' },
+        { label: 'hibernate', value: 'hibernate' },
         { label: 'load_snapshot', value: 'load_snapshot' },
         { label: 'poll_airflow_command', value: 'poll_airflow_command' },
         { label: 'restart_web_server', value: 'restart_web_server' },
+        { label: 'resume', value: 'resume' },
         { label: 'save_snapshot', value: 'save_snapshot' },
         { label: 'stop_airflow_command', value: 'stop_airflow_command' }
     ]}
@@ -675,9 +730,9 @@ Check if an upgrade operation on the environment will succeed. In case of proble
 
 ```sql
 EXEC google.composer.environments.check_upgrade 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@environmentsId='{{ environmentsId }}' --required 
+@environmentsId='{{ environmentsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "imageVersion": "{{ imageVersion }}"
@@ -691,9 +746,9 @@ Triggers database failover (only for highly resilient environments).
 
 ```sql
 EXEC google.composer.environments.database_failover 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@environmentsId='{{ environmentsId }}' --required
+@environmentsId='{{ environmentsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -703,9 +758,9 @@ Executes Airflow CLI command.
 
 ```sql
 EXEC google.composer.environments.execute_airflow_command 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@environmentsId='{{ environmentsId }}' --required 
+@environmentsId='{{ environmentsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "command": "{{ command }}", 
@@ -715,18 +770,31 @@ EXEC google.composer.environments.execute_airflow_command
 ;
 ```
 </TabItem>
+<TabItem value="hibernate">
+
+Hibernates (pauses) a running environment. It requests the environment to switch to the `HIBERNATED` state, keeping its data and minimizing cost, but not running any DAGs. This method is supported for Cloud Composer environments in development mode in versions composer-3-airflow-*.*.*-build.* and newer.
+
+```sql
+EXEC google.composer.environments.hibernate 
+@locationsId='{{ locationsId }}' --required, 
+@environmentsId='{{ environmentsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
+;
+```
+</TabItem>
 <TabItem value="load_snapshot">
 
 Loads a snapshot of a Cloud Composer environment. As a result of this operation, a snapshot of environment's specified in LoadSnapshotRequest is loaded into the environment.
 
 ```sql
 EXEC google.composer.environments.load_snapshot 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@environmentsId='{{ environmentsId }}' --required 
+@environmentsId='{{ environmentsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "skipAirflowOverridesSetting": {{ skipAirflowOverridesSetting }}, 
+"skipAirflowRbacConfigSetting": {{ skipAirflowRbacConfigSetting }}, 
 "skipEnvironmentVariablesSetting": {{ skipEnvironmentVariablesSetting }}, 
 "skipGcsDataCopying": {{ skipGcsDataCopying }}, 
 "skipPypiPackagesInstallation": {{ skipPypiPackagesInstallation }}, 
@@ -741,9 +809,9 @@ Polls Airflow CLI command execution and fetches logs.
 
 ```sql
 EXEC google.composer.environments.poll_airflow_command 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@environmentsId='{{ environmentsId }}' --required 
+@environmentsId='{{ environmentsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "executionId": "{{ executionId }}", 
@@ -760,9 +828,21 @@ Restart Airflow web server.
 
 ```sql
 EXEC google.composer.environments.restart_web_server 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@environmentsId='{{ environmentsId }}' --required
+@environmentsId='{{ environmentsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
+;
+```
+</TabItem>
+<TabItem value="resume">
+
+Resumes (unpauses) a hibernated environment. It requests the environment to switch to the `RUNNING` state, so that it is ready to use and run DAGs. This method is supported for Cloud Composer environments in development mode in versions composer-3-airflow-*.*.*-build.* and newer.
+
+```sql
+EXEC google.composer.environments.resume 
+@locationsId='{{ locationsId }}' --required, 
+@environmentsId='{{ environmentsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -772,9 +852,9 @@ Creates a snapshots of a Cloud Composer environment. As a result of this operati
 
 ```sql
 EXEC google.composer.environments.save_snapshot 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@environmentsId='{{ environmentsId }}' --required 
+@environmentsId='{{ environmentsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "snapshotLocation": "{{ snapshotLocation }}"
@@ -788,9 +868,9 @@ Stops Airflow CLI command execution.
 
 ```sql
 EXEC google.composer.environments.stop_airflow_command 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@environmentsId='{{ environmentsId }}' --required 
+@environmentsId='{{ environmentsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "executionId": "{{ executionId }}", 

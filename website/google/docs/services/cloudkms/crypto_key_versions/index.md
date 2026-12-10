@@ -138,7 +138,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="trustedWrappingEnabled" /></td>
     <td><code>boolean</code></td>
-    <td>Immutable. Field indicating that the key may be wrapped by a trusted key. This field can be set for all key purposes except ENCRYPT_DECRYPT, and is only valid for keys with protection level HSM_SINGLE_TENANT. This field can only be set at creation or import time via CreateCryptoKeyVersion, or ImportCryptoKeyVersion.</td>
+    <td>Optional. Immutable. Field indicating that the key may be wrapped by a trusted key. This field can be set for all key purposes except ENCRYPT_DECRYPT, and is only valid for keys with protection level HSM_SINGLE_TENANT. This field can only be set at creation or import time via CreateCryptoKeyVersion, or ImportCryptoKeyVersion.</td>
 </tr>
 </tbody>
 </table>
@@ -242,7 +242,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="trustedWrappingEnabled" /></td>
     <td><code>boolean</code></td>
-    <td>Immutable. Field indicating that the key may be wrapped by a trusted key. This field can be set for all key purposes except ENCRYPT_DECRYPT, and is only valid for keys with protection level HSM_SINGLE_TENANT. This field can only be set at creation or import time via CreateCryptoKeyVersion, or ImportCryptoKeyVersion.</td>
+    <td>Optional. Immutable. Field indicating that the key may be wrapped by a trusted key. This field can be set for all key purposes except ENCRYPT_DECRYPT, and is only valid for keys with protection level HSM_SINGLE_TENANT. This field can only be set at creation or import time via CreateCryptoKeyVersion, or ImportCryptoKeyVersion.</td>
 </tr>
 </tbody>
 </table>
@@ -267,119 +267,119 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-keyRingsId"><code>keyRingsId</code></a>, <a href="#parameter-cryptoKeysId"><code>cryptoKeysId</code></a>, <a href="#parameter-cryptoKeyVersionsId"><code>cryptoKeyVersionsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-key_rings_id"><code>key_rings_id</code></a>, <a href="#parameter-crypto_keys_id"><code>crypto_keys_id</code></a>, <a href="#parameter-crypto_key_versions_id"><code>crypto_key_versions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Returns metadata for a given CryptoKeyVersion.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-keyRingsId"><code>keyRingsId</code></a>, <a href="#parameter-cryptoKeysId"><code>cryptoKeysId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-view"><code>view</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-key_rings_id"><code>key_rings_id</code></a>, <a href="#parameter-crypto_keys_id"><code>crypto_keys_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-view"><code>view</code></a></td>
     <td>Lists CryptoKeyVersions.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-keyRingsId"><code>keyRingsId</code></a>, <a href="#parameter-cryptoKeysId"><code>cryptoKeysId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-key_rings_id"><code>key_rings_id</code></a>, <a href="#parameter-crypto_keys_id"><code>crypto_keys_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Create a new CryptoKeyVersion in a CryptoKey. The server will assign the next sequential id. If unset, state will be set to ENABLED.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-keyRingsId"><code>keyRingsId</code></a>, <a href="#parameter-cryptoKeysId"><code>cryptoKeysId</code></a>, <a href="#parameter-cryptoKeyVersionsId"><code>cryptoKeyVersionsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-key_rings_id"><code>key_rings_id</code></a>, <a href="#parameter-crypto_keys_id"><code>crypto_keys_id</code></a>, <a href="#parameter-crypto_key_versions_id"><code>crypto_key_versions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Update a CryptoKeyVersion's metadata. state may be changed between ENABLED and DISABLED using this method. See DestroyCryptoKeyVersion and RestoreCryptoKeyVersion to move between other states.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-keyRingsId"><code>keyRingsId</code></a>, <a href="#parameter-cryptoKeysId"><code>cryptoKeysId</code></a>, <a href="#parameter-cryptoKeyVersionsId"><code>cryptoKeyVersionsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-key_rings_id"><code>key_rings_id</code></a>, <a href="#parameter-crypto_keys_id"><code>crypto_keys_id</code></a>, <a href="#parameter-crypto_key_versions_id"><code>crypto_key_versions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Permanently deletes the given CryptoKeyVersion. Only possible if the version has not been previously imported and if its state is one of DESTROYED, IMPORT_FAILED, or GENERATION_FAILED. Successfully imported CryptoKeyVersions cannot be deleted at this time. The specified version will be immediately and permanently deleted upon calling this method. This action cannot be undone.</td>
 </tr>
 <tr>
-    <td><a href="#destroy"><CopyableCode code="destroy" /></a></td>
-    <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-keyRingsId"><code>keyRingsId</code></a>, <a href="#parameter-cryptoKeysId"><code>cryptoKeysId</code></a>, <a href="#parameter-cryptoKeyVersionsId"><code>cryptoKeyVersionsId</code></a></td>
-    <td></td>
-    <td>Schedule a CryptoKeyVersion for destruction. Upon calling this method, CryptoKeyVersion.state will be set to DESTROY_SCHEDULED, and destroy_time will be set to the time destroy_scheduled_duration in the future. At that time, the state will automatically change to DESTROYED, and the key material will be irrevocably destroyed. Before the destroy_time is reached, RestoreCryptoKeyVersion may be called to reverse the process.</td>
-</tr>
-<tr>
     <td><a href="#asymmetric_decrypt"><CopyableCode code="asymmetric_decrypt" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-keyRingsId"><code>keyRingsId</code></a>, <a href="#parameter-cryptoKeysId"><code>cryptoKeysId</code></a>, <a href="#parameter-cryptoKeyVersionsId"><code>cryptoKeyVersionsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-keyRingsId"><code>keyRingsId</code></a>, <a href="#parameter-cryptoKeysId"><code>cryptoKeysId</code></a>, <a href="#parameter-cryptoKeyVersionsId"><code>cryptoKeyVersionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Decrypts data that was encrypted with a public key retrieved from GetPublicKey corresponding to a CryptoKeyVersion with CryptoKey.purpose ASYMMETRIC_DECRYPT.</td>
 </tr>
 <tr>
     <td><a href="#asymmetric_sign"><CopyableCode code="asymmetric_sign" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-keyRingsId"><code>keyRingsId</code></a>, <a href="#parameter-cryptoKeysId"><code>cryptoKeysId</code></a>, <a href="#parameter-cryptoKeyVersionsId"><code>cryptoKeyVersionsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-keyRingsId"><code>keyRingsId</code></a>, <a href="#parameter-cryptoKeysId"><code>cryptoKeysId</code></a>, <a href="#parameter-cryptoKeyVersionsId"><code>cryptoKeyVersionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Signs data using a CryptoKeyVersion with CryptoKey.purpose ASYMMETRIC_SIGN, producing a signature that can be verified with the public key retrieved from GetPublicKey.</td>
 </tr>
 <tr>
     <td><a href="#decapsulate"><CopyableCode code="decapsulate" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-keyRingsId"><code>keyRingsId</code></a>, <a href="#parameter-cryptoKeysId"><code>cryptoKeysId</code></a>, <a href="#parameter-cryptoKeyVersionsId"><code>cryptoKeyVersionsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-keyRingsId"><code>keyRingsId</code></a>, <a href="#parameter-cryptoKeysId"><code>cryptoKeysId</code></a>, <a href="#parameter-cryptoKeyVersionsId"><code>cryptoKeyVersionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Decapsulates data that was encapsulated with a public key retrieved from GetPublicKey corresponding to a CryptoKeyVersion with CryptoKey.purpose KEY_ENCAPSULATION.</td>
 </tr>
 <tr>
+    <td><a href="#destroy"><CopyableCode code="destroy" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-keyRingsId"><code>keyRingsId</code></a>, <a href="#parameter-cryptoKeysId"><code>cryptoKeysId</code></a>, <a href="#parameter-cryptoKeyVersionsId"><code>cryptoKeyVersionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td></td>
+    <td>Schedule a CryptoKeyVersion for destruction. Upon calling this method, CryptoKeyVersion.state will be set to DESTROY_SCHEDULED, and destroy_time will be set to the time destroy_scheduled_duration in the future. At that time, the state will automatically change to DESTROYED, and the key material will be irrevocably destroyed. Before the destroy_time is reached, RestoreCryptoKeyVersion may be called to reverse the process.</td>
+</tr>
+<tr>
     <td><a href="#export_trusted_key_wrapped_crypto_key_version"><CopyableCode code="export_trusted_key_wrapped_crypto_key_version" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-keyRingsId"><code>keyRingsId</code></a>, <a href="#parameter-cryptoKeysId"><code>cryptoKeysId</code></a>, <a href="#parameter-cryptoKeyVersionsId"><code>cryptoKeyVersionsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-keyRingsId"><code>keyRingsId</code></a>, <a href="#parameter-cryptoKeysId"><code>cryptoKeysId</code></a>, <a href="#parameter-cryptoKeyVersionsId"><code>cryptoKeyVersionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-wrappingKey"><code>wrappingKey</code></a></td>
     <td>Exports a CryptoKeyVersion with a trusted key. The CryptoKeyVersion must have trusted_wrapping_enabled set to true. The CryptoKeyVersion of the [wrapping_key] must have the AES_WRAPPING purpose. The [wrapping_key] must have the AES_256_KWP algorithm.</td>
 </tr>
 <tr>
     <td><a href="#import"><CopyableCode code="import" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-keyRingsId"><code>keyRingsId</code></a>, <a href="#parameter-cryptoKeysId"><code>cryptoKeysId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-keyRingsId"><code>keyRingsId</code></a>, <a href="#parameter-cryptoKeysId"><code>cryptoKeysId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Import wrapped key material into a CryptoKeyVersion. All requests must specify a CryptoKey. If a CryptoKeyVersion is additionally specified in the request, key material will be reimported into that version. Otherwise, a new version will be created, and will be assigned the next sequential id within the CryptoKey.</td>
 </tr>
 <tr>
     <td><a href="#import_trusted_key_wrapped_crypto_key_version"><CopyableCode code="import_trusted_key_wrapped_crypto_key_version" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-keyRingsId"><code>keyRingsId</code></a>, <a href="#parameter-cryptoKeysId"><code>cryptoKeysId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-keyRingsId"><code>keyRingsId</code></a>, <a href="#parameter-cryptoKeysId"><code>cryptoKeysId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Import wrapped key material into a CryptoKeyVersion with a trusted key. All requests must specify a CryptoKey. If a CryptoKeyVersion is additionally specified in the request, key material will be reimported into that version. Otherwise, a new version will be created, and will be assigned the next sequential id within the CryptoKey. The CryptoKeyVersion will have trusted_wrapping_enabled set to true.</td>
 </tr>
 <tr>
     <td><a href="#mac_sign"><CopyableCode code="mac_sign" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-keyRingsId"><code>keyRingsId</code></a>, <a href="#parameter-cryptoKeysId"><code>cryptoKeysId</code></a>, <a href="#parameter-cryptoKeyVersionsId"><code>cryptoKeyVersionsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-keyRingsId"><code>keyRingsId</code></a>, <a href="#parameter-cryptoKeysId"><code>cryptoKeysId</code></a>, <a href="#parameter-cryptoKeyVersionsId"><code>cryptoKeyVersionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Signs data using a CryptoKeyVersion with CryptoKey.purpose MAC, producing a tag that can be verified by another source with the same key.</td>
 </tr>
 <tr>
     <td><a href="#mac_verify"><CopyableCode code="mac_verify" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-keyRingsId"><code>keyRingsId</code></a>, <a href="#parameter-cryptoKeysId"><code>cryptoKeysId</code></a>, <a href="#parameter-cryptoKeyVersionsId"><code>cryptoKeyVersionsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-keyRingsId"><code>keyRingsId</code></a>, <a href="#parameter-cryptoKeysId"><code>cryptoKeysId</code></a>, <a href="#parameter-cryptoKeyVersionsId"><code>cryptoKeyVersionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Verifies MAC tag using a CryptoKeyVersion with CryptoKey.purpose MAC, and returns a response that indicates whether or not the verification was successful.</td>
 </tr>
 <tr>
     <td><a href="#raw_decrypt"><CopyableCode code="raw_decrypt" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-keyRingsId"><code>keyRingsId</code></a>, <a href="#parameter-cryptoKeysId"><code>cryptoKeysId</code></a>, <a href="#parameter-cryptoKeyVersionsId"><code>cryptoKeyVersionsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-keyRingsId"><code>keyRingsId</code></a>, <a href="#parameter-cryptoKeysId"><code>cryptoKeysId</code></a>, <a href="#parameter-cryptoKeyVersionsId"><code>cryptoKeyVersionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Decrypts data that was originally encrypted using a raw cryptographic mechanism. The CryptoKey.purpose must be RAW_ENCRYPT_DECRYPT.</td>
 </tr>
 <tr>
     <td><a href="#raw_encrypt"><CopyableCode code="raw_encrypt" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-keyRingsId"><code>keyRingsId</code></a>, <a href="#parameter-cryptoKeysId"><code>cryptoKeysId</code></a>, <a href="#parameter-cryptoKeyVersionsId"><code>cryptoKeyVersionsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-keyRingsId"><code>keyRingsId</code></a>, <a href="#parameter-cryptoKeysId"><code>cryptoKeysId</code></a>, <a href="#parameter-cryptoKeyVersionsId"><code>cryptoKeyVersionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Encrypts data using portable cryptographic primitives. Most users should choose Encrypt and Decrypt rather than their raw counterparts. The CryptoKey.purpose must be RAW_ENCRYPT_DECRYPT.</td>
 </tr>
 <tr>
     <td><a href="#restore"><CopyableCode code="restore" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-keyRingsId"><code>keyRingsId</code></a>, <a href="#parameter-cryptoKeysId"><code>cryptoKeysId</code></a>, <a href="#parameter-cryptoKeyVersionsId"><code>cryptoKeyVersionsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-keyRingsId"><code>keyRingsId</code></a>, <a href="#parameter-cryptoKeysId"><code>cryptoKeysId</code></a>, <a href="#parameter-cryptoKeyVersionsId"><code>cryptoKeyVersionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Restore a CryptoKeyVersion in the DESTROY_SCHEDULED state. Upon restoration of the CryptoKeyVersion, state will be set to DISABLED, and destroy_time will be cleared.</td>
 </tr>
@@ -409,45 +409,65 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-crypto_key_versions_id">
+    <td><CopyableCode code="crypto_key_versions_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: cryptoKeyVersionsId)</td>
+</tr>
+<tr id="parameter-crypto_keys_id">
+    <td><CopyableCode code="crypto_keys_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: cryptoKeysId)</td>
+</tr>
 <tr id="parameter-keyRingsId">
     <td><CopyableCode code="keyRingsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-key_rings_id">
+    <td><CopyableCode code="key_rings_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: keyRingsId)</td>
 </tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 <tr id="parameter-view">
     <td><CopyableCode code="view" /></td>
@@ -496,11 +516,11 @@ reimportEligible,
 state,
 trustedWrappingEnabled
 FROM google.cloudkms.crypto_key_versions
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND keyRingsId = '{{ keyRingsId }}' -- required
-AND cryptoKeysId = '{{ cryptoKeysId }}' -- required
-AND cryptoKeyVersionsId = '{{ cryptoKeyVersionsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND key_rings_id = '{{ key_rings_id }}' -- required
+AND crypto_keys_id = '{{ crypto_keys_id }}' -- required
+AND crypto_key_versions_id = '{{ crypto_key_versions_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -529,14 +549,14 @@ reimportEligible,
 state,
 trustedWrappingEnabled
 FROM google.cloudkms.crypto_key_versions
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND keyRingsId = '{{ keyRingsId }}' -- required
-AND cryptoKeysId = '{{ cryptoKeysId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND key_rings_id = '{{ key_rings_id }}' -- required
+AND crypto_keys_id = '{{ crypto_keys_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 AND view = '{{ view }}'
 ;
 ```
@@ -562,19 +582,19 @@ INSERT INTO google.cloudkms.crypto_key_versions (
 data__externalProtectionLevelOptions,
 data__state,
 data__trustedWrappingEnabled,
-projectsId,
-locationsId,
-keyRingsId,
-cryptoKeysId
+locations_id,
+key_rings_id,
+crypto_keys_id,
+projectsId
 )
 SELECT 
 '{{ externalProtectionLevelOptions }}',
 '{{ state }}',
 {{ trustedWrappingEnabled }},
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ keyRingsId }}',
-'{{ cryptoKeysId }}'
+'{{ locations_id }}',
+'{{ key_rings_id }}',
+'{{ crypto_keys_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 algorithm,
@@ -602,17 +622,17 @@ trustedWrappingEnabled
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: crypto_key_versions
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the crypto_key_versions resource.
+    - name: key_rings_id
+      value: "{{ key_rings_id }}"
+      description: Required parameter for the crypto_key_versions resource.
+    - name: crypto_keys_id
+      value: "{{ crypto_keys_id }}"
+      description: Required parameter for the crypto_key_versions resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the crypto_key_versions resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the crypto_key_versions resource.
-    - name: keyRingsId
-      value: "{{ keyRingsId }}"
-      description: Required parameter for the crypto_key_versions resource.
-    - name: cryptoKeysId
-      value: "{{ cryptoKeysId }}"
       description: Required parameter for the crypto_key_versions resource.
     - name: externalProtectionLevelOptions
       description: |
@@ -629,7 +649,7 @@ trustedWrappingEnabled
     - name: trustedWrappingEnabled
       value: {{ trustedWrappingEnabled }}
       description: |
-        Immutable. Field indicating that the key may be wrapped by a trusted key. This field can be set for all key purposes except ENCRYPT_DECRYPT, and is only valid for keys with protection level HSM_SINGLE_TENANT. This field can only be set at creation or import time via CreateCryptoKeyVersion, or ImportCryptoKeyVersion.
+        Optional. Immutable. Field indicating that the key may be wrapped by a trusted key. This field can be set for all key purposes except ENCRYPT_DECRYPT, and is only valid for keys with protection level HSM_SINGLE_TENANT. This field can only be set at creation or import time via CreateCryptoKeyVersion, or ImportCryptoKeyVersion.
 `}</CodeBlock>
 
 </TabItem>
@@ -655,12 +675,12 @@ data__externalProtectionLevelOptions = '{{ externalProtectionLevelOptions }}',
 data__state = '{{ state }}',
 data__trustedWrappingEnabled = {{ trustedWrappingEnabled }}
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND keyRingsId = '{{ keyRingsId }}' --required
-AND cryptoKeysId = '{{ cryptoKeysId }}' --required
-AND cryptoKeyVersionsId = '{{ cryptoKeyVersionsId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND key_rings_id = '{{ key_rings_id }}' --required
+AND crypto_keys_id = '{{ crypto_keys_id }}' --required
+AND crypto_key_versions_id = '{{ crypto_key_versions_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 algorithm,
@@ -690,8 +710,7 @@ trustedWrappingEnabled;
 <Tabs
     defaultValue="delete"
     values={[
-        { label: 'delete', value: 'delete' },
-        { label: 'destroy', value: 'destroy' }
+        { label: 'delete', value: 'delete' }
     ]}
 >
 <TabItem value="delete">
@@ -700,25 +719,11 @@ Permanently deletes the given CryptoKeyVersion. Only possible if the version has
 
 ```sql
 DELETE FROM google.cloudkms.crypto_key_versions
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND keyRingsId = '{{ keyRingsId }}' --required
-AND cryptoKeysId = '{{ cryptoKeysId }}' --required
-AND cryptoKeyVersionsId = '{{ cryptoKeyVersionsId }}' --required
-;
-```
-</TabItem>
-<TabItem value="destroy">
-
-Schedule a CryptoKeyVersion for destruction. Upon calling this method, CryptoKeyVersion.state will be set to DESTROY_SCHEDULED, and destroy_time will be set to the time destroy_scheduled_duration in the future. At that time, the state will automatically change to DESTROYED, and the key material will be irrevocably destroyed. Before the destroy_time is reached, RestoreCryptoKeyVersion may be called to reverse the process.
-
-```sql
-DELETE FROM google.cloudkms.crypto_key_versions
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND keyRingsId = '{{ keyRingsId }}' --required
-AND cryptoKeysId = '{{ cryptoKeysId }}' --required
-AND cryptoKeyVersionsId = '{{ cryptoKeyVersionsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND key_rings_id = '{{ key_rings_id }}' --required
+AND crypto_keys_id = '{{ crypto_keys_id }}' --required
+AND crypto_key_versions_id = '{{ crypto_key_versions_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -727,12 +732,15 @@ AND cryptoKeyVersionsId = '{{ cryptoKeyVersionsId }}' --required
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
     defaultValue="asymmetric_decrypt"
     values={[
         { label: 'asymmetric_decrypt', value: 'asymmetric_decrypt' },
         { label: 'asymmetric_sign', value: 'asymmetric_sign' },
         { label: 'decapsulate', value: 'decapsulate' },
+        { label: 'destroy', value: 'destroy' },
         { label: 'export_trusted_key_wrapped_crypto_key_version', value: 'export_trusted_key_wrapped_crypto_key_version' },
         { label: 'import', value: 'import' },
         { label: 'import_trusted_key_wrapped_crypto_key_version', value: 'import_trusted_key_wrapped_crypto_key_version' },
@@ -749,11 +757,11 @@ Decrypts data that was encrypted with a public key retrieved from GetPublicKey c
 
 ```sql
 EXEC google.cloudkms.crypto_key_versions.asymmetric_decrypt 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @keyRingsId='{{ keyRingsId }}' --required, 
 @cryptoKeysId='{{ cryptoKeysId }}' --required, 
-@cryptoKeyVersionsId='{{ cryptoKeyVersionsId }}' --required 
+@cryptoKeyVersionsId='{{ cryptoKeyVersionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "ciphertext": "{{ ciphertext }}", 
@@ -768,11 +776,11 @@ Signs data using a CryptoKeyVersion with CryptoKey.purpose ASYMMETRIC_SIGN, prod
 
 ```sql
 EXEC google.cloudkms.crypto_key_versions.asymmetric_sign 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @keyRingsId='{{ keyRingsId }}' --required, 
 @cryptoKeysId='{{ cryptoKeysId }}' --required, 
-@cryptoKeyVersionsId='{{ cryptoKeyVersionsId }}' --required 
+@cryptoKeyVersionsId='{{ cryptoKeyVersionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "data": "{{ data }}", 
@@ -789,16 +797,30 @@ Decapsulates data that was encapsulated with a public key retrieved from GetPubl
 
 ```sql
 EXEC google.cloudkms.crypto_key_versions.decapsulate 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @keyRingsId='{{ keyRingsId }}' --required, 
 @cryptoKeysId='{{ cryptoKeysId }}' --required, 
-@cryptoKeyVersionsId='{{ cryptoKeyVersionsId }}' --required 
+@cryptoKeyVersionsId='{{ cryptoKeyVersionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "ciphertext": "{{ ciphertext }}", 
 "ciphertextCrc32c": "{{ ciphertextCrc32c }}"
 }'
+;
+```
+</TabItem>
+<TabItem value="destroy">
+
+Schedule a CryptoKeyVersion for destruction. Upon calling this method, CryptoKeyVersion.state will be set to DESTROY_SCHEDULED, and destroy_time will be set to the time destroy_scheduled_duration in the future. At that time, the state will automatically change to DESTROYED, and the key material will be irrevocably destroyed. Before the destroy_time is reached, RestoreCryptoKeyVersion may be called to reverse the process.
+
+```sql
+EXEC google.cloudkms.crypto_key_versions.destroy 
+@locationsId='{{ locationsId }}' --required, 
+@keyRingsId='{{ keyRingsId }}' --required, 
+@cryptoKeysId='{{ cryptoKeysId }}' --required, 
+@cryptoKeyVersionsId='{{ cryptoKeyVersionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -808,11 +830,11 @@ Exports a CryptoKeyVersion with a trusted key. The CryptoKeyVersion must have tr
 
 ```sql
 EXEC google.cloudkms.crypto_key_versions.export_trusted_key_wrapped_crypto_key_version 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @keyRingsId='{{ keyRingsId }}' --required, 
 @cryptoKeysId='{{ cryptoKeysId }}' --required, 
 @cryptoKeyVersionsId='{{ cryptoKeyVersionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required, 
 @wrappingKey='{{ wrappingKey }}'
 ;
 ```
@@ -823,10 +845,10 @@ Import wrapped key material into a CryptoKeyVersion. All requests must specify a
 
 ```sql
 EXEC google.cloudkms.crypto_key_versions.import 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @keyRingsId='{{ keyRingsId }}' --required, 
-@cryptoKeysId='{{ cryptoKeysId }}' --required 
+@cryptoKeysId='{{ cryptoKeysId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "algorithm": "{{ algorithm }}", 
@@ -845,10 +867,10 @@ Import wrapped key material into a CryptoKeyVersion with a trusted key. All requ
 
 ```sql
 EXEC google.cloudkms.crypto_key_versions.import_trusted_key_wrapped_crypto_key_version 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @keyRingsId='{{ keyRingsId }}' --required, 
-@cryptoKeysId='{{ cryptoKeysId }}' --required 
+@cryptoKeysId='{{ cryptoKeysId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "algorithm": "{{ algorithm }}", 
@@ -865,11 +887,11 @@ Signs data using a CryptoKeyVersion with CryptoKey.purpose MAC, producing a tag 
 
 ```sql
 EXEC google.cloudkms.crypto_key_versions.mac_sign 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @keyRingsId='{{ keyRingsId }}' --required, 
 @cryptoKeysId='{{ cryptoKeysId }}' --required, 
-@cryptoKeyVersionsId='{{ cryptoKeyVersionsId }}' --required 
+@cryptoKeyVersionsId='{{ cryptoKeyVersionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "data": "{{ data }}", 
@@ -884,11 +906,11 @@ Verifies MAC tag using a CryptoKeyVersion with CryptoKey.purpose MAC, and return
 
 ```sql
 EXEC google.cloudkms.crypto_key_versions.mac_verify 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @keyRingsId='{{ keyRingsId }}' --required, 
 @cryptoKeysId='{{ cryptoKeysId }}' --required, 
-@cryptoKeyVersionsId='{{ cryptoKeyVersionsId }}' --required 
+@cryptoKeyVersionsId='{{ cryptoKeyVersionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "data": "{{ data }}", 
@@ -905,11 +927,11 @@ Decrypts data that was originally encrypted using a raw cryptographic mechanism.
 
 ```sql
 EXEC google.cloudkms.crypto_key_versions.raw_decrypt 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @keyRingsId='{{ keyRingsId }}' --required, 
 @cryptoKeysId='{{ cryptoKeysId }}' --required, 
-@cryptoKeyVersionsId='{{ cryptoKeyVersionsId }}' --required 
+@cryptoKeyVersionsId='{{ cryptoKeyVersionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "additionalAuthenticatedData": "{{ additionalAuthenticatedData }}", 
@@ -929,11 +951,11 @@ Encrypts data using portable cryptographic primitives. Most users should choose 
 
 ```sql
 EXEC google.cloudkms.crypto_key_versions.raw_encrypt 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @keyRingsId='{{ keyRingsId }}' --required, 
 @cryptoKeysId='{{ cryptoKeysId }}' --required, 
-@cryptoKeyVersionsId='{{ cryptoKeyVersionsId }}' --required 
+@cryptoKeyVersionsId='{{ cryptoKeyVersionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "additionalAuthenticatedData": "{{ additionalAuthenticatedData }}", 
@@ -952,11 +974,11 @@ Restore a CryptoKeyVersion in the DESTROY_SCHEDULED state. Upon restoration of t
 
 ```sql
 EXEC google.cloudkms.crypto_key_versions.restore 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @keyRingsId='{{ keyRingsId }}' --required, 
 @cryptoKeysId='{{ cryptoKeysId }}' --required, 
-@cryptoKeyVersionsId='{{ cryptoKeyVersionsId }}' --required
+@cryptoKeyVersionsId='{{ cryptoKeyVersionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
