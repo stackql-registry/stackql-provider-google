@@ -101,7 +101,26 @@ export const providerConfig = {
             documentationLink: "https://cloud.google.com/speech-to-text/docs/quickstart-protocol",
             preferred: true
           },
+          {
+            // dropped from the root discovery directory in late 2026 while the
+            // API and its discovery doc stay live (revision 20261203)
+            id: "videointelligence:v1",
+            name: "videointelligence",
+            version: "v1",
+            title: "Cloud Video Intelligence API",
+            description: "Detects objects, explicit content, and scene changes in videos. It also specifies the region for annotation and transcribes speech to text. Supports both asynchronous API and streaming API.",
+            discoveryRestUrl: "https://videointelligence.googleapis.com/$discovery/rest?version=v1",
+            icons: {
+              x16: "https://www.gstatic.com/images/branding/product/1x/googleg_16dp.png",
+              x32: "https://www.gstatic.com/images/branding/product/1x/googleg_32dp.png"
+            },
+            documentationLink: "https://cloud.google.com/video-intelligence/docs/",
+            preferred: true
+          },
     ],
+    // retired APIs Google still lists in the root discovery document (their
+    // discovery endpoints fail): datalabeling, contentwarehouse and
+    // rapidmigrationassessment (HTTP 502), mybusinessqanda (HTTP 404)
     excludedServices: [
       'iam',
       'fcm',
@@ -110,7 +129,10 @@ export const providerConfig = {
       'toolresults',
       'poly',
       'area120tables',
-      'datalabeling'
+      'datalabeling',
+      'contentwarehouse',
+      'rapidmigrationassessment',
+      'mybusinessqanda',
     ],
     excludedServiceNamePattern: '^firebase($|.*)',
     requiredScopes: ['https://www.googleapis.com/auth/cloud-platform'],
