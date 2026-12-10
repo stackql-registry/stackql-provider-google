@@ -38,7 +38,7 @@ Underlying generation command: `node bin/google-discovery-to-openapi.mjs generat
 - Default mode uses a `file://` registry pointing at `./openapi`; `--live` uses the hosted registry
 - Resource names are suffixed with a per-run id; cleanup on failure is best-effort - check the `stackql-demo` project for leftovers named `smoke-*` / `stackql-smoke-*` if a run aborts
 - Also covered: overloaded method routing (`iam_policies` by project, organization and folder), snake/camel parameter parity, the body-less EXEC dispatch, `data__` body key casing, and object content (media) round trips
-- Known engine defect, tolerated with a `WARNING` line: stackql 1.x (seen on v1.2.1028) drops a backslash that precedes a double quote in any written string value (`'a\\"b'` is stored as `a"b`; a SELECT of the same literal gives `a\"b`). It reproduces with the published provider and on plain JSON bodies (a compute network `description`), so it is not a provider issue. The object content step accepts exactly that difference and fails on any other
+- Known engine defect ([stackql/stackql#979](https://github.com/stackql/stackql/issues/979)), tolerated with a `WARNING` line: stackql 1.x (seen on v1.2.1028) drops a backslash that precedes a double quote in any written string value (`'a\\"b'` is stored as `a"b`; a SELECT of the same literal gives `a\"b`). It reproduces with the published provider and on plain JSON bodies (a compute network `description`), so it is not a provider issue. The object content step accepts exactly that difference and fails on any other; remove that tolerance (`engineDropsEscapedQuote`) once a release carries the fix
 
 ## Architecture
 
