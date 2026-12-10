@@ -36,6 +36,17 @@ SELECT name, status, zone FROM google.compute.instances;
 
 An explicit value still wins (`WHERE project = 'my-other-project'`), and with `GOOGLE_PROJECT` unset the parameter stays required. Services addressed mainly at the organization or folder level (`storage`, `logging`, `cloudresourcemanager`, `securitycenter`, `appengine` and others) are not scoped and take the project as a parameter as before. See the Project scope section of [CLAUDE.md](CLAUDE.md) for the generator rules; `make verify-project-scope` checks the generated specs.
 
+## Method overloading
+
+Where Google exposes the same thing at several scopes (organization, folder, project and billing account, or global, regional and zonal), the provider presents one resource and the keys in the `WHERE` clause choose the operation:
+
+```sql
+SELECT role, members FROM google.cloudresourcemanager.iam_policies WHERE organizationsId = '123456789012';
+SELECT role, members FROM google.cloudresourcemanager.iam_policies WHERE projectsId = 'my-project';
+```
+
+See the Method overloading section of [CLAUDE.md](CLAUDE.md) for how the generator merges, names and routes the operations.
+
 ## Overview
 
 This script performs the following steps:
