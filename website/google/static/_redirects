@@ -1,0 +1,33 @@
+# Netlify redirects for google-provider.stackql.io (Docusaurus copies static/ to the publish folder).
+#
+# Resource pages renamed by method overloading, which merged scoped and location variants of a resource
+# into one (see "Method overloading" in CLAUDE.md). Each old page -> the resource that now carries all of
+# its methods. Netlify matches with or without the trailing slash. bin/verify-redirects.mjs (run by
+# make docs-google) checks every target still has a page.
+/services/cloudresourcemanager/folders_iam_policies  /services/cloudresourcemanager/iam_policies/  301
+/services/cloudresourcemanager/organizations_iam_policies  /services/cloudresourcemanager/iam_policies/  301
+/services/cloudresourcemanager/projects_iam_policies  /services/cloudresourcemanager/iam_policies/  301
+/services/compute/global_addresses_iam_policies  /services/compute/addresses_iam_policies/  301
+/services/compute/global_operations  /services/compute/operations/  301
+/services/compute/global_vm_extension_policies  /services/compute/vm_extension_policies/  301
+/services/compute/network_firewall_policies  /services/compute/firewall_policies/  301
+/services/compute/region_autoscalers_iam_policies  /services/compute/autoscalers_iam_policies/  301
+/services/compute/region_backend_buckets  /services/compute/backend_buckets/  301
+/services/compute/region_backend_buckets_iam_policies  /services/compute/backend_buckets_iam_policies/  301
+/services/compute/region_backend_buckets_usable  /services/compute/backend_buckets_usable/  301
+/services/compute/region_commitments  /services/compute/commitments/  301
+/services/compute/region_disks_kms_key  /services/compute/disks_kms_key/  301
+/services/compute/region_health_check_services  /services/compute/health_check_services/  301
+/services/compute/region_health_checks_iam_policies  /services/compute/health_checks_iam_policies/  301
+/services/compute/region_instance_group_manager_resize_requests  /services/compute/instance_group_manager_resize_requests/  301
+/services/compute/region_instance_groups_iam_policies  /services/compute/instance_groups_iam_policies/  301
+/services/compute/region_instant_snapshot_groups  /services/compute/instant_snapshot_groups/  301
+/services/compute/region_instant_snapshot_groups_iam_policies  /services/compute/instant_snapshot_groups_iam_policies/  301
+/services/compute/region_notification_endpoints  /services/compute/notification_endpoints/  301
+/services/compute/region_snapshot_settings  /services/compute/snapshot_settings/  301
+/services/compute/region_snapshots  /services/compute/snapshots/  301
+/services/compute/region_snapshots_iam_policies  /services/compute/snapshots_iam_policies/  301
+/services/compute/region_snapshots_kms_key  /services/compute/snapshots_kms_key/  301
+/services/compute/zone_vm_extension_policies  /services/compute/vm_extension_policies/  301
+/services/logging/billing_accounts_cmek_settings  /services/logging/cmek_settings/  301
+/services/logging/billing_accounts_settings  /services/logging/settings/  301

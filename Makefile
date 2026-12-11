@@ -110,6 +110,7 @@ docs-google:
 	node bin/fix-project-scope-docs.mjs website/google/docs
 	node bin/fix-mdx-braces.mjs website/google/docs
 	node bin/verify-mdx.mjs website/google/docs
+	node bin/verify-redirects.mjs website/google
 
 docs-googleworkspace:
 	rm -rf website/googleworkspace/docs/*
