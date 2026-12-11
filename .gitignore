@@ -14,4 +14,7 @@ debug.log
 test/.stackql/
 website/*/.shared-config/
 .env
-/.claude
+# Claude Code: per-user settings (settings.local.json) and local state stay untracked;
+# shared project commands under .claude/commands/ are tracked
+/.claude/*
+!/.claude/commands/
