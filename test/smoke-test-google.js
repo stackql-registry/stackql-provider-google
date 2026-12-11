@@ -209,51 +209,49 @@ async function main() {
     // an explicit value beats the environment, and neither means no server
     // -----------------------------------------------------------------------
 
-    if (!live) {
-        step('GOOGLE_PROJECT resolution');
-        const netCount = `SELECT name FROM google.compute.networks`;
+    step('GOOGLE_PROJECT resolution');
+    const netCount = `SELECT name FROM google.compute.networks`;
 
-        console.log(`  sql> ${netCount}   (GOOGLE_PROJECT=${project})`);
-        const resolved = runStackql(netCount, 'json', { GOOGLE_PROJECT: project });
-        if (resolved.status !== 0 || !resolved.stdout.startsWith('[')) {
-            fail(`GOOGLE_PROJECT did not resolve the project server variable: ${resolved.stderr || resolved.stdout}`);
-        }
-        console.log(`  <-- ${JSON.parse(resolved.stdout).length} network(s) with no project in the query`);
-
-        console.log(`  sql> ${netCount} WHERE project = '${project}'   (GOOGLE_PROJECT=stackql-not-a-project)`);
-        const overridden = runStackql(`${netCount} WHERE project = '${project}'`, 'json', { GOOGLE_PROJECT: 'stackql-not-a-project' });
-        if (overridden.status !== 0 || overridden.stdout !== resolved.stdout) {
-            fail(`an explicit project did not override GOOGLE_PROJECT: ${overridden.stderr || overridden.stdout}`);
-        }
-        console.log(`  <-- explicit project beats the environment`);
-
-        console.log(`  sql> ${netCount}   (GOOGLE_PROJECT unset)`);
-        const unset = runStackql(netCount, 'json', { GOOGLE_PROJECT: undefined });
-        // any-sdk releases report "cannot find any viable servers", omnisdk (stackql >= 1.x) names the variable
-        if (!/cannot find any viable servers|server variable "project" requires an input/.test(`${unset.stderr}${unset.stdout}`)) {
-            fail(`an unqualified query with GOOGLE_PROJECT unset should fail for want of a project, got: ${unset.stderr || unset.stdout}`);
-        }
-        console.log(`  <-- project required, as expected`);
-
-        console.log(`  sql> ${netCount} WHERE project = '${project}'   (GOOGLE_PROJECT unset)`);
-        const explicitOnly = runStackql(`${netCount} WHERE project = '${project}'`, 'json', { GOOGLE_PROJECT: undefined });
-        if (explicitOnly.status !== 0 || explicitOnly.stdout !== resolved.stdout) {
-            fail(`an explicit project should work with GOOGLE_PROJECT unset: ${explicitOnly.stderr || explicitOnly.stdout}`);
-        }
-        console.log(`  <-- same rows as the env-resolved read`);
-
-        // the scoping boundary: storage is addressed at the bucket level (only 3 of
-        // its 52 paths are project scoped) so it is deliberately NOT hoisted onto a
-        // project-scoped server - its project stays an ordinary query parameter and
-        // GOOGLE_PROJECT must not silently satisfy it
-        const bucketList = `SELECT name FROM google.storage.buckets`;
-        console.log(`  sql> ${bucketList}   (GOOGLE_PROJECT=${project}, unscoped service)`);
-        const unscoped = runStackql(bucketList, 'json', { GOOGLE_PROJECT: project });
-        if (unscoped.status === 0 && unscoped.stdout.startsWith('[')) {
-            fail('storage is not project scoped, so GOOGLE_PROJECT should not satisfy its project parameter');
-        }
-        console.log(`  <-- still requires an explicit project, as expected`);
+    console.log(`  sql> ${netCount}   (GOOGLE_PROJECT=${project})`);
+    const resolved = runStackql(netCount, 'json', { GOOGLE_PROJECT: project });
+    if (resolved.status !== 0 || !resolved.stdout.startsWith('[')) {
+        fail(`GOOGLE_PROJECT did not resolve the project server variable: ${resolved.stderr || resolved.stdout}`);
     }
+    console.log(`  <-- ${JSON.parse(resolved.stdout).length} network(s) with no project in the query`);
+
+    console.log(`  sql> ${netCount} WHERE project = '${project}'   (GOOGLE_PROJECT=stackql-not-a-project)`);
+    const overridden = runStackql(`${netCount} WHERE project = '${project}'`, 'json', { GOOGLE_PROJECT: 'stackql-not-a-project' });
+    if (overridden.status !== 0 || overridden.stdout !== resolved.stdout) {
+        fail(`an explicit project did not override GOOGLE_PROJECT: ${overridden.stderr || overridden.stdout}`);
+    }
+    console.log(`  <-- explicit project beats the environment`);
+
+    console.log(`  sql> ${netCount}   (GOOGLE_PROJECT unset)`);
+    const unset = runStackql(netCount, 'json', { GOOGLE_PROJECT: undefined });
+    // any-sdk releases report "cannot find any viable servers", omnisdk (stackql >= 1.x) names the variable
+    if (!/cannot find any viable servers|server variable "project" requires an input/.test(`${unset.stderr}${unset.stdout}`)) {
+        fail(`an unqualified query with GOOGLE_PROJECT unset should fail for want of a project, got: ${unset.stderr || unset.stdout}`);
+    }
+    console.log(`  <-- project required, as expected`);
+
+    console.log(`  sql> ${netCount} WHERE project = '${project}'   (GOOGLE_PROJECT unset)`);
+    const explicitOnly = runStackql(`${netCount} WHERE project = '${project}'`, 'json', { GOOGLE_PROJECT: undefined });
+    if (explicitOnly.status !== 0 || explicitOnly.stdout !== resolved.stdout) {
+        fail(`an explicit project should work with GOOGLE_PROJECT unset: ${explicitOnly.stderr || explicitOnly.stdout}`);
+    }
+    console.log(`  <-- same rows as the env-resolved read`);
+
+    // the scoping boundary: storage is addressed at the bucket level (only 3 of
+    // its 52 paths are project scoped) so it is deliberately NOT hoisted onto a
+    // project-scoped server - its project stays an ordinary query parameter and
+    // GOOGLE_PROJECT must not silently satisfy it
+    const bucketList = `SELECT name FROM google.storage.buckets`;
+    console.log(`  sql> ${bucketList}   (GOOGLE_PROJECT=${project}, unscoped service)`);
+    const unscoped = runStackql(bucketList, 'json', { GOOGLE_PROJECT: project });
+    if (unscoped.status === 0 && unscoped.stdout.startsWith('[')) {
+        fail('storage is not project scoped, so GOOGLE_PROJECT should not satisfy its project parameter');
+    }
+    console.log(`  <-- still requires an explicit project, as expected`);
 
     // -----------------------------------------------------------------------
     // GOOGLE_PROJECT drives mutations, not just reads
@@ -261,43 +259,41 @@ async function main() {
     // SQL - the server variable has to resolve for every verb, not only SELECT
     // -----------------------------------------------------------------------
 
-    if (!live) {
-        step('GOOGLE_PROJECT-driven VPC lifecycle (no project in any statement)');
-        const envOnly = { GOOGLE_PROJECT: project };
-        const envVpc = `${vpcName}-env`;
-        const envVpcState = `SELECT name, autoCreateSubnetworks FROM google.compute.networks WHERE network = '${envVpc}'`;
+    step('GOOGLE_PROJECT-driven VPC lifecycle (no project in any statement)');
+    const envOnly = { GOOGLE_PROJECT: project };
+    const envVpc = `${vpcName}-env`;
+    const envVpcState = `SELECT name, autoCreateSubnetworks FROM google.compute.networks WHERE network = '${envVpc}'`;
 
-        const ins = runStackql(
-            `INSERT INTO google.compute.networks(data__name, data__autoCreateSubnetworks, data__routingConfig)
-             SELECT '${envVpc}', false, '{"routingMode": "REGIONAL"}'`, 'text', envOnly);
-        console.log(`  <-- insert: ${[ins.stdout, ins.stderr].filter(Boolean).join(' | ').split('\n')[0]}`);
-        if (ins.status !== 0 || /error/i.test(`${ins.stdout}${ins.stderr}`)) {
-            fail(`INSERT with only GOOGLE_PROJECT failed: ${ins.stderr || ins.stdout}`);
-        }
-        created.envVpc = true;
-
-        let envRows = [];
-        for (let i = 0; i < 20; i++) {
-            const r = runStackql(envVpcState, 'json', envOnly);
-            try { envRows = JSON.parse(r.stdout); } catch { envRows = []; }
-            if (Array.isArray(envRows) && envRows.length === 1) break;
-            await sleep(5);
-        }
-        if (envRows.length !== 1 || envRows[0].name !== envVpc) {
-            fail(`SELECT with only GOOGLE_PROJECT did not return the VPC: ${JSON.stringify(envRows)}`);
-        }
-        console.log(`  <-- select: ${JSON.stringify(envRows)}`);
-
-        let deleted = false;
-        for (let i = 0; i < 20; i++) {
-            const d = runStackql(`DELETE FROM google.compute.networks WHERE network = '${envVpc}'`, 'text', envOnly);
-            if (d.status === 0 && !/error/i.test(`${d.stdout}${d.stderr}`)) { deleted = true; break; }
-            await sleep(10);
-        }
-        if (!deleted) fail('DELETE with only GOOGLE_PROJECT did not succeed');
-        created.envVpc = false;
-        console.log(`  <-- delete: dispatched, full lifecycle ran without a project predicate`);
+    const ins = runStackql(
+        `INSERT INTO google.compute.networks(data__name, data__autoCreateSubnetworks, data__routingConfig)
+         SELECT '${envVpc}', false, '{"routingMode": "REGIONAL"}'`, 'text', envOnly);
+    console.log(`  <-- insert: ${[ins.stdout, ins.stderr].filter(Boolean).join(' | ').split('\n')[0]}`);
+    if (ins.status !== 0 || /error/i.test(`${ins.stdout}${ins.stderr}`)) {
+        fail(`INSERT with only GOOGLE_PROJECT failed: ${ins.stderr || ins.stdout}`);
     }
+    created.envVpc = true;
+
+    let envRows = [];
+    for (let i = 0; i < 20; i++) {
+        const r = runStackql(envVpcState, 'json', envOnly);
+        try { envRows = JSON.parse(r.stdout); } catch { envRows = []; }
+        if (Array.isArray(envRows) && envRows.length === 1) break;
+        await sleep(5);
+    }
+    if (envRows.length !== 1 || envRows[0].name !== envVpc) {
+        fail(`SELECT with only GOOGLE_PROJECT did not return the VPC: ${JSON.stringify(envRows)}`);
+    }
+    console.log(`  <-- select: ${JSON.stringify(envRows)}`);
+
+    let deleted = false;
+    for (let i = 0; i < 20; i++) {
+        const d = runStackql(`DELETE FROM google.compute.networks WHERE network = '${envVpc}'`, 'text', envOnly);
+        if (d.status === 0 && !/error/i.test(`${d.stdout}${d.stderr}`)) { deleted = true; break; }
+        await sleep(10);
+    }
+    if (!deleted) fail('DELETE with only GOOGLE_PROJECT did not succeed');
+    created.envVpc = false;
+    console.log(`  <-- delete: dispatched, full lifecycle ran without a project predicate`);
 
     // -----------------------------------------------------------------------
     // parameter casing (request.nativeCasing: camel)
@@ -335,53 +331,51 @@ async function main() {
     // unaffected in all four cells
     // -----------------------------------------------------------------------
 
-    if (!live) {
-        step('backward compatibility matrix (snake/camel x GOOGLE_PROJECT set/unset)');
-        // a scoped service (compute) so the project can come from either source,
-        // and a camelCase parameter so the casing alias is actually exercised
-        const cells = [
-            { casing: 'camel', env: true,  sql: `SELECT name FROM google.compute.instances WHERE zone = '${zone}' AND maxResults = 5` },
-            { casing: 'snake', env: true,  sql: `SELECT name FROM google.compute.instances WHERE zone = '${zone}' AND max_results = 5` },
-            { casing: 'camel', env: false, sql: `SELECT name FROM google.compute.instances WHERE project = '${project}' AND zone = '${zone}' AND maxResults = 5` },
-            { casing: 'snake', env: false, sql: `SELECT name FROM google.compute.instances WHERE project = '${project}' AND zone = '${zone}' AND max_results = 5` },
-        ];
-        const results = [];
-        for (const c of cells) {
-            const env = c.env ? { GOOGLE_PROJECT: project } : { GOOGLE_PROJECT: undefined };
-            const r = runStackql(c.sql, 'json', env);
-            const label = `${c.casing.padEnd(5)} / GOOGLE_PROJECT ${c.env ? 'set  ' : 'unset'}`;
-            if (r.status !== 0 || !r.stdout.startsWith('[')) {
-                fail(`backward compat cell [${label}] failed: ${r.stderr || r.stdout}`);
-            }
-            console.log(`  ${label} -> ${JSON.parse(r.stdout).length} row(s)  ok`);
-            results.push(r.stdout);
+    step('backward compatibility matrix (snake/camel x GOOGLE_PROJECT set/unset)');
+    // a scoped service (compute) so the project can come from either source,
+    // and a camelCase parameter so the casing alias is actually exercised
+    const cells = [
+        { casing: 'camel', env: true,  sql: `SELECT name FROM google.compute.instances WHERE zone = '${zone}' AND maxResults = 5` },
+        { casing: 'snake', env: true,  sql: `SELECT name FROM google.compute.instances WHERE zone = '${zone}' AND max_results = 5` },
+        { casing: 'camel', env: false, sql: `SELECT name FROM google.compute.instances WHERE project = '${project}' AND zone = '${zone}' AND maxResults = 5` },
+        { casing: 'snake', env: false, sql: `SELECT name FROM google.compute.instances WHERE project = '${project}' AND zone = '${zone}' AND max_results = 5` },
+    ];
+    const results = [];
+    for (const c of cells) {
+        const env = c.env ? { GOOGLE_PROJECT: project } : { GOOGLE_PROJECT: undefined };
+        const r = runStackql(c.sql, 'json', env);
+        const label = `${c.casing.padEnd(5)} / GOOGLE_PROJECT ${c.env ? 'set  ' : 'unset'}`;
+        if (r.status !== 0 || !r.stdout.startsWith('[')) {
+            fail(`backward compat cell [${label}] failed: ${r.stderr || r.stdout}`);
         }
-        if (new Set(results).size !== 1) {
-            fail(`the four backward compatibility cells returned different results:\n${results.join('\n')}`);
-        }
-        console.log(`  <-- all four cells return identical rows`);
-
-        // and the same for a snake path parameter on a scoped service, resolved
-        // purely from the environment (no project predicate anywhere)
-        const snakePath = `SELECT name FROM google.compute.instances WHERE zone = '${zone}' AND max_results = 5`;
-        const camelPath = `SELECT name FROM google.compute.instances WHERE zone = '${zone}' AND maxResults = 5`;
-        const wire = (sql) => {
-            const r = runStackql(sql, 'json', { GOOGLE_PROJECT: project }, ['--http.log.enabled']);
-            const m = `${r.stderr}\n${r.stdout}`.match(/https:\/\/compute\.googleapis\.com\/compute\/v1\/[^\s'"]+/);
-            return m ? m[0].replace(/[',]+$/, '') : null;
-        };
-        const wireSnake = wire(snakePath);
-        const wireCamel = wire(camelPath);
-        console.log(`  env-resolved project, camel -> ${wireCamel}`);
-        console.log(`  env-resolved project, snake -> ${wireSnake}`);
-        if (!wireCamel || wireSnake !== wireCamel) {
-            fail(`snake and camel diverge when the project comes from GOOGLE_PROJECT:\n  camel: ${wireCamel}\n  snake: ${wireSnake}`);
-        }
-        if (!wireCamel.includes(`/projects/${project}/`)) {
-            fail(`the env-resolved project did not reach the wire URL: ${wireCamel}`);
-        }
-        console.log(`  <-- identical wire request, project resolved from the environment`);
+        console.log(`  ${label} -> ${JSON.parse(r.stdout).length} row(s)  ok`);
+        results.push(r.stdout);
     }
+    if (new Set(results).size !== 1) {
+        fail(`the four backward compatibility cells returned different results:\n${results.join('\n')}`);
+    }
+    console.log(`  <-- all four cells return identical rows`);
+
+    // and the same for a snake path parameter on a scoped service, resolved
+    // purely from the environment (no project predicate anywhere)
+    const snakePath = `SELECT name FROM google.compute.instances WHERE zone = '${zone}' AND max_results = 5`;
+    const camelPath = `SELECT name FROM google.compute.instances WHERE zone = '${zone}' AND maxResults = 5`;
+    const wire = (sql) => {
+        const r = runStackql(sql, 'json', { GOOGLE_PROJECT: project }, ['--http.log.enabled']);
+        const m = `${r.stderr}\n${r.stdout}`.match(/https:\/\/compute\.googleapis\.com\/compute\/v1\/[^\s'"]+/);
+        return m ? m[0].replace(/[',]+$/, '') : null;
+    };
+    const wireSnake = wire(snakePath);
+    const wireCamel = wire(camelPath);
+    console.log(`  env-resolved project, camel -> ${wireCamel}`);
+    console.log(`  env-resolved project, snake -> ${wireSnake}`);
+    if (!wireCamel || wireSnake !== wireCamel) {
+        fail(`snake and camel diverge when the project comes from GOOGLE_PROJECT:\n  camel: ${wireCamel}\n  snake: ${wireSnake}`);
+    }
+    if (!wireCamel.includes(`/projects/${project}/`)) {
+        fail(`the env-resolved project did not reach the wire URL: ${wireCamel}`);
+    }
+    console.log(`  <-- identical wire request, project resolved from the environment`);
 
     // -----------------------------------------------------------------------
     // method overloading: one resource fronts the same operation at several
