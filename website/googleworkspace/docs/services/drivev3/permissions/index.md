@@ -247,36 +247,36 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a>, <a href="#parameter-permissionId"><code>permissionId</code></a></td>
-    <td><a href="#parameter-supportsAllDrives"><code>supportsAllDrives</code></a>, <a href="#parameter-supportsTeamDrives"><code>supportsTeamDrives</code></a>, <a href="#parameter-useDomainAdminAccess"><code>useDomainAdminAccess</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a>, <a href="#parameter-permission_id"><code>permission_id</code></a></td>
+    <td><a href="#parameter-supports_all_drives"><code>supports_all_drives</code></a>, <a href="#parameter-supports_team_drives"><code>supports_team_drives</code></a>, <a href="#parameter-use_domain_admin_access"><code>use_domain_admin_access</code></a></td>
     <td>Gets a permission by ID. For more information, see [Share files, folders, and drives](https://developers.google.com/workspace/drive/api/guides/manage-sharing).</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a></td>
-    <td><a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-supportsTeamDrives"><code>supportsTeamDrives</code></a>, <a href="#parameter-supportsAllDrives"><code>supportsAllDrives</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-includePermissionsForView"><code>includePermissionsForView</code></a>, <a href="#parameter-useDomainAdminAccess"><code>useDomainAdminAccess</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a></td>
+    <td><a href="#parameter-include_permissions_for_view"><code>include_permissions_for_view</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-supports_all_drives"><code>supports_all_drives</code></a>, <a href="#parameter-supports_team_drives"><code>supports_team_drives</code></a>, <a href="#parameter-use_domain_admin_access"><code>use_domain_admin_access</code></a></td>
     <td>Lists a file's or shared drive's permissions. For more information, see [Share files, folders, and drives](https://developers.google.com/workspace/drive/api/guides/manage-sharing).</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a></td>
-    <td><a href="#parameter-enforceSingleParent"><code>enforceSingleParent</code></a>, <a href="#parameter-moveToNewOwnersRoot"><code>moveToNewOwnersRoot</code></a>, <a href="#parameter-supportsTeamDrives"><code>supportsTeamDrives</code></a>, <a href="#parameter-supportsAllDrives"><code>supportsAllDrives</code></a>, <a href="#parameter-transferOwnership"><code>transferOwnership</code></a>, <a href="#parameter-enforceExpansiveAccess"><code>enforceExpansiveAccess</code></a>, <a href="#parameter-useDomainAdminAccess"><code>useDomainAdminAccess</code></a>, <a href="#parameter-emailMessage"><code>emailMessage</code></a>, <a href="#parameter-sendNotificationEmail"><code>sendNotificationEmail</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a></td>
+    <td><a href="#parameter-email_message"><code>email_message</code></a>, <a href="#parameter-enforce_expansive_access"><code>enforce_expansive_access</code></a>, <a href="#parameter-enforce_single_parent"><code>enforce_single_parent</code></a>, <a href="#parameter-move_to_new_owners_root"><code>move_to_new_owners_root</code></a>, <a href="#parameter-send_notification_email"><code>send_notification_email</code></a>, <a href="#parameter-supports_all_drives"><code>supports_all_drives</code></a>, <a href="#parameter-supports_team_drives"><code>supports_team_drives</code></a>, <a href="#parameter-transfer_ownership"><code>transfer_ownership</code></a>, <a href="#parameter-use_domain_admin_access"><code>use_domain_admin_access</code></a></td>
     <td>Creates a permission for a file or shared drive. For more information, see [Share files, folders, and drives](https://developers.google.com/workspace/drive/api/guides/manage-sharing). **Warning:** Concurrent permissions operations on the same file aren't supported; only the last update is applied.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a>, <a href="#parameter-permissionId"><code>permissionId</code></a></td>
-    <td><a href="#parameter-removeExpiration"><code>removeExpiration</code></a>, <a href="#parameter-supportsTeamDrives"><code>supportsTeamDrives</code></a>, <a href="#parameter-supportsAllDrives"><code>supportsAllDrives</code></a>, <a href="#parameter-transferOwnership"><code>transferOwnership</code></a>, <a href="#parameter-enforceExpansiveAccess"><code>enforceExpansiveAccess</code></a>, <a href="#parameter-useDomainAdminAccess"><code>useDomainAdminAccess</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a>, <a href="#parameter-permission_id"><code>permission_id</code></a></td>
+    <td><a href="#parameter-enforce_expansive_access"><code>enforce_expansive_access</code></a>, <a href="#parameter-remove_expiration"><code>remove_expiration</code></a>, <a href="#parameter-supports_all_drives"><code>supports_all_drives</code></a>, <a href="#parameter-supports_team_drives"><code>supports_team_drives</code></a>, <a href="#parameter-transfer_ownership"><code>transfer_ownership</code></a>, <a href="#parameter-use_domain_admin_access"><code>use_domain_admin_access</code></a></td>
     <td>Updates a permission with patch semantics. For more information, see [Share files, folders, and drives](https://developers.google.com/workspace/drive/api/guides/manage-sharing). **Warning:** Concurrent permissions operations on the same file aren't supported; only the last update is applied.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a>, <a href="#parameter-permissionId"><code>permissionId</code></a></td>
-    <td><a href="#parameter-useDomainAdminAccess"><code>useDomainAdminAccess</code></a>, <a href="#parameter-enforceExpansiveAccess"><code>enforceExpansiveAccess</code></a>, <a href="#parameter-supportsAllDrives"><code>supportsAllDrives</code></a>, <a href="#parameter-supportsTeamDrives"><code>supportsTeamDrives</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a>, <a href="#parameter-permission_id"><code>permission_id</code></a></td>
+    <td><a href="#parameter-enforce_expansive_access"><code>enforce_expansive_access</code></a>, <a href="#parameter-supports_all_drives"><code>supports_all_drives</code></a>, <a href="#parameter-supports_team_drives"><code>supports_team_drives</code></a>, <a href="#parameter-use_domain_admin_access"><code>use_domain_admin_access</code></a></td>
     <td>Deletes a permission. For more information, see [Share files, folders, and drives](https://developers.google.com/workspace/drive/api/guides/manage-sharing). **Warning:** Concurrent permissions operations on the same file aren't supported; only the last update is applied.</td>
 </tr>
 </tbody>
@@ -295,80 +295,80 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-fileId">
-    <td><CopyableCode code="fileId" /></td>
+<tr id="parameter-file_id">
+    <td><CopyableCode code="file_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: fileId)</td>
 </tr>
-<tr id="parameter-permissionId">
-    <td><CopyableCode code="permissionId" /></td>
+<tr id="parameter-permission_id">
+    <td><CopyableCode code="permission_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: permissionId)</td>
 </tr>
-<tr id="parameter-emailMessage">
-    <td><CopyableCode code="emailMessage" /></td>
+<tr id="parameter-email_message">
+    <td><CopyableCode code="email_message" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: emailMessage)</td>
 </tr>
-<tr id="parameter-enforceExpansiveAccess">
-    <td><CopyableCode code="enforceExpansiveAccess" /></td>
+<tr id="parameter-enforce_expansive_access">
+    <td><CopyableCode code="enforce_expansive_access" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: enforceExpansiveAccess)</td>
 </tr>
-<tr id="parameter-enforceSingleParent">
-    <td><CopyableCode code="enforceSingleParent" /></td>
+<tr id="parameter-enforce_single_parent">
+    <td><CopyableCode code="enforce_single_parent" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: enforceSingleParent)</td>
 </tr>
-<tr id="parameter-includePermissionsForView">
-    <td><CopyableCode code="includePermissionsForView" /></td>
+<tr id="parameter-include_permissions_for_view">
+    <td><CopyableCode code="include_permissions_for_view" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: includePermissionsForView)</td>
 </tr>
-<tr id="parameter-moveToNewOwnersRoot">
-    <td><CopyableCode code="moveToNewOwnersRoot" /></td>
+<tr id="parameter-move_to_new_owners_root">
+    <td><CopyableCode code="move_to_new_owners_root" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: moveToNewOwnersRoot)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-removeExpiration">
-    <td><CopyableCode code="removeExpiration" /></td>
+<tr id="parameter-remove_expiration">
+    <td><CopyableCode code="remove_expiration" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: removeExpiration)</td>
 </tr>
-<tr id="parameter-sendNotificationEmail">
-    <td><CopyableCode code="sendNotificationEmail" /></td>
+<tr id="parameter-send_notification_email">
+    <td><CopyableCode code="send_notification_email" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: sendNotificationEmail)</td>
 </tr>
-<tr id="parameter-supportsAllDrives">
-    <td><CopyableCode code="supportsAllDrives" /></td>
+<tr id="parameter-supports_all_drives">
+    <td><CopyableCode code="supports_all_drives" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: supportsAllDrives)</td>
 </tr>
-<tr id="parameter-supportsTeamDrives">
-    <td><CopyableCode code="supportsTeamDrives" /></td>
+<tr id="parameter-supports_team_drives">
+    <td><CopyableCode code="supports_team_drives" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: supportsTeamDrives)</td>
 </tr>
-<tr id="parameter-transferOwnership">
-    <td><CopyableCode code="transferOwnership" /></td>
+<tr id="parameter-transfer_ownership">
+    <td><CopyableCode code="transfer_ownership" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: transferOwnership)</td>
 </tr>
-<tr id="parameter-useDomainAdminAccess">
-    <td><CopyableCode code="useDomainAdminAccess" /></td>
+<tr id="parameter-use_domain_admin_access">
+    <td><CopyableCode code="use_domain_admin_access" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: useDomainAdminAccess)</td>
 </tr>
 </tbody>
 </table>
@@ -405,11 +405,11 @@ teamDrivePermissionDetails,
 type,
 view
 FROM googleworkspace.drivev3.permissions
-WHERE fileId = '{{ fileId }}' -- required
-AND permissionId = '{{ permissionId }}' -- required
-AND supportsAllDrives = '{{ supportsAllDrives }}'
-AND supportsTeamDrives = '{{ supportsTeamDrives }}'
-AND useDomainAdminAccess = '{{ useDomainAdminAccess }}'
+WHERE file_id = '{{ file_id }}' -- required
+AND permission_id = '{{ permission_id }}' -- required
+AND supports_all_drives = '{{ supports_all_drives }}'
+AND supports_team_drives = '{{ supports_team_drives }}'
+AND use_domain_admin_access = '{{ use_domain_admin_access }}'
 ;
 ```
 </TabItem>
@@ -436,13 +436,13 @@ teamDrivePermissionDetails,
 type,
 view
 FROM googleworkspace.drivev3.permissions
-WHERE fileId = '{{ fileId }}' -- required
-AND pageToken = '{{ pageToken }}'
-AND supportsTeamDrives = '{{ supportsTeamDrives }}'
-AND supportsAllDrives = '{{ supportsAllDrives }}'
-AND pageSize = '{{ pageSize }}'
-AND includePermissionsForView = '{{ includePermissionsForView }}'
-AND useDomainAdminAccess = '{{ useDomainAdminAccess }}'
+WHERE file_id = '{{ file_id }}' -- required
+AND include_permissions_for_view = '{{ include_permissions_for_view }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND supports_all_drives = '{{ supports_all_drives }}'
+AND supports_team_drives = '{{ supports_team_drives }}'
+AND use_domain_admin_access = '{{ use_domain_admin_access }}'
 ;
 ```
 </TabItem>
@@ -464,52 +464,52 @@ Creates a permission for a file or shared drive. For more information, see [Shar
 
 ```sql
 INSERT INTO googleworkspace.drivev3.permissions (
-data__kind,
-data__pendingOwner,
-data__type,
-data__deleted,
-data__view,
-data__inheritedPermissionsDisabled,
-data__photoLink,
 data__allowFileDiscovery,
+data__deleted,
 data__displayName,
 data__expirationTime,
-data__role,
 data__id,
-fileId,
-enforceSingleParent,
-moveToNewOwnersRoot,
-supportsTeamDrives,
-supportsAllDrives,
-transferOwnership,
-enforceExpansiveAccess,
-useDomainAdminAccess,
-emailMessage,
-sendNotificationEmail
+data__inheritedPermissionsDisabled,
+data__kind,
+data__pendingOwner,
+data__photoLink,
+data__role,
+data__type,
+data__view,
+file_id,
+email_message,
+enforce_expansive_access,
+enforce_single_parent,
+move_to_new_owners_root,
+send_notification_email,
+supports_all_drives,
+supports_team_drives,
+transfer_ownership,
+use_domain_admin_access
 )
 SELECT 
-'{{ kind }}',
-{{ pendingOwner }},
-'{{ type }}',
-{{ deleted }},
-'{{ view }}',
-{{ inheritedPermissionsDisabled }},
-'{{ photoLink }}',
 {{ allowFileDiscovery }},
+{{ deleted }},
 '{{ displayName }}',
 '{{ expirationTime }}',
-'{{ role }}',
 '{{ id }}',
-'{{ fileId }}',
-'{{ enforceSingleParent }}',
-'{{ moveToNewOwnersRoot }}',
-'{{ supportsTeamDrives }}',
-'{{ supportsAllDrives }}',
-'{{ transferOwnership }}',
-'{{ enforceExpansiveAccess }}',
-'{{ useDomainAdminAccess }}',
-'{{ emailMessage }}',
-'{{ sendNotificationEmail }}'
+{{ inheritedPermissionsDisabled }},
+'{{ kind }}',
+{{ pendingOwner }},
+'{{ photoLink }}',
+'{{ role }}',
+'{{ type }}',
+'{{ view }}',
+'{{ file_id }}',
+'{{ email_message }}',
+'{{ enforce_expansive_access }}',
+'{{ enforce_single_parent }}',
+'{{ move_to_new_owners_root }}',
+'{{ send_notification_email }}',
+'{{ supports_all_drives }}',
+'{{ supports_team_drives }}',
+'{{ transfer_ownership }}',
+'{{ use_domain_admin_access }}'
 RETURNING
 id,
 allowFileDiscovery,
@@ -535,9 +535,33 @@ view
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: permissions
   props:
-    - name: fileId
-      value: "{{ fileId }}"
+    - name: file_id
+      value: "{{ file_id }}"
       description: Required parameter for the permissions resource.
+    - name: allowFileDiscovery
+      value: {{ allowFileDiscovery }}
+      description: |
+        Whether the permission allows the file to be discovered through search. This is only applicable for permissions of type \`domain\` or \`anyone\`.
+    - name: deleted
+      value: {{ deleted }}
+      description: |
+        Output only. Whether the account associated with this permission has been deleted. This field only pertains to permissions of type \`user\` or \`group\`.
+    - name: displayName
+      value: "{{ displayName }}"
+      description: |
+        Output only. The "pretty" name of the value of the permission. The following is a list of examples for each type of permission: * \`user\` - User's full name, as defined for their Google Account, such as "Dana A." * \`group\` - Name of the Google Group, such as "The Company Administrators." * \`domain\` - String domain name, such as "cymbalgroup.com." * \`anyone\` - No \`displayName\` is present.
+    - name: expirationTime
+      value: "{{ expirationTime }}"
+      description: |
+        The time at which this permission will expire (RFC 3339 date-time). Expiration times have the following restrictions: - They can only be set on user and group permissions - The time must be in the future - The time cannot be more than a year in the future
+    - name: id
+      value: "{{ id }}"
+      description: |
+        Output only. The ID of this permission. This is a unique identifier for the grantee, and is published in the [User resource](https://developers.google.com/workspace/drive/api/reference/rest/v3/User) as \`permissionId\`. IDs should be treated as opaque values.
+    - name: inheritedPermissionsDisabled
+      value: {{ inheritedPermissionsDisabled }}
+      description: |
+        When \`true\`, only organizers, owners, and users with permissions added directly on the item can access it.
     - name: kind
       value: "{{ kind }}"
       description: |
@@ -547,64 +571,40 @@ view
       value: {{ pendingOwner }}
       description: |
         Whether the account associated with this permission is a pending owner. Only populated for permissions of type \`user\` for files that aren't in a shared drive.
-    - name: type
-      value: "{{ type }}"
-      description: |
-        The type of the grantee. Supported values include: * \`user\` * \`group\` * \`domain\` * \`anyone\` When creating a permission, if \`type\` is \`user\` or \`group\`, you must provide an \`emailAddress\` for the user or group. If \`type\` is \`domain\`, you must provide a \`domain\`. If \`type\` is \`anyone\`, no extra information is required.
-    - name: deleted
-      value: {{ deleted }}
-      description: |
-        Output only. Whether the account associated with this permission has been deleted. This field only pertains to permissions of type \`user\` or \`group\`.
-    - name: view
-      value: "{{ view }}"
-      description: |
-        Indicates the view for this permission. Only populated for permissions that belong to a view. The only supported values are \`published\` and \`metadata\`: * \`published\`: The permission's role is \`publishedReader\`. * \`metadata\`: The item is only visible to the \`metadata\` view because the item has limited access and the scope has at least read access to the parent. The \`metadata\` view is only supported on folders. For more information, see [Views](https://developers.google.com/workspace/drive/api/guides/ref-roles#views).
-    - name: inheritedPermissionsDisabled
-      value: {{ inheritedPermissionsDisabled }}
-      description: |
-        When \`true\`, only organizers, owners, and users with permissions added directly on the item can access it.
     - name: photoLink
       value: "{{ photoLink }}"
       description: |
         Output only. A link to the user's profile photo, if available.
-    - name: allowFileDiscovery
-      value: {{ allowFileDiscovery }}
-      description: |
-        Whether the permission allows the file to be discovered through search. This is only applicable for permissions of type \`domain\` or \`anyone\`.
-    - name: displayName
-      value: "{{ displayName }}"
-      description: |
-        Output only. The "pretty" name of the value of the permission. The following is a list of examples for each type of permission: * \`user\` - User's full name, as defined for their Google Account, such as "Dana A." * \`group\` - Name of the Google Group, such as "The Company Administrators." * \`domain\` - String domain name, such as "cymbalgroup.com." * \`anyone\` - No \`displayName\` is present.
-    - name: expirationTime
-      value: "{{ expirationTime }}"
-      description: |
-        The time at which this permission will expire (RFC 3339 date-time). Expiration times have the following restrictions: - They can only be set on user and group permissions - The time must be in the future - The time cannot be more than a year in the future
     - name: role
       value: "{{ role }}"
       description: |
         The role granted by this permission. Supported values include: * \`owner\` * \`organizer\` * \`fileOrganizer\` * \`writer\` * \`commenter\` * \`reader\` For more information, see [Roles and permissions](https://developers.google.com/workspace/drive/api/guides/ref-roles).
-    - name: id
-      value: "{{ id }}"
+    - name: type
+      value: "{{ type }}"
       description: |
-        Output only. The ID of this permission. This is a unique identifier for the grantee, and is published in the [User resource](https://developers.google.com/workspace/drive/api/reference/rest/v3/User) as \`permissionId\`. IDs should be treated as opaque values.
-    - name: enforceSingleParent
-      value: {{ enforceSingleParent }}
-    - name: moveToNewOwnersRoot
-      value: {{ moveToNewOwnersRoot }}
-    - name: supportsTeamDrives
-      value: {{ supportsTeamDrives }}
-    - name: supportsAllDrives
-      value: {{ supportsAllDrives }}
-    - name: transferOwnership
-      value: {{ transferOwnership }}
-    - name: enforceExpansiveAccess
-      value: {{ enforceExpansiveAccess }}
-    - name: useDomainAdminAccess
-      value: {{ useDomainAdminAccess }}
-    - name: emailMessage
-      value: "{{ emailMessage }}"
-    - name: sendNotificationEmail
-      value: {{ sendNotificationEmail }}
+        The type of the grantee. Supported values include: * \`user\` * \`group\` * \`domain\` * \`anyone\` When creating a permission, if \`type\` is \`user\` or \`group\`, you must provide an \`emailAddress\` for the user or group. If \`type\` is \`domain\`, you must provide a \`domain\`. If \`type\` is \`anyone\`, no extra information is required.
+    - name: view
+      value: "{{ view }}"
+      description: |
+        Indicates the view for this permission. Only populated for permissions that belong to a view. The only supported values are \`published\` and \`metadata\`: * \`published\`: The permission's role is \`publishedReader\`. * \`metadata\`: The item is only visible to the \`metadata\` view because the item has limited access and the scope has at least read access to the parent. The \`metadata\` view is only supported on folders. For more information, see [Views](https://developers.google.com/workspace/drive/api/guides/ref-roles#views).
+    - name: email_message
+      value: "{{ email_message }}"
+    - name: enforce_expansive_access
+      value: {{ enforce_expansive_access }}
+    - name: enforce_single_parent
+      value: {{ enforce_single_parent }}
+    - name: move_to_new_owners_root
+      value: {{ move_to_new_owners_root }}
+    - name: send_notification_email
+      value: {{ send_notification_email }}
+    - name: supports_all_drives
+      value: {{ supports_all_drives }}
+    - name: supports_team_drives
+      value: {{ supports_team_drives }}
+    - name: transfer_ownership
+      value: {{ transfer_ownership }}
+    - name: use_domain_admin_access
+      value: {{ use_domain_admin_access }}
 `}</CodeBlock>
 
 </TabItem>
@@ -626,27 +626,27 @@ Updates a permission with patch semantics. For more information, see [Share file
 ```sql
 UPDATE googleworkspace.drivev3.permissions
 SET 
-data__kind = '{{ kind }}',
-data__pendingOwner = {{ pendingOwner }},
-data__type = '{{ type }}',
-data__deleted = {{ deleted }},
-data__view = '{{ view }}',
-data__inheritedPermissionsDisabled = {{ inheritedPermissionsDisabled }},
-data__photoLink = '{{ photoLink }}',
 data__allowFileDiscovery = {{ allowFileDiscovery }},
+data__deleted = {{ deleted }},
 data__displayName = '{{ displayName }}',
 data__expirationTime = '{{ expirationTime }}',
+data__id = '{{ id }}',
+data__inheritedPermissionsDisabled = {{ inheritedPermissionsDisabled }},
+data__kind = '{{ kind }}',
+data__pendingOwner = {{ pendingOwner }},
+data__photoLink = '{{ photoLink }}',
 data__role = '{{ role }}',
-data__id = '{{ id }}'
+data__type = '{{ type }}',
+data__view = '{{ view }}'
 WHERE 
-fileId = '{{ fileId }}' --required
-AND permissionId = '{{ permissionId }}' --required
-AND removeExpiration = {{ removeExpiration}}
-AND supportsTeamDrives = {{ supportsTeamDrives}}
-AND supportsAllDrives = {{ supportsAllDrives}}
-AND transferOwnership = {{ transferOwnership}}
-AND enforceExpansiveAccess = {{ enforceExpansiveAccess}}
-AND useDomainAdminAccess = {{ useDomainAdminAccess}}
+file_id = '{{ file_id }}' --required
+AND permission_id = '{{ permission_id }}' --required
+AND enforce_expansive_access = {{ enforce_expansive_access}}
+AND remove_expiration = {{ remove_expiration}}
+AND supports_all_drives = {{ supports_all_drives}}
+AND supports_team_drives = {{ supports_team_drives}}
+AND transfer_ownership = {{ transfer_ownership}}
+AND use_domain_admin_access = {{ use_domain_admin_access}}
 RETURNING
 id,
 allowFileDiscovery,
@@ -683,12 +683,12 @@ Deletes a permission. For more information, see [Share files, folders, and drive
 
 ```sql
 DELETE FROM googleworkspace.drivev3.permissions
-WHERE fileId = '{{ fileId }}' --required
-AND permissionId = '{{ permissionId }}' --required
-AND useDomainAdminAccess = '{{ useDomainAdminAccess }}'
-AND enforceExpansiveAccess = '{{ enforceExpansiveAccess }}'
-AND supportsAllDrives = '{{ supportsAllDrives }}'
-AND supportsTeamDrives = '{{ supportsTeamDrives }}'
+WHERE file_id = '{{ file_id }}' --required
+AND permission_id = '{{ permission_id }}' --required
+AND enforce_expansive_access = '{{ enforce_expansive_access }}'
+AND supports_all_drives = '{{ supports_all_drives }}'
+AND supports_team_drives = '{{ supports_team_drives }}'
+AND use_domain_admin_access = '{{ use_domain_admin_access }}'
 ;
 ```
 </TabItem>

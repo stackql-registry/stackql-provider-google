@@ -237,42 +237,42 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a>, <a href="#parameter-commentId"><code>commentId</code></a></td>
-    <td><a href="#parameter-includeDeleted"><code>includeDeleted</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a>, <a href="#parameter-comment_id"><code>comment_id</code></a></td>
+    <td><a href="#parameter-include_deleted"><code>include_deleted</code></a></td>
     <td>Gets a comment by ID.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a></td>
-    <td><a href="#parameter-includeDeleted"><code>includeDeleted</code></a>, <a href="#parameter-updatedMin"><code>updatedMin</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a></td>
+    <td><a href="#parameter-include_deleted"><code>include_deleted</code></a>, <a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-updated_min"><code>updated_min</code></a></td>
     <td>Lists a file's comments.</td>
 </tr>
 <tr>
     <td><a href="#insert"><CopyableCode code="insert" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a></td>
     <td></td>
     <td>Creates a new comment on the given file.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a>, <a href="#parameter-commentId"><code>commentId</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a>, <a href="#parameter-comment_id"><code>comment_id</code></a></td>
     <td></td>
     <td>Updates an existing comment.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a>, <a href="#parameter-commentId"><code>commentId</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a>, <a href="#parameter-comment_id"><code>comment_id</code></a></td>
     <td></td>
     <td>Updates an existing comment.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a>, <a href="#parameter-commentId"><code>commentId</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a>, <a href="#parameter-comment_id"><code>comment_id</code></a></td>
     <td></td>
     <td>Deletes a comment.</td>
 </tr>
@@ -292,35 +292,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-commentId">
-    <td><CopyableCode code="commentId" /></td>
+<tr id="parameter-comment_id">
+    <td><CopyableCode code="comment_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: commentId)</td>
 </tr>
-<tr id="parameter-fileId">
-    <td><CopyableCode code="fileId" /></td>
+<tr id="parameter-file_id">
+    <td><CopyableCode code="file_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: fileId)</td>
 </tr>
-<tr id="parameter-includeDeleted">
-    <td><CopyableCode code="includeDeleted" /></td>
+<tr id="parameter-include_deleted">
+    <td><CopyableCode code="include_deleted" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: includeDeleted)</td>
 </tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: maxResults)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updatedMin">
-    <td><CopyableCode code="updatedMin" /></td>
+<tr id="parameter-updated_min">
+    <td><CopyableCode code="updated_min" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: updatedMin)</td>
 </tr>
 </tbody>
 </table>
@@ -356,9 +356,9 @@ replies,
 selfLink,
 status
 FROM googleworkspace.drivev2.comments
-WHERE fileId = '{{ fileId }}' -- required
-AND commentId = '{{ commentId }}' -- required
-AND includeDeleted = '{{ includeDeleted }}'
+WHERE file_id = '{{ file_id }}' -- required
+AND comment_id = '{{ comment_id }}' -- required
+AND include_deleted = '{{ include_deleted }}'
 ;
 ```
 </TabItem>
@@ -384,11 +384,11 @@ replies,
 selfLink,
 status
 FROM googleworkspace.drivev2.comments
-WHERE fileId = '{{ fileId }}' -- required
-AND includeDeleted = '{{ includeDeleted }}'
-AND updatedMin = '{{ updatedMin }}'
-AND pageToken = '{{ pageToken }}'
-AND maxResults = '{{ maxResults }}'
+WHERE file_id = '{{ file_id }}' -- required
+AND include_deleted = '{{ include_deleted }}'
+AND max_results = '{{ max_results }}'
+AND page_token = '{{ page_token }}'
+AND updated_min = '{{ updated_min }}'
 ;
 ```
 </TabItem>
@@ -410,40 +410,40 @@ Creates a new comment on the given file.
 
 ```sql
 INSERT INTO googleworkspace.drivev2.comments (
-data__kind,
+data__anchor,
+data__author,
+data__commentId,
 data__content,
 data__context,
 data__createdDate,
-data__selfLink,
 data__deleted,
-data__anchor,
-data__htmlContent,
-data__modifiedDate,
-data__fileTitle,
-data__status,
-data__author,
 data__fileId,
+data__fileTitle,
+data__htmlContent,
+data__kind,
+data__modifiedDate,
 data__replies,
-data__commentId,
-fileId
+data__selfLink,
+data__status,
+file_id
 )
 SELECT 
-'{{ kind }}',
+'{{ anchor }}',
+'{{ author }}',
+'{{ commentId }}',
 '{{ content }}',
 '{{ context }}',
 '{{ createdDate }}',
-'{{ selfLink }}',
 {{ deleted }},
-'{{ anchor }}',
-'{{ htmlContent }}',
-'{{ modifiedDate }}',
-'{{ fileTitle }}',
-'{{ status }}',
-'{{ author }}',
 '{{ fileId }}',
+'{{ fileTitle }}',
+'{{ htmlContent }}',
+'{{ kind }}',
+'{{ modifiedDate }}',
 '{{ replies }}',
-'{{ commentId }}',
-'{{ fileId }}'
+'{{ selfLink }}',
+'{{ status }}',
+'{{ file_id }}'
 RETURNING
 anchor,
 author,
@@ -468,14 +468,28 @@ status
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: comments
   props:
-    - name: fileId
-      value: "{{ fileId }}"
+    - name: file_id
+      value: "{{ file_id }}"
       description: Required parameter for the comments resource.
-    - name: kind
-      value: "{{ kind }}"
+    - name: anchor
+      value: "{{ anchor }}"
       description: |
-        This is always drive#comment.
-      default: drive#comment
+        A region of the document represented as a JSON string. For details on defining anchor properties, refer to [Manage comments and replies](https://developers.google.com/workspace/drive/api/v3/manage-comments).
+    - name: author
+      description: |
+        Information about a Drive user.
+      value:
+        displayName: "{{ displayName }}"
+        emailAddress: "{{ emailAddress }}"
+        isAuthenticatedUser: {{ isAuthenticatedUser }}
+        kind: "{{ kind }}"
+        permissionId: "{{ permissionId }}"
+        picture:
+          url: "{{ url }}"
+    - name: commentId
+      value: "{{ commentId }}"
+      description: |
+        The ID of the comment.
     - name: content
       value: "{{ content }}"
       description: |
@@ -490,73 +504,59 @@ status
       value: "{{ createdDate }}"
       description: |
         The date when this comment was first created.
-    - name: selfLink
-      value: "{{ selfLink }}"
-      description: |
-        A link back to this comment.
     - name: deleted
       value: {{ deleted }}
       description: |
         Whether this comment has been deleted. If a comment has been deleted the content will be cleared and this will only represent a comment that once existed.
-    - name: anchor
-      value: "{{ anchor }}"
-      description: |
-        A region of the document represented as a JSON string. For details on defining anchor properties, refer to [Manage comments and replies](https://developers.google.com/workspace/drive/api/v3/manage-comments).
-    - name: htmlContent
-      value: "{{ htmlContent }}"
-      description: |
-        HTML formatted content for this comment.
-    - name: modifiedDate
-      value: "{{ modifiedDate }}"
-      description: |
-        The date when this comment or any of its replies were last modified.
-    - name: fileTitle
-      value: "{{ fileTitle }}"
-      description: |
-        The title of the file which this comment is addressing.
-    - name: status
-      value: "{{ status }}"
-      description: |
-        The status of this comment. Status can be changed by posting a reply to a comment with the desired status. Possible values are: * \`open\` - The comment is still open. * \`resolved\` - The comment has been resolved by one of its replies.
-    - name: author
-      description: |
-        Information about a Drive user.
-      value:
-        permissionId: "{{ permissionId }}"
-        picture:
-          url: "{{ url }}"
-        kind: "{{ kind }}"
-        emailAddress: "{{ emailAddress }}"
-        displayName: "{{ displayName }}"
-        isAuthenticatedUser: {{ isAuthenticatedUser }}
     - name: fileId
       value: "{{ fileId }}"
       description: |
         The file which this comment is addressing.
+    - name: fileTitle
+      value: "{{ fileTitle }}"
+      description: |
+        The title of the file which this comment is addressing.
+    - name: htmlContent
+      value: "{{ htmlContent }}"
+      description: |
+        HTML formatted content for this comment.
+    - name: kind
+      value: "{{ kind }}"
+      description: |
+        This is always drive#comment.
+      default: drive#comment
+    - name: modifiedDate
+      value: "{{ modifiedDate }}"
+      description: |
+        The date when this comment or any of its replies were last modified.
     - name: replies
       description: |
         Replies to this post.
       value:
-        - createdDate: "{{ createdDate }}"
-          author:
+        - author:
+            displayName: "{{ displayName }}"
+            emailAddress: "{{ emailAddress }}"
+            isAuthenticatedUser: {{ isAuthenticatedUser }}
+            kind: "{{ kind }}"
             permissionId: "{{ permissionId }}"
             picture:
               url: "{{ url }}"
-            kind: "{{ kind }}"
-            emailAddress: "{{ emailAddress }}"
-            displayName: "{{ displayName }}"
-            isAuthenticatedUser: {{ isAuthenticatedUser }}
-          replyId: "{{ replyId }}"
-          deleted: {{ deleted }}
-          kind: "{{ kind }}"
-          htmlContent: "{{ htmlContent }}"
           content: "{{ content }}"
+          createdDate: "{{ createdDate }}"
+          deleted: {{ deleted }}
+          htmlContent: "{{ htmlContent }}"
+          kind: "{{ kind }}"
           modifiedDate: "{{ modifiedDate }}"
+          replyId: "{{ replyId }}"
           verb: "{{ verb }}"
-    - name: commentId
-      value: "{{ commentId }}"
+    - name: selfLink
+      value: "{{ selfLink }}"
       description: |
-        The ID of the comment.
+        A link back to this comment.
+    - name: status
+      value: "{{ status }}"
+      description: |
+        The status of this comment. Status can be changed by posting a reply to a comment with the desired status. Possible values are: * \`open\` - The comment is still open. * \`resolved\` - The comment has been resolved by one of its replies.
 `}</CodeBlock>
 
 </TabItem>
@@ -578,24 +578,24 @@ Updates an existing comment.
 ```sql
 UPDATE googleworkspace.drivev2.comments
 SET 
-data__kind = '{{ kind }}',
+data__anchor = '{{ anchor }}',
+data__author = '{{ author }}',
+data__commentId = '{{ commentId }}',
 data__content = '{{ content }}',
 data__context = '{{ context }}',
 data__createdDate = '{{ createdDate }}',
-data__selfLink = '{{ selfLink }}',
 data__deleted = {{ deleted }},
-data__anchor = '{{ anchor }}',
-data__htmlContent = '{{ htmlContent }}',
-data__modifiedDate = '{{ modifiedDate }}',
-data__fileTitle = '{{ fileTitle }}',
-data__status = '{{ status }}',
-data__author = '{{ author }}',
 data__fileId = '{{ fileId }}',
+data__fileTitle = '{{ fileTitle }}',
+data__htmlContent = '{{ htmlContent }}',
+data__kind = '{{ kind }}',
+data__modifiedDate = '{{ modifiedDate }}',
 data__replies = '{{ replies }}',
-data__commentId = '{{ commentId }}'
+data__selfLink = '{{ selfLink }}',
+data__status = '{{ status }}'
 WHERE 
-fileId = '{{ fileId }}' --required
-AND commentId = '{{ commentId }}' --required
+file_id = '{{ file_id }}' --required
+AND comment_id = '{{ comment_id }}' --required
 RETURNING
 anchor,
 author,
@@ -632,24 +632,24 @@ Updates an existing comment.
 ```sql
 REPLACE googleworkspace.drivev2.comments
 SET 
-data__kind = '{{ kind }}',
+data__anchor = '{{ anchor }}',
+data__author = '{{ author }}',
+data__commentId = '{{ commentId }}',
 data__content = '{{ content }}',
 data__context = '{{ context }}',
 data__createdDate = '{{ createdDate }}',
-data__selfLink = '{{ selfLink }}',
 data__deleted = {{ deleted }},
-data__anchor = '{{ anchor }}',
-data__htmlContent = '{{ htmlContent }}',
-data__modifiedDate = '{{ modifiedDate }}',
-data__fileTitle = '{{ fileTitle }}',
-data__status = '{{ status }}',
-data__author = '{{ author }}',
 data__fileId = '{{ fileId }}',
+data__fileTitle = '{{ fileTitle }}',
+data__htmlContent = '{{ htmlContent }}',
+data__kind = '{{ kind }}',
+data__modifiedDate = '{{ modifiedDate }}',
 data__replies = '{{ replies }}',
-data__commentId = '{{ commentId }}'
+data__selfLink = '{{ selfLink }}',
+data__status = '{{ status }}'
 WHERE 
-fileId = '{{ fileId }}' --required
-AND commentId = '{{ commentId }}' --required
+file_id = '{{ file_id }}' --required
+AND comment_id = '{{ comment_id }}' --required
 RETURNING
 anchor,
 author,
@@ -685,8 +685,8 @@ Deletes a comment.
 
 ```sql
 DELETE FROM googleworkspace.drivev2.comments
-WHERE fileId = '{{ fileId }}' --required
-AND commentId = '{{ commentId }}' --required
+WHERE file_id = '{{ file_id }}' --required
+AND comment_id = '{{ comment_id }}' --required
 ;
 ```
 </TabItem>

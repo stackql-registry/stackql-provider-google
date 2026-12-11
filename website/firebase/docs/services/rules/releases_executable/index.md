@@ -102,8 +102,8 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_executable"><CopyableCode code="get_executable" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-releasesId"><code>releasesId</code></a></td>
-    <td><a href="#parameter-executableVersion"><code>executableVersion</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-releases_id"><code>releases_id</code></a></td>
+    <td><a href="#parameter-executable_version"><code>executable_version</code></a></td>
     <td>Get the `Release` executable to use when enforcing rules.</td>
 </tr>
 </tbody>
@@ -122,20 +122,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
 </tr>
-<tr id="parameter-releasesId">
-    <td><CopyableCode code="releasesId" /></td>
+<tr id="parameter-releases_id">
+    <td><CopyableCode code="releases_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: releasesId)</td>
 </tr>
-<tr id="parameter-executableVersion">
-    <td><CopyableCode code="executableVersion" /></td>
+<tr id="parameter-executable_version">
+    <td><CopyableCode code="executable_version" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: executableVersion)</td>
 </tr>
 </tbody>
 </table>
@@ -161,9 +161,9 @@ rulesetName,
 syncTime,
 updateTime
 FROM firebase.rules.releases_executable
-WHERE projectsId = '{{ projectsId }}' -- required
-AND releasesId = '{{ releasesId }}' -- required
-AND executableVersion = '{{ executableVersion }}'
+WHERE projects_id = '{{ projects_id }}' -- required
+AND releases_id = '{{ releases_id }}' -- required
+AND executable_version = '{{ executable_version }}'
 ;
 ```
 </TabItem>

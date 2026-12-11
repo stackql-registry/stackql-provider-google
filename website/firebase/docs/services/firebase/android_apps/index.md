@@ -197,35 +197,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-androidAppsId"><code>androidAppsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-android_apps_id"><code>android_apps_id</code></a></td>
     <td></td>
     <td>Gets the specified AndroidApp.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td><a href="#parameter-showDeleted"><code>showDeleted</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-show_deleted"><code>show_deleted</code></a></td>
     <td>Lists each AndroidApp associated with the specified FirebaseProject. The elements are returned in no particular order, but will be a consistent view of the Apps when additional requests are made with a `pageToken`.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a></td>
     <td></td>
     <td>Requests the creation of a new AndroidApp in the specified FirebaseProject. The result of this call is an `Operation` which can be used to track the provisioning process. The `Operation` is automatically deleted after completion, so there is no need to call `DeleteOperation`.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-androidAppsId"><code>androidAppsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-android_apps_id"><code>android_apps_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the attributes of the specified AndroidApp.</td>
 </tr>
 <tr>
     <td><a href="#remove"><CopyableCode code="remove" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-androidAppsId"><code>androidAppsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-android_apps_id"><code>android_apps_id</code></a></td>
     <td></td>
     <td>Removes the specified AndroidApp from the FirebaseProject.</td>
 </tr>
@@ -257,30 +257,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-android_apps_id">
+    <td><CopyableCode code="android_apps_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: androidAppsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
-    <td><code>integer (int32)</code></td>
-    <td></td>
-</tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
 </tr>
-<tr id="parameter-showDeleted">
-    <td><CopyableCode code="showDeleted" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
+    <td><code>integer (int32)</code></td>
+    <td> (wire: pageSize)</td>
+</tr>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
+    <td><code>string</code></td>
+    <td> (wire: pageToken)</td>
+</tr>
+<tr id="parameter-show_deleted">
+    <td><CopyableCode code="show_deleted" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: showDeleted)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -312,8 +322,8 @@ sha1Hashes,
 sha256Hashes,
 state
 FROM firebase.firebase.android_apps
-WHERE projectsId = '{{ projectsId }}' -- required
-AND androidAppsId = '{{ androidAppsId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND android_apps_id = '{{ android_apps_id }}' -- required
 ;
 ```
 </TabItem>
@@ -335,10 +345,10 @@ sha1Hashes,
 sha256Hashes,
 state
 FROM firebase.firebase.android_apps
-WHERE projectsId = '{{ projectsId }}' -- required
-AND showDeleted = '{{ showDeleted }}'
-AND pageToken = '{{ pageToken }}'
-AND pageSize = '{{ pageSize }}'
+WHERE projects_id = '{{ projects_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND show_deleted = '{{ show_deleted }}'
 ;
 ```
 </TabItem>
@@ -361,23 +371,23 @@ Requests the creation of a new AndroidApp in the specified FirebaseProject. The 
 ```sql
 INSERT INTO firebase.firebase.android_apps (
 data__apiKeyId,
-data__sha1Hashes,
 data__displayName,
-data__packageName,
-data__name,
-data__sha256Hashes,
 data__etag,
-projectsId
+data__name,
+data__packageName,
+data__sha1Hashes,
+data__sha256Hashes,
+projects_id
 )
 SELECT 
 '{{ apiKeyId }}',
-'{{ sha1Hashes }}',
 '{{ displayName }}',
-'{{ packageName }}',
-'{{ name }}',
-'{{ sha256Hashes }}',
 '{{ etag }}',
-'{{ projectsId }}'
+'{{ name }}',
+'{{ packageName }}',
+'{{ sha1Hashes }}',
+'{{ sha256Hashes }}',
+'{{ projects_id }}'
 RETURNING
 name,
 done,
@@ -392,39 +402,39 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: android_apps
   props:
-    - name: projectsId
-      value: "{{ projectsId }}"
+    - name: projects_id
+      value: "{{ projects_id }}"
       description: Required parameter for the android_apps resource.
     - name: apiKeyId
       value: "{{ apiKeyId }}"
       description: |
         The globally unique, Google-assigned identifier (UID) for the Firebase API key associated with the \`AndroidApp\`. Be aware that this value is the UID of the API key, _not_ the [\`keyString\`](https://cloud.google.com/api-keys/docs/reference/rest/v2/projects.locations.keys#Key.FIELDS.key_string) of the API key. The \`keyString\` is the value that can be found in the App's [configuration artifact](https://firebase.google.com/docs/reference/firebase-management/rest/v1beta1/projects.androidApps/getConfig). If \`api_key_id\` is not set in requests to [\`androidApps.Create\`](https://firebase.google.com/docs/reference/firebase-management/rest/v1beta1/projects.androidApps/create), then Firebase automatically associates an \`api_key_id\` with the \`AndroidApp\`. This auto-associated key may be an existing valid key or, if no valid key exists, a new one will be provisioned. In patch requests, \`api_key_id\` cannot be set to an empty value, and the new UID must have no restrictions or only have restrictions that are valid for the associated \`AndroidApp\`. We recommend using the [Google Cloud Console](https://console.cloud.google.com/apis/credentials) to manage API keys.
+    - name: displayName
+      value: "{{ displayName }}"
+      description: |
+        The user-assigned display name for the \`AndroidApp\`.
+    - name: etag
+      value: "{{ etag }}"
+      description: |
+        This checksum is computed by the server based on the value of other fields, and it may be sent with update requests to ensure the client has an up-to-date value before proceeding. Learn more about \`etag\` in Google's [AIP-154 standard](https://google.aip.dev/154#declarative-friendly-resources). This etag is strongly validated.
+    - name: name
+      value: "{{ name }}"
+      description: |
+        The resource name of the AndroidApp, in the format: projects/ PROJECT_IDENTIFIER/androidApps/APP_ID * PROJECT_IDENTIFIER: the parent Project's [\`ProjectNumber\`](https://firebase.google.com/docs/reference/firebase-management/rest/v1beta1/projects#FirebaseProject.FIELDS.project_number) ***(recommended)*** or its [\`ProjectId\`](https://firebase.google.com/docs/reference/firebase-management/rest/v1beta1/projects#FirebaseProject.FIELDS.project_id). Learn more about using project identifiers in Google's [AIP 2510 standard](https://google.aip.dev/cloud/2510). Note that the value for PROJECT_IDENTIFIER in any response body will be the \`ProjectId\`. * APP_ID: the globally unique, Firebase-assigned identifier for the App (see [\`appId\`](https://firebase.google.com/docs/reference/firebase-management/rest/v1beta1/projects.androidApps#resource:-androidapp)).
+    - name: packageName
+      value: "{{ packageName }}"
+      description: |
+        Immutable. The canonical package name of the Android app as would appear in the Google Play Developer Console.
     - name: sha1Hashes
       value:
         - "{{ sha1Hashes }}"
       description: |
         The SHA1 certificate hashes for the AndroidApp.
-    - name: displayName
-      value: "{{ displayName }}"
-      description: |
-        The user-assigned display name for the \`AndroidApp\`.
-    - name: packageName
-      value: "{{ packageName }}"
-      description: |
-        Immutable. The canonical package name of the Android app as would appear in the Google Play Developer Console.
-    - name: name
-      value: "{{ name }}"
-      description: |
-        The resource name of the AndroidApp, in the format: projects/ PROJECT_IDENTIFIER/androidApps/APP_ID * PROJECT_IDENTIFIER: the parent Project's [\`ProjectNumber\`](https://firebase.google.com/docs/reference/firebase-management/rest/v1beta1/projects#FirebaseProject.FIELDS.project_number) ***(recommended)*** or its [\`ProjectId\`](https://firebase.google.com/docs/reference/firebase-management/rest/v1beta1/projects#FirebaseProject.FIELDS.project_id). Learn more about using project identifiers in Google's [AIP 2510 standard](https://google.aip.dev/cloud/2510). Note that the value for PROJECT_IDENTIFIER in any response body will be the \`ProjectId\`. * APP_ID: the globally unique, Firebase-assigned identifier for the App (see [\`appId\`](https://firebase.google.com/docs/reference/firebase-management/rest/v1beta1/projects.androidApps#resource:-androidapp)).
     - name: sha256Hashes
       value:
         - "{{ sha256Hashes }}"
       description: |
         The SHA256 certificate hashes for the AndroidApp.
-    - name: etag
-      value: "{{ etag }}"
-      description: |
-        This checksum is computed by the server based on the value of other fields, and it may be sent with update requests to ensure the client has an up-to-date value before proceeding. Learn more about \`etag\` in Google's [AIP-154 standard](https://google.aip.dev/154#declarative-friendly-resources). This etag is strongly validated.
 `}</CodeBlock>
 
 </TabItem>
@@ -447,16 +457,16 @@ Updates the attributes of the specified AndroidApp.
 UPDATE firebase.firebase.android_apps
 SET 
 data__apiKeyId = '{{ apiKeyId }}',
-data__sha1Hashes = '{{ sha1Hashes }}',
 data__displayName = '{{ displayName }}',
-data__packageName = '{{ packageName }}',
+data__etag = '{{ etag }}',
 data__name = '{{ name }}',
-data__sha256Hashes = '{{ sha256Hashes }}',
-data__etag = '{{ etag }}'
+data__packageName = '{{ packageName }}',
+data__sha1Hashes = '{{ sha1Hashes }}',
+data__sha256Hashes = '{{ sha256Hashes }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND androidAppsId = '{{ androidAppsId }}' --required
-AND updateMask = '{{ updateMask}}'
+projects_id = '{{ projects_id }}' --required
+AND android_apps_id = '{{ android_apps_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 apiKeyId,
@@ -488,8 +498,8 @@ Removes the specified AndroidApp from the FirebaseProject.
 
 ```sql
 DELETE FROM firebase.firebase.android_apps
-WHERE projectsId = '{{ projectsId }}' --required
-AND androidAppsId = '{{ androidAppsId }}' --required
+WHERE projects_id = '{{ projects_id }}' --required
+AND android_apps_id = '{{ android_apps_id }}' --required
 ;
 ```
 </TabItem>
@@ -497,6 +507,8 @@ AND androidAppsId = '{{ androidAppsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="undelete"
@@ -514,8 +526,8 @@ EXEC firebase.firebase.android_apps.undelete
 @androidAppsId='{{ androidAppsId }}' --required 
 @@json=
 '{
-"validateOnly": {{ validateOnly }}, 
-"etag": "{{ etag }}"
+"etag": "{{ etag }}", 
+"validateOnly": {{ validateOnly }}
 }'
 ;
 ```

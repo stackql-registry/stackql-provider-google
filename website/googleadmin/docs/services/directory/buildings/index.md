@@ -167,7 +167,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-buildingId"><code>buildingId</code></a></td>
+    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-building_id"><code>building_id</code></a></td>
     <td></td>
     <td>Retrieves a building.</td>
 </tr>
@@ -175,34 +175,34 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-customer"><code>customer</code></a></td>
-    <td><a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Retrieves a list of buildings for an account.</td>
 </tr>
 <tr>
     <td><a href="#insert"><CopyableCode code="insert" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-customer"><code>customer</code></a></td>
-    <td><a href="#parameter-coordinatesSource"><code>coordinatesSource</code></a></td>
+    <td><a href="#parameter-coordinates_source"><code>coordinates_source</code></a></td>
     <td>Inserts a building.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-buildingId"><code>buildingId</code></a></td>
-    <td><a href="#parameter-coordinatesSource"><code>coordinatesSource</code></a></td>
+    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-building_id"><code>building_id</code></a></td>
+    <td><a href="#parameter-coordinates_source"><code>coordinates_source</code></a></td>
     <td>Patches a building.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-buildingId"><code>buildingId</code></a></td>
-    <td><a href="#parameter-coordinatesSource"><code>coordinatesSource</code></a></td>
+    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-building_id"><code>building_id</code></a></td>
+    <td><a href="#parameter-coordinates_source"><code>coordinates_source</code></a></td>
     <td>Updates a building.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-buildingId"><code>buildingId</code></a></td>
+    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-building_id"><code>building_id</code></a></td>
     <td></td>
     <td>Deletes a building.</td>
 </tr>
@@ -222,30 +222,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-buildingId">
-    <td><CopyableCode code="buildingId" /></td>
+<tr id="parameter-building_id">
+    <td><CopyableCode code="building_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: buildingId)</td>
 </tr>
 <tr id="parameter-customer">
     <td><CopyableCode code="customer" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-coordinatesSource">
-    <td><CopyableCode code="coordinatesSource" /></td>
+<tr id="parameter-coordinates_source">
+    <td><CopyableCode code="coordinates_source" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: coordinatesSource)</td>
 </tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: maxResults)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -275,7 +275,7 @@ floorNames,
 kind
 FROM googleadmin.directory.buildings
 WHERE customer = '{{ customer }}' -- required
-AND buildingId = '{{ buildingId }}' -- required
+AND building_id = '{{ building_id }}' -- required
 ;
 ```
 </TabItem>
@@ -295,8 +295,8 @@ floorNames,
 kind
 FROM googleadmin.directory.buildings
 WHERE customer = '{{ customer }}' -- required
-AND maxResults = '{{ maxResults }}'
-AND pageToken = '{{ pageToken }}'
+AND max_results = '{{ max_results }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -318,28 +318,28 @@ Inserts a building.
 
 ```sql
 INSERT INTO googleadmin.directory.buildings (
-data__description,
-data__buildingId,
-data__floorNames,
 data__address,
-data__etags,
+data__buildingId,
 data__buildingName,
 data__coordinates,
+data__description,
+data__etags,
+data__floorNames,
 data__kind,
 customer,
-coordinatesSource
+coordinates_source
 )
 SELECT 
-'{{ description }}',
-'{{ buildingId }}',
-'{{ floorNames }}',
 '{{ address }}',
-'{{ etags }}',
+'{{ buildingId }}',
 '{{ buildingName }}',
 '{{ coordinates }}',
+'{{ description }}',
+'{{ etags }}',
+'{{ floorNames }}',
 '{{ kind }}',
 '{{ customer }}',
-'{{ coordinatesSource }}'
+'{{ coordinates_source }}'
 RETURNING
 address,
 buildingId,
@@ -360,19 +360,6 @@ kind
     - name: customer
       value: "{{ customer }}"
       description: Required parameter for the buildings resource.
-    - name: description
-      value: "{{ description }}"
-      description: |
-        A brief description of the building. For example, "Chelsea Market".
-    - name: buildingId
-      value: "{{ buildingId }}"
-      description: |
-        Unique identifier for the building. The maximum length is 100 characters.
-    - name: floorNames
-      value:
-        - "{{ floorNames }}"
-      description: |
-        The display names for all floors in this building. The floors are expected to be sorted in ascending order, from lowest floor to highest floor. For example, ["B2", "B1", "L", "1", "2", "2M", "3", "PH"] Must contain at least one entry.
     - name: address
       description: |
         The postal address of the building. See [\`PostalAddress\`](/my-business/reference/rest/v4/PostalAddress) for details. Note that only a single address line and region code are required.
@@ -380,15 +367,15 @@ kind
         addressLines:
           - "{{ addressLines }}"
         administrativeArea: "{{ administrativeArea }}"
-        sublocality: "{{ sublocality }}"
-        locality: "{{ locality }}"
         languageCode: "{{ languageCode }}"
+        locality: "{{ locality }}"
         postalCode: "{{ postalCode }}"
         regionCode: "{{ regionCode }}"
-    - name: etags
-      value: "{{ etags }}"
+        sublocality: "{{ sublocality }}"
+    - name: buildingId
+      value: "{{ buildingId }}"
       description: |
-        ETag of the resource.
+        Unique identifier for the building. The maximum length is 100 characters.
     - name: buildingName
       value: "{{ buildingName }}"
       description: |
@@ -397,15 +384,28 @@ kind
       description: |
         The geographic coordinates of the center of the building, expressed as latitude and longitude in decimal degrees.
       value:
-        longitude: {{ longitude }}
         latitude: {{ latitude }}
+        longitude: {{ longitude }}
+    - name: description
+      value: "{{ description }}"
+      description: |
+        A brief description of the building. For example, "Chelsea Market".
+    - name: etags
+      value: "{{ etags }}"
+      description: |
+        ETag of the resource.
+    - name: floorNames
+      value:
+        - "{{ floorNames }}"
+      description: |
+        The display names for all floors in this building. The floors are expected to be sorted in ascending order, from lowest floor to highest floor. For example, ["B2", "B1", "L", "1", "2", "2M", "3", "PH"] Must contain at least one entry.
     - name: kind
       value: "{{ kind }}"
       description: |
         Kind of resource this is.
       default: admin#directory#resources#buildings#Building
-    - name: coordinatesSource
-      value: "{{ coordinatesSource }}"
+    - name: coordinates_source
+      value: "{{ coordinates_source }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -427,18 +427,18 @@ Patches a building.
 ```sql
 UPDATE googleadmin.directory.buildings
 SET 
-data__description = '{{ description }}',
-data__buildingId = '{{ buildingId }}',
-data__floorNames = '{{ floorNames }}',
 data__address = '{{ address }}',
-data__etags = '{{ etags }}',
+data__buildingId = '{{ buildingId }}',
 data__buildingName = '{{ buildingName }}',
 data__coordinates = '{{ coordinates }}',
+data__description = '{{ description }}',
+data__etags = '{{ etags }}',
+data__floorNames = '{{ floorNames }}',
 data__kind = '{{ kind }}'
 WHERE 
 customer = '{{ customer }}' --required
-AND buildingId = '{{ buildingId }}' --required
-AND coordinatesSource = '{{ coordinatesSource}}'
+AND building_id = '{{ building_id }}' --required
+AND coordinates_source = '{{ coordinates_source}}'
 RETURNING
 address,
 buildingId,
@@ -468,18 +468,18 @@ Updates a building.
 ```sql
 REPLACE googleadmin.directory.buildings
 SET 
-data__description = '{{ description }}',
-data__buildingId = '{{ buildingId }}',
-data__floorNames = '{{ floorNames }}',
 data__address = '{{ address }}',
-data__etags = '{{ etags }}',
+data__buildingId = '{{ buildingId }}',
 data__buildingName = '{{ buildingName }}',
 data__coordinates = '{{ coordinates }}',
+data__description = '{{ description }}',
+data__etags = '{{ etags }}',
+data__floorNames = '{{ floorNames }}',
 data__kind = '{{ kind }}'
 WHERE 
 customer = '{{ customer }}' --required
-AND buildingId = '{{ buildingId }}' --required
-AND coordinatesSource = '{{ coordinatesSource}}'
+AND building_id = '{{ building_id }}' --required
+AND coordinates_source = '{{ coordinates_source}}'
 RETURNING
 address,
 buildingId,
@@ -509,7 +509,7 @@ Deletes a building.
 ```sql
 DELETE FROM googleadmin.directory.buildings
 WHERE customer = '{{ customer }}' --required
-AND buildingId = '{{ buildingId }}' --required
+AND building_id = '{{ building_id }}' --required
 ;
 ```
 </TabItem>

@@ -213,7 +213,7 @@ The following methods are available for this resource:
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
-    <td><a href="#parameter-maxChangeIdCount"><code>maxChangeIdCount</code></a>, <a href="#parameter-startChangeId"><code>startChangeId</code></a>, <a href="#parameter-includeSubscribed"><code>includeSubscribed</code></a></td>
+    <td><a href="#parameter-include_subscribed"><code>include_subscribed</code></a>, <a href="#parameter-max_change_id_count"><code>max_change_id_count</code></a>, <a href="#parameter-start_change_id"><code>start_change_id</code></a></td>
     <td>Gets the information about the current user along with Drive API settings</td>
 </tr>
 </tbody>
@@ -232,20 +232,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-includeSubscribed">
-    <td><CopyableCode code="includeSubscribed" /></td>
+<tr id="parameter-include_subscribed">
+    <td><CopyableCode code="include_subscribed" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: includeSubscribed)</td>
 </tr>
-<tr id="parameter-maxChangeIdCount">
-    <td><CopyableCode code="maxChangeIdCount" /></td>
+<tr id="parameter-max_change_id_count">
+    <td><CopyableCode code="max_change_id_count" /></td>
     <td><code>string (int64)</code></td>
-    <td></td>
+    <td> (wire: maxChangeIdCount)</td>
 </tr>
-<tr id="parameter-startChangeId">
-    <td><CopyableCode code="startChangeId" /></td>
+<tr id="parameter-start_change_id">
+    <td><CopyableCode code="start_change_id" /></td>
     <td><code>string (int64)</code></td>
-    <td></td>
+    <td> (wire: startChangeId)</td>
 </tr>
 </tbody>
 </table>
@@ -293,9 +293,9 @@ selfLink,
 teamDriveThemes,
 user
 FROM googleworkspace.drivev2.about
-WHERE maxChangeIdCount = '{{ maxChangeIdCount }}'
-AND startChangeId = '{{ startChangeId }}'
-AND includeSubscribed = '{{ includeSubscribed }}'
+WHERE include_subscribed = '{{ include_subscribed }}'
+AND max_change_id_count = '{{ max_change_id_count }}'
+AND start_change_id = '{{ start_change_id }}'
 ;
 ```
 </TabItem>

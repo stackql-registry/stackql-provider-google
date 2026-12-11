@@ -112,7 +112,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_perf_metrics_summary"><CopyableCode code="get_perf_metrics_summary" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-historyId"><code>historyId</code></a>, <a href="#parameter-executionId"><code>executionId</code></a>, <a href="#parameter-stepId"><code>stepId</code></a></td>
+    <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-history_id"><code>history_id</code></a>, <a href="#parameter-execution_id"><code>execution_id</code></a>, <a href="#parameter-step_id"><code>step_id</code></a></td>
     <td></td>
     <td>Retrieves a PerfMetricsSummary. May return any of the following error code(s): - NOT_FOUND - The specified PerfMetricsSummary does not exist</td>
 </tr>
@@ -132,25 +132,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-executionId">
-    <td><CopyableCode code="executionId" /></td>
+<tr id="parameter-execution_id">
+    <td><CopyableCode code="execution_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: executionId)</td>
 </tr>
-<tr id="parameter-historyId">
-    <td><CopyableCode code="historyId" /></td>
+<tr id="parameter-history_id">
+    <td><CopyableCode code="history_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: historyId)</td>
 </tr>
-<tr id="parameter-projectId">
-    <td><CopyableCode code="projectId" /></td>
+<tr id="parameter-project_id">
+    <td><CopyableCode code="project_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectId)</td>
 </tr>
-<tr id="parameter-stepId">
-    <td><CopyableCode code="stepId" /></td>
+<tr id="parameter-step_id">
+    <td><CopyableCode code="step_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: stepId)</td>
 </tr>
 </tbody>
 </table>
@@ -178,10 +178,10 @@ perfMetrics,
 projectId,
 stepId
 FROM firebase.toolresults.steps_perf_metrics_summary
-WHERE projectId = '{{ projectId }}' -- required
-AND historyId = '{{ historyId }}' -- required
-AND executionId = '{{ executionId }}' -- required
-AND stepId = '{{ stepId }}' -- required
+WHERE project_id = '{{ project_id }}' -- required
+AND history_id = '{{ history_id }}' -- required
+AND execution_id = '{{ execution_id }}' -- required
+AND step_id = '{{ step_id }}' -- required
 ;
 ```
 </TabItem>

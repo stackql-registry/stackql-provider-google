@@ -97,15 +97,15 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-bucketsId"><code>bucketsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-buckets_id"><code>buckets_id</code></a></td>
     <td></td>
     <td>Gets a single linked storage bucket.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td><a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists the linked storage buckets for a project.</td>
 </tr>
 </tbody>
@@ -124,25 +124,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-bucketsId">
-    <td><CopyableCode code="bucketsId" /></td>
+<tr id="parameter-buckets_id">
+    <td><CopyableCode code="buckets_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: bucketsId)</td>
 </tr>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -164,8 +164,8 @@ Gets a single linked storage bucket.
 SELECT
 name
 FROM firebase.storage.buckets
-WHERE projectsId = '{{ projectsId }}' -- required
-AND bucketsId = '{{ bucketsId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND buckets_id = '{{ buckets_id }}' -- required
 ;
 ```
 </TabItem>
@@ -177,9 +177,9 @@ Lists the linked storage buckets for a project.
 SELECT
 name
 FROM firebase.storage.buckets
-WHERE projectsId = '{{ projectsId }}' -- required
-AND pageToken = '{{ pageToken }}'
-AND pageSize = '{{ pageSize }}'
+WHERE projects_id = '{{ projects_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>

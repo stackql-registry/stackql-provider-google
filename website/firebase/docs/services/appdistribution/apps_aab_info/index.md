@@ -57,7 +57,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="integrationState" /></td>
     <td><code>string</code></td>
-    <td>App bundle integration state. Only valid for android apps. (AAB_INTEGRATION_STATE_UNSPECIFIED, INTEGRATED, PLAY_ACCOUNT_NOT_LINKED, NO_APP_WITH_GIVEN_BUNDLE_ID_IN_PLAY_ACCOUNT, APP_NOT_PUBLISHED, AAB_STATE_UNAVAILABLE, PLAY_IAS_TERMS_NOT_ACCEPTED, ADHOC_SHARING_KEY_NOT_GENERATED, ADHOC_SHARING_KEY_NOT_REGISTERED, PLAY_ANDROID_DEVELOPER_CONSOLE_ACCOUNT_NOT_FOUND)</td>
+    <td>App bundle integration state. Only valid for android apps. (AAB_INTEGRATION_STATE_UNSPECIFIED, INTEGRATED, PLAY_ACCOUNT_NOT_LINKED, NO_APP_WITH_GIVEN_BUNDLE_ID_IN_PLAY_ACCOUNT, APP_NOT_PUBLISHED, AAB_STATE_UNAVAILABLE, PLAY_IAS_TERMS_NOT_ACCEPTED, ADHOC_SHARING_KEY_NOT_GENERATED, ADHOC_SHARING_KEY_NOT_REGISTERED, PLAY_ANDROID_DEVELOPER_CONSOLE_ACCOUNT_NOT_FOUND, PLAY_ANDROID_DEVELOPER_CONSOLE_PACKAGE_NOT_FOUND)</td>
 </tr>
 <tr>
     <td><CopyableCode code="testCertificate" /></td>
@@ -87,7 +87,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_aab_info"><CopyableCode code="get_aab_info" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-apps_id"><code>apps_id</code></a></td>
     <td></td>
     <td>Gets Android App Bundle (AAB) information for a Firebase app.</td>
 </tr>
@@ -107,15 +107,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-appsId">
-    <td><CopyableCode code="appsId" /></td>
+<tr id="parameter-apps_id">
+    <td><CopyableCode code="apps_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: appsId)</td>
 </tr>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
 </tr>
 </tbody>
 </table>
@@ -138,8 +138,8 @@ name,
 integrationState,
 testCertificate
 FROM firebase.appdistribution.apps_aab_info
-WHERE projectsId = '{{ projectsId }}' -- required
-AND appsId = '{{ appsId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND apps_id = '{{ apps_id }}' -- required
 ;
 ```
 </TabItem>

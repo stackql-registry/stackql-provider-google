@@ -177,42 +177,42 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a>, <a href="#parameter-commentId"><code>commentId</code></a>, <a href="#parameter-replyId"><code>replyId</code></a></td>
-    <td><a href="#parameter-includeDeleted"><code>includeDeleted</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a>, <a href="#parameter-comment_id"><code>comment_id</code></a>, <a href="#parameter-reply_id"><code>reply_id</code></a></td>
+    <td><a href="#parameter-include_deleted"><code>include_deleted</code></a></td>
     <td>Gets a reply.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a>, <a href="#parameter-commentId"><code>commentId</code></a></td>
-    <td><a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-includeDeleted"><code>includeDeleted</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a>, <a href="#parameter-comment_id"><code>comment_id</code></a></td>
+    <td><a href="#parameter-include_deleted"><code>include_deleted</code></a>, <a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all of the replies to a comment.</td>
 </tr>
 <tr>
     <td><a href="#insert"><CopyableCode code="insert" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a>, <a href="#parameter-commentId"><code>commentId</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a>, <a href="#parameter-comment_id"><code>comment_id</code></a></td>
     <td></td>
     <td>Creates a new reply to the given comment.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a>, <a href="#parameter-commentId"><code>commentId</code></a>, <a href="#parameter-replyId"><code>replyId</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a>, <a href="#parameter-comment_id"><code>comment_id</code></a>, <a href="#parameter-reply_id"><code>reply_id</code></a></td>
     <td></td>
     <td>Updates an existing reply.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a>, <a href="#parameter-commentId"><code>commentId</code></a>, <a href="#parameter-replyId"><code>replyId</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a>, <a href="#parameter-comment_id"><code>comment_id</code></a>, <a href="#parameter-reply_id"><code>reply_id</code></a></td>
     <td></td>
     <td>Updates an existing reply.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a>, <a href="#parameter-commentId"><code>commentId</code></a>, <a href="#parameter-replyId"><code>replyId</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a>, <a href="#parameter-comment_id"><code>comment_id</code></a>, <a href="#parameter-reply_id"><code>reply_id</code></a></td>
     <td></td>
     <td>Deletes a reply.</td>
 </tr>
@@ -232,35 +232,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-commentId">
-    <td><CopyableCode code="commentId" /></td>
+<tr id="parameter-comment_id">
+    <td><CopyableCode code="comment_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: commentId)</td>
 </tr>
-<tr id="parameter-fileId">
-    <td><CopyableCode code="fileId" /></td>
+<tr id="parameter-file_id">
+    <td><CopyableCode code="file_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: fileId)</td>
 </tr>
-<tr id="parameter-replyId">
-    <td><CopyableCode code="replyId" /></td>
+<tr id="parameter-reply_id">
+    <td><CopyableCode code="reply_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: replyId)</td>
 </tr>
-<tr id="parameter-includeDeleted">
-    <td><CopyableCode code="includeDeleted" /></td>
+<tr id="parameter-include_deleted">
+    <td><CopyableCode code="include_deleted" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: includeDeleted)</td>
 </tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: maxResults)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -290,10 +290,10 @@ modifiedDate,
 replyId,
 verb
 FROM googleworkspace.drivev2.replies
-WHERE fileId = '{{ fileId }}' -- required
-AND commentId = '{{ commentId }}' -- required
-AND replyId = '{{ replyId }}' -- required
-AND includeDeleted = '{{ includeDeleted }}'
+WHERE file_id = '{{ file_id }}' -- required
+AND comment_id = '{{ comment_id }}' -- required
+AND reply_id = '{{ reply_id }}' -- required
+AND include_deleted = '{{ include_deleted }}'
 ;
 ```
 </TabItem>
@@ -313,11 +313,11 @@ modifiedDate,
 replyId,
 verb
 FROM googleworkspace.drivev2.replies
-WHERE fileId = '{{ fileId }}' -- required
-AND commentId = '{{ commentId }}' -- required
-AND pageToken = '{{ pageToken }}'
-AND includeDeleted = '{{ includeDeleted }}'
-AND maxResults = '{{ maxResults }}'
+WHERE file_id = '{{ file_id }}' -- required
+AND comment_id = '{{ comment_id }}' -- required
+AND include_deleted = '{{ include_deleted }}'
+AND max_results = '{{ max_results }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -339,30 +339,30 @@ Creates a new reply to the given comment.
 
 ```sql
 INSERT INTO googleworkspace.drivev2.replies (
-data__createdDate,
 data__author,
-data__replyId,
-data__deleted,
-data__kind,
-data__htmlContent,
 data__content,
+data__createdDate,
+data__deleted,
+data__htmlContent,
+data__kind,
 data__modifiedDate,
+data__replyId,
 data__verb,
-fileId,
-commentId
+file_id,
+comment_id
 )
 SELECT 
-'{{ createdDate }}',
 '{{ author }}',
-'{{ replyId }}',
-{{ deleted }},
-'{{ kind }}',
-'{{ htmlContent }}',
 '{{ content }}',
+'{{ createdDate }}',
+{{ deleted }},
+'{{ htmlContent }}',
+'{{ kind }}',
 '{{ modifiedDate }}',
+'{{ replyId }}',
 '{{ verb }}',
-'{{ fileId }}',
-'{{ commentId }}'
+'{{ file_id }}',
+'{{ comment_id }}'
 RETURNING
 author,
 content,
@@ -381,52 +381,52 @@ verb
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: replies
   props:
-    - name: fileId
-      value: "{{ fileId }}"
+    - name: file_id
+      value: "{{ file_id }}"
       description: Required parameter for the replies resource.
-    - name: commentId
-      value: "{{ commentId }}"
+    - name: comment_id
+      value: "{{ comment_id }}"
       description: Required parameter for the replies resource.
-    - name: createdDate
-      value: "{{ createdDate }}"
-      description: |
-        The date when this reply was first created.
     - name: author
       description: |
         Information about a Drive user.
       value:
+        displayName: "{{ displayName }}"
+        emailAddress: "{{ emailAddress }}"
+        isAuthenticatedUser: {{ isAuthenticatedUser }}
+        kind: "{{ kind }}"
         permissionId: "{{ permissionId }}"
         picture:
           url: "{{ url }}"
-        kind: "{{ kind }}"
-        emailAddress: "{{ emailAddress }}"
-        displayName: "{{ displayName }}"
-        isAuthenticatedUser: {{ isAuthenticatedUser }}
-    - name: replyId
-      value: "{{ replyId }}"
+    - name: content
+      value: "{{ content }}"
       description: |
-        The ID of the reply.
+        The plain text content used to create this reply. This is not HTML safe and should only be used as a starting point to make edits to a reply's content. This field is required on inserts if no verb is specified (resolve/reopen).
+    - name: createdDate
+      value: "{{ createdDate }}"
+      description: |
+        The date when this reply was first created.
     - name: deleted
       value: {{ deleted }}
       description: |
         Whether this reply has been deleted. If a reply has been deleted the content will be cleared and this will only represent a reply that once existed.
+    - name: htmlContent
+      value: "{{ htmlContent }}"
+      description: |
+        HTML formatted content for this reply.
     - name: kind
       value: "{{ kind }}"
       description: |
         This is always drive#commentReply.
       default: drive#commentReply
-    - name: htmlContent
-      value: "{{ htmlContent }}"
-      description: |
-        HTML formatted content for this reply.
-    - name: content
-      value: "{{ content }}"
-      description: |
-        The plain text content used to create this reply. This is not HTML safe and should only be used as a starting point to make edits to a reply's content. This field is required on inserts if no verb is specified (resolve/reopen).
     - name: modifiedDate
       value: "{{ modifiedDate }}"
       description: |
         The date when this reply was last modified.
+    - name: replyId
+      value: "{{ replyId }}"
+      description: |
+        The ID of the reply.
     - name: verb
       value: "{{ verb }}"
       description: |
@@ -452,19 +452,19 @@ Updates an existing reply.
 ```sql
 UPDATE googleworkspace.drivev2.replies
 SET 
-data__createdDate = '{{ createdDate }}',
 data__author = '{{ author }}',
-data__replyId = '{{ replyId }}',
-data__deleted = {{ deleted }},
-data__kind = '{{ kind }}',
-data__htmlContent = '{{ htmlContent }}',
 data__content = '{{ content }}',
+data__createdDate = '{{ createdDate }}',
+data__deleted = {{ deleted }},
+data__htmlContent = '{{ htmlContent }}',
+data__kind = '{{ kind }}',
 data__modifiedDate = '{{ modifiedDate }}',
+data__replyId = '{{ replyId }}',
 data__verb = '{{ verb }}'
 WHERE 
-fileId = '{{ fileId }}' --required
-AND commentId = '{{ commentId }}' --required
-AND replyId = '{{ replyId }}' --required
+file_id = '{{ file_id }}' --required
+AND comment_id = '{{ comment_id }}' --required
+AND reply_id = '{{ reply_id }}' --required
 RETURNING
 author,
 content,
@@ -495,19 +495,19 @@ Updates an existing reply.
 ```sql
 REPLACE googleworkspace.drivev2.replies
 SET 
-data__createdDate = '{{ createdDate }}',
 data__author = '{{ author }}',
-data__replyId = '{{ replyId }}',
-data__deleted = {{ deleted }},
-data__kind = '{{ kind }}',
-data__htmlContent = '{{ htmlContent }}',
 data__content = '{{ content }}',
+data__createdDate = '{{ createdDate }}',
+data__deleted = {{ deleted }},
+data__htmlContent = '{{ htmlContent }}',
+data__kind = '{{ kind }}',
 data__modifiedDate = '{{ modifiedDate }}',
+data__replyId = '{{ replyId }}',
 data__verb = '{{ verb }}'
 WHERE 
-fileId = '{{ fileId }}' --required
-AND commentId = '{{ commentId }}' --required
-AND replyId = '{{ replyId }}' --required
+file_id = '{{ file_id }}' --required
+AND comment_id = '{{ comment_id }}' --required
+AND reply_id = '{{ reply_id }}' --required
 RETURNING
 author,
 content,
@@ -537,9 +537,9 @@ Deletes a reply.
 
 ```sql
 DELETE FROM googleworkspace.drivev2.replies
-WHERE fileId = '{{ fileId }}' --required
-AND commentId = '{{ commentId }}' --required
-AND replyId = '{{ replyId }}' --required
+WHERE file_id = '{{ file_id }}' --required
+AND comment_id = '{{ comment_id }}' --required
+AND reply_id = '{{ reply_id }}' --required
 ;
 ```
 </TabItem>

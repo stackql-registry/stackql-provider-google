@@ -78,7 +78,7 @@ The following methods are available for this resource:
     <td><a href="#get_apk_details"><CopyableCode code="get_apk_details" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
-    <td><a href="#parameter-bundleLocation.gcsPath"><code>bundleLocation.gcsPath</code></a></td>
+    <td><a href="#parameter-bundle_location.gcs_path"><code>bundle_location.gcs_path</code></a></td>
     <td>Gets the details of an Android application APK.</td>
 </tr>
 </tbody>
@@ -97,10 +97,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-bundleLocation.gcsPath">
-    <td><CopyableCode code="bundleLocation.gcsPath" /></td>
+<tr id="parameter-bundle_location.gcs_path">
+    <td><CopyableCode code="bundle_location.gcs_path" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: bundleLocation.gcsPath)</td>
 </tr>
 </tbody>
 </table>
@@ -121,7 +121,7 @@ Gets the details of an Android application APK.
 SELECT
 apkDetail
 FROM firebase.testing.application_detail_service_apk_details
-WHERE bundleLocation.gcsPath = '{{ bundleLocation.gcsPath }}'
+WHERE bundle_location.gcs_path = '{{ bundle_location.gcs_path }}'
 ;
 ```
 </TabItem>

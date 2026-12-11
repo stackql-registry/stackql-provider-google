@@ -98,13 +98,13 @@ The following methods are available for this resource:
     <td><a href="#operations_list"><CopyableCode code="operations_list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
-    <td><a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a></td>
     <td>Lists operations that match the specified filter in the request. If the server doesn't support this method, it returns `UNIMPLEMENTED`.</td>
 </tr>
 <tr>
     <td><a href="#operations_delete"><CopyableCode code="operations_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-operationsId"><code>operationsId</code></a></td>
+    <td><a href="#parameter-operations_id"><code>operations_id</code></a></td>
     <td></td>
     <td>Deletes a long-running operation. This method indicates that the client is no longer interested in the operation result. It does not cancel the operation. If the server doesn't support this method, it returns `google.rpc.Code.UNIMPLEMENTED`.</td>
 </tr>
@@ -136,25 +136,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-operations_id">
+    <td><CopyableCode code="operations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: operationsId)</td>
+</tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-returnPartialSuccess">
-    <td><CopyableCode code="returnPartialSuccess" /></td>
+<tr id="parameter-return_partial_success">
+    <td><CopyableCode code="return_partial_success" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: returnPartialSuccess)</td>
 </tr>
 </tbody>
 </table>
@@ -179,10 +184,10 @@ error,
 metadata,
 response
 FROM firebase.ml.operations
-WHERE pageToken = '{{ pageToken }}'
-AND filter = '{{ filter }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
-AND pageSize = '{{ pageSize }}'
+WHERE filter = '{{ filter }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND return_partial_success = '{{ return_partial_success }}'
 ;
 ```
 </TabItem>
@@ -203,7 +208,7 @@ Deletes a long-running operation. This method indicates that the client is no lo
 
 ```sql
 DELETE FROM firebase.ml.operations
-WHERE operationsId = '{{ operationsId }}' --required
+WHERE operations_id = '{{ operations_id }}' --required
 ;
 ```
 </TabItem>
@@ -211,6 +216,8 @@ WHERE operationsId = '{{ operationsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="operations_cancel"

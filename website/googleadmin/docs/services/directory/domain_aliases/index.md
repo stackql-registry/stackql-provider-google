@@ -132,14 +132,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-domainAliasName"><code>domainAliasName</code></a></td>
+    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-domain_alias_name"><code>domain_alias_name</code></a></td>
     <td></td>
     <td>Retrieves a domain alias of the customer.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-parentDomainName"><code>parentDomainName</code></a></td>
+    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-parent_domain_name"><code>parent_domain_name</code></a></td>
     <td></td>
     <td>Lists the domain aliases of the customer.</td>
 </tr>
@@ -153,7 +153,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-domainAliasName"><code>domainAliasName</code></a></td>
+    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-domain_alias_name"><code>domain_alias_name</code></a></td>
     <td></td>
     <td>Deletes a domain Alias of the customer.</td>
 </tr>
@@ -178,15 +178,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-domainAliasName">
-    <td><CopyableCode code="domainAliasName" /></td>
+<tr id="parameter-domain_alias_name">
+    <td><CopyableCode code="domain_alias_name" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: domainAliasName)</td>
 </tr>
-<tr id="parameter-parentDomainName">
-    <td><CopyableCode code="parentDomainName" /></td>
+<tr id="parameter-parent_domain_name">
+    <td><CopyableCode code="parent_domain_name" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: parentDomainName)</td>
 </tr>
 </tbody>
 </table>
@@ -214,7 +214,7 @@ parentDomainName,
 verified
 FROM googleadmin.directory.domain_aliases
 WHERE customer = '{{ customer }}' -- required
-AND domainAliasName = '{{ domainAliasName }}' -- required
+AND domain_alias_name = '{{ domain_alias_name }}' -- required
 ;
 ```
 </TabItem>
@@ -229,7 +229,7 @@ etag,
 kind
 FROM googleadmin.directory.domain_aliases
 WHERE customer = '{{ customer }}' -- required
-AND parentDomainName = '{{ parentDomainName }}' -- required
+AND parent_domain_name = '{{ parent_domain_name }}' -- required
 ;
 ```
 </TabItem>
@@ -253,19 +253,19 @@ Inserts a domain alias of the customer.
 INSERT INTO googleadmin.directory.domain_aliases (
 data__creationTime,
 data__domainAliasName,
+data__etag,
 data__kind,
 data__parentDomainName,
 data__verified,
-data__etag,
 customer
 )
 SELECT 
 '{{ creationTime }}',
 '{{ domainAliasName }}',
+'{{ etag }}',
 '{{ kind }}',
 '{{ parentDomainName }}',
 {{ verified }},
-'{{ etag }}',
 '{{ customer }}'
 RETURNING
 creationTime,
@@ -293,6 +293,10 @@ verified
       value: "{{ domainAliasName }}"
       description: |
         The domain alias name.
+    - name: etag
+      value: "{{ etag }}"
+      description: |
+        ETag of the resource.
     - name: kind
       value: "{{ kind }}"
       description: |
@@ -306,10 +310,6 @@ verified
       value: {{ verified }}
       description: |
         Indicates the verification state of a domain alias. (Read-only)
-    - name: etag
-      value: "{{ etag }}"
-      description: |
-        ETag of the resource.
 `}</CodeBlock>
 
 </TabItem>
@@ -331,7 +331,7 @@ Deletes a domain Alias of the customer.
 ```sql
 DELETE FROM googleadmin.directory.domain_aliases
 WHERE customer = '{{ customer }}' --required
-AND domainAliasName = '{{ domainAliasName }}' --required
+AND domain_alias_name = '{{ domain_alias_name }}' --required
 ;
 ```
 </TabItem>

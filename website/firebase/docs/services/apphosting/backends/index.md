@@ -277,36 +277,36 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-backendsId"><code>backendsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-backends_id"><code>backends_id</code></a></td>
     <td></td>
     <td>Gets information about a backend.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-showDeleted"><code>showDeleted</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-show_deleted"><code>show_deleted</code></a></td>
     <td>Lists backends in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-validateOnly"><code>validateOnly</code></a>, <a href="#parameter-backendId"><code>backendId</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
+    <td><a href="#parameter-backend_id"><code>backend_id</code></a>, <a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Creates a new backend in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-backendsId"><code>backendsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a>, <a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a>, <a href="#parameter-allowMissing"><code>allowMissing</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-backends_id"><code>backends_id</code></a></td>
+    <td><a href="#parameter-allow_missing"><code>allow_missing</code></a>, <a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Updates the information for a single backend.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-backendsId"><code>backendsId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-force"><code>force</code></a>, <a href="#parameter-etag"><code>etag</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-backends_id"><code>backends_id</code></a></td>
+    <td><a href="#parameter-etag"><code>etag</code></a>, <a href="#parameter-force"><code>force</code></a>, <a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Deletes a single backend.</td>
 </tr>
 </tbody>
@@ -325,30 +325,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-backendsId">
-    <td><CopyableCode code="backendsId" /></td>
+<tr id="parameter-backends_id">
+    <td><CopyableCode code="backends_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: backendsId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
 </tr>
-<tr id="parameter-allowMissing">
-    <td><CopyableCode code="allowMissing" /></td>
+<tr id="parameter-allow_missing">
+    <td><CopyableCode code="allow_missing" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: allowMissing)</td>
 </tr>
-<tr id="parameter-backendId">
-    <td><CopyableCode code="backendId" /></td>
+<tr id="parameter-backend_id">
+    <td><CopyableCode code="backend_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: backendId)</td>
 </tr>
 <tr id="parameter-etag">
     <td><CopyableCode code="etag" /></td>
@@ -365,40 +365,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>boolean</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-showDeleted">
-    <td><CopyableCode code="showDeleted" /></td>
+<tr id="parameter-show_deleted">
+    <td><CopyableCode code="show_deleted" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: showDeleted)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
-<tr id="parameter-validateOnly">
-    <td><CopyableCode code="validateOnly" /></td>
+<tr id="parameter-validate_only">
+    <td><CopyableCode code="validate_only" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: validateOnly)</td>
 </tr>
 </tbody>
 </table>
@@ -438,9 +438,9 @@ uid,
 updateTime,
 uri
 FROM firebase.apphosting.backends
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND backendsId = '{{ backendsId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND backends_id = '{{ backends_id }}' -- required
 ;
 ```
 </TabItem>
@@ -470,13 +470,13 @@ uid,
 updateTime,
 uri
 FROM firebase.apphosting.backends
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE projects_id = '{{ projects_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
 AND filter = '{{ filter }}'
-AND showDeleted = '{{ showDeleted }}'
-AND orderBy = '{{ orderBy }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND show_deleted = '{{ show_deleted }}'
 ;
 ```
 </TabItem>
@@ -499,39 +499,39 @@ Creates a new backend in a given project and location.
 ```sql
 INSERT INTO firebase.apphosting.backends (
 data__annotations,
-data__name,
+data__appId,
+data__codebase,
 data__displayName,
 data__environment,
+data__labels,
 data__mode,
+data__name,
 data__requestLogsDisabled,
 data__serviceAccount,
-data__codebase,
-data__appId,
-data__labels,
 data__servingLocality,
-projectsId,
-locationsId,
-validateOnly,
-backendId,
-requestId
+projects_id,
+locations_id,
+backend_id,
+request_id,
+validate_only
 )
 SELECT 
 '{{ annotations }}',
-'{{ name }}',
+'{{ appId }}',
+'{{ codebase }}',
 '{{ displayName }}',
 '{{ environment }}',
+'{{ labels }}',
 '{{ mode }}',
+'{{ name }}',
 {{ requestLogsDisabled }},
 '{{ serviceAccount }}',
-'{{ codebase }}',
-'{{ appId }}',
-'{{ labels }}',
 '{{ servingLocality }}',
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ validateOnly }}',
-'{{ backendId }}',
-'{{ requestId }}'
+'{{ projects_id }}',
+'{{ locations_id }}',
+'{{ backend_id }}',
+'{{ request_id }}',
+'{{ validate_only }}'
 RETURNING
 name,
 done,
@@ -546,20 +546,26 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: backends
   props:
-    - name: projectsId
-      value: "{{ projectsId }}"
+    - name: projects_id
+      value: "{{ projects_id }}"
       description: Required parameter for the backends resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
+    - name: locations_id
+      value: "{{ locations_id }}"
       description: Required parameter for the backends resource.
     - name: annotations
       value: "{{ annotations }}"
       description: |
         Optional. Unstructured key value map that may be set by external tools to store and arbitrary metadata. They are not queryable and should be preserved when modifying objects.
-    - name: name
-      value: "{{ name }}"
+    - name: appId
+      value: "{{ appId }}"
       description: |
-        Identifier. The resource name of the backend. Format: \`projects/{project}/locations/{locationId}/backends/{backendId}\`.
+        Optional. The [ID of a Web App](https://firebase.google.com/docs/reference/firebase-management/rest/v1beta1/projects.webApps#WebApp.FIELDS.app_id) associated with the backend.
+    - name: codebase
+      description: |
+        Optional. If specified, the connection to an external source repository to watch for event-driven updates to the backend.
+      value:
+        repository: "{{ repository }}"
+        rootDirectory: "{{ rootDirectory }}"
     - name: displayName
       value: "{{ displayName }}"
       description: |
@@ -568,10 +574,18 @@ response
       value: "{{ environment }}"
       description: |
         Optional. The environment name of the backend, used to load environment variables from environment specific configuration.
+    - name: labels
+      value: "{{ labels }}"
+      description: |
+        Optional. Unstructured key value map that can be used to organize and categorize objects.
     - name: mode
       value: "{{ mode }}"
       description: |
         Optional. Deprecated: Use \`environment\` instead.
+    - name: name
+      value: "{{ name }}"
+      description: |
+        Identifier. The resource name of the backend. Format: \`projects/{project}/locations/{locationId}/backends/{backendId}\`.
     - name: requestLogsDisabled
       value: {{ requestLogsDisabled }}
       description: |
@@ -580,31 +594,17 @@ response
       value: "{{ serviceAccount }}"
       description: |
         Required. The name of the service account used for Cloud Build and Cloud Run. Should have the role roles/firebaseapphosting.computeRunner or equivalent permissions.
-    - name: codebase
-      description: |
-        Optional. If specified, the connection to an external source repository to watch for event-driven updates to the backend.
-      value:
-        repository: "{{ repository }}"
-        rootDirectory: "{{ rootDirectory }}"
-    - name: appId
-      value: "{{ appId }}"
-      description: |
-        Optional. The [ID of a Web App](https://firebase.google.com/docs/reference/firebase-management/rest/v1beta1/projects.webApps#WebApp.FIELDS.app_id) associated with the backend.
-    - name: labels
-      value: "{{ labels }}"
-      description: |
-        Optional. Unstructured key value map that can be used to organize and categorize objects.
     - name: servingLocality
       value: "{{ servingLocality }}"
       description: |
         Required. Immutable. Specifies how App Hosting will serve the content for this backend. It will either be contained to a single region (REGIONAL_STRICT) or allowed to use App Hosting's global-replicated serving infrastructure (GLOBAL_ACCESS).
       valid_values: ['SERVING_LOCALITY_UNSPECIFIED', 'REGIONAL_STRICT', 'GLOBAL_ACCESS']
-    - name: validateOnly
-      value: {{ validateOnly }}
-    - name: backendId
-      value: "{{ backendId }}"
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: backend_id
+      value: "{{ backend_id }}"
+    - name: request_id
+      value: "{{ request_id }}"
+    - name: validate_only
+      value: {{ validate_only }}
 `}</CodeBlock>
 
 </TabItem>
@@ -627,24 +627,24 @@ Updates the information for a single backend.
 UPDATE firebase.apphosting.backends
 SET 
 data__annotations = '{{ annotations }}',
-data__name = '{{ name }}',
+data__appId = '{{ appId }}',
+data__codebase = '{{ codebase }}',
 data__displayName = '{{ displayName }}',
 data__environment = '{{ environment }}',
+data__labels = '{{ labels }}',
 data__mode = '{{ mode }}',
+data__name = '{{ name }}',
 data__requestLogsDisabled = {{ requestLogsDisabled }},
 data__serviceAccount = '{{ serviceAccount }}',
-data__codebase = '{{ codebase }}',
-data__appId = '{{ appId }}',
-data__labels = '{{ labels }}',
 data__servingLocality = '{{ servingLocality }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND backendsId = '{{ backendsId }}' --required
-AND updateMask = '{{ updateMask}}'
-AND requestId = '{{ requestId}}'
-AND validateOnly = {{ validateOnly}}
-AND allowMissing = {{ allowMissing}}
+projects_id = '{{ projects_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND backends_id = '{{ backends_id }}' --required
+AND allow_missing = {{ allow_missing}}
+AND request_id = '{{ request_id}}'
+AND update_mask = '{{ update_mask}}'
+AND validate_only = {{ validate_only}}
 RETURNING
 name,
 done,
@@ -670,13 +670,13 @@ Deletes a single backend.
 
 ```sql
 DELETE FROM firebase.apphosting.backends
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND backendsId = '{{ backendsId }}' --required
-AND requestId = '{{ requestId }}'
-AND force = '{{ force }}'
+WHERE projects_id = '{{ projects_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND backends_id = '{{ backends_id }}' --required
 AND etag = '{{ etag }}'
-AND validateOnly = '{{ validateOnly }}'
+AND force = '{{ force }}'
+AND request_id = '{{ request_id }}'
+AND validate_only = '{{ validate_only }}'
 ;
 ```
 </TabItem>

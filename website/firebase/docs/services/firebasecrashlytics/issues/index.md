@@ -152,21 +152,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a>, <a href="#parameter-issuesId"><code>issuesId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-apps_id"><code>apps_id</code></a>, <a href="#parameter-issues_id"><code>issues_id</code></a></td>
     <td></td>
     <td>Retrieve an issue.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a>, <a href="#parameter-issuesId"><code>issuesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-apps_id"><code>apps_id</code></a>, <a href="#parameter-issues_id"><code>issues_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Change the state of an issue.</td>
 </tr>
 <tr>
     <td><a href="#batch_update"><CopyableCode code="batch_update" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-apps_id"><code>apps_id</code></a></td>
     <td></td>
     <td>Change the state of a group of issues. This method is not atomic, so partial failures can occur. In the event of a partial failure, the request will fail and you will need to call `GetIssue` to see which issues were not updated.</td>
 </tr>
@@ -186,25 +186,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-appsId">
-    <td><CopyableCode code="appsId" /></td>
+<tr id="parameter-apps_id">
+    <td><CopyableCode code="apps_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: appsId)</td>
 </tr>
-<tr id="parameter-issuesId">
-    <td><CopyableCode code="issuesId" /></td>
+<tr id="parameter-issues_id">
+    <td><CopyableCode code="issues_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: issuesId)</td>
 </tr>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -240,9 +240,9 @@ title,
 uri,
 variants
 FROM firebase.firebasecrashlytics.issues
-WHERE projectsId = '{{ projectsId }}' -- required
-AND appsId = '{{ appsId }}' -- required
-AND issuesId = '{{ issuesId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND apps_id = '{{ apps_id }}' -- required
+AND issues_id = '{{ issues_id }}' -- required
 ;
 ```
 </TabItem>
@@ -267,10 +267,10 @@ UPDATE firebase.firebasecrashlytics.issues
 SET 
 -- No updatable properties
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND appsId = '{{ appsId }}' --required
-AND issuesId = '{{ issuesId }}' --required
-AND updateMask = '{{ updateMask}}'
+projects_id = '{{ projects_id }}' --required
+AND apps_id = '{{ apps_id }}' --required
+AND issues_id = '{{ issues_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 id,
 name,
@@ -300,8 +300,8 @@ SET
 data__requests = '{{ requests }}',
 data__updateMask = '{{ updateMask }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND appsId = '{{ appsId }}' --required
+projects_id = '{{ projects_id }}' --required
+AND apps_id = '{{ apps_id }}' --required
 RETURNING
 issues;
 ```

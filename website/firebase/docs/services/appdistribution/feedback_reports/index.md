@@ -147,21 +147,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a>, <a href="#parameter-releasesId"><code>releasesId</code></a>, <a href="#parameter-feedbackReportsId"><code>feedbackReportsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-apps_id"><code>apps_id</code></a>, <a href="#parameter-releases_id"><code>releases_id</code></a>, <a href="#parameter-feedback_reports_id"><code>feedback_reports_id</code></a></td>
     <td></td>
     <td>Gets a feedback report.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a>, <a href="#parameter-releasesId"><code>releasesId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-apps_id"><code>apps_id</code></a>, <a href="#parameter-releases_id"><code>releases_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists feedback reports. By default, sorts by `createTime` in descending order.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a>, <a href="#parameter-releasesId"><code>releasesId</code></a>, <a href="#parameter-feedbackReportsId"><code>feedbackReportsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-apps_id"><code>apps_id</code></a>, <a href="#parameter-releases_id"><code>releases_id</code></a>, <a href="#parameter-feedback_reports_id"><code>feedback_reports_id</code></a></td>
     <td></td>
     <td>Deletes a feedback report.</td>
 </tr>
@@ -181,35 +181,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-appsId">
-    <td><CopyableCode code="appsId" /></td>
+<tr id="parameter-apps_id">
+    <td><CopyableCode code="apps_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: appsId)</td>
 </tr>
-<tr id="parameter-feedbackReportsId">
-    <td><CopyableCode code="feedbackReportsId" /></td>
+<tr id="parameter-feedback_reports_id">
+    <td><CopyableCode code="feedback_reports_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: feedbackReportsId)</td>
 </tr>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
 </tr>
-<tr id="parameter-releasesId">
-    <td><CopyableCode code="releasesId" /></td>
+<tr id="parameter-releases_id">
+    <td><CopyableCode code="releases_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: releasesId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -236,10 +236,10 @@ screenshotUri,
 tester,
 text
 FROM firebase.appdistribution.feedback_reports
-WHERE projectsId = '{{ projectsId }}' -- required
-AND appsId = '{{ appsId }}' -- required
-AND releasesId = '{{ releasesId }}' -- required
-AND feedbackReportsId = '{{ feedbackReportsId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND apps_id = '{{ apps_id }}' -- required
+AND releases_id = '{{ releases_id }}' -- required
+AND feedback_reports_id = '{{ feedback_reports_id }}' -- required
 ;
 ```
 </TabItem>
@@ -256,11 +256,11 @@ screenshotUri,
 tester,
 text
 FROM firebase.appdistribution.feedback_reports
-WHERE projectsId = '{{ projectsId }}' -- required
-AND appsId = '{{ appsId }}' -- required
-AND releasesId = '{{ releasesId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE projects_id = '{{ projects_id }}' -- required
+AND apps_id = '{{ apps_id }}' -- required
+AND releases_id = '{{ releases_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -281,10 +281,10 @@ Deletes a feedback report.
 
 ```sql
 DELETE FROM firebase.appdistribution.feedback_reports
-WHERE projectsId = '{{ projectsId }}' --required
-AND appsId = '{{ appsId }}' --required
-AND releasesId = '{{ releasesId }}' --required
-AND feedbackReportsId = '{{ feedbackReportsId }}' --required
+WHERE projects_id = '{{ projects_id }}' --required
+AND apps_id = '{{ apps_id }}' --required
+AND releases_id = '{{ releases_id }}' --required
+AND feedback_reports_id = '{{ feedback_reports_id }}' --required
 ;
 ```
 </TabItem>

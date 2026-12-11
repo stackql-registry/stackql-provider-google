@@ -197,51 +197,37 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a>, <a href="#parameter-connectorsId"><code>connectorsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-services_id"><code>services_id</code></a>, <a href="#parameter-connectors_id"><code>connectors_id</code></a></td>
     <td></td>
     <td>Gets details of a single Connector.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-services_id"><code>services_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists Connectors in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a></td>
-    <td><a href="#parameter-connectorId"><code>connectorId</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-services_id"><code>services_id</code></a></td>
+    <td><a href="#parameter-connector_id"><code>connector_id</code></a>, <a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Creates a new Connector in a given project and location. The operations are validated against and must be compatible with the active schema. If the operations and schema are not compatible or if the schema is not present, this will result in an error.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a>, <a href="#parameter-connectorsId"><code>connectorsId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a>, <a href="#parameter-allowMissing"><code>allowMissing</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-services_id"><code>services_id</code></a>, <a href="#parameter-connectors_id"><code>connectors_id</code></a></td>
+    <td><a href="#parameter-allow_missing"><code>allow_missing</code></a>, <a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Updates the parameters of a single Connector, and creates a new ConnectorRevision with the updated Connector. The operations are validated against and must be compatible with the live schema. If the operations and schema are not compatible or if the schema is not present, this will result in an error.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a>, <a href="#parameter-connectorsId"><code>connectorsId</code></a></td>
-    <td><a href="#parameter-force"><code>force</code></a>, <a href="#parameter-etag"><code>etag</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a>, <a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-allowMissing"><code>allowMissing</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-services_id"><code>services_id</code></a>, <a href="#parameter-connectors_id"><code>connectors_id</code></a></td>
+    <td><a href="#parameter-allow_missing"><code>allow_missing</code></a>, <a href="#parameter-etag"><code>etag</code></a>, <a href="#parameter-force"><code>force</code></a>, <a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Deletes a single Connector.</td>
-</tr>
-<tr>
-    <td><a href="#execute_query"><CopyableCode code="execute_query" /></a></td>
-    <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a>, <a href="#parameter-connectorsId"><code>connectorsId</code></a></td>
-    <td></td>
-    <td>Execute a predefined query in a Connector.</td>
-</tr>
-<tr>
-    <td><a href="#impersonate_query"><CopyableCode code="impersonate_query" /></a></td>
-    <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a>, <a href="#parameter-connectorsId"><code>connectorsId</code></a></td>
-    <td></td>
-    <td>Impersonate a query defined on a Firebase SQL Connect connector. It grants the admin SDK access to queries defined in the given connector. The caller can choose to impersonate a particular Firebase Auth user, or skip @auth completely.</td>
 </tr>
 <tr>
     <td><a href="#execute_mutation"><CopyableCode code="execute_mutation" /></a></td>
@@ -251,11 +237,25 @@ The following methods are available for this resource:
     <td>Execute a predefined mutation in a Connector.</td>
 </tr>
 <tr>
+    <td><a href="#execute_query"><CopyableCode code="execute_query" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a>, <a href="#parameter-connectorsId"><code>connectorsId</code></a></td>
+    <td></td>
+    <td>Execute a predefined query in a Connector.</td>
+</tr>
+<tr>
     <td><a href="#impersonate_mutation"><CopyableCode code="impersonate_mutation" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a>, <a href="#parameter-connectorsId"><code>connectorsId</code></a></td>
     <td></td>
     <td>Impersonate a mutation defined on a Firebase SQL Connect connector. It grants the admin SDK access to mutations defined in the given connector. The caller can choose to impersonate a particular Firebase Auth user, or skip @auth completely.</td>
+</tr>
+<tr>
+    <td><a href="#impersonate_query"><CopyableCode code="impersonate_query" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a>, <a href="#parameter-connectorsId"><code>connectorsId</code></a></td>
+    <td></td>
+    <td>Impersonate a query defined on a Firebase SQL Connect connector. It grants the admin SDK access to queries defined in the given connector. The caller can choose to impersonate a particular Firebase Auth user, or skip @auth completely.</td>
 </tr>
 </tbody>
 </table>
@@ -278,30 +278,50 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-connectors_id">
+    <td><CopyableCode code="connectors_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: connectorsId)</td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: projectsId)</td>
+</tr>
 <tr id="parameter-servicesId">
     <td><CopyableCode code="servicesId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-allowMissing">
-    <td><CopyableCode code="allowMissing" /></td>
-    <td><code>boolean</code></td>
-    <td></td>
-</tr>
-<tr id="parameter-connectorId">
-    <td><CopyableCode code="connectorId" /></td>
+<tr id="parameter-services_id">
+    <td><CopyableCode code="services_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: servicesId)</td>
+</tr>
+<tr id="parameter-allow_missing">
+    <td><CopyableCode code="allow_missing" /></td>
+    <td><code>boolean</code></td>
+    <td> (wire: allowMissing)</td>
+</tr>
+<tr id="parameter-connector_id">
+    <td><CopyableCode code="connector_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: connectorId)</td>
 </tr>
 <tr id="parameter-etag">
     <td><CopyableCode code="etag" /></td>
@@ -318,35 +338,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>boolean</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
-<tr id="parameter-validateOnly">
-    <td><CopyableCode code="validateOnly" /></td>
+<tr id="parameter-validate_only">
+    <td><CopyableCode code="validate_only" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: validateOnly)</td>
 </tr>
 </tbody>
 </table>
@@ -378,10 +398,10 @@ source,
 uid,
 updateTime
 FROM firebase.dataconnect.connectors
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND servicesId = '{{ servicesId }}' -- required
-AND connectorsId = '{{ connectorsId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND services_id = '{{ services_id }}' -- required
+AND connectors_id = '{{ connectors_id }}' -- required
 ;
 ```
 </TabItem>
@@ -403,13 +423,13 @@ source,
 uid,
 updateTime
 FROM firebase.dataconnect.connectors
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND servicesId = '{{ servicesId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND services_id = '{{ services_id }}' -- required
 AND filter = '{{ filter }}'
-AND pageToken = '{{ pageToken }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -431,32 +451,32 @@ Creates a new Connector in a given project and location. The operations are vali
 
 ```sql
 INSERT INTO firebase.dataconnect.connectors (
-data__clientCache,
-data__source,
 data__annotations,
+data__clientCache,
 data__displayName,
-data__name,
 data__labels,
-projectsId,
-locationsId,
-servicesId,
-connectorId,
-validateOnly,
-requestId
+data__name,
+data__source,
+projects_id,
+locations_id,
+services_id,
+connector_id,
+request_id,
+validate_only
 )
 SELECT 
-'{{ clientCache }}',
-'{{ source }}',
 '{{ annotations }}',
+'{{ clientCache }}',
 '{{ displayName }}',
-'{{ name }}',
 '{{ labels }}',
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ servicesId }}',
-'{{ connectorId }}',
-'{{ validateOnly }}',
-'{{ requestId }}'
+'{{ name }}',
+'{{ source }}',
+'{{ projects_id }}',
+'{{ locations_id }}',
+'{{ services_id }}',
+'{{ connector_id }}',
+'{{ request_id }}',
+'{{ validate_only }}'
 RETURNING
 name,
 done,
@@ -471,50 +491,50 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: connectors
   props:
-    - name: projectsId
-      value: "{{ projectsId }}"
+    - name: projects_id
+      value: "{{ projects_id }}"
       description: Required parameter for the connectors resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
+    - name: locations_id
+      value: "{{ locations_id }}"
       description: Required parameter for the connectors resource.
-    - name: servicesId
-      value: "{{ servicesId }}"
+    - name: services_id
+      value: "{{ services_id }}"
       description: Required parameter for the connectors resource.
+    - name: annotations
+      value: "{{ annotations }}"
+      description: |
+        Optional. Stores small amounts of arbitrary data.
     - name: clientCache
       description: |
         Optional. The client cache settings of the connector.
       value:
-        strictValidationEnabled: {{ strictValidationEnabled }}
         entityIdIncluded: {{ entityIdIncluded }}
+        strictValidationEnabled: {{ strictValidationEnabled }}
+    - name: displayName
+      value: "{{ displayName }}"
+      description: |
+        Optional. Mutable human-readable name. 63 character limit.
+    - name: labels
+      value: "{{ labels }}"
+      description: |
+        Optional. Labels as key value pairs.
+    - name: name
+      value: "{{ name }}"
+      description: |
+        Identifier. The relative resource name of the connector, in the format: \`\`\` projects/{project}/locations/{location}/services/{service}/connectors/{connector} \`\`\`
     - name: source
       description: |
         Required. The source files that comprise the connector.
       value:
         files:
-          - path: "{{ path }}"
-            content: "{{ content }}"
-    - name: annotations
-      value: "{{ annotations }}"
-      description: |
-        Optional. Stores small amounts of arbitrary data.
-    - name: displayName
-      value: "{{ displayName }}"
-      description: |
-        Optional. Mutable human-readable name. 63 character limit.
-    - name: name
-      value: "{{ name }}"
-      description: |
-        Identifier. The relative resource name of the connector, in the format: \`\`\` projects/{project}/locations/{location}/services/{service}/connectors/{connector} \`\`\`
-    - name: labels
-      value: "{{ labels }}"
-      description: |
-        Optional. Labels as key value pairs.
-    - name: connectorId
-      value: "{{ connectorId }}"
-    - name: validateOnly
-      value: {{ validateOnly }}
-    - name: requestId
-      value: "{{ requestId }}"
+          - content: "{{ content }}"
+            path: "{{ path }}"
+    - name: connector_id
+      value: "{{ connector_id }}"
+    - name: request_id
+      value: "{{ request_id }}"
+    - name: validate_only
+      value: {{ validate_only }}
 `}</CodeBlock>
 
 </TabItem>
@@ -536,21 +556,21 @@ Updates the parameters of a single Connector, and creates a new ConnectorRevisio
 ```sql
 UPDATE firebase.dataconnect.connectors
 SET 
-data__clientCache = '{{ clientCache }}',
-data__source = '{{ source }}',
 data__annotations = '{{ annotations }}',
+data__clientCache = '{{ clientCache }}',
 data__displayName = '{{ displayName }}',
+data__labels = '{{ labels }}',
 data__name = '{{ name }}',
-data__labels = '{{ labels }}'
+data__source = '{{ source }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND servicesId = '{{ servicesId }}' --required
-AND connectorsId = '{{ connectorsId }}' --required
-AND requestId = '{{ requestId}}'
-AND validateOnly = {{ validateOnly}}
-AND updateMask = '{{ updateMask}}'
-AND allowMissing = {{ allowMissing}}
+projects_id = '{{ projects_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND services_id = '{{ services_id }}' --required
+AND connectors_id = '{{ connectors_id }}' --required
+AND allow_missing = {{ allow_missing}}
+AND request_id = '{{ request_id}}'
+AND update_mask = '{{ update_mask}}'
+AND validate_only = {{ validate_only}}
 RETURNING
 name,
 done,
@@ -576,15 +596,15 @@ Deletes a single Connector.
 
 ```sql
 DELETE FROM firebase.dataconnect.connectors
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND servicesId = '{{ servicesId }}' --required
-AND connectorsId = '{{ connectorsId }}' --required
-AND force = '{{ force }}'
+WHERE projects_id = '{{ projects_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND services_id = '{{ services_id }}' --required
+AND connectors_id = '{{ connectors_id }}' --required
+AND allow_missing = '{{ allow_missing }}'
 AND etag = '{{ etag }}'
-AND validateOnly = '{{ validateOnly }}'
-AND requestId = '{{ requestId }}'
-AND allowMissing = '{{ allowMissing }}'
+AND force = '{{ force }}'
+AND request_id = '{{ request_id }}'
+AND validate_only = '{{ validate_only }}'
 ;
 ```
 </TabItem>
@@ -593,52 +613,17 @@ AND allowMissing = '{{ allowMissing }}'
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
-    defaultValue="execute_query"
+    defaultValue="execute_mutation"
     values={[
-        { label: 'execute_query', value: 'execute_query' },
-        { label: 'impersonate_query', value: 'impersonate_query' },
         { label: 'execute_mutation', value: 'execute_mutation' },
-        { label: 'impersonate_mutation', value: 'impersonate_mutation' }
+        { label: 'execute_query', value: 'execute_query' },
+        { label: 'impersonate_mutation', value: 'impersonate_mutation' },
+        { label: 'impersonate_query', value: 'impersonate_query' }
     ]}
 >
-<TabItem value="execute_query">
-
-Execute a predefined query in a Connector.
-
-```sql
-EXEC firebase.dataconnect.connectors.execute_query 
-@projectsId='{{ projectsId }}' --required, 
-@locationsId='{{ locationsId }}' --required, 
-@servicesId='{{ servicesId }}' --required, 
-@connectorsId='{{ connectorsId }}' --required 
-@@json=
-'{
-"variables": "{{ variables }}", 
-"operationName": "{{ operationName }}"
-}'
-;
-```
-</TabItem>
-<TabItem value="impersonate_query">
-
-Impersonate a query defined on a Firebase SQL Connect connector. It grants the admin SDK access to queries defined in the given connector. The caller can choose to impersonate a particular Firebase Auth user, or skip @auth completely.
-
-```sql
-EXEC firebase.dataconnect.connectors.impersonate_query 
-@projectsId='{{ projectsId }}' --required, 
-@locationsId='{{ locationsId }}' --required, 
-@servicesId='{{ servicesId }}' --required, 
-@connectorsId='{{ connectorsId }}' --required 
-@@json=
-'{
-"variables": "{{ variables }}", 
-"extensions": "{{ extensions }}", 
-"operationName": "{{ operationName }}"
-}'
-;
-```
-</TabItem>
 <TabItem value="execute_mutation">
 
 Execute a predefined mutation in a Connector.
@@ -651,8 +636,26 @@ EXEC firebase.dataconnect.connectors.execute_mutation
 @connectorsId='{{ connectorsId }}' --required 
 @@json=
 '{
-"variables": "{{ variables }}", 
-"operationName": "{{ operationName }}"
+"operationName": "{{ operationName }}", 
+"variables": "{{ variables }}"
+}'
+;
+```
+</TabItem>
+<TabItem value="execute_query">
+
+Execute a predefined query in a Connector.
+
+```sql
+EXEC firebase.dataconnect.connectors.execute_query 
+@projectsId='{{ projectsId }}' --required, 
+@locationsId='{{ locationsId }}' --required, 
+@servicesId='{{ servicesId }}' --required, 
+@connectorsId='{{ connectorsId }}' --required 
+@@json=
+'{
+"operationName": "{{ operationName }}", 
+"variables": "{{ variables }}"
 }'
 ;
 ```
@@ -669,9 +672,28 @@ EXEC firebase.dataconnect.connectors.impersonate_mutation
 @connectorsId='{{ connectorsId }}' --required 
 @@json=
 '{
-"variables": "{{ variables }}", 
 "extensions": "{{ extensions }}", 
-"operationName": "{{ operationName }}"
+"operationName": "{{ operationName }}", 
+"variables": "{{ variables }}"
+}'
+;
+```
+</TabItem>
+<TabItem value="impersonate_query">
+
+Impersonate a query defined on a Firebase SQL Connect connector. It grants the admin SDK access to queries defined in the given connector. The caller can choose to impersonate a particular Firebase Auth user, or skip @auth completely.
+
+```sql
+EXEC firebase.dataconnect.connectors.impersonate_query 
+@projectsId='{{ projectsId }}' --required, 
+@locationsId='{{ locationsId }}' --required, 
+@servicesId='{{ servicesId }}' --required, 
+@connectorsId='{{ connectorsId }}' --required 
+@@json=
+'{
+"extensions": "{{ extensions }}", 
+"operationName": "{{ operationName }}", 
+"variables": "{{ variables }}"
 }'
 ;
 ```

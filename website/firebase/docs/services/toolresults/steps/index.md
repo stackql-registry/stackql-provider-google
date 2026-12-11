@@ -237,29 +237,29 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-historyId"><code>historyId</code></a>, <a href="#parameter-executionId"><code>executionId</code></a>, <a href="#parameter-stepId"><code>stepId</code></a></td>
+    <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-history_id"><code>history_id</code></a>, <a href="#parameter-execution_id"><code>execution_id</code></a>, <a href="#parameter-step_id"><code>step_id</code></a></td>
     <td></td>
     <td>Gets a Step. May return any of the following canonical error codes: - PERMISSION_DENIED - if the user is not authorized to read project - INVALID_ARGUMENT - if the request is malformed - NOT_FOUND - if the Step does not exist</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-historyId"><code>historyId</code></a>, <a href="#parameter-executionId"><code>executionId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-history_id"><code>history_id</code></a>, <a href="#parameter-execution_id"><code>execution_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists Steps for a given Execution. The steps are sorted by creation_time in descending order. The step_id key will be used to order the steps with the same creation_time. May return any of the following canonical error codes: - PERMISSION_DENIED - if the user is not authorized to read project - INVALID_ARGUMENT - if the request is malformed - FAILED_PRECONDITION - if an argument in the request happens to be invalid; e.g. if an attempt is made to list the children of a nonexistent Step - NOT_FOUND - if the containing Execution does not exist</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-historyId"><code>historyId</code></a>, <a href="#parameter-executionId"><code>executionId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-history_id"><code>history_id</code></a>, <a href="#parameter-execution_id"><code>execution_id</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Creates a Step. The returned Step will have the id set. May return any of the following canonical error codes: - PERMISSION_DENIED - if the user is not authorized to write to project - INVALID_ARGUMENT - if the request is malformed - FAILED_PRECONDITION - if the step is too large (more than 10Mib) - NOT_FOUND - if the containing Execution does not exist</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-historyId"><code>historyId</code></a>, <a href="#parameter-executionId"><code>executionId</code></a>, <a href="#parameter-stepId"><code>stepId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-history_id"><code>history_id</code></a>, <a href="#parameter-execution_id"><code>execution_id</code></a>, <a href="#parameter-step_id"><code>step_id</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Updates an existing Step with the supplied partial entity. May return any of the following canonical error codes: - PERMISSION_DENIED - if the user is not authorized to write project - INVALID_ARGUMENT - if the request is malformed - FAILED_PRECONDITION - if the requested state transition is illegal (e.g try to upload a duplicate xml file), if the updated step is too large (more than 10Mib) - NOT_FOUND - if the containing Execution does not exist</td>
 </tr>
 <tr>
@@ -297,6 +297,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-execution_id">
+    <td><CopyableCode code="execution_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: executionId)</td>
+</tr>
 <tr id="parameter-executionsId">
     <td><CopyableCode code="executionsId" /></td>
     <td><code>string</code></td>
@@ -312,10 +317,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-history_id">
+    <td><CopyableCode code="history_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: historyId)</td>
+</tr>
 <tr id="parameter-projectId">
     <td><CopyableCode code="projectId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-project_id">
+    <td><CopyableCode code="project_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: projectId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
@@ -327,6 +342,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-step_id">
+    <td><CopyableCode code="step_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: stepId)</td>
+</tr>
 <tr id="parameter-stepsId">
     <td><CopyableCode code="stepsId" /></td>
     <td><code>string</code></td>
@@ -337,20 +357,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
 </tbody>
 </table>
@@ -386,10 +406,10 @@ stepId,
 testExecutionStep,
 toolExecutionStep
 FROM firebase.toolresults.steps
-WHERE projectId = '{{ projectId }}' -- required
-AND historyId = '{{ historyId }}' -- required
-AND executionId = '{{ executionId }}' -- required
-AND stepId = '{{ stepId }}' -- required
+WHERE project_id = '{{ project_id }}' -- required
+AND history_id = '{{ history_id }}' -- required
+AND execution_id = '{{ execution_id }}' -- required
+AND step_id = '{{ step_id }}' -- required
 ;
 ```
 </TabItem>
@@ -415,11 +435,11 @@ stepId,
 testExecutionStep,
 toolExecutionStep
 FROM firebase.toolresults.steps
-WHERE projectId = '{{ projectId }}' -- required
-AND historyId = '{{ historyId }}' -- required
-AND executionId = '{{ executionId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE project_id = '{{ project_id }}' -- required
+AND history_id = '{{ history_id }}' -- required
+AND execution_id = '{{ execution_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -441,46 +461,46 @@ Creates a Step. The returned Step will have the id set. May return any of the fo
 
 ```sql
 INSERT INTO firebase.toolresults.steps (
-data__name,
-data__stepId,
-data__state,
-data__multiStep,
-data__testExecutionStep,
-data__toolExecutionStep,
 data__completionTime,
-data__hasImages,
-data__labels,
-data__dimensionValue,
 data__creationTime,
-data__outcome,
 data__description,
 data__deviceUsageDuration,
+data__dimensionValue,
+data__hasImages,
+data__labels,
+data__multiStep,
+data__name,
+data__outcome,
 data__runDuration,
-projectId,
-historyId,
-executionId,
-requestId
+data__state,
+data__stepId,
+data__testExecutionStep,
+data__toolExecutionStep,
+project_id,
+history_id,
+execution_id,
+request_id
 )
 SELECT 
-'{{ name }}',
-'{{ stepId }}',
-'{{ state }}',
-'{{ multiStep }}',
-'{{ testExecutionStep }}',
-'{{ toolExecutionStep }}',
 '{{ completionTime }}',
-{{ hasImages }},
-'{{ labels }}',
-'{{ dimensionValue }}',
 '{{ creationTime }}',
-'{{ outcome }}',
 '{{ description }}',
 '{{ deviceUsageDuration }}',
+'{{ dimensionValue }}',
+{{ hasImages }},
+'{{ labels }}',
+'{{ multiStep }}',
+'{{ name }}',
+'{{ outcome }}',
 '{{ runDuration }}',
-'{{ projectId }}',
-'{{ historyId }}',
-'{{ executionId }}',
-'{{ requestId }}'
+'{{ state }}',
+'{{ stepId }}',
+'{{ testExecutionStep }}',
+'{{ toolExecutionStep }}',
+'{{ project_id }}',
+'{{ history_id }}',
+'{{ execution_id }}',
+'{{ request_id }}'
 RETURNING
 name,
 completionTime,
@@ -505,117 +525,43 @@ toolExecutionStep
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: steps
   props:
-    - name: projectId
-      value: "{{ projectId }}"
+    - name: project_id
+      value: "{{ project_id }}"
       description: Required parameter for the steps resource.
-    - name: historyId
-      value: "{{ historyId }}"
+    - name: history_id
+      value: "{{ history_id }}"
       description: Required parameter for the steps resource.
-    - name: executionId
-      value: "{{ executionId }}"
+    - name: execution_id
+      value: "{{ execution_id }}"
       description: Required parameter for the steps resource.
-    - name: name
-      value: "{{ name }}"
-      description: |
-        A short human-readable name to display in the UI. Maximum of 100 characters. For example: Clean build A PRECONDITION_FAILED will be returned upon creating a new step if it shares its name and dimension_value with an existing step. If two steps represent a similar action, but have different dimension values, they should share the same name. For instance, if the same set of tests is run on two different platforms, the two steps should have the same name. - In response: always set - In create request: always set - In update request: never set
-    - name: stepId
-      value: "{{ stepId }}"
-      description: |
-        A unique identifier within a Execution for this Step. Returns INVALID_ARGUMENT if this field is set or overwritten by the caller. - In response: always set - In create/update request: never set
-    - name: state
-      value: "{{ state }}"
-      description: |
-        The initial state is IN_PROGRESS. The only legal state transitions are * IN_PROGRESS -> COMPLETE A PRECONDITION_FAILED will be returned if an invalid transition is requested. It is valid to create Step with a state set to COMPLETE. The state can only be set to COMPLETE once. A PRECONDITION_FAILED will be returned if the state is set to COMPLETE multiple times. - In response: always set - In create/update request: optional
-      valid_values: ['unknownState', 'pending', 'inProgress', 'complete']
-    - name: multiStep
-      description: |
-        Details when multiple steps are run with the same configuration as a group. These details can be used identify which group this step is part of. It also identifies the groups 'primary step' which indexes all the group members. - In response: present if previously set. - In create request: optional, set iff this step was performed more than once. - In update request: optional
-      value:
-        primaryStep:
-          rollUp: "{{ rollUp }}"
-          individualOutcome:
-            - outcomeSummary: "{{ outcomeSummary }}"
-              multistepNumber: {{ multistepNumber }}
-              runDuration:
-                seconds: "{{ seconds }}"
-                nanos: {{ nanos }}
-              stepId: "{{ stepId }}"
-        multistepNumber: {{ multistepNumber }}
-        primaryStepId: "{{ primaryStepId }}"
-    - name: testExecutionStep
-      description: |
-        An execution of a test runner.
-      value:
-        toolExecution:
-          commandLineArguments:
-            - "{{ commandLineArguments }}"
-          toolOutputs:
-            - creationTime:
-                seconds: "{{ seconds }}"
-                nanos: {{ nanos }}
-              testCase:
-                name: "{{ name }}"
-                className: "{{ className }}"
-                testSuiteName: "{{ testSuiteName }}"
-              output:
-                fileUri: "{{ fileUri }}"
-          exitCode:
-            number: {{ number }}
-          toolLogs:
-            - fileUri: "{{ fileUri }}"
-        testIssues:
-          - warning_migration:
-              typeUrl: "{{ typeUrl }}"
-              value: "{{ value }}"
-            severity: "{{ severity }}"
-            stackTrace:
-              exception: "{{ exception }}"
-            type: "{{ type }}"
-            errorMessage: "{{ errorMessage }}"
-            category: "{{ category }}"
-        testTiming:
-          testProcessDuration:
-            seconds: "{{ seconds }}"
-            nanos: {{ nanos }}
-        testSuiteOverviews:
-          - name: "{{ name }}"
-            xmlSource:
-              fileUri: "{{ fileUri }}"
-            errorCount: {{ errorCount }}
-            elapsedTime:
-              seconds: "{{ seconds }}"
-              nanos: {{ nanos }}
-            failureCount: {{ failureCount }}
-            totalCount: {{ totalCount }}
-            flakyCount: {{ flakyCount }}
-            skippedCount: {{ skippedCount }}
-    - name: toolExecutionStep
-      description: |
-        An execution of a tool (used for steps we don't explicitly support).
-      value:
-        toolExecution:
-          commandLineArguments:
-            - "{{ commandLineArguments }}"
-          toolOutputs:
-            - creationTime:
-                seconds: "{{ seconds }}"
-                nanos: {{ nanos }}
-              testCase:
-                name: "{{ name }}"
-                className: "{{ className }}"
-                testSuiteName: "{{ testSuiteName }}"
-              output:
-                fileUri: "{{ fileUri }}"
-          exitCode:
-            number: {{ number }}
-          toolLogs:
-            - fileUri: "{{ fileUri }}"
     - name: completionTime
       description: |
         The time when the step status was set to complete. This value will be set automatically when state transitions to COMPLETE. - In response: set if the execution state is COMPLETE. - In create/update request: never set
       value:
-        seconds: "{{ seconds }}"
         nanos: {{ nanos }}
+        seconds: "{{ seconds }}"
+    - name: creationTime
+      description: |
+        The time when the step was created. - In response: always set - In create/update request: never set
+      value:
+        nanos: {{ nanos }}
+        seconds: "{{ seconds }}"
+    - name: description
+      value: "{{ description }}"
+      description: |
+        A description of this tool For example: mvn clean package -D skipTests=true - In response: present if set by create/update request - In create/update request: optional
+    - name: deviceUsageDuration
+      description: |
+        How much the device resource is used to perform the test. This is the device usage used for billing purpose, which is different from the run_duration, for example, infrastructure failure won't be charged for device usage. PRECONDITION_FAILED will be returned if one attempts to set a device_usage on a step which already has this field set. - In response: present if previously set. - In create request: optional - In update request: optional
+      value:
+        nanos: {{ nanos }}
+        seconds: "{{ seconds }}"
+    - name: dimensionValue
+      description: |
+        If the execution containing this step has any dimension_definition set, then this field allows the child to specify the values of the dimensions. The keys must exactly match the dimension_definition of the execution. For example, if the execution has \`dimension_definition = ['attempt', 'device']\` then a step must define values for those dimensions, eg. \`dimension_value = ['attempt': '1', 'device': 'Nexus 6']\` If a step does not participate in one dimension of the matrix, the value for that dimension should be empty string. For example, if one of the tests is executed by a runner which does not support retries, the step could have \`dimension_value = ['attempt': '', 'device': 'Nexus 6']\` If the step does not participate in any dimensions of the matrix, it may leave dimension_value unset. A PRECONDITION_FAILED will be returned if any of the keys do not exist in the dimension_definition of the execution. A PRECONDITION_FAILED will be returned if another step in this execution already has the same name and dimension_value, but differs on other data fields, for example, step field is different. A PRECONDITION_FAILED will be returned if dimension_value is set, and there is a dimension_definition in the execution which is not specified as one of the keys. - In response: present if set by create - In create request: optional - In update request: never set
+      value:
+        - key: "{{ key }}"
+          value: "{{ value }}"
     - name: hasImages
       value: {{ hasImages }}
       description: |
@@ -626,60 +572,134 @@ toolExecutionStep
       value:
         - key: "{{ key }}"
           value: "{{ value }}"
-    - name: dimensionValue
+    - name: multiStep
       description: |
-        If the execution containing this step has any dimension_definition set, then this field allows the child to specify the values of the dimensions. The keys must exactly match the dimension_definition of the execution. For example, if the execution has \`dimension_definition = ['attempt', 'device']\` then a step must define values for those dimensions, eg. \`dimension_value = ['attempt': '1', 'device': 'Nexus 6']\` If a step does not participate in one dimension of the matrix, the value for that dimension should be empty string. For example, if one of the tests is executed by a runner which does not support retries, the step could have \`dimension_value = ['attempt': '', 'device': 'Nexus 6']\` If the step does not participate in any dimensions of the matrix, it may leave dimension_value unset. A PRECONDITION_FAILED will be returned if any of the keys do not exist in the dimension_definition of the execution. A PRECONDITION_FAILED will be returned if another step in this execution already has the same name and dimension_value, but differs on other data fields, for example, step field is different. A PRECONDITION_FAILED will be returned if dimension_value is set, and there is a dimension_definition in the execution which is not specified as one of the keys. - In response: present if set by create - In create request: optional - In update request: never set
+        Details when multiple steps are run with the same configuration as a group. These details can be used identify which group this step is part of. It also identifies the groups 'primary step' which indexes all the group members. - In response: present if previously set. - In create request: optional, set iff this step was performed more than once. - In update request: optional
       value:
-        - key: "{{ key }}"
-          value: "{{ value }}"
-    - name: creationTime
+        multistepNumber: {{ multistepNumber }}
+        primaryStep:
+          individualOutcome:
+            - multistepNumber: {{ multistepNumber }}
+              outcomeSummary: "{{ outcomeSummary }}"
+              runDuration:
+                nanos: {{ nanos }}
+                seconds: "{{ seconds }}"
+              stepId: "{{ stepId }}"
+          rollUp: "{{ rollUp }}"
+        primaryStepId: "{{ primaryStepId }}"
+    - name: name
+      value: "{{ name }}"
       description: |
-        The time when the step was created. - In response: always set - In create/update request: never set
-      value:
-        seconds: "{{ seconds }}"
-        nanos: {{ nanos }}
+        A short human-readable name to display in the UI. Maximum of 100 characters. For example: Clean build A PRECONDITION_FAILED will be returned upon creating a new step if it shares its name and dimension_value with an existing step. If two steps represent a similar action, but have different dimension values, they should share the same name. For instance, if the same set of tests is run on two different platforms, the two steps should have the same name. - In response: always set - In create request: always set - In update request: never set
     - name: outcome
       description: |
         Classification of the result, for example into SUCCESS or FAILURE - In response: present if set by create/update request - In create/update request: optional
       value:
-        inconclusiveDetail:
-          infrastructureFailure: {{ infrastructureFailure }}
-          hasErrorLogs: {{ hasErrorLogs }}
-          abortedByUser: {{ abortedByUser }}
-        summary: "{{ summary }}"
-        successDetail:
-          otherNativeCrash: {{ otherNativeCrash }}
         failureDetail:
-          timedOut: {{ timedOut }}
+          crashed: {{ crashed }}
+          deviceOutOfMemory: {{ deviceOutOfMemory }}
+          failedRoboscript: {{ failedRoboscript }}
           notInstalled: {{ notInstalled }}
           otherNativeCrash: {{ otherNativeCrash }}
+          timedOut: {{ timedOut }}
           unableToCrawl: {{ unableToCrawl }}
-          crashed: {{ crashed }}
-          failedRoboscript: {{ failedRoboscript }}
-          deviceOutOfMemory: {{ deviceOutOfMemory }}
+        inconclusiveDetail:
+          abortedByUser: {{ abortedByUser }}
+          hasErrorLogs: {{ hasErrorLogs }}
+          infrastructureFailure: {{ infrastructureFailure }}
         skippedDetail:
-          pendingTimeout: {{ pendingTimeout }}
-          incompatibleDevice: {{ incompatibleDevice }}
           incompatibleAppVersion: {{ incompatibleAppVersion }}
           incompatibleArchitecture: {{ incompatibleArchitecture }}
-    - name: description
-      value: "{{ description }}"
-      description: |
-        A description of this tool For example: mvn clean package -D skipTests=true - In response: present if set by create/update request - In create/update request: optional
-    - name: deviceUsageDuration
-      description: |
-        How much the device resource is used to perform the test. This is the device usage used for billing purpose, which is different from the run_duration, for example, infrastructure failure won't be charged for device usage. PRECONDITION_FAILED will be returned if one attempts to set a device_usage on a step which already has this field set. - In response: present if previously set. - In create request: optional - In update request: optional
-      value:
-        seconds: "{{ seconds }}"
-        nanos: {{ nanos }}
+          incompatibleDevice: {{ incompatibleDevice }}
+          pendingTimeout: {{ pendingTimeout }}
+        successDetail:
+          otherNativeCrash: {{ otherNativeCrash }}
+        summary: "{{ summary }}"
     - name: runDuration
       description: |
         How long it took for this step to run. If unset, this is set to the difference between creation_time and completion_time when the step is set to the COMPLETE state. In some cases, it is appropriate to set this value separately: For instance, if a step is created, but the operation it represents is queued for a few minutes before it executes, it would be appropriate not to include the time spent queued in its run_duration. PRECONDITION_FAILED will be returned if one attempts to set a run_duration on a step which already has this field set. - In response: present if previously set; always present on COMPLETE step - In create request: optional - In update request: optional
       value:
-        seconds: "{{ seconds }}"
         nanos: {{ nanos }}
-    - name: requestId
-      value: "{{ requestId }}"
+        seconds: "{{ seconds }}"
+    - name: state
+      value: "{{ state }}"
+      description: |
+        The initial state is IN_PROGRESS. The only legal state transitions are * IN_PROGRESS -> COMPLETE A PRECONDITION_FAILED will be returned if an invalid transition is requested. It is valid to create Step with a state set to COMPLETE. The state can only be set to COMPLETE once. A PRECONDITION_FAILED will be returned if the state is set to COMPLETE multiple times. - In response: always set - In create/update request: optional
+      valid_values: ['unknownState', 'pending', 'inProgress', 'complete']
+    - name: stepId
+      value: "{{ stepId }}"
+      description: |
+        A unique identifier within a Execution for this Step. Returns INVALID_ARGUMENT if this field is set or overwritten by the caller. - In response: always set - In create/update request: never set
+    - name: testExecutionStep
+      description: |
+        An execution of a test runner.
+      value:
+        testIssues:
+          - category: "{{ category }}"
+            errorMessage: "{{ errorMessage }}"
+            severity: "{{ severity }}"
+            stackTrace:
+              exception: "{{ exception }}"
+            type: "{{ type }}"
+            warning_migration:
+              typeUrl: "{{ typeUrl }}"
+              value: "{{ value }}"
+        testSuiteOverviews:
+          - elapsedTime:
+              nanos: {{ nanos }}
+              seconds: "{{ seconds }}"
+            errorCount: {{ errorCount }}
+            failureCount: {{ failureCount }}
+            flakyCount: {{ flakyCount }}
+            name: "{{ name }}"
+            skippedCount: {{ skippedCount }}
+            totalCount: {{ totalCount }}
+            xmlSource:
+              fileUri: "{{ fileUri }}"
+        testTiming:
+          testProcessDuration:
+            nanos: {{ nanos }}
+            seconds: "{{ seconds }}"
+        toolExecution:
+          commandLineArguments:
+            - "{{ commandLineArguments }}"
+          exitCode:
+            number: {{ number }}
+          toolLogs:
+            - fileUri: "{{ fileUri }}"
+          toolOutputs:
+            - creationTime:
+                nanos: {{ nanos }}
+                seconds: "{{ seconds }}"
+              output:
+                fileUri: "{{ fileUri }}"
+              testCase:
+                className: "{{ className }}"
+                name: "{{ name }}"
+                testSuiteName: "{{ testSuiteName }}"
+    - name: toolExecutionStep
+      description: |
+        An execution of a tool (used for steps we don't explicitly support).
+      value:
+        toolExecution:
+          commandLineArguments:
+            - "{{ commandLineArguments }}"
+          exitCode:
+            number: {{ number }}
+          toolLogs:
+            - fileUri: "{{ fileUri }}"
+          toolOutputs:
+            - creationTime:
+                nanos: {{ nanos }}
+                seconds: "{{ seconds }}"
+              output:
+                fileUri: "{{ fileUri }}"
+              testCase:
+                className: "{{ className }}"
+                name: "{{ name }}"
+                testSuiteName: "{{ testSuiteName }}"
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -701,27 +721,27 @@ Updates an existing Step with the supplied partial entity. May return any of the
 ```sql
 UPDATE firebase.toolresults.steps
 SET 
-data__name = '{{ name }}',
-data__stepId = '{{ stepId }}',
-data__state = '{{ state }}',
-data__multiStep = '{{ multiStep }}',
-data__testExecutionStep = '{{ testExecutionStep }}',
-data__toolExecutionStep = '{{ toolExecutionStep }}',
 data__completionTime = '{{ completionTime }}',
-data__hasImages = {{ hasImages }},
-data__labels = '{{ labels }}',
-data__dimensionValue = '{{ dimensionValue }}',
 data__creationTime = '{{ creationTime }}',
-data__outcome = '{{ outcome }}',
 data__description = '{{ description }}',
 data__deviceUsageDuration = '{{ deviceUsageDuration }}',
-data__runDuration = '{{ runDuration }}'
+data__dimensionValue = '{{ dimensionValue }}',
+data__hasImages = {{ hasImages }},
+data__labels = '{{ labels }}',
+data__multiStep = '{{ multiStep }}',
+data__name = '{{ name }}',
+data__outcome = '{{ outcome }}',
+data__runDuration = '{{ runDuration }}',
+data__state = '{{ state }}',
+data__stepId = '{{ stepId }}',
+data__testExecutionStep = '{{ testExecutionStep }}',
+data__toolExecutionStep = '{{ toolExecutionStep }}'
 WHERE 
-projectId = '{{ projectId }}' --required
-AND historyId = '{{ historyId }}' --required
-AND executionId = '{{ executionId }}' --required
-AND stepId = '{{ stepId }}' --required
-AND requestId = '{{ requestId}}'
+project_id = '{{ project_id }}' --required
+AND history_id = '{{ history_id }}' --required
+AND execution_id = '{{ execution_id }}' --required
+AND step_id = '{{ step_id }}' --required
+AND request_id = '{{ request_id}}'
 RETURNING
 name,
 completionTime,
@@ -744,6 +764,8 @@ toolExecutionStep;
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="accessibility_clusters"

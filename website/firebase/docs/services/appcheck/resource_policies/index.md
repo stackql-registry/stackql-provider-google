@@ -137,42 +137,42 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a>, <a href="#parameter-resourcePoliciesId"><code>resourcePoliciesId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-services_id"><code>services_id</code></a>, <a href="#parameter-resource_policies_id"><code>resource_policies_id</code></a></td>
     <td></td>
     <td>Gets the requested ResourcePolicy configuration.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-filter"><code>filter</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-services_id"><code>services_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all ResourcePolicy configurations for the specified project and service.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-services_id"><code>services_id</code></a></td>
     <td></td>
     <td>Creates the specified ResourcePolicy configuration.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a>, <a href="#parameter-resourcePoliciesId"><code>resourcePoliciesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-services_id"><code>services_id</code></a>, <a href="#parameter-resource_policies_id"><code>resource_policies_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the specified ResourcePolicy configuration.</td>
 </tr>
 <tr>
     <td><a href="#batch_update"><CopyableCode code="batch_update" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-services_id"><code>services_id</code></a></td>
     <td></td>
     <td>Atomically updates the specified ResourcePolicy configurations.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a>, <a href="#parameter-resourcePoliciesId"><code>resourcePoliciesId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-services_id"><code>services_id</code></a>, <a href="#parameter-resource_policies_id"><code>resource_policies_id</code></a></td>
     <td><a href="#parameter-etag"><code>etag</code></a></td>
     <td>Deletes the specified ResourcePolicy configuration.</td>
 </tr>
@@ -192,20 +192,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
 </tr>
-<tr id="parameter-resourcePoliciesId">
-    <td><CopyableCode code="resourcePoliciesId" /></td>
+<tr id="parameter-resource_policies_id">
+    <td><CopyableCode code="resource_policies_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: resourcePoliciesId)</td>
 </tr>
-<tr id="parameter-servicesId">
-    <td><CopyableCode code="servicesId" /></td>
+<tr id="parameter-services_id">
+    <td><CopyableCode code="services_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: servicesId)</td>
 </tr>
 <tr id="parameter-etag">
     <td><CopyableCode code="etag" /></td>
@@ -217,20 +217,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -256,9 +256,9 @@ etag,
 targetResource,
 updateTime
 FROM firebase.appcheck.resource_policies
-WHERE projectsId = '{{ projectsId }}' -- required
-AND servicesId = '{{ servicesId }}' -- required
-AND resourcePoliciesId = '{{ resourcePoliciesId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND services_id = '{{ services_id }}' -- required
+AND resource_policies_id = '{{ resource_policies_id }}' -- required
 ;
 ```
 </TabItem>
@@ -274,11 +274,11 @@ etag,
 targetResource,
 updateTime
 FROM firebase.appcheck.resource_policies
-WHERE projectsId = '{{ projectsId }}' -- required
-AND servicesId = '{{ servicesId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE projects_id = '{{ projects_id }}' -- required
+AND services_id = '{{ services_id }}' -- required
 AND filter = '{{ filter }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -300,20 +300,20 @@ Creates the specified ResourcePolicy configuration.
 
 ```sql
 INSERT INTO firebase.appcheck.resource_policies (
-data__targetResource,
-data__etag,
 data__enforcementMode,
+data__etag,
 data__name,
-projectsId,
-servicesId
+data__targetResource,
+projects_id,
+services_id
 )
 SELECT 
-'{{ targetResource }}',
-'{{ etag }}',
 '{{ enforcementMode }}',
+'{{ etag }}',
 '{{ name }}',
-'{{ projectsId }}',
-'{{ servicesId }}'
+'{{ targetResource }}',
+'{{ projects_id }}',
+'{{ services_id }}'
 RETURNING
 name,
 enforcementMode,
@@ -328,29 +328,29 @@ updateTime
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: resource_policies
   props:
-    - name: projectsId
-      value: "{{ projectsId }}"
+    - name: projects_id
+      value: "{{ projects_id }}"
       description: Required parameter for the resource_policies resource.
-    - name: servicesId
-      value: "{{ servicesId }}"
+    - name: services_id
+      value: "{{ services_id }}"
       description: Required parameter for the resource_policies resource.
-    - name: targetResource
-      value: "{{ targetResource }}"
-      description: |
-        Required. Service specific name of the resource object to which this policy applies, in the format: * **iOS OAuth clients** (Google Identity for iOS): \`//oauth2.googleapis.com/projects/{project_number}/oauthClients/{oauth_client_id}\` Note that the resource must belong to the service specified in the \`name\` and be from the same project as this policy, but the resource is allowed to be missing at the time of creation of this policy; in that case, we make a best-effort attempt at respecting this policy, but it may not have any effect until the resource is fully created.
-    - name: etag
-      value: "{{ etag }}"
-      description: |
-        This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. This etag is strongly validated as defined by RFC 7232.
     - name: enforcementMode
       value: "{{ enforcementMode }}"
       description: |
         Required. The baseline protection EnforcementMode for this resource. This will override the service-level baseline protection EnforcementMode.
       valid_values: ['OFF', 'UNENFORCED', 'ENFORCED']
+    - name: etag
+      value: "{{ etag }}"
+      description: |
+        This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. This etag is strongly validated as defined by RFC 7232.
     - name: name
       value: "{{ name }}"
       description: |
         Required. Identifier. The relative name of the resource policy object, in the format: \`\`\` projects/{project_number}/services/{service_id}/resourcePolicies/{resource_policy_id} \`\`\` Note that the \`service_id\` element must be a supported service ID. Currently, the following service IDs are supported: * \`oauth2.googleapis.com\` (Google Identity for iOS) \`resource_policy_id\` is a system-generated UID.
+    - name: targetResource
+      value: "{{ targetResource }}"
+      description: |
+        Required. Service specific name of the resource object to which this policy applies, in the format: * **iOS OAuth clients** (Google Identity for iOS): \`//oauth2.googleapis.com/projects/{project_number}/oauthClients/{oauth_client_id}\` Note that the resource must belong to the service specified in the \`name\` and be from the same project as this policy, but the resource is allowed to be missing at the time of creation of this policy; in that case, we make a best-effort attempt at respecting this policy, but it may not have any effect until the resource is fully created.
 `}</CodeBlock>
 
 </TabItem>
@@ -373,15 +373,15 @@ Updates the specified ResourcePolicy configuration.
 ```sql
 UPDATE firebase.appcheck.resource_policies
 SET 
-data__targetResource = '{{ targetResource }}',
-data__etag = '{{ etag }}',
 data__enforcementMode = '{{ enforcementMode }}',
-data__name = '{{ name }}'
+data__etag = '{{ etag }}',
+data__name = '{{ name }}',
+data__targetResource = '{{ targetResource }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND servicesId = '{{ servicesId }}' --required
-AND resourcePoliciesId = '{{ resourcePoliciesId }}' --required
-AND updateMask = '{{ updateMask}}'
+projects_id = '{{ projects_id }}' --required
+AND services_id = '{{ services_id }}' --required
+AND resource_policies_id = '{{ resource_policies_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 enforcementMode,
@@ -397,11 +397,11 @@ Atomically updates the specified ResourcePolicy configurations.
 ```sql
 UPDATE firebase.appcheck.resource_policies
 SET 
-data__updateMask = '{{ updateMask }}',
-data__requests = '{{ requests }}'
+data__requests = '{{ requests }}',
+data__updateMask = '{{ updateMask }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND servicesId = '{{ servicesId }}' --required
+projects_id = '{{ projects_id }}' --required
+AND services_id = '{{ services_id }}' --required
 RETURNING
 resourcePolicies;
 ```
@@ -423,9 +423,9 @@ Deletes the specified ResourcePolicy configuration.
 
 ```sql
 DELETE FROM firebase.appcheck.resource_policies
-WHERE projectsId = '{{ projectsId }}' --required
-AND servicesId = '{{ servicesId }}' --required
-AND resourcePoliciesId = '{{ resourcePoliciesId }}' --required
+WHERE projects_id = '{{ projects_id }}' --required
+AND services_id = '{{ services_id }}' --required
+AND resource_policies_id = '{{ resource_policies_id }}' --required
 AND etag = '{{ etag }}'
 ;
 ```

@@ -237,7 +237,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-calendarResourceId"><code>calendarResourceId</code></a></td>
+    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-calendar_resource_id"><code>calendar_resource_id</code></a></td>
     <td></td>
     <td>Retrieves a calendar resource.</td>
 </tr>
@@ -245,7 +245,7 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-customer"><code>customer</code></a></td>
-    <td><a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-query"><code>query</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a></td>
+    <td><a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-query"><code>query</code></a></td>
     <td>Retrieves a list of calendar resources for an account.</td>
 </tr>
 <tr>
@@ -258,21 +258,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-calendarResourceId"><code>calendarResourceId</code></a></td>
+    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-calendar_resource_id"><code>calendar_resource_id</code></a></td>
     <td></td>
     <td>Patches a calendar resource.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-calendarResourceId"><code>calendarResourceId</code></a></td>
+    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-calendar_resource_id"><code>calendar_resource_id</code></a></td>
     <td></td>
     <td>Updates a calendar resource. This method supports patch semantics, meaning you only need to include the fields you wish to update. Fields that are not present in the request will be preserved.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-calendarResourceId"><code>calendarResourceId</code></a></td>
+    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-calendar_resource_id"><code>calendar_resource_id</code></a></td>
     <td></td>
     <td>Deletes a calendar resource.</td>
 </tr>
@@ -292,30 +292,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-calendarResourceId">
-    <td><CopyableCode code="calendarResourceId" /></td>
+<tr id="parameter-calendar_resource_id">
+    <td><CopyableCode code="calendar_resource_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: calendarResourceId)</td>
 </tr>
 <tr id="parameter-customer">
     <td><CopyableCode code="customer" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: maxResults)</td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 <tr id="parameter-query">
     <td><CopyableCode code="query" /></td>
@@ -357,7 +357,7 @@ resourceType,
 userVisibleDescription
 FROM googleadmin.directory.calendars
 WHERE customer = '{{ customer }}' -- required
-AND calendarResourceId = '{{ calendarResourceId }}' -- required
+AND calendar_resource_id = '{{ calendar_resource_id }}' -- required
 ;
 ```
 </TabItem>
@@ -384,10 +384,10 @@ resourceType,
 userVisibleDescription
 FROM googleadmin.directory.calendars
 WHERE customer = '{{ customer }}' -- required
-AND orderBy = '{{ orderBy }}'
-AND pageToken = '{{ pageToken }}'
+AND max_results = '{{ max_results }}'
+AND order_by = '{{ order_by }}'
+AND page_token = '{{ page_token }}'
 AND query = '{{ query }}'
-AND maxResults = '{{ maxResults }}'
 ;
 ```
 </TabItem>
@@ -410,37 +410,37 @@ Inserts a calendar resource.
 ```sql
 INSERT INTO googleadmin.directory.calendars (
 data__buildingId,
-data__kind,
-data__generatedResourceName,
-data__resourceId,
-data__floorSection,
-data__resourceName,
-data__resourceType,
-data__floorName,
-data__resourceCategory,
-data__featureInstances,
-data__resourceDescription,
 data__capacity,
 data__etags,
+data__featureInstances,
+data__floorName,
+data__floorSection,
+data__generatedResourceName,
+data__kind,
+data__resourceCategory,
+data__resourceDescription,
 data__resourceEmail,
+data__resourceId,
+data__resourceName,
+data__resourceType,
 data__userVisibleDescription,
 customer
 )
 SELECT 
 '{{ buildingId }}',
-'{{ kind }}',
-'{{ generatedResourceName }}',
-'{{ resourceId }}',
-'{{ floorSection }}',
-'{{ resourceName }}',
-'{{ resourceType }}',
-'{{ floorName }}',
-'{{ resourceCategory }}',
-'{{ featureInstances }}',
-'{{ resourceDescription }}',
 {{ capacity }},
 '{{ etags }}',
+'{{ featureInstances }}',
+'{{ floorName }}',
+'{{ floorSection }}',
+'{{ generatedResourceName }}',
+'{{ kind }}',
+'{{ resourceCategory }}',
+'{{ resourceDescription }}',
 '{{ resourceEmail }}',
+'{{ resourceId }}',
+'{{ resourceName }}',
+'{{ resourceType }}',
 '{{ userVisibleDescription }}',
 '{{ customer }}'
 RETURNING
@@ -474,47 +474,6 @@ userVisibleDescription
       value: "{{ buildingId }}"
       description: |
         Unique ID for the building a resource is located in.
-    - name: kind
-      value: "{{ kind }}"
-      description: |
-        The type of the resource. For calendar resources, the value is \`admin#directory#resources#calendars#CalendarResource\`.
-      default: admin#directory#resources#calendars#CalendarResource
-    - name: generatedResourceName
-      value: "{{ generatedResourceName }}"
-      description: |
-        The read-only auto-generated name of the calendar resource which includes metadata about the resource such as building name, floor, capacity, etc. For example, "NYC-2-Training Room 1A (16)".
-    - name: resourceId
-      value: "{{ resourceId }}"
-      description: |
-        The unique ID for the calendar resource.
-    - name: floorSection
-      value: "{{ floorSection }}"
-      description: |
-        Name of the section within a floor a resource is located in.
-    - name: resourceName
-      value: "{{ resourceName }}"
-      description: |
-        The name of the calendar resource. For example, "Training Room 1A".
-    - name: resourceType
-      value: "{{ resourceType }}"
-      description: |
-        The type of the calendar resource, intended for non-room resources.
-    - name: floorName
-      value: "{{ floorName }}"
-      description: |
-        Name of the floor a resource is located on.
-    - name: resourceCategory
-      value: "{{ resourceCategory }}"
-      description: |
-        The category of the calendar resource. Either CONFERENCE_ROOM or OTHER. Legacy data is set to CATEGORY_UNKNOWN.
-    - name: featureInstances
-      value: "{{ featureInstances }}"
-      description: |
-        Instances of features for the calendar resource.
-    - name: resourceDescription
-      value: "{{ resourceDescription }}"
-      description: |
-        Description of the resource, visible only to admins.
     - name: capacity
       value: {{ capacity }}
       description: |
@@ -523,10 +482,51 @@ userVisibleDescription
       value: "{{ etags }}"
       description: |
         ETag of the resource.
+    - name: featureInstances
+      value: "{{ featureInstances }}"
+      description: |
+        Instances of features for the calendar resource.
+    - name: floorName
+      value: "{{ floorName }}"
+      description: |
+        Name of the floor a resource is located on.
+    - name: floorSection
+      value: "{{ floorSection }}"
+      description: |
+        Name of the section within a floor a resource is located in.
+    - name: generatedResourceName
+      value: "{{ generatedResourceName }}"
+      description: |
+        The read-only auto-generated name of the calendar resource which includes metadata about the resource such as building name, floor, capacity, etc. For example, "NYC-2-Training Room 1A (16)".
+    - name: kind
+      value: "{{ kind }}"
+      description: |
+        The type of the resource. For calendar resources, the value is \`admin#directory#resources#calendars#CalendarResource\`.
+      default: admin#directory#resources#calendars#CalendarResource
+    - name: resourceCategory
+      value: "{{ resourceCategory }}"
+      description: |
+        The category of the calendar resource. Either CONFERENCE_ROOM or OTHER. Legacy data is set to CATEGORY_UNKNOWN.
+    - name: resourceDescription
+      value: "{{ resourceDescription }}"
+      description: |
+        Description of the resource, visible only to admins.
     - name: resourceEmail
       value: "{{ resourceEmail }}"
       description: |
         The read-only email for the calendar resource. Generated as part of creating a new calendar resource.
+    - name: resourceId
+      value: "{{ resourceId }}"
+      description: |
+        The unique ID for the calendar resource.
+    - name: resourceName
+      value: "{{ resourceName }}"
+      description: |
+        The name of the calendar resource. For example, "Training Room 1A".
+    - name: resourceType
+      value: "{{ resourceType }}"
+      description: |
+        The type of the calendar resource, intended for non-room resources.
     - name: userVisibleDescription
       value: "{{ userVisibleDescription }}"
       description: |
@@ -553,23 +553,23 @@ Patches a calendar resource.
 UPDATE googleadmin.directory.calendars
 SET 
 data__buildingId = '{{ buildingId }}',
-data__kind = '{{ kind }}',
-data__generatedResourceName = '{{ generatedResourceName }}',
-data__resourceId = '{{ resourceId }}',
-data__floorSection = '{{ floorSection }}',
-data__resourceName = '{{ resourceName }}',
-data__resourceType = '{{ resourceType }}',
-data__floorName = '{{ floorName }}',
-data__resourceCategory = '{{ resourceCategory }}',
-data__featureInstances = '{{ featureInstances }}',
-data__resourceDescription = '{{ resourceDescription }}',
 data__capacity = {{ capacity }},
 data__etags = '{{ etags }}',
+data__featureInstances = '{{ featureInstances }}',
+data__floorName = '{{ floorName }}',
+data__floorSection = '{{ floorSection }}',
+data__generatedResourceName = '{{ generatedResourceName }}',
+data__kind = '{{ kind }}',
+data__resourceCategory = '{{ resourceCategory }}',
+data__resourceDescription = '{{ resourceDescription }}',
 data__resourceEmail = '{{ resourceEmail }}',
+data__resourceId = '{{ resourceId }}',
+data__resourceName = '{{ resourceName }}',
+data__resourceType = '{{ resourceType }}',
 data__userVisibleDescription = '{{ userVisibleDescription }}'
 WHERE 
 customer = '{{ customer }}' --required
-AND calendarResourceId = '{{ calendarResourceId }}' --required
+AND calendar_resource_id = '{{ calendar_resource_id }}' --required
 RETURNING
 buildingId,
 capacity,
@@ -607,23 +607,23 @@ Updates a calendar resource. This method supports patch semantics, meaning you o
 REPLACE googleadmin.directory.calendars
 SET 
 data__buildingId = '{{ buildingId }}',
-data__kind = '{{ kind }}',
-data__generatedResourceName = '{{ generatedResourceName }}',
-data__resourceId = '{{ resourceId }}',
-data__floorSection = '{{ floorSection }}',
-data__resourceName = '{{ resourceName }}',
-data__resourceType = '{{ resourceType }}',
-data__floorName = '{{ floorName }}',
-data__resourceCategory = '{{ resourceCategory }}',
-data__featureInstances = '{{ featureInstances }}',
-data__resourceDescription = '{{ resourceDescription }}',
 data__capacity = {{ capacity }},
 data__etags = '{{ etags }}',
+data__featureInstances = '{{ featureInstances }}',
+data__floorName = '{{ floorName }}',
+data__floorSection = '{{ floorSection }}',
+data__generatedResourceName = '{{ generatedResourceName }}',
+data__kind = '{{ kind }}',
+data__resourceCategory = '{{ resourceCategory }}',
+data__resourceDescription = '{{ resourceDescription }}',
 data__resourceEmail = '{{ resourceEmail }}',
+data__resourceId = '{{ resourceId }}',
+data__resourceName = '{{ resourceName }}',
+data__resourceType = '{{ resourceType }}',
 data__userVisibleDescription = '{{ userVisibleDescription }}'
 WHERE 
 customer = '{{ customer }}' --required
-AND calendarResourceId = '{{ calendarResourceId }}' --required
+AND calendar_resource_id = '{{ calendar_resource_id }}' --required
 RETURNING
 buildingId,
 capacity,
@@ -660,7 +660,7 @@ Deletes a calendar resource.
 ```sql
 DELETE FROM googleadmin.directory.calendars
 WHERE customer = '{{ customer }}' --required
-AND calendarResourceId = '{{ calendarResourceId }}' --required
+AND calendar_resource_id = '{{ calendar_resource_id }}' --required
 ;
 ```
 </TabItem>

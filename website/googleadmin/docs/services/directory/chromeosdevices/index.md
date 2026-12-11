@@ -627,28 +627,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-customerId"><code>customerId</code></a>, <a href="#parameter-deviceId"><code>deviceId</code></a></td>
+    <td><a href="#parameter-customer_id"><code>customer_id</code></a>, <a href="#parameter-device_id"><code>device_id</code></a></td>
     <td><a href="#parameter-projection"><code>projection</code></a></td>
     <td>Retrieves a Chrome OS device's properties.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-customerId"><code>customerId</code></a></td>
-    <td><a href="#parameter-orgUnitPath"><code>orgUnitPath</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-sortOrder"><code>sortOrder</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-projection"><code>projection</code></a>, <a href="#parameter-includeChildOrgunits"><code>includeChildOrgunits</code></a>, <a href="#parameter-query"><code>query</code></a></td>
+    <td><a href="#parameter-customer_id"><code>customer_id</code></a></td>
+    <td><a href="#parameter-include_child_orgunits"><code>include_child_orgunits</code></a>, <a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-org_unit_path"><code>org_unit_path</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-projection"><code>projection</code></a>, <a href="#parameter-query"><code>query</code></a>, <a href="#parameter-sort_order"><code>sort_order</code></a></td>
     <td>Retrieves a paginated list of Chrome OS devices within an account.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-customerId"><code>customerId</code></a>, <a href="#parameter-deviceId"><code>deviceId</code></a></td>
+    <td><a href="#parameter-customer_id"><code>customer_id</code></a>, <a href="#parameter-device_id"><code>device_id</code></a></td>
     <td><a href="#parameter-projection"><code>projection</code></a></td>
     <td>Updates a device's updatable properties, such as `annotatedUser`, `annotatedLocation`, `notes`, `orgUnitPath`, or `annotatedAssetId`. This method supports [patch semantics](https://developers.google.com/workspace/admin/directory/v1/guides/performance#patch).</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-customerId"><code>customerId</code></a>, <a href="#parameter-deviceId"><code>deviceId</code></a></td>
+    <td><a href="#parameter-customer_id"><code>customer_id</code></a>, <a href="#parameter-device_id"><code>device_id</code></a></td>
     <td><a href="#parameter-projection"><code>projection</code></a></td>
     <td>Updates a device's updatable properties, such as `annotatedUser`, `annotatedLocation`, `notes`, `orgUnitPath`, or `annotatedAssetId`.</td>
 </tr>
@@ -687,10 +687,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-deviceId">
-    <td><CopyableCode code="deviceId" /></td>
+<tr id="parameter-customer_id">
+    <td><CopyableCode code="customer_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: customerId)</td>
+</tr>
+<tr id="parameter-device_id">
+    <td><CopyableCode code="device_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: deviceId)</td>
 </tr>
 <tr id="parameter-orgUnitPath">
     <td><CopyableCode code="orgUnitPath" /></td>
@@ -702,30 +707,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-includeChildOrgunits">
-    <td><CopyableCode code="includeChildOrgunits" /></td>
+<tr id="parameter-include_child_orgunits">
+    <td><CopyableCode code="include_child_orgunits" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: includeChildOrgunits)</td>
 </tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: maxResults)</td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-orgUnitPath">
-    <td><CopyableCode code="orgUnitPath" /></td>
+<tr id="parameter-org_unit_path">
+    <td><CopyableCode code="org_unit_path" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orgUnitPath)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 <tr id="parameter-projection">
     <td><CopyableCode code="projection" /></td>
@@ -737,10 +742,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-sortOrder">
-    <td><CopyableCode code="sortOrder" /></td>
+<tr id="parameter-sort_order">
+    <td><CopyableCode code="sort_order" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: sortOrder)</td>
 </tr>
 </tbody>
 </table>
@@ -815,8 +820,8 @@ systemRamTotal,
 tpmVersionInfo,
 willAutoRenew
 FROM googleadmin.directory.chromeosdevices
-WHERE customerId = '{{ customerId }}' -- required
-AND deviceId = '{{ deviceId }}' -- required
+WHERE customer_id = '{{ customer_id }}' -- required
+AND device_id = '{{ device_id }}' -- required
 AND projection = '{{ projection }}'
 ;
 ```
@@ -882,15 +887,15 @@ systemRamTotal,
 tpmVersionInfo,
 willAutoRenew
 FROM googleadmin.directory.chromeosdevices
-WHERE customerId = '{{ customerId }}' -- required
-AND orgUnitPath = '{{ orgUnitPath }}'
-AND orderBy = '{{ orderBy }}'
-AND sortOrder = '{{ sortOrder }}'
-AND maxResults = '{{ maxResults }}'
-AND pageToken = '{{ pageToken }}'
+WHERE customer_id = '{{ customer_id }}' -- required
+AND include_child_orgunits = '{{ include_child_orgunits }}'
+AND max_results = '{{ max_results }}'
+AND order_by = '{{ order_by }}'
+AND org_unit_path = '{{ org_unit_path }}'
+AND page_token = '{{ page_token }}'
 AND projection = '{{ projection }}'
-AND includeChildOrgunits = '{{ includeChildOrgunits }}'
 AND query = '{{ query }}'
+AND sort_order = '{{ sort_order }}'
 ;
 ```
 </TabItem>
@@ -912,52 +917,52 @@ Updates a device's updatable properties, such as `annotatedUser`, `annotatedLoca
 ```sql
 UPDATE googleadmin.directory.chromeosdevices
 SET 
-data__lastDeprovisionTimestamp = '{{ lastDeprovisionTimestamp }}',
-data__status = '{{ status }}',
-data__orderNumber = '{{ orderNumber }}',
-data__orgUnitPath = '{{ orgUnitPath }}',
-data__annotatedUser = '{{ annotatedUser }}',
-data__serialNumber = '{{ serialNumber }}',
-data__autoUpdateExpiration = '{{ autoUpdateExpiration }}',
-data__osVersion = '{{ osVersion }}',
-data__deprovisionReason = '{{ deprovisionReason }}',
-data__cpuStatusReports = '{{ cpuStatusReports }}',
-data__lastKnownNetwork = '{{ lastKnownNetwork }}',
-data__cpuInfo = '{{ cpuInfo }}',
-data__meid = '{{ meid }}',
-data__lastEnrollmentTime = '{{ lastEnrollmentTime }}',
-data__ethernetMacAddress0 = '{{ ethernetMacAddress0 }}',
-data__orgUnitId = '{{ orgUnitId }}',
-data__deviceFiles = '{{ deviceFiles }}',
-data__annotatedAssetId = '{{ annotatedAssetId }}',
-data__notes = '{{ notes }}',
-data__platformVersion = '{{ platformVersion }}',
-data__firmwareVersion = '{{ firmwareVersion }}',
 data__activeTimeRanges = '{{ activeTimeRanges }}',
-data__screenshotFiles = '{{ screenshotFiles }}',
-data__diskVolumeReports = '{{ diskVolumeReports }}',
-data__systemRamTotal = '{{ systemRamTotal }}',
-data__supportEndDate = '{{ supportEndDate }}',
-data__recentUsers = '{{ recentUsers }}',
+data__annotatedAssetId = '{{ annotatedAssetId }}',
 data__annotatedLocation = '{{ annotatedLocation }}',
-data__deviceId = '{{ deviceId }}',
-data__model = '{{ model }}',
-data__manufactureDate = '{{ manufactureDate }}',
-data__dockMacAddress = '{{ dockMacAddress }}',
-data__lastSync = '{{ lastSync }}',
-data__kind = '{{ kind }}',
-data__osUpdateStatus = '{{ osUpdateStatus }}',
-data__firstEnrollmentTime = '{{ firstEnrollmentTime }}',
-data__willAutoRenew = {{ willAutoRenew }},
-data__macAddress = '{{ macAddress }}',
+data__annotatedUser = '{{ annotatedUser }}',
+data__autoUpdateExpiration = '{{ autoUpdateExpiration }}',
 data__bootMode = '{{ bootMode }}',
+data__cpuInfo = '{{ cpuInfo }}',
+data__cpuStatusReports = '{{ cpuStatusReports }}',
+data__deprovisionReason = '{{ deprovisionReason }}',
+data__deviceFiles = '{{ deviceFiles }}',
+data__deviceId = '{{ deviceId }}',
+data__diskVolumeReports = '{{ diskVolumeReports }}',
+data__dockMacAddress = '{{ dockMacAddress }}',
 data__etag = '{{ etag }}',
-data__systemRamFreeReports = '{{ systemRamFreeReports }}',
 data__ethernetMacAddress = '{{ ethernetMacAddress }}',
-data__tpmVersionInfo = '{{ tpmVersionInfo }}'
+data__ethernetMacAddress0 = '{{ ethernetMacAddress0 }}',
+data__firmwareVersion = '{{ firmwareVersion }}',
+data__firstEnrollmentTime = '{{ firstEnrollmentTime }}',
+data__kind = '{{ kind }}',
+data__lastDeprovisionTimestamp = '{{ lastDeprovisionTimestamp }}',
+data__lastEnrollmentTime = '{{ lastEnrollmentTime }}',
+data__lastKnownNetwork = '{{ lastKnownNetwork }}',
+data__lastSync = '{{ lastSync }}',
+data__macAddress = '{{ macAddress }}',
+data__manufactureDate = '{{ manufactureDate }}',
+data__meid = '{{ meid }}',
+data__model = '{{ model }}',
+data__notes = '{{ notes }}',
+data__orderNumber = '{{ orderNumber }}',
+data__orgUnitId = '{{ orgUnitId }}',
+data__orgUnitPath = '{{ orgUnitPath }}',
+data__osUpdateStatus = '{{ osUpdateStatus }}',
+data__osVersion = '{{ osVersion }}',
+data__platformVersion = '{{ platformVersion }}',
+data__recentUsers = '{{ recentUsers }}',
+data__screenshotFiles = '{{ screenshotFiles }}',
+data__serialNumber = '{{ serialNumber }}',
+data__status = '{{ status }}',
+data__supportEndDate = '{{ supportEndDate }}',
+data__systemRamFreeReports = '{{ systemRamFreeReports }}',
+data__systemRamTotal = '{{ systemRamTotal }}',
+data__tpmVersionInfo = '{{ tpmVersionInfo }}',
+data__willAutoRenew = {{ willAutoRenew }}
 WHERE 
-customerId = '{{ customerId }}' --required
-AND deviceId = '{{ deviceId }}' --required
+customer_id = '{{ customer_id }}' --required
+AND device_id = '{{ device_id }}' --required
 AND projection = '{{ projection}}'
 RETURNING
 activeTimeRanges,
@@ -1034,52 +1039,52 @@ Updates a device's updatable properties, such as `annotatedUser`, `annotatedLoca
 ```sql
 REPLACE googleadmin.directory.chromeosdevices
 SET 
-data__lastDeprovisionTimestamp = '{{ lastDeprovisionTimestamp }}',
-data__status = '{{ status }}',
-data__orderNumber = '{{ orderNumber }}',
-data__orgUnitPath = '{{ orgUnitPath }}',
-data__annotatedUser = '{{ annotatedUser }}',
-data__serialNumber = '{{ serialNumber }}',
-data__autoUpdateExpiration = '{{ autoUpdateExpiration }}',
-data__osVersion = '{{ osVersion }}',
-data__deprovisionReason = '{{ deprovisionReason }}',
-data__cpuStatusReports = '{{ cpuStatusReports }}',
-data__lastKnownNetwork = '{{ lastKnownNetwork }}',
-data__cpuInfo = '{{ cpuInfo }}',
-data__meid = '{{ meid }}',
-data__lastEnrollmentTime = '{{ lastEnrollmentTime }}',
-data__ethernetMacAddress0 = '{{ ethernetMacAddress0 }}',
-data__orgUnitId = '{{ orgUnitId }}',
-data__deviceFiles = '{{ deviceFiles }}',
-data__annotatedAssetId = '{{ annotatedAssetId }}',
-data__notes = '{{ notes }}',
-data__platformVersion = '{{ platformVersion }}',
-data__firmwareVersion = '{{ firmwareVersion }}',
 data__activeTimeRanges = '{{ activeTimeRanges }}',
-data__screenshotFiles = '{{ screenshotFiles }}',
-data__diskVolumeReports = '{{ diskVolumeReports }}',
-data__systemRamTotal = '{{ systemRamTotal }}',
-data__supportEndDate = '{{ supportEndDate }}',
-data__recentUsers = '{{ recentUsers }}',
+data__annotatedAssetId = '{{ annotatedAssetId }}',
 data__annotatedLocation = '{{ annotatedLocation }}',
-data__deviceId = '{{ deviceId }}',
-data__model = '{{ model }}',
-data__manufactureDate = '{{ manufactureDate }}',
-data__dockMacAddress = '{{ dockMacAddress }}',
-data__lastSync = '{{ lastSync }}',
-data__kind = '{{ kind }}',
-data__osUpdateStatus = '{{ osUpdateStatus }}',
-data__firstEnrollmentTime = '{{ firstEnrollmentTime }}',
-data__willAutoRenew = {{ willAutoRenew }},
-data__macAddress = '{{ macAddress }}',
+data__annotatedUser = '{{ annotatedUser }}',
+data__autoUpdateExpiration = '{{ autoUpdateExpiration }}',
 data__bootMode = '{{ bootMode }}',
+data__cpuInfo = '{{ cpuInfo }}',
+data__cpuStatusReports = '{{ cpuStatusReports }}',
+data__deprovisionReason = '{{ deprovisionReason }}',
+data__deviceFiles = '{{ deviceFiles }}',
+data__deviceId = '{{ deviceId }}',
+data__diskVolumeReports = '{{ diskVolumeReports }}',
+data__dockMacAddress = '{{ dockMacAddress }}',
 data__etag = '{{ etag }}',
-data__systemRamFreeReports = '{{ systemRamFreeReports }}',
 data__ethernetMacAddress = '{{ ethernetMacAddress }}',
-data__tpmVersionInfo = '{{ tpmVersionInfo }}'
+data__ethernetMacAddress0 = '{{ ethernetMacAddress0 }}',
+data__firmwareVersion = '{{ firmwareVersion }}',
+data__firstEnrollmentTime = '{{ firstEnrollmentTime }}',
+data__kind = '{{ kind }}',
+data__lastDeprovisionTimestamp = '{{ lastDeprovisionTimestamp }}',
+data__lastEnrollmentTime = '{{ lastEnrollmentTime }}',
+data__lastKnownNetwork = '{{ lastKnownNetwork }}',
+data__lastSync = '{{ lastSync }}',
+data__macAddress = '{{ macAddress }}',
+data__manufactureDate = '{{ manufactureDate }}',
+data__meid = '{{ meid }}',
+data__model = '{{ model }}',
+data__notes = '{{ notes }}',
+data__orderNumber = '{{ orderNumber }}',
+data__orgUnitId = '{{ orgUnitId }}',
+data__orgUnitPath = '{{ orgUnitPath }}',
+data__osUpdateStatus = '{{ osUpdateStatus }}',
+data__osVersion = '{{ osVersion }}',
+data__platformVersion = '{{ platformVersion }}',
+data__recentUsers = '{{ recentUsers }}',
+data__screenshotFiles = '{{ screenshotFiles }}',
+data__serialNumber = '{{ serialNumber }}',
+data__status = '{{ status }}',
+data__supportEndDate = '{{ supportEndDate }}',
+data__systemRamFreeReports = '{{ systemRamFreeReports }}',
+data__systemRamTotal = '{{ systemRamTotal }}',
+data__tpmVersionInfo = '{{ tpmVersionInfo }}',
+data__willAutoRenew = {{ willAutoRenew }}
 WHERE 
-customerId = '{{ customerId }}' --required
-AND deviceId = '{{ deviceId }}' --required
+customer_id = '{{ customer_id }}' --required
+AND device_id = '{{ device_id }}' --required
 AND projection = '{{ projection}}'
 RETURNING
 activeTimeRanges,
@@ -1142,6 +1147,8 @@ willAutoRenew;
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="action"

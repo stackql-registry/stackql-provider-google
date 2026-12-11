@@ -137,28 +137,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-rulesetsId"><code>rulesetsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-rulesets_id"><code>rulesets_id</code></a></td>
     <td></td>
     <td>Get a `Ruleset` by name including the full `Source` contents.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>List `Ruleset` metadata only and optionally filter the results by `Ruleset` name. The full `Source` contents of a `Ruleset` may be retrieved with GetRuleset.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a></td>
     <td></td>
     <td>Create a `Ruleset` from `Source`. The `Ruleset` is given a unique generated name which is returned to the caller. `Source` containing syntactic or semantics errors will result in an error response indicating the first error encountered. For a detailed view of `Source` issues, use TestRuleset.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-rulesetsId"><code>rulesetsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-rulesets_id"><code>rulesets_id</code></a></td>
     <td></td>
     <td>Delete a `Ruleset` by resource name. If the `Ruleset` is referenced by a `Release` the operation will fail.</td>
 </tr>
@@ -178,30 +178,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
 </tr>
-<tr id="parameter-rulesetsId">
-    <td><CopyableCode code="rulesetsId" /></td>
+<tr id="parameter-rulesets_id">
+    <td><CopyableCode code="rulesets_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: rulesetsId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -227,8 +227,8 @@ createTime,
 metadata,
 source
 FROM firebase.rules.rulesets
-WHERE projectsId = '{{ projectsId }}' -- required
-AND rulesetsId = '{{ rulesetsId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND rulesets_id = '{{ rulesets_id }}' -- required
 ;
 ```
 </TabItem>
@@ -244,10 +244,10 @@ createTime,
 metadata,
 source
 FROM firebase.rules.rulesets
-WHERE projectsId = '{{ projectsId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
 AND filter = '{{ filter }}'
-AND pageToken = '{{ pageToken }}'
-AND pageSize = '{{ pageSize }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -269,14 +269,14 @@ Create a `Ruleset` from `Source`. The `Ruleset` is given a unique generated name
 
 ```sql
 INSERT INTO firebase.rules.rulesets (
-data__source,
 data__attachmentPoint,
-projectsId
+data__source,
+projects_id
 )
 SELECT 
-'{{ source }}',
 '{{ attachmentPoint }}',
-'{{ projectsId }}'
+'{{ source }}',
+'{{ projects_id }}'
 RETURNING
 name,
 attachmentPoint,
@@ -291,9 +291,13 @@ source
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: rulesets
   props:
-    - name: projectsId
-      value: "{{ projectsId }}"
+    - name: projects_id
+      value: "{{ projects_id }}"
       description: Required parameter for the rulesets resource.
+    - name: attachmentPoint
+      value: "{{ attachmentPoint }}"
+      description: |
+        Immutable. Intended resource to which this Ruleset should be released. May be left blank to signify the resource associated with the default release. Expected format: firestore.googleapis.com/projects//databases/
     - name: source
       description: |
         Required. \`Source\` for the \`Ruleset\`.
@@ -302,10 +306,6 @@ source
           - content: "{{ content }}"
             fingerprint: "{{ fingerprint }}"
             name: "{{ name }}"
-    - name: attachmentPoint
-      value: "{{ attachmentPoint }}"
-      description: |
-        Immutable. Intended resource to which this Ruleset should be released. May be left blank to signify the resource associated with the default release. Expected format: firestore.googleapis.com/projects//databases/
 `}</CodeBlock>
 
 </TabItem>
@@ -326,8 +326,8 @@ Delete a `Ruleset` by resource name. If the `Ruleset` is referenced by a `Releas
 
 ```sql
 DELETE FROM firebase.rules.rulesets
-WHERE projectsId = '{{ projectsId }}' --required
-AND rulesetsId = '{{ rulesetsId }}' --required
+WHERE projects_id = '{{ projects_id }}' --required
+AND rulesets_id = '{{ rulesets_id }}' --required
 ;
 ```
 </TabItem>

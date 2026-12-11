@@ -53,8 +53,8 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#update_permissions"><CopyableCode code="update_permissions" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-labelsId"><code>labelsId</code></a>, <a href="#parameter-revisionsId"><code>revisionsId</code></a></td>
-    <td><a href="#parameter-useAdminAccess"><code>useAdminAccess</code></a></td>
+    <td><a href="#parameter-labels_id"><code>labels_id</code></a>, <a href="#parameter-revisions_id"><code>revisions_id</code></a></td>
+    <td><a href="#parameter-use_admin_access"><code>use_admin_access</code></a></td>
     <td>Updates a label's permissions. If a permission for the indicated principal doesn't exist, a label permission is created, otherwise the existing permission is updated. Permissions affect the label resource as a whole, aren't revisioned, and don't require publishing.</td>
 </tr>
 </tbody>
@@ -73,20 +73,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-labelsId">
-    <td><CopyableCode code="labelsId" /></td>
+<tr id="parameter-labels_id">
+    <td><CopyableCode code="labels_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: labelsId)</td>
 </tr>
-<tr id="parameter-revisionsId">
-    <td><CopyableCode code="revisionsId" /></td>
+<tr id="parameter-revisions_id">
+    <td><CopyableCode code="revisions_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: revisionsId)</td>
 </tr>
-<tr id="parameter-useAdminAccess">
-    <td><CopyableCode code="useAdminAccess" /></td>
+<tr id="parameter-use_admin_access">
+    <td><CopyableCode code="use_admin_access" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: useAdminAccess)</td>
 </tr>
 </tbody>
 </table>
@@ -106,16 +106,16 @@ Updates a label's permissions. If a permission for the indicated principal doesn
 ```sql
 UPDATE googleworkspace.drivelabelsv2beta.revisions_permissions
 SET 
-data__role = '{{ role }}',
-data__name = '{{ name }}',
-data__person = '{{ person }}',
 data__audience = '{{ audience }}',
 data__email = '{{ email }}',
-data__group = '{{ group }}'
+data__group = '{{ group }}',
+data__name = '{{ name }}',
+data__person = '{{ person }}',
+data__role = '{{ role }}'
 WHERE 
-labelsId = '{{ labelsId }}' --required
-AND revisionsId = '{{ revisionsId }}' --required
-AND useAdminAccess = {{ useAdminAccess}}
+labels_id = '{{ labels_id }}' --required
+AND revisions_id = '{{ revisions_id }}' --required
+AND use_admin_access = {{ use_admin_access}}
 RETURNING
 name,
 audience,

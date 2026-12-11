@@ -197,23 +197,23 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a>, <a href="#parameter-approvalId"><code>approvalId</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a>, <a href="#parameter-approval_id"><code>approval_id</code></a></td>
     <td></td>
     <td>Gets an approval by ID. For more information, see [Manage approvals](https://developers.google.com/workspace/drive/api/guides/approvals).</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
-    <td>Lists the approvals on a file. For more information, see [Manage approvals](https://developers.google.com/workspace/drive/api/guides/approvals).</td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
+    <td>Lists the approvals on a file. For more information, see [Manage approvals](https://developers.google.com/workspace/drive/api/guides/approvals). By default, this method returns a minimal response that may not include the items array. To retrieve approval details, you must explicitly specify the fields you want using the `fields` query parameter. To return the exact fields you need, see [Return specific fields](https://developers.google.com/workspace/drive/api/guides/fields-parameter).</td>
 </tr>
 <tr>
-    <td><a href="#decline"><CopyableCode code="decline" /></a></td>
+    <td><a href="#approve"><CopyableCode code="approve" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-fileId"><code>fileId</code></a>, <a href="#parameter-approvalId"><code>approvalId</code></a></td>
     <td></td>
-    <td>Declines an approval. For more information, see [Manage approvals](https://developers.google.com/workspace/drive/api/guides/approvals). This is used to update the ReviewerResponse of the requesting user with a Response of `DECLINED`. This also completes the approval and sets the approval Status to `DECLINED`.</td>
+    <td>Approves an approval. For more information, see [Manage approvals](https://developers.google.com/workspace/drive/api/guides/approvals). This is used to update the ReviewerResponse of the requesting user with a Response of `APPROVED`. If this is the last required reviewer response, this also completes the approval and sets the approval Status to `APPROVED`.</td>
 </tr>
 <tr>
     <td><a href="#cancel"><CopyableCode code="cancel" /></a></td>
@@ -223,18 +223,18 @@ The following methods are available for this resource:
     <td>Cancels an approval. For more information, see [Manage approvals](https://developers.google.com/workspace/drive/api/guides/approvals). Updates the approval Status to `CANCELLED`. This can be called by any user with the `writer` permission on the file while the approval Status is `IN_PROGRESS`.</td>
 </tr>
 <tr>
-    <td><a href="#start"><CopyableCode code="start" /></a></td>
-    <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a></td>
-    <td></td>
-    <td>Starts an approval on a file. For more information, see [Manage approvals](https://developers.google.com/workspace/drive/api/guides/approvals).</td>
-</tr>
-<tr>
     <td><a href="#comment"><CopyableCode code="comment" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-fileId"><code>fileId</code></a>, <a href="#parameter-approvalId"><code>approvalId</code></a></td>
     <td></td>
     <td>Comments on an approval. For more information, see [Manage approvals](https://developers.google.com/workspace/drive/api/guides/approvals). This sends a notification to both the initiator and the reviewers. Additionally, a message is also added to the approval activity log.</td>
+</tr>
+<tr>
+    <td><a href="#decline"><CopyableCode code="decline" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-fileId"><code>fileId</code></a>, <a href="#parameter-approvalId"><code>approvalId</code></a></td>
+    <td></td>
+    <td>Declines an approval. For more information, see [Manage approvals](https://developers.google.com/workspace/drive/api/guides/approvals). This is used to update the ReviewerResponse of the requesting user with a Response of `DECLINED`. This also completes the approval and sets the approval Status to `DECLINED`.</td>
 </tr>
 <tr>
     <td><a href="#reassign"><CopyableCode code="reassign" /></a></td>
@@ -244,11 +244,11 @@ The following methods are available for this resource:
     <td>Reassigns the reviewers on an approval. For more information, see [Manage approvals](https://developers.google.com/workspace/drive/api/guides/approvals). Adds or replaces reviewers in the ReviewerResponse of the approval. This can be called by any user with the `writer` permission on the file while the approval Status is `IN_PROGRESS` and the Response for the reviewer being reassigned is `NO_RESPONSE`. A user with the `reader` permission can only reassign an approval that's assigned to themselves. Removing a reviewer isn't allowed.</td>
 </tr>
 <tr>
-    <td><a href="#approve"><CopyableCode code="approve" /></a></td>
+    <td><a href="#start"><CopyableCode code="start" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a>, <a href="#parameter-approvalId"><code>approvalId</code></a></td>
+    <td><a href="#parameter-fileId"><code>fileId</code></a></td>
     <td></td>
-    <td>Approves an approval. For more information, see [Manage approvals](https://developers.google.com/workspace/drive/api/guides/approvals). This is used to update the ReviewerResponse of the requesting user with a Response of `APPROVED`. If this is the last required reviewer response, this also completes the approval and sets the approval Status to `APPROVED`.</td>
+    <td>Starts an approval on a file. For more information, see [Manage approvals](https://developers.google.com/workspace/drive/api/guides/approvals).</td>
 </tr>
 </tbody>
 </table>
@@ -271,20 +271,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-approval_id">
+    <td><CopyableCode code="approval_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: approvalId)</td>
+</tr>
 <tr id="parameter-fileId">
     <td><CopyableCode code="fileId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
-    <td><code>integer (int32)</code></td>
-    <td></td>
-</tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-file_id">
+    <td><CopyableCode code="file_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: fileId)</td>
+</tr>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
+    <td><code>integer (int32)</code></td>
+    <td> (wire: pageSize)</td>
+</tr>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
+    <td><code>string</code></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -316,14 +326,14 @@ reviewerResponses,
 status,
 targetFileId
 FROM googleworkspace.drivev3.approvals
-WHERE fileId = '{{ fileId }}' -- required
-AND approvalId = '{{ approvalId }}' -- required
+WHERE file_id = '{{ file_id }}' -- required
+AND approval_id = '{{ approval_id }}' -- required
 ;
 ```
 </TabItem>
 <TabItem value="list">
 
-Lists the approvals on a file. For more information, see [Manage approvals](https://developers.google.com/workspace/drive/api/guides/approvals).
+Lists the approvals on a file. For more information, see [Manage approvals](https://developers.google.com/workspace/drive/api/guides/approvals). By default, this method returns a minimal response that may not include the items array. To retrieve approval details, you must explicitly specify the fields you want using the `fields` query parameter. To return the exact fields you need, see [Return specific fields](https://developers.google.com/workspace/drive/api/guides/fields-parameter).
 
 ```sql
 SELECT
@@ -339,9 +349,9 @@ reviewerResponses,
 status,
 targetFileId
 FROM googleworkspace.drivev3.approvals
-WHERE fileId = '{{ fileId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE file_id = '{{ file_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -350,23 +360,25 @@ AND pageToken = '{{ pageToken }}'
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
-    defaultValue="decline"
+    defaultValue="approve"
     values={[
-        { label: 'decline', value: 'decline' },
+        { label: 'approve', value: 'approve' },
         { label: 'cancel', value: 'cancel' },
-        { label: 'start', value: 'start' },
         { label: 'comment', value: 'comment' },
+        { label: 'decline', value: 'decline' },
         { label: 'reassign', value: 'reassign' },
-        { label: 'approve', value: 'approve' }
+        { label: 'start', value: 'start' }
     ]}
 >
-<TabItem value="decline">
+<TabItem value="approve">
 
-Declines an approval. For more information, see [Manage approvals](https://developers.google.com/workspace/drive/api/guides/approvals). This is used to update the ReviewerResponse of the requesting user with a Response of `DECLINED`. This also completes the approval and sets the approval Status to `DECLINED`.
+Approves an approval. For more information, see [Manage approvals](https://developers.google.com/workspace/drive/api/guides/approvals). This is used to update the ReviewerResponse of the requesting user with a Response of `APPROVED`. If this is the last required reviewer response, this also completes the approval and sets the approval Status to `APPROVED`.
 
 ```sql
-EXEC googleworkspace.drivev3.approvals.decline 
+EXEC googleworkspace.drivev3.approvals.approve 
 @fileId='{{ fileId }}' --required, 
 @approvalId='{{ approvalId }}' --required 
 @@json=
@@ -391,30 +403,27 @@ EXEC googleworkspace.drivev3.approvals.cancel
 ;
 ```
 </TabItem>
-<TabItem value="start">
-
-Starts an approval on a file. For more information, see [Manage approvals](https://developers.google.com/workspace/drive/api/guides/approvals).
-
-```sql
-EXEC googleworkspace.drivev3.approvals.start 
-@fileId='{{ fileId }}' --required 
-@@json=
-'{
-"message": "{{ message }}", 
-"lockFile": {{ lockFile }}, 
-"reviewerEmails": "{{ reviewerEmails }}", 
-"dueTime": "{{ dueTime }}", 
-"fileContentChangeBehavior": "{{ fileContentChangeBehavior }}"
-}'
-;
-```
-</TabItem>
 <TabItem value="comment">
 
 Comments on an approval. For more information, see [Manage approvals](https://developers.google.com/workspace/drive/api/guides/approvals). This sends a notification to both the initiator and the reviewers. Additionally, a message is also added to the approval activity log.
 
 ```sql
 EXEC googleworkspace.drivev3.approvals.comment 
+@fileId='{{ fileId }}' --required, 
+@approvalId='{{ approvalId }}' --required 
+@@json=
+'{
+"message": "{{ message }}"
+}'
+;
+```
+</TabItem>
+<TabItem value="decline">
+
+Declines an approval. For more information, see [Manage approvals](https://developers.google.com/workspace/drive/api/guides/approvals). This is used to update the ReviewerResponse of the requesting user with a Response of `DECLINED`. This also completes the approval and sets the approval Status to `DECLINED`.
+
+```sql
+EXEC googleworkspace.drivev3.approvals.decline 
 @fileId='{{ fileId }}' --required, 
 @approvalId='{{ approvalId }}' --required 
 @@json=
@@ -434,24 +443,27 @@ EXEC googleworkspace.drivev3.approvals.reassign
 @approvalId='{{ approvalId }}' --required 
 @@json=
 '{
-"replaceReviewers": "{{ replaceReviewers }}", 
+"addReviewers": "{{ addReviewers }}", 
 "message": "{{ message }}", 
-"addReviewers": "{{ addReviewers }}"
+"replaceReviewers": "{{ replaceReviewers }}"
 }'
 ;
 ```
 </TabItem>
-<TabItem value="approve">
+<TabItem value="start">
 
-Approves an approval. For more information, see [Manage approvals](https://developers.google.com/workspace/drive/api/guides/approvals). This is used to update the ReviewerResponse of the requesting user with a Response of `APPROVED`. If this is the last required reviewer response, this also completes the approval and sets the approval Status to `APPROVED`.
+Starts an approval on a file. For more information, see [Manage approvals](https://developers.google.com/workspace/drive/api/guides/approvals).
 
 ```sql
-EXEC googleworkspace.drivev3.approvals.approve 
-@fileId='{{ fileId }}' --required, 
-@approvalId='{{ approvalId }}' --required 
+EXEC googleworkspace.drivev3.approvals.start 
+@fileId='{{ fileId }}' --required 
 @@json=
 '{
-"message": "{{ message }}"
+"dueTime": "{{ dueTime }}", 
+"fileContentChangeBehavior": "{{ fileContentChangeBehavior }}", 
+"lockFile": {{ lockFile }}, 
+"message": "{{ message }}", 
+"reviewerEmails": "{{ reviewerEmails }}"
 }'
 ;
 ```

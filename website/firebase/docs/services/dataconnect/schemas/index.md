@@ -119,6 +119,61 @@ The following fields are returned by `SELECT` queries:
     </tr>
 </thead>
 <tbody>
+<tr>
+    <td><CopyableCode code="name" /></td>
+    <td><code>string</code></td>
+    <td>Identifier. The relative resource name of the schema, in the format: ``` projects/&#123;project&#125;/locations/&#123;location&#125;/services/&#123;service&#125;/schemas/&#123;schema&#125; ``` Right now, the only supported schema is "main".</td>
+</tr>
+<tr>
+    <td><CopyableCode code="annotations" /></td>
+    <td><code>object</code></td>
+    <td>Optional. Stores small amounts of arbitrary data.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="createTime" /></td>
+    <td><code>string (google-datetime)</code></td>
+    <td>Output only. [Output only] Create time stamp.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="datasources" /></td>
+    <td><code>array</code></td>
+    <td>Required. The data sources linked in the schema.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="displayName" /></td>
+    <td><code>string</code></td>
+    <td>Optional. Mutable human-readable name. 63 character limit.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="etag" /></td>
+    <td><code>string</code></td>
+    <td>Output only. This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. [AIP-154](https://google.aip.dev/154)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="labels" /></td>
+    <td><code>object</code></td>
+    <td>Optional. Labels as key value pairs.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="reconciling" /></td>
+    <td><code>boolean</code></td>
+    <td>Output only. A field that if true, indicates that the system is working to compile and deploy the schema.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="source" /></td>
+    <td><code>object</code></td>
+    <td>Required. The source files that comprise the application schema. (id: Source)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="uid" /></td>
+    <td><code>string</code></td>
+    <td>Output only. System-assigned, unique identifier.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="updateTime" /></td>
+    <td><code>string (google-datetime)</code></td>
+    <td>Output only. [Output only] Update time stamp.</td>
+</tr>
 </tbody>
 </table>
 </TabItem>
@@ -142,36 +197,36 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a>, <a href="#parameter-schemasId"><code>schemasId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-services_id"><code>services_id</code></a>, <a href="#parameter-schemas_id"><code>schemas_id</code></a></td>
     <td></td>
     <td>Gets details of a single Schema.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a></td>
-    <td><a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-services_id"><code>services_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists Schemas in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-schemaId"><code>schemaId</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-services_id"><code>services_id</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-schema_id"><code>schema_id</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Creates a new Schema in a given project and location. Only creation of `schemas/main` is supported and calling create with any other schema ID will result in an error.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a>, <a href="#parameter-schemasId"><code>schemasId</code></a></td>
-    <td><a href="#parameter-validateOnly"><code>validateOnly</code></a>, <a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a>, <a href="#parameter-allowMissing"><code>allowMissing</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-services_id"><code>services_id</code></a>, <a href="#parameter-schemas_id"><code>schemas_id</code></a></td>
+    <td><a href="#parameter-allow_missing"><code>allow_missing</code></a>, <a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Updates the parameters of a single Schema, and creates a new SchemaRevision with the updated Schema.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a>, <a href="#parameter-schemasId"><code>schemasId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-etag"><code>etag</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a>, <a href="#parameter-force"><code>force</code></a>, <a href="#parameter-allowMissing"><code>allowMissing</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-services_id"><code>services_id</code></a>, <a href="#parameter-schemas_id"><code>schemas_id</code></a></td>
+    <td><a href="#parameter-allow_missing"><code>allow_missing</code></a>, <a href="#parameter-etag"><code>etag</code></a>, <a href="#parameter-force"><code>force</code></a>, <a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Deletes a single Schema. Because the schema and connectors must be compatible at all times, if this is called while any connectors are active, this will result in an error.</td>
 </tr>
 </tbody>
@@ -190,30 +245,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
 </tr>
-<tr id="parameter-schemasId">
-    <td><CopyableCode code="schemasId" /></td>
+<tr id="parameter-schemas_id">
+    <td><CopyableCode code="schemas_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: schemasId)</td>
 </tr>
-<tr id="parameter-servicesId">
-    <td><CopyableCode code="servicesId" /></td>
+<tr id="parameter-services_id">
+    <td><CopyableCode code="services_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: servicesId)</td>
 </tr>
-<tr id="parameter-allowMissing">
-    <td><CopyableCode code="allowMissing" /></td>
+<tr id="parameter-allow_missing">
+    <td><CopyableCode code="allow_missing" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: allowMissing)</td>
 </tr>
 <tr id="parameter-etag">
     <td><CopyableCode code="etag" /></td>
@@ -230,40 +285,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>boolean</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-schemaId">
-    <td><CopyableCode code="schemaId" /></td>
+<tr id="parameter-schema_id">
+    <td><CopyableCode code="schema_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: schemaId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
-<tr id="parameter-validateOnly">
-    <td><CopyableCode code="validateOnly" /></td>
+<tr id="parameter-validate_only">
+    <td><CopyableCode code="validate_only" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: validateOnly)</td>
 </tr>
 </tbody>
 </table>
@@ -295,10 +350,10 @@ source,
 uid,
 updateTime
 FROM firebase.dataconnect.schemas
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND servicesId = '{{ servicesId }}' -- required
-AND schemasId = '{{ schemasId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND services_id = '{{ services_id }}' -- required
+AND schemas_id = '{{ schemas_id }}' -- required
 ;
 ```
 </TabItem>
@@ -308,15 +363,25 @@ Lists Schemas in a given project and location.
 
 ```sql
 SELECT
-*
+name,
+annotations,
+createTime,
+datasources,
+displayName,
+etag,
+labels,
+reconciling,
+source,
+uid,
+updateTime
 FROM firebase.dataconnect.schemas
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND servicesId = '{{ servicesId }}' -- required
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
+WHERE projects_id = '{{ projects_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND services_id = '{{ services_id }}' -- required
 AND filter = '{{ filter }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -338,32 +403,32 @@ Creates a new Schema in a given project and location. Only creation of `schemas/
 
 ```sql
 INSERT INTO firebase.dataconnect.schemas (
-data__labels,
-data__name,
-data__displayName,
 data__annotations,
 data__datasources,
+data__displayName,
+data__labels,
+data__name,
 data__source,
-projectsId,
-locationsId,
-servicesId,
-requestId,
-schemaId,
-validateOnly
+projects_id,
+locations_id,
+services_id,
+request_id,
+schema_id,
+validate_only
 )
 SELECT 
-'{{ labels }}',
-'{{ name }}',
-'{{ displayName }}',
 '{{ annotations }}',
 '{{ datasources }}',
+'{{ displayName }}',
+'{{ labels }}',
+'{{ name }}',
 '{{ source }}',
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ servicesId }}',
-'{{ requestId }}',
-'{{ schemaId }}',
-'{{ validateOnly }}'
+'{{ projects_id }}',
+'{{ locations_id }}',
+'{{ services_id }}',
+'{{ request_id }}',
+'{{ schema_id }}',
+'{{ validate_only }}'
 RETURNING
 name,
 done,
@@ -378,27 +443,15 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: schemas
   props:
-    - name: projectsId
-      value: "{{ projectsId }}"
+    - name: projects_id
+      value: "{{ projects_id }}"
       description: Required parameter for the schemas resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
+    - name: locations_id
+      value: "{{ locations_id }}"
       description: Required parameter for the schemas resource.
-    - name: servicesId
-      value: "{{ servicesId }}"
+    - name: services_id
+      value: "{{ services_id }}"
       description: Required parameter for the schemas resource.
-    - name: labels
-      value: "{{ labels }}"
-      description: |
-        Optional. Labels as key value pairs.
-    - name: name
-      value: "{{ name }}"
-      description: |
-        Identifier. The relative resource name of the schema, in the format: \`\`\` projects/{project}/locations/{location}/services/{service}/schemas/{schema} \`\`\` Right now, the only supported schema is "main".
-    - name: displayName
-      value: "{{ displayName }}"
-      description: |
-        Optional. Mutable human-readable name. 63 character limit.
     - name: annotations
       value: "{{ annotations }}"
       description: |
@@ -407,32 +460,44 @@ response
       description: |
         Required. The data sources linked in the schema.
       value:
-        - postgresql:
-            schemaValidation: "{{ schemaValidation }}"
-            ephemeral: {{ ephemeral }}
-            database: "{{ database }}"
-            schemaMigration: "{{ schemaMigration }}"
-            unlinked: {{ unlinked }}
+        - httpGraphql:
+            timeout: "{{ timeout }}"
+            uri: "{{ uri }}"
+          postgresql:
             cloudSql:
               edition: "{{ edition }}"
               instance: "{{ instance }}"
+            database: "{{ database }}"
+            ephemeral: {{ ephemeral }}
             schema: "{{ schema }}"
-          httpGraphql:
-            uri: "{{ uri }}"
-            timeout: "{{ timeout }}"
+            schemaMigration: "{{ schemaMigration }}"
+            schemaValidation: "{{ schemaValidation }}"
+            unlinked: {{ unlinked }}
+    - name: displayName
+      value: "{{ displayName }}"
+      description: |
+        Optional. Mutable human-readable name. 63 character limit.
+    - name: labels
+      value: "{{ labels }}"
+      description: |
+        Optional. Labels as key value pairs.
+    - name: name
+      value: "{{ name }}"
+      description: |
+        Identifier. The relative resource name of the schema, in the format: \`\`\` projects/{project}/locations/{location}/services/{service}/schemas/{schema} \`\`\` Right now, the only supported schema is "main".
     - name: source
       description: |
         Required. The source files that comprise the application schema.
       value:
         files:
-          - path: "{{ path }}"
-            content: "{{ content }}"
-    - name: requestId
-      value: "{{ requestId }}"
-    - name: schemaId
-      value: "{{ schemaId }}"
-    - name: validateOnly
-      value: {{ validateOnly }}
+          - content: "{{ content }}"
+            path: "{{ path }}"
+    - name: request_id
+      value: "{{ request_id }}"
+    - name: schema_id
+      value: "{{ schema_id }}"
+    - name: validate_only
+      value: {{ validate_only }}
 `}</CodeBlock>
 
 </TabItem>
@@ -454,21 +519,21 @@ Updates the parameters of a single Schema, and creates a new SchemaRevision with
 ```sql
 UPDATE firebase.dataconnect.schemas
 SET 
-data__labels = '{{ labels }}',
-data__name = '{{ name }}',
-data__displayName = '{{ displayName }}',
 data__annotations = '{{ annotations }}',
 data__datasources = '{{ datasources }}',
+data__displayName = '{{ displayName }}',
+data__labels = '{{ labels }}',
+data__name = '{{ name }}',
 data__source = '{{ source }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND servicesId = '{{ servicesId }}' --required
-AND schemasId = '{{ schemasId }}' --required
-AND validateOnly = {{ validateOnly}}
-AND requestId = '{{ requestId}}'
-AND updateMask = '{{ updateMask}}'
-AND allowMissing = {{ allowMissing}}
+projects_id = '{{ projects_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND services_id = '{{ services_id }}' --required
+AND schemas_id = '{{ schemas_id }}' --required
+AND allow_missing = {{ allow_missing}}
+AND request_id = '{{ request_id}}'
+AND update_mask = '{{ update_mask}}'
+AND validate_only = {{ validate_only}}
 RETURNING
 name,
 done,
@@ -494,15 +559,15 @@ Deletes a single Schema. Because the schema and connectors must be compatible at
 
 ```sql
 DELETE FROM firebase.dataconnect.schemas
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND servicesId = '{{ servicesId }}' --required
-AND schemasId = '{{ schemasId }}' --required
-AND requestId = '{{ requestId }}'
+WHERE projects_id = '{{ projects_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND services_id = '{{ services_id }}' --required
+AND schemas_id = '{{ schemas_id }}' --required
+AND allow_missing = '{{ allow_missing }}'
 AND etag = '{{ etag }}'
-AND validateOnly = '{{ validateOnly }}'
 AND force = '{{ force }}'
-AND allowMissing = '{{ allowMissing }}'
+AND request_id = '{{ request_id }}'
+AND validate_only = '{{ validate_only }}'
 ;
 ```
 </TabItem>

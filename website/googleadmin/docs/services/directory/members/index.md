@@ -167,42 +167,42 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-groupKey"><code>groupKey</code></a>, <a href="#parameter-memberKey"><code>memberKey</code></a></td>
+    <td><a href="#parameter-group_key"><code>group_key</code></a>, <a href="#parameter-member_key"><code>member_key</code></a></td>
     <td></td>
     <td>Retrieves a group member's properties.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-groupKey"><code>groupKey</code></a></td>
-    <td><a href="#parameter-includeDerivedMembership"><code>includeDerivedMembership</code></a>, <a href="#parameter-roles"><code>roles</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a></td>
+    <td><a href="#parameter-group_key"><code>group_key</code></a></td>
+    <td><a href="#parameter-include_derived_membership"><code>include_derived_membership</code></a>, <a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-roles"><code>roles</code></a></td>
     <td>Retrieves a paginated list of all members in a group. This method times out after 60 minutes. For more information, see [Troubleshoot error codes](https://developers.google.com/workspace/admin/directory/v1/guides/troubleshoot-error-codes).</td>
 </tr>
 <tr>
     <td><a href="#insert"><CopyableCode code="insert" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-groupKey"><code>groupKey</code></a></td>
+    <td><a href="#parameter-group_key"><code>group_key</code></a></td>
     <td></td>
     <td>Adds a user to the specified group.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-groupKey"><code>groupKey</code></a>, <a href="#parameter-memberKey"><code>memberKey</code></a></td>
+    <td><a href="#parameter-group_key"><code>group_key</code></a>, <a href="#parameter-member_key"><code>member_key</code></a></td>
     <td></td>
     <td>Updates the membership properties of a user in the specified group. This method supports [patch semantics](https://developers.google.com/workspace/admin/directory/v1/guides/performance#patch).</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-groupKey"><code>groupKey</code></a>, <a href="#parameter-memberKey"><code>memberKey</code></a></td>
+    <td><a href="#parameter-group_key"><code>group_key</code></a>, <a href="#parameter-member_key"><code>member_key</code></a></td>
     <td></td>
     <td>Updates the membership of a user in the specified group.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-groupKey"><code>groupKey</code></a>, <a href="#parameter-memberKey"><code>memberKey</code></a></td>
+    <td><a href="#parameter-group_key"><code>group_key</code></a>, <a href="#parameter-member_key"><code>member_key</code></a></td>
     <td></td>
     <td>Removes a member from a group.</td>
 </tr>
@@ -234,25 +234,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-group_key">
+    <td><CopyableCode code="group_key" /></td>
+    <td><code>string</code></td>
+    <td> (wire: groupKey)</td>
+</tr>
 <tr id="parameter-memberKey">
     <td><CopyableCode code="memberKey" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-includeDerivedMembership">
-    <td><CopyableCode code="includeDerivedMembership" /></td>
-    <td><code>boolean</code></td>
-    <td></td>
-</tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
-    <td><code>integer (int32)</code></td>
-    <td></td>
-</tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-member_key">
+    <td><CopyableCode code="member_key" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: memberKey)</td>
+</tr>
+<tr id="parameter-include_derived_membership">
+    <td><CopyableCode code="include_derived_membership" /></td>
+    <td><code>boolean</code></td>
+    <td> (wire: includeDerivedMembership)</td>
+</tr>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
+    <td><code>integer (int32)</code></td>
+    <td> (wire: maxResults)</td>
+</tr>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
+    <td><code>string</code></td>
+    <td> (wire: pageToken)</td>
 </tr>
 <tr id="parameter-roles">
     <td><CopyableCode code="roles" /></td>
@@ -286,8 +296,8 @@ role,
 status,
 type
 FROM googleadmin.directory.members
-WHERE groupKey = '{{ groupKey }}' -- required
-AND memberKey = '{{ memberKey }}' -- required
+WHERE group_key = '{{ group_key }}' -- required
+AND member_key = '{{ member_key }}' -- required
 ;
 ```
 </TabItem>
@@ -306,11 +316,11 @@ role,
 status,
 type
 FROM googleadmin.directory.members
-WHERE groupKey = '{{ groupKey }}' -- required
-AND includeDerivedMembership = '{{ includeDerivedMembership }}'
+WHERE group_key = '{{ group_key }}' -- required
+AND include_derived_membership = '{{ include_derived_membership }}'
+AND max_results = '{{ max_results }}'
+AND page_token = '{{ page_token }}'
 AND roles = '{{ roles }}'
-AND pageToken = '{{ pageToken }}'
-AND maxResults = '{{ maxResults }}'
 ;
 ```
 </TabItem>
@@ -332,26 +342,26 @@ Adds a user to the specified group.
 
 ```sql
 INSERT INTO googleadmin.directory.members (
-data__status,
-data__id,
 data__delivery_settings,
 data__email,
 data__etag,
+data__id,
 data__kind,
 data__role,
+data__status,
 data__type,
-groupKey
+group_key
 )
 SELECT 
-'{{ status }}',
-'{{ id }}',
 '{{ delivery_settings }}',
 '{{ email }}',
 '{{ etag }}',
+'{{ id }}',
 '{{ kind }}',
 '{{ role }}',
+'{{ status }}',
 '{{ type }}',
-'{{ groupKey }}'
+'{{ group_key }}'
 RETURNING
 id,
 delivery_settings,
@@ -369,17 +379,9 @@ type
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: members
   props:
-    - name: groupKey
-      value: "{{ groupKey }}"
+    - name: group_key
+      value: "{{ group_key }}"
       description: Required parameter for the members resource.
-    - name: status
-      value: "{{ status }}"
-      description: |
-        Status of member (Immutable)
-    - name: id
-      value: "{{ id }}"
-      description: |
-        The unique ID of the group member. A member \`id\` can be used as a member request URI's \`memberKey\`.
     - name: delivery_settings
       value: "{{ delivery_settings }}"
       description: |
@@ -392,6 +394,10 @@ type
       value: "{{ etag }}"
       description: |
         ETag of the resource.
+    - name: id
+      value: "{{ id }}"
+      description: |
+        The unique ID of the group member. A member \`id\` can be used as a member request URI's \`memberKey\`.
     - name: kind
       value: "{{ kind }}"
       description: |
@@ -401,6 +407,10 @@ type
       value: "{{ role }}"
       description: |
         The member's role in a group. The API returns an error for cycles in group memberships. For example, if \`group1\` is a member of \`group2\`, \`group2\` cannot be a member of \`group1\`. For more information about a member's role, see the [administration help center](https://support.google.com/a/answer/167094).
+    - name: status
+      value: "{{ status }}"
+      description: |
+        Status of member (Immutable)
     - name: type
       value: "{{ type }}"
       description: |
@@ -426,17 +436,17 @@ Updates the membership properties of a user in the specified group. This method 
 ```sql
 UPDATE googleadmin.directory.members
 SET 
-data__status = '{{ status }}',
-data__id = '{{ id }}',
 data__delivery_settings = '{{ delivery_settings }}',
 data__email = '{{ email }}',
 data__etag = '{{ etag }}',
+data__id = '{{ id }}',
 data__kind = '{{ kind }}',
 data__role = '{{ role }}',
+data__status = '{{ status }}',
 data__type = '{{ type }}'
 WHERE 
-groupKey = '{{ groupKey }}' --required
-AND memberKey = '{{ memberKey }}' --required
+group_key = '{{ group_key }}' --required
+AND member_key = '{{ member_key }}' --required
 RETURNING
 id,
 delivery_settings,
@@ -466,17 +476,17 @@ Updates the membership of a user in the specified group.
 ```sql
 REPLACE googleadmin.directory.members
 SET 
-data__status = '{{ status }}',
-data__id = '{{ id }}',
 data__delivery_settings = '{{ delivery_settings }}',
 data__email = '{{ email }}',
 data__etag = '{{ etag }}',
+data__id = '{{ id }}',
 data__kind = '{{ kind }}',
 data__role = '{{ role }}',
+data__status = '{{ status }}',
 data__type = '{{ type }}'
 WHERE 
-groupKey = '{{ groupKey }}' --required
-AND memberKey = '{{ memberKey }}' --required
+group_key = '{{ group_key }}' --required
+AND member_key = '{{ member_key }}' --required
 RETURNING
 id,
 delivery_settings,
@@ -505,8 +515,8 @@ Removes a member from a group.
 
 ```sql
 DELETE FROM googleadmin.directory.members
-WHERE groupKey = '{{ groupKey }}' --required
-AND memberKey = '{{ memberKey }}' --required
+WHERE group_key = '{{ group_key }}' --required
+AND member_key = '{{ member_key }}' --required
 ;
 ```
 </TabItem>
@@ -514,6 +524,8 @@ AND memberKey = '{{ memberKey }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="has_member"

@@ -147,42 +147,42 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-customerId"><code>customerId</code></a>, <a href="#parameter-orgunitsId"><code>orgunitsId</code></a></td>
+    <td><a href="#parameter-customer_id"><code>customer_id</code></a>, <a href="#parameter-orgunits_id"><code>orgunits_id</code></a></td>
     <td></td>
     <td>Retrieves an organizational unit.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-customerId"><code>customerId</code></a></td>
-    <td><a href="#parameter-orgUnitPath"><code>orgUnitPath</code></a>, <a href="#parameter-type"><code>type</code></a></td>
+    <td><a href="#parameter-customer_id"><code>customer_id</code></a></td>
+    <td><a href="#parameter-org_unit_path"><code>org_unit_path</code></a>, <a href="#parameter-type"><code>type</code></a></td>
     <td>Retrieves a list of all organizational units for an account.</td>
 </tr>
 <tr>
     <td><a href="#insert"><CopyableCode code="insert" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-customerId"><code>customerId</code></a></td>
+    <td><a href="#parameter-customer_id"><code>customer_id</code></a></td>
     <td></td>
     <td>Adds an organizational unit.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-customerId"><code>customerId</code></a>, <a href="#parameter-orgunitsId"><code>orgunitsId</code></a></td>
+    <td><a href="#parameter-customer_id"><code>customer_id</code></a>, <a href="#parameter-orgunits_id"><code>orgunits_id</code></a></td>
     <td></td>
     <td>Updates an organizational unit. This method supports [patch semantics](https://developers.google.com/workspace/admin/directory/v1/guides/performance#patch)</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-customerId"><code>customerId</code></a>, <a href="#parameter-orgunitsId"><code>orgunitsId</code></a></td>
+    <td><a href="#parameter-customer_id"><code>customer_id</code></a>, <a href="#parameter-orgunits_id"><code>orgunits_id</code></a></td>
     <td></td>
     <td>Updates an organizational unit.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-customerId"><code>customerId</code></a>, <a href="#parameter-orgunitsId"><code>orgunitsId</code></a></td>
+    <td><a href="#parameter-customer_id"><code>customer_id</code></a>, <a href="#parameter-orgunits_id"><code>orgunits_id</code></a></td>
     <td></td>
     <td>Removes an organizational unit.</td>
 </tr>
@@ -202,20 +202,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-customerId">
-    <td><CopyableCode code="customerId" /></td>
+<tr id="parameter-customer_id">
+    <td><CopyableCode code="customer_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: customerId)</td>
 </tr>
-<tr id="parameter-orgunitsId">
-    <td><CopyableCode code="orgunitsId" /></td>
+<tr id="parameter-orgunits_id">
+    <td><CopyableCode code="orgunits_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orgunitsId)</td>
 </tr>
-<tr id="parameter-orgUnitPath">
-    <td><CopyableCode code="orgUnitPath" /></td>
+<tr id="parameter-org_unit_path">
+    <td><CopyableCode code="org_unit_path" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orgUnitPath)</td>
 </tr>
 <tr id="parameter-type">
     <td><CopyableCode code="type" /></td>
@@ -250,8 +250,8 @@ orgUnitPath,
 parentOrgUnitId,
 parentOrgUnitPath
 FROM googleadmin.directory.orgunits
-WHERE customerId = '{{ customerId }}' -- required
-AND orgunitsId = '{{ orgunitsId }}' -- required
+WHERE customer_id = '{{ customer_id }}' -- required
+AND orgunits_id = '{{ orgunits_id }}' -- required
 ;
 ```
 </TabItem>
@@ -265,8 +265,8 @@ etag,
 kind,
 organizationUnits
 FROM googleadmin.directory.orgunits
-WHERE customerId = '{{ customerId }}' -- required
-AND orgUnitPath = '{{ orgUnitPath }}'
+WHERE customer_id = '{{ customer_id }}' -- required
+AND org_unit_path = '{{ org_unit_path }}'
 AND type = '{{ type }}'
 ;
 ```
@@ -289,28 +289,28 @@ Adds an organizational unit.
 
 ```sql
 INSERT INTO googleadmin.directory.orgunits (
-data__kind,
-data__etag,
 data__blockInheritance,
-data__orgUnitId,
-data__name,
 data__description,
+data__etag,
+data__kind,
+data__name,
+data__orgUnitId,
+data__orgUnitPath,
 data__parentOrgUnitId,
 data__parentOrgUnitPath,
-data__orgUnitPath,
-customerId
+customer_id
 )
 SELECT 
-'{{ kind }}',
-'{{ etag }}',
 {{ blockInheritance }},
-'{{ orgUnitId }}',
-'{{ name }}',
 '{{ description }}',
+'{{ etag }}',
+'{{ kind }}',
+'{{ name }}',
+'{{ orgUnitId }}',
+'{{ orgUnitPath }}',
 '{{ parentOrgUnitId }}',
 '{{ parentOrgUnitPath }}',
-'{{ orgUnitPath }}',
-'{{ customerId }}'
+'{{ customer_id }}'
 RETURNING
 name,
 blockInheritance,
@@ -329,34 +329,38 @@ parentOrgUnitPath
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: orgunits
   props:
-    - name: customerId
-      value: "{{ customerId }}"
+    - name: customer_id
+      value: "{{ customer_id }}"
       description: Required parameter for the orgunits resource.
+    - name: blockInheritance
+      value: {{ blockInheritance }}
+      description: |
+        This field is deprecated and setting its value has no effect.
+    - name: description
+      value: "{{ description }}"
+      description: |
+        Description of the organizational unit.
+    - name: etag
+      value: "{{ etag }}"
+      description: |
+        ETag of the resource.
     - name: kind
       value: "{{ kind }}"
       description: |
         The type of the API resource. For Orgunits resources, the value is \`admin#directory#orgUnit\`.
       default: admin#directory#orgUnit
-    - name: etag
-      value: "{{ etag }}"
-      description: |
-        ETag of the resource.
-    - name: blockInheritance
-      value: {{ blockInheritance }}
-      description: |
-        This field is deprecated and setting its value has no effect.
-    - name: orgUnitId
-      value: "{{ orgUnitId }}"
-      description: |
-        The unique ID of the organizational unit.
     - name: name
       value: "{{ name }}"
       description: |
         The organizational unit's path name. For example, an organizational unit's name within the /corp/support/sales_support parent path is sales_support. Required.
-    - name: description
-      value: "{{ description }}"
+    - name: orgUnitId
+      value: "{{ orgUnitId }}"
       description: |
-        Description of the organizational unit.
+        The unique ID of the organizational unit.
+    - name: orgUnitPath
+      value: "{{ orgUnitPath }}"
+      description: |
+        The full path to the organizational unit. The \`orgUnitPath\` is a derived property. When listed, it is derived from \`parentOrgunitPath\` and organizational unit's \`name\`. For example, for an organizational unit named 'apps' under parent organization '/engineering', the orgUnitPath is '/engineering/apps'. In order to edit an \`orgUnitPath\`, either update the name of the organization or the \`parentOrgunitPath\`. A user's organizational unit determines which Google Workspace services the user has access to. If the user is moved to a new organization, the user's access changes. For more information about organization structures, see the [administration help center](https://support.google.com/a/answer/4352075). For more information about moving a user to a different organization, see [Update a user](https://developers.google.com/workspace/admin/directory/v1/guides/manage-users.html#update_user).
     - name: parentOrgUnitId
       value: "{{ parentOrgUnitId }}"
       description: |
@@ -365,10 +369,6 @@ parentOrgUnitPath
       value: "{{ parentOrgUnitPath }}"
       description: |
         The organizational unit's parent path. For example, /corp/sales is the parent path for /corp/sales/sales_support organizational unit. Required, unless \`parentOrgUnitId\` is set.
-    - name: orgUnitPath
-      value: "{{ orgUnitPath }}"
-      description: |
-        The full path to the organizational unit. The \`orgUnitPath\` is a derived property. When listed, it is derived from \`parentOrgunitPath\` and organizational unit's \`name\`. For example, for an organizational unit named 'apps' under parent organization '/engineering', the orgUnitPath is '/engineering/apps'. In order to edit an \`orgUnitPath\`, either update the name of the organization or the \`parentOrgunitPath\`. A user's organizational unit determines which Google Workspace services the user has access to. If the user is moved to a new organization, the user's access changes. For more information about organization structures, see the [administration help center](https://support.google.com/a/answer/4352075). For more information about moving a user to a different organization, see [Update a user](https://developers.google.com/workspace/admin/directory/v1/guides/manage-users.html#update_user).
 `}</CodeBlock>
 
 </TabItem>
@@ -390,18 +390,18 @@ Updates an organizational unit. This method supports [patch semantics](https://d
 ```sql
 UPDATE googleadmin.directory.orgunits
 SET 
-data__kind = '{{ kind }}',
-data__etag = '{{ etag }}',
 data__blockInheritance = {{ blockInheritance }},
-data__orgUnitId = '{{ orgUnitId }}',
-data__name = '{{ name }}',
 data__description = '{{ description }}',
+data__etag = '{{ etag }}',
+data__kind = '{{ kind }}',
+data__name = '{{ name }}',
+data__orgUnitId = '{{ orgUnitId }}',
+data__orgUnitPath = '{{ orgUnitPath }}',
 data__parentOrgUnitId = '{{ parentOrgUnitId }}',
-data__parentOrgUnitPath = '{{ parentOrgUnitPath }}',
-data__orgUnitPath = '{{ orgUnitPath }}'
+data__parentOrgUnitPath = '{{ parentOrgUnitPath }}'
 WHERE 
-customerId = '{{ customerId }}' --required
-AND orgunitsId = '{{ orgunitsId }}' --required
+customer_id = '{{ customer_id }}' --required
+AND orgunits_id = '{{ orgunits_id }}' --required
 RETURNING
 name,
 blockInheritance,
@@ -432,18 +432,18 @@ Updates an organizational unit.
 ```sql
 REPLACE googleadmin.directory.orgunits
 SET 
-data__kind = '{{ kind }}',
-data__etag = '{{ etag }}',
 data__blockInheritance = {{ blockInheritance }},
-data__orgUnitId = '{{ orgUnitId }}',
-data__name = '{{ name }}',
 data__description = '{{ description }}',
+data__etag = '{{ etag }}',
+data__kind = '{{ kind }}',
+data__name = '{{ name }}',
+data__orgUnitId = '{{ orgUnitId }}',
+data__orgUnitPath = '{{ orgUnitPath }}',
 data__parentOrgUnitId = '{{ parentOrgUnitId }}',
-data__parentOrgUnitPath = '{{ parentOrgUnitPath }}',
-data__orgUnitPath = '{{ orgUnitPath }}'
+data__parentOrgUnitPath = '{{ parentOrgUnitPath }}'
 WHERE 
-customerId = '{{ customerId }}' --required
-AND orgunitsId = '{{ orgunitsId }}' --required
+customer_id = '{{ customer_id }}' --required
+AND orgunits_id = '{{ orgunits_id }}' --required
 RETURNING
 name,
 blockInheritance,
@@ -473,8 +473,8 @@ Removes an organizational unit.
 
 ```sql
 DELETE FROM googleadmin.directory.orgunits
-WHERE customerId = '{{ customerId }}' --required
-AND orgunitsId = '{{ orgunitsId }}' --required
+WHERE customer_id = '{{ customer_id }}' --required
+AND orgunits_id = '{{ orgunits_id }}' --required
 ;
 ```
 </TabItem>

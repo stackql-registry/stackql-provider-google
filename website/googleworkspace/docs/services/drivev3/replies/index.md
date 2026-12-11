@@ -197,35 +197,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a>, <a href="#parameter-commentId"><code>commentId</code></a>, <a href="#parameter-replyId"><code>replyId</code></a></td>
-    <td><a href="#parameter-includeDeleted"><code>includeDeleted</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a>, <a href="#parameter-comment_id"><code>comment_id</code></a>, <a href="#parameter-reply_id"><code>reply_id</code></a></td>
+    <td><a href="#parameter-include_deleted"><code>include_deleted</code></a></td>
     <td>Gets a reply by ID. For more information, see [Manage comments and replies](https://developers.google.com/workspace/drive/api/guides/manage-comments).</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a>, <a href="#parameter-commentId"><code>commentId</code></a></td>
-    <td><a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-includeDeleted"><code>includeDeleted</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a>, <a href="#parameter-comment_id"><code>comment_id</code></a></td>
+    <td><a href="#parameter-include_deleted"><code>include_deleted</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists a comment's replies. For more information, see [Manage comments and replies](https://developers.google.com/workspace/drive/api/guides/manage-comments).</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a>, <a href="#parameter-commentId"><code>commentId</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a>, <a href="#parameter-comment_id"><code>comment_id</code></a></td>
     <td></td>
     <td>Creates a reply to a comment. For more information, see [Manage comments and replies](https://developers.google.com/workspace/drive/api/guides/manage-comments).</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a>, <a href="#parameter-commentId"><code>commentId</code></a>, <a href="#parameter-replyId"><code>replyId</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a>, <a href="#parameter-comment_id"><code>comment_id</code></a>, <a href="#parameter-reply_id"><code>reply_id</code></a></td>
     <td></td>
     <td>Updates a reply with patch semantics. For more information, see [Manage comments and replies](https://developers.google.com/workspace/drive/api/guides/manage-comments).</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a>, <a href="#parameter-commentId"><code>commentId</code></a>, <a href="#parameter-replyId"><code>replyId</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a>, <a href="#parameter-comment_id"><code>comment_id</code></a>, <a href="#parameter-reply_id"><code>reply_id</code></a></td>
     <td></td>
     <td>Deletes a reply. For more information, see [Manage comments and replies](https://developers.google.com/workspace/drive/api/guides/manage-comments).</td>
 </tr>
@@ -245,35 +245,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-commentId">
-    <td><CopyableCode code="commentId" /></td>
+<tr id="parameter-comment_id">
+    <td><CopyableCode code="comment_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: commentId)</td>
 </tr>
-<tr id="parameter-fileId">
-    <td><CopyableCode code="fileId" /></td>
+<tr id="parameter-file_id">
+    <td><CopyableCode code="file_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: fileId)</td>
 </tr>
-<tr id="parameter-replyId">
-    <td><CopyableCode code="replyId" /></td>
+<tr id="parameter-reply_id">
+    <td><CopyableCode code="reply_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: replyId)</td>
 </tr>
-<tr id="parameter-includeDeleted">
-    <td><CopyableCode code="includeDeleted" /></td>
+<tr id="parameter-include_deleted">
+    <td><CopyableCode code="include_deleted" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: includeDeleted)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -305,10 +305,10 @@ kind,
 mentionedEmailAddresses,
 modifiedTime
 FROM googleworkspace.drivev3.replies
-WHERE fileId = '{{ fileId }}' -- required
-AND commentId = '{{ commentId }}' -- required
-AND replyId = '{{ replyId }}' -- required
-AND includeDeleted = '{{ includeDeleted }}'
+WHERE file_id = '{{ file_id }}' -- required
+AND comment_id = '{{ comment_id }}' -- required
+AND reply_id = '{{ reply_id }}' -- required
+AND include_deleted = '{{ include_deleted }}'
 ;
 ```
 </TabItem>
@@ -330,11 +330,11 @@ kind,
 mentionedEmailAddresses,
 modifiedTime
 FROM googleworkspace.drivev3.replies
-WHERE fileId = '{{ fileId }}' -- required
-AND commentId = '{{ commentId }}' -- required
-AND pageToken = '{{ pageToken }}'
-AND includeDeleted = '{{ includeDeleted }}'
-AND pageSize = '{{ pageSize }}'
+WHERE file_id = '{{ file_id }}' -- required
+AND comment_id = '{{ comment_id }}' -- required
+AND include_deleted = '{{ include_deleted }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -356,30 +356,30 @@ Creates a reply to a comment. For more information, see [Manage comments and rep
 
 ```sql
 INSERT INTO googleworkspace.drivev3.replies (
-data__modifiedTime,
-data__htmlContent,
-data__createdTime,
-data__content,
-data__author,
 data__action,
+data__author,
+data__content,
+data__createdTime,
+data__deleted,
+data__htmlContent,
 data__id,
 data__kind,
-data__deleted,
-fileId,
-commentId
+data__modifiedTime,
+file_id,
+comment_id
 )
 SELECT 
-'{{ modifiedTime }}',
-'{{ htmlContent }}',
-'{{ createdTime }}',
-'{{ content }}',
-'{{ author }}',
 '{{ action }}',
+'{{ author }}',
+'{{ content }}',
+'{{ createdTime }}',
+{{ deleted }},
+'{{ htmlContent }}',
 '{{ id }}',
 '{{ kind }}',
-{{ deleted }},
-'{{ fileId }}',
-'{{ commentId }}'
+'{{ modifiedTime }}',
+'{{ file_id }}',
+'{{ comment_id }}'
 RETURNING
 id,
 action,
@@ -400,42 +400,42 @@ modifiedTime
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: replies
   props:
-    - name: fileId
-      value: "{{ fileId }}"
+    - name: file_id
+      value: "{{ file_id }}"
       description: Required parameter for the replies resource.
-    - name: commentId
-      value: "{{ commentId }}"
+    - name: comment_id
+      value: "{{ comment_id }}"
       description: Required parameter for the replies resource.
-    - name: modifiedTime
-      value: "{{ modifiedTime }}"
-      description: |
-        The last time the reply was modified (RFC 3339 date-time).
-    - name: htmlContent
-      value: "{{ htmlContent }}"
-      description: |
-        Output only. The content of the reply with HTML formatting.
-    - name: createdTime
-      value: "{{ createdTime }}"
-      description: |
-        The time at which the reply was created (RFC 3339 date-time).
-    - name: content
-      value: "{{ content }}"
-      description: |
-        The plain text content of the reply. This field is used for setting the content, while \`htmlContent\` should be displayed. This field is required by the \`create\` method if no \`action\` value is specified.
-    - name: author
-      description: |
-        Information about a Drive user.
-      value:
-        emailAddress: "{{ emailAddress }}"
-        permissionId: "{{ permissionId }}"
-        photoLink: "{{ photoLink }}"
-        displayName: "{{ displayName }}"
-        kind: "{{ kind }}"
-        me: {{ me }}
     - name: action
       value: "{{ action }}"
       description: |
         The action the reply performed to the parent comment. The supported values are: * \`resolve\` * \`reopen\`
+    - name: author
+      description: |
+        Information about a Drive user.
+      value:
+        displayName: "{{ displayName }}"
+        emailAddress: "{{ emailAddress }}"
+        kind: "{{ kind }}"
+        me: {{ me }}
+        permissionId: "{{ permissionId }}"
+        photoLink: "{{ photoLink }}"
+    - name: content
+      value: "{{ content }}"
+      description: |
+        The plain text content of the reply. This field is used for setting the content, while \`htmlContent\` should be displayed. This field is required by the \`create\` method if no \`action\` value is specified.
+    - name: createdTime
+      value: "{{ createdTime }}"
+      description: |
+        The time at which the reply was created (RFC 3339 date-time).
+    - name: deleted
+      value: {{ deleted }}
+      description: |
+        Output only. Whether the reply has been deleted. A deleted reply has no content.
+    - name: htmlContent
+      value: "{{ htmlContent }}"
+      description: |
+        Output only. The content of the reply with HTML formatting.
     - name: id
       value: "{{ id }}"
       description: |
@@ -445,10 +445,10 @@ modifiedTime
       description: |
         Output only. Identifies what kind of resource this is. Value: the fixed string \`"drive#reply"\`.
       default: drive#reply
-    - name: deleted
-      value: {{ deleted }}
+    - name: modifiedTime
+      value: "{{ modifiedTime }}"
       description: |
-        Output only. Whether the reply has been deleted. A deleted reply has no content.
+        The last time the reply was modified (RFC 3339 date-time).
 `}</CodeBlock>
 
 </TabItem>
@@ -470,19 +470,19 @@ Updates a reply with patch semantics. For more information, see [Manage comments
 ```sql
 UPDATE googleworkspace.drivev3.replies
 SET 
-data__modifiedTime = '{{ modifiedTime }}',
-data__htmlContent = '{{ htmlContent }}',
-data__createdTime = '{{ createdTime }}',
-data__content = '{{ content }}',
-data__author = '{{ author }}',
 data__action = '{{ action }}',
+data__author = '{{ author }}',
+data__content = '{{ content }}',
+data__createdTime = '{{ createdTime }}',
+data__deleted = {{ deleted }},
+data__htmlContent = '{{ htmlContent }}',
 data__id = '{{ id }}',
 data__kind = '{{ kind }}',
-data__deleted = {{ deleted }}
+data__modifiedTime = '{{ modifiedTime }}'
 WHERE 
-fileId = '{{ fileId }}' --required
-AND commentId = '{{ commentId }}' --required
-AND replyId = '{{ replyId }}' --required
+file_id = '{{ file_id }}' --required
+AND comment_id = '{{ comment_id }}' --required
+AND reply_id = '{{ reply_id }}' --required
 RETURNING
 id,
 action,
@@ -514,9 +514,9 @@ Deletes a reply. For more information, see [Manage comments and replies](https:/
 
 ```sql
 DELETE FROM googleworkspace.drivev3.replies
-WHERE fileId = '{{ fileId }}' --required
-AND commentId = '{{ commentId }}' --required
-AND replyId = '{{ replyId }}' --required
+WHERE file_id = '{{ file_id }}' --required
+AND comment_id = '{{ comment_id }}' --required
+AND reply_id = '{{ reply_id }}' --required
 ;
 ```
 </TabItem>

@@ -122,14 +122,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a>, <a href="#parameter-reportsId"><code>reportsId</code></a></td>
-    <td><a href="#parameter-filter.device.displayNames"><code>filter.device.displayNames</code></a>, <a href="#parameter-filter.issue.signals"><code>filter.issue.signals</code></a>, <a href="#parameter-filter.issue.variantId"><code>filter.issue.variantId</code></a>, <a href="#parameter-filter.issue.content"><code>filter.issue.content</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-filter.issue.states"><code>filter.issue.states</code></a>, <a href="#parameter-filter.issue.state"><code>filter.issue.state</code></a>, <a href="#parameter-filter.interval.endTime"><code>filter.interval.endTime</code></a>, <a href="#parameter-filter.device.formFactors"><code>filter.device.formFactors</code></a>, <a href="#parameter-granularity"><code>granularity</code></a>, <a href="#parameter-filter.issue.errorTypes"><code>filter.issue.errorTypes</code></a>, <a href="#parameter-filter.interval.startTime"><code>filter.interval.startTime</code></a>, <a href="#parameter-filter.version.displayNames"><code>filter.version.displayNames</code></a>, <a href="#parameter-filter.issue.id"><code>filter.issue.id</code></a>, <a href="#parameter-filter.browser.displayNames"><code>filter.browser.displayNames</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-filter.operatingSystem.displayNames"><code>filter.operatingSystem.displayNames</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-apps_id"><code>apps_id</code></a>, <a href="#parameter-reports_id"><code>reports_id</code></a></td>
+    <td><a href="#parameter-filter.browser.display_names"><code>filter.browser.display_names</code></a>, <a href="#parameter-filter.device.display_names"><code>filter.device.display_names</code></a>, <a href="#parameter-filter.device.form_factors"><code>filter.device.form_factors</code></a>, <a href="#parameter-filter.interval.end_time"><code>filter.interval.end_time</code></a>, <a href="#parameter-filter.interval.start_time"><code>filter.interval.start_time</code></a>, <a href="#parameter-filter.issue.content"><code>filter.issue.content</code></a>, <a href="#parameter-filter.issue.error_types"><code>filter.issue.error_types</code></a>, <a href="#parameter-filter.issue.id"><code>filter.issue.id</code></a>, <a href="#parameter-filter.issue.signals"><code>filter.issue.signals</code></a>, <a href="#parameter-filter.issue.state"><code>filter.issue.state</code></a>, <a href="#parameter-filter.issue.states"><code>filter.issue.states</code></a>, <a href="#parameter-filter.issue.variant_id"><code>filter.issue.variant_id</code></a>, <a href="#parameter-filter.operating_system.display_names"><code>filter.operating_system.display_names</code></a>, <a href="#parameter-filter.version.display_names"><code>filter.version.display_names</code></a>, <a href="#parameter-granularity"><code>granularity</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Get a report with its computed results.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-apps_id"><code>apps_id</code></a></td>
     <td></td>
     <td>List all of the available reports.</td>
 </tr>
@@ -149,55 +149,55 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-appsId">
-    <td><CopyableCode code="appsId" /></td>
+<tr id="parameter-apps_id">
+    <td><CopyableCode code="apps_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: appsId)</td>
 </tr>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
 </tr>
-<tr id="parameter-reportsId">
-    <td><CopyableCode code="reportsId" /></td>
+<tr id="parameter-reports_id">
+    <td><CopyableCode code="reports_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: reportsId)</td>
 </tr>
-<tr id="parameter-filter.browser.displayNames">
-    <td><CopyableCode code="filter.browser.displayNames" /></td>
+<tr id="parameter-filter.browser.display_names">
+    <td><CopyableCode code="filter.browser.display_names" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: filter.browser.displayNames)</td>
 </tr>
-<tr id="parameter-filter.device.displayNames">
-    <td><CopyableCode code="filter.device.displayNames" /></td>
+<tr id="parameter-filter.device.display_names">
+    <td><CopyableCode code="filter.device.display_names" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: filter.device.displayNames)</td>
 </tr>
-<tr id="parameter-filter.device.formFactors">
-    <td><CopyableCode code="filter.device.formFactors" /></td>
+<tr id="parameter-filter.device.form_factors">
+    <td><CopyableCode code="filter.device.form_factors" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: filter.device.formFactors)</td>
 </tr>
-<tr id="parameter-filter.interval.endTime">
-    <td><CopyableCode code="filter.interval.endTime" /></td>
+<tr id="parameter-filter.interval.end_time">
+    <td><CopyableCode code="filter.interval.end_time" /></td>
     <td><code>string (google-datetime)</code></td>
-    <td></td>
+    <td> (wire: filter.interval.endTime)</td>
 </tr>
-<tr id="parameter-filter.interval.startTime">
-    <td><CopyableCode code="filter.interval.startTime" /></td>
+<tr id="parameter-filter.interval.start_time">
+    <td><CopyableCode code="filter.interval.start_time" /></td>
     <td><code>string (google-datetime)</code></td>
-    <td></td>
+    <td> (wire: filter.interval.startTime)</td>
 </tr>
 <tr id="parameter-filter.issue.content">
     <td><CopyableCode code="filter.issue.content" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-filter.issue.errorTypes">
-    <td><CopyableCode code="filter.issue.errorTypes" /></td>
+<tr id="parameter-filter.issue.error_types">
+    <td><CopyableCode code="filter.issue.error_types" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: filter.issue.errorTypes)</td>
 </tr>
 <tr id="parameter-filter.issue.id">
     <td><CopyableCode code="filter.issue.id" /></td>
@@ -219,35 +219,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-filter.issue.variantId">
-    <td><CopyableCode code="filter.issue.variantId" /></td>
+<tr id="parameter-filter.issue.variant_id">
+    <td><CopyableCode code="filter.issue.variant_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: filter.issue.variantId)</td>
 </tr>
-<tr id="parameter-filter.operatingSystem.displayNames">
-    <td><CopyableCode code="filter.operatingSystem.displayNames" /></td>
+<tr id="parameter-filter.operating_system.display_names">
+    <td><CopyableCode code="filter.operating_system.display_names" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: filter.operatingSystem.displayNames)</td>
 </tr>
-<tr id="parameter-filter.version.displayNames">
-    <td><CopyableCode code="filter.version.displayNames" /></td>
+<tr id="parameter-filter.version.display_names">
+    <td><CopyableCode code="filter.version.display_names" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: filter.version.displayNames)</td>
 </tr>
 <tr id="parameter-granularity">
     <td><CopyableCode code="granularity" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -274,26 +274,26 @@ nextPageToken,
 totalSize,
 usage
 FROM firebase.firebasecrashlytics.reports
-WHERE projectsId = '{{ projectsId }}' -- required
-AND appsId = '{{ appsId }}' -- required
-AND reportsId = '{{ reportsId }}' -- required
-AND filter.device.displayNames = '{{ filter.device.displayNames }}'
-AND filter.issue.signals = '{{ filter.issue.signals }}'
-AND filter.issue.variantId = '{{ filter.issue.variantId }}'
+WHERE projects_id = '{{ projects_id }}' -- required
+AND apps_id = '{{ apps_id }}' -- required
+AND reports_id = '{{ reports_id }}' -- required
+AND filter.browser.display_names = '{{ filter.browser.display_names }}'
+AND filter.device.display_names = '{{ filter.device.display_names }}'
+AND filter.device.form_factors = '{{ filter.device.form_factors }}'
+AND filter.interval.end_time = '{{ filter.interval.end_time }}'
+AND filter.interval.start_time = '{{ filter.interval.start_time }}'
 AND filter.issue.content = '{{ filter.issue.content }}'
-AND pageToken = '{{ pageToken }}'
-AND filter.issue.states = '{{ filter.issue.states }}'
-AND filter.issue.state = '{{ filter.issue.state }}'
-AND filter.interval.endTime = '{{ filter.interval.endTime }}'
-AND filter.device.formFactors = '{{ filter.device.formFactors }}'
-AND granularity = '{{ granularity }}'
-AND filter.issue.errorTypes = '{{ filter.issue.errorTypes }}'
-AND filter.interval.startTime = '{{ filter.interval.startTime }}'
-AND filter.version.displayNames = '{{ filter.version.displayNames }}'
+AND filter.issue.error_types = '{{ filter.issue.error_types }}'
 AND filter.issue.id = '{{ filter.issue.id }}'
-AND filter.browser.displayNames = '{{ filter.browser.displayNames }}'
-AND pageSize = '{{ pageSize }}'
-AND filter.operatingSystem.displayNames = '{{ filter.operatingSystem.displayNames }}'
+AND filter.issue.signals = '{{ filter.issue.signals }}'
+AND filter.issue.state = '{{ filter.issue.state }}'
+AND filter.issue.states = '{{ filter.issue.states }}'
+AND filter.issue.variant_id = '{{ filter.issue.variant_id }}'
+AND filter.operating_system.display_names = '{{ filter.operating_system.display_names }}'
+AND filter.version.display_names = '{{ filter.version.display_names }}'
+AND granularity = '{{ granularity }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -305,8 +305,8 @@ List all of the available reports.
 SELECT
 reports
 FROM firebase.firebasecrashlytics.reports
-WHERE projectsId = '{{ projectsId }}' -- required
-AND appsId = '{{ appsId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND apps_id = '{{ apps_id }}' -- required
 ;
 ```
 </TabItem>

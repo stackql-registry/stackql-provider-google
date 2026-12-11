@@ -112,28 +112,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-userKey"><code>userKey</code></a></td>
+    <td><a href="#parameter-user_key"><code>user_key</code></a></td>
     <td></td>
     <td>Retrieves the user's photo.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-userKey"><code>userKey</code></a></td>
+    <td><a href="#parameter-user_key"><code>user_key</code></a></td>
     <td></td>
     <td>Adds a photo for the user. This method supports [patch semantics](https://developers.google.com/workspace/admin/directory/v1/guides/performance#patch).</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-userKey"><code>userKey</code></a></td>
+    <td><a href="#parameter-user_key"><code>user_key</code></a></td>
     <td></td>
     <td>Adds a photo for the user.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-userKey"><code>userKey</code></a></td>
+    <td><a href="#parameter-user_key"><code>user_key</code></a></td>
     <td></td>
     <td>Removes the user's photo.</td>
 </tr>
@@ -153,10 +153,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-userKey">
-    <td><CopyableCode code="userKey" /></td>
+<tr id="parameter-user_key">
+    <td><CopyableCode code="user_key" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: userKey)</td>
 </tr>
 </tbody>
 </table>
@@ -184,7 +184,7 @@ photoData,
 primaryEmail,
 width
 FROM googleadmin.directory.photos
-WHERE userKey = '{{ userKey }}' -- required
+WHERE user_key = '{{ user_key }}' -- required
 ;
 ```
 </TabItem>
@@ -206,16 +206,16 @@ Adds a photo for the user. This method supports [patch semantics](https://develo
 ```sql
 UPDATE googleadmin.directory.photos
 SET 
-data__width = {{ width }},
+data__etag = '{{ etag }}',
 data__height = {{ height }},
 data__id = '{{ id }}',
-data__photoData = '{{ photoData }}',
-data__mimeType = '{{ mimeType }}',
-data__etag = '{{ etag }}',
 data__kind = '{{ kind }}',
-data__primaryEmail = '{{ primaryEmail }}'
+data__mimeType = '{{ mimeType }}',
+data__photoData = '{{ photoData }}',
+data__primaryEmail = '{{ primaryEmail }}',
+data__width = {{ width }}
 WHERE 
-userKey = '{{ userKey }}' --required
+user_key = '{{ user_key }}' --required
 RETURNING
 id,
 etag,
@@ -245,16 +245,16 @@ Adds a photo for the user.
 ```sql
 REPLACE googleadmin.directory.photos
 SET 
-data__width = {{ width }},
+data__etag = '{{ etag }}',
 data__height = {{ height }},
 data__id = '{{ id }}',
-data__photoData = '{{ photoData }}',
-data__mimeType = '{{ mimeType }}',
-data__etag = '{{ etag }}',
 data__kind = '{{ kind }}',
-data__primaryEmail = '{{ primaryEmail }}'
+data__mimeType = '{{ mimeType }}',
+data__photoData = '{{ photoData }}',
+data__primaryEmail = '{{ primaryEmail }}',
+data__width = {{ width }}
 WHERE 
-userKey = '{{ userKey }}' --required
+user_key = '{{ user_key }}' --required
 RETURNING
 id,
 etag,
@@ -283,7 +283,7 @@ Removes the user's photo.
 
 ```sql
 DELETE FROM googleadmin.directory.photos
-WHERE userKey = '{{ userKey }}' --required
+WHERE user_key = '{{ user_key }}' --required
 ;
 ```
 </TabItem>

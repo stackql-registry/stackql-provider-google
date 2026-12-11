@@ -127,29 +127,29 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-folderId"><code>folderId</code></a>, <a href="#parameter-childId"><code>childId</code></a></td>
+    <td><a href="#parameter-folder_id"><code>folder_id</code></a>, <a href="#parameter-child_id"><code>child_id</code></a></td>
     <td></td>
     <td>Gets a specific child reference.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-folderId"><code>folderId</code></a></td>
-    <td><a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-q"><code>q</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-folder_id"><code>folder_id</code></a></td>
+    <td><a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-q"><code>q</code></a></td>
     <td>Lists a folder's children.</td>
 </tr>
 <tr>
     <td><a href="#insert"><CopyableCode code="insert" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-folderId"><code>folderId</code></a></td>
-    <td><a href="#parameter-enforceSingleParent"><code>enforceSingleParent</code></a>, <a href="#parameter-supportsAllDrives"><code>supportsAllDrives</code></a>, <a href="#parameter-supportsTeamDrives"><code>supportsTeamDrives</code></a></td>
+    <td><a href="#parameter-folder_id"><code>folder_id</code></a></td>
+    <td><a href="#parameter-enforce_single_parent"><code>enforce_single_parent</code></a>, <a href="#parameter-supports_all_drives"><code>supports_all_drives</code></a>, <a href="#parameter-supports_team_drives"><code>supports_team_drives</code></a></td>
     <td>Inserts a file into a folder.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-folderId"><code>folderId</code></a>, <a href="#parameter-childId"><code>childId</code></a></td>
-    <td><a href="#parameter-enforceSingleParent"><code>enforceSingleParent</code></a></td>
+    <td><a href="#parameter-folder_id"><code>folder_id</code></a>, <a href="#parameter-child_id"><code>child_id</code></a></td>
+    <td><a href="#parameter-enforce_single_parent"><code>enforce_single_parent</code></a></td>
     <td>Removes a child from a folder.</td>
 </tr>
 </tbody>
@@ -168,50 +168,50 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-childId">
-    <td><CopyableCode code="childId" /></td>
+<tr id="parameter-child_id">
+    <td><CopyableCode code="child_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: childId)</td>
 </tr>
-<tr id="parameter-folderId">
-    <td><CopyableCode code="folderId" /></td>
+<tr id="parameter-folder_id">
+    <td><CopyableCode code="folder_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: folderId)</td>
 </tr>
-<tr id="parameter-enforceSingleParent">
-    <td><CopyableCode code="enforceSingleParent" /></td>
+<tr id="parameter-enforce_single_parent">
+    <td><CopyableCode code="enforce_single_parent" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: enforceSingleParent)</td>
 </tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: maxResults)</td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 <tr id="parameter-q">
     <td><CopyableCode code="q" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-supportsAllDrives">
-    <td><CopyableCode code="supportsAllDrives" /></td>
+<tr id="parameter-supports_all_drives">
+    <td><CopyableCode code="supports_all_drives" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: supportsAllDrives)</td>
 </tr>
-<tr id="parameter-supportsTeamDrives">
-    <td><CopyableCode code="supportsTeamDrives" /></td>
+<tr id="parameter-supports_team_drives">
+    <td><CopyableCode code="supports_team_drives" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: supportsTeamDrives)</td>
 </tr>
 </tbody>
 </table>
@@ -236,8 +236,8 @@ childLink,
 kind,
 selfLink
 FROM googleworkspace.drivev2.children
-WHERE folderId = '{{ folderId }}' -- required
-AND childId = '{{ childId }}' -- required
+WHERE folder_id = '{{ folder_id }}' -- required
+AND child_id = '{{ child_id }}' -- required
 ;
 ```
 </TabItem>
@@ -252,11 +252,11 @@ childLink,
 kind,
 selfLink
 FROM googleworkspace.drivev2.children
-WHERE folderId = '{{ folderId }}' -- required
-AND maxResults = '{{ maxResults }}'
+WHERE folder_id = '{{ folder_id }}' -- required
+AND max_results = '{{ max_results }}'
+AND order_by = '{{ order_by }}'
+AND page_token = '{{ page_token }}'
 AND q = '{{ q }}'
-AND orderBy = '{{ orderBy }}'
-AND pageToken = '{{ pageToken }}'
 ;
 ```
 </TabItem>
@@ -278,24 +278,24 @@ Inserts a file into a folder.
 
 ```sql
 INSERT INTO googleworkspace.drivev2.children (
-data__kind,
 data__childLink,
 data__id,
+data__kind,
 data__selfLink,
-folderId,
-enforceSingleParent,
-supportsAllDrives,
-supportsTeamDrives
+folder_id,
+enforce_single_parent,
+supports_all_drives,
+supports_team_drives
 )
 SELECT 
-'{{ kind }}',
 '{{ childLink }}',
 '{{ id }}',
+'{{ kind }}',
 '{{ selfLink }}',
-'{{ folderId }}',
-'{{ enforceSingleParent }}',
-'{{ supportsAllDrives }}',
-'{{ supportsTeamDrives }}'
+'{{ folder_id }}',
+'{{ enforce_single_parent }}',
+'{{ supports_all_drives }}',
+'{{ supports_team_drives }}'
 RETURNING
 id,
 childLink,
@@ -309,14 +309,9 @@ selfLink
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: children
   props:
-    - name: folderId
-      value: "{{ folderId }}"
+    - name: folder_id
+      value: "{{ folder_id }}"
       description: Required parameter for the children resource.
-    - name: kind
-      value: "{{ kind }}"
-      description: |
-        Output only. This is always \`drive#childReference\`.
-      default: drive#childReference
     - name: childLink
       value: "{{ childLink }}"
       description: |
@@ -325,16 +320,21 @@ selfLink
       value: "{{ id }}"
       description: |
         The ID of the child.
+    - name: kind
+      value: "{{ kind }}"
+      description: |
+        Output only. This is always \`drive#childReference\`.
+      default: drive#childReference
     - name: selfLink
       value: "{{ selfLink }}"
       description: |
         Output only. A link back to this reference.
-    - name: enforceSingleParent
-      value: {{ enforceSingleParent }}
-    - name: supportsAllDrives
-      value: {{ supportsAllDrives }}
-    - name: supportsTeamDrives
-      value: {{ supportsTeamDrives }}
+    - name: enforce_single_parent
+      value: {{ enforce_single_parent }}
+    - name: supports_all_drives
+      value: {{ supports_all_drives }}
+    - name: supports_team_drives
+      value: {{ supports_team_drives }}
 `}</CodeBlock>
 
 </TabItem>
@@ -355,9 +355,9 @@ Removes a child from a folder.
 
 ```sql
 DELETE FROM googleworkspace.drivev2.children
-WHERE folderId = '{{ folderId }}' --required
-AND childId = '{{ childId }}' --required
-AND enforceSingleParent = '{{ enforceSingleParent }}'
+WHERE folder_id = '{{ folder_id }}' --required
+AND child_id = '{{ child_id }}' --required
+AND enforce_single_parent = '{{ enforce_single_parent }}'
 ;
 ```
 </TabItem>

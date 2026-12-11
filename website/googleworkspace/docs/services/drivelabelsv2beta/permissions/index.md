@@ -102,35 +102,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-labelsId"><code>labelsId</code></a>, <a href="#parameter-revisionsId"><code>revisionsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-useAdminAccess"><code>useAdminAccess</code></a></td>
+    <td><a href="#parameter-labels_id"><code>labels_id</code></a>, <a href="#parameter-revisions_id"><code>revisions_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-use_admin_access"><code>use_admin_access</code></a></td>
     <td>Lists a label's permissions.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-labelsId"><code>labelsId</code></a>, <a href="#parameter-revisionsId"><code>revisionsId</code></a></td>
-    <td><a href="#parameter-useAdminAccess"><code>useAdminAccess</code></a></td>
+    <td><a href="#parameter-labels_id"><code>labels_id</code></a>, <a href="#parameter-revisions_id"><code>revisions_id</code></a></td>
+    <td><a href="#parameter-use_admin_access"><code>use_admin_access</code></a></td>
     <td>Updates a label's permissions. If a permission for the indicated principal doesn't exist, a label permission is created, otherwise the existing permission is updated. Permissions affect the label resource as a whole, aren't revisioned, and don't require publishing.</td>
 </tr>
 <tr>
     <td><a href="#batch_update"><CopyableCode code="batch_update" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-labelsId"><code>labelsId</code></a>, <a href="#parameter-revisionsId"><code>revisionsId</code></a></td>
+    <td><a href="#parameter-labels_id"><code>labels_id</code></a>, <a href="#parameter-revisions_id"><code>revisions_id</code></a></td>
     <td></td>
     <td>Updates label permissions. If a permission for the indicated principal doesn't exist, a label permission is created, otherwise the existing permission is updated. Permissions affect the label resource as a whole, aren't revisioned, and don't require publishing.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-labelsId"><code>labelsId</code></a>, <a href="#parameter-revisionsId"><code>revisionsId</code></a>, <a href="#parameter-permissionsId"><code>permissionsId</code></a></td>
-    <td><a href="#parameter-useAdminAccess"><code>useAdminAccess</code></a></td>
+    <td><a href="#parameter-labels_id"><code>labels_id</code></a>, <a href="#parameter-revisions_id"><code>revisions_id</code></a>, <a href="#parameter-permissions_id"><code>permissions_id</code></a></td>
+    <td><a href="#parameter-use_admin_access"><code>use_admin_access</code></a></td>
     <td>Deletes a label's permission. Permissions affect the label resource as a whole, aren't revisioned, and don't require publishing.</td>
 </tr>
 <tr>
     <td><a href="#batch_delete"><CopyableCode code="batch_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-labelsId"><code>labelsId</code></a>, <a href="#parameter-revisionsId"><code>revisionsId</code></a></td>
+    <td><a href="#parameter-labels_id"><code>labels_id</code></a>, <a href="#parameter-revisions_id"><code>revisions_id</code></a></td>
     <td></td>
     <td>Deletes label permissions. Permissions affect the label resource as a whole, aren't revisioned, and don't require publishing.</td>
 </tr>
@@ -150,35 +150,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-labelsId">
-    <td><CopyableCode code="labelsId" /></td>
+<tr id="parameter-labels_id">
+    <td><CopyableCode code="labels_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: labelsId)</td>
 </tr>
-<tr id="parameter-permissionsId">
-    <td><CopyableCode code="permissionsId" /></td>
+<tr id="parameter-permissions_id">
+    <td><CopyableCode code="permissions_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: permissionsId)</td>
 </tr>
-<tr id="parameter-revisionsId">
-    <td><CopyableCode code="revisionsId" /></td>
+<tr id="parameter-revisions_id">
+    <td><CopyableCode code="revisions_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: revisionsId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-useAdminAccess">
-    <td><CopyableCode code="useAdminAccess" /></td>
+<tr id="parameter-use_admin_access">
+    <td><CopyableCode code="use_admin_access" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: useAdminAccess)</td>
 </tr>
 </tbody>
 </table>
@@ -204,11 +204,11 @@ group,
 person,
 role
 FROM googleworkspace.drivelabelsv2beta.permissions
-WHERE labelsId = '{{ labelsId }}' -- required
-AND revisionsId = '{{ revisionsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND useAdminAccess = '{{ useAdminAccess }}'
+WHERE labels_id = '{{ labels_id }}' -- required
+AND revisions_id = '{{ revisions_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND use_admin_access = '{{ use_admin_access }}'
 ;
 ```
 </TabItem>
@@ -230,26 +230,26 @@ Updates a label's permissions. If a permission for the indicated principal doesn
 
 ```sql
 INSERT INTO googleworkspace.drivelabelsv2beta.permissions (
-data__role,
-data__name,
-data__person,
 data__audience,
 data__email,
 data__group,
-labelsId,
-revisionsId,
-useAdminAccess
+data__name,
+data__person,
+data__role,
+labels_id,
+revisions_id,
+use_admin_access
 )
 SELECT 
-'{{ role }}',
-'{{ name }}',
-'{{ person }}',
 '{{ audience }}',
 '{{ email }}',
 '{{ group }}',
-'{{ labelsId }}',
-'{{ revisionsId }}',
-'{{ useAdminAccess }}'
+'{{ name }}',
+'{{ person }}',
+'{{ role }}',
+'{{ labels_id }}',
+'{{ revisions_id }}',
+'{{ use_admin_access }}'
 RETURNING
 name,
 audience,
@@ -265,25 +265,12 @@ role
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: permissions
   props:
-    - name: labelsId
-      value: "{{ labelsId }}"
+    - name: labels_id
+      value: "{{ labels_id }}"
       description: Required parameter for the permissions resource.
-    - name: revisionsId
-      value: "{{ revisionsId }}"
+    - name: revisions_id
+      value: "{{ revisions_id }}"
       description: Required parameter for the permissions resource.
-    - name: role
-      value: "{{ role }}"
-      description: |
-        The role the principal should have.
-      valid_values: ['LABEL_ROLE_UNSPECIFIED', 'READER', 'APPLIER', 'ORGANIZER', 'EDITOR']
-    - name: name
-      value: "{{ name }}"
-      description: |
-        Resource name of this permission.
-    - name: person
-      value: "{{ person }}"
-      description: |
-        Person resource name.
     - name: audience
       value: "{{ audience }}"
       description: |
@@ -296,8 +283,21 @@ role
       value: "{{ group }}"
       description: |
         Group resource name.
-    - name: useAdminAccess
-      value: {{ useAdminAccess }}
+    - name: name
+      value: "{{ name }}"
+      description: |
+        Resource name of this permission.
+    - name: person
+      value: "{{ person }}"
+      description: |
+        Person resource name.
+    - name: role
+      value: "{{ role }}"
+      description: |
+        The role the principal should have.
+      valid_values: ['LABEL_ROLE_UNSPECIFIED', 'READER', 'APPLIER', 'ORGANIZER', 'EDITOR']
+    - name: use_admin_access
+      value: {{ use_admin_access }}
 `}</CodeBlock>
 
 </TabItem>
@@ -322,8 +322,8 @@ SET
 data__requests = '{{ requests }}',
 data__useAdminAccess = {{ useAdminAccess }}
 WHERE 
-labelsId = '{{ labelsId }}' --required
-AND revisionsId = '{{ revisionsId }}' --required
+labels_id = '{{ labels_id }}' --required
+AND revisions_id = '{{ revisions_id }}' --required
 RETURNING
 permissions;
 ```
@@ -346,10 +346,10 @@ Deletes a label's permission. Permissions affect the label resource as a whole, 
 
 ```sql
 DELETE FROM googleworkspace.drivelabelsv2beta.permissions
-WHERE labelsId = '{{ labelsId }}' --required
-AND revisionsId = '{{ revisionsId }}' --required
-AND permissionsId = '{{ permissionsId }}' --required
-AND useAdminAccess = '{{ useAdminAccess }}'
+WHERE labels_id = '{{ labels_id }}' --required
+AND revisions_id = '{{ revisions_id }}' --required
+AND permissions_id = '{{ permissions_id }}' --required
+AND use_admin_access = '{{ use_admin_access }}'
 ;
 ```
 </TabItem>
@@ -359,8 +359,8 @@ Deletes label permissions. Permissions affect the label resource as a whole, are
 
 ```sql
 DELETE FROM googleworkspace.drivelabelsv2beta.permissions
-WHERE labelsId = '{{ labelsId }}' --required
-AND revisionsId = '{{ revisionsId }}' --required
+WHERE labels_id = '{{ labels_id }}' --required
+AND revisions_id = '{{ revisions_id }}' --required
 ;
 ```
 </TabItem>

@@ -87,7 +87,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="teamDrive" /></td>
     <td><code>object</code></td>
-    <td>Deprecated: use the drive collection instead. Next ID: 33 (id: TeamDrive)</td>
+    <td>Deprecated: Use `drive` instead. (id: TeamDrive)</td>
 </tr>
 <tr>
     <td><CopyableCode code="teamDriveId" /></td>
@@ -127,15 +127,15 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-pageToken"><code>pageToken</code></a></td>
-    <td><a href="#parameter-supportsAllDrives"><code>supportsAllDrives</code></a>, <a href="#parameter-teamDriveId"><code>teamDriveId</code></a>, <a href="#parameter-includeLabels"><code>includeLabels</code></a>, <a href="#parameter-spaces"><code>spaces</code></a>, <a href="#parameter-restrictToMyDrive"><code>restrictToMyDrive</code></a>, <a href="#parameter-includeCorpusRemovals"><code>includeCorpusRemovals</code></a>, <a href="#parameter-includeItemsFromAllDrives"><code>includeItemsFromAllDrives</code></a>, <a href="#parameter-supportsTeamDrives"><code>supportsTeamDrives</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-includeTeamDriveItems"><code>includeTeamDriveItems</code></a>, <a href="#parameter-driveId"><code>driveId</code></a>, <a href="#parameter-includeRemoved"><code>includeRemoved</code></a>, <a href="#parameter-includePermissionsForView"><code>includePermissionsForView</code></a></td>
+    <td><a href="#parameter-page_token"><code>page_token</code></a></td>
+    <td><a href="#parameter-drive_id"><code>drive_id</code></a>, <a href="#parameter-include_corpus_removals"><code>include_corpus_removals</code></a>, <a href="#parameter-include_items_from_all_drives"><code>include_items_from_all_drives</code></a>, <a href="#parameter-include_labels"><code>include_labels</code></a>, <a href="#parameter-include_permissions_for_view"><code>include_permissions_for_view</code></a>, <a href="#parameter-include_removed"><code>include_removed</code></a>, <a href="#parameter-include_team_drive_items"><code>include_team_drive_items</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-restrict_to_my_drive"><code>restrict_to_my_drive</code></a>, <a href="#parameter-spaces"><code>spaces</code></a>, <a href="#parameter-supports_all_drives"><code>supports_all_drives</code></a>, <a href="#parameter-supports_team_drives"><code>supports_team_drives</code></a>, <a href="#parameter-team_drive_id"><code>team_drive_id</code></a></td>
     <td>Lists the changes for a user or shared drive. For more information, see [Retrieve changes](https://developers.google.com/workspace/drive/api/guides/manage-changes).</td>
 </tr>
 <tr>
     <td><a href="#watch"><CopyableCode code="watch" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-pageToken"><code>pageToken</code></a></td>
-    <td><a href="#parameter-includeTeamDriveItems"><code>includeTeamDriveItems</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-supportsTeamDrives"><code>supportsTeamDrives</code></a>, <a href="#parameter-includeRemoved"><code>includeRemoved</code></a>, <a href="#parameter-includePermissionsForView"><code>includePermissionsForView</code></a>, <a href="#parameter-driveId"><code>driveId</code></a>, <a href="#parameter-includeLabels"><code>includeLabels</code></a>, <a href="#parameter-supportsAllDrives"><code>supportsAllDrives</code></a>, <a href="#parameter-teamDriveId"><code>teamDriveId</code></a>, <a href="#parameter-includeCorpusRemovals"><code>includeCorpusRemovals</code></a>, <a href="#parameter-restrictToMyDrive"><code>restrictToMyDrive</code></a>, <a href="#parameter-includeItemsFromAllDrives"><code>includeItemsFromAllDrives</code></a>, <a href="#parameter-spaces"><code>spaces</code></a></td>
+    <td><a href="#parameter-driveId"><code>driveId</code></a>, <a href="#parameter-includeCorpusRemovals"><code>includeCorpusRemovals</code></a>, <a href="#parameter-includeItemsFromAllDrives"><code>includeItemsFromAllDrives</code></a>, <a href="#parameter-includeLabels"><code>includeLabels</code></a>, <a href="#parameter-includePermissionsForView"><code>includePermissionsForView</code></a>, <a href="#parameter-includeRemoved"><code>includeRemoved</code></a>, <a href="#parameter-includeTeamDriveItems"><code>includeTeamDriveItems</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-restrictToMyDrive"><code>restrictToMyDrive</code></a>, <a href="#parameter-spaces"><code>spaces</code></a>, <a href="#parameter-supportsAllDrives"><code>supportsAllDrives</code></a>, <a href="#parameter-supportsTeamDrives"><code>supportsTeamDrives</code></a>, <a href="#parameter-teamDriveId"><code>teamDriveId</code></a></td>
     <td>Subscribes to changes for a user. For more information, see [Notifications for resource changes](https://developers.google.com/workspace/drive/api/guides/push).</td>
 </tr>
 </tbody>
@@ -159,10 +159,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
+    <td><code>string</code></td>
+    <td> (wire: pageToken)</td>
+</tr>
 <tr id="parameter-driveId">
     <td><CopyableCode code="driveId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-drive_id">
+    <td><CopyableCode code="drive_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: driveId)</td>
 </tr>
 <tr id="parameter-includeCorpusRemovals">
     <td><CopyableCode code="includeCorpusRemovals" /></td>
@@ -194,15 +204,55 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>boolean</code></td>
     <td></td>
 </tr>
+<tr id="parameter-include_corpus_removals">
+    <td><CopyableCode code="include_corpus_removals" /></td>
+    <td><code>boolean</code></td>
+    <td> (wire: includeCorpusRemovals)</td>
+</tr>
+<tr id="parameter-include_items_from_all_drives">
+    <td><CopyableCode code="include_items_from_all_drives" /></td>
+    <td><code>boolean</code></td>
+    <td> (wire: includeItemsFromAllDrives)</td>
+</tr>
+<tr id="parameter-include_labels">
+    <td><CopyableCode code="include_labels" /></td>
+    <td><code>string</code></td>
+    <td> (wire: includeLabels)</td>
+</tr>
+<tr id="parameter-include_permissions_for_view">
+    <td><CopyableCode code="include_permissions_for_view" /></td>
+    <td><code>string</code></td>
+    <td> (wire: includePermissionsForView)</td>
+</tr>
+<tr id="parameter-include_removed">
+    <td><CopyableCode code="include_removed" /></td>
+    <td><code>boolean</code></td>
+    <td> (wire: includeRemoved)</td>
+</tr>
+<tr id="parameter-include_team_drive_items">
+    <td><CopyableCode code="include_team_drive_items" /></td>
+    <td><code>boolean</code></td>
+    <td> (wire: includeTeamDriveItems)</td>
+</tr>
 <tr id="parameter-pageSize">
     <td><CopyableCode code="pageSize" /></td>
     <td><code>integer (int32)</code></td>
     <td></td>
 </tr>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
+    <td><code>integer (int32)</code></td>
+    <td> (wire: pageSize)</td>
+</tr>
 <tr id="parameter-restrictToMyDrive">
     <td><CopyableCode code="restrictToMyDrive" /></td>
     <td><code>boolean</code></td>
     <td></td>
+</tr>
+<tr id="parameter-restrict_to_my_drive">
+    <td><CopyableCode code="restrict_to_my_drive" /></td>
+    <td><code>boolean</code></td>
+    <td> (wire: restrictToMyDrive)</td>
 </tr>
 <tr id="parameter-spaces">
     <td><CopyableCode code="spaces" /></td>
@@ -219,10 +269,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>boolean</code></td>
     <td></td>
 </tr>
+<tr id="parameter-supports_all_drives">
+    <td><CopyableCode code="supports_all_drives" /></td>
+    <td><code>boolean</code></td>
+    <td> (wire: supportsAllDrives)</td>
+</tr>
+<tr id="parameter-supports_team_drives">
+    <td><CopyableCode code="supports_team_drives" /></td>
+    <td><code>boolean</code></td>
+    <td> (wire: supportsTeamDrives)</td>
+</tr>
 <tr id="parameter-teamDriveId">
     <td><CopyableCode code="teamDriveId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-team_drive_id">
+    <td><CopyableCode code="team_drive_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: teamDriveId)</td>
 </tr>
 </tbody>
 </table>
@@ -253,20 +318,20 @@ teamDriveId,
 time,
 type
 FROM googleworkspace.drivev3.changes
-WHERE pageToken = '{{ pageToken }}' -- required
-AND supportsAllDrives = '{{ supportsAllDrives }}'
-AND teamDriveId = '{{ teamDriveId }}'
-AND includeLabels = '{{ includeLabels }}'
+WHERE page_token = '{{ page_token }}' -- required
+AND drive_id = '{{ drive_id }}'
+AND include_corpus_removals = '{{ include_corpus_removals }}'
+AND include_items_from_all_drives = '{{ include_items_from_all_drives }}'
+AND include_labels = '{{ include_labels }}'
+AND include_permissions_for_view = '{{ include_permissions_for_view }}'
+AND include_removed = '{{ include_removed }}'
+AND include_team_drive_items = '{{ include_team_drive_items }}'
+AND page_size = '{{ page_size }}'
+AND restrict_to_my_drive = '{{ restrict_to_my_drive }}'
 AND spaces = '{{ spaces }}'
-AND restrictToMyDrive = '{{ restrictToMyDrive }}'
-AND includeCorpusRemovals = '{{ includeCorpusRemovals }}'
-AND includeItemsFromAllDrives = '{{ includeItemsFromAllDrives }}'
-AND supportsTeamDrives = '{{ supportsTeamDrives }}'
-AND pageSize = '{{ pageSize }}'
-AND includeTeamDriveItems = '{{ includeTeamDriveItems }}'
-AND driveId = '{{ driveId }}'
-AND includeRemoved = '{{ includeRemoved }}'
-AND includePermissionsForView = '{{ includePermissionsForView }}'
+AND supports_all_drives = '{{ supports_all_drives }}'
+AND supports_team_drives = '{{ supports_team_drives }}'
+AND team_drive_id = '{{ team_drive_id }}'
 ;
 ```
 </TabItem>
@@ -274,6 +339,8 @@ AND includePermissionsForView = '{{ includePermissionsForView }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="watch"
@@ -288,31 +355,31 @@ Subscribes to changes for a user. For more information, see [Notifications for r
 ```sql
 EXEC googleworkspace.drivev3.changes.watch 
 @pageToken='{{ pageToken }}' --required, 
+@driveId='{{ driveId }}', 
+@includeCorpusRemovals={{ includeCorpusRemovals }}, 
+@includeItemsFromAllDrives={{ includeItemsFromAllDrives }}, 
+@includeLabels='{{ includeLabels }}', 
+@includePermissionsForView='{{ includePermissionsForView }}', 
+@includeRemoved={{ includeRemoved }}, 
 @includeTeamDriveItems={{ includeTeamDriveItems }}, 
 @pageSize='{{ pageSize }}', 
-@supportsTeamDrives={{ supportsTeamDrives }}, 
-@includeRemoved={{ includeRemoved }}, 
-@includePermissionsForView='{{ includePermissionsForView }}', 
-@driveId='{{ driveId }}', 
-@includeLabels='{{ includeLabels }}', 
-@supportsAllDrives={{ supportsAllDrives }}, 
-@teamDriveId='{{ teamDriveId }}', 
-@includeCorpusRemovals={{ includeCorpusRemovals }}, 
 @restrictToMyDrive={{ restrictToMyDrive }}, 
-@includeItemsFromAllDrives={{ includeItemsFromAllDrives }}, 
-@spaces='{{ spaces }}' 
+@spaces='{{ spaces }}', 
+@supportsAllDrives={{ supportsAllDrives }}, 
+@supportsTeamDrives={{ supportsTeamDrives }}, 
+@teamDriveId='{{ teamDriveId }}' 
 @@json=
 '{
-"token": "{{ token }}", 
-"params": "{{ params }}", 
 "address": "{{ address }}", 
-"payload": {{ payload }}, 
-"resourceId": "{{ resourceId }}", 
+"expiration": "{{ expiration }}", 
 "id": "{{ id }}", 
 "kind": "{{ kind }}", 
-"type": "{{ type }}", 
+"params": "{{ params }}", 
+"payload": {{ payload }}, 
+"resourceId": "{{ resourceId }}", 
 "resourceUri": "{{ resourceUri }}", 
-"expiration": "{{ expiration }}"
+"token": "{{ token }}", 
+"type": "{{ type }}"
 }'
 ;
 ```

@@ -87,21 +87,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-userKey"><code>userKey</code></a></td>
+    <td><a href="#parameter-user_key"><code>user_key</code></a></td>
     <td><a href="#parameter-event"><code>event</code></a></td>
     <td>Lists all aliases for a user.</td>
 </tr>
 <tr>
     <td><a href="#insert"><CopyableCode code="insert" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-userKey"><code>userKey</code></a></td>
+    <td><a href="#parameter-user_key"><code>user_key</code></a></td>
     <td></td>
     <td>Adds an alias.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-userKey"><code>userKey</code></a>, <a href="#parameter-alias"><code>alias</code></a></td>
+    <td><a href="#parameter-user_key"><code>user_key</code></a>, <a href="#parameter-alias"><code>alias</code></a></td>
     <td></td>
     <td>Removes an alias.</td>
 </tr>
@@ -138,6 +138,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-user_key">
+    <td><CopyableCode code="user_key" /></td>
+    <td><code>string</code></td>
+    <td> (wire: userKey)</td>
+</tr>
 <tr id="parameter-event">
     <td><CopyableCode code="event" /></td>
     <td><code>string</code></td>
@@ -164,7 +169,7 @@ aliases,
 etag,
 kind
 FROM googleadmin.directory.aliases
-WHERE userKey = '{{ userKey }}' -- required
+WHERE user_key = '{{ user_key }}' -- required
 AND event = '{{ event }}'
 ;
 ```
@@ -187,20 +192,20 @@ Adds an alias.
 
 ```sql
 INSERT INTO googleadmin.directory.aliases (
-data__id,
 data__alias,
-data__primaryEmail,
-data__kind,
 data__etag,
-userKey
+data__id,
+data__kind,
+data__primaryEmail,
+user_key
 )
 SELECT 
-'{{ id }}',
 '{{ alias }}',
-'{{ primaryEmail }}',
-'{{ kind }}',
 '{{ etag }}',
-'{{ userKey }}'
+'{{ id }}',
+'{{ kind }}',
+'{{ primaryEmail }}',
+'{{ user_key }}'
 RETURNING
 id,
 alias,
@@ -215,20 +220,20 @@ primaryEmail
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: aliases
   props:
-    - name: userKey
-      value: "{{ userKey }}"
+    - name: user_key
+      value: "{{ user_key }}"
       description: Required parameter for the aliases resource.
-    - name: id
-      value: "{{ id }}"
     - name: alias
       value: "{{ alias }}"
-    - name: primaryEmail
-      value: "{{ primaryEmail }}"
+    - name: etag
+      value: "{{ etag }}"
+    - name: id
+      value: "{{ id }}"
     - name: kind
       value: "{{ kind }}"
       default: admin#directory#alias
-    - name: etag
-      value: "{{ etag }}"
+    - name: primaryEmail
+      value: "{{ primaryEmail }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -249,7 +254,7 @@ Removes an alias.
 
 ```sql
 DELETE FROM googleadmin.directory.aliases
-WHERE userKey = '{{ userKey }}' --required
+WHERE user_key = '{{ user_key }}' --required
 AND alias = '{{ alias }}' --required
 ;
 ```
@@ -258,6 +263,8 @@ AND alias = '{{ alias }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="watch"
@@ -276,15 +283,15 @@ EXEC googleadmin.directory.aliases.watch
 @@json=
 '{
 "address": "{{ address }}", 
-"token": "{{ token }}", 
-"resourceId": "{{ resourceId }}", 
-"params": "{{ params }}", 
-"type": "{{ type }}", 
-"kind": "{{ kind }}", 
+"expiration": "{{ expiration }}", 
 "id": "{{ id }}", 
-"resourceUri": "{{ resourceUri }}", 
+"kind": "{{ kind }}", 
+"params": "{{ params }}", 
 "payload": {{ payload }}, 
-"expiration": "{{ expiration }}"
+"resourceId": "{{ resourceId }}", 
+"resourceUri": "{{ resourceUri }}", 
+"token": "{{ token }}", 
+"type": "{{ type }}"
 }'
 ;
 ```
