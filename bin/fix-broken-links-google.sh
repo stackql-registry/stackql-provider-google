@@ -157,4 +157,10 @@ sed -i 's|\[`predictionClass`\](#Version.FIELDS.prediction_class)|`predictionCla
 sed -i 's|\[`runtimeVersion`\](#Version.FIELDS.runtime_version)|`runtimeVersion`|g' "website/google/docs/services/ml/versions/index.md"
 sed -i 's|\[`packageUris` field\](#Version.FIELDS.package_uris)|`packageUris` field|g' "website/google/docs/services/ml/versions/index.md"
 
+# Kubernetes moved its annotations page and the old user-guide URL returns 404.
+# Discovery descriptions still carry the old URL (saasservicemgmt today), so fix it tree-wide.
+grep -rl 'https://kubernetes.io/docs/user-guide/annotations' "$DOCS_DIR" | while read -r file_path; do
+    sed -i 's|https://kubernetes.io/docs/user-guide/annotations|https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations|g' "$file_path"
+done
+
 echo "=== Processing complete ==="
