@@ -7,3 +7,9 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  # The build container was OOM-killed (exit 137) once the docs passed ~2400
+  # pages / 35 MB. Docusaurus sizes its static-generation worker pool from the
+  # CPU count the container reports, not its memory, and each worker may grow
+  # to ~1 GB before it is recycled - cap the pool and its async concurrency.
+  DOCUSAURUS_SSG_WORKER_THREAD_COUNT = "2"
+  DOCUSAURUS_SSR_CONCURRENCY = "8"
