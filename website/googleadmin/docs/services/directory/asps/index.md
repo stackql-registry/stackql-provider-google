@@ -137,21 +137,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-userKey"><code>userKey</code></a>, <a href="#parameter-codeId"><code>codeId</code></a></td>
+    <td><a href="#parameter-user_key"><code>user_key</code></a>, <a href="#parameter-code_id"><code>code_id</code></a></td>
     <td></td>
     <td>Gets information about an ASP issued by a user.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-userKey"><code>userKey</code></a></td>
+    <td><a href="#parameter-user_key"><code>user_key</code></a></td>
     <td></td>
     <td>Lists the ASPs issued by a user.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-userKey"><code>userKey</code></a>, <a href="#parameter-codeId"><code>codeId</code></a></td>
+    <td><a href="#parameter-user_key"><code>user_key</code></a>, <a href="#parameter-code_id"><code>code_id</code></a></td>
     <td></td>
     <td>Deletes an ASP issued by a user.</td>
 </tr>
@@ -171,15 +171,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-codeId">
-    <td><CopyableCode code="codeId" /></td>
+<tr id="parameter-code_id">
+    <td><CopyableCode code="code_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: codeId)</td>
 </tr>
-<tr id="parameter-userKey">
-    <td><CopyableCode code="userKey" /></td>
+<tr id="parameter-user_key">
+    <td><CopyableCode code="user_key" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: userKey)</td>
 </tr>
 </tbody>
 </table>
@@ -207,8 +207,8 @@ kind,
 lastTimeUsed,
 userKey
 FROM googleadmin.directory.asps
-WHERE userKey = '{{ userKey }}' -- required
-AND codeId = '{{ codeId }}' -- required
+WHERE user_key = '{{ user_key }}' -- required
+AND code_id = '{{ code_id }}' -- required
 ;
 ```
 </TabItem>
@@ -222,7 +222,7 @@ etag,
 items,
 kind
 FROM googleadmin.directory.asps
-WHERE userKey = '{{ userKey }}' -- required
+WHERE user_key = '{{ user_key }}' -- required
 ;
 ```
 </TabItem>
@@ -243,8 +243,8 @@ Deletes an ASP issued by a user.
 
 ```sql
 DELETE FROM googleadmin.directory.asps
-WHERE userKey = '{{ userKey }}' --required
-AND codeId = '{{ codeId }}' --required
+WHERE user_key = '{{ user_key }}' --required
+AND code_id = '{{ code_id }}' --required
 ;
 ```
 </TabItem>

@@ -227,7 +227,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-appId"><code>appId</code></a></td>
+    <td><a href="#parameter-app_id"><code>app_id</code></a></td>
     <td></td>
     <td>Gets a specific app. For more information, see [Return user info](https://developers.google.com/workspace/drive/api/guides/user-info).</td>
 </tr>
@@ -235,7 +235,7 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
-    <td><a href="#parameter-languageCode"><code>languageCode</code></a>, <a href="#parameter-appFilterMimeTypes"><code>appFilterMimeTypes</code></a>, <a href="#parameter-appFilterExtensions"><code>appFilterExtensions</code></a></td>
+    <td><a href="#parameter-app_filter_extensions"><code>app_filter_extensions</code></a>, <a href="#parameter-app_filter_mime_types"><code>app_filter_mime_types</code></a>, <a href="#parameter-language_code"><code>language_code</code></a></td>
     <td>Lists a user's installed apps. For more information, see [Return user info](https://developers.google.com/workspace/drive/api/guides/user-info).</td>
 </tr>
 </tbody>
@@ -254,25 +254,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-appId">
-    <td><CopyableCode code="appId" /></td>
+<tr id="parameter-app_id">
+    <td><CopyableCode code="app_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: appId)</td>
 </tr>
-<tr id="parameter-appFilterExtensions">
-    <td><CopyableCode code="appFilterExtensions" /></td>
+<tr id="parameter-app_filter_extensions">
+    <td><CopyableCode code="app_filter_extensions" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: appFilterExtensions)</td>
 </tr>
-<tr id="parameter-appFilterMimeTypes">
-    <td><CopyableCode code="appFilterMimeTypes" /></td>
+<tr id="parameter-app_filter_mime_types">
+    <td><CopyableCode code="app_filter_mime_types" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: appFilterMimeTypes)</td>
 </tr>
-<tr id="parameter-languageCode">
-    <td><CopyableCode code="languageCode" /></td>
+<tr id="parameter-language_code">
+    <td><CopyableCode code="language_code" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: languageCode)</td>
 </tr>
 </tbody>
 </table>
@@ -317,7 +317,7 @@ supportsMultiOpen,
 supportsOfflineCreate,
 useByDefault
 FROM googleworkspace.drivev3.apps
-WHERE appId = '{{ appId }}' -- required
+WHERE app_id = '{{ app_id }}' -- required
 ;
 ```
 </TabItem>
@@ -332,9 +332,9 @@ items,
 kind,
 selfLink
 FROM googleworkspace.drivev3.apps
-WHERE languageCode = '{{ languageCode }}'
-AND appFilterMimeTypes = '{{ appFilterMimeTypes }}'
-AND appFilterExtensions = '{{ appFilterExtensions }}'
+WHERE app_filter_extensions = '{{ app_filter_extensions }}'
+AND app_filter_mime_types = '{{ app_filter_mime_types }}'
+AND language_code = '{{ language_code }}'
 ;
 ```
 </TabItem>

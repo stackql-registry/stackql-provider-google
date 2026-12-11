@@ -83,7 +83,7 @@ The following methods are available for this resource:
     <td><a href="#get_start_page_token"><CopyableCode code="get_start_page_token" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
-    <td><a href="#parameter-supportsTeamDrives"><code>supportsTeamDrives</code></a>, <a href="#parameter-teamDriveId"><code>teamDriveId</code></a>, <a href="#parameter-driveId"><code>driveId</code></a>, <a href="#parameter-supportsAllDrives"><code>supportsAllDrives</code></a></td>
+    <td><a href="#parameter-drive_id"><code>drive_id</code></a>, <a href="#parameter-supports_all_drives"><code>supports_all_drives</code></a>, <a href="#parameter-supports_team_drives"><code>supports_team_drives</code></a>, <a href="#parameter-team_drive_id"><code>team_drive_id</code></a></td>
     <td>Gets the starting pageToken for listing future changes. For more information, see [Retrieve changes](https://developers.google.com/workspace/drive/api/guides/manage-changes).</td>
 </tr>
 </tbody>
@@ -102,25 +102,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-driveId">
-    <td><CopyableCode code="driveId" /></td>
+<tr id="parameter-drive_id">
+    <td><CopyableCode code="drive_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: driveId)</td>
 </tr>
-<tr id="parameter-supportsAllDrives">
-    <td><CopyableCode code="supportsAllDrives" /></td>
+<tr id="parameter-supports_all_drives">
+    <td><CopyableCode code="supports_all_drives" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: supportsAllDrives)</td>
 </tr>
-<tr id="parameter-supportsTeamDrives">
-    <td><CopyableCode code="supportsTeamDrives" /></td>
+<tr id="parameter-supports_team_drives">
+    <td><CopyableCode code="supports_team_drives" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: supportsTeamDrives)</td>
 </tr>
-<tr id="parameter-teamDriveId">
-    <td><CopyableCode code="teamDriveId" /></td>
+<tr id="parameter-team_drive_id">
+    <td><CopyableCode code="team_drive_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: teamDriveId)</td>
 </tr>
 </tbody>
 </table>
@@ -142,10 +142,10 @@ SELECT
 kind,
 startPageToken
 FROM googleworkspace.drivev3.changes_start_page_token
-WHERE supportsTeamDrives = '{{ supportsTeamDrives }}'
-AND teamDriveId = '{{ teamDriveId }}'
-AND driveId = '{{ driveId }}'
-AND supportsAllDrives = '{{ supportsAllDrives }}'
+WHERE drive_id = '{{ drive_id }}'
+AND supports_all_drives = '{{ supports_all_drives }}'
+AND supports_team_drives = '{{ supports_team_drives }}'
+AND team_drive_id = '{{ team_drive_id }}'
 ;
 ```
 </TabItem>

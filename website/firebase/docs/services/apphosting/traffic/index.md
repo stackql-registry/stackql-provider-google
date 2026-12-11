@@ -127,15 +127,15 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-backendsId"><code>backendsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-backends_id"><code>backends_id</code></a></td>
     <td></td>
     <td>Gets information about a backend's traffic.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-backendsId"><code>backendsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-backends_id"><code>backends_id</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Updates a backend's traffic.</td>
 </tr>
 </tbody>
@@ -154,35 +154,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-backendsId">
-    <td><CopyableCode code="backendsId" /></td>
+<tr id="parameter-backends_id">
+    <td><CopyableCode code="backends_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: backendsId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
-<tr id="parameter-validateOnly">
-    <td><CopyableCode code="validateOnly" /></td>
+<tr id="parameter-validate_only">
+    <td><CopyableCode code="validate_only" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: validateOnly)</td>
 </tr>
 </tbody>
 </table>
@@ -213,9 +213,9 @@ target,
 uid,
 updateTime
 FROM firebase.apphosting.traffic
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND backendsId = '{{ backendsId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND backends_id = '{{ backends_id }}' -- required
 ;
 ```
 </TabItem>
@@ -237,18 +237,18 @@ Updates a backend's traffic.
 ```sql
 UPDATE firebase.apphosting.traffic
 SET 
-data__rolloutPolicy = '{{ rolloutPolicy }}',
-data__target = '{{ target }}',
 data__annotations = '{{ annotations }}',
+data__labels = '{{ labels }}',
 data__name = '{{ name }}',
-data__labels = '{{ labels }}'
+data__rolloutPolicy = '{{ rolloutPolicy }}',
+data__target = '{{ target }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND backendsId = '{{ backendsId }}' --required
-AND updateMask = '{{ updateMask}}'
-AND validateOnly = {{ validateOnly}}
-AND requestId = '{{ requestId}}'
+projects_id = '{{ projects_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND backends_id = '{{ backends_id }}' --required
+AND request_id = '{{ request_id}}'
+AND update_mask = '{{ update_mask}}'
+AND validate_only = {{ validate_only}}
 RETURNING
 name,
 done,

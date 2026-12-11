@@ -112,14 +112,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-historyId"><code>historyId</code></a>, <a href="#parameter-executionId"><code>executionId</code></a>, <a href="#parameter-clusterId"><code>clusterId</code></a></td>
+    <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-history_id"><code>history_id</code></a>, <a href="#parameter-execution_id"><code>execution_id</code></a>, <a href="#parameter-cluster_id"><code>cluster_id</code></a></td>
     <td></td>
     <td>Retrieves a single screenshot cluster by its ID</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-historyId"><code>historyId</code></a>, <a href="#parameter-executionId"><code>executionId</code></a></td>
+    <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-history_id"><code>history_id</code></a>, <a href="#parameter-execution_id"><code>execution_id</code></a></td>
     <td></td>
     <td>Lists Screenshot Clusters Returns the list of screenshot clusters corresponding to an execution. Screenshot clusters are created after the execution is finished. Clusters are created from a set of screenshots. Between any two screenshots, a matching score is calculated based off their metadata that determines how similar they are. Screenshots are placed in the cluster that has screens which have the highest matching scores.</td>
 </tr>
@@ -139,25 +139,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-clusterId">
-    <td><CopyableCode code="clusterId" /></td>
+<tr id="parameter-cluster_id">
+    <td><CopyableCode code="cluster_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: clusterId)</td>
 </tr>
-<tr id="parameter-executionId">
-    <td><CopyableCode code="executionId" /></td>
+<tr id="parameter-execution_id">
+    <td><CopyableCode code="execution_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: executionId)</td>
 </tr>
-<tr id="parameter-historyId">
-    <td><CopyableCode code="historyId" /></td>
+<tr id="parameter-history_id">
+    <td><CopyableCode code="history_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: historyId)</td>
 </tr>
-<tr id="parameter-projectId">
-    <td><CopyableCode code="projectId" /></td>
+<tr id="parameter-project_id">
+    <td><CopyableCode code="project_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectId)</td>
 </tr>
 </tbody>
 </table>
@@ -182,10 +182,10 @@ clusterId,
 keyScreen,
 screens
 FROM firebase.toolresults.clusters
-WHERE projectId = '{{ projectId }}' -- required
-AND historyId = '{{ historyId }}' -- required
-AND executionId = '{{ executionId }}' -- required
-AND clusterId = '{{ clusterId }}' -- required
+WHERE project_id = '{{ project_id }}' -- required
+AND history_id = '{{ history_id }}' -- required
+AND execution_id = '{{ execution_id }}' -- required
+AND cluster_id = '{{ cluster_id }}' -- required
 ;
 ```
 </TabItem>
@@ -197,9 +197,9 @@ Lists Screenshot Clusters Returns the list of screenshot clusters corresponding 
 SELECT
 clusters
 FROM firebase.toolresults.clusters
-WHERE projectId = '{{ projectId }}' -- required
-AND historyId = '{{ historyId }}' -- required
-AND executionId = '{{ executionId }}' -- required
+WHERE project_id = '{{ project_id }}' -- required
+AND history_id = '{{ history_id }}' -- required
+AND execution_id = '{{ execution_id }}' -- required
 ;
 ```
 </TabItem>

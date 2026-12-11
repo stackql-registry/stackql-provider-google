@@ -21,7 +21,7 @@ Google Workspace identity services.
 :::info[Provider Summary] 
 
 total services: __1__  
-total resources: __30__  
+total resources: __31__  
 source project: __[stackql-provider-google](https://github.com/stackql-registry/stackql-provider-google)__  
 
 :::

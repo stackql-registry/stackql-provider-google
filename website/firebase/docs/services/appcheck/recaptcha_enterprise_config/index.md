@@ -112,22 +112,22 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-apps_id"><code>apps_id</code></a></td>
     <td></td>
     <td>Gets the RecaptchaEnterpriseConfig for the specified app.</td>
 </tr>
 <tr>
     <td><a href="#batch_get"><CopyableCode code="batch_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a></td>
     <td><a href="#parameter-names"><code>names</code></a></td>
     <td>Atomically gets the RecaptchaEnterpriseConfigs for the specified list of apps.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-apps_id"><code>apps_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the RecaptchaEnterpriseConfig for the specified app. While this configuration is incomplete or invalid, the app will be unable to exchange reCAPTCHA Enterprise tokens for App Check tokens.</td>
 </tr>
 </tbody>
@@ -146,25 +146,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-appsId">
-    <td><CopyableCode code="appsId" /></td>
+<tr id="parameter-apps_id">
+    <td><CopyableCode code="apps_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: appsId)</td>
 </tr>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
 </tr>
 <tr id="parameter-names">
     <td><CopyableCode code="names" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -189,8 +189,8 @@ riskAnalysis,
 siteKey,
 tokenTtl
 FROM firebase.appcheck.recaptcha_enterprise_config
-WHERE projectsId = '{{ projectsId }}' -- required
-AND appsId = '{{ appsId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND apps_id = '{{ apps_id }}' -- required
 ;
 ```
 </TabItem>
@@ -202,7 +202,7 @@ Atomically gets the RecaptchaEnterpriseConfigs for the specified list of apps.
 SELECT
 configs
 FROM firebase.appcheck.recaptcha_enterprise_config
-WHERE projectsId = '{{ projectsId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
 AND names = '{{ names }}'
 ;
 ```
@@ -225,14 +225,14 @@ Updates the RecaptchaEnterpriseConfig for the specified app. While this configur
 ```sql
 UPDATE firebase.appcheck.recaptcha_enterprise_config
 SET 
-data__tokenTtl = '{{ tokenTtl }}',
-data__siteKey = '{{ siteKey }}',
+data__name = '{{ name }}',
 data__riskAnalysis = '{{ riskAnalysis }}',
-data__name = '{{ name }}'
+data__siteKey = '{{ siteKey }}',
+data__tokenTtl = '{{ tokenTtl }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND appsId = '{{ appsId }}' --required
-AND updateMask = '{{ updateMask}}'
+projects_id = '{{ projects_id }}' --required
+AND apps_id = '{{ apps_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 riskAnalysis,

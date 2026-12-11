@@ -137,44 +137,37 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-groupsId"><code>groupsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-groups_id"><code>groups_id</code></a></td>
     <td></td>
     <td>Get a group.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>List groups.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td><a href="#parameter-groupId"><code>groupId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a></td>
+    <td><a href="#parameter-group_id"><code>group_id</code></a></td>
     <td>Create a group.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-groupsId"><code>groupsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-groups_id"><code>groups_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Update a group.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-groupsId"><code>groupsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-groups_id"><code>groups_id</code></a></td>
     <td></td>
     <td>Delete a group.</td>
-</tr>
-<tr>
-    <td><a href="#batch_leave"><CopyableCode code="batch_leave" /></a></td>
-    <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-groupsId"><code>groupsId</code></a></td>
-    <td></td>
-    <td>Batch removed members from a group. The testers will lose access to all releases that the groups have access to.</td>
 </tr>
 <tr>
     <td><a href="#batch_join"><CopyableCode code="batch_join" /></a></td>
@@ -182,6 +175,13 @@ The following methods are available for this resource:
     <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-groupsId"><code>groupsId</code></a></td>
     <td></td>
     <td>Batch adds members to a group. The testers will gain access to all releases that the groups have access to.</td>
+</tr>
+<tr>
+    <td><a href="#batch_leave"><CopyableCode code="batch_leave" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-groupsId"><code>groupsId</code></a></td>
+    <td></td>
+    <td>Batch removed members from a group. The testers will lose access to all releases that the groups have access to.</td>
 </tr>
 </tbody>
 </table>
@@ -204,30 +204,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-groups_id">
+    <td><CopyableCode code="groups_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: groupsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-groupId">
-    <td><CopyableCode code="groupId" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-group_id">
+    <td><CopyableCode code="group_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: groupId)</td>
+</tr>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -253,8 +263,8 @@ inviteLinkCount,
 releaseCount,
 testerCount
 FROM firebase.appdistribution.groups
-WHERE projectsId = '{{ projectsId }}' -- required
-AND groupsId = '{{ groupsId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND groups_id = '{{ groups_id }}' -- required
 ;
 ```
 </TabItem>
@@ -270,9 +280,9 @@ inviteLinkCount,
 releaseCount,
 testerCount
 FROM firebase.appdistribution.groups
-WHERE projectsId = '{{ projectsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE projects_id = '{{ projects_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -294,16 +304,16 @@ Create a group.
 
 ```sql
 INSERT INTO firebase.appdistribution.groups (
-data__name,
 data__displayName,
-projectsId,
-groupId
+data__name,
+projects_id,
+group_id
 )
 SELECT 
-'{{ name }}',
 '{{ displayName }}',
-'{{ projectsId }}',
-'{{ groupId }}'
+'{{ name }}',
+'{{ projects_id }}',
+'{{ group_id }}'
 RETURNING
 name,
 displayName,
@@ -318,19 +328,19 @@ testerCount
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: groups
   props:
-    - name: projectsId
-      value: "{{ projectsId }}"
+    - name: projects_id
+      value: "{{ projects_id }}"
       description: Required parameter for the groups resource.
-    - name: name
-      value: "{{ name }}"
-      description: |
-        The name of the group resource. Format: \`projects/{project_number}/groups/{group_alias}\`
     - name: displayName
       value: "{{ displayName }}"
       description: |
         Required. The display name of the group.
-    - name: groupId
-      value: "{{ groupId }}"
+    - name: name
+      value: "{{ name }}"
+      description: |
+        The name of the group resource. Format: \`projects/{project_number}/groups/{group_alias}\`
+    - name: group_id
+      value: "{{ group_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -352,12 +362,12 @@ Update a group.
 ```sql
 UPDATE firebase.appdistribution.groups
 SET 
-data__name = '{{ name }}',
-data__displayName = '{{ displayName }}'
+data__displayName = '{{ displayName }}',
+data__name = '{{ name }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND groupsId = '{{ groupsId }}' --required
-AND updateMask = '{{ updateMask}}'
+projects_id = '{{ projects_id }}' --required
+AND groups_id = '{{ groups_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 displayName,
@@ -383,8 +393,8 @@ Delete a group.
 
 ```sql
 DELETE FROM firebase.appdistribution.groups
-WHERE projectsId = '{{ projectsId }}' --required
-AND groupsId = '{{ groupsId }}' --required
+WHERE projects_id = '{{ projects_id }}' --required
+AND groups_id = '{{ groups_id }}' --required
 ;
 ```
 </TabItem>
@@ -393,28 +403,15 @@ AND groupsId = '{{ groupsId }}' --required
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
-    defaultValue="batch_leave"
+    defaultValue="batch_join"
     values={[
-        { label: 'batch_leave', value: 'batch_leave' },
-        { label: 'batch_join', value: 'batch_join' }
+        { label: 'batch_join', value: 'batch_join' },
+        { label: 'batch_leave', value: 'batch_leave' }
     ]}
 >
-<TabItem value="batch_leave">
-
-Batch removed members from a group. The testers will lose access to all releases that the groups have access to.
-
-```sql
-EXEC firebase.appdistribution.groups.batch_leave 
-@projectsId='{{ projectsId }}' --required, 
-@groupsId='{{ groupsId }}' --required 
-@@json=
-'{
-"emails": "{{ emails }}"
-}'
-;
-```
-</TabItem>
 <TabItem value="batch_join">
 
 Batch adds members to a group. The testers will gain access to all releases that the groups have access to.
@@ -426,6 +423,21 @@ EXEC firebase.appdistribution.groups.batch_join
 @@json=
 '{
 "createMissingTesters": {{ createMissingTesters }}, 
+"emails": "{{ emails }}"
+}'
+;
+```
+</TabItem>
+<TabItem value="batch_leave">
+
+Batch removed members from a group. The testers will lose access to all releases that the groups have access to.
+
+```sql
+EXEC firebase.appdistribution.groups.batch_leave 
+@projectsId='{{ projectsId }}' --required, 
+@groupsId='{{ groupsId }}' --required 
+@@json=
+'{
 "emails": "{{ emails }}"
 }'
 ;

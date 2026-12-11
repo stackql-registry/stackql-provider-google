@@ -297,43 +297,43 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a>, <a href="#parameter-permissionId"><code>permissionId</code></a></td>
-    <td><a href="#parameter-supportsAllDrives"><code>supportsAllDrives</code></a>, <a href="#parameter-useDomainAdminAccess"><code>useDomainAdminAccess</code></a>, <a href="#parameter-supportsTeamDrives"><code>supportsTeamDrives</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a>, <a href="#parameter-permission_id"><code>permission_id</code></a></td>
+    <td><a href="#parameter-supports_all_drives"><code>supports_all_drives</code></a>, <a href="#parameter-supports_team_drives"><code>supports_team_drives</code></a>, <a href="#parameter-use_domain_admin_access"><code>use_domain_admin_access</code></a></td>
     <td>Gets a permission by ID.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a></td>
-    <td><a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-supportsTeamDrives"><code>supportsTeamDrives</code></a>, <a href="#parameter-includePermissionsForView"><code>includePermissionsForView</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-supportsAllDrives"><code>supportsAllDrives</code></a>, <a href="#parameter-useDomainAdminAccess"><code>useDomainAdminAccess</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a></td>
+    <td><a href="#parameter-include_permissions_for_view"><code>include_permissions_for_view</code></a>, <a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-supports_all_drives"><code>supports_all_drives</code></a>, <a href="#parameter-supports_team_drives"><code>supports_team_drives</code></a>, <a href="#parameter-use_domain_admin_access"><code>use_domain_admin_access</code></a></td>
     <td>Lists a file's or shared drive's permissions.</td>
 </tr>
 <tr>
     <td><a href="#insert"><CopyableCode code="insert" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a></td>
-    <td><a href="#parameter-supportsTeamDrives"><code>supportsTeamDrives</code></a>, <a href="#parameter-moveToNewOwnersRoot"><code>moveToNewOwnersRoot</code></a>, <a href="#parameter-enforceExpansiveAccess"><code>enforceExpansiveAccess</code></a>, <a href="#parameter-emailMessage"><code>emailMessage</code></a>, <a href="#parameter-sendNotificationEmails"><code>sendNotificationEmails</code></a>, <a href="#parameter-enforceSingleParent"><code>enforceSingleParent</code></a>, <a href="#parameter-supportsAllDrives"><code>supportsAllDrives</code></a>, <a href="#parameter-useDomainAdminAccess"><code>useDomainAdminAccess</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a></td>
+    <td><a href="#parameter-email_message"><code>email_message</code></a>, <a href="#parameter-enforce_expansive_access"><code>enforce_expansive_access</code></a>, <a href="#parameter-enforce_single_parent"><code>enforce_single_parent</code></a>, <a href="#parameter-move_to_new_owners_root"><code>move_to_new_owners_root</code></a>, <a href="#parameter-send_notification_emails"><code>send_notification_emails</code></a>, <a href="#parameter-supports_all_drives"><code>supports_all_drives</code></a>, <a href="#parameter-supports_team_drives"><code>supports_team_drives</code></a>, <a href="#parameter-use_domain_admin_access"><code>use_domain_admin_access</code></a></td>
     <td>Inserts a permission for a file or shared drive. **Warning:** Concurrent permissions operations on the same file are not supported; only the last update is applied.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a>, <a href="#parameter-permissionId"><code>permissionId</code></a></td>
-    <td><a href="#parameter-supportsTeamDrives"><code>supportsTeamDrives</code></a>, <a href="#parameter-supportsAllDrives"><code>supportsAllDrives</code></a>, <a href="#parameter-transferOwnership"><code>transferOwnership</code></a>, <a href="#parameter-enforceExpansiveAccess"><code>enforceExpansiveAccess</code></a>, <a href="#parameter-removeExpiration"><code>removeExpiration</code></a>, <a href="#parameter-useDomainAdminAccess"><code>useDomainAdminAccess</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a>, <a href="#parameter-permission_id"><code>permission_id</code></a></td>
+    <td><a href="#parameter-enforce_expansive_access"><code>enforce_expansive_access</code></a>, <a href="#parameter-remove_expiration"><code>remove_expiration</code></a>, <a href="#parameter-supports_all_drives"><code>supports_all_drives</code></a>, <a href="#parameter-supports_team_drives"><code>supports_team_drives</code></a>, <a href="#parameter-transfer_ownership"><code>transfer_ownership</code></a>, <a href="#parameter-use_domain_admin_access"><code>use_domain_admin_access</code></a></td>
     <td>Updates a permission using patch semantics. **Warning:** Concurrent permissions operations on the same file are not supported; only the last update is applied.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a>, <a href="#parameter-permissionId"><code>permissionId</code></a></td>
-    <td><a href="#parameter-supportsAllDrives"><code>supportsAllDrives</code></a>, <a href="#parameter-transferOwnership"><code>transferOwnership</code></a>, <a href="#parameter-enforceExpansiveAccess"><code>enforceExpansiveAccess</code></a>, <a href="#parameter-removeExpiration"><code>removeExpiration</code></a>, <a href="#parameter-useDomainAdminAccess"><code>useDomainAdminAccess</code></a>, <a href="#parameter-supportsTeamDrives"><code>supportsTeamDrives</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a>, <a href="#parameter-permission_id"><code>permission_id</code></a></td>
+    <td><a href="#parameter-enforce_expansive_access"><code>enforce_expansive_access</code></a>, <a href="#parameter-remove_expiration"><code>remove_expiration</code></a>, <a href="#parameter-supports_all_drives"><code>supports_all_drives</code></a>, <a href="#parameter-supports_team_drives"><code>supports_team_drives</code></a>, <a href="#parameter-transfer_ownership"><code>transfer_ownership</code></a>, <a href="#parameter-use_domain_admin_access"><code>use_domain_admin_access</code></a></td>
     <td>Updates a permission. **Warning:** Concurrent permissions operations on the same file are not supported; only the last update is applied.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a>, <a href="#parameter-permissionId"><code>permissionId</code></a></td>
-    <td><a href="#parameter-supportsAllDrives"><code>supportsAllDrives</code></a>, <a href="#parameter-enforceExpansiveAccess"><code>enforceExpansiveAccess</code></a>, <a href="#parameter-useDomainAdminAccess"><code>useDomainAdminAccess</code></a>, <a href="#parameter-supportsTeamDrives"><code>supportsTeamDrives</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a>, <a href="#parameter-permission_id"><code>permission_id</code></a></td>
+    <td><a href="#parameter-enforce_expansive_access"><code>enforce_expansive_access</code></a>, <a href="#parameter-supports_all_drives"><code>supports_all_drives</code></a>, <a href="#parameter-supports_team_drives"><code>supports_team_drives</code></a>, <a href="#parameter-use_domain_admin_access"><code>use_domain_admin_access</code></a></td>
     <td>Deletes a permission from a file or shared drive. **Warning:** Concurrent permissions operations on the same file are not supported; only the last update is applied.</td>
 </tr>
 </tbody>
@@ -352,80 +352,80 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-fileId">
-    <td><CopyableCode code="fileId" /></td>
+<tr id="parameter-file_id">
+    <td><CopyableCode code="file_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: fileId)</td>
 </tr>
-<tr id="parameter-permissionId">
-    <td><CopyableCode code="permissionId" /></td>
+<tr id="parameter-permission_id">
+    <td><CopyableCode code="permission_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: permissionId)</td>
 </tr>
-<tr id="parameter-emailMessage">
-    <td><CopyableCode code="emailMessage" /></td>
+<tr id="parameter-email_message">
+    <td><CopyableCode code="email_message" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: emailMessage)</td>
 </tr>
-<tr id="parameter-enforceExpansiveAccess">
-    <td><CopyableCode code="enforceExpansiveAccess" /></td>
+<tr id="parameter-enforce_expansive_access">
+    <td><CopyableCode code="enforce_expansive_access" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: enforceExpansiveAccess)</td>
 </tr>
-<tr id="parameter-enforceSingleParent">
-    <td><CopyableCode code="enforceSingleParent" /></td>
+<tr id="parameter-enforce_single_parent">
+    <td><CopyableCode code="enforce_single_parent" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: enforceSingleParent)</td>
 </tr>
-<tr id="parameter-includePermissionsForView">
-    <td><CopyableCode code="includePermissionsForView" /></td>
+<tr id="parameter-include_permissions_for_view">
+    <td><CopyableCode code="include_permissions_for_view" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: includePermissionsForView)</td>
 </tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: maxResults)</td>
 </tr>
-<tr id="parameter-moveToNewOwnersRoot">
-    <td><CopyableCode code="moveToNewOwnersRoot" /></td>
+<tr id="parameter-move_to_new_owners_root">
+    <td><CopyableCode code="move_to_new_owners_root" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: moveToNewOwnersRoot)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-removeExpiration">
-    <td><CopyableCode code="removeExpiration" /></td>
+<tr id="parameter-remove_expiration">
+    <td><CopyableCode code="remove_expiration" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: removeExpiration)</td>
 </tr>
-<tr id="parameter-sendNotificationEmails">
-    <td><CopyableCode code="sendNotificationEmails" /></td>
+<tr id="parameter-send_notification_emails">
+    <td><CopyableCode code="send_notification_emails" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: sendNotificationEmails)</td>
 </tr>
-<tr id="parameter-supportsAllDrives">
-    <td><CopyableCode code="supportsAllDrives" /></td>
+<tr id="parameter-supports_all_drives">
+    <td><CopyableCode code="supports_all_drives" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: supportsAllDrives)</td>
 </tr>
-<tr id="parameter-supportsTeamDrives">
-    <td><CopyableCode code="supportsTeamDrives" /></td>
+<tr id="parameter-supports_team_drives">
+    <td><CopyableCode code="supports_team_drives" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: supportsTeamDrives)</td>
 </tr>
-<tr id="parameter-transferOwnership">
-    <td><CopyableCode code="transferOwnership" /></td>
+<tr id="parameter-transfer_ownership">
+    <td><CopyableCode code="transfer_ownership" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: transferOwnership)</td>
 </tr>
-<tr id="parameter-useDomainAdminAccess">
-    <td><CopyableCode code="useDomainAdminAccess" /></td>
+<tr id="parameter-use_domain_admin_access">
+    <td><CopyableCode code="use_domain_admin_access" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: useDomainAdminAccess)</td>
 </tr>
 </tbody>
 </table>
@@ -467,11 +467,11 @@ value,
 view,
 withLink
 FROM googleworkspace.drivev2.permissions
-WHERE fileId = '{{ fileId }}' -- required
-AND permissionId = '{{ permissionId }}' -- required
-AND supportsAllDrives = '{{ supportsAllDrives }}'
-AND useDomainAdminAccess = '{{ useDomainAdminAccess }}'
-AND supportsTeamDrives = '{{ supportsTeamDrives }}'
+WHERE file_id = '{{ file_id }}' -- required
+AND permission_id = '{{ permission_id }}' -- required
+AND supports_all_drives = '{{ supports_all_drives }}'
+AND supports_team_drives = '{{ supports_team_drives }}'
+AND use_domain_admin_access = '{{ use_domain_admin_access }}'
 ;
 ```
 </TabItem>
@@ -503,13 +503,13 @@ value,
 view,
 withLink
 FROM googleworkspace.drivev2.permissions
-WHERE fileId = '{{ fileId }}' -- required
-AND maxResults = '{{ maxResults }}'
-AND supportsTeamDrives = '{{ supportsTeamDrives }}'
-AND includePermissionsForView = '{{ includePermissionsForView }}'
-AND pageToken = '{{ pageToken }}'
-AND supportsAllDrives = '{{ supportsAllDrives }}'
-AND useDomainAdminAccess = '{{ useDomainAdminAccess }}'
+WHERE file_id = '{{ file_id }}' -- required
+AND include_permissions_for_view = '{{ include_permissions_for_view }}'
+AND max_results = '{{ max_results }}'
+AND page_token = '{{ page_token }}'
+AND supports_all_drives = '{{ supports_all_drives }}'
+AND supports_team_drives = '{{ supports_team_drives }}'
+AND use_domain_admin_access = '{{ use_domain_admin_access }}'
 ;
 ```
 </TabItem>
@@ -531,64 +531,64 @@ Inserts a permission for a file or shared drive. **Warning:** Concurrent permiss
 
 ```sql
 INSERT INTO googleworkspace.drivev2.permissions (
-data__selfLink,
-data__etag,
-data__deleted,
 data__additionalRoles,
-data__photoLink,
-data__inheritedPermissionsDisabled,
-data__id,
-data__kind,
-data__expirationDate,
-data__withLink,
+data__authKey,
+data__deleted,
+data__domain,
 data__emailAddress,
+data__etag,
+data__expirationDate,
+data__id,
+data__inheritedPermissionsDisabled,
+data__kind,
+data__name,
+data__pendingOwner,
+data__photoLink,
+data__role,
+data__selfLink,
 data__type,
 data__value,
-data__domain,
-data__pendingOwner,
 data__view,
-data__name,
-data__authKey,
-data__role,
-fileId,
-supportsTeamDrives,
-moveToNewOwnersRoot,
-enforceExpansiveAccess,
-emailMessage,
-sendNotificationEmails,
-enforceSingleParent,
-supportsAllDrives,
-useDomainAdminAccess
+data__withLink,
+file_id,
+email_message,
+enforce_expansive_access,
+enforce_single_parent,
+move_to_new_owners_root,
+send_notification_emails,
+supports_all_drives,
+supports_team_drives,
+use_domain_admin_access
 )
 SELECT 
-'{{ selfLink }}',
-'{{ etag }}',
-{{ deleted }},
 '{{ additionalRoles }}',
-'{{ photoLink }}',
-{{ inheritedPermissionsDisabled }},
-'{{ id }}',
-'{{ kind }}',
-'{{ expirationDate }}',
-{{ withLink }},
+'{{ authKey }}',
+{{ deleted }},
+'{{ domain }}',
 '{{ emailAddress }}',
+'{{ etag }}',
+'{{ expirationDate }}',
+'{{ id }}',
+{{ inheritedPermissionsDisabled }},
+'{{ kind }}',
+'{{ name }}',
+{{ pendingOwner }},
+'{{ photoLink }}',
+'{{ role }}',
+'{{ selfLink }}',
 '{{ type }}',
 '{{ value }}',
-'{{ domain }}',
-{{ pendingOwner }},
 '{{ view }}',
-'{{ name }}',
-'{{ authKey }}',
-'{{ role }}',
-'{{ fileId }}',
-'{{ supportsTeamDrives }}',
-'{{ moveToNewOwnersRoot }}',
-'{{ enforceExpansiveAccess }}',
-'{{ emailMessage }}',
-'{{ sendNotificationEmails }}',
-'{{ enforceSingleParent }}',
-'{{ supportsAllDrives }}',
-'{{ useDomainAdminAccess }}'
+{{ withLink }},
+'{{ file_id }}',
+'{{ email_message }}',
+'{{ enforce_expansive_access }}',
+'{{ enforce_single_parent }}',
+'{{ move_to_new_owners_root }}',
+'{{ send_notification_emails }}',
+'{{ supports_all_drives }}',
+'{{ supports_team_drives }}',
+'{{ use_domain_admin_access }}'
 RETURNING
 id,
 name,
@@ -619,55 +619,71 @@ withLink
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: permissions
   props:
-    - name: fileId
-      value: "{{ fileId }}"
+    - name: file_id
+      value: "{{ file_id }}"
       description: Required parameter for the permissions resource.
-    - name: selfLink
-      value: "{{ selfLink }}"
-      description: |
-        Output only. A link back to this permission.
-    - name: etag
-      value: "{{ etag }}"
-      description: |
-        Output only. The ETag of the permission.
-    - name: deleted
-      value: {{ deleted }}
-      description: |
-        Output only. Whether the account associated with this permission has been deleted. This field only pertains to user and group permissions.
     - name: additionalRoles
       value:
         - "{{ additionalRoles }}"
       description: |
         Additional roles for this user. Only \`commenter\` is currently allowed, though more may be supported in the future.
-    - name: photoLink
-      value: "{{ photoLink }}"
+    - name: authKey
+      value: "{{ authKey }}"
       description: |
-        Output only. A link to the profile photo, if available.
-    - name: inheritedPermissionsDisabled
-      value: {{ inheritedPermissionsDisabled }}
+        Output only. Deprecated.
+    - name: deleted
+      value: {{ deleted }}
       description: |
-        When true, only organizers, owners, and users with permissions added directly on the item can access it.
+        Output only. Whether the account associated with this permission has been deleted. This field only pertains to user and group permissions.
+    - name: domain
+      value: "{{ domain }}"
+      description: |
+        Output only. The domain name of the entity this permission refers to. This is an output-only field which is present when the permission type is \`user\`, \`group\` or \`domain\`.
+    - name: emailAddress
+      value: "{{ emailAddress }}"
+      description: |
+        Output only. The email address of the user or group this permission refers to. This is an output-only field which is present when the permission type is \`user\` or \`group\`.
+    - name: etag
+      value: "{{ etag }}"
+      description: |
+        Output only. The ETag of the permission.
+    - name: expirationDate
+      value: "{{ expirationDate }}"
+      description: |
+        The time at which this permission will expire (RFC 3339 date-time). Expiration dates have the following restrictions: - They can only be set on user and group permissions - The date must be in the future - The date cannot be more than a year in the future - The date can only be set on drive.permissions.update or drive.permissions.patch requests
     - name: id
       value: "{{ id }}"
       description: |
         The ID of the user this permission refers to, and identical to the \`permissionId\` in the About and Files resources. When making a \`drive.permissions.insert\` request, exactly one of the \`id\` or \`value\` fields must be specified unless the permission type is \`anyone\`, in which case both \`id\` and \`value\` are ignored.
+    - name: inheritedPermissionsDisabled
+      value: {{ inheritedPermissionsDisabled }}
+      description: |
+        When true, only organizers, owners, and users with permissions added directly on the item can access it.
     - name: kind
       value: "{{ kind }}"
       description: |
         Output only. This is always \`drive#permission\`.
       default: drive#permission
-    - name: expirationDate
-      value: "{{ expirationDate }}"
+    - name: name
+      value: "{{ name }}"
       description: |
-        The time at which this permission will expire (RFC 3339 date-time). Expiration dates have the following restrictions: - They can only be set on user and group permissions - The date must be in the future - The date cannot be more than a year in the future - The date can only be set on drive.permissions.update or drive.permissions.patch requests
-    - name: withLink
-      value: {{ withLink }}
+        Output only. The name for this permission.
+    - name: pendingOwner
+      value: {{ pendingOwner }}
       description: |
-        Whether the link is required for this permission.
-    - name: emailAddress
-      value: "{{ emailAddress }}"
+        Whether the account associated with this permission is a pending owner. Only populated for \`user\` type permissions for files that are not in a shared drive.
+    - name: photoLink
+      value: "{{ photoLink }}"
       description: |
-        Output only. The email address of the user or group this permission refers to. This is an output-only field which is present when the permission type is \`user\` or \`group\`.
+        Output only. A link to the profile photo, if available.
+    - name: role
+      value: "{{ role }}"
+      description: |
+        The primary role for this user. While new values may be supported in the future, the following are currently allowed: * \`owner\` * \`organizer\` * \`fileOrganizer\` * \`writer\` * \`reader\`
+    - name: selfLink
+      value: "{{ selfLink }}"
+      description: |
+        Output only. A link back to this permission.
     - name: type
       value: "{{ type }}"
       description: |
@@ -676,46 +692,30 @@ withLink
       value: "{{ value }}"
       description: |
         The email address or domain name for the entity. This is used during inserts and is not populated in responses. When making a \`drive.permissions.insert\` request, exactly one of the \`id\` or \`value\` fields must be specified unless the permission type is \`anyone\`, in which case both \`id\` and \`value\` are ignored.
-    - name: domain
-      value: "{{ domain }}"
-      description: |
-        Output only. The domain name of the entity this permission refers to. This is an output-only field which is present when the permission type is \`user\`, \`group\` or \`domain\`.
-    - name: pendingOwner
-      value: {{ pendingOwner }}
-      description: |
-        Whether the account associated with this permission is a pending owner. Only populated for \`user\` type permissions for files that are not in a shared drive.
     - name: view
       value: "{{ view }}"
       description: |
         Indicates the view for this permission. Only populated for permissions that belong to a view. published and metadata are the only supported values. - published: The permission's role is published_reader. - metadata: The item is only visible to the metadata view because the item has limited access and the scope has at least read access to the parent. Note: The metadata view is currently only supported on folders.
-    - name: name
-      value: "{{ name }}"
+    - name: withLink
+      value: {{ withLink }}
       description: |
-        Output only. The name for this permission.
-    - name: authKey
-      value: "{{ authKey }}"
-      description: |
-        Output only. Deprecated.
-    - name: role
-      value: "{{ role }}"
-      description: |
-        The primary role for this user. While new values may be supported in the future, the following are currently allowed: * \`owner\` * \`organizer\` * \`fileOrganizer\` * \`writer\` * \`reader\`
-    - name: supportsTeamDrives
-      value: {{ supportsTeamDrives }}
-    - name: moveToNewOwnersRoot
-      value: {{ moveToNewOwnersRoot }}
-    - name: enforceExpansiveAccess
-      value: {{ enforceExpansiveAccess }}
-    - name: emailMessage
-      value: "{{ emailMessage }}"
-    - name: sendNotificationEmails
-      value: {{ sendNotificationEmails }}
-    - name: enforceSingleParent
-      value: {{ enforceSingleParent }}
-    - name: supportsAllDrives
-      value: {{ supportsAllDrives }}
-    - name: useDomainAdminAccess
-      value: {{ useDomainAdminAccess }}
+        Whether the link is required for this permission.
+    - name: email_message
+      value: "{{ email_message }}"
+    - name: enforce_expansive_access
+      value: {{ enforce_expansive_access }}
+    - name: enforce_single_parent
+      value: {{ enforce_single_parent }}
+    - name: move_to_new_owners_root
+      value: {{ move_to_new_owners_root }}
+    - name: send_notification_emails
+      value: {{ send_notification_emails }}
+    - name: supports_all_drives
+      value: {{ supports_all_drives }}
+    - name: supports_team_drives
+      value: {{ supports_team_drives }}
+    - name: use_domain_admin_access
+      value: {{ use_domain_admin_access }}
 `}</CodeBlock>
 
 </TabItem>
@@ -737,34 +737,34 @@ Updates a permission using patch semantics. **Warning:** Concurrent permissions 
 ```sql
 UPDATE googleworkspace.drivev2.permissions
 SET 
-data__selfLink = '{{ selfLink }}',
-data__etag = '{{ etag }}',
-data__deleted = {{ deleted }},
 data__additionalRoles = '{{ additionalRoles }}',
-data__photoLink = '{{ photoLink }}',
-data__inheritedPermissionsDisabled = {{ inheritedPermissionsDisabled }},
-data__id = '{{ id }}',
-data__kind = '{{ kind }}',
-data__expirationDate = '{{ expirationDate }}',
-data__withLink = {{ withLink }},
+data__authKey = '{{ authKey }}',
+data__deleted = {{ deleted }},
+data__domain = '{{ domain }}',
 data__emailAddress = '{{ emailAddress }}',
+data__etag = '{{ etag }}',
+data__expirationDate = '{{ expirationDate }}',
+data__id = '{{ id }}',
+data__inheritedPermissionsDisabled = {{ inheritedPermissionsDisabled }},
+data__kind = '{{ kind }}',
+data__name = '{{ name }}',
+data__pendingOwner = {{ pendingOwner }},
+data__photoLink = '{{ photoLink }}',
+data__role = '{{ role }}',
+data__selfLink = '{{ selfLink }}',
 data__type = '{{ type }}',
 data__value = '{{ value }}',
-data__domain = '{{ domain }}',
-data__pendingOwner = {{ pendingOwner }},
 data__view = '{{ view }}',
-data__name = '{{ name }}',
-data__authKey = '{{ authKey }}',
-data__role = '{{ role }}'
+data__withLink = {{ withLink }}
 WHERE 
-fileId = '{{ fileId }}' --required
-AND permissionId = '{{ permissionId }}' --required
-AND supportsTeamDrives = {{ supportsTeamDrives}}
-AND supportsAllDrives = {{ supportsAllDrives}}
-AND transferOwnership = {{ transferOwnership}}
-AND enforceExpansiveAccess = {{ enforceExpansiveAccess}}
-AND removeExpiration = {{ removeExpiration}}
-AND useDomainAdminAccess = {{ useDomainAdminAccess}}
+file_id = '{{ file_id }}' --required
+AND permission_id = '{{ permission_id }}' --required
+AND enforce_expansive_access = {{ enforce_expansive_access}}
+AND remove_expiration = {{ remove_expiration}}
+AND supports_all_drives = {{ supports_all_drives}}
+AND supports_team_drives = {{ supports_team_drives}}
+AND transfer_ownership = {{ transfer_ownership}}
+AND use_domain_admin_access = {{ use_domain_admin_access}}
 RETURNING
 id,
 name,
@@ -807,34 +807,34 @@ Updates a permission. **Warning:** Concurrent permissions operations on the same
 ```sql
 REPLACE googleworkspace.drivev2.permissions
 SET 
-data__selfLink = '{{ selfLink }}',
-data__etag = '{{ etag }}',
-data__deleted = {{ deleted }},
 data__additionalRoles = '{{ additionalRoles }}',
-data__photoLink = '{{ photoLink }}',
-data__inheritedPermissionsDisabled = {{ inheritedPermissionsDisabled }},
-data__id = '{{ id }}',
-data__kind = '{{ kind }}',
-data__expirationDate = '{{ expirationDate }}',
-data__withLink = {{ withLink }},
+data__authKey = '{{ authKey }}',
+data__deleted = {{ deleted }},
+data__domain = '{{ domain }}',
 data__emailAddress = '{{ emailAddress }}',
+data__etag = '{{ etag }}',
+data__expirationDate = '{{ expirationDate }}',
+data__id = '{{ id }}',
+data__inheritedPermissionsDisabled = {{ inheritedPermissionsDisabled }},
+data__kind = '{{ kind }}',
+data__name = '{{ name }}',
+data__pendingOwner = {{ pendingOwner }},
+data__photoLink = '{{ photoLink }}',
+data__role = '{{ role }}',
+data__selfLink = '{{ selfLink }}',
 data__type = '{{ type }}',
 data__value = '{{ value }}',
-data__domain = '{{ domain }}',
-data__pendingOwner = {{ pendingOwner }},
 data__view = '{{ view }}',
-data__name = '{{ name }}',
-data__authKey = '{{ authKey }}',
-data__role = '{{ role }}'
+data__withLink = {{ withLink }}
 WHERE 
-fileId = '{{ fileId }}' --required
-AND permissionId = '{{ permissionId }}' --required
-AND supportsAllDrives = {{ supportsAllDrives}}
-AND transferOwnership = {{ transferOwnership}}
-AND enforceExpansiveAccess = {{ enforceExpansiveAccess}}
-AND removeExpiration = {{ removeExpiration}}
-AND useDomainAdminAccess = {{ useDomainAdminAccess}}
-AND supportsTeamDrives = {{ supportsTeamDrives}}
+file_id = '{{ file_id }}' --required
+AND permission_id = '{{ permission_id }}' --required
+AND enforce_expansive_access = {{ enforce_expansive_access}}
+AND remove_expiration = {{ remove_expiration}}
+AND supports_all_drives = {{ supports_all_drives}}
+AND supports_team_drives = {{ supports_team_drives}}
+AND transfer_ownership = {{ transfer_ownership}}
+AND use_domain_admin_access = {{ use_domain_admin_access}}
 RETURNING
 id,
 name,
@@ -876,12 +876,12 @@ Deletes a permission from a file or shared drive. **Warning:** Concurrent permis
 
 ```sql
 DELETE FROM googleworkspace.drivev2.permissions
-WHERE fileId = '{{ fileId }}' --required
-AND permissionId = '{{ permissionId }}' --required
-AND supportsAllDrives = '{{ supportsAllDrives }}'
-AND enforceExpansiveAccess = '{{ enforceExpansiveAccess }}'
-AND useDomainAdminAccess = '{{ useDomainAdminAccess }}'
-AND supportsTeamDrives = '{{ supportsTeamDrives }}'
+WHERE file_id = '{{ file_id }}' --required
+AND permission_id = '{{ permission_id }}' --required
+AND enforce_expansive_access = '{{ enforce_expansive_access }}'
+AND supports_all_drives = '{{ supports_all_drives }}'
+AND supports_team_drives = '{{ supports_team_drives }}'
+AND use_domain_admin_access = '{{ use_domain_admin_access }}'
 ;
 ```
 </TabItem>

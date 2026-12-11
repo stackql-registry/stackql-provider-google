@@ -53,7 +53,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-historyId"><code>historyId</code></a>, <a href="#parameter-executionId"><code>executionId</code></a>, <a href="#parameter-stepId"><code>stepId</code></a></td>
+    <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-history_id"><code>history_id</code></a>, <a href="#parameter-execution_id"><code>execution_id</code></a>, <a href="#parameter-step_id"><code>step_id</code></a></td>
     <td></td>
     <td>Creates a PerfMetricsSummary resource. Returns the existing one if it has already been created. May return any of the following error code(s): - NOT_FOUND - The containing Step does not exist</td>
 </tr>
@@ -73,25 +73,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-executionId">
-    <td><CopyableCode code="executionId" /></td>
+<tr id="parameter-execution_id">
+    <td><CopyableCode code="execution_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: executionId)</td>
 </tr>
-<tr id="parameter-historyId">
-    <td><CopyableCode code="historyId" /></td>
+<tr id="parameter-history_id">
+    <td><CopyableCode code="history_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: historyId)</td>
 </tr>
-<tr id="parameter-projectId">
-    <td><CopyableCode code="projectId" /></td>
+<tr id="parameter-project_id">
+    <td><CopyableCode code="project_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectId)</td>
 </tr>
-<tr id="parameter-stepId">
-    <td><CopyableCode code="stepId" /></td>
+<tr id="parameter-step_id">
+    <td><CopyableCode code="step_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: stepId)</td>
 </tr>
 </tbody>
 </table>
@@ -111,32 +111,32 @@ Creates a PerfMetricsSummary resource. Returns the existing one if it has alread
 
 ```sql
 INSERT INTO firebase.toolresults.perf_metrics_summary (
-data__graphicsStats,
-data__perfEnvironment,
-data__stepId,
+data__appStartTime,
 data__executionId,
+data__graphicsStats,
+data__historyId,
+data__perfEnvironment,
 data__perfMetrics,
 data__projectId,
-data__historyId,
-data__appStartTime,
-projectId,
-historyId,
-executionId,
-stepId
+data__stepId,
+project_id,
+history_id,
+execution_id,
+step_id
 )
 SELECT 
-'{{ graphicsStats }}',
-'{{ perfEnvironment }}',
-'{{ stepId }}',
+'{{ appStartTime }}',
 '{{ executionId }}',
+'{{ graphicsStats }}',
+'{{ historyId }}',
+'{{ perfEnvironment }}',
 '{{ perfMetrics }}',
 '{{ projectId }}',
-'{{ historyId }}',
-'{{ appStartTime }}',
-'{{ projectId }}',
-'{{ historyId }}',
-'{{ executionId }}',
-'{{ stepId }}'
+'{{ stepId }}',
+'{{ project_id }}',
+'{{ history_id }}',
+'{{ execution_id }}',
+'{{ step_id }}'
 RETURNING
 appStartTime,
 executionId,
@@ -154,55 +154,63 @@ stepId
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: perf_metrics_summary
   props:
-    - name: projectId
-      value: "{{ projectId }}"
+    - name: project_id
+      value: "{{ project_id }}"
       description: Required parameter for the perf_metrics_summary resource.
-    - name: historyId
-      value: "{{ historyId }}"
+    - name: history_id
+      value: "{{ history_id }}"
       description: Required parameter for the perf_metrics_summary resource.
+    - name: execution_id
+      value: "{{ execution_id }}"
+      description: Required parameter for the perf_metrics_summary resource.
+    - name: step_id
+      value: "{{ step_id }}"
+      description: Required parameter for the perf_metrics_summary resource.
+    - name: appStartTime
+      value:
+        fullyDrawnTime:
+          nanos: {{ nanos }}
+          seconds: "{{ seconds }}"
+        initialDisplayTime:
+          nanos: {{ nanos }}
+          seconds: "{{ seconds }}"
     - name: executionId
       value: "{{ executionId }}"
-      description: Required parameter for the perf_metrics_summary resource.
-    - name: stepId
-      value: "{{ stepId }}"
-      description: Required parameter for the perf_metrics_summary resource.
+      description: |
+        A tool results execution ID. @OutputOnly
     - name: graphicsStats
       description: |
         Graphics statistics for the entire run. Statistics are reset at the beginning of the run and collected at the end of the run.
       value:
-        p95Millis: "{{ p95Millis }}"
-        slowDrawCount: "{{ slowDrawCount }}"
-        p50Millis: "{{ p50Millis }}"
-        highInputLatencyCount: "{{ highInputLatencyCount }}"
-        p90Millis: "{{ p90Millis }}"
-        slowBitmapUploadCount: "{{ slowBitmapUploadCount }}"
         buckets:
-          - renderMillis: "{{ renderMillis }}"
-            frameCount: "{{ frameCount }}"
-        slowUiThreadCount: "{{ slowUiThreadCount }}"
+          - frameCount: "{{ frameCount }}"
+            renderMillis: "{{ renderMillis }}"
+        highInputLatencyCount: "{{ highInputLatencyCount }}"
         jankyFrames: "{{ jankyFrames }}"
-        p99Millis: "{{ p99Millis }}"
         missedVsyncCount: "{{ missedVsyncCount }}"
+        p50Millis: "{{ p50Millis }}"
+        p90Millis: "{{ p90Millis }}"
+        p95Millis: "{{ p95Millis }}"
+        p99Millis: "{{ p99Millis }}"
+        slowBitmapUploadCount: "{{ slowBitmapUploadCount }}"
+        slowDrawCount: "{{ slowDrawCount }}"
+        slowUiThreadCount: "{{ slowUiThreadCount }}"
         totalFrames: "{{ totalFrames }}"
+    - name: historyId
+      value: "{{ historyId }}"
+      description: |
+        A tool results history ID. @OutputOnly
     - name: perfEnvironment
       description: |
         Describes the environment in which the performance metrics were collected
       value:
         cpuInfo:
-          cpuSpeedInGhz: {{ cpuSpeedInGhz }}
           cpuProcessor: "{{ cpuProcessor }}"
+          cpuSpeedInGhz: {{ cpuSpeedInGhz }}
           numberOfCores: {{ numberOfCores }}
         memoryInfo:
-          memoryTotalInKibibyte: "{{ memoryTotalInKibibyte }}"
           memoryCapInKibibyte: "{{ memoryCapInKibibyte }}"
-    - name: stepId
-      value: "{{ stepId }}"
-      description: |
-        A tool results step ID. @OutputOnly
-    - name: executionId
-      value: "{{ executionId }}"
-      description: |
-        A tool results execution ID. @OutputOnly
+          memoryTotalInKibibyte: "{{ memoryTotalInKibibyte }}"
     - name: perfMetrics
       value:
         - "{{ perfMetrics }}"
@@ -212,18 +220,10 @@ stepId
       value: "{{ projectId }}"
       description: |
         The cloud project @OutputOnly
-    - name: historyId
-      value: "{{ historyId }}"
+    - name: stepId
+      value: "{{ stepId }}"
       description: |
-        A tool results history ID. @OutputOnly
-    - name: appStartTime
-      value:
-        initialDisplayTime:
-          seconds: "{{ seconds }}"
-          nanos: {{ nanos }}
-        fullyDrawnTime:
-          seconds: "{{ seconds }}"
-          nanos: {{ nanos }}
+        A tool results step ID. @OutputOnly
 `}</CodeBlock>
 
 </TabItem>

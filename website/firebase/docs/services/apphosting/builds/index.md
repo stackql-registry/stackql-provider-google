@@ -257,29 +257,29 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-backendsId"><code>backendsId</code></a>, <a href="#parameter-buildsId"><code>buildsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-backends_id"><code>backends_id</code></a>, <a href="#parameter-builds_id"><code>builds_id</code></a></td>
     <td></td>
     <td>Gets information about a build.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-backendsId"><code>backendsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-showDeleted"><code>showDeleted</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-backends_id"><code>backends_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-show_deleted"><code>show_deleted</code></a></td>
     <td>Lists builds in a given project, location, and backend.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-backendsId"><code>backendsId</code></a></td>
-    <td><a href="#parameter-buildId"><code>buildId</code></a>, <a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-backends_id"><code>backends_id</code></a></td>
+    <td><a href="#parameter-build_id"><code>build_id</code></a>, <a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Creates a new build for a backend.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-backendsId"><code>backendsId</code></a>, <a href="#parameter-buildsId"><code>buildsId</code></a></td>
-    <td><a href="#parameter-validateOnly"><code>validateOnly</code></a>, <a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-etag"><code>etag</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-backends_id"><code>backends_id</code></a>, <a href="#parameter-builds_id"><code>builds_id</code></a></td>
+    <td><a href="#parameter-etag"><code>etag</code></a>, <a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Deletes a single build.</td>
 </tr>
 </tbody>
@@ -298,30 +298,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-backendsId">
-    <td><CopyableCode code="backendsId" /></td>
+<tr id="parameter-backends_id">
+    <td><CopyableCode code="backends_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: backendsId)</td>
 </tr>
-<tr id="parameter-buildsId">
-    <td><CopyableCode code="buildsId" /></td>
+<tr id="parameter-builds_id">
+    <td><CopyableCode code="builds_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: buildsId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
 </tr>
-<tr id="parameter-buildId">
-    <td><CopyableCode code="buildId" /></td>
+<tr id="parameter-build_id">
+    <td><CopyableCode code="build_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: buildId)</td>
 </tr>
 <tr id="parameter-etag">
     <td><CopyableCode code="etag" /></td>
@@ -333,35 +333,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-showDeleted">
-    <td><CopyableCode code="showDeleted" /></td>
+<tr id="parameter-show_deleted">
+    <td><CopyableCode code="show_deleted" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: showDeleted)</td>
 </tr>
-<tr id="parameter-validateOnly">
-    <td><CopyableCode code="validateOnly" /></td>
+<tr id="parameter-validate_only">
+    <td><CopyableCode code="validate_only" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: validateOnly)</td>
 </tr>
 </tbody>
 </table>
@@ -399,10 +399,10 @@ state,
 uid,
 updateTime
 FROM firebase.apphosting.builds
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND backendsId = '{{ backendsId }}' -- required
-AND buildsId = '{{ buildsId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND backends_id = '{{ backends_id }}' -- required
+AND builds_id = '{{ builds_id }}' -- required
 ;
 ```
 </TabItem>
@@ -430,14 +430,14 @@ state,
 uid,
 updateTime
 FROM firebase.apphosting.builds
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND backendsId = '{{ backendsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND orderBy = '{{ orderBy }}'
+WHERE projects_id = '{{ projects_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND backends_id = '{{ backends_id }}' -- required
 AND filter = '{{ filter }}'
-AND showDeleted = '{{ showDeleted }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND show_deleted = '{{ show_deleted }}'
 ;
 ```
 </TabItem>
@@ -459,32 +459,32 @@ Creates a new build for a backend.
 
 ```sql
 INSERT INTO firebase.apphosting.builds (
-data__labels,
-data__source,
-data__name,
-data__displayName,
-data__config,
 data__annotations,
-projectsId,
-locationsId,
-backendsId,
-buildId,
-requestId,
-validateOnly
+data__config,
+data__displayName,
+data__labels,
+data__name,
+data__source,
+projects_id,
+locations_id,
+backends_id,
+build_id,
+request_id,
+validate_only
 )
 SELECT 
-'{{ labels }}',
-'{{ source }}',
-'{{ name }}',
-'{{ displayName }}',
-'{{ config }}',
 '{{ annotations }}',
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ backendsId }}',
-'{{ buildId }}',
-'{{ requestId }}',
-'{{ validateOnly }}'
+'{{ config }}',
+'{{ displayName }}',
+'{{ labels }}',
+'{{ name }}',
+'{{ source }}',
+'{{ projects_id }}',
+'{{ locations_id }}',
+'{{ backends_id }}',
+'{{ build_id }}',
+'{{ request_id }}',
+'{{ validate_only }}'
 RETURNING
 name,
 done,
@@ -499,89 +499,89 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: builds
   props:
-    - name: projectsId
-      value: "{{ projectsId }}"
+    - name: projects_id
+      value: "{{ projects_id }}"
       description: Required parameter for the builds resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
+    - name: locations_id
+      value: "{{ locations_id }}"
       description: Required parameter for the builds resource.
-    - name: backendsId
-      value: "{{ backendsId }}"
+    - name: backends_id
+      value: "{{ backends_id }}"
       description: Required parameter for the builds resource.
+    - name: annotations
+      value: "{{ annotations }}"
+      description: |
+        Optional. Unstructured key value map that may be set by external tools to store and arbitrary metadata. They are not queryable and should be preserved when modifying objects.
+    - name: config
+      description: |
+        Optional. Additional configuration of the service.
+      value:
+        effectiveEnv:
+          - availability: "{{ availability }}"
+            origin: "{{ origin }}"
+            originFileName: "{{ originFileName }}"
+            secret: "{{ secret }}"
+            value: "{{ value }}"
+            variable: "{{ variable }}"
+        env:
+          - availability: "{{ availability }}"
+            origin: "{{ origin }}"
+            originFileName: "{{ originFileName }}"
+            secret: "{{ secret }}"
+            value: "{{ value }}"
+            variable: "{{ variable }}"
+        runConfig:
+          concurrency: {{ concurrency }}
+          cpu: {{ cpu }}
+          maxInstances: {{ maxInstances }}
+          memoryMib: {{ memoryMib }}
+          minInstances: {{ minInstances }}
+    - name: displayName
+      value: "{{ displayName }}"
+      description: |
+        Optional. Human-readable name. 63 character limit.
     - name: labels
       value: "{{ labels }}"
       description: |
         Optional. Unstructured key value map that can be used to organize and categorize objects.
+    - name: name
+      value: "{{ name }}"
+      description: |
+        Identifier. The resource name of the build. Format: \`projects/{project}/locations/{locationId}/backends/{backendId}/builds/{buildId}\`.
     - name: source
       description: |
         Required. Immutable. The source for the build.
       value:
         archive:
-          externalSignedUri: "{{ externalSignedUri }}"
+          author:
+            displayName: "{{ displayName }}"
+            email: "{{ email }}"
+            imageUri: "{{ imageUri }}"
           description: "{{ description }}"
-          userStorageUri: "{{ userStorageUri }}"
-          author:
-            imageUri: "{{ imageUri }}"
-            displayName: "{{ displayName }}"
-            email: "{{ email }}"
+          externalSignedUri: "{{ externalSignedUri }}"
           rootDirectory: "{{ rootDirectory }}"
+          userStorageUri: "{{ userStorageUri }}"
         codebase:
-          uri: "{{ uri }}"
           author:
-            email: "{{ email }}"
             displayName: "{{ displayName }}"
+            email: "{{ email }}"
             imageUri: "{{ imageUri }}"
-          commit: "{{ commit }}"
-          hash: "{{ hash }}"
-          commitTime: "{{ commitTime }}"
           branch: "{{ branch }}"
-          displayName: "{{ displayName }}"
-          repository: "{{ repository }}"
+          commit: "{{ commit }}"
           commitMessage: "{{ commitMessage }}"
+          commitTime: "{{ commitTime }}"
+          displayName: "{{ displayName }}"
+          hash: "{{ hash }}"
+          repository: "{{ repository }}"
+          uri: "{{ uri }}"
         container:
           image: "{{ image }}"
-    - name: name
-      value: "{{ name }}"
-      description: |
-        Identifier. The resource name of the build. Format: \`projects/{project}/locations/{locationId}/backends/{backendId}/builds/{buildId}\`.
-    - name: displayName
-      value: "{{ displayName }}"
-      description: |
-        Optional. Human-readable name. 63 character limit.
-    - name: config
-      description: |
-        Optional. Additional configuration of the service.
-      value:
-        runConfig:
-          concurrency: {{ concurrency }}
-          maxInstances: {{ maxInstances }}
-          minInstances: {{ minInstances }}
-          cpu: {{ cpu }}
-          memoryMib: {{ memoryMib }}
-        env:
-          - value: "{{ value }}"
-            secret: "{{ secret }}"
-            originFileName: "{{ originFileName }}"
-            variable: "{{ variable }}"
-            availability: "{{ availability }}"
-            origin: "{{ origin }}"
-        effectiveEnv:
-          - value: "{{ value }}"
-            secret: "{{ secret }}"
-            originFileName: "{{ originFileName }}"
-            variable: "{{ variable }}"
-            availability: "{{ availability }}"
-            origin: "{{ origin }}"
-    - name: annotations
-      value: "{{ annotations }}"
-      description: |
-        Optional. Unstructured key value map that may be set by external tools to store and arbitrary metadata. They are not queryable and should be preserved when modifying objects.
-    - name: buildId
-      value: "{{ buildId }}"
-    - name: requestId
-      value: "{{ requestId }}"
-    - name: validateOnly
-      value: {{ validateOnly }}
+    - name: build_id
+      value: "{{ build_id }}"
+    - name: request_id
+      value: "{{ request_id }}"
+    - name: validate_only
+      value: {{ validate_only }}
 `}</CodeBlock>
 
 </TabItem>
@@ -602,13 +602,13 @@ Deletes a single build.
 
 ```sql
 DELETE FROM firebase.apphosting.builds
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND backendsId = '{{ backendsId }}' --required
-AND buildsId = '{{ buildsId }}' --required
-AND validateOnly = '{{ validateOnly }}'
-AND requestId = '{{ requestId }}'
+WHERE projects_id = '{{ projects_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND backends_id = '{{ backends_id }}' --required
+AND builds_id = '{{ builds_id }}' --required
 AND etag = '{{ etag }}'
+AND request_id = '{{ request_id }}'
+AND validate_only = '{{ validate_only }}'
 ;
 ```
 </TabItem>

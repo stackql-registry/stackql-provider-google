@@ -82,7 +82,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_analytics_details"><CopyableCode code="get_analytics_details" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a></td>
     <td></td>
     <td>Gets the Google Analytics details currently associated with the specified FirebaseProject. If the `FirebaseProject` is not yet linked to Google Analytics, then the response to `GetAnalyticsDetails` is `NOT_FOUND`.</td>
 </tr>
@@ -102,10 +102,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
 </tr>
 </tbody>
 </table>
@@ -127,7 +127,7 @@ SELECT
 analyticsProperty,
 streamMappings
 FROM firebase.firebase.analytics_details
-WHERE projectsId = '{{ projectsId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
 ;
 ```
 </TabItem>

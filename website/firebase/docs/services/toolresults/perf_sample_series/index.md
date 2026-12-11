@@ -122,21 +122,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-historyId"><code>historyId</code></a>, <a href="#parameter-executionId"><code>executionId</code></a>, <a href="#parameter-stepId"><code>stepId</code></a>, <a href="#parameter-sampleSeriesId"><code>sampleSeriesId</code></a></td>
+    <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-history_id"><code>history_id</code></a>, <a href="#parameter-execution_id"><code>execution_id</code></a>, <a href="#parameter-step_id"><code>step_id</code></a>, <a href="#parameter-sample_series_id"><code>sample_series_id</code></a></td>
     <td></td>
     <td>Gets a PerfSampleSeries. May return any of the following error code(s): - NOT_FOUND - The specified PerfSampleSeries does not exist</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-historyId"><code>historyId</code></a>, <a href="#parameter-executionId"><code>executionId</code></a>, <a href="#parameter-stepId"><code>stepId</code></a></td>
+    <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-history_id"><code>history_id</code></a>, <a href="#parameter-execution_id"><code>execution_id</code></a>, <a href="#parameter-step_id"><code>step_id</code></a></td>
     <td><a href="#parameter-filter"><code>filter</code></a></td>
     <td>Lists PerfSampleSeries for a given Step. The request provides an optional filter which specifies one or more PerfMetricsType to include in the result; if none returns all. The resulting PerfSampleSeries are sorted by ids. May return any of the following canonical error codes: - NOT_FOUND - The containing Step does not exist</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-historyId"><code>historyId</code></a>, <a href="#parameter-executionId"><code>executionId</code></a>, <a href="#parameter-stepId"><code>stepId</code></a></td>
+    <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-history_id"><code>history_id</code></a>, <a href="#parameter-execution_id"><code>execution_id</code></a>, <a href="#parameter-step_id"><code>step_id</code></a></td>
     <td></td>
     <td>Creates a PerfSampleSeries. May return any of the following error code(s): - ALREADY_EXISTS - PerfMetricSummary already exists for the given Step - NOT_FOUND - The containing Step does not exist</td>
 </tr>
@@ -156,30 +156,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-executionId">
-    <td><CopyableCode code="executionId" /></td>
+<tr id="parameter-execution_id">
+    <td><CopyableCode code="execution_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: executionId)</td>
 </tr>
-<tr id="parameter-historyId">
-    <td><CopyableCode code="historyId" /></td>
+<tr id="parameter-history_id">
+    <td><CopyableCode code="history_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: historyId)</td>
 </tr>
-<tr id="parameter-projectId">
-    <td><CopyableCode code="projectId" /></td>
+<tr id="parameter-project_id">
+    <td><CopyableCode code="project_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectId)</td>
 </tr>
-<tr id="parameter-sampleSeriesId">
-    <td><CopyableCode code="sampleSeriesId" /></td>
+<tr id="parameter-sample_series_id">
+    <td><CopyableCode code="sample_series_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: sampleSeriesId)</td>
 </tr>
-<tr id="parameter-stepId">
-    <td><CopyableCode code="stepId" /></td>
+<tr id="parameter-step_id">
+    <td><CopyableCode code="step_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: stepId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
@@ -211,11 +211,11 @@ projectId,
 sampleSeriesId,
 stepId
 FROM firebase.toolresults.perf_sample_series
-WHERE projectId = '{{ projectId }}' -- required
-AND historyId = '{{ historyId }}' -- required
-AND executionId = '{{ executionId }}' -- required
-AND stepId = '{{ stepId }}' -- required
-AND sampleSeriesId = '{{ sampleSeriesId }}' -- required
+WHERE project_id = '{{ project_id }}' -- required
+AND history_id = '{{ history_id }}' -- required
+AND execution_id = '{{ execution_id }}' -- required
+AND step_id = '{{ step_id }}' -- required
+AND sample_series_id = '{{ sample_series_id }}' -- required
 ;
 ```
 </TabItem>
@@ -227,10 +227,10 @@ Lists PerfSampleSeries for a given Step. The request provides an optional filter
 SELECT
 perfSampleSeries
 FROM firebase.toolresults.perf_sample_series
-WHERE projectId = '{{ projectId }}' -- required
-AND historyId = '{{ historyId }}' -- required
-AND executionId = '{{ executionId }}' -- required
-AND stepId = '{{ stepId }}' -- required
+WHERE project_id = '{{ project_id }}' -- required
+AND history_id = '{{ history_id }}' -- required
+AND execution_id = '{{ execution_id }}' -- required
+AND step_id = '{{ step_id }}' -- required
 AND filter = '{{ filter }}'
 ;
 ```
@@ -253,28 +253,28 @@ Creates a PerfSampleSeries. May return any of the following error code(s): - ALR
 
 ```sql
 INSERT INTO firebase.toolresults.perf_sample_series (
+data__basicPerfSampleSeries,
+data__executionId,
 data__historyId,
 data__projectId,
-data__executionId,
-data__stepId,
-data__basicPerfSampleSeries,
 data__sampleSeriesId,
-projectId,
-historyId,
-executionId,
-stepId
+data__stepId,
+project_id,
+history_id,
+execution_id,
+step_id
 )
 SELECT 
-'{{ historyId }}',
-'{{ projectId }}',
-'{{ executionId }}',
-'{{ stepId }}',
 '{{ basicPerfSampleSeries }}',
-'{{ sampleSeriesId }}',
-'{{ projectId }}',
-'{{ historyId }}',
 '{{ executionId }}',
-'{{ stepId }}'
+'{{ historyId }}',
+'{{ projectId }}',
+'{{ sampleSeriesId }}',
+'{{ stepId }}',
+'{{ project_id }}',
+'{{ history_id }}',
+'{{ execution_id }}',
+'{{ step_id }}'
 RETURNING
 basicPerfSampleSeries,
 executionId,
@@ -290,18 +290,29 @@ stepId
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: perf_sample_series
   props:
-    - name: projectId
-      value: "{{ projectId }}"
+    - name: project_id
+      value: "{{ project_id }}"
       description: Required parameter for the perf_sample_series resource.
-    - name: historyId
-      value: "{{ historyId }}"
+    - name: history_id
+      value: "{{ history_id }}"
       description: Required parameter for the perf_sample_series resource.
+    - name: execution_id
+      value: "{{ execution_id }}"
+      description: Required parameter for the perf_sample_series resource.
+    - name: step_id
+      value: "{{ step_id }}"
+      description: Required parameter for the perf_sample_series resource.
+    - name: basicPerfSampleSeries
+      description: |
+        Basic series represented by a line chart
+      value:
+        perfMetricType: "{{ perfMetricType }}"
+        perfUnit: "{{ perfUnit }}"
+        sampleSeriesLabel: "{{ sampleSeriesLabel }}"
     - name: executionId
       value: "{{ executionId }}"
-      description: Required parameter for the perf_sample_series resource.
-    - name: stepId
-      value: "{{ stepId }}"
-      description: Required parameter for the perf_sample_series resource.
+      description: |
+        A tool results execution ID. @OutputOnly
     - name: historyId
       value: "{{ historyId }}"
       description: |
@@ -310,25 +321,14 @@ stepId
       value: "{{ projectId }}"
       description: |
         The cloud project @OutputOnly
-    - name: executionId
-      value: "{{ executionId }}"
-      description: |
-        A tool results execution ID. @OutputOnly
-    - name: stepId
-      value: "{{ stepId }}"
-      description: |
-        A tool results step ID. @OutputOnly
-    - name: basicPerfSampleSeries
-      description: |
-        Basic series represented by a line chart
-      value:
-        perfMetricType: "{{ perfMetricType }}"
-        perfUnit: "{{ perfUnit }}"
-        sampleSeriesLabel: "{{ sampleSeriesLabel }}"
     - name: sampleSeriesId
       value: "{{ sampleSeriesId }}"
       description: |
         A sample series id @OutputOnly
+    - name: stepId
+      value: "{{ stepId }}"
+      description: |
+        A tool results step ID. @OutputOnly
 `}</CodeBlock>
 
 </TabItem>

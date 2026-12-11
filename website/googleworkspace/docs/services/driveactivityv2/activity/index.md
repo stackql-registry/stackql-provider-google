@@ -78,6 +78,8 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
     defaultValue="query"
     values={[
@@ -92,12 +94,12 @@ Query past activity in Google Drive.
 EXEC googleworkspace.driveactivityv2.activity.query 
 @@json=
 '{
-"filter": "{{ filter }}", 
 "ancestorName": "{{ ancestorName }}", 
 "consolidationStrategy": "{{ consolidationStrategy }}", 
-"pageToken": "{{ pageToken }}", 
+"filter": "{{ filter }}", 
 "itemName": "{{ itemName }}", 
-"pageSize": {{ pageSize }}
+"pageSize": {{ pageSize }}, 
+"pageToken": "{{ pageToken }}"
 }'
 ;
 ```

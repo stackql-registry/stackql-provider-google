@@ -137,7 +137,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_config"><CopyableCode code="get_config" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-webAppsId"><code>webAppsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-web_apps_id"><code>web_apps_id</code></a></td>
     <td></td>
     <td>Gets the configuration artifact associated with the specified WebApp.</td>
 </tr>
@@ -157,15 +157,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
 </tr>
-<tr id="parameter-webAppsId">
-    <td><CopyableCode code="webAppsId" /></td>
+<tr id="parameter-web_apps_id">
+    <td><CopyableCode code="web_apps_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: webAppsId)</td>
 </tr>
 </tbody>
 </table>
@@ -198,8 +198,8 @@ recaptchaSiteKey,
 storageBucket,
 version
 FROM firebase.firebase.web_apps_config
-WHERE projectsId = '{{ projectsId }}' -- required
-AND webAppsId = '{{ webAppsId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND web_apps_id = '{{ web_apps_id }}' -- required
 ;
 ```
 </TabItem>

@@ -18,7 +18,7 @@ directory service documentation.
 
 :::info[Service Summary]
 
-total resources: __29__  
+total resources: __30__  
 
 :::
 
@@ -37,11 +37,12 @@ total resources: __29__
 <a href="/services/directory/domain_aliases/">domain_aliases</a><br />
 <a href="/services/directory/domains/">domains</a><br />
 <a href="/services/directory/features/">features</a><br />
+<a href="/services/directory/group_aliases/">group_aliases</a><br />
 <a href="/services/directory/groups/">groups</a><br />
-<a href="/services/directory/members/">members</a><br />
-<a href="/services/directory/mobiledevices/">mobiledevices</a>
+<a href="/services/directory/members/">members</a>
 </div>
 <div class="providerDocColumn">
+<a href="/services/directory/mobiledevices/">mobiledevices</a><br />
 <a href="/services/directory/orgunits/">orgunits</a><br />
 <a href="/services/directory/photos/">photos</a><br />
 <a href="/services/directory/print_servers/">print_servers</a><br />

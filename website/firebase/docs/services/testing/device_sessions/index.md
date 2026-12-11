@@ -187,29 +187,29 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-deviceSessionsId"><code>deviceSessionsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-device_sessions_id"><code>device_sessions_id</code></a></td>
     <td></td>
     <td>GET /v1/projects/&#123;project_id&#125;/deviceSessions/&#123;device_session_id&#125; Return a DeviceSession, which documents the allocation status and whether the device is allocated. Clients making requests from this API must poll GetDeviceSession.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td><a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-filter"><code>filter</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>GET /v1/projects/&#123;project_id&#125;/deviceSessions Lists device Sessions owned by the project user.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a></td>
     <td></td>
     <td>POST /v1/projects/&#123;project_id&#125;/deviceSessions</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-deviceSessionsId"><code>deviceSessionsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-device_sessions_id"><code>device_sessions_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>PATCH /v1/projects/&#123;projectId&#125;/deviceSessions/deviceSessionId&#125;:updateDeviceSession Updates the current device session to the fields described by the update_mask.</td>
 </tr>
 <tr>
@@ -240,30 +240,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-device_sessions_id">
+    <td><CopyableCode code="device_sessions_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: deviceSessionsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: projectsId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -294,8 +304,8 @@ state,
 stateHistories,
 ttl
 FROM firebase.testing.device_sessions
-WHERE projectsId = '{{ projectsId }}' -- required
-AND deviceSessionsId = '{{ deviceSessionsId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND device_sessions_id = '{{ device_sessions_id }}' -- required
 ;
 ```
 </TabItem>
@@ -316,10 +326,10 @@ state,
 stateHistories,
 ttl
 FROM firebase.testing.device_sessions
-WHERE projectsId = '{{ projectsId }}' -- required
-AND pageToken = '{{ pageToken }}'
-AND pageSize = '{{ pageSize }}'
+WHERE projects_id = '{{ projects_id }}' -- required
 AND filter = '{{ filter }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -342,17 +352,17 @@ POST /v1/projects/&#123;project_id&#125;/deviceSessions
 ```sql
 INSERT INTO firebase.testing.device_sessions (
 data__androidDevice,
+data__expireTime,
 data__name,
 data__ttl,
-data__expireTime,
-projectsId
+projects_id
 )
 SELECT 
 '{{ androidDevice }}',
+'{{ expireTime }}',
 '{{ name }}',
 '{{ ttl }}',
-'{{ expireTime }}',
-'{{ projectsId }}'
+'{{ projects_id }}'
 RETURNING
 name,
 activeStartTime,
@@ -372,8 +382,8 @@ ttl
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: device_sessions
   props:
-    - name: projectsId
-      value: "{{ projectsId }}"
+    - name: projects_id
+      value: "{{ projects_id }}"
       description: Required parameter for the device_sessions resource.
     - name: androidDevice
       description: |
@@ -381,8 +391,12 @@ ttl
       value:
         androidModelId: "{{ androidModelId }}"
         androidVersionId: "{{ androidVersionId }}"
-        orientation: "{{ orientation }}"
         locale: "{{ locale }}"
+        orientation: "{{ orientation }}"
+    - name: expireTime
+      value: "{{ expireTime }}"
+      description: |
+        Optional. If the device is still in use at this time, any connections will be ended and the SessionState will transition from ACTIVE to FINISHED.
     - name: name
       value: "{{ name }}"
       description: |
@@ -391,10 +405,6 @@ ttl
       value: "{{ ttl }}"
       description: |
         Optional. The amount of time that a device will be initially allocated for. This can eventually be extended with the UpdateDeviceSession RPC. Default: 15 minutes.
-    - name: expireTime
-      value: "{{ expireTime }}"
-      description: |
-        Optional. If the device is still in use at this time, any connections will be ended and the SessionState will transition from ACTIVE to FINISHED.
 `}</CodeBlock>
 
 </TabItem>
@@ -417,13 +427,13 @@ PATCH /v1/projects/&#123;projectId&#125;/deviceSessions/deviceSessionId&#125;:up
 UPDATE firebase.testing.device_sessions
 SET 
 data__androidDevice = '{{ androidDevice }}',
+data__expireTime = '{{ expireTime }}',
 data__name = '{{ name }}',
-data__ttl = '{{ ttl }}',
-data__expireTime = '{{ expireTime }}'
+data__ttl = '{{ ttl }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND deviceSessionsId = '{{ deviceSessionsId }}' --required
-AND updateMask = '{{ updateMask}}'
+projects_id = '{{ projects_id }}' --required
+AND device_sessions_id = '{{ device_sessions_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 activeStartTime,
@@ -441,6 +451,8 @@ ttl;
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="cancel"

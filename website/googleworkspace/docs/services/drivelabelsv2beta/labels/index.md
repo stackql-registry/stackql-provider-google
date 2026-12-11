@@ -317,30 +317,37 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-labelsId"><code>labelsId</code></a></td>
-    <td><a href="#parameter-useAdminAccess"><code>useAdminAccess</code></a>, <a href="#parameter-languageCode"><code>languageCode</code></a>, <a href="#parameter-view"><code>view</code></a></td>
+    <td><a href="#parameter-labels_id"><code>labels_id</code></a></td>
+    <td><a href="#parameter-language_code"><code>language_code</code></a>, <a href="#parameter-use_admin_access"><code>use_admin_access</code></a>, <a href="#parameter-view"><code>view</code></a></td>
     <td>Get a label by its resource name. For more information, see [Search for labels](https://developers.google.com/workspace/drive/labels/guides/search-label). Resource name may be any of: * `labels/&#123;id&#125;` - See `labels/&#123;id&#125;@latest` * `labels/&#123;id&#125;@latest` - Gets the latest revision of the label. * `labels/&#123;id&#125;@published` - Gets the current published revision of the label. * `labels/&#123;id&#125;@&#123;revision_id&#125;` - Gets the label at the specified revision ID.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
-    <td><a href="#parameter-minimumRole"><code>minimumRole</code></a>, <a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-view"><code>view</code></a>, <a href="#parameter-useAdminAccess"><code>useAdminAccess</code></a>, <a href="#parameter-languageCode"><code>languageCode</code></a>, <a href="#parameter-publishedOnly"><code>publishedOnly</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-language_code"><code>language_code</code></a>, <a href="#parameter-minimum_role"><code>minimum_role</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-published_only"><code>published_only</code></a>, <a href="#parameter-use_admin_access"><code>use_admin_access</code></a>, <a href="#parameter-view"><code>view</code></a></td>
     <td>List labels. For more information, see [Search for labels](https://developers.google.com/workspace/drive/labels/guides/search-label).</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td></td>
-    <td><a href="#parameter-useAdminAccess"><code>useAdminAccess</code></a>, <a href="#parameter-languageCode"><code>languageCode</code></a></td>
+    <td><a href="#parameter-language_code"><code>language_code</code></a>, <a href="#parameter-use_admin_access"><code>use_admin_access</code></a></td>
     <td>Creates a label. For more information, see [Create and publish a label](https://developers.google.com/workspace/drive/labels/guides/create-label).</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-labelsId"><code>labelsId</code></a></td>
-    <td><a href="#parameter-writeControl.requiredRevisionId"><code>writeControl.requiredRevisionId</code></a>, <a href="#parameter-useAdminAccess"><code>useAdminAccess</code></a></td>
+    <td><a href="#parameter-labels_id"><code>labels_id</code></a></td>
+    <td><a href="#parameter-use_admin_access"><code>use_admin_access</code></a>, <a href="#parameter-write_control.required_revision_id"><code>write_control.required_revision_id</code></a></td>
     <td>Permanently deletes a label and related metadata on Drive items. For more information, see [Disable, enable, and delete a label](https://developers.google.com/workspace/drive/labels/guides/disable-delete-label). Once deleted, the label and related Drive item metadata will be deleted. Only draft labels and disabled labels may be deleted.</td>
+</tr>
+<tr>
+    <td><a href="#delta"><CopyableCode code="delta" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-labelsId"><code>labelsId</code></a></td>
+    <td></td>
+    <td>Updates a single label by applying a set of update requests resulting in a new draft revision. For more information, see [Update a label](https://developers.google.com/workspace/drive/labels/guides/update-label). The batch update is all-or-nothing: If any of the update requests are invalid, no changes are applied. The resulting draft revision must be published before the changes may be used with Drive items.</td>
 </tr>
 <tr>
     <td><a href="#disable"><CopyableCode code="disable" /></a></td>
@@ -350,13 +357,6 @@ The following methods are available for this resource:
     <td>Disable a published label. For more information, see [Disable, enable, and delete a label](https://developers.google.com/workspace/drive/labels/guides/disable-delete-label). Disabling a label will result in a new disabled published revision based on the current published revision. If there's a draft revision, a new disabled draft revision will be created based on the latest draft revision. Older draft revisions will be deleted. Once disabled, a label may be deleted with `DeleteLabel`.</td>
 </tr>
 <tr>
-    <td><a href="#publish"><CopyableCode code="publish" /></a></td>
-    <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-labelsId"><code>labelsId</code></a></td>
-    <td></td>
-    <td>Publish all draft changes to the label. Once published, the label may not return to its draft state. For more information, see [Create and publish a label](https://developers.google.com/workspace/drive/labels/guides/create-label). Publishing a label will result in a new published revision. All previous draft revisions will be deleted. Previous published revisions will be kept but are subject to automated deletion as needed. For more information, see [Label lifecycle](https://developers.google.com/workspace/drive/labels/guides/label-lifecycle). Once published, some changes are no longer permitted. Generally, any change that would invalidate or cause new restrictions on existing metadata related to the label will be rejected. For example, the following changes to a label will be rejected after the label is published: * The label cannot be directly deleted. It must be disabled first, then deleted. * `Field.FieldType` cannot be changed. * Changes to field validation options cannot reject something that was previously accepted. * Reducing the maximum entries.</td>
-</tr>
-<tr>
     <td><a href="#enable"><CopyableCode code="enable" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-labelsId"><code>labelsId</code></a></td>
@@ -364,11 +364,11 @@ The following methods are available for this resource:
     <td>Enable a disabled label and restore it to its published state. For more information, see [Disable, enable, and delete a label](https://developers.google.com/workspace/drive/labels/guides/disable-delete-label). This will result in a new published revision based on the current disabled published revision. If there's an existing disabled draft revision, a new revision will be created based on that draft and will be enabled.</td>
 </tr>
 <tr>
-    <td><a href="#delta"><CopyableCode code="delta" /></a></td>
+    <td><a href="#publish"><CopyableCode code="publish" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-labelsId"><code>labelsId</code></a></td>
     <td></td>
-    <td>Updates a single label by applying a set of update requests resulting in a new draft revision. For more information, see [Update a label](https://developers.google.com/workspace/drive/labels/guides/update-label). The batch update is all-or-nothing: If any of the update requests are invalid, no changes are applied. The resulting draft revision must be published before the changes may be used with Drive items.</td>
+    <td>Publish all draft changes to the label. Once published, the label may not return to its draft state. For more information, see [Create and publish a label](https://developers.google.com/workspace/drive/labels/guides/create-label). Publishing a label will result in a new published revision. All previous draft revisions will be deleted. Previous published revisions will be kept but are subject to automated deletion as needed. For more information, see [Label lifecycle](https://developers.google.com/workspace/drive/labels/guides/label-lifecycle). Once published, some changes are no longer permitted. Generally, any change that would invalidate or cause new restrictions on existing metadata related to the label will be rejected. For example, the following changes to a label will be rejected after the label is published: * The label cannot be directly deleted. It must be disabled first, then deleted. * `Field.FieldType` cannot be changed. * Changes to field validation options cannot reject something that was previously accepted. * Reducing the maximum entries.</td>
 </tr>
 </tbody>
 </table>
@@ -391,50 +391,55 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-labels_id">
+    <td><CopyableCode code="labels_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: labelsId)</td>
+</tr>
 <tr id="parameter-customer">
     <td><CopyableCode code="customer" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-languageCode">
-    <td><CopyableCode code="languageCode" /></td>
+<tr id="parameter-language_code">
+    <td><CopyableCode code="language_code" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: languageCode)</td>
 </tr>
-<tr id="parameter-minimumRole">
-    <td><CopyableCode code="minimumRole" /></td>
+<tr id="parameter-minimum_role">
+    <td><CopyableCode code="minimum_role" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: minimumRole)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-publishedOnly">
-    <td><CopyableCode code="publishedOnly" /></td>
+<tr id="parameter-published_only">
+    <td><CopyableCode code="published_only" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: publishedOnly)</td>
 </tr>
-<tr id="parameter-useAdminAccess">
-    <td><CopyableCode code="useAdminAccess" /></td>
+<tr id="parameter-use_admin_access">
+    <td><CopyableCode code="use_admin_access" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: useAdminAccess)</td>
 </tr>
 <tr id="parameter-view">
     <td><CopyableCode code="view" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-writeControl.requiredRevisionId">
-    <td><CopyableCode code="writeControl.requiredRevisionId" /></td>
+<tr id="parameter-write_control.required_revision_id">
+    <td><CopyableCode code="write_control.required_revision_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: writeControl.requiredRevisionId)</td>
 </tr>
 </tbody>
 </table>
@@ -478,9 +483,9 @@ revisionCreator,
 revisionId,
 schemaCapabilities
 FROM googleworkspace.drivelabelsv2beta.labels
-WHERE labelsId = '{{ labelsId }}' -- required
-AND useAdminAccess = '{{ useAdminAccess }}'
-AND languageCode = '{{ languageCode }}'
+WHERE labels_id = '{{ labels_id }}' -- required
+AND language_code = '{{ language_code }}'
+AND use_admin_access = '{{ use_admin_access }}'
 AND view = '{{ view }}'
 ;
 ```
@@ -515,14 +520,14 @@ revisionCreator,
 revisionId,
 schemaCapabilities
 FROM googleworkspace.drivelabelsv2beta.labels
-WHERE minimumRole = '{{ minimumRole }}'
-AND customer = '{{ customer }}'
+WHERE customer = '{{ customer }}'
+AND language_code = '{{ language_code }}'
+AND minimum_role = '{{ minimum_role }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND published_only = '{{ published_only }}'
+AND use_admin_access = '{{ use_admin_access }}'
 AND view = '{{ view }}'
-AND useAdminAccess = '{{ useAdminAccess }}'
-AND languageCode = '{{ languageCode }}'
-AND publishedOnly = '{{ publishedOnly }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
 ;
 ```
 </TabItem>
@@ -544,22 +549,22 @@ Creates a label. For more information, see [Create and publish a label](https://
 
 ```sql
 INSERT INTO googleworkspace.drivelabelsv2beta.labels (
-data__labelType,
-data__properties,
-data__fields,
-data__learnMoreUri,
 data__enabledAppSettings,
-useAdminAccess,
-languageCode
+data__fields,
+data__labelType,
+data__learnMoreUri,
+data__properties,
+language_code,
+use_admin_access
 )
 SELECT 
-'{{ labelType }}',
-'{{ properties }}',
-'{{ fields }}',
-'{{ learnMoreUri }}',
 '{{ enabledAppSettings }}',
-'{{ useAdminAccess }}',
-'{{ languageCode }}'
+'{{ fields }}',
+'{{ labelType }}',
+'{{ learnMoreUri }}',
+'{{ properties }}',
+'{{ language_code }}',
+'{{ use_admin_access }}'
 RETURNING
 id,
 name,
@@ -592,148 +597,148 @@ schemaCapabilities
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: labels
   props:
-    - name: labelType
-      value: "{{ labelType }}"
-      description: |
-        Required. The type of label.
-      valid_values: ['LABEL_TYPE_UNSPECIFIED', 'SHARED', 'ADMIN', 'GOOGLE_APP']
-    - name: properties
-      description: |
-        Required. The basic properties of the label.
-      value:
-        title: "{{ title }}"
-        description: "{{ description }}"
-    - name: fields
-      description: |
-        List of fields in descending priority order.
-      value:
-        - selectionOptions:
-            choices:
-              - lockStatus:
-                  locked: {{ locked }}
-                displayHints:
-                  disabled: {{ disabled }}
-                  shownInApply: {{ shownInApply }}
-                  badgeColors:
-                    soloColor: "{{ soloColor }}"
-                    backgroundColor: "{{ backgroundColor }}"
-                    foregroundColor: "{{ foregroundColor }}"
-                  darkBadgeColors:
-                    soloColor: "{{ soloColor }}"
-                    backgroundColor: "{{ backgroundColor }}"
-                    foregroundColor: "{{ foregroundColor }}"
-                  hiddenInSearch: {{ hiddenInSearch }}
-                  badgePriority: "{{ badgePriority }}"
-                schemaCapabilities:
-                  canUpdate: {{ canUpdate }}
-                  canEnable: {{ canEnable }}
-                  canDelete: {{ canDelete }}
-                  canDisable: {{ canDisable }}
-                appliedCapabilities:
-                  canRead: {{ canRead }}
-                  canSearch: {{ canSearch }}
-                  canSelect: {{ canSelect }}
-                id: "{{ id }}"
-                publishTime: "{{ publishTime }}"
-                disabler:
-                  person: "{{ person }}"
-                lifecycle:
-                  state: "{{ state }}"
-                  hasUnpublishedChanges: {{ hasUnpublishedChanges }}
-                  disabledPolicy:
-                    showInApply: {{ showInApply }}
-                    hideInSearch: {{ hideInSearch }}
-                disableTime: "{{ disableTime }}"
-                updater:
-                  person: "{{ person }}"
-                creator:
-                  person: "{{ person }}"
-                updateTime: "{{ updateTime }}"
-                createTime: "{{ createTime }}"
-                properties:
-                  description: "{{ description }}"
-                  badgeConfig:
-                    color: "{{ color }}"
-                    priorityOverride: "{{ priorityOverride }}"
-                  insertBeforeChoice: "{{ insertBeforeChoice }}"
-                  displayName: "{{ displayName }}"
-                publisher:
-                  person: "{{ person }}"
-            listOptions:
-              maxEntries: {{ maxEntries }}
-          appliedCapabilities:
-            canRead: {{ canRead }}
-            canSearch: {{ canSearch }}
-            canWrite: {{ canWrite }}
-          schemaCapabilities:
-            canDelete: {{ canDelete }}
-            canDisable: {{ canDisable }}
-            canEnable: {{ canEnable }}
-            canUpdate: {{ canUpdate }}
-          displayHints:
-            disabled: {{ disabled }}
-            hiddenInSearch: {{ hiddenInSearch }}
-            shownInApply: {{ shownInApply }}
-            required: {{ required }}
-          lockStatus:
-            locked: {{ locked }}
-          dateOptions:
-            dateFormat: "{{ dateFormat }}"
-            maxValue:
-              year: {{ year }}
-              day: {{ day }}
-              month: {{ month }}
-            dateFormatType: "{{ dateFormatType }}"
-            minValue:
-              year: {{ year }}
-              day: {{ day }}
-              month: {{ month }}
-          lifecycle:
-            state: "{{ state }}"
-            hasUnpublishedChanges: {{ hasUnpublishedChanges }}
-            disabledPolicy:
-              showInApply: {{ showInApply }}
-              hideInSearch: {{ hideInSearch }}
-          disableTime: "{{ disableTime }}"
-          disabler:
-            person: "{{ person }}"
-          id: "{{ id }}"
-          updateTime: "{{ updateTime }}"
-          userOptions:
-            listOptions:
-              maxEntries: {{ maxEntries }}
-          creator:
-            person: "{{ person }}"
-          updater:
-            person: "{{ person }}"
-          textOptions:
-            minLength: {{ minLength }}
-            maxLength: {{ maxLength }}
-          queryKey: "{{ queryKey }}"
-          publisher:
-            person: "{{ person }}"
-          integerOptions:
-            minValue: "{{ minValue }}"
-            maxValue: "{{ maxValue }}"
-          properties:
-            insertBeforeField: "{{ insertBeforeField }}"
-            displayName: "{{ displayName }}"
-            required: {{ required }}
-          createTime: "{{ createTime }}"
-    - name: learnMoreUri
-      value: "{{ learnMoreUri }}"
-      description: |
-        Custom URL to present to users to allow them to learn more about this label and how it should be used.
     - name: enabledAppSettings
       description: |
         Optional. The \`EnabledAppSettings\` for this Label.
       value:
         enabledApps:
           - app: "{{ app }}"
-    - name: useAdminAccess
-      value: {{ useAdminAccess }}
-    - name: languageCode
-      value: "{{ languageCode }}"
+    - name: fields
+      description: |
+        List of fields in descending priority order.
+      value:
+        - appliedCapabilities:
+            canRead: {{ canRead }}
+            canSearch: {{ canSearch }}
+            canWrite: {{ canWrite }}
+          createTime: "{{ createTime }}"
+          creator:
+            person: "{{ person }}"
+          dateOptions:
+            dateFormat: "{{ dateFormat }}"
+            dateFormatType: "{{ dateFormatType }}"
+            maxValue:
+              day: {{ day }}
+              month: {{ month }}
+              year: {{ year }}
+            minValue:
+              day: {{ day }}
+              month: {{ month }}
+              year: {{ year }}
+          disableTime: "{{ disableTime }}"
+          disabler:
+            person: "{{ person }}"
+          displayHints:
+            disabled: {{ disabled }}
+            hiddenInSearch: {{ hiddenInSearch }}
+            required: {{ required }}
+            shownInApply: {{ shownInApply }}
+          id: "{{ id }}"
+          integerOptions:
+            maxValue: "{{ maxValue }}"
+            minValue: "{{ minValue }}"
+          lifecycle:
+            disabledPolicy:
+              hideInSearch: {{ hideInSearch }}
+              showInApply: {{ showInApply }}
+            hasUnpublishedChanges: {{ hasUnpublishedChanges }}
+            state: "{{ state }}"
+          lockStatus:
+            locked: {{ locked }}
+          properties:
+            displayName: "{{ displayName }}"
+            insertBeforeField: "{{ insertBeforeField }}"
+            required: {{ required }}
+          publisher:
+            person: "{{ person }}"
+          queryKey: "{{ queryKey }}"
+          schemaCapabilities:
+            canDelete: {{ canDelete }}
+            canDisable: {{ canDisable }}
+            canEnable: {{ canEnable }}
+            canUpdate: {{ canUpdate }}
+          selectionOptions:
+            choices:
+              - appliedCapabilities:
+                  canRead: {{ canRead }}
+                  canSearch: {{ canSearch }}
+                  canSelect: {{ canSelect }}
+                createTime: "{{ createTime }}"
+                creator:
+                  person: "{{ person }}"
+                disableTime: "{{ disableTime }}"
+                disabler:
+                  person: "{{ person }}"
+                displayHints:
+                  badgeColors:
+                    backgroundColor: "{{ backgroundColor }}"
+                    foregroundColor: "{{ foregroundColor }}"
+                    soloColor: "{{ soloColor }}"
+                  badgePriority: "{{ badgePriority }}"
+                  darkBadgeColors:
+                    backgroundColor: "{{ backgroundColor }}"
+                    foregroundColor: "{{ foregroundColor }}"
+                    soloColor: "{{ soloColor }}"
+                  disabled: {{ disabled }}
+                  hiddenInSearch: {{ hiddenInSearch }}
+                  shownInApply: {{ shownInApply }}
+                id: "{{ id }}"
+                lifecycle:
+                  disabledPolicy:
+                    hideInSearch: {{ hideInSearch }}
+                    showInApply: {{ showInApply }}
+                  hasUnpublishedChanges: {{ hasUnpublishedChanges }}
+                  state: "{{ state }}"
+                lockStatus:
+                  locked: {{ locked }}
+                properties:
+                  badgeConfig:
+                    color: "{{ color }}"
+                    priorityOverride: "{{ priorityOverride }}"
+                  description: "{{ description }}"
+                  displayName: "{{ displayName }}"
+                  insertBeforeChoice: "{{ insertBeforeChoice }}"
+                publishTime: "{{ publishTime }}"
+                publisher:
+                  person: "{{ person }}"
+                schemaCapabilities:
+                  canDelete: {{ canDelete }}
+                  canDisable: {{ canDisable }}
+                  canEnable: {{ canEnable }}
+                  canUpdate: {{ canUpdate }}
+                updateTime: "{{ updateTime }}"
+                updater:
+                  person: "{{ person }}"
+            listOptions:
+              maxEntries: {{ maxEntries }}
+          textOptions:
+            maxLength: {{ maxLength }}
+            minLength: {{ minLength }}
+          updateTime: "{{ updateTime }}"
+          updater:
+            person: "{{ person }}"
+          userOptions:
+            listOptions:
+              maxEntries: {{ maxEntries }}
+    - name: labelType
+      value: "{{ labelType }}"
+      description: |
+        Required. The type of label.
+      valid_values: ['LABEL_TYPE_UNSPECIFIED', 'SHARED', 'ADMIN', 'GOOGLE_APP']
+    - name: learnMoreUri
+      value: "{{ learnMoreUri }}"
+      description: |
+        Custom URL to present to users to allow them to learn more about this label and how it should be used.
+    - name: properties
+      description: |
+        Required. The basic properties of the label.
+      value:
+        description: "{{ description }}"
+        title: "{{ title }}"
+    - name: language_code
+      value: "{{ language_code }}"
+    - name: use_admin_access
+      value: {{ use_admin_access }}
 `}</CodeBlock>
 
 </TabItem>
@@ -754,9 +759,9 @@ Permanently deletes a label and related metadata on Drive items. For more inform
 
 ```sql
 DELETE FROM googleworkspace.drivelabelsv2beta.labels
-WHERE labelsId = '{{ labelsId }}' --required
-AND writeControl.requiredRevisionId = '{{ writeControl.requiredRevisionId }}'
-AND useAdminAccess = '{{ useAdminAccess }}'
+WHERE labels_id = '{{ labels_id }}' --required
+AND use_admin_access = '{{ use_admin_access }}'
+AND write_control.required_revision_id = '{{ write_control.required_revision_id }}'
 ;
 ```
 </TabItem>
@@ -765,15 +770,35 @@ AND useAdminAccess = '{{ useAdminAccess }}'
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
-    defaultValue="disable"
+    defaultValue="delta"
     values={[
+        { label: 'delta', value: 'delta' },
         { label: 'disable', value: 'disable' },
-        { label: 'publish', value: 'publish' },
         { label: 'enable', value: 'enable' },
-        { label: 'delta', value: 'delta' }
+        { label: 'publish', value: 'publish' }
     ]}
 >
+<TabItem value="delta">
+
+Updates a single label by applying a set of update requests resulting in a new draft revision. For more information, see [Update a label](https://developers.google.com/workspace/drive/labels/guides/update-label). The batch update is all-or-nothing: If any of the update requests are invalid, no changes are applied. The resulting draft revision must be published before the changes may be used with Drive items.
+
+```sql
+EXEC googleworkspace.drivelabelsv2beta.labels.delta 
+@labelsId='{{ labelsId }}' --required 
+@@json=
+'{
+"languageCode": "{{ languageCode }}", 
+"requests": "{{ requests }}", 
+"useAdminAccess": {{ useAdminAccess }}, 
+"view": "{{ view }}", 
+"writeControl": "{{ writeControl }}"
+}'
+;
+```
+</TabItem>
 <TabItem value="disable">
 
 Disable a published label. For more information, see [Disable, enable, and delete a label](https://developers.google.com/workspace/drive/labels/guides/disable-delete-label). Disabling a label will result in a new disabled published revision based on the current published revision. If there's a draft revision, a new disabled draft revision will be created based on the latest draft revision. Older draft revisions will be deleted. Once disabled, a label may be deleted with `DeleteLabel`.
@@ -783,26 +808,10 @@ EXEC googleworkspace.drivelabelsv2beta.labels.disable
 @labelsId='{{ labelsId }}' --required 
 @@json=
 '{
-"writeControl": "{{ writeControl }}", 
-"updateMask": "{{ updateMask }}", 
 "disabledPolicy": "{{ disabledPolicy }}", 
-"useAdminAccess": {{ useAdminAccess }}, 
-"languageCode": "{{ languageCode }}"
-}'
-;
-```
-</TabItem>
-<TabItem value="publish">
-
-Publish all draft changes to the label. Once published, the label may not return to its draft state. For more information, see [Create and publish a label](https://developers.google.com/workspace/drive/labels/guides/create-label). Publishing a label will result in a new published revision. All previous draft revisions will be deleted. Previous published revisions will be kept but are subject to automated deletion as needed. For more information, see [Label lifecycle](https://developers.google.com/workspace/drive/labels/guides/label-lifecycle). Once published, some changes are no longer permitted. Generally, any change that would invalidate or cause new restrictions on existing metadata related to the label will be rejected. For example, the following changes to a label will be rejected after the label is published: * The label cannot be directly deleted. It must be disabled first, then deleted. * `Field.FieldType` cannot be changed. * Changes to field validation options cannot reject something that was previously accepted. * Reducing the maximum entries.
-
-```sql
-EXEC googleworkspace.drivelabelsv2beta.labels.publish 
-@labelsId='{{ labelsId }}' --required 
-@@json=
-'{
-"useAdminAccess": {{ useAdminAccess }}, 
 "languageCode": "{{ languageCode }}", 
+"updateMask": "{{ updateMask }}", 
+"useAdminAccess": {{ useAdminAccess }}, 
 "writeControl": "{{ writeControl }}"
 }'
 ;
@@ -817,26 +826,24 @@ EXEC googleworkspace.drivelabelsv2beta.labels.enable
 @labelsId='{{ labelsId }}' --required 
 @@json=
 '{
-"useAdminAccess": {{ useAdminAccess }}, 
 "languageCode": "{{ languageCode }}", 
+"useAdminAccess": {{ useAdminAccess }}, 
 "writeControl": "{{ writeControl }}"
 }'
 ;
 ```
 </TabItem>
-<TabItem value="delta">
+<TabItem value="publish">
 
-Updates a single label by applying a set of update requests resulting in a new draft revision. For more information, see [Update a label](https://developers.google.com/workspace/drive/labels/guides/update-label). The batch update is all-or-nothing: If any of the update requests are invalid, no changes are applied. The resulting draft revision must be published before the changes may be used with Drive items.
+Publish all draft changes to the label. Once published, the label may not return to its draft state. For more information, see [Create and publish a label](https://developers.google.com/workspace/drive/labels/guides/create-label). Publishing a label will result in a new published revision. All previous draft revisions will be deleted. Previous published revisions will be kept but are subject to automated deletion as needed. For more information, see [Label lifecycle](https://developers.google.com/workspace/drive/labels/guides/label-lifecycle). Once published, some changes are no longer permitted. Generally, any change that would invalidate or cause new restrictions on existing metadata related to the label will be rejected. For example, the following changes to a label will be rejected after the label is published: * The label cannot be directly deleted. It must be disabled first, then deleted. * `Field.FieldType` cannot be changed. * Changes to field validation options cannot reject something that was previously accepted. * Reducing the maximum entries.
 
 ```sql
-EXEC googleworkspace.drivelabelsv2beta.labels.delta 
+EXEC googleworkspace.drivelabelsv2beta.labels.publish 
 @labelsId='{{ labelsId }}' --required 
 @@json=
 '{
-"view": "{{ view }}", 
-"requests": "{{ requests }}", 
-"useAdminAccess": {{ useAdminAccess }}, 
 "languageCode": "{{ languageCode }}", 
+"useAdminAccess": {{ useAdminAccess }}, 
 "writeControl": "{{ writeControl }}"
 }'
 ;

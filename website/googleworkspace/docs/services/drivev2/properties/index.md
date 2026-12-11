@@ -137,42 +137,42 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a>, <a href="#parameter-propertyKey"><code>propertyKey</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a>, <a href="#parameter-property_key"><code>property_key</code></a></td>
     <td><a href="#parameter-visibility"><code>visibility</code></a></td>
     <td>Gets a property by its key.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a></td>
     <td></td>
     <td>Lists a file's properties.</td>
 </tr>
 <tr>
     <td><a href="#insert"><CopyableCode code="insert" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a></td>
     <td></td>
     <td>Adds a property to a file, or updates it if it already exists.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a>, <a href="#parameter-propertyKey"><code>propertyKey</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a>, <a href="#parameter-property_key"><code>property_key</code></a></td>
     <td><a href="#parameter-visibility"><code>visibility</code></a></td>
     <td>Updates a property.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a>, <a href="#parameter-propertyKey"><code>propertyKey</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a>, <a href="#parameter-property_key"><code>property_key</code></a></td>
     <td><a href="#parameter-visibility"><code>visibility</code></a></td>
     <td>Updates a property.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a>, <a href="#parameter-propertyKey"><code>propertyKey</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a>, <a href="#parameter-property_key"><code>property_key</code></a></td>
     <td><a href="#parameter-visibility"><code>visibility</code></a></td>
     <td>Deletes a property.</td>
 </tr>
@@ -192,15 +192,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-fileId">
-    <td><CopyableCode code="fileId" /></td>
+<tr id="parameter-file_id">
+    <td><CopyableCode code="file_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: fileId)</td>
 </tr>
-<tr id="parameter-propertyKey">
-    <td><CopyableCode code="propertyKey" /></td>
+<tr id="parameter-property_key">
+    <td><CopyableCode code="property_key" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: propertyKey)</td>
 </tr>
 <tr id="parameter-visibility">
     <td><CopyableCode code="visibility" /></td>
@@ -232,8 +232,8 @@ selfLink,
 value,
 visibility
 FROM googleworkspace.drivev2.properties
-WHERE fileId = '{{ fileId }}' -- required
-AND propertyKey = '{{ propertyKey }}' -- required
+WHERE file_id = '{{ file_id }}' -- required
+AND property_key = '{{ property_key }}' -- required
 AND visibility = '{{ visibility }}'
 ;
 ```
@@ -249,7 +249,7 @@ items,
 kind,
 selfLink
 FROM googleworkspace.drivev2.properties
-WHERE fileId = '{{ fileId }}' -- required
+WHERE file_id = '{{ file_id }}' -- required
 ;
 ```
 </TabItem>
@@ -271,22 +271,22 @@ Adds a property to a file, or updates it if it already exists.
 
 ```sql
 INSERT INTO googleworkspace.drivev2.properties (
+data__etag,
+data__key,
 data__kind,
 data__selfLink,
-data__visibility,
-data__key,
 data__value,
-data__etag,
-fileId
+data__visibility,
+file_id
 )
 SELECT 
+'{{ etag }}',
+'{{ key }}',
 '{{ kind }}',
 '{{ selfLink }}',
-'{{ visibility }}',
-'{{ key }}',
 '{{ value }}',
-'{{ etag }}',
-'{{ fileId }}'
+'{{ visibility }}',
+'{{ file_id }}'
 RETURNING
 etag,
 key,
@@ -302,9 +302,17 @@ visibility
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: properties
   props:
-    - name: fileId
-      value: "{{ fileId }}"
+    - name: file_id
+      value: "{{ file_id }}"
       description: Required parameter for the properties resource.
+    - name: etag
+      value: "{{ etag }}"
+      description: |
+        Output only. ETag of the property.
+    - name: key
+      value: "{{ key }}"
+      description: |
+        The key of this property.
     - name: kind
       value: "{{ kind }}"
       description: |
@@ -314,22 +322,14 @@ visibility
       value: "{{ selfLink }}"
       description: |
         Output only. The link back to this property.
-    - name: visibility
-      value: "{{ visibility }}"
-      description: |
-        The visibility of this property. Allowed values are PRIVATE (default) and PUBLIC. Private properties can only be retrieved using an authenticated request. An authenticated request uses an access token obtained with a OAuth 2 client ID. You cannot use an API key to retrieve private properties.
-    - name: key
-      value: "{{ key }}"
-      description: |
-        The key of this property.
     - name: value
       value: "{{ value }}"
       description: |
         The value of this property.
-    - name: etag
-      value: "{{ etag }}"
+    - name: visibility
+      value: "{{ visibility }}"
       description: |
-        Output only. ETag of the property.
+        The visibility of this property. Allowed values are PRIVATE (default) and PUBLIC. Private properties can only be retrieved using an authenticated request. An authenticated request uses an access token obtained with a OAuth 2 client ID. You cannot use an API key to retrieve private properties.
 `}</CodeBlock>
 
 </TabItem>
@@ -351,15 +351,15 @@ Updates a property.
 ```sql
 UPDATE googleworkspace.drivev2.properties
 SET 
+data__etag = '{{ etag }}',
+data__key = '{{ key }}',
 data__kind = '{{ kind }}',
 data__selfLink = '{{ selfLink }}',
-data__visibility = '{{ visibility }}',
-data__key = '{{ key }}',
 data__value = '{{ value }}',
-data__etag = '{{ etag }}'
+data__visibility = '{{ visibility }}'
 WHERE 
-fileId = '{{ fileId }}' --required
-AND propertyKey = '{{ propertyKey }}' --required
+file_id = '{{ file_id }}' --required
+AND property_key = '{{ property_key }}' --required
 AND visibility = '{{ visibility}}'
 RETURNING
 etag,
@@ -388,15 +388,15 @@ Updates a property.
 ```sql
 REPLACE googleworkspace.drivev2.properties
 SET 
+data__etag = '{{ etag }}',
+data__key = '{{ key }}',
 data__kind = '{{ kind }}',
 data__selfLink = '{{ selfLink }}',
-data__visibility = '{{ visibility }}',
-data__key = '{{ key }}',
 data__value = '{{ value }}',
-data__etag = '{{ etag }}'
+data__visibility = '{{ visibility }}'
 WHERE 
-fileId = '{{ fileId }}' --required
-AND propertyKey = '{{ propertyKey }}' --required
+file_id = '{{ file_id }}' --required
+AND property_key = '{{ property_key }}' --required
 AND visibility = '{{ visibility}}'
 RETURNING
 etag,
@@ -424,8 +424,8 @@ Deletes a property.
 
 ```sql
 DELETE FROM googleworkspace.drivev2.properties
-WHERE fileId = '{{ fileId }}' --required
-AND propertyKey = '{{ propertyKey }}' --required
+WHERE file_id = '{{ file_id }}' --required
+AND property_key = '{{ property_key }}' --required
 AND visibility = '{{ visibility }}'
 ;
 ```

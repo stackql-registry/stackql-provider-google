@@ -62,7 +62,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="error" /></td>
     <td><code>object</code></td>
-    <td>The error result of the operation in case of failure or cancellation. (id: Status)</td>
+    <td>The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). (id: Status)</td>
 </tr>
 <tr>
     <td><CopyableCode code="metadata" /></td>
@@ -98,22 +98,22 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
-    <td><a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a></td>
     <td>Lists operations that match the specified filter in the request. If the server doesn't support this method, it returns `UNIMPLEMENTED`.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-sitesId"><code>sitesId</code></a>, <a href="#parameter-customDomainsId"><code>customDomainsId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a></td>
+    <td><a href="#parameter-operations_id"><code>operations_id</code></a></td>
     <td></td>
-    <td>DeleteOperation is a part of the google.longrunning.Operations interface, but is not implemented for CustomDomain resources.</td>
+    <td>Deletes a long-running operation. This method indicates that the client is no longer interested in the operation result. It does not cancel the operation. If the server doesn't support this method, it returns `google.rpc.Code.UNIMPLEMENTED`.</td>
 </tr>
 <tr>
     <td><a href="#cancel"><CopyableCode code="cancel" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-sitesId"><code>sitesId</code></a>, <a href="#parameter-customDomainsId"><code>customDomainsId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a></td>
+    <td><a href="#parameter-operationsId"><code>operationsId</code></a></td>
     <td></td>
-    <td>CancelOperation is a part of the google.longrunning.Operations interface, but is not implemented for CustomDomain resources.</td>
+    <td>Starts asynchronous cancellation on a long-running operation. The server makes a best effort to cancel the operation, but success is not guaranteed. If the server doesn't support this method, it returns `google.rpc.Code.UNIMPLEMENTED`. Clients can use Operations.GetOperation or other methods to check whether the cancellation succeeded or whether the operation completed despite cancellation. On successful cancellation, the operation is not deleted; instead, it becomes an operation with an Operation.error value with a google.rpc.Status.code of `1`, corresponding to `Code.CANCELLED`.</td>
 </tr>
 </tbody>
 </table>
@@ -131,45 +131,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-customDomainsId">
-    <td><CopyableCode code="customDomainsId" /></td>
-    <td><code>string</code></td>
-    <td></td>
-</tr>
 <tr id="parameter-operationsId">
     <td><CopyableCode code="operationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
+<tr id="parameter-operations_id">
+    <td><CopyableCode code="operations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
-</tr>
-<tr id="parameter-sitesId">
-    <td><CopyableCode code="sitesId" /></td>
-    <td><code>string</code></td>
-    <td></td>
+    <td> (wire: operationsId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-returnPartialSuccess">
-    <td><CopyableCode code="returnPartialSuccess" /></td>
+<tr id="parameter-return_partial_success">
+    <td><CopyableCode code="return_partial_success" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: returnPartialSuccess)</td>
 </tr>
 </tbody>
 </table>
@@ -194,10 +184,10 @@ error,
 metadata,
 response
 FROM firebase.hosting.operations
-WHERE pageToken = '{{ pageToken }}'
-AND filter = '{{ filter }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
-AND pageSize = '{{ pageSize }}'
+WHERE filter = '{{ filter }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND return_partial_success = '{{ return_partial_success }}'
 ;
 ```
 </TabItem>
@@ -214,14 +204,11 @@ AND pageSize = '{{ pageSize }}'
 >
 <TabItem value="delete">
 
-DeleteOperation is a part of the google.longrunning.Operations interface, but is not implemented for CustomDomain resources.
+Deletes a long-running operation. This method indicates that the client is no longer interested in the operation result. It does not cancel the operation. If the server doesn't support this method, it returns `google.rpc.Code.UNIMPLEMENTED`.
 
 ```sql
 DELETE FROM firebase.hosting.operations
-WHERE projectsId = '{{ projectsId }}' --required
-AND sitesId = '{{ sitesId }}' --required
-AND customDomainsId = '{{ customDomainsId }}' --required
-AND operationsId = '{{ operationsId }}' --required
+WHERE operations_id = '{{ operations_id }}' --required
 ;
 ```
 </TabItem>
@@ -229,6 +216,8 @@ AND operationsId = '{{ operationsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="cancel"
@@ -238,13 +227,10 @@ AND operationsId = '{{ operationsId }}' --required
 >
 <TabItem value="cancel">
 
-CancelOperation is a part of the google.longrunning.Operations interface, but is not implemented for CustomDomain resources.
+Starts asynchronous cancellation on a long-running operation. The server makes a best effort to cancel the operation, but success is not guaranteed. If the server doesn't support this method, it returns `google.rpc.Code.UNIMPLEMENTED`. Clients can use Operations.GetOperation or other methods to check whether the cancellation succeeded or whether the operation completed despite cancellation. On successful cancellation, the operation is not deleted; instead, it becomes an operation with an Operation.error value with a google.rpc.Status.code of `1`, corresponding to `Code.CANCELLED`.
 
 ```sql
 EXEC firebase.hosting.operations.cancel 
-@projectsId='{{ projectsId }}' --required, 
-@sitesId='{{ sitesId }}' --required, 
-@customDomainsId='{{ customDomainsId }}' --required, 
 @operationsId='{{ operationsId }}' --required
 ;
 ```

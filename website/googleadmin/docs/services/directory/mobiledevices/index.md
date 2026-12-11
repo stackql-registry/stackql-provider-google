@@ -487,21 +487,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-customerId"><code>customerId</code></a>, <a href="#parameter-resourceId"><code>resourceId</code></a></td>
+    <td><a href="#parameter-customer_id"><code>customer_id</code></a>, <a href="#parameter-resource_id"><code>resource_id</code></a></td>
     <td><a href="#parameter-projection"><code>projection</code></a></td>
     <td>Retrieves a mobile device's properties.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-customerId"><code>customerId</code></a></td>
-    <td><a href="#parameter-sortOrder"><code>sortOrder</code></a>, <a href="#parameter-projection"><code>projection</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-query"><code>query</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a></td>
+    <td><a href="#parameter-customer_id"><code>customer_id</code></a></td>
+    <td><a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-projection"><code>projection</code></a>, <a href="#parameter-query"><code>query</code></a>, <a href="#parameter-sort_order"><code>sort_order</code></a></td>
     <td>Retrieves a paginated list of all user-owned mobile devices for an account. To retrieve a list that includes company-owned devices, use the Cloud Identity [Devices API](https://cloud.google.com/identity/docs/concepts/overview-devices) instead. This method times out after 60 minutes. For more information, see [Troubleshoot error codes](https://developers.google.com/workspace/admin/directory/v1/guides/troubleshoot-error-codes).</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-customerId"><code>customerId</code></a>, <a href="#parameter-resourceId"><code>resourceId</code></a></td>
+    <td><a href="#parameter-customer_id"><code>customer_id</code></a>, <a href="#parameter-resource_id"><code>resource_id</code></a></td>
     <td></td>
     <td>Removes a mobile device.</td>
 </tr>
@@ -533,25 +533,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-customer_id">
+    <td><CopyableCode code="customer_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: customerId)</td>
+</tr>
 <tr id="parameter-resourceId">
     <td><CopyableCode code="resourceId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
+<tr id="parameter-resource_id">
+    <td><CopyableCode code="resource_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: resourceId)</td>
+</tr>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: maxResults)</td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 <tr id="parameter-projection">
     <td><CopyableCode code="projection" /></td>
@@ -563,10 +573,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-sortOrder">
-    <td><CopyableCode code="sortOrder" /></td>
+<tr id="parameter-sort_order">
+    <td><CopyableCode code="sort_order" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: sortOrder)</td>
 </tr>
 </tbody>
 </table>
@@ -627,8 +637,8 @@ unknownSourcesStatus,
 userAgent,
 wifiMacAddress
 FROM googleadmin.directory.mobiledevices
-WHERE customerId = '{{ customerId }}' -- required
-AND resourceId = '{{ resourceId }}' -- required
+WHERE customer_id = '{{ customer_id }}' -- required
+AND resource_id = '{{ resource_id }}' -- required
 AND projection = '{{ projection }}'
 ;
 ```
@@ -680,13 +690,13 @@ unknownSourcesStatus,
 userAgent,
 wifiMacAddress
 FROM googleadmin.directory.mobiledevices
-WHERE customerId = '{{ customerId }}' -- required
-AND sortOrder = '{{ sortOrder }}'
+WHERE customer_id = '{{ customer_id }}' -- required
+AND max_results = '{{ max_results }}'
+AND order_by = '{{ order_by }}'
+AND page_token = '{{ page_token }}'
 AND projection = '{{ projection }}'
-AND orderBy = '{{ orderBy }}'
-AND pageToken = '{{ pageToken }}'
 AND query = '{{ query }}'
-AND maxResults = '{{ maxResults }}'
+AND sort_order = '{{ sort_order }}'
 ;
 ```
 </TabItem>
@@ -707,8 +717,8 @@ Removes a mobile device.
 
 ```sql
 DELETE FROM googleadmin.directory.mobiledevices
-WHERE customerId = '{{ customerId }}' --required
-AND resourceId = '{{ resourceId }}' --required
+WHERE customer_id = '{{ customer_id }}' --required
+AND resource_id = '{{ resource_id }}' --required
 ;
 ```
 </TabItem>
@@ -716,6 +726,8 @@ AND resourceId = '{{ resourceId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="action"

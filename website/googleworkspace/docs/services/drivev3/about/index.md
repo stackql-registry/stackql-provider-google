@@ -112,7 +112,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="user" /></td>
     <td><code>object</code></td>
-    <td>Information about a Drive user. (id: User)</td>
+    <td>The authenticated user. (id: User)</td>
 </tr>
 </tbody>
 </table>

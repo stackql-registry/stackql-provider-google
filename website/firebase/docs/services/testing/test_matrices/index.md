@@ -142,15 +142,15 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-testMatrixId"><code>testMatrixId</code></a></td>
+    <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-test_matrix_id"><code>test_matrix_id</code></a></td>
     <td></td>
     <td>Checks the status of a test matrix and the executions once they are created. The test matrix will contain the list of test executions to run if and only if the resultStorage.toolResultsExecution fields have been populated. Note: Flaky test executions may be added to the matrix at a later stage. May return any of the following canonical error codes: - PERMISSION_DENIED - if the user is not authorized to read project - INVALID_ARGUMENT - if the request is malformed - NOT_FOUND - if the Test Matrix does not exist</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-project_id"><code>project_id</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Creates and runs a matrix of tests according to the given specifications. Unsupported environments will be returned in the state UNSUPPORTED. A test matrix is limited to use at most 2000 devices in parallel. The returned matrix will not yet contain the executions that will be created for this matrix. Execution creation happens later on and will require a call to GetTestMatrix. May return any of the following canonical error codes: - PERMISSION_DENIED - if the user is not authorized to write to project - INVALID_ARGUMENT - if the request is malformed or if the matrix tries to use too many simultaneous devices.</td>
 </tr>
 <tr>
@@ -181,15 +181,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-project_id">
+    <td><CopyableCode code="project_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: projectId)</td>
+</tr>
 <tr id="parameter-testMatrixId">
     <td><CopyableCode code="testMatrixId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-test_matrix_id">
+    <td><CopyableCode code="test_matrix_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: testMatrixId)</td>
+</tr>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: requestId)</td>
 </tr>
 </tbody>
 </table>
@@ -223,8 +233,8 @@ testMatrixId,
 testSpecification,
 timestamp
 FROM firebase.testing.test_matrices
-WHERE projectId = '{{ projectId }}' -- required
-AND testMatrixId = '{{ testMatrixId }}' -- required
+WHERE project_id = '{{ project_id }}' -- required
+AND test_matrix_id = '{{ test_matrix_id }}' -- required
 ;
 ```
 </TabItem>
@@ -246,38 +256,38 @@ Creates and runs a matrix of tests according to the given specifications. Unsupp
 
 ```sql
 INSERT INTO firebase.testing.test_matrices (
-data__flakyTestAttempts,
+data__clientInfo,
 data__environmentMatrix,
-data__projectId,
-data__testMatrixId,
-data__resultStorage,
-data__testExecutions,
+data__failFast,
+data__flakyTestAttempts,
 data__invalidMatrixDetails,
 data__outcomeSummary,
-data__clientInfo,
-data__testSpecification,
+data__projectId,
+data__resultStorage,
 data__state,
+data__testExecutions,
+data__testMatrixId,
+data__testSpecification,
 data__timestamp,
-data__failFast,
-projectId,
-requestId
+project_id,
+request_id
 )
 SELECT 
-{{ flakyTestAttempts }},
+'{{ clientInfo }}',
 '{{ environmentMatrix }}',
-'{{ projectId }}',
-'{{ testMatrixId }}',
-'{{ resultStorage }}',
-'{{ testExecutions }}',
+{{ failFast }},
+{{ flakyTestAttempts }},
 '{{ invalidMatrixDetails }}',
 '{{ outcomeSummary }}',
-'{{ clientInfo }}',
-'{{ testSpecification }}',
-'{{ state }}',
-'{{ timestamp }}',
-{{ failFast }},
 '{{ projectId }}',
-'{{ requestId }}'
+'{{ resultStorage }}',
+'{{ state }}',
+'{{ testExecutions }}',
+'{{ testMatrixId }}',
+'{{ testSpecification }}',
+'{{ timestamp }}',
+'{{ project_id }}',
+'{{ request_id }}'
 RETURNING
 clientInfo,
 environmentMatrix,
@@ -301,13 +311,17 @@ timestamp
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: test_matrices
   props:
-    - name: projectId
-      value: "{{ projectId }}"
+    - name: project_id
+      value: "{{ project_id }}"
       description: Required parameter for the test_matrices resource.
-    - name: flakyTestAttempts
-      value: {{ flakyTestAttempts }}
+    - name: clientInfo
       description: |
-        The number of times a TestExecution should be re-attempted if one or more of its test cases fail for any reason. The maximum number of reruns allowed is 10. Default is 0, which implies no reruns.
+        Information about the client which invoked the test.
+      value:
+        clientInfoDetails:
+          - key: "{{ key }}"
+            value: "{{ value }}"
+        name: "{{ name }}"
     - name: environmentMatrix
       description: |
         Required. The devices the tests are being executed on.
@@ -316,209 +330,31 @@ timestamp
           androidDevices:
             - androidModelId: "{{ androidModelId }}"
               androidVersionId: "{{ androidVersionId }}"
-              orientation: "{{ orientation }}"
               locale: "{{ locale }}"
-        iosDeviceList:
-          iosDevices:
-            - locale: "{{ locale }}"
-              iosVersionId: "{{ iosVersionId }}"
-              iosModelId: "{{ iosModelId }}"
               orientation: "{{ orientation }}"
         androidMatrix:
-          orientations:
-            - "{{ orientations }}"
-          androidVersionIds:
-            - "{{ androidVersionIds }}"
           androidModelIds:
             - "{{ androidModelIds }}"
+          androidVersionIds:
+            - "{{ androidVersionIds }}"
           locales:
             - "{{ locales }}"
-    - name: projectId
-      value: "{{ projectId }}"
-      description: |
-        The cloud project that owns the test matrix.
-    - name: testMatrixId
-      value: "{{ testMatrixId }}"
-      description: |
-        Output only. Unique id set by the service.
-    - name: resultStorage
-      description: |
-        Required. Where the results for the matrix are written.
-      value:
-        toolResultsHistory:
-          historyId: "{{ historyId }}"
-          projectId: "{{ projectId }}"
-        resultsUrl: "{{ resultsUrl }}"
-        googleCloudStorage:
-          gcsPath: "{{ gcsPath }}"
-        toolResultsExecution:
-          projectId: "{{ projectId }}"
-          executionId: "{{ executionId }}"
-          historyId: "{{ historyId }}"
-    - name: testExecutions
-      description: |
-        Output only. The list of test executions that the service creates for this matrix.
-      value:
-        - environment:
-            iosDevice:
-              locale: "{{ locale }}"
+          orientations:
+            - "{{ orientations }}"
+        iosDeviceList:
+          iosDevices:
+            - iosModelId: "{{ iosModelId }}"
               iosVersionId: "{{ iosVersionId }}"
-              iosModelId: "{{ iosModelId }}"
-              orientation: "{{ orientation }}"
-            androidDevice:
-              androidModelId: "{{ androidModelId }}"
-              androidVersionId: "{{ androidVersionId }}"
-              orientation: "{{ orientation }}"
               locale: "{{ locale }}"
-          timestamp: "{{ timestamp }}"
-          toolResultsStep:
-            executionId: "{{ executionId }}"
-            projectId: "{{ projectId }}"
-            stepId: "{{ stepId }}"
-            historyId: "{{ historyId }}"
-          state: "{{ state }}"
-          testSpecification:
-            iosTestSetup:
-              pullDirectories:
-                - content:
-                    gcsPath: "{{ gcsPath }}"
-                  bundleId: "{{ bundleId }}"
-                  devicePath: "{{ devicePath }}"
-              networkProfile: "{{ networkProfile }}"
-              additionalIpas:
-                - gcsPath: "{{ gcsPath }}"
-              pushFiles:
-                - content:
-                    gcsPath: "{{ gcsPath }}"
-                  bundleId: "{{ bundleId }}"
-                  devicePath: "{{ devicePath }}"
-            androidTestLoop:
-              appPackageId: "{{ appPackageId }}"
-              appApk:
-                gcsPath: "{{ gcsPath }}"
-              scenarioLabels:
-                - "{{ scenarioLabels }}"
-              appBundle:
-                bundleLocation:
-                  gcsPath: "{{ gcsPath }}"
-                apks:
-                  bundleSplits: "{{ bundleSplits }}"
-              scenarios:
-                - {{ scenarios }}
-            androidInstrumentationTest:
-              orchestratorOption: "{{ orchestratorOption }}"
-              appBundle:
-                bundleLocation:
-                  gcsPath: "{{ gcsPath }}"
-                apks:
-                  bundleSplits: "{{ bundleSplits }}"
-              appPackageId: "{{ appPackageId }}"
-              testRunnerClass: "{{ testRunnerClass }}"
-              appApk:
-                gcsPath: "{{ gcsPath }}"
-              testApk:
-                gcsPath: "{{ gcsPath }}"
-              testTargets:
-                - "{{ testTargets }}"
-              shardingOption:
-                uniformSharding:
-                  numShards: {{ numShards }}
-                smartSharding:
-                  targetedShardDuration: "{{ targetedShardDuration }}"
-                manualSharding:
-                  testTargetsForShard: "{{ testTargetsForShard }}"
-              testPackageId: "{{ testPackageId }}"
-            testSetup:
-              additionalApks:
-                - packageName: "{{ packageName }}"
-                  location:
-                    gcsPath: "{{ gcsPath }}"
-              account:
-                googleAuto: "{{ googleAuto }}"
-              initialSetupApks:
-                - packageName: "{{ packageName }}"
-                  location:
-                    gcsPath: "{{ gcsPath }}"
-              networkProfile: "{{ networkProfile }}"
-              systrace:
-                durationSeconds: {{ durationSeconds }}
-              filesToPush:
-                - obbFile:
-                    obb: "{{ obb }}"
-                    obbFileName: "{{ obbFileName }}"
-                  regularFile:
-                    content: "{{ content }}"
-                    devicePath: "{{ devicePath }}"
-              dontAutograntPermissions: {{ dontAutograntPermissions }}
-              environmentVariables:
-                - key: "{{ key }}"
-                  value: "{{ value }}"
-              directoriesToPull:
-                - "{{ directoriesToPull }}"
-            iosTestLoop:
-              appIpa:
-                gcsPath: "{{ gcsPath }}"
-              scenarios:
-                - {{ scenarios }}
-              appBundleId: "{{ appBundleId }}"
-            iosXcTest:
-              xctestrun:
-                gcsPath: "{{ gcsPath }}"
-              xcodeVersion: "{{ xcodeVersion }}"
-              testsZip:
-                gcsPath: "{{ gcsPath }}"
-              testSpecialEntitlements: {{ testSpecialEntitlements }}
-              appBundleId: "{{ appBundleId }}"
-            disablePerformanceMetrics: {{ disablePerformanceMetrics }}
-            testTimeout: "{{ testTimeout }}"
-            androidRoboTest:
-              appPackageId: "{{ appPackageId }}"
-              roboScript:
-                gcsPath: "{{ gcsPath }}"
-              roboMode: "{{ roboMode }}"
-              startingIntents:
-                - startActivity:
-                    action: "{{ action }}"
-                    categories: "{{ categories }}"
-                    uri: "{{ uri }}"
-                  noActivity: "{{ noActivity }}"
-                  timeout: "{{ timeout }}"
-                  launcherActivity: "{{ launcherActivity }}"
-              appBundle:
-                bundleLocation:
-                  gcsPath: "{{ gcsPath }}"
-                apks:
-                  bundleSplits: "{{ bundleSplits }}"
-              appInitialActivity: "{{ appInitialActivity }}"
-              maxSteps: {{ maxSteps }}
-              maxDepth: {{ maxDepth }}
-              appApk:
-                gcsPath: "{{ gcsPath }}"
-              roboDirectives:
-                - resourceName: "{{ resourceName }}"
-                  actionType: "{{ actionType }}"
-                  inputText: "{{ inputText }}"
-            iosRoboTest:
-              appIpa:
-                gcsPath: "{{ gcsPath }}"
-              appBundleId: "{{ appBundleId }}"
-              roboScript:
-                gcsPath: "{{ gcsPath }}"
-            disableVideoRecording: {{ disableVideoRecording }}
-          testDetails:
-            progressMessages:
-              - "{{ progressMessages }}"
-            errorMessage: "{{ errorMessage }}"
-          matrixId: "{{ matrixId }}"
-          shard:
-            testTargetsForShard:
-              testTargets:
-                - "{{ testTargets }}"
-            shardIndex: {{ shardIndex }}
-            estimatedShardDuration: "{{ estimatedShardDuration }}"
-            numShards: {{ numShards }}
-          projectId: "{{ projectId }}"
-          id: "{{ id }}"
+              orientation: "{{ orientation }}"
+    - name: failFast
+      value: {{ failFast }}
+      description: |
+        If true, only a single attempt at most will be made to run each execution/shard in the matrix. Flaky test attempts are not affected. Normally, 2 or more attempts are made if a potential infrastructure issue is detected. This feature is for latency sensitive workloads. The incidence of execution failures may be significantly greater for fail-fast matrices and support is more limited because of that expectation.
+    - name: flakyTestAttempts
+      value: {{ flakyTestAttempts }}
+      description: |
+        The number of times a TestExecution should be re-attempted if one or more of its test cases fail for any reason. The maximum number of reruns allowed is 10. Default is 0, which implies no reruns.
     - name: invalidMatrixDetails
       value: "{{ invalidMatrixDetails }}"
       description: |
@@ -529,85 +365,318 @@ timestamp
       description: |
         Output Only. The overall outcome of the test. Only set when the test matrix state is FINISHED.
       valid_values: ['OUTCOME_SUMMARY_UNSPECIFIED', 'SUCCESS', 'FAILURE', 'INCONCLUSIVE', 'SKIPPED']
-    - name: clientInfo
+    - name: projectId
+      value: "{{ projectId }}"
       description: |
-        Information about the client which invoked the test.
+        The cloud project that owns the test matrix.
+    - name: resultStorage
+      description: |
+        Required. Where the results for the matrix are written.
       value:
-        name: "{{ name }}"
-        clientInfoDetails:
-          - key: "{{ key }}"
-            value: "{{ value }}"
+        googleCloudStorage:
+          gcsPath: "{{ gcsPath }}"
+        resultsUrl: "{{ resultsUrl }}"
+        toolResultsExecution:
+          executionId: "{{ executionId }}"
+          historyId: "{{ historyId }}"
+          projectId: "{{ projectId }}"
+        toolResultsHistory:
+          historyId: "{{ historyId }}"
+          projectId: "{{ projectId }}"
+    - name: state
+      value: "{{ state }}"
+      description: |
+        Output only. Indicates the current progress of the test matrix.
+      valid_values: ['TEST_STATE_UNSPECIFIED', 'VALIDATING', 'PENDING', 'RUNNING', 'FINISHED', 'ERROR', 'UNSUPPORTED_ENVIRONMENT', 'INCOMPATIBLE_ENVIRONMENT', 'INCOMPATIBLE_ARCHITECTURE', 'CANCELLED', 'INVALID']
+    - name: testExecutions
+      description: |
+        Output only. The list of test executions that the service creates for this matrix.
+      value:
+        - environment:
+            androidDevice:
+              androidModelId: "{{ androidModelId }}"
+              androidVersionId: "{{ androidVersionId }}"
+              locale: "{{ locale }}"
+              orientation: "{{ orientation }}"
+            iosDevice:
+              iosModelId: "{{ iosModelId }}"
+              iosVersionId: "{{ iosVersionId }}"
+              locale: "{{ locale }}"
+              orientation: "{{ orientation }}"
+          id: "{{ id }}"
+          matrixId: "{{ matrixId }}"
+          projectId: "{{ projectId }}"
+          shard:
+            estimatedShardDuration: "{{ estimatedShardDuration }}"
+            numShards: {{ numShards }}
+            shardIndex: {{ shardIndex }}
+            testTargetsForShard:
+              testTargets:
+                - "{{ testTargets }}"
+          state: "{{ state }}"
+          testDetails:
+            errorMessage: "{{ errorMessage }}"
+            progressMessages:
+              - "{{ progressMessages }}"
+          testSpecification:
+            androidInstrumentationTest:
+              appApk:
+                gcsPath: "{{ gcsPath }}"
+              appBundle:
+                apks:
+                  bundleSplits: "{{ bundleSplits }}"
+                bundleLocation:
+                  gcsPath: "{{ gcsPath }}"
+              appPackageId: "{{ appPackageId }}"
+              orchestratorOption: "{{ orchestratorOption }}"
+              shardingOption:
+                manualSharding:
+                  testTargetsForShard: "{{ testTargetsForShard }}"
+                smartSharding:
+                  targetedShardDuration: "{{ targetedShardDuration }}"
+                uniformSharding:
+                  numShards: {{ numShards }}
+              testApk:
+                gcsPath: "{{ gcsPath }}"
+              testPackageId: "{{ testPackageId }}"
+              testRunnerClass: "{{ testRunnerClass }}"
+              testTargets:
+                - "{{ testTargets }}"
+            androidRoboTest:
+              appApk:
+                gcsPath: "{{ gcsPath }}"
+              appBundle:
+                apks:
+                  bundleSplits: "{{ bundleSplits }}"
+                bundleLocation:
+                  gcsPath: "{{ gcsPath }}"
+              appInitialActivity: "{{ appInitialActivity }}"
+              appPackageId: "{{ appPackageId }}"
+              maxDepth: {{ maxDepth }}
+              maxSteps: {{ maxSteps }}
+              roboDirectives:
+                - actionType: "{{ actionType }}"
+                  inputText: "{{ inputText }}"
+                  resourceName: "{{ resourceName }}"
+              roboMode: "{{ roboMode }}"
+              roboScript:
+                gcsPath: "{{ gcsPath }}"
+              startingIntents:
+                - launcherActivity: "{{ launcherActivity }}"
+                  noActivity: "{{ noActivity }}"
+                  startActivity:
+                    action: "{{ action }}"
+                    categories: "{{ categories }}"
+                    uri: "{{ uri }}"
+                  timeout: "{{ timeout }}"
+            androidTestLoop:
+              appApk:
+                gcsPath: "{{ gcsPath }}"
+              appBundle:
+                apks:
+                  bundleSplits: "{{ bundleSplits }}"
+                bundleLocation:
+                  gcsPath: "{{ gcsPath }}"
+              appPackageId: "{{ appPackageId }}"
+              scenarioLabels:
+                - "{{ scenarioLabels }}"
+              scenarios:
+                - {{ scenarios }}
+            disablePerformanceMetrics: {{ disablePerformanceMetrics }}
+            disableVideoRecording: {{ disableVideoRecording }}
+            iosRoboTest:
+              appBundleId: "{{ appBundleId }}"
+              appIpa:
+                gcsPath: "{{ gcsPath }}"
+              roboScript:
+                gcsPath: "{{ gcsPath }}"
+            iosTestLoop:
+              appBundleId: "{{ appBundleId }}"
+              appIpa:
+                gcsPath: "{{ gcsPath }}"
+              scenarios:
+                - {{ scenarios }}
+            iosTestSetup:
+              additionalIpas:
+                - gcsPath: "{{ gcsPath }}"
+              networkProfile: "{{ networkProfile }}"
+              pullDirectories:
+                - bundleId: "{{ bundleId }}"
+                  content:
+                    gcsPath: "{{ gcsPath }}"
+                  devicePath: "{{ devicePath }}"
+              pushFiles:
+                - bundleId: "{{ bundleId }}"
+                  content:
+                    gcsPath: "{{ gcsPath }}"
+                  devicePath: "{{ devicePath }}"
+            iosXcTest:
+              appBundleId: "{{ appBundleId }}"
+              testSpecialEntitlements: {{ testSpecialEntitlements }}
+              testsZip:
+                gcsPath: "{{ gcsPath }}"
+              xcodeVersion: "{{ xcodeVersion }}"
+              xctestrun:
+                gcsPath: "{{ gcsPath }}"
+            testSetup:
+              account:
+                googleAuto: "{{ googleAuto }}"
+              additionalApks:
+                - location:
+                    gcsPath: "{{ gcsPath }}"
+                  packageName: "{{ packageName }}"
+              directoriesToPull:
+                - "{{ directoriesToPull }}"
+              dontAutograntPermissions: {{ dontAutograntPermissions }}
+              environmentVariables:
+                - key: "{{ key }}"
+                  value: "{{ value }}"
+              filesToPush:
+                - obbFile:
+                    obb: "{{ obb }}"
+                    obbFileName: "{{ obbFileName }}"
+                  regularFile:
+                    content: "{{ content }}"
+                    devicePath: "{{ devicePath }}"
+              initialSetupApks:
+                - location:
+                    gcsPath: "{{ gcsPath }}"
+                  packageName: "{{ packageName }}"
+              networkProfile: "{{ networkProfile }}"
+              systrace:
+                durationSeconds: {{ durationSeconds }}
+            testTimeout: "{{ testTimeout }}"
+          timestamp: "{{ timestamp }}"
+          toolResultsStep:
+            executionId: "{{ executionId }}"
+            historyId: "{{ historyId }}"
+            projectId: "{{ projectId }}"
+            stepId: "{{ stepId }}"
+    - name: testMatrixId
+      value: "{{ testMatrixId }}"
+      description: |
+        Output only. Unique id set by the service.
     - name: testSpecification
       description: |
         Required. How to run the test.
       value:
-        iosTestSetup:
-          pullDirectories:
-            - content:
-                gcsPath: "{{ gcsPath }}"
-              bundleId: "{{ bundleId }}"
-              devicePath: "{{ devicePath }}"
-          networkProfile: "{{ networkProfile }}"
-          additionalIpas:
-            - gcsPath: "{{ gcsPath }}"
-          pushFiles:
-            - content:
-                gcsPath: "{{ gcsPath }}"
-              bundleId: "{{ bundleId }}"
-              devicePath: "{{ devicePath }}"
-        androidTestLoop:
-          appPackageId: "{{ appPackageId }}"
-          appApk:
-            gcsPath: "{{ gcsPath }}"
-          scenarioLabels:
-            - "{{ scenarioLabels }}"
-          appBundle:
-            bundleLocation:
-              gcsPath: "{{ gcsPath }}"
-            apks:
-              bundleSplits:
-                - gcsPath: "{{ gcsPath }}"
-          scenarios:
-            - {{ scenarios }}
         androidInstrumentationTest:
-          orchestratorOption: "{{ orchestratorOption }}"
+          appApk:
+            gcsPath: "{{ gcsPath }}"
           appBundle:
-            bundleLocation:
-              gcsPath: "{{ gcsPath }}"
             apks:
               bundleSplits:
                 - gcsPath: "{{ gcsPath }}"
+            bundleLocation:
+              gcsPath: "{{ gcsPath }}"
           appPackageId: "{{ appPackageId }}"
-          testRunnerClass: "{{ testRunnerClass }}"
-          appApk:
-            gcsPath: "{{ gcsPath }}"
-          testApk:
-            gcsPath: "{{ gcsPath }}"
-          testTargets:
-            - "{{ testTargets }}"
+          orchestratorOption: "{{ orchestratorOption }}"
           shardingOption:
-            uniformSharding:
-              numShards: {{ numShards }}
-            smartSharding:
-              targetedShardDuration: "{{ targetedShardDuration }}"
             manualSharding:
               testTargetsForShard:
                 - testTargets: "{{ testTargets }}"
+            smartSharding:
+              targetedShardDuration: "{{ targetedShardDuration }}"
+            uniformSharding:
+              numShards: {{ numShards }}
+          testApk:
+            gcsPath: "{{ gcsPath }}"
           testPackageId: "{{ testPackageId }}"
-        testSetup:
-          additionalApks:
-            - packageName: "{{ packageName }}"
-              location:
+          testRunnerClass: "{{ testRunnerClass }}"
+          testTargets:
+            - "{{ testTargets }}"
+        androidRoboTest:
+          appApk:
+            gcsPath: "{{ gcsPath }}"
+          appBundle:
+            apks:
+              bundleSplits:
+                - gcsPath: "{{ gcsPath }}"
+            bundleLocation:
+              gcsPath: "{{ gcsPath }}"
+          appInitialActivity: "{{ appInitialActivity }}"
+          appPackageId: "{{ appPackageId }}"
+          maxDepth: {{ maxDepth }}
+          maxSteps: {{ maxSteps }}
+          roboDirectives:
+            - actionType: "{{ actionType }}"
+              inputText: "{{ inputText }}"
+              resourceName: "{{ resourceName }}"
+          roboMode: "{{ roboMode }}"
+          roboScript:
+            gcsPath: "{{ gcsPath }}"
+          startingIntents:
+            - launcherActivity: "{{ launcherActivity }}"
+              noActivity: "{{ noActivity }}"
+              startActivity:
+                action: "{{ action }}"
+                categories:
+                  - "{{ categories }}"
+                uri: "{{ uri }}"
+              timeout: "{{ timeout }}"
+        androidTestLoop:
+          appApk:
+            gcsPath: "{{ gcsPath }}"
+          appBundle:
+            apks:
+              bundleSplits:
+                - gcsPath: "{{ gcsPath }}"
+            bundleLocation:
+              gcsPath: "{{ gcsPath }}"
+          appPackageId: "{{ appPackageId }}"
+          scenarioLabels:
+            - "{{ scenarioLabels }}"
+          scenarios:
+            - {{ scenarios }}
+        disablePerformanceMetrics: {{ disablePerformanceMetrics }}
+        disableVideoRecording: {{ disableVideoRecording }}
+        iosRoboTest:
+          appBundleId: "{{ appBundleId }}"
+          appIpa:
+            gcsPath: "{{ gcsPath }}"
+          roboScript:
+            gcsPath: "{{ gcsPath }}"
+        iosTestLoop:
+          appBundleId: "{{ appBundleId }}"
+          appIpa:
+            gcsPath: "{{ gcsPath }}"
+          scenarios:
+            - {{ scenarios }}
+        iosTestSetup:
+          additionalIpas:
+            - gcsPath: "{{ gcsPath }}"
+          networkProfile: "{{ networkProfile }}"
+          pullDirectories:
+            - bundleId: "{{ bundleId }}"
+              content:
                 gcsPath: "{{ gcsPath }}"
+              devicePath: "{{ devicePath }}"
+          pushFiles:
+            - bundleId: "{{ bundleId }}"
+              content:
+                gcsPath: "{{ gcsPath }}"
+              devicePath: "{{ devicePath }}"
+        iosXcTest:
+          appBundleId: "{{ appBundleId }}"
+          testSpecialEntitlements: {{ testSpecialEntitlements }}
+          testsZip:
+            gcsPath: "{{ gcsPath }}"
+          xcodeVersion: "{{ xcodeVersion }}"
+          xctestrun:
+            gcsPath: "{{ gcsPath }}"
+        testSetup:
           account:
             googleAuto: "{{ googleAuto }}"
-          initialSetupApks:
-            - packageName: "{{ packageName }}"
-              location:
+          additionalApks:
+            - location:
                 gcsPath: "{{ gcsPath }}"
-          networkProfile: "{{ networkProfile }}"
-          systrace:
-            durationSeconds: {{ durationSeconds }}
+              packageName: "{{ packageName }}"
+          directoriesToPull:
+            - "{{ directoriesToPull }}"
+          dontAutograntPermissions: {{ dontAutograntPermissions }}
+          environmentVariables:
+            - key: "{{ key }}"
+              value: "{{ value }}"
           filesToPush:
             - obbFile:
                 obb:
@@ -617,79 +686,20 @@ timestamp
                 content:
                   gcsPath: "{{ gcsPath }}"
                 devicePath: "{{ devicePath }}"
-          dontAutograntPermissions: {{ dontAutograntPermissions }}
-          environmentVariables:
-            - key: "{{ key }}"
-              value: "{{ value }}"
-          directoriesToPull:
-            - "{{ directoriesToPull }}"
-        iosTestLoop:
-          appIpa:
-            gcsPath: "{{ gcsPath }}"
-          scenarios:
-            - {{ scenarios }}
-          appBundleId: "{{ appBundleId }}"
-        iosXcTest:
-          xctestrun:
-            gcsPath: "{{ gcsPath }}"
-          xcodeVersion: "{{ xcodeVersion }}"
-          testsZip:
-            gcsPath: "{{ gcsPath }}"
-          testSpecialEntitlements: {{ testSpecialEntitlements }}
-          appBundleId: "{{ appBundleId }}"
-        disablePerformanceMetrics: {{ disablePerformanceMetrics }}
+          initialSetupApks:
+            - location:
+                gcsPath: "{{ gcsPath }}"
+              packageName: "{{ packageName }}"
+          networkProfile: "{{ networkProfile }}"
+          systrace:
+            durationSeconds: {{ durationSeconds }}
         testTimeout: "{{ testTimeout }}"
-        androidRoboTest:
-          appPackageId: "{{ appPackageId }}"
-          roboScript:
-            gcsPath: "{{ gcsPath }}"
-          roboMode: "{{ roboMode }}"
-          startingIntents:
-            - startActivity:
-                action: "{{ action }}"
-                categories:
-                  - "{{ categories }}"
-                uri: "{{ uri }}"
-              noActivity: "{{ noActivity }}"
-              timeout: "{{ timeout }}"
-              launcherActivity: "{{ launcherActivity }}"
-          appBundle:
-            bundleLocation:
-              gcsPath: "{{ gcsPath }}"
-            apks:
-              bundleSplits:
-                - gcsPath: "{{ gcsPath }}"
-          appInitialActivity: "{{ appInitialActivity }}"
-          maxSteps: {{ maxSteps }}
-          maxDepth: {{ maxDepth }}
-          appApk:
-            gcsPath: "{{ gcsPath }}"
-          roboDirectives:
-            - resourceName: "{{ resourceName }}"
-              actionType: "{{ actionType }}"
-              inputText: "{{ inputText }}"
-        iosRoboTest:
-          appIpa:
-            gcsPath: "{{ gcsPath }}"
-          appBundleId: "{{ appBundleId }}"
-          roboScript:
-            gcsPath: "{{ gcsPath }}"
-        disableVideoRecording: {{ disableVideoRecording }}
-    - name: state
-      value: "{{ state }}"
-      description: |
-        Output only. Indicates the current progress of the test matrix.
-      valid_values: ['TEST_STATE_UNSPECIFIED', 'VALIDATING', 'PENDING', 'RUNNING', 'FINISHED', 'ERROR', 'UNSUPPORTED_ENVIRONMENT', 'INCOMPATIBLE_ENVIRONMENT', 'INCOMPATIBLE_ARCHITECTURE', 'CANCELLED', 'INVALID']
     - name: timestamp
       value: "{{ timestamp }}"
       description: |
         Output only. The time this test matrix was initially created.
-    - name: failFast
-      value: {{ failFast }}
-      description: |
-        If true, only a single attempt at most will be made to run each execution/shard in the matrix. Flaky test attempts are not affected. Normally, 2 or more attempts are made if a potential infrastructure issue is detected. This feature is for latency sensitive workloads. The incidence of execution failures may be significantly greater for fail-fast matrices and support is more limited because of that expectation.
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -697,6 +707,8 @@ timestamp
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="cancel"

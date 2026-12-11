@@ -97,7 +97,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_capabilities"><CopyableCode code="get_capabilities" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-usersId"><code>usersId</code></a></td>
+    <td><a href="#parameter-users_id"><code>users_id</code></a></td>
     <td><a href="#parameter-customer"><code>customer</code></a></td>
     <td>Gets the user capabilities.</td>
 </tr>
@@ -117,10 +117,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-usersId">
-    <td><CopyableCode code="usersId" /></td>
+<tr id="parameter-users_id">
+    <td><CopyableCode code="users_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: usersId)</td>
 </tr>
 <tr id="parameter-customer">
     <td><CopyableCode code="customer" /></td>
@@ -150,7 +150,7 @@ canAdministrateLabels,
 canCreateAdminLabels,
 canCreateSharedLabels
 FROM googleworkspace.drivelabelsv2.users_capabilities
-WHERE usersId = '{{ usersId }}' -- required
+WHERE users_id = '{{ users_id }}' -- required
 AND customer = '{{ customer }}'
 ;
 ```

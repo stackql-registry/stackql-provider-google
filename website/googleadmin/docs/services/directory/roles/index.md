@@ -167,7 +167,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-roleId"><code>roleId</code></a></td>
+    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-role_id"><code>role_id</code></a></td>
     <td></td>
     <td>Retrieves a role.</td>
 </tr>
@@ -175,7 +175,7 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-customer"><code>customer</code></a></td>
-    <td><a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Retrieves a paginated list of all the roles in a domain.</td>
 </tr>
 <tr>
@@ -188,21 +188,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-roleId"><code>roleId</code></a></td>
+    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-role_id"><code>role_id</code></a></td>
     <td></td>
     <td>Patches a role.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-roleId"><code>roleId</code></a></td>
+    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-role_id"><code>role_id</code></a></td>
     <td></td>
     <td>Updates a role.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-roleId"><code>roleId</code></a></td>
+    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-role_id"><code>role_id</code></a></td>
     <td></td>
     <td>Deletes a role.</td>
 </tr>
@@ -227,20 +227,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-roleId">
-    <td><CopyableCode code="roleId" /></td>
+<tr id="parameter-role_id">
+    <td><CopyableCode code="role_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: roleId)</td>
 </tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: maxResults)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -270,7 +270,7 @@ roleName,
 rolePrivileges
 FROM googleadmin.directory.roles
 WHERE customer = '{{ customer }}' -- required
-AND roleId = '{{ roleId }}' -- required
+AND role_id = '{{ role_id }}' -- required
 ;
 ```
 </TabItem>
@@ -290,8 +290,8 @@ roleName,
 rolePrivileges
 FROM googleadmin.directory.roles
 WHERE customer = '{{ customer }}' -- required
-AND maxResults = '{{ maxResults }}'
-AND pageToken = '{{ pageToken }}'
+AND max_results = '{{ max_results }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -315,23 +315,23 @@ Creates a role.
 INSERT INTO googleadmin.directory.roles (
 data__etag,
 data__isSuperAdminRole,
-data__kind,
 data__isSystemRole,
-data__rolePrivileges,
+data__kind,
+data__roleDescription,
 data__roleId,
 data__roleName,
-data__roleDescription,
+data__rolePrivileges,
 customer
 )
 SELECT 
 '{{ etag }}',
 {{ isSuperAdminRole }},
-'{{ kind }}',
 {{ isSystemRole }},
-'{{ rolePrivileges }}',
+'{{ kind }}',
+'{{ roleDescription }}',
 '{{ roleId }}',
 '{{ roleName }}',
-'{{ roleDescription }}',
+'{{ rolePrivileges }}',
 '{{ customer }}'
 RETURNING
 etag,
@@ -361,21 +361,19 @@ rolePrivileges
       value: {{ isSuperAdminRole }}
       description: |
         Returns \`true\` if the role is a super admin role.
+    - name: isSystemRole
+      value: {{ isSystemRole }}
+      description: |
+        Returns \`true\` if this is a pre-defined system role.
     - name: kind
       value: "{{ kind }}"
       description: |
         The type of the API resource. This is always \`admin#directory#role\`.
       default: admin#directory#role
-    - name: isSystemRole
-      value: {{ isSystemRole }}
+    - name: roleDescription
+      value: "{{ roleDescription }}"
       description: |
-        Returns \`true\` if this is a pre-defined system role.
-    - name: rolePrivileges
-      description: |
-        The set of privileges that are granted to this role.
-      value:
-        - serviceId: "{{ serviceId }}"
-          privilegeName: "{{ privilegeName }}"
+        A short description of the role.
     - name: roleId
       value: "{{ roleId }}"
       description: |
@@ -384,10 +382,12 @@ rolePrivileges
       value: "{{ roleName }}"
       description: |
         Name of the role.
-    - name: roleDescription
-      value: "{{ roleDescription }}"
+    - name: rolePrivileges
       description: |
-        A short description of the role.
+        The set of privileges that are granted to this role.
+      value:
+        - privilegeName: "{{ privilegeName }}"
+          serviceId: "{{ serviceId }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -411,15 +411,15 @@ UPDATE googleadmin.directory.roles
 SET 
 data__etag = '{{ etag }}',
 data__isSuperAdminRole = {{ isSuperAdminRole }},
-data__kind = '{{ kind }}',
 data__isSystemRole = {{ isSystemRole }},
-data__rolePrivileges = '{{ rolePrivileges }}',
+data__kind = '{{ kind }}',
+data__roleDescription = '{{ roleDescription }}',
 data__roleId = '{{ roleId }}',
 data__roleName = '{{ roleName }}',
-data__roleDescription = '{{ roleDescription }}'
+data__rolePrivileges = '{{ rolePrivileges }}'
 WHERE 
 customer = '{{ customer }}' --required
-AND roleId = '{{ roleId }}' --required
+AND role_id = '{{ role_id }}' --required
 RETURNING
 etag,
 isSuperAdminRole,
@@ -451,15 +451,15 @@ REPLACE googleadmin.directory.roles
 SET 
 data__etag = '{{ etag }}',
 data__isSuperAdminRole = {{ isSuperAdminRole }},
-data__kind = '{{ kind }}',
 data__isSystemRole = {{ isSystemRole }},
-data__rolePrivileges = '{{ rolePrivileges }}',
+data__kind = '{{ kind }}',
+data__roleDescription = '{{ roleDescription }}',
 data__roleId = '{{ roleId }}',
 data__roleName = '{{ roleName }}',
-data__roleDescription = '{{ roleDescription }}'
+data__rolePrivileges = '{{ rolePrivileges }}'
 WHERE 
 customer = '{{ customer }}' --required
-AND roleId = '{{ roleId }}' --required
+AND role_id = '{{ role_id }}' --required
 RETURNING
 etag,
 isSuperAdminRole,
@@ -489,7 +489,7 @@ Deletes a role.
 ```sql
 DELETE FROM googleadmin.directory.roles
 WHERE customer = '{{ customer }}' --required
-AND roleId = '{{ roleId }}' --required
+AND role_id = '{{ role_id }}' --required
 ;
 ```
 </TabItem>

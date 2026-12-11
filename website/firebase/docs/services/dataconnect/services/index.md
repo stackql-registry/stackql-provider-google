@@ -207,36 +207,36 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-services_id"><code>services_id</code></a></td>
     <td></td>
     <td>Gets details of a single Service.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists Services in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-serviceId"><code>serviceId</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Creates a new Service in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a>, <a href="#parameter-allowMissing"><code>allowMissing</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-services_id"><code>services_id</code></a></td>
+    <td><a href="#parameter-allow_missing"><code>allow_missing</code></a>, <a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Updates the parameters of a single Service.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a></td>
-    <td><a href="#parameter-force"><code>force</code></a>, <a href="#parameter-etag"><code>etag</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a>, <a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-allowMissing"><code>allowMissing</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-services_id"><code>services_id</code></a></td>
+    <td><a href="#parameter-allow_missing"><code>allow_missing</code></a>, <a href="#parameter-etag"><code>etag</code></a>, <a href="#parameter-force"><code>force</code></a>, <a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Deletes a single Service.</td>
 </tr>
 <tr>
@@ -247,11 +247,11 @@ The following methods are available for this resource:
     <td>Execute any GraphQL query or mutation against the Firebase SQL Connect's generated GraphQL schema. Grants full read and write access to the connected data sources. Note: Use introspection query to explore the generated GraphQL schema.</td>
 </tr>
 <tr>
-    <td><a href="#introspect_graphql"><CopyableCode code="introspect_graphql" /></a></td>
+    <td><a href="#execute_graphql_read"><CopyableCode code="execute_graphql_read" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a></td>
     <td></td>
-    <td>Execute introspection query against the Firebase SQL Connect's generated GraphQL schema. GraphQL introspection query provides metadata such as what tables the schema have, what queries and mutations can be performed on the schema, and so on. Read more at https://graphql.org/learn/introspection. IntrospectGraphql can read schema metadata but cannot read rows from Cloud SQL instance, which can be done via ExecuteGraphqlRead.</td>
+    <td>Execute any GraphQL query against the Firebase SQL Connect's generated GraphQL schema. Grants full read to the connected data sources. `ExecuteGraphqlRead` is identical to `ExecuteGraphql` except it only accepts read-only query.</td>
 </tr>
 <tr>
     <td><a href="#generate_query"><CopyableCode code="generate_query" /></a></td>
@@ -261,18 +261,18 @@ The following methods are available for this resource:
     <td>Generates a GraphQL query based on a natural language prompt and the provided schema context. This is a stateless method; the schema is provided per request to support local development states. Streams results with real-time status and output chunks.</td>
 </tr>
 <tr>
-    <td><a href="#execute_graphql_read"><CopyableCode code="execute_graphql_read" /></a></td>
-    <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a></td>
-    <td></td>
-    <td>Execute any GraphQL query against the Firebase SQL Connect's generated GraphQL schema. Grants full read to the connected data sources. `ExecuteGraphqlRead` is identical to `ExecuteGraphql` except it only accepts read-only query.</td>
-</tr>
-<tr>
     <td><a href="#generate_schema"><CopyableCode code="generate_schema" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a></td>
     <td></td>
     <td>Generates GraphQL schema based on a natural language prompt or data description. This allows users to scaffold new types and tables quickly. Streams results with real-time status and output chunks.</td>
+</tr>
+<tr>
+    <td><a href="#introspect_graphql"><CopyableCode code="introspect_graphql" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a></td>
+    <td></td>
+    <td>Execute introspection query against the Firebase SQL Connect's generated GraphQL schema. GraphQL introspection query provides metadata such as what tables the schema have, what queries and mutations can be performed on the schema, and so on. Read more at https://graphql.org/learn/introspection. IntrospectGraphql can read schema metadata but cannot read rows from Cloud SQL instance, which can be done via ExecuteGraphqlRead.</td>
 </tr>
 </tbody>
 </table>
@@ -295,20 +295,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: projectsId)</td>
 </tr>
 <tr id="parameter-servicesId">
     <td><CopyableCode code="servicesId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-allowMissing">
-    <td><CopyableCode code="allowMissing" /></td>
+<tr id="parameter-services_id">
+    <td><CopyableCode code="services_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: servicesId)</td>
+</tr>
+<tr id="parameter-allow_missing">
+    <td><CopyableCode code="allow_missing" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: allowMissing)</td>
 </tr>
 <tr id="parameter-etag">
     <td><CopyableCode code="etag" /></td>
@@ -325,40 +340,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>boolean</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-serviceId">
-    <td><CopyableCode code="serviceId" /></td>
+<tr id="parameter-service_id">
+    <td><CopyableCode code="service_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: serviceId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
-<tr id="parameter-validateOnly">
-    <td><CopyableCode code="validateOnly" /></td>
+<tr id="parameter-validate_only">
+    <td><CopyableCode code="validate_only" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: validateOnly)</td>
 </tr>
 </tbody>
 </table>
@@ -391,9 +406,9 @@ source,
 uid,
 updateTime
 FROM firebase.dataconnect.services
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND servicesId = '{{ servicesId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND services_id = '{{ services_id }}' -- required
 ;
 ```
 </TabItem>
@@ -416,12 +431,12 @@ source,
 uid,
 updateTime
 FROM firebase.dataconnect.services
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
+WHERE projects_id = '{{ projects_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
 AND filter = '{{ filter }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -445,26 +460,26 @@ Creates a new Service in a given project and location.
 INSERT INTO firebase.dataconnect.services (
 data__annotations,
 data__displayName,
-data__source,
-data__name,
 data__labels,
-projectsId,
-locationsId,
-requestId,
-serviceId,
-validateOnly
+data__name,
+data__source,
+projects_id,
+locations_id,
+request_id,
+service_id,
+validate_only
 )
 SELECT 
 '{{ annotations }}',
 '{{ displayName }}',
-'{{ source }}',
-'{{ name }}',
 '{{ labels }}',
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ requestId }}',
-'{{ serviceId }}',
-'{{ validateOnly }}'
+'{{ name }}',
+'{{ source }}',
+'{{ projects_id }}',
+'{{ locations_id }}',
+'{{ request_id }}',
+'{{ service_id }}',
+'{{ validate_only }}'
 RETURNING
 name,
 done,
@@ -479,11 +494,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: services
   props:
-    - name: projectsId
-      value: "{{ projectsId }}"
+    - name: projects_id
+      value: "{{ projects_id }}"
       description: Required parameter for the services resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
+    - name: locations_id
+      value: "{{ locations_id }}"
       description: Required parameter for the services resource.
     - name: annotations
       value: "{{ annotations }}"
@@ -493,27 +508,27 @@ response
       value: "{{ displayName }}"
       description: |
         Optional. Mutable human-readable name. 63 character limit.
+    - name: labels
+      value: "{{ labels }}"
+      description: |
+        Optional. Labels as key value pairs.
+    - name: name
+      value: "{{ name }}"
+      description: |
+        Identifier. The relative resource name of the Firebase SQL Connect service, in the format: \`\`\` projects/{project}/locations/{location}/services/{service} \`\`\` Note that the service ID is specific to Firebase SQL Connect and does not correspond to any of the instance IDs of the underlying data source connections.
     - name: source
       description: |
         Optional. Input only. The source files for service, schemas, and connectors.
       value:
         files:
-          - path: "{{ path }}"
-            content: "{{ content }}"
-    - name: name
-      value: "{{ name }}"
-      description: |
-        Identifier. The relative resource name of the Firebase SQL Connect service, in the format: \`\`\` projects/{project}/locations/{location}/services/{service} \`\`\` Note that the service ID is specific to Firebase SQL Connect and does not correspond to any of the instance IDs of the underlying data source connections.
-    - name: labels
-      value: "{{ labels }}"
-      description: |
-        Optional. Labels as key value pairs.
-    - name: requestId
-      value: "{{ requestId }}"
-    - name: serviceId
-      value: "{{ serviceId }}"
-    - name: validateOnly
-      value: {{ validateOnly }}
+          - content: "{{ content }}"
+            path: "{{ path }}"
+    - name: request_id
+      value: "{{ request_id }}"
+    - name: service_id
+      value: "{{ service_id }}"
+    - name: validate_only
+      value: {{ validate_only }}
 `}</CodeBlock>
 
 </TabItem>
@@ -537,17 +552,17 @@ UPDATE firebase.dataconnect.services
 SET 
 data__annotations = '{{ annotations }}',
 data__displayName = '{{ displayName }}',
-data__source = '{{ source }}',
+data__labels = '{{ labels }}',
 data__name = '{{ name }}',
-data__labels = '{{ labels }}'
+data__source = '{{ source }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND servicesId = '{{ servicesId }}' --required
-AND updateMask = '{{ updateMask}}'
-AND allowMissing = {{ allowMissing}}
-AND validateOnly = {{ validateOnly}}
-AND requestId = '{{ requestId}}'
+projects_id = '{{ projects_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND services_id = '{{ services_id }}' --required
+AND allow_missing = {{ allow_missing}}
+AND request_id = '{{ request_id}}'
+AND update_mask = '{{ update_mask}}'
+AND validate_only = {{ validate_only}}
 RETURNING
 name,
 done,
@@ -573,14 +588,14 @@ Deletes a single Service.
 
 ```sql
 DELETE FROM firebase.dataconnect.services
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND servicesId = '{{ servicesId }}' --required
-AND force = '{{ force }}'
+WHERE projects_id = '{{ projects_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND services_id = '{{ services_id }}' --required
+AND allow_missing = '{{ allow_missing }}'
 AND etag = '{{ etag }}'
-AND validateOnly = '{{ validateOnly }}'
-AND requestId = '{{ requestId }}'
-AND allowMissing = '{{ allowMissing }}'
+AND force = '{{ force }}'
+AND request_id = '{{ request_id }}'
+AND validate_only = '{{ validate_only }}'
 ;
 ```
 </TabItem>
@@ -589,14 +604,16 @@ AND allowMissing = '{{ allowMissing }}'
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
     defaultValue="execute_graphql"
     values={[
         { label: 'execute_graphql', value: 'execute_graphql' },
-        { label: 'introspect_graphql', value: 'introspect_graphql' },
-        { label: 'generate_query', value: 'generate_query' },
         { label: 'execute_graphql_read', value: 'execute_graphql_read' },
-        { label: 'generate_schema', value: 'generate_schema' }
+        { label: 'generate_query', value: 'generate_query' },
+        { label: 'generate_schema', value: 'generate_schema' },
+        { label: 'introspect_graphql', value: 'introspect_graphql' }
     ]}
 >
 <TabItem value="execute_graphql">
@@ -610,29 +627,29 @@ EXEC firebase.dataconnect.services.execute_graphql
 @servicesId='{{ servicesId }}' --required 
 @@json=
 '{
-"query": "{{ query }}", 
+"extensions": "{{ extensions }}", 
 "operationName": "{{ operationName }}", 
-"variables": "{{ variables }}", 
-"extensions": "{{ extensions }}"
+"query": "{{ query }}", 
+"variables": "{{ variables }}"
 }'
 ;
 ```
 </TabItem>
-<TabItem value="introspect_graphql">
+<TabItem value="execute_graphql_read">
 
-Execute introspection query against the Firebase SQL Connect's generated GraphQL schema. GraphQL introspection query provides metadata such as what tables the schema have, what queries and mutations can be performed on the schema, and so on. Read more at https://graphql.org/learn/introspection. IntrospectGraphql can read schema metadata but cannot read rows from Cloud SQL instance, which can be done via ExecuteGraphqlRead.
+Execute any GraphQL query against the Firebase SQL Connect's generated GraphQL schema. Grants full read to the connected data sources. `ExecuteGraphqlRead` is identical to `ExecuteGraphql` except it only accepts read-only query.
 
 ```sql
-EXEC firebase.dataconnect.services.introspect_graphql 
+EXEC firebase.dataconnect.services.execute_graphql_read 
 @projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @servicesId='{{ servicesId }}' --required 
 @@json=
 '{
-"query": "{{ query }}", 
+"extensions": "{{ extensions }}", 
 "operationName": "{{ operationName }}", 
-"variables": "{{ variables }}", 
-"extensions": "{{ extensions }}"
+"query": "{{ query }}", 
+"variables": "{{ variables }}"
 }'
 ;
 ```
@@ -654,25 +671,6 @@ EXEC firebase.dataconnect.services.generate_query
 ;
 ```
 </TabItem>
-<TabItem value="execute_graphql_read">
-
-Execute any GraphQL query against the Firebase SQL Connect's generated GraphQL schema. Grants full read to the connected data sources. `ExecuteGraphqlRead` is identical to `ExecuteGraphql` except it only accepts read-only query.
-
-```sql
-EXEC firebase.dataconnect.services.execute_graphql_read 
-@projectsId='{{ projectsId }}' --required, 
-@locationsId='{{ locationsId }}' --required, 
-@servicesId='{{ servicesId }}' --required 
-@@json=
-'{
-"query": "{{ query }}", 
-"operationName": "{{ operationName }}", 
-"variables": "{{ variables }}", 
-"extensions": "{{ extensions }}"
-}'
-;
-```
-</TabItem>
 <TabItem value="generate_schema">
 
 Generates GraphQL schema based on a natural language prompt or data description. This allows users to scaffold new types and tables quickly. Streams results with real-time status and output chunks.
@@ -685,6 +683,25 @@ EXEC firebase.dataconnect.services.generate_schema
 @@json=
 '{
 "prompt": "{{ prompt }}"
+}'
+;
+```
+</TabItem>
+<TabItem value="introspect_graphql">
+
+Execute introspection query against the Firebase SQL Connect's generated GraphQL schema. GraphQL introspection query provides metadata such as what tables the schema have, what queries and mutations can be performed on the schema, and so on. Read more at https://graphql.org/learn/introspection. IntrospectGraphql can read schema metadata but cannot read rows from Cloud SQL instance, which can be done via ExecuteGraphqlRead.
+
+```sql
+EXEC firebase.dataconnect.services.introspect_graphql 
+@projectsId='{{ projectsId }}' --required, 
+@locationsId='{{ locationsId }}' --required, 
+@servicesId='{{ servicesId }}' --required 
+@@json=
+'{
+"extensions": "{{ extensions }}", 
+"operationName": "{{ operationName }}", 
+"query": "{{ query }}", 
+"variables": "{{ variables }}"
 }'
 ;
 ```

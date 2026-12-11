@@ -157,15 +157,15 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a>, <a href="#parameter-proposalId"><code>proposalId</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a>, <a href="#parameter-proposal_id"><code>proposal_id</code></a></td>
     <td></td>
     <td>Retrieves an access proposal by ID. For more information, see [Manage pending access proposals](https://developers.google.com/workspace/drive/api/guides/pending-access).</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>List the access proposals on a file. For more information, see [Manage pending access proposals](https://developers.google.com/workspace/drive/api/guides/pending-access). Note: Only approvers are able to list access proposals on a file. If the user isn't an approver, a 403 error is returned.</td>
 </tr>
 <tr>
@@ -196,20 +196,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-file_id">
+    <td><CopyableCode code="file_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: fileId)</td>
+</tr>
 <tr id="parameter-proposalId">
     <td><CopyableCode code="proposalId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
-    <td><code>integer (int32)</code></td>
-    <td></td>
-</tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-proposal_id">
+    <td><CopyableCode code="proposal_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: proposalId)</td>
+</tr>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
+    <td><code>integer (int32)</code></td>
+    <td> (wire: pageSize)</td>
+</tr>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
+    <td><code>string</code></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -237,8 +247,8 @@ requestMessage,
 requesterEmailAddress,
 rolesAndViews
 FROM googleworkspace.drivev3.accessproposals
-WHERE fileId = '{{ fileId }}' -- required
-AND proposalId = '{{ proposalId }}' -- required
+WHERE file_id = '{{ file_id }}' -- required
+AND proposal_id = '{{ proposal_id }}' -- required
 ;
 ```
 </TabItem>
@@ -256,9 +266,9 @@ requestMessage,
 requesterEmailAddress,
 rolesAndViews
 FROM googleworkspace.drivev3.accessproposals
-WHERE fileId = '{{ fileId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE file_id = '{{ file_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -266,6 +276,8 @@ AND pageToken = '{{ pageToken }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="resolve"
@@ -283,10 +295,10 @@ EXEC googleworkspace.drivev3.accessproposals.resolve
 @proposalId='{{ proposalId }}' --required 
 @@json=
 '{
-"role": "{{ role }}", 
-"view": "{{ view }}", 
 "action": "{{ action }}", 
-"sendNotification": {{ sendNotification }}
+"role": "{{ role }}", 
+"sendNotification": {{ sendNotification }}, 
+"view": "{{ view }}"
 }'
 ;
 ```

@@ -408,7 +408,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="userPermission" /></td>
     <td><code>object</code></td>
-    <td>Output only. The permissions for the authenticated user on this file. (id: Permission)</td>
+    <td>A permission for a file. A permission grants a user, group, domain, or the world access to a file or a folder hierarchy. Some resource methods (such as `permissions.update`) require a `permissionId`. Use the `permissions.list` method to retrieve the ID for a file, folder, or shared drive. (id: Permission)</td>
 </tr>
 <tr>
     <td><CopyableCode code="version" /></td>
@@ -807,7 +807,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="userPermission" /></td>
     <td><code>object</code></td>
-    <td>Output only. The permissions for the authenticated user on this file. (id: Permission)</td>
+    <td>A permission for a file. A permission grants a user, group, domain, or the world access to a file or a folder hierarchy. Some resource methods (such as `permissions.update`) require a `permissionId`. Use the `permissions.list` method to retrieve the ID for a file, folder, or shared drive. (id: Permission)</td>
 </tr>
 <tr>
     <td><CopyableCode code="version" /></td>
@@ -857,100 +857,58 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a></td>
-    <td><a href="#parameter-revisionId"><code>revisionId</code></a>, <a href="#parameter-includeLabels"><code>includeLabels</code></a>, <a href="#parameter-projection"><code>projection</code></a>, <a href="#parameter-supportsTeamDrives"><code>supportsTeamDrives</code></a>, <a href="#parameter-includePermissionsForView"><code>includePermissionsForView</code></a>, <a href="#parameter-supportsAllDrives"><code>supportsAllDrives</code></a>, <a href="#parameter-updateViewedDate"><code>updateViewedDate</code></a>, <a href="#parameter-acknowledgeAbuse"><code>acknowledgeAbuse</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a></td>
+    <td><a href="#parameter-acknowledge_abuse"><code>acknowledge_abuse</code></a>, <a href="#parameter-include_labels"><code>include_labels</code></a>, <a href="#parameter-include_permissions_for_view"><code>include_permissions_for_view</code></a>, <a href="#parameter-projection"><code>projection</code></a>, <a href="#parameter-revision_id"><code>revision_id</code></a>, <a href="#parameter-supports_all_drives"><code>supports_all_drives</code></a>, <a href="#parameter-supports_team_drives"><code>supports_team_drives</code></a>, <a href="#parameter-update_viewed_date"><code>update_viewed_date</code></a></td>
     <td> Gets a file's metadata or content by ID. If you provide the URL parameter `alt=media`, then the response includes the file contents in the response body. Downloading content with `alt=media` only works if the file is stored in Drive. To download Google Docs, Sheets, and Slides use [`files.export`](https://developers.google.com/workspace/drive/api/reference/rest/v2/files/export) instead. For more information, see [Download & export files](https://developers.google.com/workspace/drive/api/guides/manage-downloads).</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
-    <td><a href="#parameter-corpus"><code>corpus</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-driveId"><code>driveId</code></a>, <a href="#parameter-q"><code>q</code></a>, <a href="#parameter-includeTeamDriveItems"><code>includeTeamDriveItems</code></a>, <a href="#parameter-includeLabels"><code>includeLabels</code></a>, <a href="#parameter-corpora"><code>corpora</code></a>, <a href="#parameter-includeItemsFromAllDrives"><code>includeItemsFromAllDrives</code></a>, <a href="#parameter-teamDriveId"><code>teamDriveId</code></a>, <a href="#parameter-projection"><code>projection</code></a>, <a href="#parameter-supportsTeamDrives"><code>supportsTeamDrives</code></a>, <a href="#parameter-includePermissionsForView"><code>includePermissionsForView</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-supportsAllDrives"><code>supportsAllDrives</code></a>, <a href="#parameter-spaces"><code>spaces</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a></td>
+    <td><a href="#parameter-corpora"><code>corpora</code></a>, <a href="#parameter-corpus"><code>corpus</code></a>, <a href="#parameter-drive_id"><code>drive_id</code></a>, <a href="#parameter-include_items_from_all_drives"><code>include_items_from_all_drives</code></a>, <a href="#parameter-include_labels"><code>include_labels</code></a>, <a href="#parameter-include_permissions_for_view"><code>include_permissions_for_view</code></a>, <a href="#parameter-include_team_drive_items"><code>include_team_drive_items</code></a>, <a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-projection"><code>projection</code></a>, <a href="#parameter-q"><code>q</code></a>, <a href="#parameter-spaces"><code>spaces</code></a>, <a href="#parameter-supports_all_drives"><code>supports_all_drives</code></a>, <a href="#parameter-supports_team_drives"><code>supports_team_drives</code></a>, <a href="#parameter-team_drive_id"><code>team_drive_id</code></a></td>
     <td> Lists the user's files. For more information, see [Search for files and folders](https://developers.google.com/workspace/drive/api/guides/search-files). This method accepts the `q` parameter, which is a search query combining one or more search terms. This method returns *all* files by default, including trashed files. If you don't want trashed files to appear in the list, use the `trashed=false` query parameter to remove trashed files from the results.</td>
 </tr>
 <tr>
     <td><a href="#insert"><CopyableCode code="insert" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td></td>
-    <td><a href="#parameter-timedTextLanguage"><code>timedTextLanguage</code></a>, <a href="#parameter-supportsAllDrives"><code>supportsAllDrives</code></a>, <a href="#parameter-ocrLanguage"><code>ocrLanguage</code></a>, <a href="#parameter-timedTextTrackName"><code>timedTextTrackName</code></a>, <a href="#parameter-includeLabels"><code>includeLabels</code></a>, <a href="#parameter-ocr"><code>ocr</code></a>, <a href="#parameter-supportsTeamDrives"><code>supportsTeamDrives</code></a>, <a href="#parameter-useContentAsIndexableText"><code>useContentAsIndexableText</code></a>, <a href="#parameter-includePermissionsForView"><code>includePermissionsForView</code></a>, <a href="#parameter-visibility"><code>visibility</code></a>, <a href="#parameter-convert"><code>convert</code></a>, <a href="#parameter-enforceSingleParent"><code>enforceSingleParent</code></a>, <a href="#parameter-pinned"><code>pinned</code></a></td>
+    <td><a href="#parameter-convert"><code>convert</code></a>, <a href="#parameter-enforce_single_parent"><code>enforce_single_parent</code></a>, <a href="#parameter-include_labels"><code>include_labels</code></a>, <a href="#parameter-include_permissions_for_view"><code>include_permissions_for_view</code></a>, <a href="#parameter-ocr"><code>ocr</code></a>, <a href="#parameter-ocr_language"><code>ocr_language</code></a>, <a href="#parameter-pinned"><code>pinned</code></a>, <a href="#parameter-supports_all_drives"><code>supports_all_drives</code></a>, <a href="#parameter-supports_team_drives"><code>supports_team_drives</code></a>, <a href="#parameter-timed_text_language"><code>timed_text_language</code></a>, <a href="#parameter-timed_text_track_name"><code>timed_text_track_name</code></a>, <a href="#parameter-use_content_as_indexable_text"><code>use_content_as_indexable_text</code></a>, <a href="#parameter-visibility"><code>visibility</code></a></td>
     <td> Inserts a new file. This method supports an */upload* URI and accepts uploaded media with the following characteristics: - *Maximum file size:* 5,120 GB - *Accepted Media MIME types:*`*/*` Note: Specify a valid MIME type, rather than the literal `*/*` value. The literal `*/*` is only used to indicate that any valid MIME type can be uploaded. For more information on uploading files, see [Upload file data](https://developers.google.com/workspace/drive/api/guides/manage-uploads). Apps creating shortcuts with `files.insert` must specify the MIME type `application/vnd.google-apps.shortcut`. Apps should specify a file extension in the `title` property when inserting files with the API. For example, an operation to insert a JPEG file should specify something like `"title": "cat.jpg"` in the metadata. Subsequent `GET` requests include the read-only `fileExtension` property populated with the extension originally specified in the `title` property. When a Google Drive user requests to download a file, or when the file is downloaded through the sync client, Drive builds a full filename (with extension) based on the title. In cases where the extension is missing, Drive attempts to determine the extension based on the file's MIME type.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a></td>
-    <td><a href="#parameter-convert"><code>convert</code></a>, <a href="#parameter-setModifiedDate"><code>setModifiedDate</code></a>, <a href="#parameter-addParents"><code>addParents</code></a>, <a href="#parameter-enforceSingleParent"><code>enforceSingleParent</code></a>, <a href="#parameter-newRevision"><code>newRevision</code></a>, <a href="#parameter-updateViewedDate"><code>updateViewedDate</code></a>, <a href="#parameter-removeParents"><code>removeParents</code></a>, <a href="#parameter-pinned"><code>pinned</code></a>, <a href="#parameter-timedTextTrackName"><code>timedTextTrackName</code></a>, <a href="#parameter-supportsAllDrives"><code>supportsAllDrives</code></a>, <a href="#parameter-modifiedDateBehavior"><code>modifiedDateBehavior</code></a>, <a href="#parameter-ocrLanguage"><code>ocrLanguage</code></a>, <a href="#parameter-timedTextLanguage"><code>timedTextLanguage</code></a>, <a href="#parameter-supportsTeamDrives"><code>supportsTeamDrives</code></a>, <a href="#parameter-useContentAsIndexableText"><code>useContentAsIndexableText</code></a>, <a href="#parameter-includePermissionsForView"><code>includePermissionsForView</code></a>, <a href="#parameter-ocr"><code>ocr</code></a>, <a href="#parameter-includeLabels"><code>includeLabels</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a></td>
+    <td><a href="#parameter-add_parents"><code>add_parents</code></a>, <a href="#parameter-convert"><code>convert</code></a>, <a href="#parameter-enforce_single_parent"><code>enforce_single_parent</code></a>, <a href="#parameter-include_labels"><code>include_labels</code></a>, <a href="#parameter-include_permissions_for_view"><code>include_permissions_for_view</code></a>, <a href="#parameter-modified_date_behavior"><code>modified_date_behavior</code></a>, <a href="#parameter-new_revision"><code>new_revision</code></a>, <a href="#parameter-ocr"><code>ocr</code></a>, <a href="#parameter-ocr_language"><code>ocr_language</code></a>, <a href="#parameter-pinned"><code>pinned</code></a>, <a href="#parameter-remove_parents"><code>remove_parents</code></a>, <a href="#parameter-set_modified_date"><code>set_modified_date</code></a>, <a href="#parameter-supports_all_drives"><code>supports_all_drives</code></a>, <a href="#parameter-supports_team_drives"><code>supports_team_drives</code></a>, <a href="#parameter-timed_text_language"><code>timed_text_language</code></a>, <a href="#parameter-timed_text_track_name"><code>timed_text_track_name</code></a>, <a href="#parameter-update_viewed_date"><code>update_viewed_date</code></a>, <a href="#parameter-use_content_as_indexable_text"><code>use_content_as_indexable_text</code></a></td>
     <td>Updates a file's metadata and/or content. When calling this method, only populate fields in the request that you want to modify. When updating fields, some fields might change automatically, such as modifiedDate. This method supports patch semantics.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a></td>
-    <td><a href="#parameter-supportsTeamDrives"><code>supportsTeamDrives</code></a>, <a href="#parameter-useContentAsIndexableText"><code>useContentAsIndexableText</code></a>, <a href="#parameter-includePermissionsForView"><code>includePermissionsForView</code></a>, <a href="#parameter-includeLabels"><code>includeLabels</code></a>, <a href="#parameter-ocr"><code>ocr</code></a>, <a href="#parameter-timedTextTrackName"><code>timedTextTrackName</code></a>, <a href="#parameter-timedTextLanguage"><code>timedTextLanguage</code></a>, <a href="#parameter-modifiedDateBehavior"><code>modifiedDateBehavior</code></a>, <a href="#parameter-ocrLanguage"><code>ocrLanguage</code></a>, <a href="#parameter-supportsAllDrives"><code>supportsAllDrives</code></a>, <a href="#parameter-removeParents"><code>removeParents</code></a>, <a href="#parameter-pinned"><code>pinned</code></a>, <a href="#parameter-addParents"><code>addParents</code></a>, <a href="#parameter-enforceSingleParent"><code>enforceSingleParent</code></a>, <a href="#parameter-convert"><code>convert</code></a>, <a href="#parameter-setModifiedDate"><code>setModifiedDate</code></a>, <a href="#parameter-updateViewedDate"><code>updateViewedDate</code></a>, <a href="#parameter-newRevision"><code>newRevision</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a></td>
+    <td><a href="#parameter-add_parents"><code>add_parents</code></a>, <a href="#parameter-convert"><code>convert</code></a>, <a href="#parameter-enforce_single_parent"><code>enforce_single_parent</code></a>, <a href="#parameter-include_labels"><code>include_labels</code></a>, <a href="#parameter-include_permissions_for_view"><code>include_permissions_for_view</code></a>, <a href="#parameter-modified_date_behavior"><code>modified_date_behavior</code></a>, <a href="#parameter-new_revision"><code>new_revision</code></a>, <a href="#parameter-ocr"><code>ocr</code></a>, <a href="#parameter-ocr_language"><code>ocr_language</code></a>, <a href="#parameter-pinned"><code>pinned</code></a>, <a href="#parameter-remove_parents"><code>remove_parents</code></a>, <a href="#parameter-set_modified_date"><code>set_modified_date</code></a>, <a href="#parameter-supports_all_drives"><code>supports_all_drives</code></a>, <a href="#parameter-supports_team_drives"><code>supports_team_drives</code></a>, <a href="#parameter-timed_text_language"><code>timed_text_language</code></a>, <a href="#parameter-timed_text_track_name"><code>timed_text_track_name</code></a>, <a href="#parameter-update_viewed_date"><code>update_viewed_date</code></a>, <a href="#parameter-use_content_as_indexable_text"><code>use_content_as_indexable_text</code></a></td>
     <td> Updates a file's metadata, content, or both. When calling this method, only populate fields in the request that you want to modify. When updating fields, some fields might be changed automatically, such as `modifiedDate`. This method supports patch semantics. This method supports an */upload* URI and accepts uploaded media with the following characteristics: - *Maximum file size:* 5,120 GB - *Accepted Media MIME types:* `*/*` (Specify a valid MIME type, rather than the literal `*/*` value. The literal `*/*` is only used to indicate that any valid MIME type can be uploaded. For more information, see [Google Workspace and Google Drive supported MIME types](https://developers.google.com/workspace/drive/api/guides/mime-types).) For more information on uploading files, see [Upload file data](https://developers.google.com/workspace/drive/api/guides/manage-uploads).</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a></td>
-    <td><a href="#parameter-supportsAllDrives"><code>supportsAllDrives</code></a>, <a href="#parameter-supportsTeamDrives"><code>supportsTeamDrives</code></a>, <a href="#parameter-enforceSingleParent"><code>enforceSingleParent</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a></td>
+    <td><a href="#parameter-enforce_single_parent"><code>enforce_single_parent</code></a>, <a href="#parameter-supports_all_drives"><code>supports_all_drives</code></a>, <a href="#parameter-supports_team_drives"><code>supports_team_drives</code></a></td>
     <td>Permanently deletes a file owned by the user without moving it to the trash. If the file belongs to a shared drive, the user must be an `organizer` on the parent folder. If the target is a folder, all descendants owned by the user are also deleted.</td>
-</tr>
-<tr>
-    <td><a href="#trash"><CopyableCode code="trash" /></a></td>
-    <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a></td>
-    <td><a href="#parameter-supportsTeamDrives"><code>supportsTeamDrives</code></a>, <a href="#parameter-includePermissionsForView"><code>includePermissionsForView</code></a>, <a href="#parameter-includeLabels"><code>includeLabels</code></a>, <a href="#parameter-supportsAllDrives"><code>supportsAllDrives</code></a></td>
-    <td>Moves a file to the trash. The currently authenticated user must own the file or be at least a `fileOrganizer` on the parent for shared drive files.</td>
 </tr>
 <tr>
     <td><a href="#copy"><CopyableCode code="copy" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-fileId"><code>fileId</code></a></td>
-    <td><a href="#parameter-timedTextTrackName"><code>timedTextTrackName</code></a>, <a href="#parameter-timedTextLanguage"><code>timedTextLanguage</code></a>, <a href="#parameter-supportsAllDrives"><code>supportsAllDrives</code></a>, <a href="#parameter-ocrLanguage"><code>ocrLanguage</code></a>, <a href="#parameter-supportsTeamDrives"><code>supportsTeamDrives</code></a>, <a href="#parameter-includePermissionsForView"><code>includePermissionsForView</code></a>, <a href="#parameter-includeLabels"><code>includeLabels</code></a>, <a href="#parameter-ocr"><code>ocr</code></a>, <a href="#parameter-convert"><code>convert</code></a>, <a href="#parameter-enforceSingleParent"><code>enforceSingleParent</code></a>, <a href="#parameter-visibility"><code>visibility</code></a>, <a href="#parameter-pinned"><code>pinned</code></a></td>
+    <td><a href="#parameter-convert"><code>convert</code></a>, <a href="#parameter-enforceSingleParent"><code>enforceSingleParent</code></a>, <a href="#parameter-includeLabels"><code>includeLabels</code></a>, <a href="#parameter-includePermissionsForView"><code>includePermissionsForView</code></a>, <a href="#parameter-ocr"><code>ocr</code></a>, <a href="#parameter-ocrLanguage"><code>ocrLanguage</code></a>, <a href="#parameter-pinned"><code>pinned</code></a>, <a href="#parameter-supportsAllDrives"><code>supportsAllDrives</code></a>, <a href="#parameter-supportsTeamDrives"><code>supportsTeamDrives</code></a>, <a href="#parameter-timedTextLanguage"><code>timedTextLanguage</code></a>, <a href="#parameter-timedTextTrackName"><code>timedTextTrackName</code></a>, <a href="#parameter-visibility"><code>visibility</code></a></td>
     <td>Creates a copy of the specified file.</td>
-</tr>
-<tr>
-    <td><a href="#modify_labels"><CopyableCode code="modify_labels" /></a></td>
-    <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a></td>
-    <td></td>
-    <td>Modifies the set of labels applied to a file. Returns a list of the labels that were added or modified.</td>
 </tr>
 <tr>
     <td><a href="#empty_trash"><CopyableCode code="empty_trash" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td></td>
-    <td><a href="#parameter-enforceSingleParent"><code>enforceSingleParent</code></a>, <a href="#parameter-driveId"><code>driveId</code></a></td>
+    <td><a href="#parameter-driveId"><code>driveId</code></a>, <a href="#parameter-enforceSingleParent"><code>enforceSingleParent</code></a></td>
     <td>Permanently deletes all of the user's trashed files.</td>
-</tr>
-<tr>
-    <td><a href="#generate_ids"><CopyableCode code="generate_ids" /></a></td>
-    <td><CopyableCode code="exec" /></td>
-    <td></td>
-    <td><a href="#parameter-type"><code>type</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-space"><code>space</code></a></td>
-    <td>Generates a set of file IDs which can be provided in insert or copy requests.</td>
-</tr>
-<tr>
-    <td><a href="#generate_cse_token"><CopyableCode code="generate_cse_token" /></a></td>
-    <td><CopyableCode code="exec" /></td>
-    <td></td>
-    <td><a href="#parameter-parent"><code>parent</code></a>, <a href="#parameter-fileId"><code>fileId</code></a></td>
-    <td>Generates a CSE token which can be used to create or update CSE files.</td>
-</tr>
-<tr>
-    <td><a href="#untrash"><CopyableCode code="untrash" /></a></td>
-    <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a></td>
-    <td><a href="#parameter-supportsAllDrives"><code>supportsAllDrives</code></a>, <a href="#parameter-includeLabels"><code>includeLabels</code></a>, <a href="#parameter-supportsTeamDrives"><code>supportsTeamDrives</code></a>, <a href="#parameter-includePermissionsForView"><code>includePermissionsForView</code></a></td>
-    <td>Restores a file from the trash. The currently authenticated user must own the file or be at least a `fileOrganizer` on the parent for shared drive files.</td>
-</tr>
-<tr>
-    <td><a href="#watch"><CopyableCode code="watch" /></a></td>
-    <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a></td>
-    <td><a href="#parameter-updateViewedDate"><code>updateViewedDate</code></a>, <a href="#parameter-supportsAllDrives"><code>supportsAllDrives</code></a>, <a href="#parameter-acknowledgeAbuse"><code>acknowledgeAbuse</code></a>, <a href="#parameter-revisionId"><code>revisionId</code></a>, <a href="#parameter-includeLabels"><code>includeLabels</code></a>, <a href="#parameter-supportsTeamDrives"><code>supportsTeamDrives</code></a>, <a href="#parameter-includePermissionsForView"><code>includePermissionsForView</code></a>, <a href="#parameter-projection"><code>projection</code></a></td>
-    <td>Subscribes to changes to a file.</td>
 </tr>
 <tr>
     <td><a href="#export"><CopyableCode code="export" /></a></td>
@@ -960,11 +918,53 @@ The following methods are available for this resource:
     <td>Exports a Google Workspace document to the requested MIME type and returns exported byte content. Note that the exported content is limited to 10MB.</td>
 </tr>
 <tr>
+    <td><a href="#generate_cse_token"><CopyableCode code="generate_cse_token" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td></td>
+    <td><a href="#parameter-fileId"><code>fileId</code></a>, <a href="#parameter-parent"><code>parent</code></a></td>
+    <td>Generates a CSE token which can be used to create or update CSE files.</td>
+</tr>
+<tr>
+    <td><a href="#generate_ids"><CopyableCode code="generate_ids" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td></td>
+    <td><a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-space"><code>space</code></a>, <a href="#parameter-type"><code>type</code></a></td>
+    <td>Generates a set of file IDs which can be provided in insert or copy requests.</td>
+</tr>
+<tr>
+    <td><a href="#modify_labels"><CopyableCode code="modify_labels" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-fileId"><code>fileId</code></a></td>
+    <td></td>
+    <td>Modifies the set of labels applied to a file. Returns a list of the labels that were added or modified.</td>
+</tr>
+<tr>
     <td><a href="#touch"><CopyableCode code="touch" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-fileId"><code>fileId</code></a></td>
-    <td><a href="#parameter-includeLabels"><code>includeLabels</code></a>, <a href="#parameter-supportsAllDrives"><code>supportsAllDrives</code></a>, <a href="#parameter-supportsTeamDrives"><code>supportsTeamDrives</code></a>, <a href="#parameter-includePermissionsForView"><code>includePermissionsForView</code></a></td>
+    <td><a href="#parameter-includeLabels"><code>includeLabels</code></a>, <a href="#parameter-includePermissionsForView"><code>includePermissionsForView</code></a>, <a href="#parameter-supportsAllDrives"><code>supportsAllDrives</code></a>, <a href="#parameter-supportsTeamDrives"><code>supportsTeamDrives</code></a></td>
     <td>Set the file's updated time to the current server time.</td>
+</tr>
+<tr>
+    <td><a href="#trash"><CopyableCode code="trash" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-fileId"><code>fileId</code></a></td>
+    <td><a href="#parameter-includeLabels"><code>includeLabels</code></a>, <a href="#parameter-includePermissionsForView"><code>includePermissionsForView</code></a>, <a href="#parameter-supportsAllDrives"><code>supportsAllDrives</code></a>, <a href="#parameter-supportsTeamDrives"><code>supportsTeamDrives</code></a></td>
+    <td>Moves a file to the trash. The currently authenticated user must own the file or be at least a `fileOrganizer` on the parent for shared drive files.</td>
+</tr>
+<tr>
+    <td><a href="#untrash"><CopyableCode code="untrash" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-fileId"><code>fileId</code></a></td>
+    <td><a href="#parameter-includeLabels"><code>includeLabels</code></a>, <a href="#parameter-includePermissionsForView"><code>includePermissionsForView</code></a>, <a href="#parameter-supportsAllDrives"><code>supportsAllDrives</code></a>, <a href="#parameter-supportsTeamDrives"><code>supportsTeamDrives</code></a></td>
+    <td>Restores a file from the trash. The currently authenticated user must own the file or be at least a `fileOrganizer` on the parent for shared drive files.</td>
+</tr>
+<tr>
+    <td><a href="#watch"><CopyableCode code="watch" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-fileId"><code>fileId</code></a></td>
+    <td><a href="#parameter-acknowledgeAbuse"><code>acknowledgeAbuse</code></a>, <a href="#parameter-includeLabels"><code>includeLabels</code></a>, <a href="#parameter-includePermissionsForView"><code>includePermissionsForView</code></a>, <a href="#parameter-projection"><code>projection</code></a>, <a href="#parameter-revisionId"><code>revisionId</code></a>, <a href="#parameter-supportsAllDrives"><code>supportsAllDrives</code></a>, <a href="#parameter-supportsTeamDrives"><code>supportsTeamDrives</code></a>, <a href="#parameter-updateViewedDate"><code>updateViewedDate</code></a></td>
+    <td>Subscribes to changes to a file.</td>
 </tr>
 </tbody>
 </table>
@@ -987,6 +987,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-file_id">
+    <td><CopyableCode code="file_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: fileId)</td>
+</tr>
 <tr id="parameter-mimeType">
     <td><CopyableCode code="mimeType" /></td>
     <td><code>string</code></td>
@@ -997,10 +1002,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>boolean</code></td>
     <td></td>
 </tr>
-<tr id="parameter-addParents">
-    <td><CopyableCode code="addParents" /></td>
+<tr id="parameter-acknowledge_abuse">
+    <td><CopyableCode code="acknowledge_abuse" /></td>
+    <td><code>boolean</code></td>
+    <td> (wire: acknowledgeAbuse)</td>
+</tr>
+<tr id="parameter-add_parents">
+    <td><CopyableCode code="add_parents" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: addParents)</td>
 </tr>
 <tr id="parameter-convert">
     <td><CopyableCode code="convert" /></td>
@@ -1022,19 +1032,24 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-drive_id">
+    <td><CopyableCode code="drive_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: driveId)</td>
+</tr>
 <tr id="parameter-enforceSingleParent">
     <td><CopyableCode code="enforceSingleParent" /></td>
     <td><code>boolean</code></td>
     <td></td>
 </tr>
+<tr id="parameter-enforce_single_parent">
+    <td><CopyableCode code="enforce_single_parent" /></td>
+    <td><code>boolean</code></td>
+    <td> (wire: enforceSingleParent)</td>
+</tr>
 <tr id="parameter-fileId">
     <td><CopyableCode code="fileId" /></td>
     <td><code>string</code></td>
-    <td></td>
-</tr>
-<tr id="parameter-includeItemsFromAllDrives">
-    <td><CopyableCode code="includeItemsFromAllDrives" /></td>
-    <td><code>boolean</code></td>
     <td></td>
 </tr>
 <tr id="parameter-includeLabels">
@@ -1047,25 +1062,45 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-includeTeamDriveItems">
-    <td><CopyableCode code="includeTeamDriveItems" /></td>
+<tr id="parameter-include_items_from_all_drives">
+    <td><CopyableCode code="include_items_from_all_drives" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: includeItemsFromAllDrives)</td>
+</tr>
+<tr id="parameter-include_labels">
+    <td><CopyableCode code="include_labels" /></td>
+    <td><code>string</code></td>
+    <td> (wire: includeLabels)</td>
+</tr>
+<tr id="parameter-include_permissions_for_view">
+    <td><CopyableCode code="include_permissions_for_view" /></td>
+    <td><code>string</code></td>
+    <td> (wire: includePermissionsForView)</td>
+</tr>
+<tr id="parameter-include_team_drive_items">
+    <td><CopyableCode code="include_team_drive_items" /></td>
+    <td><code>boolean</code></td>
+    <td> (wire: includeTeamDriveItems)</td>
 </tr>
 <tr id="parameter-maxResults">
     <td><CopyableCode code="maxResults" /></td>
     <td><code>integer (int32)</code></td>
     <td></td>
 </tr>
-<tr id="parameter-modifiedDateBehavior">
-    <td><CopyableCode code="modifiedDateBehavior" /></td>
-    <td><code>string</code></td>
-    <td></td>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
+    <td><code>integer (int32)</code></td>
+    <td> (wire: maxResults)</td>
 </tr>
-<tr id="parameter-newRevision">
-    <td><CopyableCode code="newRevision" /></td>
+<tr id="parameter-modified_date_behavior">
+    <td><CopyableCode code="modified_date_behavior" /></td>
+    <td><code>string</code></td>
+    <td> (wire: modifiedDateBehavior)</td>
+</tr>
+<tr id="parameter-new_revision">
+    <td><CopyableCode code="new_revision" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: newRevision)</td>
 </tr>
 <tr id="parameter-ocr">
     <td><CopyableCode code="ocr" /></td>
@@ -1077,15 +1112,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-ocr_language">
+    <td><CopyableCode code="ocr_language" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: ocrLanguage)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
+</tr>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
+    <td><code>string</code></td>
+    <td> (wire: pageToken)</td>
 </tr>
 <tr id="parameter-parent">
     <td><CopyableCode code="parent" /></td>
@@ -1107,20 +1147,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-removeParents">
-    <td><CopyableCode code="removeParents" /></td>
+<tr id="parameter-remove_parents">
+    <td><CopyableCode code="remove_parents" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: removeParents)</td>
 </tr>
 <tr id="parameter-revisionId">
     <td><CopyableCode code="revisionId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-setModifiedDate">
-    <td><CopyableCode code="setModifiedDate" /></td>
+<tr id="parameter-revision_id">
+    <td><CopyableCode code="revision_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: revisionId)</td>
+</tr>
+<tr id="parameter-set_modified_date">
+    <td><CopyableCode code="set_modified_date" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: setModifiedDate)</td>
 </tr>
 <tr id="parameter-space">
     <td><CopyableCode code="space" /></td>
@@ -1142,10 +1187,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>boolean</code></td>
     <td></td>
 </tr>
-<tr id="parameter-teamDriveId">
-    <td><CopyableCode code="teamDriveId" /></td>
+<tr id="parameter-supports_all_drives">
+    <td><CopyableCode code="supports_all_drives" /></td>
+    <td><code>boolean</code></td>
+    <td> (wire: supportsAllDrives)</td>
+</tr>
+<tr id="parameter-supports_team_drives">
+    <td><CopyableCode code="supports_team_drives" /></td>
+    <td><code>boolean</code></td>
+    <td> (wire: supportsTeamDrives)</td>
+</tr>
+<tr id="parameter-team_drive_id">
+    <td><CopyableCode code="team_drive_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: teamDriveId)</td>
 </tr>
 <tr id="parameter-timedTextLanguage">
     <td><CopyableCode code="timedTextLanguage" /></td>
@@ -1157,6 +1212,16 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-timed_text_language">
+    <td><CopyableCode code="timed_text_language" /></td>
+    <td><code>string</code></td>
+    <td> (wire: timedTextLanguage)</td>
+</tr>
+<tr id="parameter-timed_text_track_name">
+    <td><CopyableCode code="timed_text_track_name" /></td>
+    <td><code>string</code></td>
+    <td> (wire: timedTextTrackName)</td>
+</tr>
 <tr id="parameter-type">
     <td><CopyableCode code="type" /></td>
     <td><code>string</code></td>
@@ -1167,10 +1232,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>boolean</code></td>
     <td></td>
 </tr>
-<tr id="parameter-useContentAsIndexableText">
-    <td><CopyableCode code="useContentAsIndexableText" /></td>
+<tr id="parameter-update_viewed_date">
+    <td><CopyableCode code="update_viewed_date" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: updateViewedDate)</td>
+</tr>
+<tr id="parameter-use_content_as_indexable_text">
+    <td><CopyableCode code="use_content_as_indexable_text" /></td>
+    <td><code>boolean</code></td>
+    <td> (wire: useContentAsIndexableText)</td>
 </tr>
 <tr id="parameter-visibility">
     <td><CopyableCode code="visibility" /></td>
@@ -1273,15 +1343,15 @@ webContentLink,
 webViewLink,
 writersCanShare
 FROM googleworkspace.drivev2.files
-WHERE fileId = '{{ fileId }}' -- required
-AND revisionId = '{{ revisionId }}'
-AND includeLabels = '{{ includeLabels }}'
+WHERE file_id = '{{ file_id }}' -- required
+AND acknowledge_abuse = '{{ acknowledge_abuse }}'
+AND include_labels = '{{ include_labels }}'
+AND include_permissions_for_view = '{{ include_permissions_for_view }}'
 AND projection = '{{ projection }}'
-AND supportsTeamDrives = '{{ supportsTeamDrives }}'
-AND includePermissionsForView = '{{ includePermissionsForView }}'
-AND supportsAllDrives = '{{ supportsAllDrives }}'
-AND updateViewedDate = '{{ updateViewedDate }}'
-AND acknowledgeAbuse = '{{ acknowledgeAbuse }}'
+AND revision_id = '{{ revision_id }}'
+AND supports_all_drives = '{{ supports_all_drives }}'
+AND supports_team_drives = '{{ supports_team_drives }}'
+AND update_viewed_date = '{{ update_viewed_date }}'
 ;
 ```
 </TabItem>
@@ -1369,22 +1439,22 @@ webContentLink,
 webViewLink,
 writersCanShare
 FROM googleworkspace.drivev2.files
-WHERE corpus = '{{ corpus }}'
-AND pageToken = '{{ pageToken }}'
-AND driveId = '{{ driveId }}'
-AND q = '{{ q }}'
-AND includeTeamDriveItems = '{{ includeTeamDriveItems }}'
-AND includeLabels = '{{ includeLabels }}'
-AND corpora = '{{ corpora }}'
-AND includeItemsFromAllDrives = '{{ includeItemsFromAllDrives }}'
-AND teamDriveId = '{{ teamDriveId }}'
+WHERE corpora = '{{ corpora }}'
+AND corpus = '{{ corpus }}'
+AND drive_id = '{{ drive_id }}'
+AND include_items_from_all_drives = '{{ include_items_from_all_drives }}'
+AND include_labels = '{{ include_labels }}'
+AND include_permissions_for_view = '{{ include_permissions_for_view }}'
+AND include_team_drive_items = '{{ include_team_drive_items }}'
+AND max_results = '{{ max_results }}'
+AND order_by = '{{ order_by }}'
+AND page_token = '{{ page_token }}'
 AND projection = '{{ projection }}'
-AND supportsTeamDrives = '{{ supportsTeamDrives }}'
-AND includePermissionsForView = '{{ includePermissionsForView }}'
-AND orderBy = '{{ orderBy }}'
-AND supportsAllDrives = '{{ supportsAllDrives }}'
+AND q = '{{ q }}'
 AND spaces = '{{ spaces }}'
-AND maxResults = '{{ maxResults }}'
+AND supports_all_drives = '{{ supports_all_drives }}'
+AND supports_team_drives = '{{ supports_team_drives }}'
+AND team_drive_id = '{{ team_drive_id }}'
 ;
 ```
 </TabItem>
@@ -1406,186 +1476,186 @@ AND maxResults = '{{ maxResults }}'
 
 ```sql
 INSERT INTO googleworkspace.drivev2.files (
-data__trashedDate,
-data__explicitlyTrashed,
-data__thumbnail,
-data__driveId,
-data__webViewLink,
-data__ownerNames,
 data__alternateLink,
-data__modifiedDate,
-data__shareable,
-data__markedViewedByMeDate,
-data__shortcutDetails,
-data__webContentLink,
-data__thumbnailLink,
-data__createdDate,
-data__imageMediaMetadata,
-data__etag,
-data__copyRequiresWriterPermission,
-data__inheritedPermissionsDisabled,
-data__id,
-data__sha256Checksum,
-data__quotaBytesUsed,
-data__userPermission,
-data__defaultOpenWithLink,
-data__md5Checksum,
-data__downloadUrl,
-data__spaces,
-data__permissions,
-data__hasAugmentedPermissions,
-data__version,
-data__owners,
-data__videoMediaMetadata,
-data__iconLink,
-data__properties,
-data__description,
-data__lastViewedByMeDate,
-data__shared,
-data__labels,
-data__lastModifyingUserName,
-data__folderColorRgb,
-data__modifiedByMeDate,
+data__appDataContents,
+data__canComment,
+data__canReadRevisions,
+data__capabilities,
 data__clientEncryptionDetails,
+data__contentRestrictions,
+data__copyRequiresWriterPermission,
+data__copyable,
+data__createdDate,
+data__defaultOpenWithLink,
+data__description,
+data__downloadUrl,
+data__driveId,
+data__editable,
+data__embedLink,
+data__etag,
+data__explicitlyTrashed,
+data__fileExtension,
+data__fileSize,
+data__folderColorRgb,
+data__fullFileExtension,
+data__hasAugmentedPermissions,
+data__hasThumbnail,
+data__headRevisionId,
+data__iconLink,
+data__id,
+data__imageMediaMetadata,
+data__indexableText,
+data__inheritedPermissionsDisabled,
+data__isAppAuthorized,
+data__kind,
+data__labelInfo,
+data__labels,
+data__lastModifyingUser,
+data__lastModifyingUserName,
+data__lastViewedByMeDate,
+data__linkShareMetadata,
+data__markedViewedByMeDate,
+data__md5Checksum,
+data__mimeType,
+data__modifiedByMeDate,
+data__modifiedDate,
+data__openWithLinks,
+data__originalFilename,
+data__ownedByMe,
+data__ownerNames,
+data__owners,
+data__parents,
+data__permissionIds,
+data__permissions,
+data__properties,
+data__quotaBytesUsed,
+data__resourceKey,
 data__selfLink,
 data__sha1Checksum,
-data__appDataContents,
+data__sha256Checksum,
+data__shareable,
+data__shared,
 data__sharedWithMeDate,
-data__title,
-data__canReadRevisions,
-data__headRevisionId,
-data__fullFileExtension,
-data__originalFilename,
-data__openWithLinks,
-data__canComment,
-data__editable,
-data__ownedByMe,
-data__thumbnailVersion,
-data__permissionIds,
-data__resourceKey,
-data__kind,
-data__fileExtension,
-data__writersCanShare,
-data__labelInfo,
-data__parents,
-data__contentRestrictions,
-data__isAppAuthorized,
-data__hasThumbnail,
-data__trashingUser,
-data__linkShareMetadata,
-data__indexableText,
-data__embedLink,
 data__sharingUser,
-data__capabilities,
-data__copyable,
-data__fileSize,
+data__shortcutDetails,
+data__spaces,
 data__teamDriveId,
-data__mimeType,
-data__lastModifyingUser,
-timedTextLanguage,
-supportsAllDrives,
-ocrLanguage,
-timedTextTrackName,
-includeLabels,
-ocr,
-supportsTeamDrives,
-useContentAsIndexableText,
-includePermissionsForView,
-visibility,
+data__thumbnail,
+data__thumbnailLink,
+data__thumbnailVersion,
+data__title,
+data__trashedDate,
+data__trashingUser,
+data__userPermission,
+data__version,
+data__videoMediaMetadata,
+data__webContentLink,
+data__webViewLink,
+data__writersCanShare,
 convert,
-enforceSingleParent,
-pinned
+enforce_single_parent,
+include_labels,
+include_permissions_for_view,
+ocr,
+ocr_language,
+pinned,
+supports_all_drives,
+supports_team_drives,
+timed_text_language,
+timed_text_track_name,
+use_content_as_indexable_text,
+visibility
 )
 SELECT 
-'{{ trashedDate }}',
-{{ explicitlyTrashed }},
-'{{ thumbnail }}',
-'{{ driveId }}',
-'{{ webViewLink }}',
-'{{ ownerNames }}',
 '{{ alternateLink }}',
-'{{ modifiedDate }}',
-{{ shareable }},
-'{{ markedViewedByMeDate }}',
-'{{ shortcutDetails }}',
-'{{ webContentLink }}',
-'{{ thumbnailLink }}',
-'{{ createdDate }}',
-'{{ imageMediaMetadata }}',
-'{{ etag }}',
-{{ copyRequiresWriterPermission }},
-{{ inheritedPermissionsDisabled }},
-'{{ id }}',
-'{{ sha256Checksum }}',
-'{{ quotaBytesUsed }}',
-'{{ userPermission }}',
-'{{ defaultOpenWithLink }}',
-'{{ md5Checksum }}',
-'{{ downloadUrl }}',
-'{{ spaces }}',
-'{{ permissions }}',
-{{ hasAugmentedPermissions }},
-'{{ version }}',
-'{{ owners }}',
-'{{ videoMediaMetadata }}',
-'{{ iconLink }}',
-'{{ properties }}',
-'{{ description }}',
-'{{ lastViewedByMeDate }}',
-{{ shared }},
-'{{ labels }}',
-'{{ lastModifyingUserName }}',
-'{{ folderColorRgb }}',
-'{{ modifiedByMeDate }}',
+{{ appDataContents }},
+{{ canComment }},
+{{ canReadRevisions }},
+'{{ capabilities }}',
 '{{ clientEncryptionDetails }}',
+'{{ contentRestrictions }}',
+{{ copyRequiresWriterPermission }},
+{{ copyable }},
+'{{ createdDate }}',
+'{{ defaultOpenWithLink }}',
+'{{ description }}',
+'{{ downloadUrl }}',
+'{{ driveId }}',
+{{ editable }},
+'{{ embedLink }}',
+'{{ etag }}',
+{{ explicitlyTrashed }},
+'{{ fileExtension }}',
+'{{ fileSize }}',
+'{{ folderColorRgb }}',
+'{{ fullFileExtension }}',
+{{ hasAugmentedPermissions }},
+{{ hasThumbnail }},
+'{{ headRevisionId }}',
+'{{ iconLink }}',
+'{{ id }}',
+'{{ imageMediaMetadata }}',
+'{{ indexableText }}',
+{{ inheritedPermissionsDisabled }},
+{{ isAppAuthorized }},
+'{{ kind }}',
+'{{ labelInfo }}',
+'{{ labels }}',
+'{{ lastModifyingUser }}',
+'{{ lastModifyingUserName }}',
+'{{ lastViewedByMeDate }}',
+'{{ linkShareMetadata }}',
+'{{ markedViewedByMeDate }}',
+'{{ md5Checksum }}',
+'{{ mimeType }}',
+'{{ modifiedByMeDate }}',
+'{{ modifiedDate }}',
+'{{ openWithLinks }}',
+'{{ originalFilename }}',
+{{ ownedByMe }},
+'{{ ownerNames }}',
+'{{ owners }}',
+'{{ parents }}',
+'{{ permissionIds }}',
+'{{ permissions }}',
+'{{ properties }}',
+'{{ quotaBytesUsed }}',
+'{{ resourceKey }}',
 '{{ selfLink }}',
 '{{ sha1Checksum }}',
-{{ appDataContents }},
+'{{ sha256Checksum }}',
+{{ shareable }},
+{{ shared }},
 '{{ sharedWithMeDate }}',
-'{{ title }}',
-{{ canReadRevisions }},
-'{{ headRevisionId }}',
-'{{ fullFileExtension }}',
-'{{ originalFilename }}',
-'{{ openWithLinks }}',
-{{ canComment }},
-{{ editable }},
-{{ ownedByMe }},
-'{{ thumbnailVersion }}',
-'{{ permissionIds }}',
-'{{ resourceKey }}',
-'{{ kind }}',
-'{{ fileExtension }}',
-{{ writersCanShare }},
-'{{ labelInfo }}',
-'{{ parents }}',
-'{{ contentRestrictions }}',
-{{ isAppAuthorized }},
-{{ hasThumbnail }},
-'{{ trashingUser }}',
-'{{ linkShareMetadata }}',
-'{{ indexableText }}',
-'{{ embedLink }}',
 '{{ sharingUser }}',
-'{{ capabilities }}',
-{{ copyable }},
-'{{ fileSize }}',
+'{{ shortcutDetails }}',
+'{{ spaces }}',
 '{{ teamDriveId }}',
-'{{ mimeType }}',
-'{{ lastModifyingUser }}',
-'{{ timedTextLanguage }}',
-'{{ supportsAllDrives }}',
-'{{ ocrLanguage }}',
-'{{ timedTextTrackName }}',
-'{{ includeLabels }}',
-'{{ ocr }}',
-'{{ supportsTeamDrives }}',
-'{{ useContentAsIndexableText }}',
-'{{ includePermissionsForView }}',
-'{{ visibility }}',
+'{{ thumbnail }}',
+'{{ thumbnailLink }}',
+'{{ thumbnailVersion }}',
+'{{ title }}',
+'{{ trashedDate }}',
+'{{ trashingUser }}',
+'{{ userPermission }}',
+'{{ version }}',
+'{{ videoMediaMetadata }}',
+'{{ webContentLink }}',
+'{{ webViewLink }}',
+{{ writersCanShare }},
 '{{ convert }}',
-'{{ enforceSingleParent }}',
-'{{ pinned }}'
+'{{ enforce_single_parent }}',
+'{{ include_labels }}',
+'{{ include_permissions_for_view }}',
+'{{ ocr }}',
+'{{ ocr_language }}',
+'{{ pinned }}',
+'{{ supports_all_drives }}',
+'{{ supports_team_drives }}',
+'{{ timed_text_language }}',
+'{{ timed_text_track_name }}',
+'{{ use_content_as_indexable_text }}',
+'{{ visibility }}'
 RETURNING
 id,
 alternateLink,
@@ -1672,285 +1742,375 @@ writersCanShare
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: files
   props:
-    - name: trashedDate
-      value: "{{ trashedDate }}"
+    - name: alternateLink
+      value: "{{ alternateLink }}"
       description: |
-        The time that the item was trashed (formatted RFC 3339 timestamp). Only populated for items in shared drives.
-    - name: explicitlyTrashed
-      value: {{ explicitlyTrashed }}
+        Output only. A link for opening the file in a relevant Google editor or viewer.
+    - name: appDataContents
+      value: {{ appDataContents }}
       description: |
-        Output only. Whether this file has been explicitly trashed, as opposed to recursively trashed.
-    - name: thumbnail
+        Output only. Whether this file is in the Application Data folder.
+    - name: canComment
+      value: {{ canComment }}
       description: |
-        A thumbnail for the file. This will only be used if a standard thumbnail cannot be generated.
+        Output only. Deprecated: Use \`capabilities/canComment\` instead.
+    - name: canReadRevisions
+      value: {{ canReadRevisions }}
+      description: |
+        Output only. Deprecated: Use \`capabilities/canReadRevisions\` instead.
+    - name: capabilities
+      description: |
+        Output only. Capabilities the current user has on this file. Each capability corresponds to a fine-grained action that a user may take.
       value:
-        mimeType: "{{ mimeType }}"
-        image: "{{ image }}"
+        canAcceptOwnership: {{ canAcceptOwnership }}
+        canAddChildren: {{ canAddChildren }}
+        canAddFolderFromAnotherDrive: {{ canAddFolderFromAnotherDrive }}
+        canAddMyDriveParent: {{ canAddMyDriveParent }}
+        canChangeCopyRequiresWriterPermission: {{ canChangeCopyRequiresWriterPermission }}
+        canChangeRestrictedDownload: {{ canChangeRestrictedDownload }}
+        canChangeSecurityUpdateEnabled: {{ canChangeSecurityUpdateEnabled }}
+        canComment: {{ canComment }}
+        canCopy: {{ canCopy }}
+        canDelete: {{ canDelete }}
+        canDeleteChildren: {{ canDeleteChildren }}
+        canDisableInheritedPermissions: {{ canDisableInheritedPermissions }}
+        canDownload: {{ canDownload }}
+        canEdit: {{ canEdit }}
+        canEnableInheritedPermissions: {{ canEnableInheritedPermissions }}
+        canListChildren: {{ canListChildren }}
+        canModifyContent: {{ canModifyContent }}
+        canModifyContentRestriction: {{ canModifyContentRestriction }}
+        canModifyEditorContentRestriction: {{ canModifyEditorContentRestriction }}
+        canModifyLabels: {{ canModifyLabels }}
+        canModifyOwnerContentRestriction: {{ canModifyOwnerContentRestriction }}
+        canMoveChildrenOutOfDrive: {{ canMoveChildrenOutOfDrive }}
+        canMoveChildrenOutOfTeamDrive: {{ canMoveChildrenOutOfTeamDrive }}
+        canMoveChildrenWithinDrive: {{ canMoveChildrenWithinDrive }}
+        canMoveChildrenWithinTeamDrive: {{ canMoveChildrenWithinTeamDrive }}
+        canMoveItemIntoTeamDrive: {{ canMoveItemIntoTeamDrive }}
+        canMoveItemOutOfDrive: {{ canMoveItemOutOfDrive }}
+        canMoveItemOutOfTeamDrive: {{ canMoveItemOutOfTeamDrive }}
+        canMoveItemWithinDrive: {{ canMoveItemWithinDrive }}
+        canMoveItemWithinTeamDrive: {{ canMoveItemWithinTeamDrive }}
+        canMoveTeamDriveItem: {{ canMoveTeamDriveItem }}
+        canReadDrive: {{ canReadDrive }}
+        canReadLabels: {{ canReadLabels }}
+        canReadRevisions: {{ canReadRevisions }}
+        canReadTeamDrive: {{ canReadTeamDrive }}
+        canRemoveChildren: {{ canRemoveChildren }}
+        canRemoveContentRestriction: {{ canRemoveContentRestriction }}
+        canRemoveMyDriveParent: {{ canRemoveMyDriveParent }}
+        canRename: {{ canRename }}
+        canShare: {{ canShare }}
+        canTrash: {{ canTrash }}
+        canTrashChildren: {{ canTrashChildren }}
+        canUntrash: {{ canUntrash }}
+    - name: clientEncryptionDetails
+      description: |
+        Client Side Encryption related details. Contains details about the encryption state of the file and details regarding the encryption mechanism that clients need to use when decrypting the contents of this item. This will only be present on files and not on folders or shortcuts.
+      value:
+        decryptionMetadata:
+          aes256GcmChunkSize: "{{ aes256GcmChunkSize }}"
+          encryptionResourceKeyHash: "{{ encryptionResourceKeyHash }}"
+          jwt: "{{ jwt }}"
+          kaclsId: "{{ kaclsId }}"
+          kaclsName: "{{ kaclsName }}"
+          keyFormat: "{{ keyFormat }}"
+          wrappedKey: "{{ wrappedKey }}"
+        encryptionState: "{{ encryptionState }}"
+    - name: contentRestrictions
+      description: |
+        Restrictions for accessing the content of the file. Only populated if such a restriction exists.
+      value:
+        - ownerRestricted: {{ ownerRestricted }}
+          readOnly: {{ readOnly }}
+          reason: "{{ reason }}"
+          restrictingUser:
+            displayName: "{{ displayName }}"
+            emailAddress: "{{ emailAddress }}"
+            isAuthenticatedUser: {{ isAuthenticatedUser }}
+            kind: "{{ kind }}"
+            permissionId: "{{ permissionId }}"
+            picture:
+              url: "{{ url }}"
+          restrictionDate: "{{ restrictionDate }}"
+          systemRestricted: {{ systemRestricted }}
+          type: "{{ type }}"
+    - name: copyRequiresWriterPermission
+      value: {{ copyRequiresWriterPermission }}
+      description: |
+        Whether the options to copy, print, or download this file, should be disabled for readers and commenters.
+    - name: copyable
+      value: {{ copyable }}
+      description: |
+        Output only. Deprecated: Use \`capabilities/canCopy\` instead.
+    - name: createdDate
+      value: "{{ createdDate }}"
+      description: |
+        Create time for this file (formatted RFC 3339 timestamp).
+    - name: defaultOpenWithLink
+      value: "{{ defaultOpenWithLink }}"
+      description: |
+        Output only. A link to open this file with the user's default app for this file. Only populated when the drive.apps.readonly scope is used.
+    - name: description
+      value: "{{ description }}"
+      description: |
+        A short description of the file.
+    - name: downloadUrl
+      value: "{{ downloadUrl }}"
+      description: |
+        Output only. Short lived download URL for the file. This field is only populated for files with content stored in Google Drive; it is not populated for Google Docs or shortcut files.
     - name: driveId
       value: "{{ driveId }}"
       description: |
         Output only. ID of the shared drive the file resides in. Only populated for items in shared drives.
-    - name: webViewLink
-      value: "{{ webViewLink }}"
+    - name: editable
+      value: {{ editable }}
       description: |
-        Output only. A link only available on public folders for viewing their static web assets (HTML, CSS, JS, etc) via Google Drive's Website Hosting.
+        Output only. Deprecated: Use \`capabilities/canEdit\` instead.
+    - name: embedLink
+      value: "{{ embedLink }}"
+      description: |
+        Output only. A link for embedding the file.
+    - name: etag
+      value: "{{ etag }}"
+      description: |
+        Output only. ETag of the file.
+    - name: explicitlyTrashed
+      value: {{ explicitlyTrashed }}
+      description: |
+        Output only. Whether this file has been explicitly trashed, as opposed to recursively trashed.
+    - name: fileExtension
+      value: "{{ fileExtension }}"
+      description: |
+        Output only. The final component of \`fullFileExtension\` with trailing text that does not appear to be part of the extension removed. This field is only populated for files with content stored in Google Drive; it is not populated for Docs Editors or shortcut files.
+    - name: fileSize
+      value: "{{ fileSize }}"
+      description: |
+        Output only. Size in bytes of blobs and first party editor files. Won't be populated for files that have no size, like shortcuts and folders.
+    - name: folderColorRgb
+      value: "{{ folderColorRgb }}"
+      description: |
+        Folder color as an RGB hex string if the file is a folder or a shortcut to a folder. The list of supported colors is available in the folderColorPalette field of the About resource. If an unsupported color is specified, it will be changed to the closest color in the palette.
+    - name: fullFileExtension
+      value: "{{ fullFileExtension }}"
+      description: |
+        Output only. The full file extension; extracted from the title. May contain multiple concatenated extensions, such as "tar.gz". Removing an extension from the title does not clear this field; however, changing the extension on the title does update this field. This field is only populated for files with content stored in Google Drive; it is not populated for Docs Editors or shortcut files.
+    - name: hasAugmentedPermissions
+      value: {{ hasAugmentedPermissions }}
+      description: |
+        Output only. Whether there are permissions directly on this file. This field is only populated for items in shared drives.
+    - name: hasThumbnail
+      value: {{ hasThumbnail }}
+      description: |
+        Output only. Whether this file has a thumbnail. This does not indicate whether the requesting app has access to the thumbnail. To check access, look for the presence of the thumbnailLink field.
+    - name: headRevisionId
+      value: "{{ headRevisionId }}"
+      description: |
+        Output only. The ID of the file's head revision. This field is only populated for files with content stored in Google Drive; it is not populated for Docs Editors or shortcut files.
+    - name: iconLink
+      value: "{{ iconLink }}"
+      description: |
+        Output only. A link to the file's icon.
+    - name: id
+      value: "{{ id }}"
+      description: |
+        The ID of the file.
+    - name: imageMediaMetadata
+      description: |
+        Output only. Metadata about image media. This will only be present for image types, and its contents will depend on what can be parsed from the image content.
+      value:
+        aperture: {{ aperture }}
+        cameraMake: "{{ cameraMake }}"
+        cameraModel: "{{ cameraModel }}"
+        colorSpace: "{{ colorSpace }}"
+        date: "{{ date }}"
+        exposureBias: {{ exposureBias }}
+        exposureMode: "{{ exposureMode }}"
+        exposureTime: {{ exposureTime }}
+        flashUsed: {{ flashUsed }}
+        focalLength: {{ focalLength }}
+        height: {{ height }}
+        isoSpeed: {{ isoSpeed }}
+        lens: "{{ lens }}"
+        location:
+          altitude: {{ altitude }}
+          latitude: {{ latitude }}
+          longitude: {{ longitude }}
+        maxApertureValue: {{ maxApertureValue }}
+        meteringMode: "{{ meteringMode }}"
+        rotation: {{ rotation }}
+        sensor: "{{ sensor }}"
+        subjectDistance: {{ subjectDistance }}
+        whiteBalance: "{{ whiteBalance }}"
+        width: {{ width }}
+    - name: indexableText
+      description: |
+        Indexable text attributes for the file (can only be written)
+      value:
+        text: "{{ text }}"
+    - name: inheritedPermissionsDisabled
+      value: {{ inheritedPermissionsDisabled }}
+      description: |
+        Whether this file has inherited permissions disabled. Inherited permissions are enabled by default.
+    - name: isAppAuthorized
+      value: {{ isAppAuthorized }}
+      description: |
+        Output only. Whether the file was created or opened by the requesting app.
+    - name: kind
+      value: "{{ kind }}"
+      description: |
+        Output only. The type of file. This is always \`drive#file\`.
+      default: drive#file
+    - name: labelInfo
+      description: |
+        Output only. An overview of the labels on the file.
+      value:
+        labels:
+          - fields: "{{ fields }}"
+            id: "{{ id }}"
+            kind: "{{ kind }}"
+            revisionId: "{{ revisionId }}"
+    - name: labels
+      description: |
+        A group of labels for the file.
+      value:
+        hidden: {{ hidden }}
+        modified: {{ modified }}
+        restricted: {{ restricted }}
+        starred: {{ starred }}
+        trashed: {{ trashed }}
+        viewed: {{ viewed }}
+    - name: lastModifyingUser
+      description: |
+        Information about a Drive user.
+      value:
+        displayName: "{{ displayName }}"
+        emailAddress: "{{ emailAddress }}"
+        isAuthenticatedUser: {{ isAuthenticatedUser }}
+        kind: "{{ kind }}"
+        permissionId: "{{ permissionId }}"
+        picture:
+          url: "{{ url }}"
+    - name: lastModifyingUserName
+      value: "{{ lastModifyingUserName }}"
+      description: |
+        Output only. Name of the last user to modify this file.
+    - name: lastViewedByMeDate
+      value: "{{ lastViewedByMeDate }}"
+      description: |
+        Last time this file was viewed by the user (formatted RFC 3339 timestamp).
+    - name: linkShareMetadata
+      description: |
+        Contains details about the link URLs that clients are using to refer to this item.
+      value:
+        securityUpdateEligible: {{ securityUpdateEligible }}
+        securityUpdateEnabled: {{ securityUpdateEnabled }}
+    - name: markedViewedByMeDate
+      value: "{{ markedViewedByMeDate }}"
+      description: |
+        Deprecated.
+    - name: md5Checksum
+      value: "{{ md5Checksum }}"
+      description: |
+        Output only. An MD5 checksum for the content of this file. This field is only populated for files with content stored in Google Drive; it is not populated for Docs Editors or shortcut files.
+    - name: mimeType
+      value: "{{ mimeType }}"
+      description: |
+        The MIME type of the file. This is only mutable on update when uploading new content. This field can be left blank, and the mimetype will be determined from the uploaded content's MIME type.
+    - name: modifiedByMeDate
+      value: "{{ modifiedByMeDate }}"
+      description: |
+        Last time this file was modified by the user (formatted RFC 3339 timestamp). Note that setting modifiedDate will also update the modifiedByMe date for the user which set the date.
+    - name: modifiedDate
+      value: "{{ modifiedDate }}"
+      description: |
+        Last time this file was modified by anyone (formatted RFC 3339 timestamp). This is only mutable on update when the setModifiedDate parameter is set.
+    - name: openWithLinks
+      value: "{{ openWithLinks }}"
+      description: |
+        Output only. A map of the id of each of the user's apps to a link to open this file with that app. Only populated when the drive.apps.readonly scope is used.
+    - name: originalFilename
+      value: "{{ originalFilename }}"
+      description: |
+        The original filename of the uploaded content if available, or else the original value of the \`title\` field. This is only available for files with binary content in Google Drive.
+    - name: ownedByMe
+      value: {{ ownedByMe }}
+      description: |
+        Output only. Whether the file is owned by the current user. Not populated for items in shared drives.
     - name: ownerNames
       value:
         - "{{ ownerNames }}"
       description: |
         Output only. Name(s) of the owner(s) of this file. Not populated for items in shared drives.
-    - name: alternateLink
-      value: "{{ alternateLink }}"
-      description: |
-        Output only. A link for opening the file in a relevant Google editor or viewer.
-    - name: modifiedDate
-      value: "{{ modifiedDate }}"
-      description: |
-        Last time this file was modified by anyone (formatted RFC 3339 timestamp). This is only mutable on update when the setModifiedDate parameter is set.
-    - name: shareable
-      value: {{ shareable }}
-      description: |
-        Output only. Deprecated: Use \`capabilities/canShare\` instead.
-    - name: markedViewedByMeDate
-      value: "{{ markedViewedByMeDate }}"
-      description: |
-        Deprecated.
-    - name: shortcutDetails
-      description: |
-        Shortcut file details. Only populated for shortcut files, which have the mimeType field set to \`application/vnd.google-apps.shortcut\`. Can only be set on \`files.insert\` requests.
-      value:
-        targetMimeType: "{{ targetMimeType }}"
-        targetId: "{{ targetId }}"
-        targetResourceKey: "{{ targetResourceKey }}"
-    - name: webContentLink
-      value: "{{ webContentLink }}"
-      description: |
-        Output only. A link for downloading the content of the file in a browser using cookie based authentication. In cases where the content is shared publicly, the content can be downloaded without any credentials.
-    - name: thumbnailLink
-      value: "{{ thumbnailLink }}"
-      description: |
-        Output only. A short-lived link to the file's thumbnail, if available. Typically lasts on the order of hours. Not intended for direct usage on web applications due to [Cross-Origin Resource Sharing (CORS)](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS), consider using a proxy server. Only populated when the requesting app can access the file's content. If the file isn't shared publicly, the URL returned in \`Files.thumbnailLink\` must be fetched using a credentialed request.
-    - name: createdDate
-      value: "{{ createdDate }}"
-      description: |
-        Create time for this file (formatted RFC 3339 timestamp).
-    - name: imageMediaMetadata
-      description: |
-        Output only. Metadata about image media. This will only be present for image types, and its contents will depend on what can be parsed from the image content.
-      value:
-        maxApertureValue: {{ maxApertureValue }}
-        cameraMake: "{{ cameraMake }}"
-        height: {{ height }}
-        exposureTime: {{ exposureTime }}
-        aperture: {{ aperture }}
-        meteringMode: "{{ meteringMode }}"
-        date: "{{ date }}"
-        cameraModel: "{{ cameraModel }}"
-        exposureBias: {{ exposureBias }}
-        exposureMode: "{{ exposureMode }}"
-        colorSpace: "{{ colorSpace }}"
-        focalLength: {{ focalLength }}
-        isoSpeed: {{ isoSpeed }}
-        subjectDistance: {{ subjectDistance }}
-        whiteBalance: "{{ whiteBalance }}"
-        rotation: {{ rotation }}
-        location:
-          latitude: {{ latitude }}
-          altitude: {{ altitude }}
-          longitude: {{ longitude }}
-        sensor: "{{ sensor }}"
-        width: {{ width }}
-        lens: "{{ lens }}"
-        flashUsed: {{ flashUsed }}
-    - name: etag
-      value: "{{ etag }}"
-      description: |
-        Output only. ETag of the file.
-    - name: copyRequiresWriterPermission
-      value: {{ copyRequiresWriterPermission }}
-      description: |
-        Whether the options to copy, print, or download this file, should be disabled for readers and commenters.
-    - name: inheritedPermissionsDisabled
-      value: {{ inheritedPermissionsDisabled }}
-      description: |
-        Whether this file has inherited permissions disabled. Inherited permissions are enabled by default.
-    - name: id
-      value: "{{ id }}"
-      description: |
-        The ID of the file.
-    - name: sha256Checksum
-      value: "{{ sha256Checksum }}"
-      description: |
-        Output only. The SHA256 checksum associated with this file, if available. This field is only populated for files with content stored in Google Drive; it is not populated for Docs Editors or shortcut files.
-    - name: quotaBytesUsed
-      value: "{{ quotaBytesUsed }}"
-      description: |
-        Output only. The number of quota bytes used by this file.
-    - name: userPermission
-      description: |
-        Output only. The permissions for the authenticated user on this file.
-      value:
-        selfLink: "{{ selfLink }}"
-        permissionDetails:
-          - additionalRoles: "{{ additionalRoles }}"
-            role: "{{ role }}"
-            inheritedFrom: "{{ inheritedFrom }}"
-            inherited: {{ inherited }}
-            permissionType: "{{ permissionType }}"
-        etag: "{{ etag }}"
-        deleted: {{ deleted }}
-        additionalRoles:
-          - "{{ additionalRoles }}"
-        photoLink: "{{ photoLink }}"
-        inheritedPermissionsDisabled: {{ inheritedPermissionsDisabled }}
-        id: "{{ id }}"
-        kind: "{{ kind }}"
-        expirationDate: "{{ expirationDate }}"
-        withLink: {{ withLink }}
-        emailAddress: "{{ emailAddress }}"
-        type: "{{ type }}"
-        value: "{{ value }}"
-        domain: "{{ domain }}"
-        teamDrivePermissionDetails:
-          - teamDrivePermissionType: "{{ teamDrivePermissionType }}"
-            role: "{{ role }}"
-            inheritedFrom: "{{ inheritedFrom }}"
-            inherited: {{ inherited }}
-            additionalRoles: "{{ additionalRoles }}"
-        pendingOwner: {{ pendingOwner }}
-        view: "{{ view }}"
-        name: "{{ name }}"
-        authKey: "{{ authKey }}"
-        role: "{{ role }}"
-    - name: defaultOpenWithLink
-      value: "{{ defaultOpenWithLink }}"
-      description: |
-        Output only. A link to open this file with the user's default app for this file. Only populated when the drive.apps.readonly scope is used.
-    - name: md5Checksum
-      value: "{{ md5Checksum }}"
-      description: |
-        Output only. An MD5 checksum for the content of this file. This field is only populated for files with content stored in Google Drive; it is not populated for Docs Editors or shortcut files.
-    - name: downloadUrl
-      value: "{{ downloadUrl }}"
-      description: |
-        Output only. Short lived download URL for the file. This field is only populated for files with content stored in Google Drive; it is not populated for Google Docs or shortcut files.
-    - name: spaces
-      value:
-        - "{{ spaces }}"
-      description: |
-        Output only. The list of spaces which contain the file. Supported values are \`drive\`, \`appDataFolder\` and \`photos\`.
-    - name: permissions
-      description: |
-        Output only. The list of permissions for users with access to this file. Not populated for items in shared drives.
-      value:
-        - selfLink: "{{ selfLink }}"
-          permissionDetails: "{{ permissionDetails }}"
-          etag: "{{ etag }}"
-          deleted: {{ deleted }}
-          additionalRoles: "{{ additionalRoles }}"
-          photoLink: "{{ photoLink }}"
-          inheritedPermissionsDisabled: {{ inheritedPermissionsDisabled }}
-          id: "{{ id }}"
-          kind: "{{ kind }}"
-          expirationDate: "{{ expirationDate }}"
-          withLink: {{ withLink }}
-          emailAddress: "{{ emailAddress }}"
-          type: "{{ type }}"
-          value: "{{ value }}"
-          domain: "{{ domain }}"
-          teamDrivePermissionDetails: "{{ teamDrivePermissionDetails }}"
-          pendingOwner: {{ pendingOwner }}
-          view: "{{ view }}"
-          name: "{{ name }}"
-          authKey: "{{ authKey }}"
-          role: "{{ role }}"
-    - name: hasAugmentedPermissions
-      value: {{ hasAugmentedPermissions }}
-      description: |
-        Output only. Whether there are permissions directly on this file. This field is only populated for items in shared drives.
-    - name: version
-      value: "{{ version }}"
-      description: |
-        Output only. A monotonically increasing version number for the file. This reflects every change made to the file on the server, even those not visible to the requesting user.
     - name: owners
       description: |
         Output only. The owner of this file. Only certain legacy files may have more than one owner. This field isn't populated for items in shared drives.
       value:
-        - permissionId: "{{ permissionId }}"
+        - displayName: "{{ displayName }}"
+          emailAddress: "{{ emailAddress }}"
+          isAuthenticatedUser: {{ isAuthenticatedUser }}
+          kind: "{{ kind }}"
+          permissionId: "{{ permissionId }}"
           picture:
             url: "{{ url }}"
-          kind: "{{ kind }}"
-          emailAddress: "{{ emailAddress }}"
-          displayName: "{{ displayName }}"
-          isAuthenticatedUser: {{ isAuthenticatedUser }}
-    - name: videoMediaMetadata
+    - name: parents
       description: |
-        Output only. Metadata about video media. This will only be present for video types.
+        The ID of the parent folder containing the file. A file can only have one parent folder; specifying multiple parents isn't supported. If not specified as part of an insert request, the file is placed directly in the user's My Drive folder. If not specified as part of a copy request, the file inherits any discoverable parent of the source file. Update requests must use the \`addParents\` and \`removeParents\` parameters to modify the parents list.
       value:
-        durationMillis: "{{ durationMillis }}"
-        width: {{ width }}
-        height: {{ height }}
-    - name: iconLink
-      value: "{{ iconLink }}"
+        - id: "{{ id }}"
+          isRoot: {{ isRoot }}
+          kind: "{{ kind }}"
+          parentLink: "{{ parentLink }}"
+          selfLink: "{{ selfLink }}"
+    - name: permissionIds
+      value:
+        - "{{ permissionIds }}"
       description: |
-        Output only. A link to the file's icon.
+        Output only. List of permission IDs for users with access to this file.
+    - name: permissions
+      description: |
+        Output only. The list of permissions for users with access to this file. Not populated for items in shared drives.
+      value:
+        - additionalRoles: "{{ additionalRoles }}"
+          authKey: "{{ authKey }}"
+          deleted: {{ deleted }}
+          domain: "{{ domain }}"
+          emailAddress: "{{ emailAddress }}"
+          etag: "{{ etag }}"
+          expirationDate: "{{ expirationDate }}"
+          id: "{{ id }}"
+          inheritedPermissionsDisabled: {{ inheritedPermissionsDisabled }}
+          kind: "{{ kind }}"
+          name: "{{ name }}"
+          pendingOwner: {{ pendingOwner }}
+          permissionDetails: "{{ permissionDetails }}"
+          photoLink: "{{ photoLink }}"
+          role: "{{ role }}"
+          selfLink: "{{ selfLink }}"
+          teamDrivePermissionDetails: "{{ teamDrivePermissionDetails }}"
+          type: "{{ type }}"
+          value: "{{ value }}"
+          view: "{{ view }}"
+          withLink: {{ withLink }}
     - name: properties
       description: |
         The list of properties.
       value:
-        - kind: "{{ kind }}"
-          selfLink: "{{ selfLink }}"
-          visibility: "{{ visibility }}"
+        - etag: "{{ etag }}"
           key: "{{ key }}"
+          kind: "{{ kind }}"
+          selfLink: "{{ selfLink }}"
           value: "{{ value }}"
-          etag: "{{ etag }}"
-    - name: description
-      value: "{{ description }}"
+          visibility: "{{ visibility }}"
+    - name: quotaBytesUsed
+      value: "{{ quotaBytesUsed }}"
       description: |
-        A short description of the file.
-    - name: lastViewedByMeDate
-      value: "{{ lastViewedByMeDate }}"
+        Output only. The number of quota bytes used by this file.
+    - name: resourceKey
+      value: "{{ resourceKey }}"
       description: |
-        Last time this file was viewed by the user (formatted RFC 3339 timestamp).
-    - name: shared
-      value: {{ shared }}
-      description: |
-        Output only. Whether the file has been shared. Not populated for items in shared drives.
-    - name: labels
-      description: |
-        A group of labels for the file.
-      value:
-        starred: {{ starred }}
-        viewed: {{ viewed }}
-        modified: {{ modified }}
-        trashed: {{ trashed }}
-        restricted: {{ restricted }}
-        hidden: {{ hidden }}
-    - name: lastModifyingUserName
-      value: "{{ lastModifyingUserName }}"
-      description: |
-        Output only. Name of the last user to modify this file.
-    - name: folderColorRgb
-      value: "{{ folderColorRgb }}"
-      description: |
-        Folder color as an RGB hex string if the file is a folder or a shortcut to a folder. The list of supported colors is available in the folderColorPalette field of the About resource. If an unsupported color is specified, it will be changed to the closest color in the palette.
-    - name: modifiedByMeDate
-      value: "{{ modifiedByMeDate }}"
-      description: |
-        Last time this file was modified by the user (formatted RFC 3339 timestamp). Note that setting modifiedDate will also update the modifiedByMe date for the user which set the date.
-    - name: clientEncryptionDetails
-      description: |
-        Client Side Encryption related details. Contains details about the encryption state of the file and details regarding the encryption mechanism that clients need to use when decrypting the contents of this item. This will only be present on files and not on folders or shortcuts.
-      value:
-        encryptionState: "{{ encryptionState }}"
-        decryptionMetadata:
-          kaclsName: "{{ kaclsName }}"
-          encryptionResourceKeyHash: "{{ encryptionResourceKeyHash }}"
-          wrappedKey: "{{ wrappedKey }}"
-          aes256GcmChunkSize: "{{ aes256GcmChunkSize }}"
-          keyFormat: "{{ keyFormat }}"
-          kaclsId: "{{ kaclsId }}"
-          jwt: "{{ jwt }}"
+        Output only. A key needed to access the item via a shared link.
     - name: selfLink
       value: "{{ selfLink }}"
       description: |
@@ -1959,257 +2119,167 @@ writersCanShare
       value: "{{ sha1Checksum }}"
       description: |
         Output only. The SHA1 checksum associated with this file, if available. This field is only populated for files with content stored in Google Drive; it is not populated for Docs Editors or shortcut files.
-    - name: appDataContents
-      value: {{ appDataContents }}
+    - name: sha256Checksum
+      value: "{{ sha256Checksum }}"
       description: |
-        Output only. Whether this file is in the Application Data folder.
+        Output only. The SHA256 checksum associated with this file, if available. This field is only populated for files with content stored in Google Drive; it is not populated for Docs Editors or shortcut files.
+    - name: shareable
+      value: {{ shareable }}
+      description: |
+        Output only. Deprecated: Use \`capabilities/canShare\` instead.
+    - name: shared
+      value: {{ shared }}
+      description: |
+        Output only. Whether the file has been shared. Not populated for items in shared drives.
     - name: sharedWithMeDate
       value: "{{ sharedWithMeDate }}"
       description: |
         Time at which this file was shared with the user (formatted RFC 3339 timestamp).
-    - name: title
-      value: "{{ title }}"
-      description: |
-        The title of this file. Note that for immutable items such as the top level folders of shared drives, My Drive root folder, and Application Data folder the title is constant.
-    - name: canReadRevisions
-      value: {{ canReadRevisions }}
-      description: |
-        Output only. Deprecated: Use \`capabilities/canReadRevisions\` instead.
-    - name: headRevisionId
-      value: "{{ headRevisionId }}"
-      description: |
-        Output only. The ID of the file's head revision. This field is only populated for files with content stored in Google Drive; it is not populated for Docs Editors or shortcut files.
-    - name: fullFileExtension
-      value: "{{ fullFileExtension }}"
-      description: |
-        Output only. The full file extension; extracted from the title. May contain multiple concatenated extensions, such as "tar.gz". Removing an extension from the title does not clear this field; however, changing the extension on the title does update this field. This field is only populated for files with content stored in Google Drive; it is not populated for Docs Editors or shortcut files.
-    - name: originalFilename
-      value: "{{ originalFilename }}"
-      description: |
-        The original filename of the uploaded content if available, or else the original value of the \`title\` field. This is only available for files with binary content in Google Drive.
-    - name: openWithLinks
-      value: "{{ openWithLinks }}"
-      description: |
-        Output only. A map of the id of each of the user's apps to a link to open this file with that app. Only populated when the drive.apps.readonly scope is used.
-    - name: canComment
-      value: {{ canComment }}
-      description: |
-        Output only. Deprecated: Use \`capabilities/canComment\` instead.
-    - name: editable
-      value: {{ editable }}
-      description: |
-        Output only. Deprecated: Use \`capabilities/canEdit\` instead.
-    - name: ownedByMe
-      value: {{ ownedByMe }}
-      description: |
-        Output only. Whether the file is owned by the current user. Not populated for items in shared drives.
-    - name: thumbnailVersion
-      value: "{{ thumbnailVersion }}"
-      description: |
-        Output only. The thumbnail version for use in thumbnail cache invalidation.
-    - name: permissionIds
-      value:
-        - "{{ permissionIds }}"
-      description: |
-        Output only. List of permission IDs for users with access to this file.
-    - name: resourceKey
-      value: "{{ resourceKey }}"
-      description: |
-        Output only. A key needed to access the item via a shared link.
-    - name: kind
-      value: "{{ kind }}"
-      description: |
-        Output only. The type of file. This is always \`drive#file\`.
-      default: drive#file
-    - name: fileExtension
-      value: "{{ fileExtension }}"
-      description: |
-        Output only. The final component of \`fullFileExtension\` with trailing text that does not appear to be part of the extension removed. This field is only populated for files with content stored in Google Drive; it is not populated for Docs Editors or shortcut files.
-    - name: writersCanShare
-      value: {{ writersCanShare }}
-      description: |
-        Whether writers can share the document with other users. Not populated for items in shared drives.
-    - name: labelInfo
-      description: |
-        Output only. An overview of the labels on the file.
-      value:
-        labels:
-          - id: "{{ id }}"
-            kind: "{{ kind }}"
-            fields: "{{ fields }}"
-            revisionId: "{{ revisionId }}"
-    - name: parents
-      description: |
-        The ID of the parent folder containing the file. A file can only have one parent folder; specifying multiple parents isn't supported. If not specified as part of an insert request, the file is placed directly in the user's My Drive folder. If not specified as part of a copy request, the file inherits any discoverable parent of the source file. Update requests must use the \`addParents\` and \`removeParents\` parameters to modify the parents list.
-      value:
-        - kind: "{{ kind }}"
-          parentLink: "{{ parentLink }}"
-          selfLink: "{{ selfLink }}"
-          id: "{{ id }}"
-          isRoot: {{ isRoot }}
-    - name: contentRestrictions
-      description: |
-        Restrictions for accessing the content of the file. Only populated if such a restriction exists.
-      value:
-        - reason: "{{ reason }}"
-          restrictingUser:
-            permissionId: "{{ permissionId }}"
-            picture:
-              url: "{{ url }}"
-            kind: "{{ kind }}"
-            emailAddress: "{{ emailAddress }}"
-            displayName: "{{ displayName }}"
-            isAuthenticatedUser: {{ isAuthenticatedUser }}
-          type: "{{ type }}"
-          ownerRestricted: {{ ownerRestricted }}
-          systemRestricted: {{ systemRestricted }}
-          readOnly: {{ readOnly }}
-          restrictionDate: "{{ restrictionDate }}"
-    - name: isAppAuthorized
-      value: {{ isAppAuthorized }}
-      description: |
-        Output only. Whether the file was created or opened by the requesting app.
-    - name: hasThumbnail
-      value: {{ hasThumbnail }}
-      description: |
-        Output only. Whether this file has a thumbnail. This does not indicate whether the requesting app has access to the thumbnail. To check access, look for the presence of the thumbnailLink field.
-    - name: trashingUser
-      description: |
-        Information about a Drive user.
-      value:
-        permissionId: "{{ permissionId }}"
-        picture:
-          url: "{{ url }}"
-        kind: "{{ kind }}"
-        emailAddress: "{{ emailAddress }}"
-        displayName: "{{ displayName }}"
-        isAuthenticatedUser: {{ isAuthenticatedUser }}
-    - name: linkShareMetadata
-      description: |
-        Contains details about the link URLs that clients are using to refer to this item.
-      value:
-        securityUpdateEnabled: {{ securityUpdateEnabled }}
-        securityUpdateEligible: {{ securityUpdateEligible }}
-    - name: indexableText
-      description: |
-        Indexable text attributes for the file (can only be written)
-      value:
-        text: "{{ text }}"
-    - name: embedLink
-      value: "{{ embedLink }}"
-      description: |
-        Output only. A link for embedding the file.
     - name: sharingUser
       description: |
         Information about a Drive user.
       value:
+        displayName: "{{ displayName }}"
+        emailAddress: "{{ emailAddress }}"
+        isAuthenticatedUser: {{ isAuthenticatedUser }}
+        kind: "{{ kind }}"
         permissionId: "{{ permissionId }}"
         picture:
           url: "{{ url }}"
-        kind: "{{ kind }}"
-        emailAddress: "{{ emailAddress }}"
-        displayName: "{{ displayName }}"
-        isAuthenticatedUser: {{ isAuthenticatedUser }}
-    - name: capabilities
+    - name: shortcutDetails
       description: |
-        Output only. Capabilities the current user has on this file. Each capability corresponds to a fine-grained action that a user may take.
+        Shortcut file details. Only populated for shortcut files, which have the mimeType field set to \`application/vnd.google-apps.shortcut\`. Can only be set on \`files.insert\` requests.
       value:
-        canModifyEditorContentRestriction: {{ canModifyEditorContentRestriction }}
-        canRemoveContentRestriction: {{ canRemoveContentRestriction }}
-        canTrash: {{ canTrash }}
-        canShare: {{ canShare }}
-        canRemoveMyDriveParent: {{ canRemoveMyDriveParent }}
-        canChangeCopyRequiresWriterPermission: {{ canChangeCopyRequiresWriterPermission }}
-        canDelete: {{ canDelete }}
-        canReadRevisions: {{ canReadRevisions }}
-        canMoveItemWithinTeamDrive: {{ canMoveItemWithinTeamDrive }}
-        canUntrash: {{ canUntrash }}
-        canMoveItemOutOfDrive: {{ canMoveItemOutOfDrive }}
-        canEdit: {{ canEdit }}
-        canMoveItemWithinDrive: {{ canMoveItemWithinDrive }}
-        canDeleteChildren: {{ canDeleteChildren }}
-        canListChildren: {{ canListChildren }}
-        canModifyLabels: {{ canModifyLabels }}
-        canMoveItemIntoTeamDrive: {{ canMoveItemIntoTeamDrive }}
-        canDisableInheritedPermissions: {{ canDisableInheritedPermissions }}
-        canModifyContent: {{ canModifyContent }}
-        canMoveTeamDriveItem: {{ canMoveTeamDriveItem }}
-        canEnableInheritedPermissions: {{ canEnableInheritedPermissions }}
-        canMoveChildrenOutOfTeamDrive: {{ canMoveChildrenOutOfTeamDrive }}
-        canMoveChildrenOutOfDrive: {{ canMoveChildrenOutOfDrive }}
-        canModifyContentRestriction: {{ canModifyContentRestriction }}
-        canAddChildren: {{ canAddChildren }}
-        canRemoveChildren: {{ canRemoveChildren }}
-        canComment: {{ canComment }}
-        canModifyOwnerContentRestriction: {{ canModifyOwnerContentRestriction }}
-        canReadLabels: {{ canReadLabels }}
-        canChangeSecurityUpdateEnabled: {{ canChangeSecurityUpdateEnabled }}
-        canAddFolderFromAnotherDrive: {{ canAddFolderFromAnotherDrive }}
-        canCopy: {{ canCopy }}
-        canMoveChildrenWithinTeamDrive: {{ canMoveChildrenWithinTeamDrive }}
-        canAcceptOwnership: {{ canAcceptOwnership }}
-        canReadDrive: {{ canReadDrive }}
-        canRename: {{ canRename }}
-        canMoveChildrenWithinDrive: {{ canMoveChildrenWithinDrive }}
-        canReadTeamDrive: {{ canReadTeamDrive }}
-        canDownload: {{ canDownload }}
-        canTrashChildren: {{ canTrashChildren }}
-        canAddMyDriveParent: {{ canAddMyDriveParent }}
-        canChangeRestrictedDownload: {{ canChangeRestrictedDownload }}
-        canMoveItemOutOfTeamDrive: {{ canMoveItemOutOfTeamDrive }}
-    - name: copyable
-      value: {{ copyable }}
+        targetId: "{{ targetId }}"
+        targetMimeType: "{{ targetMimeType }}"
+        targetResourceKey: "{{ targetResourceKey }}"
+    - name: spaces
+      value:
+        - "{{ spaces }}"
       description: |
-        Output only. Deprecated: Use \`capabilities/canCopy\` instead.
-    - name: fileSize
-      value: "{{ fileSize }}"
-      description: |
-        Output only. Size in bytes of blobs and first party editor files. Won't be populated for files that have no size, like shortcuts and folders.
+        Output only. The list of spaces which contain the file. Supported values are \`drive\`, \`appDataFolder\` and \`photos\`.
     - name: teamDriveId
       value: "{{ teamDriveId }}"
       description: |
         Output only. Deprecated: Use \`driveId\` instead.
-    - name: mimeType
-      value: "{{ mimeType }}"
+    - name: thumbnail
       description: |
-        The MIME type of the file. This is only mutable on update when uploading new content. This field can be left blank, and the mimetype will be determined from the uploaded content's MIME type.
-    - name: lastModifyingUser
+        A thumbnail for the file. This will only be used if a standard thumbnail cannot be generated.
+      value:
+        image: "{{ image }}"
+        mimeType: "{{ mimeType }}"
+    - name: thumbnailLink
+      value: "{{ thumbnailLink }}"
+      description: |
+        Output only. A short-lived link to the file's thumbnail, if available. Typically lasts on the order of hours. Not intended for direct usage on web applications due to [Cross-Origin Resource Sharing (CORS)](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS), consider using a proxy server. Only populated when the requesting app can access the file's content. If the file isn't shared publicly, the URL returned in \`Files.thumbnailLink\` must be fetched using a credentialed request.
+    - name: thumbnailVersion
+      value: "{{ thumbnailVersion }}"
+      description: |
+        Output only. The thumbnail version for use in thumbnail cache invalidation.
+    - name: title
+      value: "{{ title }}"
+      description: |
+        The title of this file. Note that for immutable items such as the top level folders of shared drives, My Drive root folder, and Application Data folder the title is constant.
+    - name: trashedDate
+      value: "{{ trashedDate }}"
+      description: |
+        The time that the item was trashed (formatted RFC 3339 timestamp). Only populated for items in shared drives.
+    - name: trashingUser
       description: |
         Information about a Drive user.
       value:
+        displayName: "{{ displayName }}"
+        emailAddress: "{{ emailAddress }}"
+        isAuthenticatedUser: {{ isAuthenticatedUser }}
+        kind: "{{ kind }}"
         permissionId: "{{ permissionId }}"
         picture:
           url: "{{ url }}"
-        kind: "{{ kind }}"
+    - name: userPermission
+      description: |
+        A permission for a file. A permission grants a user, group, domain, or the world access to a file or a folder hierarchy. Some resource methods (such as \`permissions.update\`) require a \`permissionId\`. Use the \`permissions.list\` method to retrieve the ID for a file, folder, or shared drive.
+      value:
+        additionalRoles:
+          - "{{ additionalRoles }}"
+        authKey: "{{ authKey }}"
+        deleted: {{ deleted }}
+        domain: "{{ domain }}"
         emailAddress: "{{ emailAddress }}"
-        displayName: "{{ displayName }}"
-        isAuthenticatedUser: {{ isAuthenticatedUser }}
-    - name: timedTextLanguage
-      value: "{{ timedTextLanguage }}"
-    - name: supportsAllDrives
-      value: {{ supportsAllDrives }}
-    - name: ocrLanguage
-      value: "{{ ocrLanguage }}"
-    - name: timedTextTrackName
-      value: "{{ timedTextTrackName }}"
-    - name: includeLabels
-      value: "{{ includeLabels }}"
-    - name: ocr
-      value: {{ ocr }}
-    - name: supportsTeamDrives
-      value: {{ supportsTeamDrives }}
-    - name: useContentAsIndexableText
-      value: {{ useContentAsIndexableText }}
-    - name: includePermissionsForView
-      value: "{{ includePermissionsForView }}"
-    - name: visibility
-      value: "{{ visibility }}"
+        etag: "{{ etag }}"
+        expirationDate: "{{ expirationDate }}"
+        id: "{{ id }}"
+        inheritedPermissionsDisabled: {{ inheritedPermissionsDisabled }}
+        kind: "{{ kind }}"
+        name: "{{ name }}"
+        pendingOwner: {{ pendingOwner }}
+        permissionDetails:
+          - additionalRoles: "{{ additionalRoles }}"
+            inherited: {{ inherited }}
+            inheritedFrom: "{{ inheritedFrom }}"
+            permissionType: "{{ permissionType }}"
+            role: "{{ role }}"
+        photoLink: "{{ photoLink }}"
+        role: "{{ role }}"
+        selfLink: "{{ selfLink }}"
+        teamDrivePermissionDetails:
+          - additionalRoles: "{{ additionalRoles }}"
+            inherited: {{ inherited }}
+            inheritedFrom: "{{ inheritedFrom }}"
+            role: "{{ role }}"
+            teamDrivePermissionType: "{{ teamDrivePermissionType }}"
+        type: "{{ type }}"
+        value: "{{ value }}"
+        view: "{{ view }}"
+        withLink: {{ withLink }}
+    - name: version
+      value: "{{ version }}"
+      description: |
+        Output only. A monotonically increasing version number for the file. This reflects every change made to the file on the server, even those not visible to the requesting user.
+    - name: videoMediaMetadata
+      description: |
+        Output only. Metadata about video media. This will only be present for video types.
+      value:
+        durationMillis: "{{ durationMillis }}"
+        height: {{ height }}
+        width: {{ width }}
+    - name: webContentLink
+      value: "{{ webContentLink }}"
+      description: |
+        Output only. A link for downloading the content of the file in a browser using cookie based authentication. In cases where the content is shared publicly, the content can be downloaded without any credentials.
+    - name: webViewLink
+      value: "{{ webViewLink }}"
+      description: |
+        Output only. A link only available on public folders for viewing their static web assets (HTML, CSS, JS, etc) via Google Drive's Website Hosting.
+    - name: writersCanShare
+      value: {{ writersCanShare }}
+      description: |
+        Whether writers can share the document with other users. Not populated for items in shared drives.
     - name: convert
       value: {{ convert }}
-    - name: enforceSingleParent
-      value: {{ enforceSingleParent }}
+    - name: enforce_single_parent
+      value: {{ enforce_single_parent }}
+    - name: include_labels
+      value: "{{ include_labels }}"
+    - name: include_permissions_for_view
+      value: "{{ include_permissions_for_view }}"
+    - name: ocr
+      value: {{ ocr }}
+    - name: ocr_language
+      value: "{{ ocr_language }}"
     - name: pinned
       value: {{ pinned }}
+    - name: supports_all_drives
+      value: {{ supports_all_drives }}
+    - name: supports_team_drives
+      value: {{ supports_team_drives }}
+    - name: timed_text_language
+      value: "{{ timed_text_language }}"
+    - name: timed_text_track_name
+      value: "{{ timed_text_track_name }}"
+    - name: use_content_as_indexable_text
+      value: {{ use_content_as_indexable_text }}
+    - name: visibility
+      value: "{{ visibility }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -2231,102 +2301,102 @@ Updates a file's metadata and/or content. When calling this method, only populat
 ```sql
 UPDATE googleworkspace.drivev2.files
 SET 
-data__trashedDate = '{{ trashedDate }}',
-data__explicitlyTrashed = {{ explicitlyTrashed }},
-data__thumbnail = '{{ thumbnail }}',
-data__driveId = '{{ driveId }}',
-data__webViewLink = '{{ webViewLink }}',
-data__ownerNames = '{{ ownerNames }}',
 data__alternateLink = '{{ alternateLink }}',
-data__modifiedDate = '{{ modifiedDate }}',
-data__shareable = {{ shareable }},
-data__markedViewedByMeDate = '{{ markedViewedByMeDate }}',
-data__shortcutDetails = '{{ shortcutDetails }}',
-data__webContentLink = '{{ webContentLink }}',
-data__thumbnailLink = '{{ thumbnailLink }}',
-data__createdDate = '{{ createdDate }}',
-data__imageMediaMetadata = '{{ imageMediaMetadata }}',
-data__etag = '{{ etag }}',
-data__copyRequiresWriterPermission = {{ copyRequiresWriterPermission }},
-data__inheritedPermissionsDisabled = {{ inheritedPermissionsDisabled }},
-data__id = '{{ id }}',
-data__sha256Checksum = '{{ sha256Checksum }}',
-data__quotaBytesUsed = '{{ quotaBytesUsed }}',
-data__userPermission = '{{ userPermission }}',
-data__defaultOpenWithLink = '{{ defaultOpenWithLink }}',
-data__md5Checksum = '{{ md5Checksum }}',
-data__downloadUrl = '{{ downloadUrl }}',
-data__spaces = '{{ spaces }}',
-data__permissions = '{{ permissions }}',
-data__hasAugmentedPermissions = {{ hasAugmentedPermissions }},
-data__version = '{{ version }}',
-data__owners = '{{ owners }}',
-data__videoMediaMetadata = '{{ videoMediaMetadata }}',
-data__iconLink = '{{ iconLink }}',
-data__properties = '{{ properties }}',
-data__description = '{{ description }}',
-data__lastViewedByMeDate = '{{ lastViewedByMeDate }}',
-data__shared = {{ shared }},
-data__labels = '{{ labels }}',
-data__lastModifyingUserName = '{{ lastModifyingUserName }}',
-data__folderColorRgb = '{{ folderColorRgb }}',
-data__modifiedByMeDate = '{{ modifiedByMeDate }}',
+data__appDataContents = {{ appDataContents }},
+data__canComment = {{ canComment }},
+data__canReadRevisions = {{ canReadRevisions }},
+data__capabilities = '{{ capabilities }}',
 data__clientEncryptionDetails = '{{ clientEncryptionDetails }}',
+data__contentRestrictions = '{{ contentRestrictions }}',
+data__copyRequiresWriterPermission = {{ copyRequiresWriterPermission }},
+data__copyable = {{ copyable }},
+data__createdDate = '{{ createdDate }}',
+data__defaultOpenWithLink = '{{ defaultOpenWithLink }}',
+data__description = '{{ description }}',
+data__downloadUrl = '{{ downloadUrl }}',
+data__driveId = '{{ driveId }}',
+data__editable = {{ editable }},
+data__embedLink = '{{ embedLink }}',
+data__etag = '{{ etag }}',
+data__explicitlyTrashed = {{ explicitlyTrashed }},
+data__fileExtension = '{{ fileExtension }}',
+data__fileSize = '{{ fileSize }}',
+data__folderColorRgb = '{{ folderColorRgb }}',
+data__fullFileExtension = '{{ fullFileExtension }}',
+data__hasAugmentedPermissions = {{ hasAugmentedPermissions }},
+data__hasThumbnail = {{ hasThumbnail }},
+data__headRevisionId = '{{ headRevisionId }}',
+data__iconLink = '{{ iconLink }}',
+data__id = '{{ id }}',
+data__imageMediaMetadata = '{{ imageMediaMetadata }}',
+data__indexableText = '{{ indexableText }}',
+data__inheritedPermissionsDisabled = {{ inheritedPermissionsDisabled }},
+data__isAppAuthorized = {{ isAppAuthorized }},
+data__kind = '{{ kind }}',
+data__labelInfo = '{{ labelInfo }}',
+data__labels = '{{ labels }}',
+data__lastModifyingUser = '{{ lastModifyingUser }}',
+data__lastModifyingUserName = '{{ lastModifyingUserName }}',
+data__lastViewedByMeDate = '{{ lastViewedByMeDate }}',
+data__linkShareMetadata = '{{ linkShareMetadata }}',
+data__markedViewedByMeDate = '{{ markedViewedByMeDate }}',
+data__md5Checksum = '{{ md5Checksum }}',
+data__mimeType = '{{ mimeType }}',
+data__modifiedByMeDate = '{{ modifiedByMeDate }}',
+data__modifiedDate = '{{ modifiedDate }}',
+data__openWithLinks = '{{ openWithLinks }}',
+data__originalFilename = '{{ originalFilename }}',
+data__ownedByMe = {{ ownedByMe }},
+data__ownerNames = '{{ ownerNames }}',
+data__owners = '{{ owners }}',
+data__parents = '{{ parents }}',
+data__permissionIds = '{{ permissionIds }}',
+data__permissions = '{{ permissions }}',
+data__properties = '{{ properties }}',
+data__quotaBytesUsed = '{{ quotaBytesUsed }}',
+data__resourceKey = '{{ resourceKey }}',
 data__selfLink = '{{ selfLink }}',
 data__sha1Checksum = '{{ sha1Checksum }}',
-data__appDataContents = {{ appDataContents }},
+data__sha256Checksum = '{{ sha256Checksum }}',
+data__shareable = {{ shareable }},
+data__shared = {{ shared }},
 data__sharedWithMeDate = '{{ sharedWithMeDate }}',
-data__title = '{{ title }}',
-data__canReadRevisions = {{ canReadRevisions }},
-data__headRevisionId = '{{ headRevisionId }}',
-data__fullFileExtension = '{{ fullFileExtension }}',
-data__originalFilename = '{{ originalFilename }}',
-data__openWithLinks = '{{ openWithLinks }}',
-data__canComment = {{ canComment }},
-data__editable = {{ editable }},
-data__ownedByMe = {{ ownedByMe }},
-data__thumbnailVersion = '{{ thumbnailVersion }}',
-data__permissionIds = '{{ permissionIds }}',
-data__resourceKey = '{{ resourceKey }}',
-data__kind = '{{ kind }}',
-data__fileExtension = '{{ fileExtension }}',
-data__writersCanShare = {{ writersCanShare }},
-data__labelInfo = '{{ labelInfo }}',
-data__parents = '{{ parents }}',
-data__contentRestrictions = '{{ contentRestrictions }}',
-data__isAppAuthorized = {{ isAppAuthorized }},
-data__hasThumbnail = {{ hasThumbnail }},
-data__trashingUser = '{{ trashingUser }}',
-data__linkShareMetadata = '{{ linkShareMetadata }}',
-data__indexableText = '{{ indexableText }}',
-data__embedLink = '{{ embedLink }}',
 data__sharingUser = '{{ sharingUser }}',
-data__capabilities = '{{ capabilities }}',
-data__copyable = {{ copyable }},
-data__fileSize = '{{ fileSize }}',
+data__shortcutDetails = '{{ shortcutDetails }}',
+data__spaces = '{{ spaces }}',
 data__teamDriveId = '{{ teamDriveId }}',
-data__mimeType = '{{ mimeType }}',
-data__lastModifyingUser = '{{ lastModifyingUser }}'
+data__thumbnail = '{{ thumbnail }}',
+data__thumbnailLink = '{{ thumbnailLink }}',
+data__thumbnailVersion = '{{ thumbnailVersion }}',
+data__title = '{{ title }}',
+data__trashedDate = '{{ trashedDate }}',
+data__trashingUser = '{{ trashingUser }}',
+data__userPermission = '{{ userPermission }}',
+data__version = '{{ version }}',
+data__videoMediaMetadata = '{{ videoMediaMetadata }}',
+data__webContentLink = '{{ webContentLink }}',
+data__webViewLink = '{{ webViewLink }}',
+data__writersCanShare = {{ writersCanShare }}
 WHERE 
-fileId = '{{ fileId }}' --required
+file_id = '{{ file_id }}' --required
+AND add_parents = '{{ add_parents}}'
 AND convert = {{ convert}}
-AND setModifiedDate = {{ setModifiedDate}}
-AND addParents = '{{ addParents}}'
-AND enforceSingleParent = {{ enforceSingleParent}}
-AND newRevision = {{ newRevision}}
-AND updateViewedDate = {{ updateViewedDate}}
-AND removeParents = '{{ removeParents}}'
-AND pinned = {{ pinned}}
-AND timedTextTrackName = '{{ timedTextTrackName}}'
-AND supportsAllDrives = {{ supportsAllDrives}}
-AND modifiedDateBehavior = '{{ modifiedDateBehavior}}'
-AND ocrLanguage = '{{ ocrLanguage}}'
-AND timedTextLanguage = '{{ timedTextLanguage}}'
-AND supportsTeamDrives = {{ supportsTeamDrives}}
-AND useContentAsIndexableText = {{ useContentAsIndexableText}}
-AND includePermissionsForView = '{{ includePermissionsForView}}'
+AND enforce_single_parent = {{ enforce_single_parent}}
+AND include_labels = '{{ include_labels}}'
+AND include_permissions_for_view = '{{ include_permissions_for_view}}'
+AND modified_date_behavior = '{{ modified_date_behavior}}'
+AND new_revision = {{ new_revision}}
 AND ocr = {{ ocr}}
-AND includeLabels = '{{ includeLabels}}'
+AND ocr_language = '{{ ocr_language}}'
+AND pinned = {{ pinned}}
+AND remove_parents = '{{ remove_parents}}'
+AND set_modified_date = {{ set_modified_date}}
+AND supports_all_drives = {{ supports_all_drives}}
+AND supports_team_drives = {{ supports_team_drives}}
+AND timed_text_language = '{{ timed_text_language}}'
+AND timed_text_track_name = '{{ timed_text_track_name}}'
+AND update_viewed_date = {{ update_viewed_date}}
+AND use_content_as_indexable_text = {{ use_content_as_indexable_text}}
 RETURNING
 id,
 alternateLink,
@@ -2425,102 +2495,102 @@ writersCanShare;
 ```sql
 REPLACE googleworkspace.drivev2.files
 SET 
-data__trashedDate = '{{ trashedDate }}',
-data__explicitlyTrashed = {{ explicitlyTrashed }},
-data__thumbnail = '{{ thumbnail }}',
-data__driveId = '{{ driveId }}',
-data__webViewLink = '{{ webViewLink }}',
-data__ownerNames = '{{ ownerNames }}',
 data__alternateLink = '{{ alternateLink }}',
-data__modifiedDate = '{{ modifiedDate }}',
-data__shareable = {{ shareable }},
-data__markedViewedByMeDate = '{{ markedViewedByMeDate }}',
-data__shortcutDetails = '{{ shortcutDetails }}',
-data__webContentLink = '{{ webContentLink }}',
-data__thumbnailLink = '{{ thumbnailLink }}',
-data__createdDate = '{{ createdDate }}',
-data__imageMediaMetadata = '{{ imageMediaMetadata }}',
-data__etag = '{{ etag }}',
-data__copyRequiresWriterPermission = {{ copyRequiresWriterPermission }},
-data__inheritedPermissionsDisabled = {{ inheritedPermissionsDisabled }},
-data__id = '{{ id }}',
-data__sha256Checksum = '{{ sha256Checksum }}',
-data__quotaBytesUsed = '{{ quotaBytesUsed }}',
-data__userPermission = '{{ userPermission }}',
-data__defaultOpenWithLink = '{{ defaultOpenWithLink }}',
-data__md5Checksum = '{{ md5Checksum }}',
-data__downloadUrl = '{{ downloadUrl }}',
-data__spaces = '{{ spaces }}',
-data__permissions = '{{ permissions }}',
-data__hasAugmentedPermissions = {{ hasAugmentedPermissions }},
-data__version = '{{ version }}',
-data__owners = '{{ owners }}',
-data__videoMediaMetadata = '{{ videoMediaMetadata }}',
-data__iconLink = '{{ iconLink }}',
-data__properties = '{{ properties }}',
-data__description = '{{ description }}',
-data__lastViewedByMeDate = '{{ lastViewedByMeDate }}',
-data__shared = {{ shared }},
-data__labels = '{{ labels }}',
-data__lastModifyingUserName = '{{ lastModifyingUserName }}',
-data__folderColorRgb = '{{ folderColorRgb }}',
-data__modifiedByMeDate = '{{ modifiedByMeDate }}',
+data__appDataContents = {{ appDataContents }},
+data__canComment = {{ canComment }},
+data__canReadRevisions = {{ canReadRevisions }},
+data__capabilities = '{{ capabilities }}',
 data__clientEncryptionDetails = '{{ clientEncryptionDetails }}',
+data__contentRestrictions = '{{ contentRestrictions }}',
+data__copyRequiresWriterPermission = {{ copyRequiresWriterPermission }},
+data__copyable = {{ copyable }},
+data__createdDate = '{{ createdDate }}',
+data__defaultOpenWithLink = '{{ defaultOpenWithLink }}',
+data__description = '{{ description }}',
+data__downloadUrl = '{{ downloadUrl }}',
+data__driveId = '{{ driveId }}',
+data__editable = {{ editable }},
+data__embedLink = '{{ embedLink }}',
+data__etag = '{{ etag }}',
+data__explicitlyTrashed = {{ explicitlyTrashed }},
+data__fileExtension = '{{ fileExtension }}',
+data__fileSize = '{{ fileSize }}',
+data__folderColorRgb = '{{ folderColorRgb }}',
+data__fullFileExtension = '{{ fullFileExtension }}',
+data__hasAugmentedPermissions = {{ hasAugmentedPermissions }},
+data__hasThumbnail = {{ hasThumbnail }},
+data__headRevisionId = '{{ headRevisionId }}',
+data__iconLink = '{{ iconLink }}',
+data__id = '{{ id }}',
+data__imageMediaMetadata = '{{ imageMediaMetadata }}',
+data__indexableText = '{{ indexableText }}',
+data__inheritedPermissionsDisabled = {{ inheritedPermissionsDisabled }},
+data__isAppAuthorized = {{ isAppAuthorized }},
+data__kind = '{{ kind }}',
+data__labelInfo = '{{ labelInfo }}',
+data__labels = '{{ labels }}',
+data__lastModifyingUser = '{{ lastModifyingUser }}',
+data__lastModifyingUserName = '{{ lastModifyingUserName }}',
+data__lastViewedByMeDate = '{{ lastViewedByMeDate }}',
+data__linkShareMetadata = '{{ linkShareMetadata }}',
+data__markedViewedByMeDate = '{{ markedViewedByMeDate }}',
+data__md5Checksum = '{{ md5Checksum }}',
+data__mimeType = '{{ mimeType }}',
+data__modifiedByMeDate = '{{ modifiedByMeDate }}',
+data__modifiedDate = '{{ modifiedDate }}',
+data__openWithLinks = '{{ openWithLinks }}',
+data__originalFilename = '{{ originalFilename }}',
+data__ownedByMe = {{ ownedByMe }},
+data__ownerNames = '{{ ownerNames }}',
+data__owners = '{{ owners }}',
+data__parents = '{{ parents }}',
+data__permissionIds = '{{ permissionIds }}',
+data__permissions = '{{ permissions }}',
+data__properties = '{{ properties }}',
+data__quotaBytesUsed = '{{ quotaBytesUsed }}',
+data__resourceKey = '{{ resourceKey }}',
 data__selfLink = '{{ selfLink }}',
 data__sha1Checksum = '{{ sha1Checksum }}',
-data__appDataContents = {{ appDataContents }},
+data__sha256Checksum = '{{ sha256Checksum }}',
+data__shareable = {{ shareable }},
+data__shared = {{ shared }},
 data__sharedWithMeDate = '{{ sharedWithMeDate }}',
-data__title = '{{ title }}',
-data__canReadRevisions = {{ canReadRevisions }},
-data__headRevisionId = '{{ headRevisionId }}',
-data__fullFileExtension = '{{ fullFileExtension }}',
-data__originalFilename = '{{ originalFilename }}',
-data__openWithLinks = '{{ openWithLinks }}',
-data__canComment = {{ canComment }},
-data__editable = {{ editable }},
-data__ownedByMe = {{ ownedByMe }},
-data__thumbnailVersion = '{{ thumbnailVersion }}',
-data__permissionIds = '{{ permissionIds }}',
-data__resourceKey = '{{ resourceKey }}',
-data__kind = '{{ kind }}',
-data__fileExtension = '{{ fileExtension }}',
-data__writersCanShare = {{ writersCanShare }},
-data__labelInfo = '{{ labelInfo }}',
-data__parents = '{{ parents }}',
-data__contentRestrictions = '{{ contentRestrictions }}',
-data__isAppAuthorized = {{ isAppAuthorized }},
-data__hasThumbnail = {{ hasThumbnail }},
-data__trashingUser = '{{ trashingUser }}',
-data__linkShareMetadata = '{{ linkShareMetadata }}',
-data__indexableText = '{{ indexableText }}',
-data__embedLink = '{{ embedLink }}',
 data__sharingUser = '{{ sharingUser }}',
-data__capabilities = '{{ capabilities }}',
-data__copyable = {{ copyable }},
-data__fileSize = '{{ fileSize }}',
+data__shortcutDetails = '{{ shortcutDetails }}',
+data__spaces = '{{ spaces }}',
 data__teamDriveId = '{{ teamDriveId }}',
-data__mimeType = '{{ mimeType }}',
-data__lastModifyingUser = '{{ lastModifyingUser }}'
+data__thumbnail = '{{ thumbnail }}',
+data__thumbnailLink = '{{ thumbnailLink }}',
+data__thumbnailVersion = '{{ thumbnailVersion }}',
+data__title = '{{ title }}',
+data__trashedDate = '{{ trashedDate }}',
+data__trashingUser = '{{ trashingUser }}',
+data__userPermission = '{{ userPermission }}',
+data__version = '{{ version }}',
+data__videoMediaMetadata = '{{ videoMediaMetadata }}',
+data__webContentLink = '{{ webContentLink }}',
+data__webViewLink = '{{ webViewLink }}',
+data__writersCanShare = {{ writersCanShare }}
 WHERE 
-fileId = '{{ fileId }}' --required
-AND supportsTeamDrives = {{ supportsTeamDrives}}
-AND useContentAsIndexableText = {{ useContentAsIndexableText}}
-AND includePermissionsForView = '{{ includePermissionsForView}}'
-AND includeLabels = '{{ includeLabels}}'
-AND ocr = {{ ocr}}
-AND timedTextTrackName = '{{ timedTextTrackName}}'
-AND timedTextLanguage = '{{ timedTextLanguage}}'
-AND modifiedDateBehavior = '{{ modifiedDateBehavior}}'
-AND ocrLanguage = '{{ ocrLanguage}}'
-AND supportsAllDrives = {{ supportsAllDrives}}
-AND removeParents = '{{ removeParents}}'
-AND pinned = {{ pinned}}
-AND addParents = '{{ addParents}}'
-AND enforceSingleParent = {{ enforceSingleParent}}
+file_id = '{{ file_id }}' --required
+AND add_parents = '{{ add_parents}}'
 AND convert = {{ convert}}
-AND setModifiedDate = {{ setModifiedDate}}
-AND updateViewedDate = {{ updateViewedDate}}
-AND newRevision = {{ newRevision}}
+AND enforce_single_parent = {{ enforce_single_parent}}
+AND include_labels = '{{ include_labels}}'
+AND include_permissions_for_view = '{{ include_permissions_for_view}}'
+AND modified_date_behavior = '{{ modified_date_behavior}}'
+AND new_revision = {{ new_revision}}
+AND ocr = {{ ocr}}
+AND ocr_language = '{{ ocr_language}}'
+AND pinned = {{ pinned}}
+AND remove_parents = '{{ remove_parents}}'
+AND set_modified_date = {{ set_modified_date}}
+AND supports_all_drives = {{ supports_all_drives}}
+AND supports_team_drives = {{ supports_team_drives}}
+AND timed_text_language = '{{ timed_text_language}}'
+AND timed_text_track_name = '{{ timed_text_track_name}}'
+AND update_viewed_date = {{ update_viewed_date}}
+AND use_content_as_indexable_text = {{ use_content_as_indexable_text}}
 RETURNING
 id,
 alternateLink,
@@ -2618,10 +2688,10 @@ Permanently deletes a file owned by the user without moving it to the trash. If 
 
 ```sql
 DELETE FROM googleworkspace.drivev2.files
-WHERE fileId = '{{ fileId }}' --required
-AND supportsAllDrives = '{{ supportsAllDrives }}'
-AND supportsTeamDrives = '{{ supportsTeamDrives }}'
-AND enforceSingleParent = '{{ enforceSingleParent }}'
+WHERE file_id = '{{ file_id }}' --required
+AND enforce_single_parent = '{{ enforce_single_parent }}'
+AND supports_all_drives = '{{ supports_all_drives }}'
+AND supports_team_drives = '{{ supports_team_drives }}'
 ;
 ```
 </TabItem>
@@ -2630,35 +2700,23 @@ AND enforceSingleParent = '{{ enforceSingleParent }}'
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
-    defaultValue="trash"
+    defaultValue="copy"
     values={[
-        { label: 'trash', value: 'trash' },
         { label: 'copy', value: 'copy' },
-        { label: 'modify_labels', value: 'modify_labels' },
         { label: 'empty_trash', value: 'empty_trash' },
-        { label: 'generate_ids', value: 'generate_ids' },
-        { label: 'generate_cse_token', value: 'generate_cse_token' },
-        { label: 'untrash', value: 'untrash' },
-        { label: 'watch', value: 'watch' },
         { label: 'export', value: 'export' },
-        { label: 'touch', value: 'touch' }
+        { label: 'generate_cse_token', value: 'generate_cse_token' },
+        { label: 'generate_ids', value: 'generate_ids' },
+        { label: 'modify_labels', value: 'modify_labels' },
+        { label: 'touch', value: 'touch' },
+        { label: 'trash', value: 'trash' },
+        { label: 'untrash', value: 'untrash' },
+        { label: 'watch', value: 'watch' }
     ]}
 >
-<TabItem value="trash">
-
-Moves a file to the trash. The currently authenticated user must own the file or be at least a `fileOrganizer` on the parent for shared drive files.
-
-```sql
-EXEC googleworkspace.drivev2.files.trash 
-@fileId='{{ fileId }}' --required, 
-@supportsTeamDrives={{ supportsTeamDrives }}, 
-@includePermissionsForView='{{ includePermissionsForView }}', 
-@includeLabels='{{ includeLabels }}', 
-@supportsAllDrives={{ supportsAllDrives }}
-;
-```
-</TabItem>
 <TabItem value="copy">
 
 Creates a copy of the specified file.
@@ -2666,111 +2724,96 @@ Creates a copy of the specified file.
 ```sql
 EXEC googleworkspace.drivev2.files.copy 
 @fileId='{{ fileId }}' --required, 
-@timedTextTrackName='{{ timedTextTrackName }}', 
-@timedTextLanguage='{{ timedTextLanguage }}', 
-@supportsAllDrives={{ supportsAllDrives }}, 
-@ocrLanguage='{{ ocrLanguage }}', 
-@supportsTeamDrives={{ supportsTeamDrives }}, 
-@includePermissionsForView='{{ includePermissionsForView }}', 
-@includeLabels='{{ includeLabels }}', 
-@ocr={{ ocr }}, 
 @convert={{ convert }}, 
 @enforceSingleParent={{ enforceSingleParent }}, 
-@visibility='{{ visibility }}', 
-@pinned={{ pinned }} 
+@includeLabels='{{ includeLabels }}', 
+@includePermissionsForView='{{ includePermissionsForView }}', 
+@ocr={{ ocr }}, 
+@ocrLanguage='{{ ocrLanguage }}', 
+@pinned={{ pinned }}, 
+@supportsAllDrives={{ supportsAllDrives }}, 
+@supportsTeamDrives={{ supportsTeamDrives }}, 
+@timedTextLanguage='{{ timedTextLanguage }}', 
+@timedTextTrackName='{{ timedTextTrackName }}', 
+@visibility='{{ visibility }}' 
 @@json=
 '{
-"trashedDate": "{{ trashedDate }}", 
-"explicitlyTrashed": {{ explicitlyTrashed }}, 
-"thumbnail": "{{ thumbnail }}", 
-"driveId": "{{ driveId }}", 
-"webViewLink": "{{ webViewLink }}", 
-"ownerNames": "{{ ownerNames }}", 
 "alternateLink": "{{ alternateLink }}", 
-"modifiedDate": "{{ modifiedDate }}", 
-"shareable": {{ shareable }}, 
-"markedViewedByMeDate": "{{ markedViewedByMeDate }}", 
-"shortcutDetails": "{{ shortcutDetails }}", 
-"webContentLink": "{{ webContentLink }}", 
-"thumbnailLink": "{{ thumbnailLink }}", 
-"createdDate": "{{ createdDate }}", 
-"imageMediaMetadata": "{{ imageMediaMetadata }}", 
-"etag": "{{ etag }}", 
-"copyRequiresWriterPermission": {{ copyRequiresWriterPermission }}, 
-"inheritedPermissionsDisabled": {{ inheritedPermissionsDisabled }}, 
-"id": "{{ id }}", 
-"sha256Checksum": "{{ sha256Checksum }}", 
-"quotaBytesUsed": "{{ quotaBytesUsed }}", 
-"userPermission": "{{ userPermission }}", 
-"defaultOpenWithLink": "{{ defaultOpenWithLink }}", 
-"md5Checksum": "{{ md5Checksum }}", 
-"downloadUrl": "{{ downloadUrl }}", 
-"spaces": "{{ spaces }}", 
-"permissions": "{{ permissions }}", 
-"hasAugmentedPermissions": {{ hasAugmentedPermissions }}, 
-"version": "{{ version }}", 
-"owners": "{{ owners }}", 
-"videoMediaMetadata": "{{ videoMediaMetadata }}", 
-"iconLink": "{{ iconLink }}", 
-"properties": "{{ properties }}", 
-"description": "{{ description }}", 
-"lastViewedByMeDate": "{{ lastViewedByMeDate }}", 
-"shared": {{ shared }}, 
-"labels": "{{ labels }}", 
-"lastModifyingUserName": "{{ lastModifyingUserName }}", 
-"folderColorRgb": "{{ folderColorRgb }}", 
-"modifiedByMeDate": "{{ modifiedByMeDate }}", 
+"appDataContents": {{ appDataContents }}, 
+"canComment": {{ canComment }}, 
+"canReadRevisions": {{ canReadRevisions }}, 
+"capabilities": "{{ capabilities }}", 
 "clientEncryptionDetails": "{{ clientEncryptionDetails }}", 
+"contentRestrictions": "{{ contentRestrictions }}", 
+"copyRequiresWriterPermission": {{ copyRequiresWriterPermission }}, 
+"copyable": {{ copyable }}, 
+"createdDate": "{{ createdDate }}", 
+"defaultOpenWithLink": "{{ defaultOpenWithLink }}", 
+"description": "{{ description }}", 
+"downloadUrl": "{{ downloadUrl }}", 
+"driveId": "{{ driveId }}", 
+"editable": {{ editable }}, 
+"embedLink": "{{ embedLink }}", 
+"etag": "{{ etag }}", 
+"explicitlyTrashed": {{ explicitlyTrashed }}, 
+"fileExtension": "{{ fileExtension }}", 
+"fileSize": "{{ fileSize }}", 
+"folderColorRgb": "{{ folderColorRgb }}", 
+"fullFileExtension": "{{ fullFileExtension }}", 
+"hasAugmentedPermissions": {{ hasAugmentedPermissions }}, 
+"hasThumbnail": {{ hasThumbnail }}, 
+"headRevisionId": "{{ headRevisionId }}", 
+"iconLink": "{{ iconLink }}", 
+"id": "{{ id }}", 
+"imageMediaMetadata": "{{ imageMediaMetadata }}", 
+"indexableText": "{{ indexableText }}", 
+"inheritedPermissionsDisabled": {{ inheritedPermissionsDisabled }}, 
+"isAppAuthorized": {{ isAppAuthorized }}, 
+"kind": "{{ kind }}", 
+"labelInfo": "{{ labelInfo }}", 
+"labels": "{{ labels }}", 
+"lastModifyingUser": "{{ lastModifyingUser }}", 
+"lastModifyingUserName": "{{ lastModifyingUserName }}", 
+"lastViewedByMeDate": "{{ lastViewedByMeDate }}", 
+"linkShareMetadata": "{{ linkShareMetadata }}", 
+"markedViewedByMeDate": "{{ markedViewedByMeDate }}", 
+"md5Checksum": "{{ md5Checksum }}", 
+"mimeType": "{{ mimeType }}", 
+"modifiedByMeDate": "{{ modifiedByMeDate }}", 
+"modifiedDate": "{{ modifiedDate }}", 
+"openWithLinks": "{{ openWithLinks }}", 
+"originalFilename": "{{ originalFilename }}", 
+"ownedByMe": {{ ownedByMe }}, 
+"ownerNames": "{{ ownerNames }}", 
+"owners": "{{ owners }}", 
+"parents": "{{ parents }}", 
+"permissionIds": "{{ permissionIds }}", 
+"permissions": "{{ permissions }}", 
+"properties": "{{ properties }}", 
+"quotaBytesUsed": "{{ quotaBytesUsed }}", 
+"resourceKey": "{{ resourceKey }}", 
 "selfLink": "{{ selfLink }}", 
 "sha1Checksum": "{{ sha1Checksum }}", 
-"appDataContents": {{ appDataContents }}, 
+"sha256Checksum": "{{ sha256Checksum }}", 
+"shareable": {{ shareable }}, 
+"shared": {{ shared }}, 
 "sharedWithMeDate": "{{ sharedWithMeDate }}", 
-"title": "{{ title }}", 
-"canReadRevisions": {{ canReadRevisions }}, 
-"headRevisionId": "{{ headRevisionId }}", 
-"fullFileExtension": "{{ fullFileExtension }}", 
-"originalFilename": "{{ originalFilename }}", 
-"openWithLinks": "{{ openWithLinks }}", 
-"canComment": {{ canComment }}, 
-"editable": {{ editable }}, 
-"ownedByMe": {{ ownedByMe }}, 
-"thumbnailVersion": "{{ thumbnailVersion }}", 
-"permissionIds": "{{ permissionIds }}", 
-"resourceKey": "{{ resourceKey }}", 
-"kind": "{{ kind }}", 
-"fileExtension": "{{ fileExtension }}", 
-"writersCanShare": {{ writersCanShare }}, 
-"labelInfo": "{{ labelInfo }}", 
-"parents": "{{ parents }}", 
-"contentRestrictions": "{{ contentRestrictions }}", 
-"isAppAuthorized": {{ isAppAuthorized }}, 
-"hasThumbnail": {{ hasThumbnail }}, 
-"trashingUser": "{{ trashingUser }}", 
-"linkShareMetadata": "{{ linkShareMetadata }}", 
-"indexableText": "{{ indexableText }}", 
-"embedLink": "{{ embedLink }}", 
 "sharingUser": "{{ sharingUser }}", 
-"capabilities": "{{ capabilities }}", 
-"copyable": {{ copyable }}, 
-"fileSize": "{{ fileSize }}", 
+"shortcutDetails": "{{ shortcutDetails }}", 
+"spaces": "{{ spaces }}", 
 "teamDriveId": "{{ teamDriveId }}", 
-"mimeType": "{{ mimeType }}", 
-"lastModifyingUser": "{{ lastModifyingUser }}"
-}'
-;
-```
-</TabItem>
-<TabItem value="modify_labels">
-
-Modifies the set of labels applied to a file. Returns a list of the labels that were added or modified.
-
-```sql
-EXEC googleworkspace.drivev2.files.modify_labels 
-@fileId='{{ fileId }}' --required 
-@@json=
-'{
-"labelModifications": "{{ labelModifications }}", 
-"kind": "{{ kind }}"
+"thumbnail": "{{ thumbnail }}", 
+"thumbnailLink": "{{ thumbnailLink }}", 
+"thumbnailVersion": "{{ thumbnailVersion }}", 
+"title": "{{ title }}", 
+"trashedDate": "{{ trashedDate }}", 
+"trashingUser": "{{ trashingUser }}", 
+"userPermission": "{{ userPermission }}", 
+"version": "{{ version }}", 
+"videoMediaMetadata": "{{ videoMediaMetadata }}", 
+"webContentLink": "{{ webContentLink }}", 
+"webViewLink": "{{ webViewLink }}", 
+"writersCanShare": {{ writersCanShare }}
 }'
 ;
 ```
@@ -2781,76 +2824,8 @@ Permanently deletes all of the user's trashed files.
 
 ```sql
 EXEC googleworkspace.drivev2.files.empty_trash 
-@enforceSingleParent={{ enforceSingleParent }}, 
-@driveId='{{ driveId }}'
-;
-```
-</TabItem>
-<TabItem value="generate_ids">
-
-Generates a set of file IDs which can be provided in insert or copy requests.
-
-```sql
-EXEC googleworkspace.drivev2.files.generate_ids 
-@type='{{ type }}', 
-@maxResults='{{ maxResults }}', 
-@space='{{ space }}'
-;
-```
-</TabItem>
-<TabItem value="generate_cse_token">
-
-Generates a CSE token which can be used to create or update CSE files.
-
-```sql
-EXEC googleworkspace.drivev2.files.generate_cse_token 
-@parent='{{ parent }}', 
-@fileId='{{ fileId }}'
-;
-```
-</TabItem>
-<TabItem value="untrash">
-
-Restores a file from the trash. The currently authenticated user must own the file or be at least a `fileOrganizer` on the parent for shared drive files.
-
-```sql
-EXEC googleworkspace.drivev2.files.untrash 
-@fileId='{{ fileId }}' --required, 
-@supportsAllDrives={{ supportsAllDrives }}, 
-@includeLabels='{{ includeLabels }}', 
-@supportsTeamDrives={{ supportsTeamDrives }}, 
-@includePermissionsForView='{{ includePermissionsForView }}'
-;
-```
-</TabItem>
-<TabItem value="watch">
-
-Subscribes to changes to a file.
-
-```sql
-EXEC googleworkspace.drivev2.files.watch 
-@fileId='{{ fileId }}' --required, 
-@updateViewedDate={{ updateViewedDate }}, 
-@supportsAllDrives={{ supportsAllDrives }}, 
-@acknowledgeAbuse={{ acknowledgeAbuse }}, 
-@revisionId='{{ revisionId }}', 
-@includeLabels='{{ includeLabels }}', 
-@supportsTeamDrives={{ supportsTeamDrives }}, 
-@includePermissionsForView='{{ includePermissionsForView }}', 
-@projection='{{ projection }}' 
-@@json=
-'{
-"resourceId": "{{ resourceId }}", 
-"id": "{{ id }}", 
-"resourceUri": "{{ resourceUri }}", 
-"params": "{{ params }}", 
-"kind": "{{ kind }}", 
-"payload": {{ payload }}, 
-"expiration": "{{ expiration }}", 
-"address": "{{ address }}", 
-"type": "{{ type }}", 
-"token": "{{ token }}"
-}'
+@driveId='{{ driveId }}', 
+@enforceSingleParent={{ enforceSingleParent }}
 ;
 ```
 </TabItem>
@@ -2865,6 +2840,44 @@ EXEC googleworkspace.drivev2.files.export
 ;
 ```
 </TabItem>
+<TabItem value="generate_cse_token">
+
+Generates a CSE token which can be used to create or update CSE files.
+
+```sql
+EXEC googleworkspace.drivev2.files.generate_cse_token 
+@fileId='{{ fileId }}', 
+@parent='{{ parent }}'
+;
+```
+</TabItem>
+<TabItem value="generate_ids">
+
+Generates a set of file IDs which can be provided in insert or copy requests.
+
+```sql
+EXEC googleworkspace.drivev2.files.generate_ids 
+@maxResults='{{ maxResults }}', 
+@space='{{ space }}', 
+@type='{{ type }}'
+;
+```
+</TabItem>
+<TabItem value="modify_labels">
+
+Modifies the set of labels applied to a file. Returns a list of the labels that were added or modified.
+
+```sql
+EXEC googleworkspace.drivev2.files.modify_labels 
+@fileId='{{ fileId }}' --required 
+@@json=
+'{
+"kind": "{{ kind }}", 
+"labelModifications": "{{ labelModifications }}"
+}'
+;
+```
+</TabItem>
 <TabItem value="touch">
 
 Set the file's updated time to the current server time.
@@ -2873,9 +2886,68 @@ Set the file's updated time to the current server time.
 EXEC googleworkspace.drivev2.files.touch 
 @fileId='{{ fileId }}' --required, 
 @includeLabels='{{ includeLabels }}', 
+@includePermissionsForView='{{ includePermissionsForView }}', 
+@supportsAllDrives={{ supportsAllDrives }}, 
+@supportsTeamDrives={{ supportsTeamDrives }}
+;
+```
+</TabItem>
+<TabItem value="trash">
+
+Moves a file to the trash. The currently authenticated user must own the file or be at least a `fileOrganizer` on the parent for shared drive files.
+
+```sql
+EXEC googleworkspace.drivev2.files.trash 
+@fileId='{{ fileId }}' --required, 
+@includeLabels='{{ includeLabels }}', 
+@includePermissionsForView='{{ includePermissionsForView }}', 
+@supportsAllDrives={{ supportsAllDrives }}, 
+@supportsTeamDrives={{ supportsTeamDrives }}
+;
+```
+</TabItem>
+<TabItem value="untrash">
+
+Restores a file from the trash. The currently authenticated user must own the file or be at least a `fileOrganizer` on the parent for shared drive files.
+
+```sql
+EXEC googleworkspace.drivev2.files.untrash 
+@fileId='{{ fileId }}' --required, 
+@includeLabels='{{ includeLabels }}', 
+@includePermissionsForView='{{ includePermissionsForView }}', 
+@supportsAllDrives={{ supportsAllDrives }}, 
+@supportsTeamDrives={{ supportsTeamDrives }}
+;
+```
+</TabItem>
+<TabItem value="watch">
+
+Subscribes to changes to a file.
+
+```sql
+EXEC googleworkspace.drivev2.files.watch 
+@fileId='{{ fileId }}' --required, 
+@acknowledgeAbuse={{ acknowledgeAbuse }}, 
+@includeLabels='{{ includeLabels }}', 
+@includePermissionsForView='{{ includePermissionsForView }}', 
+@projection='{{ projection }}', 
+@revisionId='{{ revisionId }}', 
 @supportsAllDrives={{ supportsAllDrives }}, 
 @supportsTeamDrives={{ supportsTeamDrives }}, 
-@includePermissionsForView='{{ includePermissionsForView }}'
+@updateViewedDate={{ updateViewedDate }} 
+@@json=
+'{
+"address": "{{ address }}", 
+"expiration": "{{ expiration }}", 
+"id": "{{ id }}", 
+"kind": "{{ kind }}", 
+"params": "{{ params }}", 
+"payload": {{ payload }}, 
+"resourceId": "{{ resourceId }}", 
+"resourceUri": "{{ resourceUri }}", 
+"token": "{{ token }}", 
+"type": "{{ type }}"
+}'
 ;
 ```
 </TabItem>

@@ -137,35 +137,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a>, <a href="#parameter-debugTokensId"><code>debugTokensId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-apps_id"><code>apps_id</code></a>, <a href="#parameter-debug_tokens_id"><code>debug_tokens_id</code></a></td>
     <td></td>
     <td>Gets the specified DebugToken. For security reasons, the `token` field is never populated in the response.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-apps_id"><code>apps_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all DebugTokens for the specified app. For security reasons, the `token` field is never populated in the response.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-apps_id"><code>apps_id</code></a></td>
     <td></td>
     <td>Creates a new DebugToken for the specified app. For security reasons, after the creation operation completes, the `token` field cannot be updated or retrieved, but you can revoke the debug token using DeleteDebugToken. Each app can have a maximum of 20 debug tokens.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a>, <a href="#parameter-debugTokensId"><code>debugTokensId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-apps_id"><code>apps_id</code></a>, <a href="#parameter-debug_tokens_id"><code>debug_tokens_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the specified DebugToken. For security reasons, the `token` field cannot be updated, nor will it be populated in the response, but you can revoke the debug token using DeleteDebugToken.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a>, <a href="#parameter-debugTokensId"><code>debugTokensId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-apps_id"><code>apps_id</code></a>, <a href="#parameter-debug_tokens_id"><code>debug_tokens_id</code></a></td>
     <td><a href="#parameter-etag"><code>etag</code></a></td>
     <td>Deletes the specified DebugToken. A deleted debug token cannot be used to exchange for an App Check token. Use this method when you suspect the secret `token` has been compromised or when you no longer need the debug token.</td>
 </tr>
@@ -185,40 +185,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-appsId">
-    <td><CopyableCode code="appsId" /></td>
+<tr id="parameter-apps_id">
+    <td><CopyableCode code="apps_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: appsId)</td>
 </tr>
-<tr id="parameter-debugTokensId">
-    <td><CopyableCode code="debugTokensId" /></td>
+<tr id="parameter-debug_tokens_id">
+    <td><CopyableCode code="debug_tokens_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: debugTokensId)</td>
 </tr>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
 </tr>
 <tr id="parameter-etag">
     <td><CopyableCode code="etag" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -244,9 +244,9 @@ etag,
 token,
 updateTime
 FROM firebase.appcheck.debug_tokens
-WHERE projectsId = '{{ projectsId }}' -- required
-AND appsId = '{{ appsId }}' -- required
-AND debugTokensId = '{{ debugTokensId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND apps_id = '{{ apps_id }}' -- required
+AND debug_tokens_id = '{{ debug_tokens_id }}' -- required
 ;
 ```
 </TabItem>
@@ -262,10 +262,10 @@ etag,
 token,
 updateTime
 FROM firebase.appcheck.debug_tokens
-WHERE projectsId = '{{ projectsId }}' -- required
-AND appsId = '{{ appsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE projects_id = '{{ projects_id }}' -- required
+AND apps_id = '{{ apps_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -287,20 +287,20 @@ Creates a new DebugToken for the specified app. For security reasons, after the 
 
 ```sql
 INSERT INTO firebase.appcheck.debug_tokens (
-data__name,
 data__displayName,
 data__etag,
+data__name,
 data__token,
-projectsId,
-appsId
+projects_id,
+apps_id
 )
 SELECT 
-'{{ name }}',
 '{{ displayName }}',
 '{{ etag }}',
+'{{ name }}',
 '{{ token }}',
-'{{ projectsId }}',
-'{{ appsId }}'
+'{{ projects_id }}',
+'{{ apps_id }}'
 RETURNING
 name,
 displayName,
@@ -315,16 +315,12 @@ updateTime
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: debug_tokens
   props:
-    - name: projectsId
-      value: "{{ projectsId }}"
+    - name: projects_id
+      value: "{{ projects_id }}"
       description: Required parameter for the debug_tokens resource.
-    - name: appsId
-      value: "{{ appsId }}"
+    - name: apps_id
+      value: "{{ apps_id }}"
       description: Required parameter for the debug_tokens resource.
-    - name: name
-      value: "{{ name }}"
-      description: |
-        Required. The relative resource name of the debug token, in the format: \`\`\` projects/{project_number}/apps/{app_id}/debugTokens/{debug_token_id} \`\`\`
     - name: displayName
       value: "{{ displayName }}"
       description: |
@@ -333,6 +329,10 @@ updateTime
       value: "{{ etag }}"
       description: |
         Optional. This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. This etag is strongly validated as defined by RFC 7232.
+    - name: name
+      value: "{{ name }}"
+      description: |
+        Required. The relative resource name of the debug token, in the format: \`\`\` projects/{project_number}/apps/{app_id}/debugTokens/{debug_token_id} \`\`\`
     - name: token
       value: "{{ token }}"
       description: |
@@ -358,15 +358,15 @@ Updates the specified DebugToken. For security reasons, the `token` field cannot
 ```sql
 UPDATE firebase.appcheck.debug_tokens
 SET 
-data__name = '{{ name }}',
 data__displayName = '{{ displayName }}',
 data__etag = '{{ etag }}',
+data__name = '{{ name }}',
 data__token = '{{ token }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND appsId = '{{ appsId }}' --required
-AND debugTokensId = '{{ debugTokensId }}' --required
-AND updateMask = '{{ updateMask}}'
+projects_id = '{{ projects_id }}' --required
+AND apps_id = '{{ apps_id }}' --required
+AND debug_tokens_id = '{{ debug_tokens_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 displayName,
@@ -392,9 +392,9 @@ Deletes the specified DebugToken. A deleted debug token cannot be used to exchan
 
 ```sql
 DELETE FROM firebase.appcheck.debug_tokens
-WHERE projectsId = '{{ projectsId }}' --required
-AND appsId = '{{ appsId }}' --required
-AND debugTokensId = '{{ debugTokensId }}' --required
+WHERE projects_id = '{{ projects_id }}' --required
+AND apps_id = '{{ apps_id }}' --required
+AND debug_tokens_id = '{{ debug_tokens_id }}' --required
 AND etag = '{{ etag }}'
 ;
 ```

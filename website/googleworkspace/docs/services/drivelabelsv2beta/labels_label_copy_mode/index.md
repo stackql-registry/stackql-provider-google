@@ -53,7 +53,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#update_label_copy_mode"><CopyableCode code="update_label_copy_mode" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-labelsId"><code>labelsId</code></a></td>
+    <td><a href="#parameter-labels_id"><code>labels_id</code></a></td>
     <td></td>
     <td>Updates a label's `CopyMode`. Changes to this policy aren't revisioned, don't require publishing, and take effect immediately.</td>
 </tr>
@@ -73,10 +73,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-labelsId">
-    <td><CopyableCode code="labelsId" /></td>
+<tr id="parameter-labels_id">
+    <td><CopyableCode code="labels_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: labelsId)</td>
 </tr>
 </tbody>
 </table>
@@ -96,12 +96,12 @@ Updates a label's `CopyMode`. Changes to this policy aren't revisioned, don't re
 ```sql
 UPDATE googleworkspace.drivelabelsv2beta.labels_label_copy_mode
 SET 
-data__useAdminAccess = {{ useAdminAccess }},
+data__copyMode = '{{ copyMode }}',
 data__languageCode = '{{ languageCode }}',
-data__view = '{{ view }}',
-data__copyMode = '{{ copyMode }}'
+data__useAdminAccess = {{ useAdminAccess }},
+data__view = '{{ view }}'
 WHERE 
-labelsId = '{{ labelsId }}' --required
+labels_id = '{{ labels_id }}' --required
 RETURNING
 id,
 name,

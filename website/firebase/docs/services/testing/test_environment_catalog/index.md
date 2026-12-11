@@ -97,8 +97,8 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-environmentType"><code>environmentType</code></a></td>
-    <td><a href="#parameter-includeViewableModels"><code>includeViewableModels</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
+    <td><a href="#parameter-environment_type"><code>environment_type</code></a></td>
+    <td><a href="#parameter-include_viewable_models"><code>include_viewable_models</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td>Gets the catalog of supported test environments. May return any of the following canonical error codes: - INVALID_ARGUMENT - if the request is malformed - NOT_FOUND - if the environment type does not exist - INTERNAL - if an internal error occurred</td>
 </tr>
 </tbody>
@@ -117,20 +117,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-environmentType">
-    <td><CopyableCode code="environmentType" /></td>
+<tr id="parameter-environment_type">
+    <td><CopyableCode code="environment_type" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: environmentType)</td>
 </tr>
-<tr id="parameter-includeViewableModels">
-    <td><CopyableCode code="includeViewableModels" /></td>
+<tr id="parameter-include_viewable_models">
+    <td><CopyableCode code="include_viewable_models" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: includeViewableModels)</td>
 </tr>
-<tr id="parameter-projectId">
-    <td><CopyableCode code="projectId" /></td>
+<tr id="parameter-project_id">
+    <td><CopyableCode code="project_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectId)</td>
 </tr>
 </tbody>
 </table>
@@ -155,9 +155,9 @@ iosDeviceCatalog,
 networkConfigurationCatalog,
 softwareCatalog
 FROM firebase.testing.test_environment_catalog
-WHERE environmentType = '{{ environmentType }}' -- required
-AND includeViewableModels = '{{ includeViewableModels }}'
-AND projectId = '{{ projectId }}'
+WHERE environment_type = '{{ environment_type }}' -- required
+AND include_viewable_models = '{{ include_viewable_models }}'
+AND project_id = '{{ project_id }}'
 ;
 ```
 </TabItem>

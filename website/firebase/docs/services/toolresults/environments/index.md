@@ -197,15 +197,15 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-historyId"><code>historyId</code></a>, <a href="#parameter-executionId"><code>executionId</code></a>, <a href="#parameter-environmentId"><code>environmentId</code></a></td>
+    <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-history_id"><code>history_id</code></a>, <a href="#parameter-execution_id"><code>execution_id</code></a>, <a href="#parameter-environment_id"><code>environment_id</code></a></td>
     <td></td>
     <td>Gets an Environment. May return any of the following canonical error codes: - PERMISSION_DENIED - if the user is not authorized to read project - INVALID_ARGUMENT - if the request is malformed - NOT_FOUND - if the Environment does not exist</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-historyId"><code>historyId</code></a>, <a href="#parameter-executionId"><code>executionId</code></a></td>
-    <td><a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a></td>
+    <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-history_id"><code>history_id</code></a>, <a href="#parameter-execution_id"><code>execution_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists Environments for a given Execution. The Environments are sorted by display name. May return any of the following canonical error codes: - PERMISSION_DENIED - if the user is not authorized to read project - INVALID_ARGUMENT - if the request is malformed - NOT_FOUND - if the containing Execution does not exist</td>
 </tr>
 </tbody>
@@ -224,35 +224,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-environmentId">
-    <td><CopyableCode code="environmentId" /></td>
+<tr id="parameter-environment_id">
+    <td><CopyableCode code="environment_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: environmentId)</td>
 </tr>
-<tr id="parameter-executionId">
-    <td><CopyableCode code="executionId" /></td>
+<tr id="parameter-execution_id">
+    <td><CopyableCode code="execution_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: executionId)</td>
 </tr>
-<tr id="parameter-historyId">
-    <td><CopyableCode code="historyId" /></td>
+<tr id="parameter-history_id">
+    <td><CopyableCode code="history_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: historyId)</td>
 </tr>
-<tr id="parameter-projectId">
-    <td><CopyableCode code="projectId" /></td>
+<tr id="parameter-project_id">
+    <td><CopyableCode code="project_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -284,10 +284,10 @@ projectId,
 resultsStorage,
 shardSummaries
 FROM firebase.toolresults.environments
-WHERE projectId = '{{ projectId }}' -- required
-AND historyId = '{{ historyId }}' -- required
-AND executionId = '{{ executionId }}' -- required
-AND environmentId = '{{ environmentId }}' -- required
+WHERE project_id = '{{ project_id }}' -- required
+AND history_id = '{{ history_id }}' -- required
+AND execution_id = '{{ execution_id }}' -- required
+AND environment_id = '{{ environment_id }}' -- required
 ;
 ```
 </TabItem>
@@ -309,11 +309,11 @@ projectId,
 resultsStorage,
 shardSummaries
 FROM firebase.toolresults.environments
-WHERE projectId = '{{ projectId }}' -- required
-AND historyId = '{{ historyId }}' -- required
-AND executionId = '{{ executionId }}' -- required
-AND pageToken = '{{ pageToken }}'
-AND pageSize = '{{ pageSize }}'
+WHERE project_id = '{{ project_id }}' -- required
+AND history_id = '{{ history_id }}' -- required
+AND execution_id = '{{ execution_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>

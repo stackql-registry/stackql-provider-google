@@ -132,42 +132,42 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-customerId"><code>customerId</code></a>, <a href="#parameter-schemaKey"><code>schemaKey</code></a></td>
+    <td><a href="#parameter-customer_id"><code>customer_id</code></a>, <a href="#parameter-schema_key"><code>schema_key</code></a></td>
     <td></td>
     <td>Retrieves a schema.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-customerId"><code>customerId</code></a></td>
+    <td><a href="#parameter-customer_id"><code>customer_id</code></a></td>
     <td></td>
     <td>Retrieves all schemas for a customer.</td>
 </tr>
 <tr>
     <td><a href="#insert"><CopyableCode code="insert" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-customerId"><code>customerId</code></a></td>
+    <td><a href="#parameter-customer_id"><code>customer_id</code></a></td>
     <td></td>
     <td>Creates a schema.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-customerId"><code>customerId</code></a>, <a href="#parameter-schemaKey"><code>schemaKey</code></a></td>
+    <td><a href="#parameter-customer_id"><code>customer_id</code></a>, <a href="#parameter-schema_key"><code>schema_key</code></a></td>
     <td></td>
     <td>Patches a schema.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-customerId"><code>customerId</code></a>, <a href="#parameter-schemaKey"><code>schemaKey</code></a></td>
+    <td><a href="#parameter-customer_id"><code>customer_id</code></a>, <a href="#parameter-schema_key"><code>schema_key</code></a></td>
     <td></td>
     <td>Updates a schema.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-customerId"><code>customerId</code></a>, <a href="#parameter-schemaKey"><code>schemaKey</code></a></td>
+    <td><a href="#parameter-customer_id"><code>customer_id</code></a>, <a href="#parameter-schema_key"><code>schema_key</code></a></td>
     <td></td>
     <td>Deletes a schema.</td>
 </tr>
@@ -187,15 +187,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-customerId">
-    <td><CopyableCode code="customerId" /></td>
+<tr id="parameter-customer_id">
+    <td><CopyableCode code="customer_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: customerId)</td>
 </tr>
-<tr id="parameter-schemaKey">
-    <td><CopyableCode code="schemaKey" /></td>
+<tr id="parameter-schema_key">
+    <td><CopyableCode code="schema_key" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: schemaKey)</td>
 </tr>
 </tbody>
 </table>
@@ -222,8 +222,8 @@ kind,
 schemaId,
 schemaName
 FROM googleadmin.directory.schemas
-WHERE customerId = '{{ customerId }}' -- required
-AND schemaKey = '{{ schemaKey }}' -- required
+WHERE customer_id = '{{ customer_id }}' -- required
+AND schema_key = '{{ schema_key }}' -- required
 ;
 ```
 </TabItem>
@@ -237,7 +237,7 @@ etag,
 kind,
 schemas
 FROM googleadmin.directory.schemas
-WHERE customerId = '{{ customerId }}' -- required
+WHERE customer_id = '{{ customer_id }}' -- required
 ;
 ```
 </TabItem>
@@ -259,22 +259,22 @@ Creates a schema.
 
 ```sql
 INSERT INTO googleadmin.directory.schemas (
-data__schemaId,
-data__fields,
 data__displayName,
-data__schemaName,
-data__kind,
 data__etag,
-customerId
+data__fields,
+data__kind,
+data__schemaId,
+data__schemaName,
+customer_id
 )
 SELECT 
-'{{ schemaId }}',
-'{{ fields }}',
 '{{ displayName }}',
-'{{ schemaName }}',
-'{{ kind }}',
 '{{ etag }}',
-'{{ customerId }}'
+'{{ fields }}',
+'{{ kind }}',
+'{{ schemaId }}',
+'{{ schemaName }}',
+'{{ customer_id }}'
 RETURNING
 displayName,
 etag,
@@ -290,46 +290,46 @@ schemaName
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: schemas
   props:
-    - name: customerId
-      value: "{{ customerId }}"
+    - name: customer_id
+      value: "{{ customer_id }}"
       description: Required parameter for the schemas resource.
-    - name: schemaId
-      value: "{{ schemaId }}"
-      description: |
-        The unique identifier of the schema (Read-only)
-    - name: fields
-      description: |
-        A list of fields in the schema.
-      value:
-        - kind: "{{ kind }}"
-          fieldId: "{{ fieldId }}"
-          etag: "{{ etag }}"
-          numericIndexingSpec:
-            minValue: {{ minValue }}
-            maxValue: {{ maxValue }}
-          readAccessType: "{{ readAccessType }}"
-          multiValued: {{ multiValued }}
-          indexed: {{ indexed }}
-          fieldName: "{{ fieldName }}"
-          fieldType: "{{ fieldType }}"
-          displayName: "{{ displayName }}"
     - name: displayName
       value: "{{ displayName }}"
       description: |
         Display name for the schema.
-    - name: schemaName
-      value: "{{ schemaName }}"
+    - name: etag
+      value: "{{ etag }}"
       description: |
-        The schema's name. Each \`schema_name\` must be unique within a customer. Reusing a name results in a \`409: Entity already exists\` error.
+        The ETag of the resource.
+    - name: fields
+      description: |
+        A list of fields in the schema.
+      value:
+        - displayName: "{{ displayName }}"
+          etag: "{{ etag }}"
+          fieldId: "{{ fieldId }}"
+          fieldName: "{{ fieldName }}"
+          fieldType: "{{ fieldType }}"
+          indexed: {{ indexed }}
+          kind: "{{ kind }}"
+          multiValued: {{ multiValued }}
+          numericIndexingSpec:
+            maxValue: {{ maxValue }}
+            minValue: {{ minValue }}
+          readAccessType: "{{ readAccessType }}"
     - name: kind
       value: "{{ kind }}"
       description: |
         Kind of resource this is.
       default: admin#directory#schema
-    - name: etag
-      value: "{{ etag }}"
+    - name: schemaId
+      value: "{{ schemaId }}"
       description: |
-        The ETag of the resource.
+        The unique identifier of the schema (Read-only)
+    - name: schemaName
+      value: "{{ schemaName }}"
+      description: |
+        The schema's name. Each \`schema_name\` must be unique within a customer. Reusing a name results in a \`409: Entity already exists\` error.
 `}</CodeBlock>
 
 </TabItem>
@@ -351,15 +351,15 @@ Patches a schema.
 ```sql
 UPDATE googleadmin.directory.schemas
 SET 
-data__schemaId = '{{ schemaId }}',
-data__fields = '{{ fields }}',
 data__displayName = '{{ displayName }}',
-data__schemaName = '{{ schemaName }}',
+data__etag = '{{ etag }}',
+data__fields = '{{ fields }}',
 data__kind = '{{ kind }}',
-data__etag = '{{ etag }}'
+data__schemaId = '{{ schemaId }}',
+data__schemaName = '{{ schemaName }}'
 WHERE 
-customerId = '{{ customerId }}' --required
-AND schemaKey = '{{ schemaKey }}' --required
+customer_id = '{{ customer_id }}' --required
+AND schema_key = '{{ schema_key }}' --required
 RETURNING
 displayName,
 etag,
@@ -387,15 +387,15 @@ Updates a schema.
 ```sql
 REPLACE googleadmin.directory.schemas
 SET 
-data__schemaId = '{{ schemaId }}',
-data__fields = '{{ fields }}',
 data__displayName = '{{ displayName }}',
-data__schemaName = '{{ schemaName }}',
+data__etag = '{{ etag }}',
+data__fields = '{{ fields }}',
 data__kind = '{{ kind }}',
-data__etag = '{{ etag }}'
+data__schemaId = '{{ schemaId }}',
+data__schemaName = '{{ schemaName }}'
 WHERE 
-customerId = '{{ customerId }}' --required
-AND schemaKey = '{{ schemaKey }}' --required
+customer_id = '{{ customer_id }}' --required
+AND schema_key = '{{ schema_key }}' --required
 RETURNING
 displayName,
 etag,
@@ -422,8 +422,8 @@ Deletes a schema.
 
 ```sql
 DELETE FROM googleadmin.directory.schemas
-WHERE customerId = '{{ customerId }}' --required
-AND schemaKey = '{{ schemaKey }}' --required
+WHERE customer_id = '{{ customer_id }}' --required
+AND schema_key = '{{ schema_key }}' --required
 ;
 ```
 </TabItem>

@@ -53,7 +53,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#add_google_analytics"><CopyableCode code="add_google_analytics" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a></td>
     <td></td>
     <td>Links the specified FirebaseProject with an existing [Google Analytics account](http://www.google.com/analytics/). Using this call, you can either: - Specify an `analyticsAccountId` to provision a new Google Analytics property within the specified account and associate the new property with the `FirebaseProject`. - Specify an existing `analyticsPropertyId` to associate the property with the `FirebaseProject`. Note that when you call `AddGoogleAnalytics`: 1. The first check determines if any existing data streams in the Google Analytics property correspond to any existing Firebase Apps in the `FirebaseProject` (based on the `packageName` or `bundleId` associated with the data stream). Then, as applicable, the data streams and apps are linked. Note that this auto-linking only applies to `AndroidApps` and `IosApps`. 2. If no corresponding data streams are found for the Firebase Apps, new data streams are provisioned in the Google Analytics property for each of the Firebase Apps. Note that a new data stream is always provisioned for a Web App even if it was previously associated with a data stream in the Analytics property. Learn more about the hierarchy and structure of Google Analytics accounts in the [Analytics documentation](https://support.google.com/analytics/answer/9303323). The result of this call is an [`Operation`](https://firebase.google.com/docs/reference/firebase-management/rest/v1beta1/operations). Poll the `Operation` to track the provisioning process by calling GetOperation until [`done`](https://firebase.google.com/docs/reference/firebase-management/rest/v1beta1/operations#Operation.FIELDS.done) is `true`. When `done` is `true`, the `Operation` has either succeeded or failed. If the `Operation` succeeded, its [`response`](https://firebase.google.com/docs/reference/firebase-management/rest/v1beta1/operations#Operation.FIELDS.response) is set to an AnalyticsDetails; if the `Operation` failed, its [`error`](https://firebase.google.com/docs/reference/firebase-management/rest/v1beta1/operations#Operation.FIELDS.error) is set to a google.rpc.Status. To call `AddGoogleAnalytics`, a project member must be an Owner for the existing `FirebaseProject` and have the [`Edit` permission](https://support.google.com/analytics/answer/2884495) for the Google Analytics account. If the `FirebaseProject` already has Google Analytics enabled, and you call `AddGoogleAnalytics` using an `analyticsPropertyId` that's different from the currently associated property, then the call will fail. Analytics may have already been enabled in the Firebase console or by specifying `timeZone` and `regionCode` in the call to [`AddFirebase`](https://firebase.google.com/docs/reference/firebase-management/rest/v1beta1/projects/addFirebase).</td>
 </tr>
@@ -73,10 +73,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
 </tr>
 </tbody>
 </table>
@@ -96,14 +96,14 @@ Links the specified FirebaseProject with an existing [Google Analytics account](
 
 ```sql
 INSERT INTO firebase.firebase.google_analytics (
-data__analyticsPropertyId,
 data__analyticsAccountId,
-projectsId
+data__analyticsPropertyId,
+projects_id
 )
 SELECT 
-'{{ analyticsPropertyId }}',
 '{{ analyticsAccountId }}',
-'{{ projectsId }}'
+'{{ analyticsPropertyId }}',
+'{{ projects_id }}'
 RETURNING
 name,
 done,
@@ -118,17 +118,17 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: google_analytics
   props:
-    - name: projectsId
-      value: "{{ projectsId }}"
+    - name: projects_id
+      value: "{{ projects_id }}"
       description: Required parameter for the google_analytics resource.
-    - name: analyticsPropertyId
-      value: "{{ analyticsPropertyId }}"
-      description: |
-        The ID for the existing Google Analytics property that you want to associate with the \`FirebaseProject\`.
     - name: analyticsAccountId
       value: "{{ analyticsAccountId }}"
       description: |
         The ID for the existing [Google Analytics account](http://www.google.com/analytics/) that you want to link with the \`FirebaseProject\`. Specifying this field will provision a new Google Analytics property in your Google Analytics account and associate the new property with the \`FirebaseProject\`.
+    - name: analyticsPropertyId
+      value: "{{ analyticsPropertyId }}"
+      description: |
+        The ID for the existing Google Analytics property that you want to associate with the \`FirebaseProject\`.
 `}</CodeBlock>
 
 </TabItem>

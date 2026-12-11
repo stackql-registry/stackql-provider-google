@@ -207,44 +207,37 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-driveId"><code>driveId</code></a></td>
-    <td><a href="#parameter-useDomainAdminAccess"><code>useDomainAdminAccess</code></a></td>
+    <td><a href="#parameter-drive_id"><code>drive_id</code></a></td>
+    <td><a href="#parameter-use_domain_admin_access"><code>use_domain_admin_access</code></a></td>
     <td>Gets a shared drive's metadata by ID. For more information, see [Manage shared drives](https://developers.google.com/workspace/drive/api/guides/manage-shareddrives).</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
-    <td><a href="#parameter-useDomainAdminAccess"><code>useDomainAdminAccess</code></a>, <a href="#parameter-q"><code>q</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-q"><code>q</code></a>, <a href="#parameter-use_domain_admin_access"><code>use_domain_admin_access</code></a></td>
     <td> Lists the user's shared drives. This method accepts the `q` parameter, which is a search query combining one or more search terms. For more information, see the [Search for shared drives](https://developers.google.com/workspace/drive/api/guides/search-shareddrives) guide.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td></td>
     <td>Creates a shared drive. For more information, see [Manage shared drives](https://developers.google.com/workspace/drive/api/guides/manage-shareddrives).</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-driveId"><code>driveId</code></a></td>
-    <td><a href="#parameter-useDomainAdminAccess"><code>useDomainAdminAccess</code></a></td>
+    <td><a href="#parameter-drive_id"><code>drive_id</code></a></td>
+    <td><a href="#parameter-use_domain_admin_access"><code>use_domain_admin_access</code></a></td>
     <td>Updates the metadata for a shared drive. For more information, see [Manage shared drives](https://developers.google.com/workspace/drive/api/guides/manage-shareddrives).</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-driveId"><code>driveId</code></a></td>
-    <td><a href="#parameter-useDomainAdminAccess"><code>useDomainAdminAccess</code></a>, <a href="#parameter-allowItemDeletion"><code>allowItemDeletion</code></a></td>
+    <td><a href="#parameter-drive_id"><code>drive_id</code></a></td>
+    <td><a href="#parameter-allow_item_deletion"><code>allow_item_deletion</code></a>, <a href="#parameter-use_domain_admin_access"><code>use_domain_admin_access</code></a></td>
     <td>Permanently deletes a shared drive for which the user is an `organizer`. The shared drive cannot contain any untrashed items. For more information, see [Manage shared drives](https://developers.google.com/workspace/drive/api/guides/manage-shareddrives).</td>
-</tr>
-<tr>
-    <td><a href="#unhide"><CopyableCode code="unhide" /></a></td>
-    <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-driveId"><code>driveId</code></a></td>
-    <td></td>
-    <td>Restores a shared drive to the default view. For more information, see [Manage shared drives](https://developers.google.com/workspace/drive/api/guides/manage-shareddrives).</td>
 </tr>
 <tr>
     <td><a href="#hide"><CopyableCode code="hide" /></a></td>
@@ -252,6 +245,13 @@ The following methods are available for this resource:
     <td><a href="#parameter-driveId"><code>driveId</code></a></td>
     <td></td>
     <td>Hides a shared drive from the default view. For more information, see [Manage shared drives](https://developers.google.com/workspace/drive/api/guides/manage-shareddrives).</td>
+</tr>
+<tr>
+    <td><a href="#unhide"><CopyableCode code="unhide" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-driveId"><code>driveId</code></a></td>
+    <td></td>
+    <td>Restores a shared drive to the default view. For more information, see [Manage shared drives](https://developers.google.com/workspace/drive/api/guides/manage-shareddrives).</td>
 </tr>
 </tbody>
 </table>
@@ -274,35 +274,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-drive_id">
+    <td><CopyableCode code="drive_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: driveId)</td>
 </tr>
-<tr id="parameter-allowItemDeletion">
-    <td><CopyableCode code="allowItemDeletion" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: requestId)</td>
+</tr>
+<tr id="parameter-allow_item_deletion">
+    <td><CopyableCode code="allow_item_deletion" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: allowItemDeletion)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 <tr id="parameter-q">
     <td><CopyableCode code="q" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-useDomainAdminAccess">
-    <td><CopyableCode code="useDomainAdminAccess" /></td>
+<tr id="parameter-use_domain_admin_access">
+    <td><CopyableCode code="use_domain_admin_access" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: useDomainAdminAccess)</td>
 </tr>
 </tbody>
 </table>
@@ -335,8 +340,8 @@ orgUnitId,
 restrictions,
 themeId
 FROM googleworkspace.drivev3.drives
-WHERE driveId = '{{ driveId }}' -- required
-AND useDomainAdminAccess = '{{ useDomainAdminAccess }}'
+WHERE drive_id = '{{ drive_id }}' -- required
+AND use_domain_admin_access = '{{ use_domain_admin_access }}'
 ;
 ```
 </TabItem>
@@ -359,10 +364,10 @@ orgUnitId,
 restrictions,
 themeId
 FROM googleworkspace.drivev3.drives
-WHERE useDomainAdminAccess = '{{ useDomainAdminAccess }}'
+WHERE page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 AND q = '{{ q }}'
-AND pageToken = '{{ pageToken }}'
-AND pageSize = '{{ pageSize }}'
+AND use_domain_admin_access = '{{ use_domain_admin_access }}'
 ;
 ```
 </TabItem>
@@ -384,34 +389,34 @@ Creates a shared drive. For more information, see [Manage shared drives](https:/
 
 ```sql
 INSERT INTO googleworkspace.drivev3.drives (
+data__backgroundImageFile,
 data__backgroundImageLink,
-data__createdTime,
-data__colorRgb,
 data__capabilities,
+data__colorRgb,
+data__createdTime,
+data__hidden,
+data__id,
+data__kind,
 data__name,
+data__orgUnitId,
 data__restrictions,
 data__themeId,
-data__kind,
-data__hidden,
-data__orgUnitId,
-data__id,
-data__backgroundImageFile,
-requestId
+request_id
 )
 SELECT 
+'{{ backgroundImageFile }}',
 '{{ backgroundImageLink }}',
-'{{ createdTime }}',
-'{{ colorRgb }}',
 '{{ capabilities }}',
+'{{ colorRgb }}',
+'{{ createdTime }}',
+{{ hidden }},
+'{{ id }}',
+'{{ kind }}',
 '{{ name }}',
+'{{ orgUnitId }}',
 '{{ restrictions }}',
 '{{ themeId }}',
-'{{ kind }}',
-{{ hidden }},
-'{{ orgUnitId }}',
-'{{ id }}',
-'{{ backgroundImageFile }}',
-'{{ requestId }}'
+'{{ request_id }}'
 RETURNING
 id,
 name,
@@ -433,91 +438,91 @@ themeId
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: drives
   props:
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: request_id
+      value: "{{ request_id }}"
       description: Required parameter for the drives resource.
+    - name: backgroundImageFile
+      description: |
+        An image file and cropping parameters from which a background image for this shared drive is set. This is a write only field; it can only be set on \`drive.drives.update\` requests that don't set \`themeId\`. When specified, all fields of the \`backgroundImageFile\` must be set.
+      value:
+        id: "{{ id }}"
+        width: {{ width }}
+        xCoordinate: {{ xCoordinate }}
+        yCoordinate: {{ yCoordinate }}
     - name: backgroundImageLink
       value: "{{ backgroundImageLink }}"
       description: |
         Output only. A short-lived link to this shared drive's background image.
-    - name: createdTime
-      value: "{{ createdTime }}"
-      description: |
-        The time at which the shared drive was created (RFC 3339 date-time).
-    - name: colorRgb
-      value: "{{ colorRgb }}"
-      description: |
-        The color of this shared drive as an RGB hex string. It can only be set on a \`drive.drives.update\` request that does not set \`themeId\`.
     - name: capabilities
       description: |
         Output only. Capabilities the current user has on this shared drive.
       value:
-        canDeleteDrive: {{ canDeleteDrive }}
-        canChangeCopyRequiresWriterPermissionRestriction: {{ canChangeCopyRequiresWriterPermissionRestriction }}
-        canManageMembers: {{ canManageMembers }}
-        canRenameDrive: {{ canRenameDrive }}
-        canChangeDriveMembersOnlyRestriction: {{ canChangeDriveMembersOnlyRestriction }}
         canAddChildren: {{ canAddChildren }}
-        canEdit: {{ canEdit }}
-        canTrashChildren: {{ canTrashChildren }}
-        canResetDriveRestrictions: {{ canResetDriveRestrictions }}
-        canDownload: {{ canDownload }}
-        canChangeDownloadRestriction: {{ canChangeDownloadRestriction }}
-        canListChildren: {{ canListChildren }}
+        canChangeCopyRequiresWriterPermissionRestriction: {{ canChangeCopyRequiresWriterPermissionRestriction }}
         canChangeDomainUsersOnlyRestriction: {{ canChangeDomainUsersOnlyRestriction }}
-        canReadRevisions: {{ canReadRevisions }}
-        canRename: {{ canRename }}
-        canCopy: {{ canCopy }}
-        canShare: {{ canShare }}
-        canDeleteChildren: {{ canDeleteChildren }}
+        canChangeDownloadRestriction: {{ canChangeDownloadRestriction }}
         canChangeDriveBackground: {{ canChangeDriveBackground }}
+        canChangeDriveMembersOnlyRestriction: {{ canChangeDriveMembersOnlyRestriction }}
         canChangeSharingFoldersRequiresOrganizerPermissionRestriction: {{ canChangeSharingFoldersRequiresOrganizerPermissionRestriction }}
         canComment: {{ canComment }}
-    - name: name
-      value: "{{ name }}"
+        canCopy: {{ canCopy }}
+        canDeleteChildren: {{ canDeleteChildren }}
+        canDeleteDrive: {{ canDeleteDrive }}
+        canDownload: {{ canDownload }}
+        canEdit: {{ canEdit }}
+        canListChildren: {{ canListChildren }}
+        canManageMembers: {{ canManageMembers }}
+        canReadRevisions: {{ canReadRevisions }}
+        canRename: {{ canRename }}
+        canRenameDrive: {{ canRenameDrive }}
+        canResetDriveRestrictions: {{ canResetDriveRestrictions }}
+        canShare: {{ canShare }}
+        canTrashChildren: {{ canTrashChildren }}
+    - name: colorRgb
+      value: "{{ colorRgb }}"
       description: |
-        The name of this shared drive.
-    - name: restrictions
+        The color of this shared drive as an RGB hex string. It can only be set on a \`drive.drives.update\` request that does not set \`themeId\`.
+    - name: createdTime
+      value: "{{ createdTime }}"
       description: |
-        A set of restrictions that apply to this shared drive or items inside this shared drive. Note that restrictions can't be set when creating a shared drive. To add a restriction, first create a shared drive and then use \`drives.update\` to add restrictions.
-      value:
-        downloadRestriction:
-          restrictedForReaders: {{ restrictedForReaders }}
-          restrictedForWriters: {{ restrictedForWriters }}
-        copyRequiresWriterPermission: {{ copyRequiresWriterPermission }}
-        sharingFoldersRequiresOrganizerPermission: {{ sharingFoldersRequiresOrganizerPermission }}
-        adminManagedRestrictions: {{ adminManagedRestrictions }}
-        driveMembersOnly: {{ driveMembersOnly }}
-        domainUsersOnly: {{ domainUsersOnly }}
-    - name: themeId
-      value: "{{ themeId }}"
+        The time at which the shared drive was created (RFC 3339 date-time).
+    - name: hidden
+      value: {{ hidden }}
       description: |
-        The ID of the theme from which the background image and color will be set. The set of possible \`driveThemes\` can be retrieved from a \`drive.about.get\` response. When not specified on a \`drive.drives.create\` request, a random theme is chosen from which the background image and color are set. This is a write-only field; it can only be set on requests that don't set \`colorRgb\` or \`backgroundImageFile\`.
+        Whether the shared drive is hidden from default view.
+    - name: id
+      value: "{{ id }}"
+      description: |
+        Output only. The ID of this shared drive which is also the ID of the top level folder of this shared drive.
     - name: kind
       value: "{{ kind }}"
       description: |
         Output only. Identifies what kind of resource this is. Value: the fixed string \`"drive#drive"\`.
       default: drive#drive
-    - name: hidden
-      value: {{ hidden }}
+    - name: name
+      value: "{{ name }}"
       description: |
-        Whether the shared drive is hidden from default view.
+        The name of this shared drive.
     - name: orgUnitId
       value: "{{ orgUnitId }}"
       description: |
         Output only. The organizational unit of this shared drive. This field is only populated on \`drives.list\` responses when the \`useDomainAdminAccess\` parameter is set to \`true\`.
-    - name: id
-      value: "{{ id }}"
+    - name: restrictions
       description: |
-        Output only. The ID of this shared drive which is also the ID of the top level folder of this shared drive.
-    - name: backgroundImageFile
-      description: |
-        An image file and cropping parameters from which a background image for this shared drive is set. This is a write only field; it can only be set on \`drive.drives.update\` requests that don't set \`themeId\`. When specified, all fields of the \`backgroundImageFile\` must be set.
+        A set of restrictions that apply to this shared drive or items inside this shared drive. Note that restrictions can't be set when creating a shared drive. To add a restriction, first create a shared drive and then use \`drives.update\` to add restrictions.
       value:
-        width: {{ width }}
-        id: "{{ id }}"
-        yCoordinate: {{ yCoordinate }}
-        xCoordinate: {{ xCoordinate }}
+        adminManagedRestrictions: {{ adminManagedRestrictions }}
+        copyRequiresWriterPermission: {{ copyRequiresWriterPermission }}
+        domainUsersOnly: {{ domainUsersOnly }}
+        downloadRestriction:
+          restrictedForReaders: {{ restrictedForReaders }}
+          restrictedForWriters: {{ restrictedForWriters }}
+        driveMembersOnly: {{ driveMembersOnly }}
+        sharingFoldersRequiresOrganizerPermission: {{ sharingFoldersRequiresOrganizerPermission }}
+    - name: themeId
+      value: "{{ themeId }}"
+      description: |
+        The ID of the theme from which the background image and color will be set. The set of possible \`driveThemes\` can be retrieved from a \`drive.about.get\` response. When not specified on a \`drive.drives.create\` request, a random theme is chosen from which the background image and color are set. This is a write-only field; it can only be set on requests that don't set \`colorRgb\` or \`backgroundImageFile\`.
 `}</CodeBlock>
 
 </TabItem>
@@ -539,21 +544,21 @@ Updates the metadata for a shared drive. For more information, see [Manage share
 ```sql
 UPDATE googleworkspace.drivev3.drives
 SET 
+data__backgroundImageFile = '{{ backgroundImageFile }}',
 data__backgroundImageLink = '{{ backgroundImageLink }}',
-data__createdTime = '{{ createdTime }}',
-data__colorRgb = '{{ colorRgb }}',
 data__capabilities = '{{ capabilities }}',
-data__name = '{{ name }}',
-data__restrictions = '{{ restrictions }}',
-data__themeId = '{{ themeId }}',
-data__kind = '{{ kind }}',
+data__colorRgb = '{{ colorRgb }}',
+data__createdTime = '{{ createdTime }}',
 data__hidden = {{ hidden }},
-data__orgUnitId = '{{ orgUnitId }}',
 data__id = '{{ id }}',
-data__backgroundImageFile = '{{ backgroundImageFile }}'
+data__kind = '{{ kind }}',
+data__name = '{{ name }}',
+data__orgUnitId = '{{ orgUnitId }}',
+data__restrictions = '{{ restrictions }}',
+data__themeId = '{{ themeId }}'
 WHERE 
-driveId = '{{ driveId }}' --required
-AND useDomainAdminAccess = {{ useDomainAdminAccess}}
+drive_id = '{{ drive_id }}' --required
+AND use_domain_admin_access = {{ use_domain_admin_access}}
 RETURNING
 id,
 name,
@@ -586,9 +591,9 @@ Permanently deletes a shared drive for which the user is an `organizer`. The sha
 
 ```sql
 DELETE FROM googleworkspace.drivev3.drives
-WHERE driveId = '{{ driveId }}' --required
-AND useDomainAdminAccess = '{{ useDomainAdminAccess }}'
-AND allowItemDeletion = '{{ allowItemDeletion }}'
+WHERE drive_id = '{{ drive_id }}' --required
+AND allow_item_deletion = '{{ allow_item_deletion }}'
+AND use_domain_admin_access = '{{ use_domain_admin_access }}'
 ;
 ```
 </TabItem>
@@ -597,29 +602,31 @@ AND allowItemDeletion = '{{ allowItemDeletion }}'
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
-    defaultValue="unhide"
+    defaultValue="hide"
     values={[
-        { label: 'unhide', value: 'unhide' },
-        { label: 'hide', value: 'hide' }
+        { label: 'hide', value: 'hide' },
+        { label: 'unhide', value: 'unhide' }
     ]}
 >
-<TabItem value="unhide">
-
-Restores a shared drive to the default view. For more information, see [Manage shared drives](https://developers.google.com/workspace/drive/api/guides/manage-shareddrives).
-
-```sql
-EXEC googleworkspace.drivev3.drives.unhide 
-@driveId='{{ driveId }}' --required
-;
-```
-</TabItem>
 <TabItem value="hide">
 
 Hides a shared drive from the default view. For more information, see [Manage shared drives](https://developers.google.com/workspace/drive/api/guides/manage-shareddrives).
 
 ```sql
 EXEC googleworkspace.drivev3.drives.hide 
+@driveId='{{ driveId }}' --required
+;
+```
+</TabItem>
+<TabItem value="unhide">
+
+Restores a shared drive to the default view. For more information, see [Manage shared drives](https://developers.google.com/workspace/drive/api/guides/manage-shareddrives).
+
+```sql
+EXEC googleworkspace.drivev3.drives.unhide 
 @driveId='{{ driveId }}' --required
 ;
 ```

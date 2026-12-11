@@ -227,35 +227,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a>, <a href="#parameter-commentId"><code>commentId</code></a></td>
-    <td><a href="#parameter-includeDeleted"><code>includeDeleted</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a>, <a href="#parameter-comment_id"><code>comment_id</code></a></td>
+    <td><a href="#parameter-include_deleted"><code>include_deleted</code></a></td>
     <td>Gets a comment by ID. For more information, see [Manage comments and replies](https://developers.google.com/workspace/drive/api/guides/manage-comments). Required: The `fields` parameter must be set. To return the exact fields you need, see [Return specific fields](https://developers.google.com/workspace/drive/api/guides/fields-parameter).</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-includeDeleted"><code>includeDeleted</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-startModifiedTime"><code>startModifiedTime</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a></td>
+    <td><a href="#parameter-include_deleted"><code>include_deleted</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-start_modified_time"><code>start_modified_time</code></a></td>
     <td>Lists a file's comments. For more information, see [Manage comments and replies](https://developers.google.com/workspace/drive/api/guides/manage-comments). Required: The `fields` parameter must be set. To return the exact fields you need, see [Return specific fields](https://developers.google.com/workspace/drive/api/guides/fields-parameter).</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a></td>
     <td></td>
     <td>Creates a comment on a file. For more information, see [Manage comments and replies](https://developers.google.com/workspace/drive/api/guides/manage-comments). Required: The `fields` parameter must be set. To return the exact fields you need, see [Return specific fields](https://developers.google.com/workspace/drive/api/guides/fields-parameter).</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a>, <a href="#parameter-commentId"><code>commentId</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a>, <a href="#parameter-comment_id"><code>comment_id</code></a></td>
     <td></td>
     <td>Updates a comment with patch semantics. For more information, see [Manage comments and replies](https://developers.google.com/workspace/drive/api/guides/manage-comments). Required: The `fields` parameter must be set. To return the exact fields you need, see [Return specific fields](https://developers.google.com/workspace/drive/api/guides/fields-parameter).</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a>, <a href="#parameter-commentId"><code>commentId</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a>, <a href="#parameter-comment_id"><code>comment_id</code></a></td>
     <td></td>
     <td>Deletes a comment. For more information, see [Manage comments and replies](https://developers.google.com/workspace/drive/api/guides/manage-comments).</td>
 </tr>
@@ -275,35 +275,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-commentId">
-    <td><CopyableCode code="commentId" /></td>
+<tr id="parameter-comment_id">
+    <td><CopyableCode code="comment_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: commentId)</td>
 </tr>
-<tr id="parameter-fileId">
-    <td><CopyableCode code="fileId" /></td>
+<tr id="parameter-file_id">
+    <td><CopyableCode code="file_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: fileId)</td>
 </tr>
-<tr id="parameter-includeDeleted">
-    <td><CopyableCode code="includeDeleted" /></td>
+<tr id="parameter-include_deleted">
+    <td><CopyableCode code="include_deleted" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: includeDeleted)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-startModifiedTime">
-    <td><CopyableCode code="startModifiedTime" /></td>
+<tr id="parameter-start_modified_time">
+    <td><CopyableCode code="start_modified_time" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: startModifiedTime)</td>
 </tr>
 </tbody>
 </table>
@@ -338,9 +338,9 @@ quotedFileContent,
 replies,
 resolved
 FROM googleworkspace.drivev3.comments
-WHERE fileId = '{{ fileId }}' -- required
-AND commentId = '{{ commentId }}' -- required
-AND includeDeleted = '{{ includeDeleted }}'
+WHERE file_id = '{{ file_id }}' -- required
+AND comment_id = '{{ comment_id }}' -- required
+AND include_deleted = '{{ include_deleted }}'
 ;
 ```
 </TabItem>
@@ -365,11 +365,11 @@ quotedFileContent,
 replies,
 resolved
 FROM googleworkspace.drivev3.comments
-WHERE fileId = '{{ fileId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND includeDeleted = '{{ includeDeleted }}'
-AND pageToken = '{{ pageToken }}'
-AND startModifiedTime = '{{ startModifiedTime }}'
+WHERE file_id = '{{ file_id }}' -- required
+AND include_deleted = '{{ include_deleted }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND start_modified_time = '{{ start_modified_time }}'
 ;
 ```
 </TabItem>
@@ -391,34 +391,34 @@ Creates a comment on a file. For more information, see [Manage comments and repl
 
 ```sql
 INSERT INTO googleworkspace.drivev3.comments (
-data__quotedFileContent,
-data__createdTime,
-data__replies,
-data__deleted,
-data__kind,
-data__htmlContent,
 data__anchor,
-data__modifiedTime,
-data__resolved,
-data__content,
-data__id,
 data__author,
-fileId
+data__content,
+data__createdTime,
+data__deleted,
+data__htmlContent,
+data__id,
+data__kind,
+data__modifiedTime,
+data__quotedFileContent,
+data__replies,
+data__resolved,
+file_id
 )
 SELECT 
-'{{ quotedFileContent }}',
-'{{ createdTime }}',
-'{{ replies }}',
-{{ deleted }},
-'{{ kind }}',
-'{{ htmlContent }}',
 '{{ anchor }}',
-'{{ modifiedTime }}',
-{{ resolved }},
-'{{ content }}',
-'{{ id }}',
 '{{ author }}',
-'{{ fileId }}'
+'{{ content }}',
+'{{ createdTime }}',
+{{ deleted }},
+'{{ htmlContent }}',
+'{{ id }}',
+'{{ kind }}',
+'{{ modifiedTime }}',
+'{{ quotedFileContent }}',
+'{{ replies }}',
+{{ resolved }},
+'{{ file_id }}'
 RETURNING
 id,
 anchor,
@@ -442,83 +442,83 @@ resolved
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: comments
   props:
-    - name: fileId
-      value: "{{ fileId }}"
+    - name: file_id
+      value: "{{ file_id }}"
       description: Required parameter for the comments resource.
+    - name: anchor
+      value: "{{ anchor }}"
+      description: |
+        A region of the document represented as a JSON string. For details on defining anchor properties, refer to [Manage comments and replies](https://developers.google.com/workspace/drive/api/v3/manage-comments).
+    - name: author
+      description: |
+        Information about a Drive user.
+      value:
+        displayName: "{{ displayName }}"
+        emailAddress: "{{ emailAddress }}"
+        kind: "{{ kind }}"
+        me: {{ me }}
+        permissionId: "{{ permissionId }}"
+        photoLink: "{{ photoLink }}"
+    - name: content
+      value: "{{ content }}"
+      description: |
+        The plain text content of the comment. This field is used for setting the content, while \`htmlContent\` should be displayed.
+    - name: createdTime
+      value: "{{ createdTime }}"
+      description: |
+        The time at which the comment was created (RFC 3339 date-time).
+    - name: deleted
+      value: {{ deleted }}
+      description: |
+        Output only. Whether the comment has been deleted. A deleted comment has no content.
+    - name: htmlContent
+      value: "{{ htmlContent }}"
+      description: |
+        Output only. The content of the comment with HTML formatting.
+    - name: id
+      value: "{{ id }}"
+      description: |
+        Output only. The ID of the comment.
+    - name: kind
+      value: "{{ kind }}"
+      description: |
+        Output only. Identifies what kind of resource this is. Value: the fixed string \`"drive#comment"\`.
+      default: drive#comment
+    - name: modifiedTime
+      value: "{{ modifiedTime }}"
+      description: |
+        The last time the comment or any of its replies was modified (RFC 3339 date-time).
     - name: quotedFileContent
       description: |
         The file content to which the comment refers, typically within the anchor region. For a text file, for example, this would be the text at the location of the comment.
       value:
         mimeType: "{{ mimeType }}"
         value: "{{ value }}"
-    - name: createdTime
-      value: "{{ createdTime }}"
-      description: |
-        The time at which the comment was created (RFC 3339 date-time).
     - name: replies
       description: |
         Output only. The full list of replies to the comment in chronological order.
       value:
-        - modifiedTime: "{{ modifiedTime }}"
-          htmlContent: "{{ htmlContent }}"
-          createdTime: "{{ createdTime }}"
+        - action: "{{ action }}"
           assigneeEmailAddress: "{{ assigneeEmailAddress }}"
-          content: "{{ content }}"
           author:
-            emailAddress: "{{ emailAddress }}"
-            permissionId: "{{ permissionId }}"
-            photoLink: "{{ photoLink }}"
             displayName: "{{ displayName }}"
+            emailAddress: "{{ emailAddress }}"
             kind: "{{ kind }}"
             me: {{ me }}
-          action: "{{ action }}"
+            permissionId: "{{ permissionId }}"
+            photoLink: "{{ photoLink }}"
+          content: "{{ content }}"
+          createdTime: "{{ createdTime }}"
+          deleted: {{ deleted }}
+          htmlContent: "{{ htmlContent }}"
           id: "{{ id }}"
           kind: "{{ kind }}"
-          deleted: {{ deleted }}
           mentionedEmailAddresses: "{{ mentionedEmailAddresses }}"
-    - name: deleted
-      value: {{ deleted }}
-      description: |
-        Output only. Whether the comment has been deleted. A deleted comment has no content.
-    - name: kind
-      value: "{{ kind }}"
-      description: |
-        Output only. Identifies what kind of resource this is. Value: the fixed string \`"drive#comment"\`.
-      default: drive#comment
-    - name: htmlContent
-      value: "{{ htmlContent }}"
-      description: |
-        Output only. The content of the comment with HTML formatting.
-    - name: anchor
-      value: "{{ anchor }}"
-      description: |
-        A region of the document represented as a JSON string. For details on defining anchor properties, refer to [Manage comments and replies](https://developers.google.com/workspace/drive/api/v3/manage-comments).
-    - name: modifiedTime
-      value: "{{ modifiedTime }}"
-      description: |
-        The last time the comment or any of its replies was modified (RFC 3339 date-time).
+          modifiedTime: "{{ modifiedTime }}"
     - name: resolved
       value: {{ resolved }}
       description: |
         Output only. Whether the comment has been resolved by one of its replies.
-    - name: content
-      value: "{{ content }}"
-      description: |
-        The plain text content of the comment. This field is used for setting the content, while \`htmlContent\` should be displayed.
-    - name: id
-      value: "{{ id }}"
-      description: |
-        Output only. The ID of the comment.
-    - name: author
-      description: |
-        Information about a Drive user.
-      value:
-        emailAddress: "{{ emailAddress }}"
-        permissionId: "{{ permissionId }}"
-        photoLink: "{{ photoLink }}"
-        displayName: "{{ displayName }}"
-        kind: "{{ kind }}"
-        me: {{ me }}
 `}</CodeBlock>
 
 </TabItem>
@@ -540,21 +540,21 @@ Updates a comment with patch semantics. For more information, see [Manage commen
 ```sql
 UPDATE googleworkspace.drivev3.comments
 SET 
-data__quotedFileContent = '{{ quotedFileContent }}',
-data__createdTime = '{{ createdTime }}',
-data__replies = '{{ replies }}',
-data__deleted = {{ deleted }},
-data__kind = '{{ kind }}',
-data__htmlContent = '{{ htmlContent }}',
 data__anchor = '{{ anchor }}',
-data__modifiedTime = '{{ modifiedTime }}',
-data__resolved = {{ resolved }},
+data__author = '{{ author }}',
 data__content = '{{ content }}',
+data__createdTime = '{{ createdTime }}',
+data__deleted = {{ deleted }},
+data__htmlContent = '{{ htmlContent }}',
 data__id = '{{ id }}',
-data__author = '{{ author }}'
+data__kind = '{{ kind }}',
+data__modifiedTime = '{{ modifiedTime }}',
+data__quotedFileContent = '{{ quotedFileContent }}',
+data__replies = '{{ replies }}',
+data__resolved = {{ resolved }}
 WHERE 
-fileId = '{{ fileId }}' --required
-AND commentId = '{{ commentId }}' --required
+file_id = '{{ file_id }}' --required
+AND comment_id = '{{ comment_id }}' --required
 RETURNING
 id,
 anchor,
@@ -589,8 +589,8 @@ Deletes a comment. For more information, see [Manage comments and replies](https
 
 ```sql
 DELETE FROM googleworkspace.drivev3.comments
-WHERE fileId = '{{ fileId }}' --required
-AND commentId = '{{ commentId }}' --required
+WHERE file_id = '{{ file_id }}' --required
+AND comment_id = '{{ comment_id }}' --required
 ;
 ```
 </TabItem>

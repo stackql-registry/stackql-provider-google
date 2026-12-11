@@ -1,5 +1,5 @@
 node_modules/
-openapi/
+/openapi/
 google.log
 .stackql/
 stackql

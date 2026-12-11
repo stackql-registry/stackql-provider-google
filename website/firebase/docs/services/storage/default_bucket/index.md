@@ -57,7 +57,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="bucket" /></td>
     <td><code>object</code></td>
-    <td>A storage bucket and its relation to a parent Firebase project. (id: Bucket)</td>
+    <td>Output only. Underlying bucket resource. (id: Bucket)</td>
 </tr>
 <tr>
     <td><CopyableCode code="location" /></td>
@@ -92,21 +92,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_default_bucket"><CopyableCode code="get_default_bucket" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a></td>
     <td></td>
     <td>Gets the default bucket.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a></td>
     <td></td>
     <td>Creates a Spark tier-eligible Cloud Storage bucket and links it to your Firebase project. If the default bucket already exists, this method will re-link it to your Firebase project. See https://firebase.google.com/pricing for pricing details.</td>
 </tr>
 <tr>
     <td><a href="#delete_default_bucket"><CopyableCode code="delete_default_bucket" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a></td>
     <td></td>
     <td>Unlinks and deletes the default bucket.</td>
 </tr>
@@ -126,10 +126,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
 </tr>
 </tbody>
 </table>
@@ -153,7 +153,7 @@ bucket,
 location,
 storageClass
 FROM firebase.storage.default_bucket
-WHERE projectsId = '{{ projectsId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
 ;
 ```
 </TabItem>
@@ -175,16 +175,16 @@ Creates a Spark tier-eligible Cloud Storage bucket and links it to your Firebase
 
 ```sql
 INSERT INTO firebase.storage.default_bucket (
-data__storageClass,
 data__location,
 data__name,
-projectsId
+data__storageClass,
+projects_id
 )
 SELECT 
-'{{ storageClass }}',
 '{{ location }}',
 '{{ name }}',
-'{{ projectsId }}'
+'{{ storageClass }}',
+'{{ projects_id }}'
 RETURNING
 name,
 bucket,
@@ -198,13 +198,9 @@ storageClass
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: default_bucket
   props:
-    - name: projectsId
-      value: "{{ projectsId }}"
+    - name: projects_id
+      value: "{{ projects_id }}"
       description: Required parameter for the default_bucket resource.
-    - name: storageClass
-      value: "{{ storageClass }}"
-      description: |
-        Immutable. Storage class of the default bucket. Supported values are available at https://cloud.google.com/storage/docs/storage-classes#classes.
     - name: location
       value: "{{ location }}"
       description: |
@@ -213,6 +209,10 @@ storageClass
       value: "{{ name }}"
       description: |
         Identifier. Resource name of the default bucket.
+    - name: storageClass
+      value: "{{ storageClass }}"
+      description: |
+        Immutable. Storage class of the default bucket. Supported values are available at https://cloud.google.com/storage/docs/storage-classes#classes.
 `}</CodeBlock>
 
 </TabItem>
@@ -233,7 +233,7 @@ Unlinks and deletes the default bucket.
 
 ```sql
 DELETE FROM firebase.storage.default_bucket
-WHERE projectsId = '{{ projectsId }}' --required
+WHERE projects_id = '{{ projects_id }}' --required
 ;
 ```
 </TabItem>

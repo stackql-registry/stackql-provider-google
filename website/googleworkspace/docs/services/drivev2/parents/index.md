@@ -132,29 +132,29 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a>, <a href="#parameter-parentId"><code>parentId</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a>, <a href="#parameter-parent_id"><code>parent_id</code></a></td>
     <td></td>
     <td>Gets a specific parent reference.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a></td>
     <td></td>
     <td>Lists a file's parents.</td>
 </tr>
 <tr>
     <td><a href="#insert"><CopyableCode code="insert" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a></td>
-    <td><a href="#parameter-supportsAllDrives"><code>supportsAllDrives</code></a>, <a href="#parameter-supportsTeamDrives"><code>supportsTeamDrives</code></a>, <a href="#parameter-enforceSingleParent"><code>enforceSingleParent</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a></td>
+    <td><a href="#parameter-enforce_single_parent"><code>enforce_single_parent</code></a>, <a href="#parameter-supports_all_drives"><code>supports_all_drives</code></a>, <a href="#parameter-supports_team_drives"><code>supports_team_drives</code></a></td>
     <td>Adds a parent folder for a file.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a>, <a href="#parameter-parentId"><code>parentId</code></a></td>
-    <td><a href="#parameter-enforceSingleParent"><code>enforceSingleParent</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a>, <a href="#parameter-parent_id"><code>parent_id</code></a></td>
+    <td><a href="#parameter-enforce_single_parent"><code>enforce_single_parent</code></a></td>
     <td>Removes a parent from a file.</td>
 </tr>
 </tbody>
@@ -173,30 +173,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-fileId">
-    <td><CopyableCode code="fileId" /></td>
+<tr id="parameter-file_id">
+    <td><CopyableCode code="file_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: fileId)</td>
 </tr>
-<tr id="parameter-parentId">
-    <td><CopyableCode code="parentId" /></td>
+<tr id="parameter-parent_id">
+    <td><CopyableCode code="parent_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: parentId)</td>
 </tr>
-<tr id="parameter-enforceSingleParent">
-    <td><CopyableCode code="enforceSingleParent" /></td>
+<tr id="parameter-enforce_single_parent">
+    <td><CopyableCode code="enforce_single_parent" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: enforceSingleParent)</td>
 </tr>
-<tr id="parameter-supportsAllDrives">
-    <td><CopyableCode code="supportsAllDrives" /></td>
+<tr id="parameter-supports_all_drives">
+    <td><CopyableCode code="supports_all_drives" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: supportsAllDrives)</td>
 </tr>
-<tr id="parameter-supportsTeamDrives">
-    <td><CopyableCode code="supportsTeamDrives" /></td>
+<tr id="parameter-supports_team_drives">
+    <td><CopyableCode code="supports_team_drives" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: supportsTeamDrives)</td>
 </tr>
 </tbody>
 </table>
@@ -222,8 +222,8 @@ kind,
 parentLink,
 selfLink
 FROM googleworkspace.drivev2.parents
-WHERE fileId = '{{ fileId }}' -- required
-AND parentId = '{{ parentId }}' -- required
+WHERE file_id = '{{ file_id }}' -- required
+AND parent_id = '{{ parent_id }}' -- required
 ;
 ```
 </TabItem>
@@ -238,7 +238,7 @@ items,
 kind,
 selfLink
 FROM googleworkspace.drivev2.parents
-WHERE fileId = '{{ fileId }}' -- required
+WHERE file_id = '{{ file_id }}' -- required
 ;
 ```
 </TabItem>
@@ -260,26 +260,26 @@ Adds a parent folder for a file.
 
 ```sql
 INSERT INTO googleworkspace.drivev2.parents (
+data__id,
+data__isRoot,
 data__kind,
 data__parentLink,
 data__selfLink,
-data__id,
-data__isRoot,
-fileId,
-supportsAllDrives,
-supportsTeamDrives,
-enforceSingleParent
+file_id,
+enforce_single_parent,
+supports_all_drives,
+supports_team_drives
 )
 SELECT 
+'{{ id }}',
+{{ isRoot }},
 '{{ kind }}',
 '{{ parentLink }}',
 '{{ selfLink }}',
-'{{ id }}',
-{{ isRoot }},
-'{{ fileId }}',
-'{{ supportsAllDrives }}',
-'{{ supportsTeamDrives }}',
-'{{ enforceSingleParent }}'
+'{{ file_id }}',
+'{{ enforce_single_parent }}',
+'{{ supports_all_drives }}',
+'{{ supports_team_drives }}'
 RETURNING
 id,
 isRoot,
@@ -294,9 +294,17 @@ selfLink
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: parents
   props:
-    - name: fileId
-      value: "{{ fileId }}"
+    - name: file_id
+      value: "{{ file_id }}"
       description: Required parameter for the parents resource.
+    - name: id
+      value: "{{ id }}"
+      description: |
+        The ID of the parent.
+    - name: isRoot
+      value: {{ isRoot }}
+      description: |
+        Output only. Whether or not the parent is the root folder.
     - name: kind
       value: "{{ kind }}"
       description: |
@@ -310,20 +318,12 @@ selfLink
       value: "{{ selfLink }}"
       description: |
         Output only. A link back to this reference.
-    - name: id
-      value: "{{ id }}"
-      description: |
-        The ID of the parent.
-    - name: isRoot
-      value: {{ isRoot }}
-      description: |
-        Output only. Whether or not the parent is the root folder.
-    - name: supportsAllDrives
-      value: {{ supportsAllDrives }}
-    - name: supportsTeamDrives
-      value: {{ supportsTeamDrives }}
-    - name: enforceSingleParent
-      value: {{ enforceSingleParent }}
+    - name: enforce_single_parent
+      value: {{ enforce_single_parent }}
+    - name: supports_all_drives
+      value: {{ supports_all_drives }}
+    - name: supports_team_drives
+      value: {{ supports_team_drives }}
 `}</CodeBlock>
 
 </TabItem>
@@ -344,9 +344,9 @@ Removes a parent from a file.
 
 ```sql
 DELETE FROM googleworkspace.drivev2.parents
-WHERE fileId = '{{ fileId }}' --required
-AND parentId = '{{ parentId }}' --required
-AND enforceSingleParent = '{{ enforceSingleParent }}'
+WHERE file_id = '{{ file_id }}' --required
+AND parent_id = '{{ parent_id }}' --required
+AND enforce_single_parent = '{{ enforce_single_parent }}'
 ;
 ```
 </TabItem>

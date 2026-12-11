@@ -78,6 +78,8 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
     defaultValue="stop"
     values={[
@@ -93,15 +95,15 @@ EXEC googleadmin.directory.channels.stop
 @@json=
 '{
 "address": "{{ address }}", 
-"token": "{{ token }}", 
-"resourceId": "{{ resourceId }}", 
-"params": "{{ params }}", 
-"type": "{{ type }}", 
-"kind": "{{ kind }}", 
+"expiration": "{{ expiration }}", 
 "id": "{{ id }}", 
-"resourceUri": "{{ resourceUri }}", 
+"kind": "{{ kind }}", 
+"params": "{{ params }}", 
 "payload": {{ payload }}, 
-"expiration": "{{ expiration }}"
+"resourceId": "{{ resourceId }}", 
+"resourceUri": "{{ resourceUri }}", 
+"token": "{{ token }}", 
+"type": "{{ type }}"
 }'
 ;
 ```

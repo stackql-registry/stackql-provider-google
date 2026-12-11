@@ -167,7 +167,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a></td>
     <td></td>
     <td>Gets the specified FirebaseProject.</td>
 </tr>
@@ -175,21 +175,21 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
-    <td><a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-showDeleted"><code>showDeleted</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-show_deleted"><code>show_deleted</code></a></td>
     <td>Lists each FirebaseProject accessible to the caller. The elements are returned in no particular order, but they will be a consistent view of the Projects when additional requests are made with a `pageToken`. This method is eventually consistent with Project mutations, which means newly provisioned Projects and recent modifications to existing Projects might not be reflected in the set of Projects. The list will include only ACTIVE Projects. Use GetFirebaseProject for consistent reads as well as for additional Project details.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the attributes of the specified FirebaseProject. All [query parameters](https://firebase.google.com/docs/reference/firebase-management/rest/v1beta1/projects/list#query-parameters) are required.</td>
 </tr>
 <tr>
     <td><a href="#search_apps"><CopyableCode code="search_apps" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td><a href="#parameter-showDeleted"><code>showDeleted</code></a>, <a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-showDeleted"><code>showDeleted</code></a></td>
     <td>Lists all available Apps for the specified FirebaseProject. This is a convenience method. Typically, interaction with an App should be done using the platform-specific service, but some tool use-cases require a summary of all known Apps (such as for App selector interfaces).</td>
 </tr>
 </tbody>
@@ -213,6 +213,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: projectsId)</td>
+</tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
@@ -228,15 +233,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
+    <td><code>integer (int32)</code></td>
+    <td> (wire: pageSize)</td>
+</tr>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
+    <td><code>string</code></td>
+    <td> (wire: pageToken)</td>
+</tr>
 <tr id="parameter-showDeleted">
     <td><CopyableCode code="showDeleted" /></td>
     <td><code>boolean</code></td>
     <td></td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-show_deleted">
+    <td><CopyableCode code="show_deleted" /></td>
+    <td><code>boolean</code></td>
+    <td> (wire: showDeleted)</td>
+</tr>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -265,7 +285,7 @@ projectNumber,
 resources,
 state
 FROM firebase.firebase.projects
-WHERE projectsId = '{{ projectsId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
 ;
 ```
 </TabItem>
@@ -284,9 +304,9 @@ projectNumber,
 resources,
 state
 FROM firebase.firebase.projects
-WHERE pageToken = '{{ pageToken }}'
-AND pageSize = '{{ pageSize }}'
-AND showDeleted = '{{ showDeleted }}'
+WHERE page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND show_deleted = '{{ show_deleted }}'
 ;
 ```
 </TabItem>
@@ -308,13 +328,13 @@ Updates the attributes of the specified FirebaseProject. All [query parameters](
 ```sql
 UPDATE firebase.firebase.projects
 SET 
-data__name = '{{ name }}',
-data__displayName = '{{ displayName }}',
 data__annotations = '{{ annotations }}',
-data__etag = '{{ etag }}'
+data__displayName = '{{ displayName }}',
+data__etag = '{{ etag }}',
+data__name = '{{ name }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND updateMask = '{{ updateMask}}'
+projects_id = '{{ projects_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 annotations,
@@ -331,6 +351,8 @@ state;
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
     defaultValue="search_apps"
     values={[
@@ -344,10 +366,10 @@ Lists all available Apps for the specified FirebaseProject. This is a convenienc
 ```sql
 EXEC firebase.firebase.projects.search_apps 
 @projectsId='{{ projectsId }}' --required, 
-@showDeleted={{ showDeleted }}, 
 @filter='{{ filter }}', 
+@pageSize='{{ pageSize }}', 
 @pageToken='{{ pageToken }}', 
-@pageSize='{{ pageSize }}'
+@showDeleted={{ showDeleted }}
 ;
 ```
 </TabItem>

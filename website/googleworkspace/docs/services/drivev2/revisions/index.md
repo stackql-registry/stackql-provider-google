@@ -83,7 +83,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="lastModifyingUser" /></td>
     <td><code>object</code></td>
-    <td>Output only. The last user to modify this revision. This field is only populated when the last modification was performed by a signed-in user. (id: User)</td>
+    <td>Information about a Drive user. (id: User)</td>
 </tr>
 <tr>
     <td><CopyableCode code="lastModifyingUserName" /></td>
@@ -187,7 +187,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="lastModifyingUser" /></td>
     <td><code>object</code></td>
-    <td>Output only. The last user to modify this revision. This field is only populated when the last modification was performed by a signed-in user. (id: User)</td>
+    <td>Information about a Drive user. (id: User)</td>
 </tr>
 <tr>
     <td><CopyableCode code="lastModifyingUserName" /></td>
@@ -267,35 +267,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a>, <a href="#parameter-revisionId"><code>revisionId</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a>, <a href="#parameter-revision_id"><code>revision_id</code></a></td>
     <td></td>
     <td>Gets a specific revision.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a></td>
-    <td><a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a></td>
+    <td><a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists a file's revisions. **Important:** The list of revisions returned by this method might be incomplete for files with a large revision history, including frequently edited Google Docs, Sheets, and Slides. Older revisions might be omitted from the response, meaning the first revision returned may not be the oldest existing revision. The revision history visible in the Workspace editor user interface might be more complete than the list returned by the API.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a>, <a href="#parameter-revisionId"><code>revisionId</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a>, <a href="#parameter-revision_id"><code>revision_id</code></a></td>
     <td></td>
     <td>Updates a revision.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a>, <a href="#parameter-revisionId"><code>revisionId</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a>, <a href="#parameter-revision_id"><code>revision_id</code></a></td>
     <td></td>
     <td>Updates a revision.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-fileId"><code>fileId</code></a>, <a href="#parameter-revisionId"><code>revisionId</code></a></td>
+    <td><a href="#parameter-file_id"><code>file_id</code></a>, <a href="#parameter-revision_id"><code>revision_id</code></a></td>
     <td></td>
     <td>Permanently deletes a file version. You can only delete revisions for files with binary content, like images or videos. Revisions for other files, like Google Docs or Sheets, and the last remaining file version can't be deleted.</td>
 </tr>
@@ -315,25 +315,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-fileId">
-    <td><CopyableCode code="fileId" /></td>
+<tr id="parameter-file_id">
+    <td><CopyableCode code="file_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: fileId)</td>
 </tr>
-<tr id="parameter-revisionId">
-    <td><CopyableCode code="revisionId" /></td>
+<tr id="parameter-revision_id">
+    <td><CopyableCode code="revision_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: revisionId)</td>
 </tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: maxResults)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -372,8 +372,8 @@ publishedLink,
 publishedOutsideDomain,
 selfLink
 FROM googleworkspace.drivev2.revisions
-WHERE fileId = '{{ fileId }}' -- required
-AND revisionId = '{{ revisionId }}' -- required
+WHERE file_id = '{{ file_id }}' -- required
+AND revision_id = '{{ revision_id }}' -- required
 ;
 ```
 </TabItem>
@@ -402,9 +402,9 @@ publishedLink,
 publishedOutsideDomain,
 selfLink
 FROM googleworkspace.drivev2.revisions
-WHERE fileId = '{{ fileId }}' -- required
-AND maxResults = '{{ maxResults }}'
-AND pageToken = '{{ pageToken }}'
+WHERE file_id = '{{ file_id }}' -- required
+AND max_results = '{{ max_results }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -426,27 +426,27 @@ Updates a revision.
 ```sql
 UPDATE googleworkspace.drivev2.revisions
 SET 
-data__lastModifyingUserName = '{{ lastModifyingUserName }}',
-data__fileSize = '{{ fileSize }}',
-data__modifiedDate = '{{ modifiedDate }}',
-data__originalFilename = '{{ originalFilename }}',
-data__publishAuto = {{ publishAuto }},
-data__published = {{ published }},
-data__pinned = {{ pinned }},
-data__publishedOutsideDomain = {{ publishedOutsideDomain }},
-data__publishedLink = '{{ publishedLink }}',
-data__md5Checksum = '{{ md5Checksum }}',
 data__downloadUrl = '{{ downloadUrl }}',
-data__id = '{{ id }}',
+data__etag = '{{ etag }}',
 data__exportLinks = '{{ exportLinks }}',
+data__fileSize = '{{ fileSize }}',
+data__id = '{{ id }}',
 data__kind = '{{ kind }}',
 data__lastModifyingUser = '{{ lastModifyingUser }}',
+data__lastModifyingUserName = '{{ lastModifyingUserName }}',
+data__md5Checksum = '{{ md5Checksum }}',
 data__mimeType = '{{ mimeType }}',
-data__etag = '{{ etag }}',
+data__modifiedDate = '{{ modifiedDate }}',
+data__originalFilename = '{{ originalFilename }}',
+data__pinned = {{ pinned }},
+data__publishAuto = {{ publishAuto }},
+data__published = {{ published }},
+data__publishedLink = '{{ publishedLink }}',
+data__publishedOutsideDomain = {{ publishedOutsideDomain }},
 data__selfLink = '{{ selfLink }}'
 WHERE 
-fileId = '{{ fileId }}' --required
-AND revisionId = '{{ revisionId }}' --required
+file_id = '{{ file_id }}' --required
+AND revision_id = '{{ revision_id }}' --required
 RETURNING
 id,
 downloadUrl,
@@ -486,27 +486,27 @@ Updates a revision.
 ```sql
 REPLACE googleworkspace.drivev2.revisions
 SET 
-data__lastModifyingUserName = '{{ lastModifyingUserName }}',
-data__fileSize = '{{ fileSize }}',
-data__modifiedDate = '{{ modifiedDate }}',
-data__originalFilename = '{{ originalFilename }}',
-data__publishAuto = {{ publishAuto }},
-data__published = {{ published }},
-data__pinned = {{ pinned }},
-data__publishedOutsideDomain = {{ publishedOutsideDomain }},
-data__publishedLink = '{{ publishedLink }}',
-data__md5Checksum = '{{ md5Checksum }}',
 data__downloadUrl = '{{ downloadUrl }}',
-data__id = '{{ id }}',
+data__etag = '{{ etag }}',
 data__exportLinks = '{{ exportLinks }}',
+data__fileSize = '{{ fileSize }}',
+data__id = '{{ id }}',
 data__kind = '{{ kind }}',
 data__lastModifyingUser = '{{ lastModifyingUser }}',
+data__lastModifyingUserName = '{{ lastModifyingUserName }}',
+data__md5Checksum = '{{ md5Checksum }}',
 data__mimeType = '{{ mimeType }}',
-data__etag = '{{ etag }}',
+data__modifiedDate = '{{ modifiedDate }}',
+data__originalFilename = '{{ originalFilename }}',
+data__pinned = {{ pinned }},
+data__publishAuto = {{ publishAuto }},
+data__published = {{ published }},
+data__publishedLink = '{{ publishedLink }}',
+data__publishedOutsideDomain = {{ publishedOutsideDomain }},
 data__selfLink = '{{ selfLink }}'
 WHERE 
-fileId = '{{ fileId }}' --required
-AND revisionId = '{{ revisionId }}' --required
+file_id = '{{ file_id }}' --required
+AND revision_id = '{{ revision_id }}' --required
 RETURNING
 id,
 downloadUrl,
@@ -545,8 +545,8 @@ Permanently deletes a file version. You can only delete revisions for files with
 
 ```sql
 DELETE FROM googleworkspace.drivev2.revisions
-WHERE fileId = '{{ fileId }}' --required
-AND revisionId = '{{ revisionId }}' --required
+WHERE file_id = '{{ file_id }}' --required
+AND revision_id = '{{ revision_id }}' --required
 ;
 ```
 </TabItem>

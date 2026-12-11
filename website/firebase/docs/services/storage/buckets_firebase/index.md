@@ -53,14 +53,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#add_firebase"><CopyableCode code="add_firebase" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-bucketsId"><code>bucketsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-buckets_id"><code>buckets_id</code></a></td>
     <td></td>
     <td>Links a Google Cloud Storage bucket to a Firebase project.</td>
 </tr>
 <tr>
     <td><a href="#remove_firebase"><CopyableCode code="remove_firebase" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-bucketsId"><code>bucketsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-buckets_id"><code>buckets_id</code></a></td>
     <td></td>
     <td>Unlinks a linked Google Cloud Storage bucket from a Firebase project.</td>
 </tr>
@@ -80,15 +80,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-bucketsId">
-    <td><CopyableCode code="bucketsId" /></td>
+<tr id="parameter-buckets_id">
+    <td><CopyableCode code="buckets_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: bucketsId)</td>
 </tr>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
 </tr>
 </tbody>
 </table>
@@ -108,12 +108,12 @@ Links a Google Cloud Storage bucket to a Firebase project.
 
 ```sql
 INSERT INTO firebase.storage.buckets_firebase (
-projectsId,
-bucketsId
+projects_id,
+buckets_id
 )
 SELECT 
-'{{ projectsId }}',
-'{{ bucketsId }}'
+'{{ projects_id }}',
+'{{ buckets_id }}'
 RETURNING
 name
 ;
@@ -124,11 +124,11 @@ name
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: buckets_firebase
   props:
-    - name: projectsId
-      value: "{{ projectsId }}"
+    - name: projects_id
+      value: "{{ projects_id }}"
       description: Required parameter for the buckets_firebase resource.
-    - name: bucketsId
-      value: "{{ bucketsId }}"
+    - name: buckets_id
+      value: "{{ buckets_id }}"
       description: Required parameter for the buckets_firebase resource.
 `}</CodeBlock>
 
@@ -150,8 +150,8 @@ Unlinks a linked Google Cloud Storage bucket from a Firebase project.
 
 ```sql
 DELETE FROM firebase.storage.buckets_firebase
-WHERE projectsId = '{{ projectsId }}' --required
-AND bucketsId = '{{ bucketsId }}' --required
+WHERE projects_id = '{{ projects_id }}' --required
+AND buckets_id = '{{ buckets_id }}' --required
 ;
 ```
 </TabItem>

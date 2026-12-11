@@ -78,6 +78,8 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
     defaultValue="stop"
     values={[
@@ -92,16 +94,16 @@ Stops watching resources through this channel.
 EXEC googleworkspace.drivev2.channels.stop 
 @@json=
 '{
-"resourceId": "{{ resourceId }}", 
-"id": "{{ id }}", 
-"resourceUri": "{{ resourceUri }}", 
-"params": "{{ params }}", 
-"kind": "{{ kind }}", 
-"payload": {{ payload }}, 
-"expiration": "{{ expiration }}", 
 "address": "{{ address }}", 
-"type": "{{ type }}", 
-"token": "{{ token }}"
+"expiration": "{{ expiration }}", 
+"id": "{{ id }}", 
+"kind": "{{ kind }}", 
+"params": "{{ params }}", 
+"payload": {{ payload }}, 
+"resourceId": "{{ resourceId }}", 
+"resourceUri": "{{ resourceUri }}", 
+"token": "{{ token }}", 
+"type": "{{ type }}"
 }'
 ;
 ```

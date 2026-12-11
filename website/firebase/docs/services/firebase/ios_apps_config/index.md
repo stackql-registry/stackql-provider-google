@@ -82,7 +82,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_config"><CopyableCode code="get_config" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-iosAppsId"><code>iosAppsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-ios_apps_id"><code>ios_apps_id</code></a></td>
     <td></td>
     <td>Gets the configuration artifact associated with the specified IosApp.</td>
 </tr>
@@ -102,15 +102,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-iosAppsId">
-    <td><CopyableCode code="iosAppsId" /></td>
+<tr id="parameter-ios_apps_id">
+    <td><CopyableCode code="ios_apps_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: iosAppsId)</td>
 </tr>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
 </tr>
 </tbody>
 </table>
@@ -132,8 +132,8 @@ SELECT
 configFileContents,
 configFilename
 FROM firebase.firebase.ios_apps_config
-WHERE projectsId = '{{ projectsId }}' -- required
-AND iosAppsId = '{{ iosAppsId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND ios_apps_id = '{{ ios_apps_id }}' -- required
 ;
 ```
 </TabItem>

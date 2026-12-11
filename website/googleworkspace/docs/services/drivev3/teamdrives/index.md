@@ -197,35 +197,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-teamDriveId"><code>teamDriveId</code></a></td>
-    <td><a href="#parameter-useDomainAdminAccess"><code>useDomainAdminAccess</code></a></td>
+    <td><a href="#parameter-team_drive_id"><code>team_drive_id</code></a></td>
+    <td><a href="#parameter-use_domain_admin_access"><code>use_domain_admin_access</code></a></td>
     <td>Deprecated: Use `drives.get` instead.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
-    <td><a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-useDomainAdminAccess"><code>useDomainAdminAccess</code></a>, <a href="#parameter-q"><code>q</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-q"><code>q</code></a>, <a href="#parameter-use_domain_admin_access"><code>use_domain_admin_access</code></a></td>
     <td>Deprecated: Use `drives.list` instead.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td></td>
     <td>Deprecated: Use `drives.create` instead.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-teamDriveId"><code>teamDriveId</code></a></td>
-    <td><a href="#parameter-useDomainAdminAccess"><code>useDomainAdminAccess</code></a></td>
+    <td><a href="#parameter-team_drive_id"><code>team_drive_id</code></a></td>
+    <td><a href="#parameter-use_domain_admin_access"><code>use_domain_admin_access</code></a></td>
     <td>Deprecated: Use `drives.update` instead.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-teamDriveId"><code>teamDriveId</code></a></td>
+    <td><a href="#parameter-team_drive_id"><code>team_drive_id</code></a></td>
     <td></td>
     <td>Deprecated: Use `drives.delete` instead.</td>
 </tr>
@@ -245,35 +245,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-teamDriveId">
-    <td><CopyableCode code="teamDriveId" /></td>
+<tr id="parameter-team_drive_id">
+    <td><CopyableCode code="team_drive_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: teamDriveId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 <tr id="parameter-q">
     <td><CopyableCode code="q" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-useDomainAdminAccess">
-    <td><CopyableCode code="useDomainAdminAccess" /></td>
+<tr id="parameter-use_domain_admin_access">
+    <td><CopyableCode code="use_domain_admin_access" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: useDomainAdminAccess)</td>
 </tr>
 </tbody>
 </table>
@@ -305,8 +305,8 @@ orgUnitId,
 restrictions,
 themeId
 FROM googleworkspace.drivev3.teamdrives
-WHERE teamDriveId = '{{ teamDriveId }}' -- required
-AND useDomainAdminAccess = '{{ useDomainAdminAccess }}'
+WHERE team_drive_id = '{{ team_drive_id }}' -- required
+AND use_domain_admin_access = '{{ use_domain_admin_access }}'
 ;
 ```
 </TabItem>
@@ -328,10 +328,10 @@ orgUnitId,
 restrictions,
 themeId
 FROM googleworkspace.drivev3.teamdrives
-WHERE pageToken = '{{ pageToken }}'
-AND pageSize = '{{ pageSize }}'
-AND useDomainAdminAccess = '{{ useDomainAdminAccess }}'
+WHERE page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 AND q = '{{ q }}'
+AND use_domain_admin_access = '{{ use_domain_admin_access }}'
 ;
 ```
 </TabItem>
@@ -353,32 +353,32 @@ Deprecated: Use `drives.create` instead.
 
 ```sql
 INSERT INTO googleworkspace.drivev3.teamdrives (
-data__id,
 data__backgroundImageFile,
-data__orgUnitId,
-data__kind,
-data__themeId,
-data__restrictions,
-data__name,
+data__backgroundImageLink,
 data__capabilities,
 data__colorRgb,
-data__backgroundImageLink,
 data__createdTime,
-requestId
+data__id,
+data__kind,
+data__name,
+data__orgUnitId,
+data__restrictions,
+data__themeId,
+request_id
 )
 SELECT 
-'{{ id }}',
 '{{ backgroundImageFile }}',
-'{{ orgUnitId }}',
-'{{ kind }}',
-'{{ themeId }}',
-'{{ restrictions }}',
-'{{ name }}',
+'{{ backgroundImageLink }}',
 '{{ capabilities }}',
 '{{ colorRgb }}',
-'{{ backgroundImageLink }}',
 '{{ createdTime }}',
-'{{ requestId }}'
+'{{ id }}',
+'{{ kind }}',
+'{{ name }}',
+'{{ orgUnitId }}',
+'{{ restrictions }}',
+'{{ themeId }}',
+'{{ request_id }}'
 RETURNING
 id,
 name,
@@ -399,88 +399,88 @@ themeId
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: teamdrives
   props:
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: request_id
+      value: "{{ request_id }}"
       description: Required parameter for the teamdrives resource.
-    - name: id
-      value: "{{ id }}"
-      description: |
-        The ID of this Team Drive which is also the ID of the top level folder of this Team Drive.
     - name: backgroundImageFile
       description: |
         The background image file for a Team Drive.
       value:
-        xCoordinate: {{ xCoordinate }}
         id: "{{ id }}"
-        yCoordinate: {{ yCoordinate }}
         width: {{ width }}
-    - name: orgUnitId
-      value: "{{ orgUnitId }}"
+        xCoordinate: {{ xCoordinate }}
+        yCoordinate: {{ yCoordinate }}
+    - name: backgroundImageLink
+      value: "{{ backgroundImageLink }}"
       description: |
-        The organizational unit of this shared drive. This field is only populated on \`drives.list\` responses when the \`useDomainAdminAccess\` parameter is set to \`true\`.
+        A short-lived link to this Team Drive's background image.
+    - name: capabilities
+      description: |
+        Capabilities the current user has on this Team Drive.
+      value:
+        canAddChildren: {{ canAddChildren }}
+        canChangeCopyRequiresWriterPermissionRestriction: {{ canChangeCopyRequiresWriterPermissionRestriction }}
+        canChangeDomainUsersOnlyRestriction: {{ canChangeDomainUsersOnlyRestriction }}
+        canChangeDownloadRestriction: {{ canChangeDownloadRestriction }}
+        canChangeSharingFoldersRequiresOrganizerPermissionRestriction: {{ canChangeSharingFoldersRequiresOrganizerPermissionRestriction }}
+        canChangeTeamDriveBackground: {{ canChangeTeamDriveBackground }}
+        canChangeTeamMembersOnlyRestriction: {{ canChangeTeamMembersOnlyRestriction }}
+        canComment: {{ canComment }}
+        canCopy: {{ canCopy }}
+        canDeleteChildren: {{ canDeleteChildren }}
+        canDeleteTeamDrive: {{ canDeleteTeamDrive }}
+        canDownload: {{ canDownload }}
+        canEdit: {{ canEdit }}
+        canListChildren: {{ canListChildren }}
+        canManageMembers: {{ canManageMembers }}
+        canReadRevisions: {{ canReadRevisions }}
+        canRemoveChildren: {{ canRemoveChildren }}
+        canRename: {{ canRename }}
+        canRenameTeamDrive: {{ canRenameTeamDrive }}
+        canResetTeamDriveRestrictions: {{ canResetTeamDriveRestrictions }}
+        canShare: {{ canShare }}
+        canTrashChildren: {{ canTrashChildren }}
+    - name: colorRgb
+      value: "{{ colorRgb }}"
+      description: |
+        The color of this Team Drive as an RGB hex string. It can only be set on a \`drive.teamdrives.update\` request that does not set \`themeId\`.
+    - name: createdTime
+      value: "{{ createdTime }}"
+      description: |
+        The time at which the Team Drive was created (RFC 3339 date-time).
+    - name: id
+      value: "{{ id }}"
+      description: |
+        The ID of this Team Drive which is also the ID of the top level folder of this Team Drive.
     - name: kind
       value: "{{ kind }}"
       description: |
         Identifies what kind of resource this is. Value: the fixed string \`"drive#teamDrive"\`.
       default: drive#teamDrive
-    - name: themeId
-      value: "{{ themeId }}"
-      description: |
-        The ID of the theme from which the background image and color will be set. The set of possible \`teamDriveThemes\` can be retrieved from a \`drive.about.get\` response. When not specified on a \`drive.teamdrives.create\` request, a random theme is chosen from which the background image and color are set. This is a write-only field; it can only be set on requests that don't set \`colorRgb\` or \`backgroundImageFile\`.
-    - name: restrictions
-      description: |
-        A set of restrictions that apply to this Team Drive or items inside this Team Drive.
-      value:
-        domainUsersOnly: {{ domainUsersOnly }}
-        teamMembersOnly: {{ teamMembersOnly }}
-        adminManagedRestrictions: {{ adminManagedRestrictions }}
-        copyRequiresWriterPermission: {{ copyRequiresWriterPermission }}
-        sharingFoldersRequiresOrganizerPermission: {{ sharingFoldersRequiresOrganizerPermission }}
-        downloadRestriction:
-          restrictedForReaders: {{ restrictedForReaders }}
-          restrictedForWriters: {{ restrictedForWriters }}
     - name: name
       value: "{{ name }}"
       description: |
         The name of this Team Drive.
-    - name: capabilities
+    - name: orgUnitId
+      value: "{{ orgUnitId }}"
       description: |
-        Capabilities the current user has on this Team Drive.
+        The organizational unit of this shared drive. This field is only populated on \`drives.list\` responses when the \`useDomainAdminAccess\` parameter is set to \`true\`.
+    - name: restrictions
+      description: |
+        A set of restrictions that apply to this Team Drive or items inside this Team Drive.
       value:
-        canChangeSharingFoldersRequiresOrganizerPermissionRestriction: {{ canChangeSharingFoldersRequiresOrganizerPermissionRestriction }}
-        canComment: {{ canComment }}
-        canResetTeamDriveRestrictions: {{ canResetTeamDriveRestrictions }}
-        canCopy: {{ canCopy }}
-        canShare: {{ canShare }}
-        canDeleteChildren: {{ canDeleteChildren }}
-        canRename: {{ canRename }}
-        canReadRevisions: {{ canReadRevisions }}
-        canChangeTeamMembersOnlyRestriction: {{ canChangeTeamMembersOnlyRestriction }}
-        canListChildren: {{ canListChildren }}
-        canChangeDomainUsersOnlyRestriction: {{ canChangeDomainUsersOnlyRestriction }}
-        canChangeDownloadRestriction: {{ canChangeDownloadRestriction }}
-        canRenameTeamDrive: {{ canRenameTeamDrive }}
-        canDeleteTeamDrive: {{ canDeleteTeamDrive }}
-        canDownload: {{ canDownload }}
-        canChangeTeamDriveBackground: {{ canChangeTeamDriveBackground }}
-        canRemoveChildren: {{ canRemoveChildren }}
-        canEdit: {{ canEdit }}
-        canTrashChildren: {{ canTrashChildren }}
-        canAddChildren: {{ canAddChildren }}
-        canManageMembers: {{ canManageMembers }}
-        canChangeCopyRequiresWriterPermissionRestriction: {{ canChangeCopyRequiresWriterPermissionRestriction }}
-    - name: colorRgb
-      value: "{{ colorRgb }}"
+        adminManagedRestrictions: {{ adminManagedRestrictions }}
+        copyRequiresWriterPermission: {{ copyRequiresWriterPermission }}
+        domainUsersOnly: {{ domainUsersOnly }}
+        downloadRestriction:
+          restrictedForReaders: {{ restrictedForReaders }}
+          restrictedForWriters: {{ restrictedForWriters }}
+        sharingFoldersRequiresOrganizerPermission: {{ sharingFoldersRequiresOrganizerPermission }}
+        teamMembersOnly: {{ teamMembersOnly }}
+    - name: themeId
+      value: "{{ themeId }}"
       description: |
-        The color of this Team Drive as an RGB hex string. It can only be set on a \`drive.teamdrives.update\` request that does not set \`themeId\`.
-    - name: backgroundImageLink
-      value: "{{ backgroundImageLink }}"
-      description: |
-        A short-lived link to this Team Drive's background image.
-    - name: createdTime
-      value: "{{ createdTime }}"
-      description: |
-        The time at which the Team Drive was created (RFC 3339 date-time).
+        The ID of the theme from which the background image and color will be set. The set of possible \`teamDriveThemes\` can be retrieved from a \`drive.about.get\` response. When not specified on a \`drive.teamdrives.create\` request, a random theme is chosen from which the background image and color are set. This is a write-only field; it can only be set on requests that don't set \`colorRgb\` or \`backgroundImageFile\`.
 `}</CodeBlock>
 
 </TabItem>
@@ -502,20 +502,20 @@ Deprecated: Use `drives.update` instead.
 ```sql
 UPDATE googleworkspace.drivev3.teamdrives
 SET 
-data__id = '{{ id }}',
 data__backgroundImageFile = '{{ backgroundImageFile }}',
-data__orgUnitId = '{{ orgUnitId }}',
-data__kind = '{{ kind }}',
-data__themeId = '{{ themeId }}',
-data__restrictions = '{{ restrictions }}',
-data__name = '{{ name }}',
+data__backgroundImageLink = '{{ backgroundImageLink }}',
 data__capabilities = '{{ capabilities }}',
 data__colorRgb = '{{ colorRgb }}',
-data__backgroundImageLink = '{{ backgroundImageLink }}',
-data__createdTime = '{{ createdTime }}'
+data__createdTime = '{{ createdTime }}',
+data__id = '{{ id }}',
+data__kind = '{{ kind }}',
+data__name = '{{ name }}',
+data__orgUnitId = '{{ orgUnitId }}',
+data__restrictions = '{{ restrictions }}',
+data__themeId = '{{ themeId }}'
 WHERE 
-teamDriveId = '{{ teamDriveId }}' --required
-AND useDomainAdminAccess = {{ useDomainAdminAccess}}
+team_drive_id = '{{ team_drive_id }}' --required
+AND use_domain_admin_access = {{ use_domain_admin_access}}
 RETURNING
 id,
 name,
@@ -547,7 +547,7 @@ Deprecated: Use `drives.delete` instead.
 
 ```sql
 DELETE FROM googleworkspace.drivev3.teamdrives
-WHERE teamDriveId = '{{ teamDriveId }}' --required
+WHERE team_drive_id = '{{ team_drive_id }}' --required
 ;
 ```
 </TabItem>

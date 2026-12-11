@@ -53,7 +53,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#update_label_enabled_app_settings"><CopyableCode code="update_label_enabled_app_settings" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-labelsId"><code>labelsId</code></a></td>
+    <td><a href="#parameter-labels_id"><code>labels_id</code></a></td>
     <td></td>
     <td>Updates a label's `EnabledAppSettings`. Enabling a label in a Google Workspace app allows it to be used in that app. This change isn't revisioned, doesn't require publishing, and takes effect immediately.</td>
 </tr>
@@ -73,10 +73,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-labelsId">
-    <td><CopyableCode code="labelsId" /></td>
+<tr id="parameter-labels_id">
+    <td><CopyableCode code="labels_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: labelsId)</td>
 </tr>
 </tbody>
 </table>
@@ -96,12 +96,12 @@ Updates a label's `EnabledAppSettings`. Enabling a label in a Google Workspace a
 ```sql
 UPDATE googleworkspace.drivelabelsv2.labels_label_enabled_app_settings
 SET 
-data__useAdminAccess = {{ useAdminAccess }},
+data__enabledAppSettings = '{{ enabledAppSettings }}',
 data__languageCode = '{{ languageCode }}',
-data__view = '{{ view }}',
-data__enabledAppSettings = '{{ enabledAppSettings }}'
+data__useAdminAccess = {{ useAdminAccess }},
+data__view = '{{ view }}'
 WHERE 
-labelsId = '{{ labelsId }}' --required
+labels_id = '{{ labels_id }}' --required
 RETURNING
 id,
 name,

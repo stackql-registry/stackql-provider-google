@@ -51,6 +51,20 @@ The following methods are available for this resource:
 </thead>
 <tbody>
 <tr>
+    <td><a href="#exchange_app_attest_assertion"><CopyableCode code="exchange_app_attest_assertion" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-oauthClientsId"><code>oauthClientsId</code></a></td>
+    <td></td>
+    <td>Accepts an App Attest assertion and an artifact previously obtained from ExchangeAppAttestAttestation and verifies those with Apple. If valid, returns an AppCheckToken.</td>
+</tr>
+<tr>
+    <td><a href="#exchange_app_attest_attestation"><CopyableCode code="exchange_app_attest_attestation" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-oauthClientsId"><code>oauthClientsId</code></a></td>
+    <td></td>
+    <td>Accepts an App Attest CBOR attestation and verifies it with Apple using your preconfigured team and bundle IDs. If valid, returns an attestation artifact that can later be exchanged for an AppCheckToken using ExchangeAppAttestAssertion. For convenience and performance, this method's response object will also contain an AppCheckToken (if the verification is successful).</td>
+</tr>
+<tr>
     <td><a href="#exchange_debug_token"><CopyableCode code="exchange_debug_token" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-oauthClientsId"><code>oauthClientsId</code></a></td>
@@ -63,20 +77,6 @@ The following methods are available for this resource:
     <td><a href="#parameter-oauthClientsId"><code>oauthClientsId</code></a></td>
     <td></td>
     <td>Generates a challenge that protects the integrity of an immediately following call to ExchangeAppAttestAttestation or ExchangeAppAttestAssertion. A challenge should not be reused for multiple calls.</td>
-</tr>
-<tr>
-    <td><a href="#exchange_app_attest_attestation"><CopyableCode code="exchange_app_attest_attestation" /></a></td>
-    <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-oauthClientsId"><code>oauthClientsId</code></a></td>
-    <td></td>
-    <td>Accepts an App Attest CBOR attestation and verifies it with Apple using your preconfigured team and bundle IDs. If valid, returns an attestation artifact that can later be exchanged for an AppCheckToken using ExchangeAppAttestAssertion. For convenience and performance, this method's response object will also contain an AppCheckToken (if the verification is successful).</td>
-</tr>
-<tr>
-    <td><a href="#exchange_app_attest_assertion"><CopyableCode code="exchange_app_attest_assertion" /></a></td>
-    <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-oauthClientsId"><code>oauthClientsId</code></a></td>
-    <td></td>
-    <td>Accepts an App Attest assertion and an artifact previously obtained from ExchangeAppAttestAttestation and verifies those with Apple. If valid, returns an AppCheckToken.</td>
 </tr>
 </tbody>
 </table>
@@ -104,15 +104,51 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
-    defaultValue="exchange_debug_token"
+    defaultValue="exchange_app_attest_assertion"
     values={[
-        { label: 'exchange_debug_token', value: 'exchange_debug_token' },
-        { label: 'generate_app_attest_challenge', value: 'generate_app_attest_challenge' },
+        { label: 'exchange_app_attest_assertion', value: 'exchange_app_attest_assertion' },
         { label: 'exchange_app_attest_attestation', value: 'exchange_app_attest_attestation' },
-        { label: 'exchange_app_attest_assertion', value: 'exchange_app_attest_assertion' }
+        { label: 'exchange_debug_token', value: 'exchange_debug_token' },
+        { label: 'generate_app_attest_challenge', value: 'generate_app_attest_challenge' }
     ]}
 >
+<TabItem value="exchange_app_attest_assertion">
+
+Accepts an App Attest assertion and an artifact previously obtained from ExchangeAppAttestAttestation and verifies those with Apple. If valid, returns an AppCheckToken.
+
+```sql
+EXEC firebase.appcheck.oauth_clients.exchange_app_attest_assertion 
+@oauthClientsId='{{ oauthClientsId }}' --required 
+@@json=
+'{
+"artifact": "{{ artifact }}", 
+"assertion": "{{ assertion }}", 
+"challenge": "{{ challenge }}", 
+"limitedUse": {{ limitedUse }}
+}'
+;
+```
+</TabItem>
+<TabItem value="exchange_app_attest_attestation">
+
+Accepts an App Attest CBOR attestation and verifies it with Apple using your preconfigured team and bundle IDs. If valid, returns an attestation artifact that can later be exchanged for an AppCheckToken using ExchangeAppAttestAssertion. For convenience and performance, this method's response object will also contain an AppCheckToken (if the verification is successful).
+
+```sql
+EXEC firebase.appcheck.oauth_clients.exchange_app_attest_attestation 
+@oauthClientsId='{{ oauthClientsId }}' --required 
+@@json=
+'{
+"attestationStatement": "{{ attestationStatement }}", 
+"challenge": "{{ challenge }}", 
+"keyId": "{{ keyId }}", 
+"limitedUse": {{ limitedUse }}
+}'
+;
+```
+</TabItem>
 <TabItem value="exchange_debug_token">
 
 Validates a debug token secret that you have previously created using CreateDebugToken. If valid, returns an AppCheckToken. Note that a restrictive quota is enforced on this method to prevent accidental exposure of the app to abuse.
@@ -135,40 +171,6 @@ Generates a challenge that protects the integrity of an immediately following ca
 ```sql
 EXEC firebase.appcheck.oauth_clients.generate_app_attest_challenge 
 @oauthClientsId='{{ oauthClientsId }}' --required
-;
-```
-</TabItem>
-<TabItem value="exchange_app_attest_attestation">
-
-Accepts an App Attest CBOR attestation and verifies it with Apple using your preconfigured team and bundle IDs. If valid, returns an attestation artifact that can later be exchanged for an AppCheckToken using ExchangeAppAttestAssertion. For convenience and performance, this method's response object will also contain an AppCheckToken (if the verification is successful).
-
-```sql
-EXEC firebase.appcheck.oauth_clients.exchange_app_attest_attestation 
-@oauthClientsId='{{ oauthClientsId }}' --required 
-@@json=
-'{
-"keyId": "{{ keyId }}", 
-"attestationStatement": "{{ attestationStatement }}", 
-"challenge": "{{ challenge }}", 
-"limitedUse": {{ limitedUse }}
-}'
-;
-```
-</TabItem>
-<TabItem value="exchange_app_attest_assertion">
-
-Accepts an App Attest assertion and an artifact previously obtained from ExchangeAppAttestAttestation and verifies those with Apple. If valid, returns an AppCheckToken.
-
-```sql
-EXEC firebase.appcheck.oauth_clients.exchange_app_attest_assertion 
-@oauthClientsId='{{ oauthClientsId }}' --required 
-@@json=
-'{
-"challenge": "{{ challenge }}", 
-"limitedUse": {{ limitedUse }}, 
-"artifact": "{{ artifact }}", 
-"assertion": "{{ assertion }}"
-}'
 ;
 ```
 </TabItem>

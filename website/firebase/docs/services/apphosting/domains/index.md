@@ -134,6 +134,76 @@ The following fields are returned by `SELECT` queries:
     </tr>
 </thead>
 <tbody>
+<tr>
+    <td><CopyableCode code="name" /></td>
+    <td><code>string</code></td>
+    <td>Identifier. The resource name of the domain, e.g. `/projects/p/locations/l/backends/b/domains/foo.com`</td>
+</tr>
+<tr>
+    <td><CopyableCode code="annotations" /></td>
+    <td><code>object</code></td>
+    <td>Optional. Annotations as key value pairs.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="createTime" /></td>
+    <td><code>string (google-datetime)</code></td>
+    <td>Output only. Time at which the domain was created.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="customDomainStatus" /></td>
+    <td><code>object</code></td>
+    <td>Output only. Represents the state and configuration of a `CUSTOM` type domain. It is only present on Domains of that type. (id: CustomDomainStatus)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="deleteTime" /></td>
+    <td><code>string (google-datetime)</code></td>
+    <td>Output only. Time at which the domain was deleted.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="disabled" /></td>
+    <td><code>boolean</code></td>
+    <td>Optional. Whether the domain is disabled. Defaults to false.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="displayName" /></td>
+    <td><code>string</code></td>
+    <td>Optional. Mutable human-readable name for the domain. 63 character limit. e.g. `prod domain`.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="etag" /></td>
+    <td><code>string</code></td>
+    <td>Output only. Server-computed checksum based on other values; may be sent on update or delete to ensure operation is done on expected resource.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="labels" /></td>
+    <td><code>object</code></td>
+    <td>Optional. Labels as key value pairs.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="reconciling" /></td>
+    <td><code>boolean</code></td>
+    <td>Output only. A field that, if true, indicates that the build has an ongoing LRO.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="serve" /></td>
+    <td><code>object</code></td>
+    <td>Optional. The serving behavior of the domain. If specified, the domain will serve content other than its backend's live content. (id: ServingBehavior)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="type" /></td>
+    <td><code>string</code></td>
+    <td>Output only. The type of the domain. (TYPE_UNSPECIFIED, DEFAULT, CUSTOM)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="uid" /></td>
+    <td><code>string</code></td>
+    <td>Output only. System-assigned, unique identifier.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="updateTime" /></td>
+    <td><code>string (google-datetime)</code></td>
+    <td>Output only. Time at which the domain was last updated.</td>
+</tr>
 </tbody>
 </table>
 </TabItem>
@@ -157,36 +227,36 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-backendsId"><code>backendsId</code></a>, <a href="#parameter-domainsId"><code>domainsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-backends_id"><code>backends_id</code></a>, <a href="#parameter-domains_id"><code>domains_id</code></a></td>
     <td></td>
     <td>Gets information about a domain.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-backendsId"><code>backendsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-showDeleted"><code>showDeleted</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-backends_id"><code>backends_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-show_deleted"><code>show_deleted</code></a></td>
     <td>Lists domains of a backend.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-backendsId"><code>backendsId</code></a></td>
-    <td><a href="#parameter-domainId"><code>domainId</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-backends_id"><code>backends_id</code></a></td>
+    <td><a href="#parameter-domain_id"><code>domain_id</code></a>, <a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Links a new domain to a backend.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-backendsId"><code>backendsId</code></a>, <a href="#parameter-domainsId"><code>domainsId</code></a></td>
-    <td><a href="#parameter-allowMissing"><code>allowMissing</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a>, <a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-backends_id"><code>backends_id</code></a>, <a href="#parameter-domains_id"><code>domains_id</code></a></td>
+    <td><a href="#parameter-allow_missing"><code>allow_missing</code></a>, <a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Updates the information for a single domain.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-backendsId"><code>backendsId</code></a>, <a href="#parameter-domainsId"><code>domainsId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-etag"><code>etag</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-backends_id"><code>backends_id</code></a>, <a href="#parameter-domains_id"><code>domains_id</code></a></td>
+    <td><a href="#parameter-etag"><code>etag</code></a>, <a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Deletes a single domain.</td>
 </tr>
 </tbody>
@@ -205,35 +275,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-backendsId">
-    <td><CopyableCode code="backendsId" /></td>
+<tr id="parameter-backends_id">
+    <td><CopyableCode code="backends_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: backendsId)</td>
 </tr>
-<tr id="parameter-domainsId">
-    <td><CopyableCode code="domainsId" /></td>
+<tr id="parameter-domains_id">
+    <td><CopyableCode code="domains_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: domainsId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
 </tr>
-<tr id="parameter-allowMissing">
-    <td><CopyableCode code="allowMissing" /></td>
+<tr id="parameter-allow_missing">
+    <td><CopyableCode code="allow_missing" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: allowMissing)</td>
 </tr>
-<tr id="parameter-domainId">
-    <td><CopyableCode code="domainId" /></td>
+<tr id="parameter-domain_id">
+    <td><CopyableCode code="domain_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: domainId)</td>
 </tr>
 <tr id="parameter-etag">
     <td><CopyableCode code="etag" /></td>
@@ -245,40 +315,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-showDeleted">
-    <td><CopyableCode code="showDeleted" /></td>
+<tr id="parameter-show_deleted">
+    <td><CopyableCode code="show_deleted" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: showDeleted)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
-<tr id="parameter-validateOnly">
-    <td><CopyableCode code="validateOnly" /></td>
+<tr id="parameter-validate_only">
+    <td><CopyableCode code="validate_only" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: validateOnly)</td>
 </tr>
 </tbody>
 </table>
@@ -313,10 +383,10 @@ type,
 uid,
 updateTime
 FROM firebase.apphosting.domains
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND backendsId = '{{ backendsId }}' -- required
-AND domainsId = '{{ domainsId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND backends_id = '{{ backends_id }}' -- required
+AND domains_id = '{{ domains_id }}' -- required
 ;
 ```
 </TabItem>
@@ -326,16 +396,29 @@ Lists domains of a backend.
 
 ```sql
 SELECT
-*
+name,
+annotations,
+createTime,
+customDomainStatus,
+deleteTime,
+disabled,
+displayName,
+etag,
+labels,
+reconciling,
+serve,
+type,
+uid,
+updateTime
 FROM firebase.apphosting.domains
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND backendsId = '{{ backendsId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND backends_id = '{{ backends_id }}' -- required
 AND filter = '{{ filter }}'
-AND showDeleted = '{{ showDeleted }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND show_deleted = '{{ show_deleted }}'
 ;
 ```
 </TabItem>
@@ -357,32 +440,32 @@ Links a new domain to a backend.
 
 ```sql
 INSERT INTO firebase.apphosting.domains (
-data__labels,
-data__disabled,
-data__name,
-data__displayName,
-data__serve,
 data__annotations,
-projectsId,
-locationsId,
-backendsId,
-domainId,
-validateOnly,
-requestId
+data__disabled,
+data__displayName,
+data__labels,
+data__name,
+data__serve,
+projects_id,
+locations_id,
+backends_id,
+domain_id,
+request_id,
+validate_only
 )
 SELECT 
-'{{ labels }}',
-{{ disabled }},
-'{{ name }}',
-'{{ displayName }}',
-'{{ serve }}',
 '{{ annotations }}',
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ backendsId }}',
-'{{ domainId }}',
-'{{ validateOnly }}',
-'{{ requestId }}'
+{{ disabled }},
+'{{ displayName }}',
+'{{ labels }}',
+'{{ name }}',
+'{{ serve }}',
+'{{ projects_id }}',
+'{{ locations_id }}',
+'{{ backends_id }}',
+'{{ domain_id }}',
+'{{ request_id }}',
+'{{ validate_only }}'
 RETURNING
 name,
 done,
@@ -397,31 +480,35 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: domains
   props:
-    - name: projectsId
-      value: "{{ projectsId }}"
+    - name: projects_id
+      value: "{{ projects_id }}"
       description: Required parameter for the domains resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
+    - name: locations_id
+      value: "{{ locations_id }}"
       description: Required parameter for the domains resource.
-    - name: backendsId
-      value: "{{ backendsId }}"
+    - name: backends_id
+      value: "{{ backends_id }}"
       description: Required parameter for the domains resource.
-    - name: labels
-      value: "{{ labels }}"
+    - name: annotations
+      value: "{{ annotations }}"
       description: |
-        Optional. Labels as key value pairs.
+        Optional. Annotations as key value pairs.
     - name: disabled
       value: {{ disabled }}
       description: |
         Optional. Whether the domain is disabled. Defaults to false.
-    - name: name
-      value: "{{ name }}"
-      description: |
-        Identifier. The resource name of the domain, e.g. \`/projects/p/locations/l/backends/b/domains/foo.com\`
     - name: displayName
       value: "{{ displayName }}"
       description: |
         Optional. Mutable human-readable name for the domain. 63 character limit. e.g. \`prod domain\`.
+    - name: labels
+      value: "{{ labels }}"
+      description: |
+        Optional. Labels as key value pairs.
+    - name: name
+      value: "{{ name }}"
+      description: |
+        Identifier. The resource name of the domain, e.g. \`/projects/p/locations/l/backends/b/domains/foo.com\`
     - name: serve
       description: |
         Optional. The serving behavior of the domain. If specified, the domain will serve content other than its backend's live content.
@@ -429,16 +516,12 @@ response
         redirect:
           status: "{{ status }}"
           uri: "{{ uri }}"
-    - name: annotations
-      value: "{{ annotations }}"
-      description: |
-        Optional. Annotations as key value pairs.
-    - name: domainId
-      value: "{{ domainId }}"
-    - name: validateOnly
-      value: {{ validateOnly }}
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: domain_id
+      value: "{{ domain_id }}"
+    - name: request_id
+      value: "{{ request_id }}"
+    - name: validate_only
+      value: {{ validate_only }}
 `}</CodeBlock>
 
 </TabItem>
@@ -460,21 +543,21 @@ Updates the information for a single domain.
 ```sql
 UPDATE firebase.apphosting.domains
 SET 
-data__labels = '{{ labels }}',
+data__annotations = '{{ annotations }}',
 data__disabled = {{ disabled }},
-data__name = '{{ name }}',
 data__displayName = '{{ displayName }}',
-data__serve = '{{ serve }}',
-data__annotations = '{{ annotations }}'
+data__labels = '{{ labels }}',
+data__name = '{{ name }}',
+data__serve = '{{ serve }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND backendsId = '{{ backendsId }}' --required
-AND domainsId = '{{ domainsId }}' --required
-AND allowMissing = {{ allowMissing}}
-AND validateOnly = {{ validateOnly}}
-AND requestId = '{{ requestId}}'
-AND updateMask = '{{ updateMask}}'
+projects_id = '{{ projects_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND backends_id = '{{ backends_id }}' --required
+AND domains_id = '{{ domains_id }}' --required
+AND allow_missing = {{ allow_missing}}
+AND request_id = '{{ request_id}}'
+AND update_mask = '{{ update_mask}}'
+AND validate_only = {{ validate_only}}
 RETURNING
 name,
 done,
@@ -500,13 +583,13 @@ Deletes a single domain.
 
 ```sql
 DELETE FROM firebase.apphosting.domains
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND backendsId = '{{ backendsId }}' --required
-AND domainsId = '{{ domainsId }}' --required
-AND requestId = '{{ requestId }}'
+WHERE projects_id = '{{ projects_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND backends_id = '{{ backends_id }}' --required
+AND domains_id = '{{ domains_id }}' --required
 AND etag = '{{ etag }}'
-AND validateOnly = '{{ validateOnly }}'
+AND request_id = '{{ request_id }}'
+AND validate_only = '{{ validate_only }}'
 ;
 ```
 </TabItem>
