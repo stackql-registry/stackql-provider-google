@@ -87,7 +87,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_environments_keystores_aliases_get_certificate"><CopyableCode code="organizations_environments_keystores_aliases_get_certificate" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-keystoresId"><code>keystoresId</code></a>, <a href="#parameter-aliasesId"><code>aliasesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-keystores_id"><code>keystores_id</code></a>, <a href="#parameter-aliases_id"><code>aliases_id</code></a></td>
     <td></td>
     <td>Gets the certificate from an alias in PEM-encoded form.</td>
 </tr>
@@ -107,25 +107,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-aliasesId">
-    <td><CopyableCode code="aliasesId" /></td>
+<tr id="parameter-aliases_id">
+    <td><CopyableCode code="aliases_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: aliasesId)</td>
 </tr>
-<tr id="parameter-environmentsId">
-    <td><CopyableCode code="environmentsId" /></td>
+<tr id="parameter-environments_id">
+    <td><CopyableCode code="environments_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: environmentsId)</td>
 </tr>
-<tr id="parameter-keystoresId">
-    <td><CopyableCode code="keystoresId" /></td>
+<tr id="parameter-keystores_id">
+    <td><CopyableCode code="keystores_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: keystoresId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
 </tbody>
 </table>
@@ -148,10 +148,10 @@ contentType,
 data,
 extensions
 FROM google.apigee.aliases_certificate
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND environmentsId = '{{ environmentsId }}' -- required
-AND keystoresId = '{{ keystoresId }}' -- required
-AND aliasesId = '{{ aliasesId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND environments_id = '{{ environments_id }}' -- required
+AND keystores_id = '{{ keystores_id }}' -- required
+AND aliases_id = '{{ aliases_id }}' -- required
 ;
 ```
 </TabItem>

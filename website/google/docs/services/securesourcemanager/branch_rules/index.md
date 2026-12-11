@@ -247,36 +247,36 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-repositoriesId"><code>repositoriesId</code></a>, <a href="#parameter-branchRulesId"><code>branchRulesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-repositories_id"><code>repositories_id</code></a>, <a href="#parameter-branch_rules_id"><code>branch_rules_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>GetBranchRule gets a branch rule.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-repositoriesId"><code>repositoriesId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-repositories_id"><code>repositories_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>ListBranchRules lists branch rules in a given repository.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-repositoriesId"><code>repositoriesId</code></a></td>
-    <td><a href="#parameter-branchRuleId"><code>branchRuleId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-repositories_id"><code>repositories_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-branch_rule_id"><code>branch_rule_id</code></a></td>
     <td>CreateBranchRule creates a branch rule in a given repository.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-repositoriesId"><code>repositoriesId</code></a>, <a href="#parameter-branchRulesId"><code>branchRulesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-repositories_id"><code>repositories_id</code></a>, <a href="#parameter-branch_rules_id"><code>branch_rules_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>UpdateBranchRule updates a branch rule.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-repositoriesId"><code>repositoriesId</code></a>, <a href="#parameter-branchRulesId"><code>branchRulesId</code></a></td>
-    <td><a href="#parameter-allowMissing"><code>allowMissing</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-repositories_id"><code>repositories_id</code></a>, <a href="#parameter-branch_rules_id"><code>branch_rules_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-allow_missing"><code>allow_missing</code></a></td>
     <td>DeleteBranchRule deletes a branch rule.</td>
 </tr>
 </tbody>
@@ -295,55 +295,55 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-branchRulesId">
-    <td><CopyableCode code="branchRulesId" /></td>
+<tr id="parameter-branch_rules_id">
+    <td><CopyableCode code="branch_rules_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: branchRulesId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-repositoriesId">
-    <td><CopyableCode code="repositoriesId" /></td>
+<tr id="parameter-repositories_id">
+    <td><CopyableCode code="repositories_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: repositoriesId)</td>
 </tr>
-<tr id="parameter-allowMissing">
-    <td><CopyableCode code="allowMissing" /></td>
+<tr id="parameter-allow_missing">
+    <td><CopyableCode code="allow_missing" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: allowMissing)</td>
 </tr>
-<tr id="parameter-branchRuleId">
-    <td><CopyableCode code="branchRuleId" /></td>
+<tr id="parameter-branch_rule_id">
+    <td><CopyableCode code="branch_rule_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: branchRuleId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
-<tr id="parameter-validateOnly">
-    <td><CopyableCode code="validateOnly" /></td>
+<tr id="parameter-validate_only">
+    <td><CopyableCode code="validate_only" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: validateOnly)</td>
 </tr>
 </tbody>
 </table>
@@ -380,10 +380,10 @@ requiredStatusChecks,
 uid,
 updateTime
 FROM google.securesourcemanager.branch_rules
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND repositoriesId = '{{ repositoriesId }}' -- required
-AND branchRulesId = '{{ branchRulesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND repositories_id = '{{ repositories_id }}' -- required
+AND branch_rules_id = '{{ branch_rules_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -410,11 +410,11 @@ requiredStatusChecks,
 uid,
 updateTime
 FROM google.securesourcemanager.branch_rules
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND repositoriesId = '{{ repositoriesId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND repositories_id = '{{ repositories_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -449,10 +449,10 @@ data__requireCommentsResolved,
 data__requireLinearHistory,
 data__requirePullRequest,
 data__requiredStatusChecks,
+locations_id,
+repositories_id,
 projectsId,
-locationsId,
-repositoriesId,
-branchRuleId
+branch_rule_id
 )
 SELECT 
 {{ allowStaleReviews }},
@@ -468,10 +468,10 @@ SELECT
 {{ requireLinearHistory }},
 {{ requirePullRequest }},
 '{{ requiredStatusChecks }}',
+'{{ locations_id }}',
+'{{ repositories_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ repositoriesId }}',
-'{{ branchRuleId }}'
+'{{ branch_rule_id }}'
 RETURNING
 name,
 done,
@@ -486,14 +486,14 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: branch_rules
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the branch_rules resource.
+    - name: repositories_id
+      value: "{{ repositories_id }}"
+      description: Required parameter for the branch_rules resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the branch_rules resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the branch_rules resource.
-    - name: repositoriesId
-      value: "{{ repositoriesId }}"
       description: Required parameter for the branch_rules resource.
     - name: allowStaleReviews
       value: {{ allowStaleReviews }}
@@ -548,8 +548,8 @@ response
         Optional. List of required status checks before merging to the branch.
       value:
         - context: "{{ context }}"
-    - name: branchRuleId
-      value: "{{ branchRuleId }}"
+    - name: branch_rule_id
+      value: "{{ branch_rule_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -585,12 +585,12 @@ data__requireLinearHistory = {{ requireLinearHistory }},
 data__requirePullRequest = {{ requirePullRequest }},
 data__requiredStatusChecks = '{{ requiredStatusChecks }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND repositoriesId = '{{ repositoriesId }}' --required
-AND branchRulesId = '{{ branchRulesId }}' --required
-AND updateMask = '{{ updateMask}}'
-AND validateOnly = {{ validateOnly}}
+locations_id = '{{ locations_id }}' --required
+AND repositories_id = '{{ repositories_id }}' --required
+AND branch_rules_id = '{{ branch_rules_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
+AND validate_only = {{ validate_only}}
 RETURNING
 name,
 done,
@@ -616,11 +616,11 @@ DeleteBranchRule deletes a branch rule.
 
 ```sql
 DELETE FROM google.securesourcemanager.branch_rules
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND repositoriesId = '{{ repositoriesId }}' --required
-AND branchRulesId = '{{ branchRulesId }}' --required
-AND allowMissing = '{{ allowMissing }}'
+WHERE locations_id = '{{ locations_id }}' --required
+AND repositories_id = '{{ repositories_id }}' --required
+AND branch_rules_id = '{{ branch_rules_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND allow_missing = '{{ allow_missing }}'
 ;
 ```
 </TabItem>

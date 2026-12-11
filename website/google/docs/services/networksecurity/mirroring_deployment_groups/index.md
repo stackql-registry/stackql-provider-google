@@ -197,36 +197,36 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_mirroring_deployment_groups_get"><CopyableCode code="projects_locations_mirroring_deployment_groups_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-mirroringDeploymentGroupsId"><code>mirroringDeploymentGroupsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-mirroring_deployment_groups_id"><code>mirroring_deployment_groups_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a specific deployment group. See https://google.aip.dev/131.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_mirroring_deployment_groups_list"><CopyableCode code="projects_locations_mirroring_deployment_groups_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists deployment groups in a given project and location. See https://google.aip.dev/132.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_mirroring_deployment_groups_create"><CopyableCode code="projects_locations_mirroring_deployment_groups_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-mirroringDeploymentGroupId"><code>mirroringDeploymentGroupId</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-mirroring_deployment_group_id"><code>mirroring_deployment_group_id</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Creates a deployment group in a given project and location. See https://google.aip.dev/133.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_mirroring_deployment_groups_patch"><CopyableCode code="projects_locations_mirroring_deployment_groups_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-mirroringDeploymentGroupsId"><code>mirroringDeploymentGroupsId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-mirroring_deployment_groups_id"><code>mirroring_deployment_groups_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a deployment group. See https://google.aip.dev/134.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_mirroring_deployment_groups_delete"><CopyableCode code="projects_locations_mirroring_deployment_groups_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-mirroringDeploymentGroupsId"><code>mirroringDeploymentGroupsId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-mirroring_deployment_groups_id"><code>mirroring_deployment_groups_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes a deployment group. See https://google.aip.dev/135.</td>
 </tr>
 </tbody>
@@ -245,55 +245,55 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
-<tr id="parameter-mirroringDeploymentGroupsId">
-    <td><CopyableCode code="mirroringDeploymentGroupsId" /></td>
+<tr id="parameter-mirroring_deployment_groups_id">
+    <td><CopyableCode code="mirroring_deployment_groups_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: mirroringDeploymentGroupsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-mirroringDeploymentGroupId">
-    <td><CopyableCode code="mirroringDeploymentGroupId" /></td>
+<tr id="parameter-mirroring_deployment_group_id">
+    <td><CopyableCode code="mirroring_deployment_group_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: mirroringDeploymentGroupId)</td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -325,9 +325,9 @@ reconciling,
 state,
 updateTime
 FROM google.networksecurity.mirroring_deployment_groups
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND mirroringDeploymentGroupsId = '{{ mirroringDeploymentGroupsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND mirroring_deployment_groups_id = '{{ mirroring_deployment_groups_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -349,12 +349,12 @@ reconciling,
 state,
 updateTime
 FROM google.networksecurity.mirroring_deployment_groups
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -380,20 +380,20 @@ data__description,
 data__labels,
 data__name,
 data__network,
+locations_id,
 projectsId,
-locationsId,
-mirroringDeploymentGroupId,
-requestId
+mirroring_deployment_group_id,
+request_id
 )
 SELECT 
 '{{ description }}',
 '{{ labels }}',
 '{{ name }}',
 '{{ network }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ mirroringDeploymentGroupId }}',
-'{{ requestId }}'
+'{{ mirroring_deployment_group_id }}',
+'{{ request_id }}'
 RETURNING
 name,
 done,
@@ -408,11 +408,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: mirroring_deployment_groups
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the mirroring_deployment_groups resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the mirroring_deployment_groups resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the mirroring_deployment_groups resource.
     - name: description
       value: "{{ description }}"
@@ -430,10 +430,10 @@ response
       value: "{{ network }}"
       description: |
         Required. Immutable. The network that will be used for all child deployments, for example: \`projects/{project}/global/networks/{network}\`. See https://google.aip.dev/124.
-    - name: mirroringDeploymentGroupId
-      value: "{{ mirroringDeploymentGroupId }}"
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: mirroring_deployment_group_id
+      value: "{{ mirroring_deployment_group_id }}"
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -460,11 +460,11 @@ data__labels = '{{ labels }}',
 data__name = '{{ name }}',
 data__network = '{{ network }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND mirroringDeploymentGroupsId = '{{ mirroringDeploymentGroupsId }}' --required
-AND requestId = '{{ requestId}}'
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND mirroring_deployment_groups_id = '{{ mirroring_deployment_groups_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id}}'
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -490,10 +490,10 @@ Deletes a deployment group. See https://google.aip.dev/135.
 
 ```sql
 DELETE FROM google.networksecurity.mirroring_deployment_groups
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND mirroringDeploymentGroupsId = '{{ mirroringDeploymentGroupsId }}' --required
-AND requestId = '{{ requestId }}'
+WHERE locations_id = '{{ locations_id }}' --required
+AND mirroring_deployment_groups_id = '{{ mirroring_deployment_groups_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>

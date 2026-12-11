@@ -312,21 +312,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_collections_data_stores_sessions_answers_get"><CopyableCode code="projects_locations_collections_data_stores_sessions_answers_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-sessionsId"><code>sessionsId</code></a>, <a href="#parameter-answersId"><code>answersId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-data_stores_id"><code>data_stores_id</code></a>, <a href="#parameter-sessions_id"><code>sessions_id</code></a>, <a href="#parameter-answers_id"><code>answers_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a Answer.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_engines_sessions_answers_get"><CopyableCode code="projects_locations_collections_engines_sessions_answers_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-enginesId"><code>enginesId</code></a>, <a href="#parameter-sessionsId"><code>sessionsId</code></a>, <a href="#parameter-answersId"><code>answersId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-engines_id"><code>engines_id</code></a>, <a href="#parameter-sessions_id"><code>sessions_id</code></a>, <a href="#parameter-answers_id"><code>answers_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a Answer.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_stores_sessions_answers_get"><CopyableCode code="projects_locations_data_stores_sessions_answers_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-sessionsId"><code>sessionsId</code></a>, <a href="#parameter-answersId"><code>answersId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_stores_id"><code>data_stores_id</code></a>, <a href="#parameter-sessions_id"><code>sessions_id</code></a>, <a href="#parameter-answers_id"><code>answers_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a Answer.</td>
 </tr>
@@ -346,40 +346,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-answersId">
-    <td><CopyableCode code="answersId" /></td>
+<tr id="parameter-answers_id">
+    <td><CopyableCode code="answers_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: answersId)</td>
 </tr>
-<tr id="parameter-collectionsId">
-    <td><CopyableCode code="collectionsId" /></td>
+<tr id="parameter-collections_id">
+    <td><CopyableCode code="collections_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: collectionsId)</td>
 </tr>
-<tr id="parameter-dataStoresId">
-    <td><CopyableCode code="dataStoresId" /></td>
+<tr id="parameter-data_stores_id">
+    <td><CopyableCode code="data_stores_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: dataStoresId)</td>
 </tr>
-<tr id="parameter-enginesId">
-    <td><CopyableCode code="enginesId" /></td>
+<tr id="parameter-engines_id">
+    <td><CopyableCode code="engines_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: enginesId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-sessionsId">
-    <td><CopyableCode code="sessionsId" /></td>
+<tr id="parameter-sessions_id">
+    <td><CopyableCode code="sessions_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: sessionsId)</td>
 </tr>
 </tbody>
 </table>
@@ -415,12 +415,12 @@ safetyRatings,
 state,
 steps
 FROM google.discoveryengine.answers
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND collectionsId = '{{ collectionsId }}' -- required
-AND dataStoresId = '{{ dataStoresId }}' -- required
-AND sessionsId = '{{ sessionsId }}' -- required
-AND answersId = '{{ answersId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND collections_id = '{{ collections_id }}' -- required
+AND data_stores_id = '{{ data_stores_id }}' -- required
+AND sessions_id = '{{ sessions_id }}' -- required
+AND answers_id = '{{ answers_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -445,12 +445,12 @@ safetyRatings,
 state,
 steps
 FROM google.discoveryengine.answers
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND collectionsId = '{{ collectionsId }}' -- required
-AND enginesId = '{{ enginesId }}' -- required
-AND sessionsId = '{{ sessionsId }}' -- required
-AND answersId = '{{ answersId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND collections_id = '{{ collections_id }}' -- required
+AND engines_id = '{{ engines_id }}' -- required
+AND sessions_id = '{{ sessions_id }}' -- required
+AND answers_id = '{{ answers_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -475,11 +475,11 @@ safetyRatings,
 state,
 steps
 FROM google.discoveryengine.answers
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND dataStoresId = '{{ dataStoresId }}' -- required
-AND sessionsId = '{{ sessionsId }}' -- required
-AND answersId = '{{ answersId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND data_stores_id = '{{ data_stores_id }}' -- required
+AND sessions_id = '{{ sessions_id }}' -- required
+AND answers_id = '{{ answers_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>

@@ -287,49 +287,49 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-schedulesId"><code>schedulesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-schedules_id"><code>schedules_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a Schedule.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists Schedules in a Location.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates a Schedule.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-schedulesId"><code>schedulesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-schedules_id"><code>schedules_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates an active or paused Schedule. When the Schedule is updated, new runs will be scheduled starting from the updated next execution time after the update time based on the time_specification in the updated Schedule. All unstarted runs before the update time will be skipped while already created runs will NOT be paused or canceled.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-schedulesId"><code>schedulesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-schedules_id"><code>schedules_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a Schedule.</td>
 </tr>
 <tr>
     <td><a href="#pause"><CopyableCode code="pause" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-schedulesId"><code>schedulesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-schedulesId"><code>schedulesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Pauses a Schedule. Will mark Schedule.state to 'PAUSED'. If the schedule is paused, no new runs will be created. Already created runs will NOT be paused or canceled.</td>
 </tr>
 <tr>
     <td><a href="#resume"><CopyableCode code="resume" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-schedulesId"><code>schedulesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-schedulesId"><code>schedulesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Resumes a paused Schedule to start scheduling new runs. Will mark Schedule.state to 'ACTIVE'. Only paused Schedule can be resumed. When the Schedule is resumed, new runs will be scheduled starting from the next execution time after the current time based on the time_specification in the Schedule. If Schedule.catch_up is set up true, all missed runs will be scheduled for backfill first.</td>
 </tr>
@@ -354,40 +354,50 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-schedulesId">
     <td><CopyableCode code="schedulesId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-schedules_id">
+    <td><CopyableCode code="schedules_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: schedulesId)</td>
+</tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -428,9 +438,9 @@ startedRunCount,
 state,
 updateTime
 FROM google.aiplatform.schedules
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND schedulesId = '{{ schedulesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND schedules_id = '{{ schedules_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -461,12 +471,12 @@ startedRunCount,
 state,
 updateTime
 FROM google.aiplatform.schedules
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -499,8 +509,8 @@ data__maxConcurrentRunCount,
 data__maxRunCount,
 data__name,
 data__startTime,
-projectsId,
-locationsId
+locations_id,
+projectsId
 )
 SELECT 
 {{ allowQueueing }},
@@ -514,8 +524,8 @@ SELECT
 '{{ maxRunCount }}',
 '{{ name }}',
 '{{ startTime }}',
-'{{ projectsId }}',
-'{{ locationsId }}'
+'{{ locations_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 allowQueueing,
@@ -545,11 +555,11 @@ updateTime
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: schedules
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the schedules resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the schedules resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the schedules resource.
     - name: allowQueueing
       value: {{ allowQueueing }}
@@ -785,10 +795,10 @@ data__maxRunCount = '{{ maxRunCount }}',
 data__name = '{{ name }}',
 data__startTime = '{{ startTime }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND schedulesId = '{{ schedulesId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND schedules_id = '{{ schedules_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 allowQueueing,
@@ -829,9 +839,9 @@ Deletes a Schedule.
 
 ```sql
 DELETE FROM google.aiplatform.schedules
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND schedulesId = '{{ schedulesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND schedules_id = '{{ schedules_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -839,6 +849,8 @@ AND schedulesId = '{{ schedulesId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="pause"
@@ -853,9 +865,9 @@ Pauses a Schedule. Will mark Schedule.state to 'PAUSED'. If the schedule is paus
 
 ```sql
 EXEC google.aiplatform.schedules.pause 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@schedulesId='{{ schedulesId }}' --required
+@schedulesId='{{ schedulesId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -865,9 +877,9 @@ Resumes a paused Schedule to start scheduling new runs. Will mark Schedule.state
 
 ```sql
 EXEC google.aiplatform.schedules.resume 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@schedulesId='{{ schedulesId }}' --required 
+@schedulesId='{{ schedulesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "catchUp": {{ catchUp }}

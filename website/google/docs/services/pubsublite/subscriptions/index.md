@@ -142,42 +142,42 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#admin_projects_locations_subscriptions_get"><CopyableCode code="admin_projects_locations_subscriptions_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-subscriptionsId"><code>subscriptionsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-subscriptions_id"><code>subscriptions_id</code></a></td>
     <td></td>
     <td>Returns the subscription configuration.</td>
 </tr>
 <tr>
     <td><a href="#admin_projects_locations_topics_subscriptions_list"><CopyableCode code="admin_projects_locations_topics_subscriptions_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-topicsId"><code>topicsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-topics_id"><code>topics_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists the subscriptions attached to the specified topic.</td>
 </tr>
 <tr>
     <td><a href="#admin_projects_locations_subscriptions_list"><CopyableCode code="admin_projects_locations_subscriptions_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Returns the list of subscriptions for the given project.</td>
 </tr>
 <tr>
     <td><a href="#admin_projects_locations_subscriptions_create"><CopyableCode code="admin_projects_locations_subscriptions_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-skipBacklog"><code>skipBacklog</code></a>, <a href="#parameter-subscriptionId"><code>subscriptionId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
+    <td><a href="#parameter-skip_backlog"><code>skip_backlog</code></a>, <a href="#parameter-subscription_id"><code>subscription_id</code></a></td>
     <td>Creates a new subscription.</td>
 </tr>
 <tr>
     <td><a href="#admin_projects_locations_subscriptions_patch"><CopyableCode code="admin_projects_locations_subscriptions_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-subscriptionsId"><code>subscriptionsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-subscriptions_id"><code>subscriptions_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates properties of the specified subscription.</td>
 </tr>
 <tr>
     <td><a href="#admin_projects_locations_subscriptions_delete"><CopyableCode code="admin_projects_locations_subscriptions_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-subscriptionsId"><code>subscriptionsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-subscriptions_id"><code>subscriptions_id</code></a></td>
     <td></td>
     <td>Deletes the specified subscription.</td>
 </tr>
@@ -216,45 +216,60 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: projectsId)</td>
 </tr>
 <tr id="parameter-subscriptionsId">
     <td><CopyableCode code="subscriptionsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-topicsId">
-    <td><CopyableCode code="topicsId" /></td>
+<tr id="parameter-subscriptions_id">
+    <td><CopyableCode code="subscriptions_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: subscriptionsId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-topics_id">
+    <td><CopyableCode code="topics_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: topicsId)</td>
+</tr>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-skipBacklog">
-    <td><CopyableCode code="skipBacklog" /></td>
+<tr id="parameter-skip_backlog">
+    <td><CopyableCode code="skip_backlog" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: skipBacklog)</td>
 </tr>
-<tr id="parameter-subscriptionId">
-    <td><CopyableCode code="subscriptionId" /></td>
+<tr id="parameter-subscription_id">
+    <td><CopyableCode code="subscription_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: subscriptionId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -280,9 +295,9 @@ deliveryConfig,
 exportConfig,
 topic
 FROM google.pubsublite.subscriptions
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND subscriptionsId = '{{ subscriptionsId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND subscriptions_id = '{{ subscriptions_id }}' -- required
 ;
 ```
 </TabItem>
@@ -294,11 +309,11 @@ Lists the subscriptions attached to the specified topic.
 SELECT
 *
 FROM google.pubsublite.subscriptions
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND topicsId = '{{ topicsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE projects_id = '{{ projects_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND topics_id = '{{ topics_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -313,10 +328,10 @@ deliveryConfig,
 exportConfig,
 topic
 FROM google.pubsublite.subscriptions
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE projects_id = '{{ projects_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -342,20 +357,20 @@ data__deliveryConfig,
 data__exportConfig,
 data__name,
 data__topic,
-projectsId,
-locationsId,
-skipBacklog,
-subscriptionId
+projects_id,
+locations_id,
+skip_backlog,
+subscription_id
 )
 SELECT 
 '{{ deliveryConfig }}',
 '{{ exportConfig }}',
 '{{ name }}',
 '{{ topic }}',
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ skipBacklog }}',
-'{{ subscriptionId }}'
+'{{ projects_id }}',
+'{{ locations_id }}',
+'{{ skip_backlog }}',
+'{{ subscription_id }}'
 RETURNING
 name,
 deliveryConfig,
@@ -369,11 +384,11 @@ topic
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: subscriptions
   props:
-    - name: projectsId
-      value: "{{ projectsId }}"
+    - name: projects_id
+      value: "{{ projects_id }}"
       description: Required parameter for the subscriptions resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
+    - name: locations_id
+      value: "{{ locations_id }}"
       description: Required parameter for the subscriptions resource.
     - name: deliveryConfig
       description: |
@@ -397,10 +412,10 @@ topic
       value: "{{ topic }}"
       description: |
         The name of the topic this subscription is attached to. Structured like: projects/{project_number}/locations/{location}/topics/{topic_id}
-    - name: skipBacklog
-      value: {{ skipBacklog }}
-    - name: subscriptionId
-      value: "{{ subscriptionId }}"
+    - name: skip_backlog
+      value: {{ skip_backlog }}
+    - name: subscription_id
+      value: "{{ subscription_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -427,10 +442,10 @@ data__exportConfig = '{{ exportConfig }}',
 data__name = '{{ name }}',
 data__topic = '{{ topic }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND subscriptionsId = '{{ subscriptionsId }}' --required
-AND updateMask = '{{ updateMask}}'
+projects_id = '{{ projects_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND subscriptions_id = '{{ subscriptions_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 deliveryConfig,
@@ -455,9 +470,9 @@ Deletes the specified subscription.
 
 ```sql
 DELETE FROM google.pubsublite.subscriptions
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND subscriptionsId = '{{ subscriptionsId }}' --required
+WHERE projects_id = '{{ projects_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND subscriptions_id = '{{ subscriptions_id }}' --required
 ;
 ```
 </TabItem>
@@ -465,6 +480,8 @@ AND subscriptionsId = '{{ subscriptionsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="admin_projects_locations_subscriptions_seek"

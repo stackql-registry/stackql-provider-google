@@ -807,35 +807,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_notes_occurrences_list"><CopyableCode code="projects_locations_notes_occurrences_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-notesId"><code>notesId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-notes_id"><code>notes_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists occurrences referencing the specified note. Provider projects can use this method to get all occurrences across consumer projects referencing the specified note.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_occurrences_get"><CopyableCode code="projects_locations_occurrences_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-occurrencesId"><code>occurrencesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-occurrences_id"><code>occurrences_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the specified occurrence.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_occurrences_list"><CopyableCode code="projects_locations_occurrences_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a></td>
     <td>Lists occurrences for the specified project.</td>
 </tr>
 <tr>
     <td><a href="#projects_notes_occurrences_list"><CopyableCode code="projects_notes_occurrences_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-notesId"><code>notesId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-notes_id"><code>notes_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists occurrences referencing the specified note. Provider projects can use this method to get all occurrences across consumer projects referencing the specified note.</td>
 </tr>
 <tr>
     <td><a href="#projects_occurrences_get"><CopyableCode code="projects_occurrences_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-occurrencesId"><code>occurrencesId</code></a></td>
+    <td><a href="#parameter-occurrences_id"><code>occurrences_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the specified occurrence.</td>
 </tr>
@@ -843,22 +843,15 @@ The following methods are available for this resource:
     <td><a href="#projects_occurrences_list"><CopyableCode code="projects_occurrences_list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a></td>
     <td>Lists occurrences for the specified project.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_occurrences_batch_create"><CopyableCode code="projects_locations_occurrences_batch_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates new occurrences in batch.</td>
-</tr>
-<tr>
-    <td><a href="#projects_locations_occurrences_create"><CopyableCode code="projects_locations_occurrences_create" /></a></td>
-    <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td></td>
-    <td>Creates a new occurrence.</td>
 </tr>
 <tr>
     <td><a href="#projects_occurrences_batch_create"><CopyableCode code="projects_occurrences_batch_create" /></a></td>
@@ -868,39 +861,46 @@ The following methods are available for this resource:
     <td>Creates new occurrences in batch.</td>
 </tr>
 <tr>
-    <td><a href="#projects_occurrences_create"><CopyableCode code="projects_occurrences_create" /></a></td>
-    <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td></td>
-    <td>Creates a new occurrence.</td>
-</tr>
-<tr>
     <td><a href="#projects_locations_occurrences_patch"><CopyableCode code="projects_locations_occurrences_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-occurrencesId"><code>occurrencesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-occurrences_id"><code>occurrences_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the specified occurrence.</td>
 </tr>
 <tr>
     <td><a href="#projects_occurrences_patch"><CopyableCode code="projects_occurrences_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-occurrencesId"><code>occurrencesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-occurrences_id"><code>occurrences_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the specified occurrence.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_occurrences_delete"><CopyableCode code="projects_locations_occurrences_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-occurrencesId"><code>occurrencesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-occurrences_id"><code>occurrences_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes the specified occurrence. For example, use this method to delete an occurrence when the occurrence is no longer applicable for the given resource.</td>
 </tr>
 <tr>
     <td><a href="#projects_occurrences_delete"><CopyableCode code="projects_occurrences_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-occurrencesId"><code>occurrencesId</code></a></td>
+    <td><a href="#parameter-occurrences_id"><code>occurrences_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes the specified occurrence. For example, use this method to delete an occurrence when the occurrence is no longer applicable for the given resource.</td>
+</tr>
+<tr>
+    <td><a href="#projects_locations_occurrences_create"><CopyableCode code="projects_locations_occurrences_create" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td></td>
+    <td>Creates a new occurrence.</td>
+</tr>
+<tr>
+    <td><a href="#projects_occurrences_create"><CopyableCode code="projects_occurrences_create" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td></td>
+    <td>Creates a new occurrence.</td>
 </tr>
 </tbody>
 </table>
@@ -923,45 +923,50 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-notesId">
-    <td><CopyableCode code="notesId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
-<tr id="parameter-occurrencesId">
-    <td><CopyableCode code="occurrencesId" /></td>
+<tr id="parameter-notes_id">
+    <td><CopyableCode code="notes_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: notesId)</td>
+</tr>
+<tr id="parameter-occurrences_id">
+    <td><CopyableCode code="occurrences_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: occurrencesId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-returnPartialSuccess">
-    <td><CopyableCode code="returnPartialSuccess" /></td>
+<tr id="parameter-return_partial_success">
+    <td><CopyableCode code="return_partial_success" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: returnPartialSuccess)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -1008,12 +1013,12 @@ updateTime,
 upgrade,
 vulnerability
 FROM google.containeranalysis.occurrences
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND notesId = '{{ notesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND notes_id = '{{ notes_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -1046,9 +1051,9 @@ updateTime,
 upgrade,
 vulnerability
 FROM google.containeranalysis.occurrences
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND occurrencesId = '{{ occurrencesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND occurrences_id = '{{ occurrences_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -1081,12 +1086,12 @@ updateTime,
 upgrade,
 vulnerability
 FROM google.containeranalysis.occurrences
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND return_partial_success = '{{ return_partial_success }}'
 ;
 ```
 </TabItem>
@@ -1119,11 +1124,11 @@ updateTime,
 upgrade,
 vulnerability
 FROM google.containeranalysis.occurrences
-WHERE projectsId = '{{ projectsId }}' -- required
-AND notesId = '{{ notesId }}' -- required
+WHERE notes_id = '{{ notes_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -1156,8 +1161,8 @@ updateTime,
 upgrade,
 vulnerability
 FROM google.containeranalysis.occurrences
-WHERE projectsId = '{{ projectsId }}' -- required
-AND occurrencesId = '{{ occurrencesId }}' -- required
+WHERE occurrences_id = '{{ occurrences_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -1192,9 +1197,9 @@ vulnerability
 FROM google.containeranalysis.occurrences
 WHERE projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND return_partial_success = '{{ return_partial_success }}'
 ;
 ```
 </TabItem>
@@ -1207,9 +1212,7 @@ AND returnPartialSuccess = '{{ returnPartialSuccess }}'
     defaultValue="projects_locations_occurrences_batch_create"
     values={[
         { label: 'projects_locations_occurrences_batch_create', value: 'projects_locations_occurrences_batch_create' },
-        { label: 'projects_locations_occurrences_create', value: 'projects_locations_occurrences_create' },
         { label: 'projects_occurrences_batch_create', value: 'projects_occurrences_batch_create' },
-        { label: 'projects_occurrences_create', value: 'projects_occurrences_create' },
         { label: 'Manifest', value: 'manifest' }
     ]}
 >
@@ -1220,97 +1223,15 @@ Creates new occurrences in batch.
 ```sql
 INSERT INTO google.containeranalysis.occurrences (
 data__occurrences,
-projectsId,
-locationsId
+locations_id,
+projectsId
 )
 SELECT 
 '{{ occurrences }}',
-'{{ projectsId }}',
-'{{ locationsId }}'
+'{{ locations_id }}',
+'{{ projectsId }}'
 RETURNING
 occurrences
-;
-```
-</TabItem>
-<TabItem value="projects_locations_occurrences_create">
-
-Creates a new occurrence.
-
-```sql
-INSERT INTO google.containeranalysis.occurrences (
-data__advisoryPublishTime,
-data__aiSkillAnalysis,
-data__attestation,
-data__build,
-data__compliance,
-data__createTime,
-data__deployment,
-data__discovery,
-data__dsseAttestation,
-data__envelope,
-data__image,
-data__kind,
-data__name,
-data__noteName,
-data__package,
-data__remediation,
-data__resourceUri,
-data__sbomReference,
-data__secret,
-data__updateTime,
-data__upgrade,
-data__vulnerability,
-projectsId,
-locationsId
-)
-SELECT 
-'{{ advisoryPublishTime }}',
-'{{ aiSkillAnalysis }}',
-'{{ attestation }}',
-'{{ build }}',
-'{{ compliance }}',
-'{{ createTime }}',
-'{{ deployment }}',
-'{{ discovery }}',
-'{{ dsseAttestation }}',
-'{{ envelope }}',
-'{{ image }}',
-'{{ kind }}',
-'{{ name }}',
-'{{ noteName }}',
-'{{ package }}',
-'{{ remediation }}',
-'{{ resourceUri }}',
-'{{ sbomReference }}',
-'{{ secret }}',
-'{{ updateTime }}',
-'{{ upgrade }}',
-'{{ vulnerability }}',
-'{{ projectsId }}',
-'{{ locationsId }}'
-RETURNING
-name,
-advisoryPublishTime,
-aiSkillAnalysis,
-attestation,
-build,
-compliance,
-createTime,
-deployment,
-discovery,
-dsseAttestation,
-envelope,
-image,
-kind,
-noteName,
-package,
-remediation,
-resourceUri,
-sbomReference,
-secret,
-updateTime,
-upgrade,
-vulnerability
 ;
 ```
 </TabItem>
@@ -1331,96 +1252,16 @@ occurrences
 ;
 ```
 </TabItem>
-<TabItem value="projects_occurrences_create">
-
-Creates a new occurrence.
-
-```sql
-INSERT INTO google.containeranalysis.occurrences (
-data__advisoryPublishTime,
-data__aiSkillAnalysis,
-data__attestation,
-data__build,
-data__compliance,
-data__createTime,
-data__deployment,
-data__discovery,
-data__dsseAttestation,
-data__envelope,
-data__image,
-data__kind,
-data__name,
-data__noteName,
-data__package,
-data__remediation,
-data__resourceUri,
-data__sbomReference,
-data__secret,
-data__updateTime,
-data__upgrade,
-data__vulnerability,
-projectsId
-)
-SELECT 
-'{{ advisoryPublishTime }}',
-'{{ aiSkillAnalysis }}',
-'{{ attestation }}',
-'{{ build }}',
-'{{ compliance }}',
-'{{ createTime }}',
-'{{ deployment }}',
-'{{ discovery }}',
-'{{ dsseAttestation }}',
-'{{ envelope }}',
-'{{ image }}',
-'{{ kind }}',
-'{{ name }}',
-'{{ noteName }}',
-'{{ package }}',
-'{{ remediation }}',
-'{{ resourceUri }}',
-'{{ sbomReference }}',
-'{{ secret }}',
-'{{ updateTime }}',
-'{{ upgrade }}',
-'{{ vulnerability }}',
-'{{ projectsId }}'
-RETURNING
-name,
-advisoryPublishTime,
-aiSkillAnalysis,
-attestation,
-build,
-compliance,
-createTime,
-deployment,
-discovery,
-dsseAttestation,
-envelope,
-image,
-kind,
-noteName,
-package,
-remediation,
-resourceUri,
-sbomReference,
-secret,
-updateTime,
-upgrade,
-vulnerability
-;
-```
-</TabItem>
 <TabItem value="manifest">
 
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: occurrences
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the occurrences resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the occurrences resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the occurrences resource.
     - name: occurrences
       description: |
@@ -1440,7 +1281,14 @@ vulnerability
             perScannerVerdict:
               maliciousContentLlmResult:
                 maxSeverity: "{{ maxSeverity }}"
+                modelId: "{{ modelId }}"
                 scanStatus: "{{ scanStatus }}"
+                tokenUsage:
+                  cacheCount: "{{ cacheCount }}"
+                  candidateCount: "{{ candidateCount }}"
+                  promptCount: "{{ promptCount }}"
+                  thinkingCount: "{{ thinkingCount }}"
+                  toolUsePromptCount: "{{ toolUsePromptCount }}"
               maliciousContentStaticResult:
                 maxSeverity: "{{ maxSeverity }}"
                 scanStatus: "{{ scanStatus }}"
@@ -1778,6 +1626,7 @@ vulnerability
               - fileLocation:
                   filePath: "{{ filePath }}"
                   layerDetails:
+                    attributes: "{{ attributes }}"
                     baseImages: "{{ baseImages }}"
                     chainId: "{{ chainId }}"
                     command: "{{ command }}"
@@ -1884,6 +1733,15 @@ vulnerability
               vulnerableSystemConfidentialityImpact: "{{ vulnerableSystemConfidentialityImpact }}"
               vulnerableSystemIntegrityImpact: "{{ vulnerableSystemIntegrityImpact }}"
             effectiveSeverity: "{{ effectiveSeverity }}"
+            exploitability:
+              signals:
+                - rationale: "{{ rationale }}"
+                  source: "{{ source }}"
+                  vexJustification: "{{ vexJustification }}"
+                  vexStatus: "{{ vexStatus }}"
+              summary:
+                rationale: "{{ rationale }}"
+                vexStatus: "{{ vexStatus }}"
             extraDetails: "{{ extraDetails }}"
             fixAvailable: {{ fixAvailable }}
             longDescription: "{{ longDescription }}"
@@ -1898,6 +1756,15 @@ vulnerability
                   name: "{{ name }}"
                   revision: "{{ revision }}"
                 effectiveSeverity: "{{ effectiveSeverity }}"
+                exploitability:
+                  signals:
+                    - rationale: "{{ rationale }}"
+                      source: "{{ source }}"
+                      vexJustification: "{{ vexJustification }}"
+                      vexStatus: "{{ vexStatus }}"
+                  summary:
+                    rationale: "{{ rationale }}"
+                    vexStatus: "{{ vexStatus }}"
                 fileLocation: "{{ fileLocation }}"
                 fixAvailable: {{ fixAvailable }}
                 fixedCpeUri: "{{ fixedCpeUri }}"
@@ -1941,645 +1808,6 @@ vulnerability
                     url: "{{ url }}"
               state: "{{ state }}"
               vulnerabilityId: "{{ vulnerabilityId }}"
-    - name: advisoryPublishTime
-      value: "{{ advisoryPublishTime }}"
-      description: |
-        The time this advisory was published by the source.
-    - name: aiSkillAnalysis
-      description: |
-        Describes an AI skill analysis.
-      value:
-        findings:
-          - category: "{{ category }}"
-            details: "{{ details }}"
-            location:
-              filePath: "{{ filePath }}"
-              lineNumber: "{{ lineNumber }}"
-            scanner: "{{ scanner }}"
-            severity: "{{ severity }}"
-        maxSeverity: "{{ maxSeverity }}"
-        perScannerVerdict:
-          maliciousContentLlmResult:
-            maxSeverity: "{{ maxSeverity }}"
-            scanStatus: "{{ scanStatus }}"
-          maliciousContentStaticResult:
-            maxSeverity: "{{ maxSeverity }}"
-            scanStatus: "{{ scanStatus }}"
-          malwareScan:
-            scanStatus: "{{ scanStatus }}"
-            verdict: "{{ verdict }}"
-          workspacePolicy:
-            scanStatus: "{{ scanStatus }}"
-            verdict: "{{ verdict }}"
-        skillName: "{{ skillName }}"
-    - name: attestation
-      description: |
-        Describes an attestation of an artifact.
-      value:
-        jwts:
-          - compactJwt: "{{ compactJwt }}"
-        serializedPayload: "{{ serializedPayload }}"
-        signatures:
-          - publicKeyId: "{{ publicKeyId }}"
-            signature: "{{ signature }}"
-    - name: build
-      description: |
-        Describes a verifiable build.
-      value:
-        inTotoSlsaProvenanceV1:
-          _type: "{{ _type }}"
-          predicate:
-            buildDefinition:
-              buildType: "{{ buildType }}"
-              externalParameters: "{{ externalParameters }}"
-              internalParameters: "{{ internalParameters }}"
-              resolvedDependencies:
-                - annotations: "{{ annotations }}"
-                  content: "{{ content }}"
-                  digest: "{{ digest }}"
-                  downloadLocation: "{{ downloadLocation }}"
-                  mediaType: "{{ mediaType }}"
-                  name: "{{ name }}"
-                  uri: "{{ uri }}"
-            runDetails:
-              builder:
-                builderDependencies: "{{ builderDependencies }}"
-                id: "{{ id }}"
-                version: "{{ version }}"
-              byproducts:
-                - annotations: "{{ annotations }}"
-                  content: "{{ content }}"
-                  digest: "{{ digest }}"
-                  downloadLocation: "{{ downloadLocation }}"
-                  mediaType: "{{ mediaType }}"
-                  name: "{{ name }}"
-                  uri: "{{ uri }}"
-              metadata:
-                finishedOn: "{{ finishedOn }}"
-                invocationId: "{{ invocationId }}"
-                startedOn: "{{ startedOn }}"
-          predicateType: "{{ predicateType }}"
-          subject:
-            - digest: "{{ digest }}"
-              name: "{{ name }}"
-        intotoProvenance:
-          builderConfig:
-            id: "{{ id }}"
-          materials:
-            - "{{ materials }}"
-          metadata:
-            buildFinishedOn: "{{ buildFinishedOn }}"
-            buildInvocationId: "{{ buildInvocationId }}"
-            buildStartedOn: "{{ buildStartedOn }}"
-            completeness:
-              arguments: {{ arguments }}
-              environment: {{ environment }}
-              materials: {{ materials }}
-            reproducible: {{ reproducible }}
-          recipe:
-            arguments: "{{ arguments }}"
-            definedInMaterial: "{{ definedInMaterial }}"
-            entryPoint: "{{ entryPoint }}"
-            environment: "{{ environment }}"
-            type: "{{ type }}"
-        intotoStatement:
-          _type: "{{ _type }}"
-          predicateType: "{{ predicateType }}"
-          provenance:
-            builderConfig:
-              id: "{{ id }}"
-            materials:
-              - "{{ materials }}"
-            metadata:
-              buildFinishedOn: "{{ buildFinishedOn }}"
-              buildInvocationId: "{{ buildInvocationId }}"
-              buildStartedOn: "{{ buildStartedOn }}"
-              completeness:
-                arguments: {{ arguments }}
-                environment: {{ environment }}
-                materials: {{ materials }}
-              reproducible: {{ reproducible }}
-            recipe:
-              arguments: "{{ arguments }}"
-              definedInMaterial: "{{ definedInMaterial }}"
-              entryPoint: "{{ entryPoint }}"
-              environment: "{{ environment }}"
-              type: "{{ type }}"
-          slsaProvenance:
-            builder:
-              id: "{{ id }}"
-            materials:
-              - digest: "{{ digest }}"
-                uri: "{{ uri }}"
-            metadata:
-              buildFinishedOn: "{{ buildFinishedOn }}"
-              buildInvocationId: "{{ buildInvocationId }}"
-              buildStartedOn: "{{ buildStartedOn }}"
-              completeness:
-                arguments: {{ arguments }}
-                environment: {{ environment }}
-                materials: {{ materials }}
-              reproducible: {{ reproducible }}
-            recipe:
-              arguments: "{{ arguments }}"
-              definedInMaterial: "{{ definedInMaterial }}"
-              entryPoint: "{{ entryPoint }}"
-              environment: "{{ environment }}"
-              type: "{{ type }}"
-          slsaProvenanceZeroTwo:
-            buildConfig: "{{ buildConfig }}"
-            buildType: "{{ buildType }}"
-            builder:
-              id: "{{ id }}"
-            invocation:
-              configSource:
-                digest: "{{ digest }}"
-                entryPoint: "{{ entryPoint }}"
-                uri: "{{ uri }}"
-              environment: "{{ environment }}"
-              parameters: "{{ parameters }}"
-            materials:
-              - digest: "{{ digest }}"
-                uri: "{{ uri }}"
-            metadata:
-              buildFinishedOn: "{{ buildFinishedOn }}"
-              buildInvocationId: "{{ buildInvocationId }}"
-              buildStartedOn: "{{ buildStartedOn }}"
-              completeness:
-                environment: {{ environment }}
-                materials: {{ materials }}
-                parameters: {{ parameters }}
-              reproducible: {{ reproducible }}
-          subject:
-            - digest: "{{ digest }}"
-              name: "{{ name }}"
-        provenance:
-          buildOptions: "{{ buildOptions }}"
-          builderVersion: "{{ builderVersion }}"
-          builtArtifacts:
-            - checksum: "{{ checksum }}"
-              id: "{{ id }}"
-              names: "{{ names }}"
-          commands:
-            - args: "{{ args }}"
-              dir: "{{ dir }}"
-              env: "{{ env }}"
-              id: "{{ id }}"
-              name: "{{ name }}"
-              waitFor: "{{ waitFor }}"
-          createTime: "{{ createTime }}"
-          creator: "{{ creator }}"
-          endTime: "{{ endTime }}"
-          id: "{{ id }}"
-          logsUri: "{{ logsUri }}"
-          projectId: "{{ projectId }}"
-          sourceProvenance:
-            additionalContexts:
-              - cloudRepo:
-                  aliasContext: "{{ aliasContext }}"
-                  repoId: "{{ repoId }}"
-                  revisionId: "{{ revisionId }}"
-                gerrit:
-                  aliasContext: "{{ aliasContext }}"
-                  gerritProject: "{{ gerritProject }}"
-                  hostUri: "{{ hostUri }}"
-                  revisionId: "{{ revisionId }}"
-                git:
-                  revisionId: "{{ revisionId }}"
-                  url: "{{ url }}"
-                labels: "{{ labels }}"
-            artifactStorageSourceUri: "{{ artifactStorageSourceUri }}"
-            context:
-              cloudRepo:
-                aliasContext: "{{ aliasContext }}"
-                repoId: "{{ repoId }}"
-                revisionId: "{{ revisionId }}"
-              gerrit:
-                aliasContext: "{{ aliasContext }}"
-                gerritProject: "{{ gerritProject }}"
-                hostUri: "{{ hostUri }}"
-                revisionId: "{{ revisionId }}"
-              git:
-                revisionId: "{{ revisionId }}"
-                url: "{{ url }}"
-              labels: "{{ labels }}"
-            fileHashes: "{{ fileHashes }}"
-          startTime: "{{ startTime }}"
-          triggerId: "{{ triggerId }}"
-        provenanceBytes: "{{ provenanceBytes }}"
-    - name: compliance
-      description: |
-        Describes a compliance violation on a linked resource.
-      value:
-        nonComplianceReason: "{{ nonComplianceReason }}"
-        nonCompliantFiles:
-          - displayCommand: "{{ displayCommand }}"
-            path: "{{ path }}"
-            reason: "{{ reason }}"
-        version:
-          benchmarkDocument: "{{ benchmarkDocument }}"
-          cpeUri: "{{ cpeUri }}"
-          version: "{{ version }}"
-    - name: createTime
-      value: "{{ createTime }}"
-      description: |
-        Output only. The time this occurrence was created.
-    - name: deployment
-      description: |
-        Describes the deployment of an artifact on a runtime.
-      value:
-        address: "{{ address }}"
-        config: "{{ config }}"
-        deployTime: "{{ deployTime }}"
-        platform: "{{ platform }}"
-        resourceUri:
-          - "{{ resourceUri }}"
-        undeployTime: "{{ undeployTime }}"
-        userEmail: "{{ userEmail }}"
-    - name: discovery
-      description: |
-        Describes when a resource was discovered.
-      value:
-        analysisCompleted:
-          analysisType:
-            - "{{ analysisType }}"
-        analysisError:
-          - code: {{ code }}
-            details: "{{ details }}"
-            message: "{{ message }}"
-        analysisStatus: "{{ analysisStatus }}"
-        analysisStatusError:
-          code: {{ code }}
-          details: "{{ details }}"
-          message: "{{ message }}"
-        archiveTime: "{{ archiveTime }}"
-        continuousAnalysis: "{{ continuousAnalysis }}"
-        cpe: "{{ cpe }}"
-        files:
-          - digest: "{{ digest }}"
-            name: "{{ name }}"
-        lastScanTime: "{{ lastScanTime }}"
-        lastVulnerabilityUpdateTime: "{{ lastVulnerabilityUpdateTime }}"
-        sbomStatus:
-          error: "{{ error }}"
-          sbomState: "{{ sbomState }}"
-    - name: dsseAttestation
-      description: |
-        Describes an attestation of an artifact using dsse.
-      value:
-        envelope:
-          payload: "{{ payload }}"
-          payloadType: "{{ payloadType }}"
-          signatures:
-            - keyid: "{{ keyid }}"
-              sig: "{{ sig }}"
-        statement:
-          _type: "{{ _type }}"
-          predicateType: "{{ predicateType }}"
-          provenance:
-            builderConfig:
-              id: "{{ id }}"
-            materials:
-              - "{{ materials }}"
-            metadata:
-              buildFinishedOn: "{{ buildFinishedOn }}"
-              buildInvocationId: "{{ buildInvocationId }}"
-              buildStartedOn: "{{ buildStartedOn }}"
-              completeness:
-                arguments: {{ arguments }}
-                environment: {{ environment }}
-                materials: {{ materials }}
-              reproducible: {{ reproducible }}
-            recipe:
-              arguments: "{{ arguments }}"
-              definedInMaterial: "{{ definedInMaterial }}"
-              entryPoint: "{{ entryPoint }}"
-              environment: "{{ environment }}"
-              type: "{{ type }}"
-          slsaProvenance:
-            builder:
-              id: "{{ id }}"
-            materials:
-              - digest: "{{ digest }}"
-                uri: "{{ uri }}"
-            metadata:
-              buildFinishedOn: "{{ buildFinishedOn }}"
-              buildInvocationId: "{{ buildInvocationId }}"
-              buildStartedOn: "{{ buildStartedOn }}"
-              completeness:
-                arguments: {{ arguments }}
-                environment: {{ environment }}
-                materials: {{ materials }}
-              reproducible: {{ reproducible }}
-            recipe:
-              arguments: "{{ arguments }}"
-              definedInMaterial: "{{ definedInMaterial }}"
-              entryPoint: "{{ entryPoint }}"
-              environment: "{{ environment }}"
-              type: "{{ type }}"
-          slsaProvenanceZeroTwo:
-            buildConfig: "{{ buildConfig }}"
-            buildType: "{{ buildType }}"
-            builder:
-              id: "{{ id }}"
-            invocation:
-              configSource:
-                digest: "{{ digest }}"
-                entryPoint: "{{ entryPoint }}"
-                uri: "{{ uri }}"
-              environment: "{{ environment }}"
-              parameters: "{{ parameters }}"
-            materials:
-              - digest: "{{ digest }}"
-                uri: "{{ uri }}"
-            metadata:
-              buildFinishedOn: "{{ buildFinishedOn }}"
-              buildInvocationId: "{{ buildInvocationId }}"
-              buildStartedOn: "{{ buildStartedOn }}"
-              completeness:
-                environment: {{ environment }}
-                materials: {{ materials }}
-                parameters: {{ parameters }}
-              reproducible: {{ reproducible }}
-          subject:
-            - digest: "{{ digest }}"
-              name: "{{ name }}"
-    - name: envelope
-      description: |
-        https://github.com/secure-systems-lab/dsse
-      value:
-        payload: "{{ payload }}"
-        payloadType: "{{ payloadType }}"
-        signatures:
-          - keyid: "{{ keyid }}"
-            sig: "{{ sig }}"
-    - name: image
-      description: |
-        Describes how this resource derives from the basis in the associated note.
-      value:
-        baseResourceUrl: "{{ baseResourceUrl }}"
-        distance: {{ distance }}
-        fingerprint:
-          v1Name: "{{ v1Name }}"
-          v2Blob:
-            - "{{ v2Blob }}"
-          v2Name: "{{ v2Name }}"
-        layerInfo:
-          - arguments: "{{ arguments }}"
-            directive: "{{ directive }}"
-    - name: kind
-      value: "{{ kind }}"
-      description: |
-        Output only. This explicitly denotes which of the occurrence details are specified. This field can be used as a filter in list requests.
-      valid_values: ['NOTE_KIND_UNSPECIFIED', 'VULNERABILITY', 'BUILD', 'IMAGE', 'PACKAGE', 'DEPLOYMENT', 'DISCOVERY', 'ATTESTATION', 'UPGRADE', 'COMPLIANCE', 'DSSE_ATTESTATION', 'VULNERABILITY_ASSESSMENT', 'SBOM_REFERENCE', 'SECRET', 'AI_SKILL_ANALYSIS']
-    - name: name
-      value: "{{ name }}"
-      description: |
-        Output only. The name of the occurrence in the form of \`projects/[PROJECT_ID]/occurrences/[OCCURRENCE_ID]\`.
-    - name: noteName
-      value: "{{ noteName }}"
-      description: |
-        Required. Immutable. The analysis note associated with this occurrence, in the form of \`projects/[PROVIDER_ID]/notes/[NOTE_ID]\`. This field can be used as a filter in list requests.
-    - name: package
-      description: |
-        Describes the installation of a package on the linked resource.
-      value:
-        architecture: "{{ architecture }}"
-        cpeUri: "{{ cpeUri }}"
-        license:
-          comments: "{{ comments }}"
-          expression: "{{ expression }}"
-        location:
-          - cpeUri: "{{ cpeUri }}"
-            path: "{{ path }}"
-            version:
-              epoch: {{ epoch }}
-              fullName: "{{ fullName }}"
-              inclusive: {{ inclusive }}
-              kind: "{{ kind }}"
-              name: "{{ name }}"
-              revision: "{{ revision }}"
-        name: "{{ name }}"
-        packageType: "{{ packageType }}"
-        version:
-          epoch: {{ epoch }}
-          fullName: "{{ fullName }}"
-          inclusive: {{ inclusive }}
-          kind: "{{ kind }}"
-          name: "{{ name }}"
-          revision: "{{ revision }}"
-    - name: remediation
-      value: "{{ remediation }}"
-      description: |
-        A description of actions that can be taken to remedy the note.
-    - name: resourceUri
-      value: "{{ resourceUri }}"
-      description: |
-        Required. Immutable. A URI that represents the resource for which the occurrence applies. For example, \`https://gcr.io/project/image@sha256:123abc\` for a Docker image.
-    - name: sbomReference
-      description: |
-        Describes a specific SBOM reference occurrences.
-      value:
-        payload:
-          _type: "{{ _type }}"
-          predicate:
-            digest: "{{ digest }}"
-            location: "{{ location }}"
-            mimeType: "{{ mimeType }}"
-            referrerId: "{{ referrerId }}"
-          predicateType: "{{ predicateType }}"
-          subject:
-            - digest: "{{ digest }}"
-              name: "{{ name }}"
-        payloadType: "{{ payloadType }}"
-        signatures:
-          - keyid: "{{ keyid }}"
-            sig: "{{ sig }}"
-    - name: secret
-      description: |
-        Describes a secret.
-      value:
-        kind: "{{ kind }}"
-        locations:
-          - fileLocation:
-              filePath: "{{ filePath }}"
-              layerDetails:
-                baseImages:
-                  - layerCount: {{ layerCount }}
-                    name: "{{ name }}"
-                    registry: "{{ registry }}"
-                    repository: "{{ repository }}"
-                chainId: "{{ chainId }}"
-                command: "{{ command }}"
-                diffId: "{{ diffId }}"
-                index: {{ index }}
-              lineNumber: {{ lineNumber }}
-        statuses:
-          - message: "{{ message }}"
-            status: "{{ status }}"
-            updateTime: "{{ updateTime }}"
-    - name: updateTime
-      value: "{{ updateTime }}"
-      description: |
-        Output only. The time this occurrence was last updated.
-    - name: upgrade
-      description: |
-        Describes an available package upgrade on the linked resource.
-      value:
-        distribution:
-          classification: "{{ classification }}"
-          cpeUri: "{{ cpeUri }}"
-          cve:
-            - "{{ cve }}"
-          severity: "{{ severity }}"
-        package: "{{ package }}"
-        parsedVersion:
-          epoch: {{ epoch }}
-          fullName: "{{ fullName }}"
-          inclusive: {{ inclusive }}
-          kind: "{{ kind }}"
-          name: "{{ name }}"
-          revision: "{{ revision }}"
-        windowsUpdate:
-          categories:
-            - categoryId: "{{ categoryId }}"
-              name: "{{ name }}"
-          description: "{{ description }}"
-          identity:
-            revision: {{ revision }}
-            updateId: "{{ updateId }}"
-          kbArticleIds:
-            - "{{ kbArticleIds }}"
-          lastPublishedTimestamp: "{{ lastPublishedTimestamp }}"
-          supportUrl: "{{ supportUrl }}"
-          title: "{{ title }}"
-    - name: vulnerability
-      description: |
-        Describes a security vulnerability.
-      value:
-        cvssScore: {{ cvssScore }}
-        cvssV2:
-          attackComplexity: "{{ attackComplexity }}"
-          attackRequirements: "{{ attackRequirements }}"
-          attackVector: "{{ attackVector }}"
-          authentication: "{{ authentication }}"
-          availabilityImpact: "{{ availabilityImpact }}"
-          baseScore: {{ baseScore }}
-          confidentialityImpact: "{{ confidentialityImpact }}"
-          exploitMaturity: "{{ exploitMaturity }}"
-          exploitabilityScore: {{ exploitabilityScore }}
-          impactScore: {{ impactScore }}
-          integrityImpact: "{{ integrityImpact }}"
-          privilegesRequired: "{{ privilegesRequired }}"
-          scope: "{{ scope }}"
-          subsequentSystemAvailabilityImpact: "{{ subsequentSystemAvailabilityImpact }}"
-          subsequentSystemConfidentialityImpact: "{{ subsequentSystemConfidentialityImpact }}"
-          subsequentSystemIntegrityImpact: "{{ subsequentSystemIntegrityImpact }}"
-          userInteraction: "{{ userInteraction }}"
-          vulnerableSystemAvailabilityImpact: "{{ vulnerableSystemAvailabilityImpact }}"
-          vulnerableSystemConfidentialityImpact: "{{ vulnerableSystemConfidentialityImpact }}"
-          vulnerableSystemIntegrityImpact: "{{ vulnerableSystemIntegrityImpact }}"
-        cvssV4:
-          attackComplexity: "{{ attackComplexity }}"
-          attackRequirements: "{{ attackRequirements }}"
-          attackVector: "{{ attackVector }}"
-          authentication: "{{ authentication }}"
-          availabilityImpact: "{{ availabilityImpact }}"
-          baseScore: {{ baseScore }}
-          confidentialityImpact: "{{ confidentialityImpact }}"
-          exploitMaturity: "{{ exploitMaturity }}"
-          exploitabilityScore: {{ exploitabilityScore }}
-          impactScore: {{ impactScore }}
-          integrityImpact: "{{ integrityImpact }}"
-          privilegesRequired: "{{ privilegesRequired }}"
-          scope: "{{ scope }}"
-          subsequentSystemAvailabilityImpact: "{{ subsequentSystemAvailabilityImpact }}"
-          subsequentSystemConfidentialityImpact: "{{ subsequentSystemConfidentialityImpact }}"
-          subsequentSystemIntegrityImpact: "{{ subsequentSystemIntegrityImpact }}"
-          userInteraction: "{{ userInteraction }}"
-          vulnerableSystemAvailabilityImpact: "{{ vulnerableSystemAvailabilityImpact }}"
-          vulnerableSystemConfidentialityImpact: "{{ vulnerableSystemConfidentialityImpact }}"
-          vulnerableSystemIntegrityImpact: "{{ vulnerableSystemIntegrityImpact }}"
-        cvssVersion: "{{ cvssVersion }}"
-        cvssv3:
-          attackComplexity: "{{ attackComplexity }}"
-          attackRequirements: "{{ attackRequirements }}"
-          attackVector: "{{ attackVector }}"
-          authentication: "{{ authentication }}"
-          availabilityImpact: "{{ availabilityImpact }}"
-          baseScore: {{ baseScore }}
-          confidentialityImpact: "{{ confidentialityImpact }}"
-          exploitMaturity: "{{ exploitMaturity }}"
-          exploitabilityScore: {{ exploitabilityScore }}
-          impactScore: {{ impactScore }}
-          integrityImpact: "{{ integrityImpact }}"
-          privilegesRequired: "{{ privilegesRequired }}"
-          scope: "{{ scope }}"
-          subsequentSystemAvailabilityImpact: "{{ subsequentSystemAvailabilityImpact }}"
-          subsequentSystemConfidentialityImpact: "{{ subsequentSystemConfidentialityImpact }}"
-          subsequentSystemIntegrityImpact: "{{ subsequentSystemIntegrityImpact }}"
-          userInteraction: "{{ userInteraction }}"
-          vulnerableSystemAvailabilityImpact: "{{ vulnerableSystemAvailabilityImpact }}"
-          vulnerableSystemConfidentialityImpact: "{{ vulnerableSystemConfidentialityImpact }}"
-          vulnerableSystemIntegrityImpact: "{{ vulnerableSystemIntegrityImpact }}"
-        effectiveSeverity: "{{ effectiveSeverity }}"
-        extraDetails: "{{ extraDetails }}"
-        fixAvailable: {{ fixAvailable }}
-        longDescription: "{{ longDescription }}"
-        packageIssue:
-          - affectedCpeUri: "{{ affectedCpeUri }}"
-            affectedPackage: "{{ affectedPackage }}"
-            affectedVersion:
-              epoch: {{ epoch }}
-              fullName: "{{ fullName }}"
-              inclusive: {{ inclusive }}
-              kind: "{{ kind }}"
-              name: "{{ name }}"
-              revision: "{{ revision }}"
-            effectiveSeverity: "{{ effectiveSeverity }}"
-            fileLocation: "{{ fileLocation }}"
-            fixAvailable: {{ fixAvailable }}
-            fixedCpeUri: "{{ fixedCpeUri }}"
-            fixedPackage: "{{ fixedPackage }}"
-            fixedVersion:
-              epoch: {{ epoch }}
-              fullName: "{{ fullName }}"
-              inclusive: {{ inclusive }}
-              kind: "{{ kind }}"
-              name: "{{ name }}"
-              revision: "{{ revision }}"
-            packageType: "{{ packageType }}"
-        relatedUrls:
-          - label: "{{ label }}"
-            url: "{{ url }}"
-        risk:
-          cisaKev:
-            knownRansomwareCampaignUse: "{{ knownRansomwareCampaignUse }}"
-          epss:
-            percentile: {{ percentile }}
-            score: {{ score }}
-        severity: "{{ severity }}"
-        shortDescription: "{{ shortDescription }}"
-        type: "{{ type }}"
-        vexAssessment:
-          cve: "{{ cve }}"
-          impacts:
-            - "{{ impacts }}"
-          justification:
-            details: "{{ details }}"
-            justificationType: "{{ justificationType }}"
-          noteName: "{{ noteName }}"
-          relatedUris:
-            - label: "{{ label }}"
-              url: "{{ url }}"
-          remediations:
-            - details: "{{ details }}"
-              remediationType: "{{ remediationType }}"
-              remediationUri:
-                label: "{{ label }}"
-                url: "{{ url }}"
-          state: "{{ state }}"
-          vulnerabilityId: "{{ vulnerabilityId }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -2625,10 +1853,10 @@ data__updateTime = '{{ updateTime }}',
 data__upgrade = '{{ upgrade }}',
 data__vulnerability = '{{ vulnerability }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND occurrencesId = '{{ occurrencesId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND occurrences_id = '{{ occurrences_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 advisoryPublishTime,
@@ -2684,9 +1912,9 @@ data__updateTime = '{{ updateTime }}',
 data__upgrade = '{{ upgrade }}',
 data__vulnerability = '{{ vulnerability }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND occurrencesId = '{{ occurrencesId }}' --required
-AND updateMask = '{{ updateMask}}'
+occurrences_id = '{{ occurrences_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 advisoryPublishTime,
@@ -2730,9 +1958,9 @@ Deletes the specified occurrence. For example, use this method to delete an occu
 
 ```sql
 DELETE FROM google.containeranalysis.occurrences
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND occurrencesId = '{{ occurrencesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND occurrences_id = '{{ occurrences_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -2742,8 +1970,93 @@ Deletes the specified occurrence. For example, use this method to delete an occu
 
 ```sql
 DELETE FROM google.containeranalysis.occurrences
-WHERE projectsId = '{{ projectsId }}' --required
-AND occurrencesId = '{{ occurrencesId }}' --required
+WHERE occurrences_id = '{{ occurrences_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+;
+```
+</TabItem>
+</Tabs>
+
+
+## Lifecycle Methods
+
+EXEC variables use wire (API) names.
+
+<Tabs
+    defaultValue="projects_locations_occurrences_create"
+    values={[
+        { label: 'projects_locations_occurrences_create', value: 'projects_locations_occurrences_create' },
+        { label: 'projects_occurrences_create', value: 'projects_occurrences_create' }
+    ]}
+>
+<TabItem value="projects_locations_occurrences_create">
+
+Creates a new occurrence.
+
+```sql
+EXEC google.containeranalysis.occurrences.projects_locations_occurrences_create 
+@locationsId='{{ locationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
+@@json=
+'{
+"advisoryPublishTime": "{{ advisoryPublishTime }}", 
+"aiSkillAnalysis": "{{ aiSkillAnalysis }}", 
+"attestation": "{{ attestation }}", 
+"build": "{{ build }}", 
+"compliance": "{{ compliance }}", 
+"createTime": "{{ createTime }}", 
+"deployment": "{{ deployment }}", 
+"discovery": "{{ discovery }}", 
+"dsseAttestation": "{{ dsseAttestation }}", 
+"envelope": "{{ envelope }}", 
+"image": "{{ image }}", 
+"kind": "{{ kind }}", 
+"name": "{{ name }}", 
+"noteName": "{{ noteName }}", 
+"package": "{{ package }}", 
+"remediation": "{{ remediation }}", 
+"resourceUri": "{{ resourceUri }}", 
+"sbomReference": "{{ sbomReference }}", 
+"secret": "{{ secret }}", 
+"updateTime": "{{ updateTime }}", 
+"upgrade": "{{ upgrade }}", 
+"vulnerability": "{{ vulnerability }}"
+}'
+;
+```
+</TabItem>
+<TabItem value="projects_occurrences_create">
+
+Creates a new occurrence.
+
+```sql
+EXEC google.containeranalysis.occurrences.projects_occurrences_create 
+@projectsId='{{ projectsId }}' --required 
+@@json=
+'{
+"advisoryPublishTime": "{{ advisoryPublishTime }}", 
+"aiSkillAnalysis": "{{ aiSkillAnalysis }}", 
+"attestation": "{{ attestation }}", 
+"build": "{{ build }}", 
+"compliance": "{{ compliance }}", 
+"createTime": "{{ createTime }}", 
+"deployment": "{{ deployment }}", 
+"discovery": "{{ discovery }}", 
+"dsseAttestation": "{{ dsseAttestation }}", 
+"envelope": "{{ envelope }}", 
+"image": "{{ image }}", 
+"kind": "{{ kind }}", 
+"name": "{{ name }}", 
+"noteName": "{{ noteName }}", 
+"package": "{{ package }}", 
+"remediation": "{{ remediation }}", 
+"resourceUri": "{{ resourceUri }}", 
+"sbomReference": "{{ sbomReference }}", 
+"secret": "{{ secret }}", 
+"updateTime": "{{ updateTime }}", 
+"upgrade": "{{ upgrade }}", 
+"vulnerability": "{{ vulnerability }}"
+}'
 ;
 ```
 </TabItem>

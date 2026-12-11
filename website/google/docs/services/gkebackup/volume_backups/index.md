@@ -237,15 +237,15 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-backupPlansId"><code>backupPlansId</code></a>, <a href="#parameter-backupsId"><code>backupsId</code></a>, <a href="#parameter-volumeBackupsId"><code>volumeBackupsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-backup_plans_id"><code>backup_plans_id</code></a>, <a href="#parameter-backups_id"><code>backups_id</code></a>, <a href="#parameter-volume_backups_id"><code>volume_backups_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Retrieve the details of a single VolumeBackup.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-backupPlansId"><code>backupPlansId</code></a>, <a href="#parameter-backupsId"><code>backupsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-backup_plans_id"><code>backup_plans_id</code></a>, <a href="#parameter-backups_id"><code>backups_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists the VolumeBackups for a given Backup.</td>
 </tr>
 </tbody>
@@ -264,50 +264,50 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-backupPlansId">
-    <td><CopyableCode code="backupPlansId" /></td>
+<tr id="parameter-backup_plans_id">
+    <td><CopyableCode code="backup_plans_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: backupPlansId)</td>
 </tr>
-<tr id="parameter-backupsId">
-    <td><CopyableCode code="backupsId" /></td>
+<tr id="parameter-backups_id">
+    <td><CopyableCode code="backups_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: backupsId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-volumeBackupsId">
-    <td><CopyableCode code="volumeBackupsId" /></td>
+<tr id="parameter-volume_backups_id">
+    <td><CopyableCode code="volume_backups_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: volumeBackupsId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -343,11 +343,11 @@ uid,
 updateTime,
 volumeBackupHandle
 FROM google.gkebackup.volume_backups
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND backupPlansId = '{{ backupPlansId }}' -- required
-AND backupsId = '{{ backupsId }}' -- required
-AND volumeBackupsId = '{{ volumeBackupsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND backup_plans_id = '{{ backup_plans_id }}' -- required
+AND backups_id = '{{ backups_id }}' -- required
+AND volume_backups_id = '{{ volume_backups_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -373,14 +373,14 @@ uid,
 updateTime,
 volumeBackupHandle
 FROM google.gkebackup.volume_backups
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND backupPlansId = '{{ backupPlansId }}' -- required
-AND backupsId = '{{ backupsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND backup_plans_id = '{{ backup_plans_id }}' -- required
+AND backups_id = '{{ backups_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>

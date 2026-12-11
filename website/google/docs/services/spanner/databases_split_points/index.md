@@ -53,7 +53,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_instances_databases_add_split_points"><CopyableCode code="projects_instances_databases_add_split_points" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-databases_id"><code>databases_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Adds split points to specified tables and indexes of a database.</td>
 </tr>
@@ -73,20 +73,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-databasesId">
-    <td><CopyableCode code="databasesId" /></td>
+<tr id="parameter-databases_id">
+    <td><CopyableCode code="databases_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: databasesId)</td>
 </tr>
-<tr id="parameter-instancesId">
-    <td><CopyableCode code="instancesId" /></td>
+<tr id="parameter-instances_id">
+    <td><CopyableCode code="instances_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: instancesId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 </tbody>
 </table>
@@ -108,16 +108,16 @@ Adds split points to specified tables and indexes of a database.
 INSERT INTO google.spanner.databases_split_points (
 data__initiator,
 data__splitPoints,
-projectsId,
-instancesId,
-databasesId
+instances_id,
+databases_id,
+projectsId
 )
 SELECT 
 '{{ initiator }}',
 '{{ splitPoints }}',
-'{{ projectsId }}',
-'{{ instancesId }}',
-'{{ databasesId }}'
+'{{ instances_id }}',
+'{{ databases_id }}',
+'{{ projectsId }}'
 ;
 ```
 </TabItem>
@@ -126,14 +126,14 @@ SELECT
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: databases_split_points
   props:
+    - name: instances_id
+      value: "{{ instances_id }}"
+      description: Required parameter for the databases_split_points resource.
+    - name: databases_id
+      value: "{{ databases_id }}"
+      description: Required parameter for the databases_split_points resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the databases_split_points resource.
-    - name: instancesId
-      value: "{{ instancesId }}"
-      description: Required parameter for the databases_split_points resource.
-    - name: databasesId
-      value: "{{ databasesId }}"
       description: Required parameter for the databases_split_points resource.
     - name: initiator
       value: "{{ initiator }}"

@@ -82,6 +82,11 @@ The following fields are returned by `SELECT` queries:
     <td>Setting for enabling or disabling automatic deletion for auto-created reservation. If set to true, auto-created reservations will be deleted at Future Reservation's end time (default) or at user's defined timestamp if any of the [auto_created_reservations_delete_time, auto_created_reservations_duration] values is specified. For keeping auto-created reservation indefinitely, this value should be set to false.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="colocationResource" /></td>
+    <td><code>string</code></td>
+    <td>Full or partial URL of an existing future reservation to indicate intent for reserving capacity in the same cluster as the colocation resource.</td>
+</tr>
+<tr>
     <td><CopyableCode code="commitmentInfo" /></td>
     <td><code>object</code></td>
     <td>If not present, then FR will not deliver a new commitment or update an existing commitment. (id: FutureReservationCommitmentInfo)</td>
@@ -89,7 +94,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="confidentialComputeType" /></td>
     <td><code>string</code></td>
-    <td> (CONFIDENTIAL_COMPUTE_TYPE_TDX, CONFIDENTIAL_COMPUTE_TYPE_UNSPECIFIED)</td>
+    <td> (CONFIDENTIAL_COMPUTE_TYPE_BMSAI, CONFIDENTIAL_COMPUTE_TYPE_TDX, CONFIDENTIAL_COMPUTE_TYPE_UNSPECIFIED)</td>
 </tr>
 <tr>
     <td><CopyableCode code="creationTimestamp" /></td>
@@ -300,6 +305,11 @@ The following fields are returned by `SELECT` queries:
     <td>Setting for enabling or disabling automatic deletion for auto-created reservation. If set to true, auto-created reservations will be deleted at Future Reservation's end time (default) or at user's defined timestamp if any of the [auto_created_reservations_delete_time, auto_created_reservations_duration] values is specified. For keeping auto-created reservation indefinitely, this value should be set to false.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="colocationResource" /></td>
+    <td><code>string</code></td>
+    <td>Full or partial URL of an existing future reservation to indicate intent for reserving capacity in the same cluster as the colocation resource.</td>
+</tr>
+<tr>
     <td><CopyableCode code="commitmentInfo" /></td>
     <td><code>object</code></td>
     <td>If not present, then FR will not deliver a new commitment or update an existing commitment. (id: FutureReservationCommitmentInfo)</td>
@@ -307,7 +317,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="confidentialComputeType" /></td>
     <td><code>string</code></td>
-    <td> (CONFIDENTIAL_COMPUTE_TYPE_TDX, CONFIDENTIAL_COMPUTE_TYPE_UNSPECIFIED)</td>
+    <td> (CONFIDENTIAL_COMPUTE_TYPE_BMSAI, CONFIDENTIAL_COMPUTE_TYPE_TDX, CONFIDENTIAL_COMPUTE_TYPE_UNSPECIFIED)</td>
 </tr>
 <tr>
     <td><CopyableCode code="creationTimestamp" /></td>
@@ -442,49 +452,49 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-futureReservation"><code>futureReservation</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-future_reservation"><code>future_reservation</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td></td>
     <td>Retrieves information about the specified future reservation.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a></td>
     <td>A list of all the future reservations that have been configured for the<br />specified project in specified zone.</td>
 </tr>
 <tr>
     <td><a href="#aggregated_list"><CopyableCode code="aggregated_list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-project"><code>project</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-includeAllScopes"><code>includeAllScopes</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a>, <a href="#parameter-serviceProjectNumber"><code>serviceProjectNumber</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-include_all_scopes"><code>include_all_scopes</code></a>, <a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a>, <a href="#parameter-service_project_number"><code>service_project_number</code></a></td>
     <td>Retrieves an aggregated list of future reservations.<br /><br />To prevent failure, it is recommended that you set the<br />`returnPartialSuccess` parameter to `true`.</td>
 </tr>
 <tr>
     <td><a href="#insert"><CopyableCode code="insert" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Creates a new Future Reservation.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-futureReservation"><code>futureReservation</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-future_reservation"><code>future_reservation</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the specified future reservation.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-futureReservation"><code>futureReservation</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-future_reservation"><code>future_reservation</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes the specified future reservation.</td>
 </tr>
 <tr>
     <td><a href="#cancel"><CopyableCode code="cancel" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-futureReservation"><code>futureReservation</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-futureReservation"><code>futureReservation</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-requestId"><code>requestId</code></a></td>
     <td>Cancel the specified future reservation.</td>
 </tr>
@@ -509,10 +519,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-future_reservation">
+    <td><CopyableCode code="future_reservation" /></td>
+    <td><code>string</code></td>
+    <td> (wire: futureReservation)</td>
+</tr>
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-zone">
     <td><CopyableCode code="zone" /></td>
@@ -524,45 +539,50 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-includeAllScopes">
-    <td><CopyableCode code="includeAllScopes" /></td>
+<tr id="parameter-include_all_scopes">
+    <td><CopyableCode code="include_all_scopes" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: includeAllScopes)</td>
 </tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
     <td><code>integer (uint32)</code></td>
-    <td></td>
+    <td> (wire: maxResults)</td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 <tr id="parameter-requestId">
     <td><CopyableCode code="requestId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-returnPartialSuccess">
-    <td><CopyableCode code="returnPartialSuccess" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: requestId)</td>
+</tr>
+<tr id="parameter-return_partial_success">
+    <td><CopyableCode code="return_partial_success" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: returnPartialSuccess)</td>
 </tr>
-<tr id="parameter-serviceProjectNumber">
-    <td><CopyableCode code="serviceProjectNumber" /></td>
+<tr id="parameter-service_project_number">
+    <td><CopyableCode code="service_project_number" /></td>
     <td><code>string (int64)</code></td>
-    <td></td>
+    <td> (wire: serviceProjectNumber)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -589,6 +609,7 @@ aggregateReservation,
 autoCreatedReservationsDeleteTime,
 autoCreatedReservationsDuration,
 autoDeleteAutoCreatedReservations,
+colocationResource,
 commitmentInfo,
 confidentialComputeType,
 creationTimestamp,
@@ -614,9 +635,9 @@ storagePoolProperties,
 timeWindow,
 zone
 FROM google.compute.future_reservations
-WHERE project = '{{ project }}' -- required
-AND zone = '{{ zone }}' -- required
-AND futureReservation = '{{ futureReservation }}' -- required
+WHERE zone = '{{ zone }}' -- required
+AND future_reservation = '{{ future_reservation }}' -- required
+AND project = '{{ project }}' -- required
 ;
 ```
 </TabItem>
@@ -635,13 +656,13 @@ selfLink,
 unreachables,
 warning
 FROM google.compute.future_reservations
-WHERE project = '{{ project }}' -- required
-AND zone = '{{ zone }}' -- required
+WHERE zone = '{{ zone }}' -- required
+AND project = '{{ project }}' -- required
 AND filter = '{{ filter }}'
-AND maxResults = '{{ maxResults }}'
-AND orderBy = '{{ orderBy }}'
-AND pageToken = '{{ pageToken }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
+AND max_results = '{{ max_results }}'
+AND order_by = '{{ order_by }}'
+AND page_token = '{{ page_token }}'
+AND return_partial_success = '{{ return_partial_success }}'
 ;
 ```
 </TabItem>
@@ -657,6 +678,7 @@ aggregateReservation,
 autoCreatedReservationsDeleteTime,
 autoCreatedReservationsDuration,
 autoDeleteAutoCreatedReservations,
+colocationResource,
 commitmentInfo,
 confidentialComputeType,
 creationTimestamp,
@@ -684,12 +706,12 @@ zone
 FROM google.compute.future_reservations
 WHERE project = '{{ project }}' -- required
 AND filter = '{{ filter }}'
-AND includeAllScopes = '{{ includeAllScopes }}'
-AND maxResults = '{{ maxResults }}'
-AND orderBy = '{{ orderBy }}'
-AND pageToken = '{{ pageToken }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
-AND serviceProjectNumber = '{{ serviceProjectNumber }}'
+AND include_all_scopes = '{{ include_all_scopes }}'
+AND max_results = '{{ max_results }}'
+AND order_by = '{{ order_by }}'
+AND page_token = '{{ page_token }}'
+AND return_partial_success = '{{ return_partial_success }}'
+AND service_project_number = '{{ service_project_number }}'
 ;
 ```
 </TabItem>
@@ -715,6 +737,7 @@ data__aggregateReservation,
 data__autoCreatedReservationsDeleteTime,
 data__autoCreatedReservationsDuration,
 data__autoDeleteAutoCreatedReservations,
+data__colocationResource,
 data__commitmentInfo,
 data__confidentialComputeType,
 data__deploymentType,
@@ -733,15 +756,16 @@ data__specificReservationRequired,
 data__specificSkuProperties,
 data__storagePoolProperties,
 data__timeWindow,
-project,
 zone,
-requestId
+project,
+request_id
 )
 SELECT 
 '{{ aggregateReservation }}',
 '{{ autoCreatedReservationsDeleteTime }}',
 '{{ autoCreatedReservationsDuration }}',
 {{ autoDeleteAutoCreatedReservations }},
+'{{ colocationResource }}',
 '{{ commitmentInfo }}',
 '{{ confidentialComputeType }}',
 '{{ deploymentType }}',
@@ -760,9 +784,9 @@ SELECT
 '{{ specificSkuProperties }}',
 '{{ storagePoolProperties }}',
 '{{ timeWindow }}',
-'{{ project }}',
 '{{ zone }}',
-'{{ requestId }}'
+'{{ project }}',
+'{{ request_id }}'
 RETURNING
 id,
 name,
@@ -771,6 +795,7 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -799,11 +824,11 @@ zone
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: future_reservations
   props:
-    - name: project
-      value: "{{ project }}"
-      description: Required parameter for the future_reservations resource.
     - name: zone
       value: "{{ zone }}"
+      description: Required parameter for the future_reservations resource.
+    - name: project
+      value: "{{ project }}"
       description: Required parameter for the future_reservations resource.
     - name: aggregateReservation
       description: |
@@ -846,6 +871,12 @@ zone
         values is specified.
         For keeping auto-created reservation indefinitely, this value should be set
         to false.
+    - name: colocationResource
+      value: "{{ colocationResource }}"
+      description: |
+        Full or partial URL of an existing future reservation to indicate
+        intent for reserving capacity in the same cluster as the colocation
+        resource.
     - name: commitmentInfo
       description: |
         If not present, then FR will not deliver a new commitment or update an
@@ -856,7 +887,7 @@ zone
         previousCommitmentTerms: "{{ previousCommitmentTerms }}"
     - name: confidentialComputeType
       value: "{{ confidentialComputeType }}"
-      valid_values: ['CONFIDENTIAL_COMPUTE_TYPE_TDX', 'CONFIDENTIAL_COMPUTE_TYPE_UNSPECIFIED']
+      valid_values: ['CONFIDENTIAL_COMPUTE_TYPE_BMSAI', 'CONFIDENTIAL_COMPUTE_TYPE_TDX', 'CONFIDENTIAL_COMPUTE_TYPE_UNSPECIFIED']
     - name: deploymentType
       value: "{{ deploymentType }}"
       description: |
@@ -976,8 +1007,8 @@ zone
           seconds: "{{ seconds }}"
         endTime: "{{ endTime }}"
         startTime: "{{ startTime }}"
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -1003,6 +1034,7 @@ data__aggregateReservation = '{{ aggregateReservation }}',
 data__autoCreatedReservationsDeleteTime = '{{ autoCreatedReservationsDeleteTime }}',
 data__autoCreatedReservationsDuration = '{{ autoCreatedReservationsDuration }}',
 data__autoDeleteAutoCreatedReservations = {{ autoDeleteAutoCreatedReservations }},
+data__colocationResource = '{{ colocationResource }}',
 data__commitmentInfo = '{{ commitmentInfo }}',
 data__confidentialComputeType = '{{ confidentialComputeType }}',
 data__deploymentType = '{{ deploymentType }}',
@@ -1022,11 +1054,11 @@ data__specificSkuProperties = '{{ specificSkuProperties }}',
 data__storagePoolProperties = '{{ storagePoolProperties }}',
 data__timeWindow = '{{ timeWindow }}'
 WHERE 
-project = '{{ project }}' --required
-AND zone = '{{ zone }}' --required
-AND futureReservation = '{{ futureReservation }}' --required
-AND requestId = '{{ requestId}}'
-AND updateMask = '{{ updateMask}}'
+zone = '{{ zone }}' --required
+AND future_reservation = '{{ future_reservation }}' --required
+AND project = '{{ project }}' --required
+AND request_id = '{{ request_id}}'
+AND update_mask = '{{ update_mask}}'
 RETURNING
 id,
 name,
@@ -1035,6 +1067,7 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -1074,10 +1107,10 @@ Deletes the specified future reservation.
 
 ```sql
 DELETE FROM google.compute.future_reservations
-WHERE project = '{{ project }}' --required
-AND zone = '{{ zone }}' --required
-AND futureReservation = '{{ futureReservation }}' --required
-AND requestId = '{{ requestId }}'
+WHERE zone = '{{ zone }}' --required
+AND future_reservation = '{{ future_reservation }}' --required
+AND project = '{{ project }}' --required
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>
@@ -1085,6 +1118,8 @@ AND requestId = '{{ requestId }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="cancel"
@@ -1098,9 +1133,9 @@ Cancel the specified future reservation.
 
 ```sql
 EXEC google.compute.future_reservations.cancel 
-@project='{{ project }}' --required, 
 @zone='{{ zone }}' --required, 
 @futureReservation='{{ futureReservation }}' --required, 
+@project='{{ project }}' --required, 
 @requestId='{{ requestId }}'
 ;
 ```

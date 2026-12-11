@@ -18,7 +18,7 @@ biglake service documentation.
 
 :::info[Service Summary]
 
-total resources: __6__  
+total resources: __7__  
 
 :::
 
@@ -27,11 +27,12 @@ total resources: __6__
 <div class="providerDocColumn">
 <a href="/services/biglake/catalogs/">catalogs</a><br />
 <a href="/services/biglake/catalogs_iam_policies/">catalogs_iam_policies</a><br />
-<a href="/services/biglake/databases/">databases</a>
+<a href="/services/biglake/databases/">databases</a><br />
+<a href="/services/biglake/namespaces_iam_policies/">namespaces_iam_policies</a>
 </div>
 <div class="providerDocColumn">
-<a href="/services/biglake/namespaces_iam_policies/">namespaces_iam_policies</a><br />
 <a href="/services/biglake/tables/">tables</a><br />
-<a href="/services/biglake/tables_iam_policies/">tables_iam_policies</a>
+<a href="/services/biglake/tables_iam_policies/">tables_iam_policies</a><br />
+<a href="/services/biglake/views_iam_policies/">views_iam_policies</a>
 </div>
 </div>

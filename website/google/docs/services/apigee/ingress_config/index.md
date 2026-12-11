@@ -97,7 +97,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_get_deployed_ingress_config"><CopyableCode code="organizations_get_deployed_ingress_config" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
     <td><a href="#parameter-view"><code>view</code></a></td>
     <td>Gets the deployed ingress configuration for an organization.</td>
 </tr>
@@ -117,10 +117,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
 <tr id="parameter-view">
     <td><CopyableCode code="view" /></td>
@@ -150,7 +150,7 @@ revisionCreateTime,
 revisionId,
 uid
 FROM google.apigee.ingress_config
-WHERE organizationsId = '{{ organizationsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
 AND view = '{{ view }}'
 ;
 ```

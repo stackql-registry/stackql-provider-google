@@ -237,35 +237,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-postureDeploymentsId"><code>postureDeploymentsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-posture_deployments_id"><code>posture_deployments_id</code></a></td>
     <td></td>
     <td>Gets details for a PostureDeployment.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists every PostureDeployment in a project and location.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-postureDeploymentId"><code>postureDeploymentId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
+    <td><a href="#parameter-posture_deployment_id"><code>posture_deployment_id</code></a></td>
     <td>Creates a new PostureDeployment in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-postureDeploymentsId"><code>postureDeploymentsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-posture_deployments_id"><code>posture_deployments_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates an existing PostureDeployment. To prevent concurrent updates from overwriting each other, always follow the read-modify-write pattern when you update a posture deployment: 1. Call GetPostureDeployment to get the current version of the deployment. 2. Update the fields in the deployment as needed. 3. Call UpdatePostureDeployment to update the deployment. Ensure that your request includes the `etag` value from the GetPostureDeployment response. **Important:** If you omit the `etag` when you call UpdatePostureDeployment, then the updated deployment unconditionally overwrites the existing deployment.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-postureDeploymentsId"><code>postureDeploymentsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-posture_deployments_id"><code>posture_deployments_id</code></a></td>
     <td><a href="#parameter-etag"><code>etag</code></a></td>
     <td>Deletes a PostureDeployment.</td>
 </tr>
@@ -285,20 +285,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
-<tr id="parameter-postureDeploymentsId">
-    <td><CopyableCode code="postureDeploymentsId" /></td>
+<tr id="parameter-posture_deployments_id">
+    <td><CopyableCode code="posture_deployments_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: postureDeploymentsId)</td>
 </tr>
 <tr id="parameter-etag">
     <td><CopyableCode code="etag" /></td>
@@ -310,25 +310,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-postureDeploymentId">
-    <td><CopyableCode code="postureDeploymentId" /></td>
+<tr id="parameter-posture_deployment_id">
+    <td><CopyableCode code="posture_deployment_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: postureDeploymentId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -364,9 +364,9 @@ state,
 targetResource,
 updateTime
 FROM google.securityposture.posture_deployments
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND postureDeploymentsId = '{{ postureDeploymentsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND posture_deployments_id = '{{ posture_deployments_id }}' -- required
 ;
 ```
 </TabItem>
@@ -392,11 +392,11 @@ state,
 targetResource,
 updateTime
 FROM google.securityposture.posture_deployments
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -425,9 +425,9 @@ data__name,
 data__postureId,
 data__postureRevisionId,
 data__targetResource,
-organizationsId,
-locationsId,
-postureDeploymentId
+organizations_id,
+locations_id,
+posture_deployment_id
 )
 SELECT 
 '{{ annotations }}',
@@ -437,9 +437,9 @@ SELECT
 '{{ postureId }}',
 '{{ postureRevisionId }}',
 '{{ targetResource }}',
-'{{ organizationsId }}',
-'{{ locationsId }}',
-'{{ postureDeploymentId }}'
+'{{ organizations_id }}',
+'{{ locations_id }}',
+'{{ posture_deployment_id }}'
 RETURNING
 name,
 done,
@@ -454,11 +454,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: posture_deployments
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the posture_deployments resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
+    - name: locations_id
+      value: "{{ locations_id }}"
       description: Required parameter for the posture_deployments resource.
     - name: annotations
       value: "{{ annotations }}"
@@ -488,8 +488,8 @@ response
       value: "{{ targetResource }}"
       description: |
         Required. The organization, folder, or project where the posture is deployed. Uses one of the following formats: * \`organizations/{organization_number}\` * \`folders/{folder_number}\` * \`projects/{project_number}\`
-    - name: postureDeploymentId
-      value: "{{ postureDeploymentId }}"
+    - name: posture_deployment_id
+      value: "{{ posture_deployment_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -519,10 +519,10 @@ data__postureId = '{{ postureId }}',
 data__postureRevisionId = '{{ postureRevisionId }}',
 data__targetResource = '{{ targetResource }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND postureDeploymentsId = '{{ postureDeploymentsId }}' --required
-AND updateMask = '{{ updateMask}}'
+organizations_id = '{{ organizations_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND posture_deployments_id = '{{ posture_deployments_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -548,9 +548,9 @@ Deletes a PostureDeployment.
 
 ```sql
 DELETE FROM google.securityposture.posture_deployments
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND postureDeploymentsId = '{{ postureDeploymentsId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND posture_deployments_id = '{{ posture_deployments_id }}' --required
 AND etag = '{{ etag }}'
 ;
 ```

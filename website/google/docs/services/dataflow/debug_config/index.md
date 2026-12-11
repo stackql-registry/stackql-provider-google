@@ -97,14 +97,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_jobs_debug_get_config"><CopyableCode code="projects_locations_jobs_debug_get_config" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-location"><code>location</code></a>, <a href="#parameter-jobId"><code>jobId</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a>, <a href="#parameter-job_id"><code>job_id</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
     <td></td>
     <td>Get encoded debug configuration for component. Not cacheable.</td>
 </tr>
 <tr>
     <td><a href="#projects_jobs_debug_get_config"><CopyableCode code="projects_jobs_debug_get_config" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-jobId"><code>jobId</code></a></td>
+    <td><a href="#parameter-job_id"><code>job_id</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
     <td></td>
     <td>Get encoded debug configuration for component. Not cacheable.</td>
 </tr>
@@ -124,10 +124,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-jobId">
-    <td><CopyableCode code="jobId" /></td>
+<tr id="parameter-job_id">
+    <td><CopyableCode code="job_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: jobId)</td>
 </tr>
 <tr id="parameter-location">
     <td><CopyableCode code="location" /></td>
@@ -137,7 +137,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-projectId">
     <td><CopyableCode code="projectId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 </tbody>
 </table>
@@ -159,9 +159,9 @@ Get encoded debug configuration for component. Not cacheable.
 SELECT
 config
 FROM google.dataflow.debug_config
-WHERE projectId = '{{ projectId }}' -- required
-AND location = '{{ location }}' -- required
-AND jobId = '{{ jobId }}' -- required
+WHERE location = '{{ location }}' -- required
+AND job_id = '{{ job_id }}' -- required
+AND projectId = '{{ projectId }}' -- required
 ;
 ```
 </TabItem>
@@ -173,8 +173,8 @@ Get encoded debug configuration for component. Not cacheable.
 SELECT
 config
 FROM google.dataflow.debug_config
-WHERE projectId = '{{ projectId }}' -- required
-AND jobId = '{{ jobId }}' -- required
+WHERE job_id = '{{ job_id }}' -- required
+AND projectId = '{{ projectId }}' -- required
 ;
 ```
 </TabItem>

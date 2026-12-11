@@ -82,7 +82,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_screenshot"><CopyableCode code="get_screenshot" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td></td>
     <td>Returns the screenshot from the specified instance.</td>
 </tr>
@@ -110,7 +110,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-zone">
     <td><CopyableCode code="zone" /></td>
@@ -137,9 +137,9 @@ SELECT
 contents,
 kind
 FROM google.compute.instances_screenshot
-WHERE project = '{{ project }}' -- required
-AND zone = '{{ zone }}' -- required
+WHERE zone = '{{ zone }}' -- required
 AND instance = '{{ instance }}' -- required
+AND project = '{{ project }}' -- required
 ;
 ```
 </TabItem>

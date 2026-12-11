@@ -137,28 +137,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workforcePoolsId"><code>workforcePoolsId</code></a>, <a href="#parameter-providersId"><code>providersId</code></a>, <a href="#parameter-keysId"><code>keysId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workforce_pools_id"><code>workforce_pools_id</code></a>, <a href="#parameter-providers_id"><code>providers_id</code></a>, <a href="#parameter-keys_id"><code>keys_id</code></a></td>
     <td></td>
     <td>Gets a WorkforcePoolProviderKey.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workforcePoolsId"><code>workforcePoolsId</code></a>, <a href="#parameter-providersId"><code>providersId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-showDeleted"><code>showDeleted</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workforce_pools_id"><code>workforce_pools_id</code></a>, <a href="#parameter-providers_id"><code>providers_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-show_deleted"><code>show_deleted</code></a></td>
     <td>Lists all non-deleted WorkforcePoolProviderKeys in a WorkforcePoolProvider. If `show_deleted` is set to `true`, then deleted keys are also listed.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workforcePoolsId"><code>workforcePoolsId</code></a>, <a href="#parameter-providersId"><code>providersId</code></a></td>
-    <td><a href="#parameter-workforcePoolProviderKeyId"><code>workforcePoolProviderKeyId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workforce_pools_id"><code>workforce_pools_id</code></a>, <a href="#parameter-providers_id"><code>providers_id</code></a></td>
+    <td><a href="#parameter-workforce_pool_provider_key_id"><code>workforce_pool_provider_key_id</code></a></td>
     <td>Creates a new WorkforcePoolProviderKey in a WorkforcePoolProvider.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workforcePoolsId"><code>workforcePoolsId</code></a>, <a href="#parameter-providersId"><code>providersId</code></a>, <a href="#parameter-keysId"><code>keysId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workforce_pools_id"><code>workforce_pools_id</code></a>, <a href="#parameter-providers_id"><code>providers_id</code></a>, <a href="#parameter-keys_id"><code>keys_id</code></a></td>
     <td></td>
     <td>Deletes a WorkforcePoolProviderKey. You can undelete a key for 30 days. After 30 days, deletion is permanent.</td>
 </tr>
@@ -190,40 +190,60 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-keys_id">
+    <td><CopyableCode code="keys_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: keysId)</td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-providersId">
     <td><CopyableCode code="providersId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-providers_id">
+    <td><CopyableCode code="providers_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: providersId)</td>
+</tr>
 <tr id="parameter-workforcePoolsId">
     <td><CopyableCode code="workforcePoolsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-workforce_pools_id">
+    <td><CopyableCode code="workforce_pools_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: workforcePoolsId)</td>
+</tr>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-showDeleted">
-    <td><CopyableCode code="showDeleted" /></td>
+<tr id="parameter-show_deleted">
+    <td><CopyableCode code="show_deleted" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: showDeleted)</td>
 </tr>
-<tr id="parameter-workforcePoolProviderKeyId">
-    <td><CopyableCode code="workforcePoolProviderKeyId" /></td>
+<tr id="parameter-workforce_pool_provider_key_id">
+    <td><CopyableCode code="workforce_pool_provider_key_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: workforcePoolProviderKeyId)</td>
 </tr>
 </tbody>
 </table>
@@ -249,10 +269,10 @@ keyData,
 state,
 use
 FROM google.iam.workforce_pool_provider_keys
-WHERE locationsId = '{{ locationsId }}' -- required
-AND workforcePoolsId = '{{ workforcePoolsId }}' -- required
-AND providersId = '{{ providersId }}' -- required
-AND keysId = '{{ keysId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND workforce_pools_id = '{{ workforce_pools_id }}' -- required
+AND providers_id = '{{ providers_id }}' -- required
+AND keys_id = '{{ keys_id }}' -- required
 ;
 ```
 </TabItem>
@@ -268,12 +288,12 @@ keyData,
 state,
 use
 FROM google.iam.workforce_pool_provider_keys
-WHERE locationsId = '{{ locationsId }}' -- required
-AND workforcePoolsId = '{{ workforcePoolsId }}' -- required
-AND providersId = '{{ providersId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND showDeleted = '{{ showDeleted }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND workforce_pools_id = '{{ workforce_pools_id }}' -- required
+AND providers_id = '{{ providers_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND show_deleted = '{{ show_deleted }}'
 ;
 ```
 </TabItem>
@@ -298,19 +318,19 @@ INSERT INTO google.iam.workforce_pool_provider_keys (
 data__keyData,
 data__name,
 data__use,
-locationsId,
-workforcePoolsId,
-providersId,
-workforcePoolProviderKeyId
+locations_id,
+workforce_pools_id,
+providers_id,
+workforce_pool_provider_key_id
 )
 SELECT 
 '{{ keyData }}',
 '{{ name }}',
 '{{ use }}',
-'{{ locationsId }}',
-'{{ workforcePoolsId }}',
-'{{ providersId }}',
-'{{ workforcePoolProviderKeyId }}'
+'{{ locations_id }}',
+'{{ workforce_pools_id }}',
+'{{ providers_id }}',
+'{{ workforce_pool_provider_key_id }}'
 RETURNING
 name,
 done,
@@ -325,14 +345,14 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: workforce_pool_provider_keys
   props:
-    - name: locationsId
-      value: "{{ locationsId }}"
+    - name: locations_id
+      value: "{{ locations_id }}"
       description: Required parameter for the workforce_pool_provider_keys resource.
-    - name: workforcePoolsId
-      value: "{{ workforcePoolsId }}"
+    - name: workforce_pools_id
+      value: "{{ workforce_pools_id }}"
       description: Required parameter for the workforce_pool_provider_keys resource.
-    - name: providersId
-      value: "{{ providersId }}"
+    - name: providers_id
+      value: "{{ providers_id }}"
       description: Required parameter for the workforce_pool_provider_keys resource.
     - name: keyData
       description: |
@@ -352,8 +372,8 @@ response
       description: |
         Required. The purpose of the key.
       valid_values: ['KEY_USE_UNSPECIFIED', 'ENCRYPTION']
-    - name: workforcePoolProviderKeyId
-      value: "{{ workforcePoolProviderKeyId }}"
+    - name: workforce_pool_provider_key_id
+      value: "{{ workforce_pool_provider_key_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -374,10 +394,10 @@ Deletes a WorkforcePoolProviderKey. You can undelete a key for 30 days. After 30
 
 ```sql
 DELETE FROM google.iam.workforce_pool_provider_keys
-WHERE locationsId = '{{ locationsId }}' --required
-AND workforcePoolsId = '{{ workforcePoolsId }}' --required
-AND providersId = '{{ providersId }}' --required
-AND keysId = '{{ keysId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND workforce_pools_id = '{{ workforce_pools_id }}' --required
+AND providers_id = '{{ providers_id }}' --required
+AND keys_id = '{{ keys_id }}' --required
 ;
 ```
 </TabItem>
@@ -385,6 +405,8 @@ AND keysId = '{{ keysId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="undelete"
@@ -401,7 +423,7 @@ EXEC google.iam.workforce_pool_provider_keys.undelete
 @locationsId='{{ locationsId }}' --required, 
 @workforcePoolsId='{{ workforcePoolsId }}' --required, 
 @providersId='{{ providersId }}' --required, 
-@keysId='{{ keysId }}' --required
+@keysId='{{ keysId }}' --required 
 ;
 ```
 </TabItem>

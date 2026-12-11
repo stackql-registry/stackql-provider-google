@@ -227,35 +227,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-customJobsId"><code>customJobsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-custom_jobs_id"><code>custom_jobs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a CustomJob.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-readMask"><code>readMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-read_mask"><code>read_mask</code></a></td>
     <td>Lists CustomJobs in a Location.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates a CustomJob. A created CustomJob right away will be attempted to be run.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-customJobsId"><code>customJobsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-custom_jobs_id"><code>custom_jobs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a CustomJob.</td>
 </tr>
 <tr>
     <td><a href="#cancel"><CopyableCode code="cancel" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-customJobsId"><code>customJobsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-customJobsId"><code>customJobsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Cancels a CustomJob. Starts asynchronous cancellation on the CustomJob. The server makes a best effort to cancel the job, but success is not guaranteed. Clients can use JobService.GetCustomJob or other methods to check whether the cancellation succeeded or whether the job completed despite cancellation. On successful cancellation, the CustomJob is not deleted; instead it becomes a job with a CustomJob.error value with a google.rpc.Status.code of 1, corresponding to `Code.CANCELLED`, and CustomJob.state is set to `CANCELLED`.</td>
 </tr>
@@ -280,35 +280,45 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-custom_jobs_id">
+    <td><CopyableCode code="custom_jobs_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: customJobsId)</td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-readMask">
-    <td><CopyableCode code="readMask" /></td>
+<tr id="parameter-read_mask">
+    <td><CopyableCode code="read_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: readMask)</td>
 </tr>
 </tbody>
 </table>
@@ -343,9 +353,9 @@ state,
 updateTime,
 webAccessUris
 FROM google.aiplatform.custom_jobs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND customJobsId = '{{ customJobsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND custom_jobs_id = '{{ custom_jobs_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -370,12 +380,12 @@ state,
 updateTime,
 webAccessUris
 FROM google.aiplatform.custom_jobs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND readMask = '{{ readMask }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND read_mask = '{{ read_mask }}'
 ;
 ```
 </TabItem>
@@ -401,16 +411,16 @@ data__displayName,
 data__encryptionSpec,
 data__jobSpec,
 data__labels,
-projectsId,
-locationsId
+locations_id,
+projectsId
 )
 SELECT 
 '{{ displayName }}',
 '{{ encryptionSpec }}',
 '{{ jobSpec }}',
 '{{ labels }}',
-'{{ projectsId }}',
-'{{ locationsId }}'
+'{{ locations_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 createTime,
@@ -434,11 +444,11 @@ webAccessUris
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: custom_jobs
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the custom_jobs resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the custom_jobs resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the custom_jobs resource.
     - name: displayName
       value: "{{ displayName }}"
@@ -541,9 +551,9 @@ Deletes a CustomJob.
 
 ```sql
 DELETE FROM google.aiplatform.custom_jobs
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND customJobsId = '{{ customJobsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND custom_jobs_id = '{{ custom_jobs_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -551,6 +561,8 @@ AND customJobsId = '{{ customJobsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="cancel"
@@ -564,9 +576,9 @@ Cancels a CustomJob. Starts asynchronous cancellation on the CustomJob. The serv
 
 ```sql
 EXEC google.aiplatform.custom_jobs.cancel 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@customJobsId='{{ customJobsId }}' --required
+@customJobsId='{{ customJobsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>

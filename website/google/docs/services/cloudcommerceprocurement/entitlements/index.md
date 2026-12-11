@@ -347,22 +347,22 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-providersId"><code>providersId</code></a>, <a href="#parameter-entitlementsId"><code>entitlementsId</code></a></td>
+    <td><a href="#parameter-providers_id"><code>providers_id</code></a>, <a href="#parameter-entitlements_id"><code>entitlements_id</code></a></td>
     <td></td>
     <td>Gets a requested Entitlement resource.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-providersId"><code>providersId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-providers_id"><code>providers_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists Entitlements for which the provider has read access.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-providersId"><code>providersId</code></a>, <a href="#parameter-entitlementsId"><code>entitlementsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-providers_id"><code>providers_id</code></a>, <a href="#parameter-entitlements_id"><code>entitlements_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates an existing Entitlement.</td>
 </tr>
 <tr>
@@ -421,30 +421,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-entitlements_id">
+    <td><CopyableCode code="entitlements_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: entitlementsId)</td>
+</tr>
 <tr id="parameter-providersId">
     <td><CopyableCode code="providersId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-providers_id">
+    <td><CopyableCode code="providers_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: providersId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -491,8 +501,8 @@ subscriptionEndTime,
 updateTime,
 usageReportingId
 FROM google.cloudcommerceprocurement.entitlements
-WHERE providersId = '{{ providersId }}' -- required
-AND entitlementsId = '{{ entitlementsId }}' -- required
+WHERE providers_id = '{{ providers_id }}' -- required
+AND entitlements_id = '{{ entitlements_id }}' -- required
 ;
 ```
 </TabItem>
@@ -529,10 +539,10 @@ subscriptionEndTime,
 updateTime,
 usageReportingId
 FROM google.cloudcommerceprocurement.entitlements
-WHERE providersId = '{{ providersId }}' -- required
+WHERE providers_id = '{{ providers_id }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -568,9 +578,9 @@ data__state = '{{ state }}',
 data__updateTime = '{{ updateTime }}',
 data__usageReportingId = '{{ usageReportingId }}'
 WHERE 
-providersId = '{{ providersId }}' --required
-AND entitlementsId = '{{ entitlementsId }}' --required
-AND updateMask = '{{ updateMask}}'
+providers_id = '{{ providers_id }}' --required
+AND entitlements_id = '{{ entitlements_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 account,
@@ -604,6 +614,8 @@ usageReportingId;
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="approve"

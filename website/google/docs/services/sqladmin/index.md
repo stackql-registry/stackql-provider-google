@@ -18,7 +18,7 @@ sqladmin service documentation.
 
 :::info[Service Summary]
 
-total resources: __17__  
+total resources: __19__  
 
 :::
 
@@ -27,6 +27,7 @@ total resources: __17__
 <div class="providerDocColumn">
 <a href="/services/sqladmin/backup_runs/">backup_runs</a><br />
 <a href="/services/sqladmin/backups/">backups</a><br />
+<a href="/services/sqladmin/blue_green_deployments/">blue_green_deployments</a><br />
 <a href="/services/sqladmin/connect/">connect</a><br />
 <a href="/services/sqladmin/databases/">databases</a><br />
 <a href="/services/sqladmin/flags/">flags</a><br />
@@ -43,6 +44,7 @@ total resources: __17__
 <a href="/services/sqladmin/ssl_certs/">ssl_certs</a><br />
 <a href="/services/sqladmin/ssl_certs_ephemeral/">ssl_certs_ephemeral</a><br />
 <a href="/services/sqladmin/tiers/">tiers</a><br />
-<a href="/services/sqladmin/users/">users</a>
+<a href="/services/sqladmin/users/">users</a><br />
+<a href="/services/sqladmin/workload_captures/">workload_captures</a>
 </div>
 </div>

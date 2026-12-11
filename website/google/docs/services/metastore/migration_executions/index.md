@@ -56,9 +56,9 @@ The following fields are returned by `SELECT` queries:
     <td>Output only. The relative resource name of the migration execution, in the following form: projects/&#123;project_number&#125;/locations/&#123;location_id&#125;/services/&#123;service_id&#125;/migrationExecutions/&#123;migration_execution_id&#125;</td>
 </tr>
 <tr>
-    <td><CopyableCode code="cloudSqlMigrationConfig" /></td>
+    <td><CopyableCode code="biglakeMetastoreMigrationConfig" /></td>
     <td><code>object</code></td>
-    <td>Deprecated: Migrations to Dataproc Metastore are no longer supported. Use BigLake Metastore migration instead. Configuration information specific to migrating from self-managed hive metastore on Google Cloud using Cloud SQL as the backend database to Dataproc Metastore. (id: CloudSQLMigrationConfig)</td>
+    <td>Configuration information specific to migrating from Dataproc Metastore to BigLake Metastore. (id: BigLakeMetastoreMigrationConfig)</td>
 </tr>
 <tr>
     <td><CopyableCode code="createTime" /></td>
@@ -105,9 +105,9 @@ The following fields are returned by `SELECT` queries:
     <td>Output only. The relative resource name of the migration execution, in the following form: projects/&#123;project_number&#125;/locations/&#123;location_id&#125;/services/&#123;service_id&#125;/migrationExecutions/&#123;migration_execution_id&#125;</td>
 </tr>
 <tr>
-    <td><CopyableCode code="cloudSqlMigrationConfig" /></td>
+    <td><CopyableCode code="biglakeMetastoreMigrationConfig" /></td>
     <td><code>object</code></td>
-    <td>Deprecated: Migrations to Dataproc Metastore are no longer supported. Use BigLake Metastore migration instead. Configuration information specific to migrating from self-managed hive metastore on Google Cloud using Cloud SQL as the backend database to Dataproc Metastore. (id: CloudSQLMigrationConfig)</td>
+    <td>Configuration information specific to migrating from Dataproc Metastore to BigLake Metastore. (id: BigLakeMetastoreMigrationConfig)</td>
 </tr>
 <tr>
     <td><CopyableCode code="createTime" /></td>
@@ -157,22 +157,22 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a>, <a href="#parameter-migrationExecutionsId"><code>migrationExecutionsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-services_id"><code>services_id</code></a>, <a href="#parameter-migration_executions_id"><code>migration_executions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets details of a single migration execution.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-services_id"><code>services_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists migration executions on a service.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a>, <a href="#parameter-migrationExecutionsId"><code>migrationExecutionsId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-services_id"><code>services_id</code></a>, <a href="#parameter-migration_executions_id"><code>migration_executions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes a single migration execution.</td>
 </tr>
 </tbody>
@@ -191,50 +191,50 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
-<tr id="parameter-migrationExecutionsId">
-    <td><CopyableCode code="migrationExecutionsId" /></td>
+<tr id="parameter-migration_executions_id">
+    <td><CopyableCode code="migration_executions_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: migrationExecutionsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-servicesId">
-    <td><CopyableCode code="servicesId" /></td>
+<tr id="parameter-services_id">
+    <td><CopyableCode code="services_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: servicesId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
 </tbody>
 </table>
@@ -255,17 +255,17 @@ Gets details of a single migration execution.
 ```sql
 SELECT
 name,
-cloudSqlMigrationConfig,
+biglakeMetastoreMigrationConfig,
 createTime,
 endTime,
 phase,
 state,
 stateMessage
 FROM google.metastore.migration_executions
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND servicesId = '{{ servicesId }}' -- required
-AND migrationExecutionsId = '{{ migrationExecutionsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND services_id = '{{ services_id }}' -- required
+AND migration_executions_id = '{{ migration_executions_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -276,20 +276,20 @@ Lists migration executions on a service.
 ```sql
 SELECT
 name,
-cloudSqlMigrationConfig,
+biglakeMetastoreMigrationConfig,
 createTime,
 endTime,
 phase,
 state,
 stateMessage
 FROM google.metastore.migration_executions
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND servicesId = '{{ servicesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND services_id = '{{ services_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -310,11 +310,11 @@ Deletes a single migration execution.
 
 ```sql
 DELETE FROM google.metastore.migration_executions
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND servicesId = '{{ servicesId }}' --required
-AND migrationExecutionsId = '{{ migrationExecutionsId }}' --required
-AND requestId = '{{ requestId }}'
+WHERE locations_id = '{{ locations_id }}' --required
+AND services_id = '{{ services_id }}' --required
+AND migration_executions_id = '{{ migration_executions_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>

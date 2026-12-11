@@ -157,56 +157,56 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-ipamAdminScopesId"><code>ipamAdminScopesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-ipam_admin_scopes_id"><code>ipam_admin_scopes_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets details of a single IpamAdminScope.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists IpamAdminScopes in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-ipamAdminScopeId"><code>ipamAdminScopeId</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-ipam_admin_scope_id"><code>ipam_admin_scope_id</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Creates a new IpamAdminScope in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-ipamAdminScopesId"><code>ipamAdminScopesId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-ipam_admin_scopes_id"><code>ipam_admin_scopes_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the parameters of a single IpamAdminScope.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-ipamAdminScopesId"><code>ipamAdminScopesId</code></a></td>
-    <td><a href="#parameter-force"><code>force</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-ipam_admin_scopes_id"><code>ipam_admin_scopes_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-force"><code>force</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes a single IpamAdminScope.</td>
 </tr>
 <tr>
     <td><a href="#check_availability"><CopyableCode code="check_availability" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-scopes"><code>scopes</code></a></td>
     <td>Checks the availability of IpamAdminScopes in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#cleanup"><CopyableCode code="cleanup" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-ipamAdminScopesId"><code>ipamAdminScopesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-ipamAdminScopesId"><code>ipamAdminScopesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Cleans up a single IpamAdminScope.</td>
 </tr>
 <tr>
     <td><a href="#disable"><CopyableCode code="disable" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-ipamAdminScopesId"><code>ipamAdminScopesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-ipamAdminScopesId"><code>ipamAdminScopesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Disables a single IpamAdminScope.</td>
 </tr>
@@ -231,15 +231,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-ipam_admin_scopes_id">
+    <td><CopyableCode code="ipam_admin_scopes_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: ipamAdminScopesId)</td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
@@ -251,40 +261,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>boolean</code></td>
     <td></td>
 </tr>
-<tr id="parameter-ipamAdminScopeId">
-    <td><CopyableCode code="ipamAdminScopeId" /></td>
+<tr id="parameter-ipam_admin_scope_id">
+    <td><CopyableCode code="ipam_admin_scope_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: ipamAdminScopeId)</td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
 <tr id="parameter-scopes">
     <td><CopyableCode code="scopes" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -312,9 +322,9 @@ scopes,
 state,
 updateTime
 FROM google.cloudnumberregistry.ipam_admin_scopes
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND ipamAdminScopesId = '{{ ipamAdminScopesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND ipam_admin_scopes_id = '{{ ipam_admin_scopes_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -332,12 +342,12 @@ scopes,
 state,
 updateTime
 FROM google.cloudnumberregistry.ipam_admin_scopes
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -363,20 +373,20 @@ data__enabledAddonPlatforms,
 data__labels,
 data__name,
 data__scopes,
+locations_id,
 projectsId,
-locationsId,
-ipamAdminScopeId,
-requestId
+ipam_admin_scope_id,
+request_id
 )
 SELECT 
 '{{ enabledAddonPlatforms }}',
 '{{ labels }}',
 '{{ name }}',
 '{{ scopes }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ ipamAdminScopeId }}',
-'{{ requestId }}'
+'{{ ipam_admin_scope_id }}',
+'{{ request_id }}'
 RETURNING
 name,
 done,
@@ -391,11 +401,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: ipam_admin_scopes
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the ipam_admin_scopes resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the ipam_admin_scopes resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the ipam_admin_scopes resource.
     - name: enabledAddonPlatforms
       value:
@@ -415,10 +425,10 @@ response
         - "{{ scopes }}"
       description: |
         Required. Administrative scopes enabled for IP address discovery and management. For example, "organizations/1234567890". Minimum of 1 scope is required. In preview, only one organization scope is allowed.
-    - name: ipamAdminScopeId
-      value: "{{ ipamAdminScopeId }}"
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: ipam_admin_scope_id
+      value: "{{ ipam_admin_scope_id }}"
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -445,11 +455,11 @@ data__labels = '{{ labels }}',
 data__name = '{{ name }}',
 data__scopes = '{{ scopes }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND ipamAdminScopesId = '{{ ipamAdminScopesId }}' --required
-AND requestId = '{{ requestId}}'
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND ipam_admin_scopes_id = '{{ ipam_admin_scopes_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id}}'
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -475,11 +485,11 @@ Deletes a single IpamAdminScope.
 
 ```sql
 DELETE FROM google.cloudnumberregistry.ipam_admin_scopes
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND ipamAdminScopesId = '{{ ipamAdminScopesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND ipam_admin_scopes_id = '{{ ipam_admin_scopes_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 AND force = '{{ force }}'
-AND requestId = '{{ requestId }}'
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>
@@ -487,6 +497,8 @@ AND requestId = '{{ requestId }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="check_availability"
@@ -502,8 +514,8 @@ Checks the availability of IpamAdminScopes in a given project and location.
 
 ```sql
 EXEC google.cloudnumberregistry.ipam_admin_scopes.check_availability 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required, 
 @scopes='{{ scopes }}'
 ;
 ```
@@ -514,9 +526,9 @@ Cleans up a single IpamAdminScope.
 
 ```sql
 EXEC google.cloudnumberregistry.ipam_admin_scopes.cleanup 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@ipamAdminScopesId='{{ ipamAdminScopesId }}' --required 
+@ipamAdminScopesId='{{ ipamAdminScopesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "requestId": "{{ requestId }}"
@@ -530,9 +542,9 @@ Disables a single IpamAdminScope.
 
 ```sql
 EXEC google.cloudnumberregistry.ipam_admin_scopes.disable 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@ipamAdminScopesId='{{ ipamAdminScopesId }}' --required 
+@ipamAdminScopesId='{{ ipamAdminScopesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "requestId": "{{ requestId }}"

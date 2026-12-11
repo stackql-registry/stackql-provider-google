@@ -127,7 +127,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_snoozes_get"><CopyableCode code="projects_snoozes_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-snoozesId"><code>snoozesId</code></a></td>
+    <td><a href="#parameter-snoozes_id"><code>snoozes_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Retrieves a Snooze by name.</td>
 </tr>
@@ -135,7 +135,7 @@ The following methods are available for this resource:
     <td><a href="#projects_snoozes_list"><CopyableCode code="projects_snoozes_list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists the Snoozes associated with a project. Can optionally pass in filter, which specifies predicates to match Snoozes.</td>
 </tr>
 <tr>
@@ -148,8 +148,8 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_snoozes_patch"><CopyableCode code="projects_snoozes_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-snoozesId"><code>snoozesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-snoozes_id"><code>snoozes_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a Snooze, identified by its name, with the parameters in the given Snooze object.</td>
 </tr>
 </tbody>
@@ -171,32 +171,32 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-snoozesId">
-    <td><CopyableCode code="snoozesId" /></td>
+<tr id="parameter-snoozes_id">
+    <td><CopyableCode code="snoozes_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: snoozesId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -221,8 +221,8 @@ criteria,
 displayName,
 interval
 FROM google.monitoring.snoozes
-WHERE projectsId = '{{ projectsId }}' -- required
-AND snoozesId = '{{ snoozesId }}' -- required
+WHERE snoozes_id = '{{ snoozes_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -239,8 +239,8 @@ interval
 FROM google.monitoring.snoozes
 WHERE projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -337,9 +337,9 @@ data__displayName = '{{ displayName }}',
 data__interval = '{{ interval }}',
 data__name = '{{ name }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND snoozesId = '{{ snoozesId }}' --required
-AND updateMask = '{{ updateMask}}'
+snoozes_id = '{{ snoozes_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 criteria,

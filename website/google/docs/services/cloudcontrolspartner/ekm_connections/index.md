@@ -82,7 +82,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_ekm_connections"><CopyableCode code="get_ekm_connections" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-customersId"><code>customersId</code></a>, <a href="#parameter-workloadsId"><code>workloadsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-customers_id"><code>customers_id</code></a>, <a href="#parameter-workloads_id"><code>workloads_id</code></a></td>
     <td></td>
     <td>Gets the EKM connections associated with a workload</td>
 </tr>
@@ -102,25 +102,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-customersId">
-    <td><CopyableCode code="customersId" /></td>
+<tr id="parameter-customers_id">
+    <td><CopyableCode code="customers_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: customersId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
-<tr id="parameter-workloadsId">
-    <td><CopyableCode code="workloadsId" /></td>
+<tr id="parameter-workloads_id">
+    <td><CopyableCode code="workloads_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: workloadsId)</td>
 </tr>
 </tbody>
 </table>
@@ -142,10 +142,10 @@ SELECT
 name,
 ekmConnections
 FROM google.cloudcontrolspartner.ekm_connections
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND customersId = '{{ customersId }}' -- required
-AND workloadsId = '{{ workloadsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND customers_id = '{{ customers_id }}' -- required
+AND workloads_id = '{{ workloads_id }}' -- required
 ;
 ```
 </TabItem>

@@ -112,8 +112,8 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#list_bgp_routes"><CopyableCode code="list_bgp_routes" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-router"><code>router</code></a></td>
-    <td><a href="#parameter-addressFamily"><code>addressFamily</code></a>, <a href="#parameter-destinationPrefix"><code>destinationPrefix</code></a>, <a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-peer"><code>peer</code></a>, <a href="#parameter-policyApplied"><code>policyApplied</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a>, <a href="#parameter-routeType"><code>routeType</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-router"><code>router</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-address_family"><code>address_family</code></a>, <a href="#parameter-destination_prefix"><code>destination_prefix</code></a>, <a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-peer"><code>peer</code></a>, <a href="#parameter-policy_applied"><code>policy_applied</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a>, <a href="#parameter-route_type"><code>route_type</code></a></td>
     <td>Retrieves a list of router bgp routes available to the specified project.</td>
 </tr>
 </tbody>
@@ -135,7 +135,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-region">
     <td><CopyableCode code="region" /></td>
@@ -147,55 +147,55 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-addressFamily">
-    <td><CopyableCode code="addressFamily" /></td>
+<tr id="parameter-address_family">
+    <td><CopyableCode code="address_family" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: addressFamily)</td>
 </tr>
-<tr id="parameter-destinationPrefix">
-    <td><CopyableCode code="destinationPrefix" /></td>
+<tr id="parameter-destination_prefix">
+    <td><CopyableCode code="destination_prefix" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: destinationPrefix)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
     <td><code>integer (uint32)</code></td>
-    <td></td>
+    <td> (wire: maxResults)</td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 <tr id="parameter-peer">
     <td><CopyableCode code="peer" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-policyApplied">
-    <td><CopyableCode code="policyApplied" /></td>
+<tr id="parameter-policy_applied">
+    <td><CopyableCode code="policy_applied" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: policyApplied)</td>
 </tr>
-<tr id="parameter-returnPartialSuccess">
-    <td><CopyableCode code="returnPartialSuccess" /></td>
+<tr id="parameter-return_partial_success">
+    <td><CopyableCode code="return_partial_success" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: returnPartialSuccess)</td>
 </tr>
-<tr id="parameter-routeType">
-    <td><CopyableCode code="routeType" /></td>
+<tr id="parameter-route_type">
+    <td><CopyableCode code="route_type" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: routeType)</td>
 </tr>
 </tbody>
 </table>
@@ -223,19 +223,19 @@ selfLink,
 unreachables,
 warning
 FROM google.compute.router_bgp_routes
-WHERE project = '{{ project }}' -- required
-AND region = '{{ region }}' -- required
+WHERE region = '{{ region }}' -- required
 AND router = '{{ router }}' -- required
-AND addressFamily = '{{ addressFamily }}'
-AND destinationPrefix = '{{ destinationPrefix }}'
+AND project = '{{ project }}' -- required
+AND address_family = '{{ address_family }}'
+AND destination_prefix = '{{ destination_prefix }}'
 AND filter = '{{ filter }}'
-AND maxResults = '{{ maxResults }}'
-AND orderBy = '{{ orderBy }}'
-AND pageToken = '{{ pageToken }}'
+AND max_results = '{{ max_results }}'
+AND order_by = '{{ order_by }}'
+AND page_token = '{{ page_token }}'
 AND peer = '{{ peer }}'
-AND policyApplied = '{{ policyApplied }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
-AND routeType = '{{ routeType }}'
+AND policy_applied = '{{ policy_applied }}'
+AND return_partial_success = '{{ return_partial_success }}'
+AND route_type = '{{ route_type }}'
 ;
 ```
 </TabItem>

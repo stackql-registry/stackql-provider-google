@@ -267,29 +267,29 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-automatedDnsRecordsId"><code>automatedDnsRecordsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-automated_dns_records_id"><code>automated_dns_records_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets details of a single AutomatedDnsRecord.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists AutomatedDnsRecords in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-automatedDnsRecordId"><code>automatedDnsRecordId</code></a>, <a href="#parameter-insertMode"><code>insertMode</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-automated_dns_record_id"><code>automated_dns_record_id</code></a>, <a href="#parameter-insert_mode"><code>insert_mode</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Creates a new AutomatedDnsRecord in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-automatedDnsRecordsId"><code>automatedDnsRecordsId</code></a></td>
-    <td><a href="#parameter-deleteMode"><code>deleteMode</code></a>, <a href="#parameter-etag"><code>etag</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-automated_dns_records_id"><code>automated_dns_records_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-delete_mode"><code>delete_mode</code></a>, <a href="#parameter-etag"><code>etag</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes a single AutomatedDnsRecord.</td>
 </tr>
 </tbody>
@@ -308,30 +308,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-automatedDnsRecordsId">
-    <td><CopyableCode code="automatedDnsRecordsId" /></td>
+<tr id="parameter-automated_dns_records_id">
+    <td><CopyableCode code="automated_dns_records_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: automatedDnsRecordsId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-automatedDnsRecordId">
-    <td><CopyableCode code="automatedDnsRecordId" /></td>
+<tr id="parameter-automated_dns_record_id">
+    <td><CopyableCode code="automated_dns_record_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: automatedDnsRecordId)</td>
 </tr>
-<tr id="parameter-deleteMode">
-    <td><CopyableCode code="deleteMode" /></td>
+<tr id="parameter-delete_mode">
+    <td><CopyableCode code="delete_mode" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: deleteMode)</td>
 </tr>
 <tr id="parameter-etag">
     <td><CopyableCode code="etag" /></td>
@@ -343,30 +343,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-insertMode">
-    <td><CopyableCode code="insertMode" /></td>
+<tr id="parameter-insert_mode">
+    <td><CopyableCode code="insert_mode" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: insertMode)</td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
 </tbody>
 </table>
@@ -405,9 +405,9 @@ state,
 stateDetails,
 updateTime
 FROM google.networkconnectivity.automated_dns_records
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND automatedDnsRecordsId = '{{ automatedDnsRecordsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND automated_dns_records_id = '{{ automated_dns_records_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -436,12 +436,12 @@ state,
 stateDetails,
 updateTime
 FROM google.networkconnectivity.automated_dns_records
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -474,11 +474,11 @@ data__name,
 data__originalConfig,
 data__recordType,
 data__serviceClass,
+locations_id,
 projectsId,
-locationsId,
-automatedDnsRecordId,
-insertMode,
-requestId
+automated_dns_record_id,
+insert_mode,
+request_id
 )
 SELECT 
 '{{ consumerNetwork }}',
@@ -492,11 +492,11 @@ SELECT
 '{{ originalConfig }}',
 '{{ recordType }}',
 '{{ serviceClass }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ automatedDnsRecordId }}',
-'{{ insertMode }}',
-'{{ requestId }}'
+'{{ automated_dns_record_id }}',
+'{{ insert_mode }}',
+'{{ request_id }}'
 RETURNING
 name,
 done,
@@ -511,11 +511,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: automated_dns_records
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the automated_dns_records resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the automated_dns_records resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the automated_dns_records resource.
     - name: consumerNetwork
       value: "{{ consumerNetwork }}"
@@ -566,12 +566,12 @@ response
       value: "{{ serviceClass }}"
       description: |
         Required. Immutable. The service class identifier which authorizes this AutomatedDnsRecord. Any API calls targeting this AutomatedDnsRecord must have \`networkconnectivity.serviceClasses.use\` IAM permission for the provided service class.
-    - name: automatedDnsRecordId
-      value: "{{ automatedDnsRecordId }}"
-    - name: insertMode
-      value: "{{ insertMode }}"
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: automated_dns_record_id
+      value: "{{ automated_dns_record_id }}"
+    - name: insert_mode
+      value: "{{ insert_mode }}"
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -592,12 +592,12 @@ Deletes a single AutomatedDnsRecord.
 
 ```sql
 DELETE FROM google.networkconnectivity.automated_dns_records
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND automatedDnsRecordsId = '{{ automatedDnsRecordsId }}' --required
-AND deleteMode = '{{ deleteMode }}'
+WHERE locations_id = '{{ locations_id }}' --required
+AND automated_dns_records_id = '{{ automated_dns_records_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND delete_mode = '{{ delete_mode }}'
 AND etag = '{{ etag }}'
-AND requestId = '{{ requestId }}'
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>

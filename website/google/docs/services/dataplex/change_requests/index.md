@@ -66,9 +66,19 @@ The following fields are returned by `SELECT` queries:
     <td>Output only. The email address of the user who created the ChangeRequest.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="batchChangeMetadataRequest" /></td>
+    <td><code>object</code></td>
+    <td>Payload for executing a batch of catalog changes. (id: GoogleCloudDataplexV1BatchChangeMetadataRequest)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="batchChangeMetadataResponse" /></td>
+    <td><code>object</code></td>
+    <td>Output only. Result of applying a batch change metadata request. (id: GoogleCloudDataplexV1BatchChangeMetadataResponse)</td>
+</tr>
+<tr>
     <td><CopyableCode code="changeType" /></td>
     <td><code>string</code></td>
-    <td>Output only. The type of change represented by the change_payload. This field is derived from the populated field in the change_payload oneof. (CHANGE_TYPE_UNSPECIFIED, CREATE_ENTRY, UPDATE_ENTRY, DELETE_ENTRY, CREATE_ENTRY_LINK, DELETE_ENTRY_LINK, CREATE_GLOSSARY, UPDATE_GLOSSARY, DELETE_GLOSSARY, CREATE_GLOSSARY_CATEGORY, UPDATE_GLOSSARY_CATEGORY, DELETE_GLOSSARY_CATEGORY, CREATE_GLOSSARY_TERM, UPDATE_GLOSSARY_TERM, DELETE_GLOSSARY_TERM, REQUEST_DATA_PRODUCT_ACCESS)</td>
+    <td>Output only. The type of change represented by the change_payload. This field is derived from the populated field in the change_payload oneof. (CHANGE_TYPE_UNSPECIFIED, CREATE_ENTRY, UPDATE_ENTRY, DELETE_ENTRY, CREATE_ENTRY_LINK, DELETE_ENTRY_LINK, CREATE_GLOSSARY, UPDATE_GLOSSARY, DELETE_GLOSSARY, CREATE_GLOSSARY_CATEGORY, UPDATE_GLOSSARY_CATEGORY, DELETE_GLOSSARY_CATEGORY, CREATE_GLOSSARY_TERM, UPDATE_GLOSSARY_TERM, DELETE_GLOSSARY_TERM, REQUEST_DATA_PRODUCT_ACCESS, BATCH_CHANGE_METADATA)</td>
 </tr>
 <tr>
     <td><CopyableCode code="createEntry" /></td>
@@ -163,7 +173,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="state" /></td>
     <td><code>string</code></td>
-    <td>Output only. The current state of the ChangeRequest. (STATE_UNSPECIFIED, NEW, APPROVED, REJECTED, EXPIRED, REVOKED)</td>
+    <td>Output only. The current state of the ChangeRequest. (STATE_UNSPECIFIED, NEW, APPROVED, REJECTED, EXPIRED, REVOKED, APPLYING, FAILED)</td>
 </tr>
 <tr>
     <td><CopyableCode code="uid" /></td>
@@ -225,9 +235,19 @@ The following fields are returned by `SELECT` queries:
     <td>Output only. The email address of the user who created the ChangeRequest.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="batchChangeMetadataRequest" /></td>
+    <td><code>object</code></td>
+    <td>Payload for executing a batch of catalog changes. (id: GoogleCloudDataplexV1BatchChangeMetadataRequest)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="batchChangeMetadataResponse" /></td>
+    <td><code>object</code></td>
+    <td>Output only. Result of applying a batch change metadata request. (id: GoogleCloudDataplexV1BatchChangeMetadataResponse)</td>
+</tr>
+<tr>
     <td><CopyableCode code="changeType" /></td>
     <td><code>string</code></td>
-    <td>Output only. The type of change represented by the change_payload. This field is derived from the populated field in the change_payload oneof. (CHANGE_TYPE_UNSPECIFIED, CREATE_ENTRY, UPDATE_ENTRY, DELETE_ENTRY, CREATE_ENTRY_LINK, DELETE_ENTRY_LINK, CREATE_GLOSSARY, UPDATE_GLOSSARY, DELETE_GLOSSARY, CREATE_GLOSSARY_CATEGORY, UPDATE_GLOSSARY_CATEGORY, DELETE_GLOSSARY_CATEGORY, CREATE_GLOSSARY_TERM, UPDATE_GLOSSARY_TERM, DELETE_GLOSSARY_TERM, REQUEST_DATA_PRODUCT_ACCESS)</td>
+    <td>Output only. The type of change represented by the change_payload. This field is derived from the populated field in the change_payload oneof. (CHANGE_TYPE_UNSPECIFIED, CREATE_ENTRY, UPDATE_ENTRY, DELETE_ENTRY, CREATE_ENTRY_LINK, DELETE_ENTRY_LINK, CREATE_GLOSSARY, UPDATE_GLOSSARY, DELETE_GLOSSARY, CREATE_GLOSSARY_CATEGORY, UPDATE_GLOSSARY_CATEGORY, DELETE_GLOSSARY_CATEGORY, CREATE_GLOSSARY_TERM, UPDATE_GLOSSARY_TERM, DELETE_GLOSSARY_TERM, REQUEST_DATA_PRODUCT_ACCESS, BATCH_CHANGE_METADATA)</td>
 </tr>
 <tr>
     <td><CopyableCode code="createEntry" /></td>
@@ -322,7 +342,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="state" /></td>
     <td><code>string</code></td>
-    <td>Output only. The current state of the ChangeRequest. (STATE_UNSPECIFIED, NEW, APPROVED, REJECTED, EXPIRED, REVOKED)</td>
+    <td>Output only. The current state of the ChangeRequest. (STATE_UNSPECIFIED, NEW, APPROVED, REJECTED, EXPIRED, REVOKED, APPLYING, FAILED)</td>
 </tr>
 <tr>
     <td><CopyableCode code="uid" /></td>
@@ -377,42 +397,42 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_change_requests_get"><CopyableCode code="projects_locations_change_requests_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-changeRequestsId"><code>changeRequestsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-change_requests_id"><code>change_requests_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a ChangeRequest.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_change_requests_list"><CopyableCode code="projects_locations_change_requests_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists ChangeRequests.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_change_requests_patch"><CopyableCode code="projects_locations_change_requests_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-changeRequestsId"><code>changeRequestsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-change_requests_id"><code>change_requests_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a ChangeRequest. Only allowed when the state is NEW.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_change_requests_delete"><CopyableCode code="projects_locations_change_requests_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-changeRequestsId"><code>changeRequestsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-change_requests_id"><code>change_requests_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-etag"><code>etag</code></a></td>
     <td>Deletes a ChangeRequest.Behavior depends on the caller's permissions and the resource's state: 1. Callers with dataplex.changeRequests.delete can only delete ChangeRequests in the NEW state. 2. Callers with the dataplex.changeRequests.adminDelete permission can delete ChangeRequests regardless of their state.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_change_requests_approve"><CopyableCode code="projects_locations_change_requests_approve" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-changeRequestsId"><code>changeRequestsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-changeRequestsId"><code>changeRequestsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Approves a ChangeRequest.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_change_requests_reject"><CopyableCode code="projects_locations_change_requests_reject" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-changeRequestsId"><code>changeRequestsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-changeRequestsId"><code>changeRequestsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Rejects a ChangeRequest.</td>
 </tr>
@@ -437,15 +457,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-change_requests_id">
+    <td><CopyableCode code="change_requests_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: changeRequestsId)</td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-etag">
     <td><CopyableCode code="etag" /></td>
@@ -457,25 +487,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -498,6 +528,8 @@ SELECT
 name,
 approver,
 author,
+batchChangeMetadataRequest,
+batchChangeMetadataResponse,
 changeType,
 createEntry,
 createEntryLink,
@@ -525,9 +557,9 @@ updateGlossaryCategory,
 updateGlossaryTerm,
 updateTime
 FROM google.dataplex.change_requests
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND changeRequestsId = '{{ changeRequestsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND change_requests_id = '{{ change_requests_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -540,6 +572,8 @@ SELECT
 name,
 approver,
 author,
+batchChangeMetadataRequest,
+batchChangeMetadataResponse,
 changeType,
 createEntry,
 createEntryLink,
@@ -567,12 +601,12 @@ updateGlossaryCategory,
 updateGlossaryTerm,
 updateTime
 FROM google.dataplex.change_requests
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -594,6 +628,7 @@ Updates a ChangeRequest. Only allowed when the state is NEW.
 ```sql
 UPDATE google.dataplex.change_requests
 SET 
+data__batchChangeMetadataRequest = '{{ batchChangeMetadataRequest }}',
 data__createEntry = '{{ createEntry }}',
 data__createEntryLink = '{{ createEntryLink }}',
 data__createGlossary = '{{ createGlossary }}',
@@ -614,14 +649,16 @@ data__updateGlossary = '{{ updateGlossary }}',
 data__updateGlossaryCategory = '{{ updateGlossaryCategory }}',
 data__updateGlossaryTerm = '{{ updateGlossaryTerm }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND changeRequestsId = '{{ changeRequestsId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND change_requests_id = '{{ change_requests_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 approver,
 author,
+batchChangeMetadataRequest,
+batchChangeMetadataResponse,
 changeType,
 createEntry,
 createEntryLink,
@@ -667,9 +704,9 @@ Deletes a ChangeRequest.Behavior depends on the caller's permissions and the res
 
 ```sql
 DELETE FROM google.dataplex.change_requests
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND changeRequestsId = '{{ changeRequestsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND change_requests_id = '{{ change_requests_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 AND etag = '{{ etag }}'
 ;
 ```
@@ -678,6 +715,8 @@ AND etag = '{{ etag }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_locations_change_requests_approve"
@@ -692,9 +731,9 @@ Approves a ChangeRequest.
 
 ```sql
 EXEC google.dataplex.change_requests.projects_locations_change_requests_approve 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@changeRequestsId='{{ changeRequestsId }}' --required 
+@changeRequestsId='{{ changeRequestsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "comment": "{{ comment }}", 
@@ -709,9 +748,9 @@ Rejects a ChangeRequest.
 
 ```sql
 EXEC google.dataplex.change_requests.projects_locations_change_requests_reject 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@changeRequestsId='{{ changeRequestsId }}' --required 
+@changeRequestsId='{{ changeRequestsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "comment": "{{ comment }}", 

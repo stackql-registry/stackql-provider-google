@@ -207,63 +207,63 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-studiesId"><code>studiesId</code></a>, <a href="#parameter-trialsId"><code>trialsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-studies_id"><code>studies_id</code></a>, <a href="#parameter-trials_id"><code>trials_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a Trial.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-studiesId"><code>studiesId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-studies_id"><code>studies_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists the Trials associated with a Study.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-studiesId"><code>studiesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-studies_id"><code>studies_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Adds a user provided Trial to a Study.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-studiesId"><code>studiesId</code></a>, <a href="#parameter-trialsId"><code>trialsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-studies_id"><code>studies_id</code></a>, <a href="#parameter-trials_id"><code>trials_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a Trial.</td>
 </tr>
 <tr>
     <td><a href="#add_trial_measurement"><CopyableCode code="add_trial_measurement" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-studiesId"><code>studiesId</code></a>, <a href="#parameter-trialsId"><code>trialsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-studiesId"><code>studiesId</code></a>, <a href="#parameter-trialsId"><code>trialsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Adds a measurement of the objective metrics to a Trial. This measurement is assumed to have been taken before the Trial is complete.</td>
 </tr>
 <tr>
     <td><a href="#check_trial_early_stopping_state"><CopyableCode code="check_trial_early_stopping_state" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-studiesId"><code>studiesId</code></a>, <a href="#parameter-trialsId"><code>trialsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-studiesId"><code>studiesId</code></a>, <a href="#parameter-trialsId"><code>trialsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Checks whether a Trial should stop or not. Returns a long-running operation. When the operation is successful, it will contain a CheckTrialEarlyStoppingStateResponse.</td>
 </tr>
 <tr>
     <td><a href="#complete"><CopyableCode code="complete" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-studiesId"><code>studiesId</code></a>, <a href="#parameter-trialsId"><code>trialsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-studiesId"><code>studiesId</code></a>, <a href="#parameter-trialsId"><code>trialsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Marks a Trial as complete.</td>
 </tr>
 <tr>
     <td><a href="#stop"><CopyableCode code="stop" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-studiesId"><code>studiesId</code></a>, <a href="#parameter-trialsId"><code>trialsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-studiesId"><code>studiesId</code></a>, <a href="#parameter-trialsId"><code>trialsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Stops a Trial.</td>
 </tr>
 <tr>
     <td><a href="#suggest"><CopyableCode code="suggest" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-studiesId"><code>studiesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-studiesId"><code>studiesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Adds one or more Trials to a Study, with parameter values suggested by Vertex AI Vizier. Returns a long-running operation associated with the generation of Trial suggestions. When this long-running operation succeeds, it will contain a SuggestTrialsResponse.</td>
 </tr>
@@ -288,30 +288,45 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-studiesId">
     <td><CopyableCode code="studiesId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-studies_id">
+    <td><CopyableCode code="studies_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: studiesId)</td>
+</tr>
 <tr id="parameter-trialsId">
     <td><CopyableCode code="trialsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
-    <td><code>integer (int32)</code></td>
-    <td></td>
-</tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-trials_id">
+    <td><CopyableCode code="trials_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: trialsId)</td>
+</tr>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
+    <td><code>integer (int32)</code></td>
+    <td> (wire: pageSize)</td>
+</tr>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
+    <td><code>string</code></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -344,10 +359,10 @@ startTime,
 state,
 webAccessUris
 FROM google.aiplatform.trials
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND studiesId = '{{ studiesId }}' -- required
-AND trialsId = '{{ trialsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND studies_id = '{{ studies_id }}' -- required
+AND trials_id = '{{ trials_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -370,11 +385,11 @@ startTime,
 state,
 webAccessUris
 FROM google.aiplatform.trials
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND studiesId = '{{ studiesId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND studies_id = '{{ studies_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -396,14 +411,14 @@ Adds a user provided Trial to a Study.
 
 ```sql
 INSERT INTO google.aiplatform.trials (
-projectsId,
-locationsId,
-studiesId
+locations_id,
+studies_id,
+projectsId
 )
 SELECT 
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ studiesId }}'
+'{{ locations_id }}',
+'{{ studies_id }}',
+'{{ projectsId }}'
 RETURNING
 id,
 name,
@@ -425,14 +440,14 @@ webAccessUris
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: trials
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the trials resource.
+    - name: studies_id
+      value: "{{ studies_id }}"
+      description: Required parameter for the trials resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the trials resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the trials resource.
-    - name: studiesId
-      value: "{{ studiesId }}"
       description: Required parameter for the trials resource.
 `}</CodeBlock>
 
@@ -454,10 +469,10 @@ Deletes a Trial.
 
 ```sql
 DELETE FROM google.aiplatform.trials
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND studiesId = '{{ studiesId }}' --required
-AND trialsId = '{{ trialsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND studies_id = '{{ studies_id }}' --required
+AND trials_id = '{{ trials_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -465,6 +480,8 @@ AND trialsId = '{{ trialsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="add_trial_measurement"
@@ -482,10 +499,10 @@ Adds a measurement of the objective metrics to a Trial. This measurement is assu
 
 ```sql
 EXEC google.aiplatform.trials.add_trial_measurement 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @studiesId='{{ studiesId }}' --required, 
-@trialsId='{{ trialsId }}' --required 
+@trialsId='{{ trialsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "measurement": "{{ measurement }}"
@@ -499,10 +516,10 @@ Checks whether a Trial should stop or not. Returns a long-running operation. Whe
 
 ```sql
 EXEC google.aiplatform.trials.check_trial_early_stopping_state 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @studiesId='{{ studiesId }}' --required, 
-@trialsId='{{ trialsId }}' --required
+@trialsId='{{ trialsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -512,10 +529,10 @@ Marks a Trial as complete.
 
 ```sql
 EXEC google.aiplatform.trials.complete 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @studiesId='{{ studiesId }}' --required, 
-@trialsId='{{ trialsId }}' --required 
+@trialsId='{{ trialsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "finalMeasurement": "{{ finalMeasurement }}", 
@@ -531,10 +548,10 @@ Stops a Trial.
 
 ```sql
 EXEC google.aiplatform.trials.stop 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @studiesId='{{ studiesId }}' --required, 
-@trialsId='{{ trialsId }}' --required
+@trialsId='{{ trialsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -544,9 +561,9 @@ Adds one or more Trials to a Study, with parameter values suggested by Vertex AI
 
 ```sql
 EXEC google.aiplatform.trials.suggest 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@studiesId='{{ studiesId }}' --required 
+@studiesId='{{ studiesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "clientId": "{{ clientId }}", 

@@ -55,7 +55,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-foldersId"><code>foldersId</code></a></td>
     <td></td>
-    <td>Returns the effective Cloud KMS Autokey configuration for a given project or folder.</td>
+    <td>Returns the effective Cloud KMS Autokey configuration for a given project or folder. Note on permissions: - If called on a project (`projects/&#123;project&#125;`), requires `cloudkms.projects.showEffectiveAutokeyConfig`. - If called on a folder (`folders/&#123;folder&#125;`), requires `cloudkms.folders.showEffectiveAutokeyConfig`.</td>
 </tr>
 </tbody>
 </table>
@@ -83,6 +83,8 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
     defaultValue="show_effective_autokey_config"
     values={[
@@ -91,11 +93,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="show_effective_autokey_config">
 
-Returns the effective Cloud KMS Autokey configuration for a given project or folder.
+Returns the effective Cloud KMS Autokey configuration for a given project or folder. Note on permissions: - If called on a project (`projects/&#123;project&#125;`), requires `cloudkms.projects.showEffectiveAutokeyConfig`. - If called on a folder (`folders/&#123;folder&#125;`), requires `cloudkms.folders.showEffectiveAutokeyConfig`.
 
 ```sql
 EXEC google.cloudkms.folders.show_effective_autokey_config 
-@foldersId='{{ foldersId }}' --required
+@foldersId='{{ foldersId }}' --required 
 ;
 ```
 </TabItem>

@@ -4,12 +4,21 @@ import {
   getSQLVerb,
   getObjectKey,
   getMethodName,
+  getQualifiedMethodName,
 } from '../config/tagging.js';
 import {
   mediaDownloadMethods,
   mediaUploadMethods,
   mediaMethodEntryOverrides,
 } from '../config/media.js';
+import {
+  projectEnvVar,
+  projectPrefixPattern,
+  minProjectPathCoverage,
+  minProjectPaths,
+  projectVariableDescription,
+} from '../config/projectscope.js';
+import { resourceNameOverridesByOperationId } from '../config/overrides.js';
 import { isParamRequired } from './reqparams.js';
 
 /*
@@ -371,118 +380,452 @@ export function addMediaMethods(openApiDoc, serviceData, service, debug) {
     return openApiDoc;
 }
 
-export function generateStackQLResources(provider, openapiDoc, service, debug) {
+/*
+*  method overloading
+*
+*  stackql routes a SELECT/INSERT/UPDATE/REPLACE/DELETE to the FIRST method in
+*  the resource's sqlVerbs list whose required parameters are all supplied
+*  (any-sdk MethodSet.getFirstNamespaceMatch); unmatched WHERE keys fall
+*  through as client-side filters. So one resource can front the same thing
+*  at several scopes - organizations/folders/projects/billingAccounts, global
+*  vs regional vs zonal, nested parents - and the WHERE clause picks the
+*  operation, provided that (a) every operation keeps its own method entry
+*  and (b) sqlVerbs lists the most demanding method first.
+*/
+
+// GCP resource hierarchy containers, by discovery token
+const scopeContainerTokens = {
+  organizations: 'organizations',
+  folders: 'folders',
+  projects: 'projects',
+  billingAccounts: 'billing_accounts',
+};
+
+// a leading project segment (optionally behind a version segment), also when
+// followed by a custom method suffix: /v3/projects/{projectsId}:getIamPolicy
+const projectPathParamPattern = /^\/(?:v[0-9][^/]*\/)?projects\/\{([A-Za-z0-9_]+)\}/;
+
+function groupBy(items, keyFn) {
+  const groups = {};
+  for (const item of items) {
+    const key = keyFn(item);
+    (groups[key] = groups[key] || []).push(item);
+  }
+  return groups;
+}
+
+// the container an operation addresses directly (<service>.<container>.<action>)
+function topLevelContainer(op) {
+  const tokens = op.operationId.split('.');
+  return tokens.length === 3 ? scopeContainerTokens[tokens[1]] : undefined;
+}
+
+// Resources tagged from operations directly on a hierarchy container are
+// named after the container when the tagging heuristics cannot strip it
+// (projects.getIamPolicy -> projects_iam_policies, billingAccounts.getSettings
+// -> billing_accounts_settings). Where the same thing is addressed on two or
+// more containers, merge them into one resource named for the thing.
+function mergeScopedResources(taggedOps, service) {
+  const byResource = groupBy(taggedOps, (op) => op.resource);
+  const things = {};
+  for (const resource of Object.keys(byResource).sort()) {
+    const ops = byResource[resource];
+    if (!ops.every((op) => topLevelContainer(op))) {
+      continue;
+    }
+    const containers = new Set(ops.map(topLevelContainer));
+    let thing = resource;
+    if (containers.size === 1) {
+      const container = [...containers][0];
+      if (resource.startsWith(`${container}_`)) {
+        thing = resource.slice(container.length + 1);
+      }
+    }
+    things[thing] = things[thing] || { containers: new Set(), resources: [] };
+    containers.forEach((c) => things[thing].containers.add(c));
+    things[thing].resources.push(resource);
+  }
+  for (const thing of Object.keys(things).sort()) {
+    const { containers, resources } = things[thing];
+    if (containers.size < 2 || resources.length < 2) {
+      continue;
+    }
+    if (byResource[thing] && !resources.includes(thing)) {
+      logger.warn(`${service}: not merging ${resources.join(', ')} - ${thing} is already a different resource`);
+      continue;
+    }
+    for (const resource of resources.filter((r) => r !== thing)) {
+      logger.info(`${service}: merging resource ${resource} into ${thing} (scopes: ${[...containers].sort().join(', ')})`);
+      byResource[resource].forEach((op) => {
+        op.resource = thing;
+        op.native = false;
+      });
+    }
+  }
+
+  // compute names the regional, global and zonal variants of a resource type
+  // with a location prefix (regionSnapshots, globalAddresses, zoneOperations).
+  // Overrides fold most of them into one resource; this catches the rest -
+  // typically operations added upstream after the overrides were written -
+  // by folding region_x / global_x / zone_x into x where x is a resource, or
+  // where two or more variants share x. A variant that exists at one location
+  // only (region_health_sources) keeps its name
+  const locationVariant = /^(region|global|zone)_(.+)$/;
+  const current = groupBy(taggedOps, (op) => op.resource);
+  const variants = {};
+  for (const resource of Object.keys(current).sort()) {
+    const match = locationVariant.exec(resource);
+    if (match) {
+      (variants[match[2]] = variants[match[2]] || []).push(resource);
+    }
+  }
+  for (const thing of Object.keys(variants).sort()) {
+    const names = variants[thing];
+    if (!current[thing] && names.length < 2) {
+      continue;
+    }
+    for (const resource of names) {
+      logger.info(`${service}: merging resource ${resource} into ${thing} (location variant)`);
+      current[resource].forEach((op) => {
+        op.resource = thing;
+        op.native = false;
+      });
+    }
+  }
+}
+
+// order of preference for keeping the bare method name: the operation native
+// to the resource (tagged from its own operationId, not mapped in by an
+// override or a scope merge - compute.addresses.list over
+// compute.globalAddresses.list on `addresses`), then project scoped, then
+// least nested, then operationId
+function compareCanonical(a, b) {
+  if (a.native !== b.native) {
+    return a.native ? -1 : 1;
+  }
+  const aProject = projectPathParamPattern.test(a.path) ? 0 : 1;
+  const bProject = projectPathParamPattern.test(b.path) ? 0 : 1;
+  if (aProject !== bProject) {
+    return aProject - bProject;
+  }
+  if (a.numPathParams !== b.numPathParams) {
+    return a.numPathParams - b.numPathParams;
+  }
+  return a.operationId.localeCompare(b.operationId);
+}
+
+// Operations tagged to the same resource.method name used to overwrite one
+// another (last walked wins, in the discovery doc's nondeterministic key
+// order), leaving the others unreachable. Keep them all: the canonical one
+// keeps the bare name, the rest take their qualified operationId name, and
+// all of them stay in sqlVerbs so the WHERE clause routes between them.
+function overloadCollidingMethods(taggedOps, service) {
+  const taken = new Set(taggedOps.map((op) => `${op.resource}.${op.methodName}`));
+  const groups = groupBy(taggedOps, (op) => `${op.resource}.${op.methodName}`);
+  let overloadedNames = 0;
+  let overloadedOps = 0;
+  for (const key of Object.keys(groups).sort()) {
+    const ops = groups[key];
+    if (ops.length < 2) {
+      continue;
+    }
+    ops.sort(compareCanonical);
+    for (const op of ops.slice(1)) {
+      let name = getQualifiedMethodName(op.operationId);
+      if (taken.has(`${op.resource}.${name}`)) {
+        name = getQualifiedMethodName(`${service}.${op.operationId}`);
+      }
+      if (taken.has(`${op.resource}.${name}`)) {
+        throw new Error(`${service}: cannot give ${op.operationId} a unique method name on ${op.resource} (${name} is taken)`);
+      }
+      taken.add(`${op.resource}.${name}`);
+      op.methodName = name;
+    }
+    overloadedNames++;
+    overloadedOps += ops.length;
+  }
+  if (overloadedNames > 0) {
+    logger.info(`${service}: ${overloadedNames} method names overloaded across ${overloadedOps} operations`);
+  }
+}
+
+// The inputs a caller must supply for an operation, as the engine counts them:
+// required parameters, less the project when the path is rebased under the
+// GOOGLE_PROJECT server variable (server variables are never required inputs)
+function requiredInputs(op, plan) {
+  const hoisted = isRebased(plan, op.path) ? plan.paramName : undefined;
+  return (op.operationObj.parameters || [])
+    .filter((p) => p.required && p.name !== hoisted)
+    .map((p) => p.name)
+    .sort();
+}
+
+// Groups of routed operations the engine cannot tell apart: same resource and
+// SQL verb, identical required inputs. On a select the engine prefers the
+// methods without a request body, so those only tie among themselves.
+function routingTies(taggedOps, plan) {
+  const ties = [];
+  const routed = taggedOps.filter((op) => op.sqlVerb && op.sqlVerb !== 'exec' && !op.unrouted);
+  const byVerb = groupBy(routed, (op) => `${op.resource} ${op.sqlVerb}`);
+  for (const key of Object.keys(byVerb).sort()) {
+    const verb = key.split(' ')[1];
+    const byInputs = groupBy(byVerb[key], (op) => requiredInputs(op, plan).join(','));
+    for (const inputs of Object.keys(byInputs).sort()) {
+      let ops = byInputs[inputs];
+      if (verb === 'select') {
+        const reads = ops.filter((op) => !op.operationObj.requestBody);
+        if (reads.length > 0) {
+          ops = reads;
+        }
+      }
+      if (ops.length > 1) {
+        ties.push(ops);
+      }
+    }
+  }
+  return ties;
+}
+
+// stackql >= 1.x (omnisdk) picks the satisfiable method with the most
+// required inputs and reports a tie as an error rather than guessing, so two
+// methods under one SQL verb with the same required inputs make every query
+// supplying exactly those inputs fail. Two sources, two remedies:
+//
+// 1. the GOOGLE_PROJECT hoist removes the project from a project-relative
+//    method's inputs, so it can tie with a sibling that never took a project
+//    (iam roles: projects/{p}/roles/{r} vs roles/{r}). Those paths stay
+//    pinned (plan.keepPinned) and keep the project as an explicit input,
+//    exactly as before the hoist. Iterated, since pinning a path changes the
+//    inputs of every operation on it
+// 2. methods genuinely indistinguishable by their inputs - overloaded
+//    siblings (aiplatform operations vs ragEngineConfig operations; a compute
+//    global list vs aggregatedList, both project-only) and pairs the tagging
+//    heuristics put under one verb (get vs query_workloads, create vs
+//    batch_create): one stays routed (routingPreference) and the others stay
+//    methods (SHOW METHODS, EXEC) outside the SQL verb
+//
+// the conventional method for each SQL verb, most preferred first
+const verbAffinity = {
+  select: ['aggregated_list', 'list', 'get'],
+  insert: ['create', 'insert'],
+  update: ['patch', 'update'],
+  replace: ['update', 'replace'],
+  delete: ['delete'],
+};
+
+// which of several tied methods keeps the SQL verb: the conventional action
+// for the verb, then one that kept its own name over a qualified overload,
+// then the method name (the order older engines fall back to on a tie)
+function routingPreference(a, b) {
+  const affinity = verbAffinity[a.sqlVerb] || [];
+  const rank = (op) => {
+    const i = affinity.indexOf(op.ownMethodName);
+    return i < 0 ? affinity.length : i;
+  };
+  const aRenamed = a.methodName !== a.ownMethodName ? 1 : 0;
+  const bRenamed = b.methodName !== b.ownMethodName ? 1 : 0;
+  return rank(a) - rank(b) || aRenamed - bRenamed || a.methodName.localeCompare(b.methodName);
+}
+
+function resolveRoutingTies(taggedOps, service, plan) {
+  if (plan) {
+    for (let changed = true; changed;) {
+      changed = false;
+      for (const ops of routingTies(taggedOps, plan)) {
+        const rebased = ops.filter((op) => isRebased(plan, op.path));
+        if (rebased.length === 0 || rebased.length === ops.length) {
+          continue;
+        }
+        for (const op of rebased) {
+          plan.keepPinned.add(op.path);
+          changed = true;
+        }
+        logger.info(`${service}: keeping the project explicit on ${rebased.map((op) => op.operationId).join(', ')} (would tie with ${ops.filter((op) => !rebased.includes(op)).map((op) => op.operationId).join(', ')})`);
+      }
+    }
+  }
+  for (const ops of routingTies(taggedOps, plan)) {
+    const ranked = [...ops].sort(routingPreference);
+    for (const op of ranked.slice(1)) {
+      op.unrouted = true;
+    }
+    logger.info(`${service}: ${ranked[0].resource} ${ranked[0].sqlVerb} routes to ${ranked[0].methodName}; ${ranked.slice(1).map((op) => op.methodName).join(', ')} take the same inputs and stay EXEC only`);
+  }
+}
+
+// Routing precedence for engines that take the first satisfiable method in
+// sqlVerbs order (any-sdk based releases): methods demanding more
+// user-supplied inputs first, so a method is only reached when no more
+// specific one matched. The primary key is the inputs left after the project
+// hoist (an env-resolved project need not appear in the WHERE clause); ties
+// fall back to the inputs before the hoist, then the method ref.
+function routingRank(op, plan) {
+  return {
+    primary: requiredInputs(op, plan).length,
+    total: requiredInputs(op, null).length,
+  };
+}
+
+export function generateStackQLResources(provider, openapiDoc, service, debug, scopePlan = null) {
   const schemasObj = openapiDoc['components']['schemas'];
   const xStackQLResources = {};
 
-  for (const path of Object.keys(openapiDoc.paths)) {
-      for (const verb of Object.keys(openapiDoc.paths[path])) {
-          if (verb !== 'parameters') {
-              const operationId = openapiDoc.paths[path][verb].operationId;
-              const operationObj = openapiDoc.paths[path][verb];
-              const [resource, action] = getResource(service, operationId, debug);
+  // tag every operation first: merging scoped resources and overloading
+  // method names both need the whole service in view. Paths and verbs are
+  // walked in sorted order so nothing depends on the discovery doc key order
+  const taggedOps = [];
+  for (const path of Object.keys(openapiDoc.paths).sort()) {
+      for (const verb of Object.keys(openapiDoc.paths[path]).sort()) {
+          if (verb === 'parameters' || verb === 'servers') {
+              continue;
+          }
+          const operationObj = openapiDoc.paths[path][verb];
+          const operationId = operationObj.operationId;
+          const [resource, action] = getResource(service, operationId, debug);
+          if (resource === 'skip_this_resource') {
+              continue;
+          }
+          const methodName = getMethodName(service, operationId, debug);
+          taggedOps.push({
+              path,
+              verb,
+              operationId,
+              operationObj,
+              resource,
+              native: !(resourceNameOverridesByOperationId[service] && resourceNameOverridesByOperationId[service][operationId]),
+              methodName,
+              ownMethodName: methodName,
+              // sqlVerb is decided on the pre-merge resource name
+              // (getSQLVerb keys iam handling off the _iam_policies suffix)
+              sqlVerb: getSQLVerb(service, resource, action, operationId, path, verb, operationObj, schemasObj, debug),
+              numPathParams: path.split('/').filter(token => token.startsWith('{')).length,
+              objectKey: getObjectKey(openapiDoc, service, operationId, debug),
+          });
+      }
+  }
 
-              if (resource === 'skip_this_resource') {
-                  continue;
+  mergeScopedResources(taggedOps, service);
+  overloadCollidingMethods(taggedOps, service);
+  resolveRoutingTies(taggedOps, service, scopePlan);
+
+  for (const op of taggedOps) {
+      const { path, verb, operationId, operationObj, resource, methodName, sqlVerb, objectKey } = op;
+      const rank = routingRank(op, scopePlan);
+
+      if (!xStackQLResources[resource]) {
+          xStackQLResources[resource] = {
+              id: `${provider === 'googleapis.com' ? 'google' : provider}.${service}.${resource}`,
+              name: resource,
+              title: resource.charAt(0).toUpperCase() + resource.slice(1),
+              methods: {},
+              sqlVerbs: {
+                  select: [],
+                  insert: [],
+                  update: [],
+                  replace: [],
+                  delete: [],
               }
+          };
+      }
 
-              const methodName = getMethodName(service, operationId, debug);
-              const sqlVerb = getSQLVerb(service, resource, action, operationId, path, verb, operationObj, schemasObj, debug);
-              const numPathParams = path.split('/').filter(token => token.startsWith('{')).length;
-              const objectKey = getObjectKey(openapiDoc, service, operationId, debug);
+      const methodRef = `#/paths/${path.replace(/\//g, '~1')}/${verb}`;
+      const methodEntry = {
+          operation: {
+              $ref: methodRef,
+          },
+          response: {
+              mediaType: 'application/json',
+              openAPIDocKey: '200',
+          }
+      };
 
-              if (!xStackQLResources[resource]) {
-                  xStackQLResources[resource] = {
-                      id: `${provider === 'googleapis.com' ? 'google' : provider}.${service}.${resource}`,
-                      name: resource,
-                      title: resource.charAt(0).toUpperCase() + resource.slice(1),
-                      methods: {},
-                      sqlVerbs: {
-                          select: [],
-                          insert: [],
-                          update: [],
-                          replace: [],
-                          delete: [],
-                      }
-                  };
-              }
+      // NOTE: do not blanket-apply config.requestBodyTranslate (algorithm: naive)
+      // to mutation methods - it breaks operations whose required params are
+      // query parameters (e.g. storage.buckets.insert 'project'), verified by
+      // the smoke test. The published provider has no such config.
 
-              const methodRef = `#/paths/${path.replace(/\//g, '~1')}/${verb}`;
-              const methodEntry = {
-                  operation: {
-                      $ref: methodRef,
-                  },
-                  response: {
-                      mediaType: 'application/json',
-                      openAPIDocKey: '200',
-                  }
-              };
+      // request.nativeCasing gives every declared parameter (path, query,
+      // header) a snake_case alias at resolution time. any-sdk
+      // (GetParametersIncludingNativeCasing) matches the wire name first and
+      // never lets a snake alias clobber a real wire parameter, so existing
+      // camelCase queries cannot regress. Emitted on every method: it is a
+      // no-op where the wire names are already lowercase.
+      //
+      // Request BODY fields are NOT re-cased - `data__` keys keep the API's
+      // native casing. A snake body key is currently accepted and forwarded
+      // verbatim, which Google silently ignores, so do not present snake body
+      // keys as supported anywhere (pinned by the smoke test).
+      //
+      // A method with a JSON requestBody must carry mediaType alongside
+      // nativeCasing: it is what request schema resolution (and therefore
+      // SHOW INSERT and body marshalling) keys off. On a body-less method
+      // the block is metadata only. That used to break EXEC (the analyzer
+      // treated a request block without a body schema as fatal); any-sdk
+      // #140 (stackql/any-sdk#131 item 5) made a body-less request block
+      // legal, so every method now carries one - the smoke test's EXEC
+      // stop/start of the VM pins it.
+      methodEntry.request = operationObj.requestBody
+          ? { mediaType: 'application/json', nativeCasing: 'camel' }
+          : { nativeCasing: 'camel' };
 
-              // NOTE: do not blanket-apply config.requestBodyTranslate (algorithm: naive)
-              // to mutation methods - it breaks operations whose required params are
-              // query parameters (e.g. storage.buckets.insert 'project'), verified by
-              // the smoke test. The published provider has no such config.
+      objectKey ? methodEntry.response.objectKey = objectKey : null;
 
-              objectKey ? methodEntry.response.objectKey = objectKey : null;
+      // synthesised media methods carry their own request/response
+      // blocks (raw body transforms - see config/media.js)
+      const mediaOverride = mediaMethodEntryOverrides[service] && mediaMethodEntryOverrides[service][operationId];
+      if (mediaOverride) {
+          if (mediaOverride.response) {
+              methodEntry.response = mediaOverride.response;
+          }
+          if (mediaOverride.request) {
+              methodEntry.request = mediaOverride.request;
+          }
+      }
 
-              // synthesised media methods carry their own request/response
-              // blocks (raw body transforms - see config/media.js)
-              const mediaOverride = mediaMethodEntryOverrides[service] && mediaMethodEntryOverrides[service][operationId];
-              if (mediaOverride) {
-                  if (mediaOverride.response) {
-                      methodEntry.response = mediaOverride.response;
-                  }
-                  if (mediaOverride.request) {
-                      methodEntry.request = mediaOverride.request;
-                  }
-              }
+      // if (objectKey) {
+      //     methodEntry.response.objectKey = objectKey;
+      //     xStackQLResources[resource].methods[`_${methodName}`] = {
+      //         ...methodEntry
+      //     };
+      // }
 
-              // if (objectKey) {
-              //     methodEntry.response.objectKey = objectKey;
-              //     xStackQLResources[resource].methods[`_${methodName}`] = {
-              //         ...methodEntry
-              //     };
-              // }
+      xStackQLResources[resource].methods[methodName] = methodEntry;
 
-              xStackQLResources[resource].methods[methodName] = methodEntry;
+      const verbRef = {
+          $ref: `#/components/x-stackQL-resources/${resource}/methods/${methodName}`,
+          rank,
+      };
 
-              if (sqlVerb && sqlVerb !== 'exec') {
-                  xStackQLResources[resource].sqlVerbs[sqlVerb].push({
-                      $ref: `#/components/x-stackQL-resources/${resource}/methods/${methodName} [${numPathParams}]`
-                  });
-              }
+      if (sqlVerb && sqlVerb !== 'exec' && !op.unrouted) {
+          xStackQLResources[resource].sqlVerbs[sqlVerb].push(verbRef);
+      }
 
-              // a method can serve more than one SQL verb (e.g. media upload
-              // is create-or-overwrite, so INSERT and REPLACE)
-              if (mediaOverride && mediaOverride.additionalSqlVerbs) {
-                  for (const additionalVerb of mediaOverride.additionalSqlVerbs) {
-                      xStackQLResources[resource].sqlVerbs[additionalVerb].push({
-                          $ref: `#/components/x-stackQL-resources/${resource}/methods/${methodName} [${numPathParams}]`
-                      });
-                  }
-              }
+      // a method can serve more than one SQL verb (e.g. media upload
+      // is create-or-overwrite, so INSERT and REPLACE)
+      if (mediaOverride && mediaOverride.additionalSqlVerbs) {
+          for (const additionalVerb of mediaOverride.additionalSqlVerbs) {
+              xStackQLResources[resource].sqlVerbs[additionalVerb].push(verbRef);
           }
       }
   }
 
-  // For each resource, order each sqlVerb from most specific to least specific
+  // For each resource, order each sqlVerb by routing precedence (see
+  // routingRank): most demanding method first, ties broken on the method ref
+  // so precedence is deterministic across regenerations
   for (const resource in xStackQLResources) {
     for (const verb in xStackQLResources[resource].sqlVerbs) {
-        // Sort the sqlVerbs based on the number of path parameters
-        // (most specific first); tie-break on the method ref so routing
-        // precedence is deterministic across regenerations (insertion order
-        // follows the discovery doc's nondeterministic key order)
         xStackQLResources[resource].sqlVerbs[verb] = xStackQLResources[resource].sqlVerbs[verb]
             .sort((a, b) => {
-                const aNumPathParams = parseInt(a.$ref.split('[')[1].split(']')[0]);
-                const bNumPathParams = parseInt(b.$ref.split('[')[1].split(']')[0]);
-                if (bNumPathParams !== aNumPathParams) {
-                    return bNumPathParams - aNumPathParams;
+                if (b.rank.primary !== a.rank.primary) {
+                    return b.rank.primary - a.rank.primary;
+                }
+                if (b.rank.total !== a.rank.total) {
+                    return b.rank.total - a.rank.total;
                 }
                 return a.$ref.localeCompare(b.$ref);
             })
             .map(ref => {
-                return { $ref: ref.$ref.split(' [')[0] };
+                return { $ref: ref.$ref };
             });
 
         // Remove duplicates while preserving order
@@ -497,8 +840,48 @@ export function generateStackQLResources(provider, openapiDoc, service, debug) {
     }
   }
 
+  // stackql 1.x (omnisdk) gives every create method of the google provider a
+  // default post-create lifecycle (state_derivation: self_read_returns_data,
+  // pkg/docparse/stackqldoc/defaults/google.yaml) that polls a GET detail
+  // method of the same resource. Where the resource has none, the engine
+  // rejects the method and with it the whole resource (SHOW METHODS fails
+  // too), so declare the lifecycle off there - the engine's own remedy.
+  // 0.10.x engines ignore the key
+  if (provider === 'googleapis.com') {
+    const withoutRead = [];
+    for (const resource in xStackQLResources) {
+      if (!createLacksSelfRead(xStackQLResources[resource])) continue;
+      xStackQLResources[resource].config = { lifecycle: { state_derivation: 'none' } };
+      withoutRead.push(resource);
+    }
+    if (withoutRead.length > 0) {
+      logger.info(`${service}: post-create lifecycle off (no GET detail method) for ${withoutRead.join(', ')}`);
+    }
+  }
+
   openapiDoc['components']['x-stackQL-resources'] = xStackQLResources;
   return openapiDoc;
+}
+
+// mirrors the read-method search in omnisdk's lifecycle derivation
+// (pkg/docparse/stackqldoc/lifecycle.go): a create method needs a GET method
+// named get, a select method that is not a list, or select/find/retrieve
+function createLacksSelfRead(resourceObj) {
+  const methods = resourceObj.methods || {};
+  const lastSegment = (ref) => ref.split('/').pop();
+  const inserts = (resourceObj.sqlVerbs.insert || []).map((ref) => lastSegment(ref.$ref));
+  const creates = inserts.length > 0 ? inserts : Object.keys(methods).filter((m) => m === 'insert' || m === 'create');
+  if (creates.length === 0) return false;
+  const candidates = [];
+  if (methods.get) candidates.push('get');
+  for (const ref of resourceObj.sqlVerbs.select || []) {
+    const name = lastSegment(ref.$ref);
+    if (!name.toLowerCase().includes('list') && !candidates.includes(name)) candidates.push(name);
+  }
+  for (const name of ['select', 'find', 'retrieve']) {
+    if (methods[name] && !candidates.includes(name)) candidates.push(name);
+  }
+  return !candidates.some((name) => methods[name] && lastSegment(methods[name].operation.$ref) === 'get');
 }
 
 export function populatePaths(pathsObj, obj, paramsRefList, debug) {
@@ -619,4 +1002,136 @@ export function processParameters(inputParams) {
       };
     }
     return [paramsObj, paramsRefList];
+}
+/*
+*  project-scoped server hoist (googleapis.com only - see config/projectscope.js)
+*
+*  Lifts the dominant `projects/{...}` path prefix into the document-level
+*  server URL as a variable carrying x-stackQL-envVar: GOOGLE_PROJECT, so the
+*  project resolves from the environment instead of being required in every
+*  WHERE clause. Paths that do not sit under that prefix keep their full key
+*  and get a path-level `servers` override back to the unscoped base.
+*
+*  planProjectScope decides whether and on which prefix a service is scoped;
+*  it runs before generateStackQLResources, which adds to plan.keepPinned the
+*  prefix paths whose rebasing would make an overloaded method tie with a
+*  sibling (see resolveRoutingTies). applyProjectScopedServer runs last and
+*  carries the plan out; the operation $refs are rewritten to follow the
+*  rebased path keys.
+*/
+export function planProjectScope(openApiDoc, service, debug) {
+  const baseUrl = openApiDoc['servers'] && openApiDoc['servers'][0] && openApiDoc['servers'][0]['url'];
+  if (!baseUrl) {
+    return null;
+  }
+
+  const pathKeys = Object.keys(openApiDoc['paths']);
+  const prefixCounts = {};
+  const prefixParams = {};
+  for (const pathKey of pathKeys) {
+    const match = projectPrefixPattern.exec(pathKey);
+    if (match) {
+      prefixCounts[match[1]] = (prefixCounts[match[1]] || 0) + 1;
+      prefixParams[match[1]] = match[2];
+    }
+  }
+
+  // most paths wins; ties break lexicographically so the choice does not
+  // depend on the (nondeterministic) discovery doc key order
+  const prefix = Object.keys(prefixCounts).sort((a, b) => prefixCounts[b] - prefixCounts[a] || a.localeCompare(b))[0];
+  if (!prefix) {
+    return null;
+  }
+  const count = prefixCounts[prefix];
+  const coverage = count / pathKeys.length;
+  if (coverage < minProjectPathCoverage || (count < minProjectPaths && count < pathKeys.length)) {
+    debug ? logger.debug(`${service}: not project scoping, ${prefix} covers ${count}/${pathKeys.length} paths`) : null;
+    return null;
+  }
+  return { baseUrl, prefix, paramName: prefixParams[prefix], keepPinned: new Set() };
+}
+
+// whether a path is rebased project-relative under a plan
+function isRebased(plan, pathKey) {
+  return Boolean(plan) && pathKey.startsWith(`${plan.prefix}/`) && !plan.keepPinned.has(pathKey);
+}
+
+export function applyProjectScopedServer(openApiDoc, service, debug, plan) {
+  if (!plan) {
+    return openApiDoc;
+  }
+  const { baseUrl, prefix, paramName } = plan;
+  const pathKeys = Object.keys(openApiDoc['paths']);
+
+  const newPaths = {};
+  const refRewrites = {};
+  let rebased = 0;
+  let pinned = 0;
+  for (const pathKey of pathKeys) {
+    const pathItem = openApiDoc['paths'][pathKey];
+    // a path equal to the prefix (e.g. compute /projects/{project}) cannot be
+    // rebased - it would leave an empty key; plan.keepPinned paths stay put so
+    // the project remains an explicit input on them
+    if (!isRebased(plan, pathKey)) {
+      pathItem['servers'] = [{ url: baseUrl }];
+      newPaths[pathKey] = pathItem;
+      pinned++;
+      continue;
+    }
+    const newPathKey = pathKey.slice(prefix.length);
+    if (newPathKey in newPaths || (newPathKey !== pathKey && newPathKey in openApiDoc['paths'])) {
+      throw new Error(`${service}: project scope rebase collides on ${pathKey} -> ${newPathKey}`);
+    }
+    for (const verb of Object.keys(pathItem)) {
+      if (verb === 'parameters' || verb === 'servers') {
+        continue;
+      }
+      const params = pathItem[verb]['parameters'];
+      if (!params) {
+        continue;
+      }
+      const kept = params.filter((p) => !(p['in'] === 'path' && p['name'] === paramName));
+      if (kept.length === params.length) {
+        throw new Error(`${service}: ${pathKey} is under ${prefix} but ${verb} has no ${paramName} path parameter`);
+      }
+      if (kept.length > 0) {
+        pathItem[verb]['parameters'] = kept;
+      } else {
+        delete pathItem[verb]['parameters'];
+      }
+    }
+    newPaths[newPathKey] = pathItem;
+    refRewrites[`#/paths/${pathKey.replace(/\//g, '~1')}/`] = `#/paths/${newPathKey.replace(/\//g, '~1')}/`;
+    rebased++;
+  }
+
+  openApiDoc['paths'] = newPaths;
+  openApiDoc['servers'] = [{
+    url: `${baseUrl}${prefix}`,
+    variables: {
+      [paramName]: {
+        description: projectVariableDescription(paramName),
+        'x-stackQL-envVar': projectEnvVar,
+      },
+    },
+  }];
+
+  // follow the path keys in the resource method operation refs
+  const resources = openApiDoc['components']['x-stackQL-resources'] || {};
+  for (const resource of Object.values(resources)) {
+    for (const method of Object.values(resource['methods'] || {})) {
+      const ref = method['operation'] && method['operation']['$ref'];
+      if (!ref) {
+        continue;
+      }
+      const verbIdx = ref.lastIndexOf('/');
+      const rewrite = refRewrites[ref.slice(0, verbIdx + 1)];
+      if (rewrite) {
+        method['operation']['$ref'] = `${rewrite}${ref.slice(verbIdx + 1)}`;
+      }
+    }
+  }
+
+  logger.info(`${service}: project scoped on ${paramName} (${rebased} paths rebased, ${pinned} pinned to ${baseUrl})`);
+  return openApiDoc;
 }

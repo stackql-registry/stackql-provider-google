@@ -97,21 +97,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_user_stores_get"><CopyableCode code="projects_locations_user_stores_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-userStoresId"><code>userStoresId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-user_stores_id"><code>user_stores_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the User Store.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_user_stores_batch_update_user_licenses"><CopyableCode code="projects_locations_user_stores_batch_update_user_licenses" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-userStoresId"><code>userStoresId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-user_stores_id"><code>user_stores_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Updates the User License. This method is used for batch assign/unassign licenses to users.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_user_stores_patch"><CopyableCode code="projects_locations_user_stores_patch" /></a></td>
-    <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-userStoresId"><code>userStoresId</code></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-userStoresId"><code>userStoresId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
     <td>Updates the User Store.</td>
 </tr>
@@ -136,15 +136,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-userStoresId">
     <td><CopyableCode code="userStoresId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-user_stores_id">
+    <td><CopyableCode code="user_stores_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: userStoresId)</td>
 </tr>
 <tr id="parameter-updateMask">
     <td><CopyableCode code="updateMask" /></td>
@@ -174,9 +184,9 @@ displayName,
 enableExpiredLicenseAutoUpdate,
 enableLicenseAutoRegister
 FROM google.discoveryengine.user_stores
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND userStoresId = '{{ userStoresId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND user_stores_id = '{{ user_stores_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -188,8 +198,7 @@ AND userStoresId = '{{ userStoresId }}' -- required
 <Tabs
     defaultValue="projects_locations_user_stores_batch_update_user_licenses"
     values={[
-        { label: 'projects_locations_user_stores_batch_update_user_licenses', value: 'projects_locations_user_stores_batch_update_user_licenses' },
-        { label: 'projects_locations_user_stores_patch', value: 'projects_locations_user_stores_patch' }
+        { label: 'projects_locations_user_stores_batch_update_user_licenses', value: 'projects_locations_user_stores_batch_update_user_licenses' }
     ]}
 >
 <TabItem value="projects_locations_user_stores_batch_update_user_licenses">
@@ -202,9 +211,9 @@ SET
 data__deleteUnassignedUserLicenses = {{ deleteUnassignedUserLicenses }},
 data__inlineSource = '{{ inlineSource }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND userStoresId = '{{ userStoresId }}' --required
+locations_id = '{{ locations_id }}' --required
+AND user_stores_id = '{{ user_stores_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 RETURNING
 name,
 done,
@@ -213,29 +222,38 @@ metadata,
 response;
 ```
 </TabItem>
+</Tabs>
+
+
+## Lifecycle Methods
+
+EXEC variables use wire (API) names.
+
+<Tabs
+    defaultValue="projects_locations_user_stores_patch"
+    values={[
+        { label: 'projects_locations_user_stores_patch', value: 'projects_locations_user_stores_patch' }
+    ]}
+>
 <TabItem value="projects_locations_user_stores_patch">
 
 Updates the User Store.
 
 ```sql
-UPDATE google.discoveryengine.user_stores
-SET 
-data__defaultLicenseConfig = '{{ defaultLicenseConfig }}',
-data__displayName = '{{ displayName }}',
-data__enableExpiredLicenseAutoUpdate = {{ enableExpiredLicenseAutoUpdate }},
-data__enableLicenseAutoRegister = {{ enableLicenseAutoRegister }},
-data__name = '{{ name }}'
-WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND userStoresId = '{{ userStoresId }}' --required
-AND updateMask = '{{ updateMask}}'
-RETURNING
-name,
-defaultLicenseConfig,
-displayName,
-enableExpiredLicenseAutoUpdate,
-enableLicenseAutoRegister;
+EXEC google.discoveryengine.user_stores.projects_locations_user_stores_patch 
+@locationsId='{{ locationsId }}' --required, 
+@userStoresId='{{ userStoresId }}' --required, 
+@projectsId='{{ projectsId }}' --required, 
+@updateMask='{{ updateMask }}' 
+@@json=
+'{
+"defaultLicenseConfig": "{{ defaultLicenseConfig }}", 
+"displayName": "{{ displayName }}", 
+"enableExpiredLicenseAutoUpdate": {{ enableExpiredLicenseAutoUpdate }}, 
+"enableLicenseAutoRegister": {{ enableLicenseAutoRegister }}, 
+"name": "{{ name }}"
+}'
+;
 ```
 </TabItem>
 </Tabs>

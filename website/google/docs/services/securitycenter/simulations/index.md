@@ -92,7 +92,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_simulations_get"><CopyableCode code="organizations_simulations_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-simulationsId"><code>simulationsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-simulations_id"><code>simulations_id</code></a></td>
     <td></td>
     <td></td>
 </tr>
@@ -112,15 +112,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
-<tr id="parameter-simulationsId">
-    <td><CopyableCode code="simulationsId" /></td>
+<tr id="parameter-simulations_id">
+    <td><CopyableCode code="simulations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: simulationsId)</td>
 </tr>
 </tbody>
 </table>
@@ -144,8 +144,8 @@ cloudProvider,
 createTime,
 resourceValueConfigsMetadata
 FROM google.securitycenter.simulations
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND simulationsId = '{{ simulationsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND simulations_id = '{{ simulations_id }}' -- required
 ;
 ```
 </TabItem>

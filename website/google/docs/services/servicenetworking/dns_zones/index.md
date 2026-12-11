@@ -102,28 +102,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-servicesId"><code>servicesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-networksId"><code>networksId</code></a>, <a href="#parameter-dnsZonesId"><code>dnsZonesId</code></a></td>
+    <td><a href="#parameter-services_id"><code>services_id</code></a>, <a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-networks_id"><code>networks_id</code></a>, <a href="#parameter-dns_zones_id"><code>dns_zones_id</code></a></td>
     <td></td>
     <td>Service producers can use this method to retrieve a DNS zone in the shared producer host project and the matching peering zones in consumer project</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-servicesId"><code>servicesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-networksId"><code>networksId</code></a></td>
+    <td><a href="#parameter-services_id"><code>services_id</code></a>, <a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-networks_id"><code>networks_id</code></a></td>
     <td></td>
     <td>* Service producers can use this method to retrieve a list of available DNS zones in the shared producer host project and the matching peering zones in the consumer project. *</td>
 </tr>
 <tr>
     <td><a href="#add"><CopyableCode code="add" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-servicesId"><code>servicesId</code></a></td>
+    <td><a href="#parameter-services_id"><code>services_id</code></a></td>
     <td></td>
     <td>Service producers can use this method to add private DNS zones in the shared producer host project and matching peering zones in the consumer project.</td>
 </tr>
 <tr>
     <td><a href="#remove"><CopyableCode code="remove" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-servicesId"><code>servicesId</code></a></td>
+    <td><a href="#parameter-services_id"><code>services_id</code></a></td>
     <td></td>
     <td>Service producers can use this method to remove private DNS zones in the shared producer host project and matching peering zones in the consumer project.</td>
 </tr>
@@ -143,25 +143,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-dnsZonesId">
-    <td><CopyableCode code="dnsZonesId" /></td>
+<tr id="parameter-dns_zones_id">
+    <td><CopyableCode code="dns_zones_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: dnsZonesId)</td>
 </tr>
-<tr id="parameter-networksId">
-    <td><CopyableCode code="networksId" /></td>
+<tr id="parameter-networks_id">
+    <td><CopyableCode code="networks_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: networksId)</td>
 </tr>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
 </tr>
-<tr id="parameter-servicesId">
-    <td><CopyableCode code="servicesId" /></td>
+<tr id="parameter-services_id">
+    <td><CopyableCode code="services_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: servicesId)</td>
 </tr>
 </tbody>
 </table>
@@ -184,10 +184,10 @@ SELECT
 consumerPeeringZone,
 producerPrivateZone
 FROM google.servicenetworking.dns_zones
-WHERE servicesId = '{{ servicesId }}' -- required
-AND projectsId = '{{ projectsId }}' -- required
-AND networksId = '{{ networksId }}' -- required
-AND dnsZonesId = '{{ dnsZonesId }}' -- required
+WHERE services_id = '{{ services_id }}' -- required
+AND projects_id = '{{ projects_id }}' -- required
+AND networks_id = '{{ networks_id }}' -- required
+AND dns_zones_id = '{{ dns_zones_id }}' -- required
 ;
 ```
 </TabItem>
@@ -199,9 +199,9 @@ AND dnsZonesId = '{{ dnsZonesId }}' -- required
 SELECT
 dnsZonePairs
 FROM google.servicenetworking.dns_zones
-WHERE servicesId = '{{ servicesId }}' -- required
-AND projectsId = '{{ projectsId }}' -- required
-AND networksId = '{{ networksId }}' -- required
+WHERE services_id = '{{ services_id }}' -- required
+AND projects_id = '{{ projects_id }}' -- required
+AND networks_id = '{{ networks_id }}' -- required
 ;
 ```
 </TabItem>
@@ -226,13 +226,13 @@ INSERT INTO google.servicenetworking.dns_zones (
 data__consumerNetwork,
 data__dnsSuffix,
 data__name,
-servicesId
+services_id
 )
 SELECT 
 '{{ consumerNetwork }}',
 '{{ dnsSuffix }}',
 '{{ name }}',
-'{{ servicesId }}'
+'{{ services_id }}'
 RETURNING
 name,
 done,
@@ -247,8 +247,8 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: dns_zones
   props:
-    - name: servicesId
-      value: "{{ servicesId }}"
+    - name: services_id
+      value: "{{ services_id }}"
       description: Required parameter for the dns_zones resource.
     - name: consumerNetwork
       value: "{{ consumerNetwork }}"
@@ -282,7 +282,7 @@ Service producers can use this method to remove private DNS zones in the shared 
 
 ```sql
 DELETE FROM google.servicenetworking.dns_zones
-WHERE servicesId = '{{ servicesId }}' --required
+WHERE services_id = '{{ services_id }}' --required
 ;
 ```
 </TabItem>

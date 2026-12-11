@@ -117,35 +117,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#customers_nodes_nodes_list"><CopyableCode code="customers_nodes_nodes_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-customersId"><code>customersId</code></a>, <a href="#parameter-nodesId"><code>nodesId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-customers_id"><code>customers_id</code></a>, <a href="#parameter-nodes_id"><code>nodes_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists nodes.</td>
 </tr>
 <tr>
     <td><a href="#customers_nodes_list"><CopyableCode code="customers_nodes_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-customersId"><code>customersId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-customers_id"><code>customers_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists nodes.</td>
 </tr>
 <tr>
     <td><a href="#customers_nodes_nodes_create"><CopyableCode code="customers_nodes_nodes_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-customersId"><code>customersId</code></a>, <a href="#parameter-nodesId"><code>nodesId</code></a></td>
+    <td><a href="#parameter-customers_id"><code>customers_id</code></a>, <a href="#parameter-nodes_id"><code>nodes_id</code></a></td>
     <td></td>
     <td>Creates a new node.</td>
 </tr>
 <tr>
     <td><a href="#customers_nodes_create"><CopyableCode code="customers_nodes_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-customersId"><code>customersId</code></a></td>
+    <td><a href="#parameter-customers_id"><code>customers_id</code></a></td>
     <td></td>
     <td>Creates a new node.</td>
 </tr>
 <tr>
     <td><a href="#customers_nodes_delete"><CopyableCode code="customers_nodes_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-customersId"><code>customersId</code></a>, <a href="#parameter-nodesId"><code>nodesId</code></a></td>
+    <td><a href="#parameter-customers_id"><code>customers_id</code></a>, <a href="#parameter-nodes_id"><code>nodes_id</code></a></td>
     <td></td>
     <td>Deletes a node.</td>
 </tr>
@@ -165,30 +165,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-customersId">
-    <td><CopyableCode code="customersId" /></td>
+<tr id="parameter-customers_id">
+    <td><CopyableCode code="customers_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: customersId)</td>
 </tr>
-<tr id="parameter-nodesId">
-    <td><CopyableCode code="nodesId" /></td>
+<tr id="parameter-nodes_id">
+    <td><CopyableCode code="nodes_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: nodesId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -212,11 +212,11 @@ name,
 displayName,
 sasUserIds
 FROM google.prod_tt_sasportal.customer_nodes
-WHERE customersId = '{{ customersId }}' -- required
-AND nodesId = '{{ nodesId }}' -- required
+WHERE customers_id = '{{ customers_id }}' -- required
+AND nodes_id = '{{ nodes_id }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -230,10 +230,10 @@ name,
 displayName,
 sasUserIds
 FROM google.prod_tt_sasportal.customer_nodes
-WHERE customersId = '{{ customersId }}' -- required
+WHERE customers_id = '{{ customers_id }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -259,15 +259,15 @@ INSERT INTO google.prod_tt_sasportal.customer_nodes (
 data__displayName,
 data__name,
 data__sasUserIds,
-customersId,
-nodesId
+customers_id,
+nodes_id
 )
 SELECT 
 '{{ displayName }}',
 '{{ name }}',
 '{{ sasUserIds }}',
-'{{ customersId }}',
-'{{ nodesId }}'
+'{{ customers_id }}',
+'{{ nodes_id }}'
 RETURNING
 name,
 displayName,
@@ -284,13 +284,13 @@ INSERT INTO google.prod_tt_sasportal.customer_nodes (
 data__displayName,
 data__name,
 data__sasUserIds,
-customersId
+customers_id
 )
 SELECT 
 '{{ displayName }}',
 '{{ name }}',
 '{{ sasUserIds }}',
-'{{ customersId }}'
+'{{ customers_id }}'
 RETURNING
 name,
 displayName,
@@ -303,11 +303,11 @@ sasUserIds
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: customer_nodes
   props:
-    - name: customersId
-      value: "{{ customersId }}"
+    - name: customers_id
+      value: "{{ customers_id }}"
       description: Required parameter for the customer_nodes resource.
-    - name: nodesId
-      value: "{{ nodesId }}"
+    - name: nodes_id
+      value: "{{ nodes_id }}"
       description: Required parameter for the customer_nodes resource.
     - name: displayName
       value: "{{ displayName }}"
@@ -342,8 +342,8 @@ Deletes a node.
 
 ```sql
 DELETE FROM google.prod_tt_sasportal.customer_nodes
-WHERE customersId = '{{ customersId }}' --required
-AND nodesId = '{{ nodesId }}' --required
+WHERE customers_id = '{{ customers_id }}' --required
+AND nodes_id = '{{ nodes_id }}' --required
 ;
 ```
 </TabItem>

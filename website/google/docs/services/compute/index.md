@@ -18,7 +18,7 @@ compute service documentation.
 
 :::info[Service Summary]
 
-total resources: __219__  
+total resources: __203__  
 
 :::
 
@@ -57,9 +57,7 @@ total resources: __219__
 <a href="/services/compute/firewalls_iam_policies/">firewalls_iam_policies</a><br />
 <a href="/services/compute/forwarding_rules/">forwarding_rules</a><br />
 <a href="/services/compute/future_reservations/">future_reservations</a><br />
-<a href="/services/compute/global_addresses_iam_policies/">global_addresses_iam_policies</a><br />
-<a href="/services/compute/global_operations/">global_operations</a><br />
-<a href="/services/compute/global_vm_extension_policies/">global_vm_extension_policies</a><br />
+<a href="/services/compute/global_frontend_settings/">global_frontend_settings</a><br />
 <a href="/services/compute/health_check_services/">health_check_services</a><br />
 <a href="/services/compute/health_checks/">health_checks</a><br />
 <a href="/services/compute/health_checks_iam_policies/">health_checks_iam_policies</a><br />
@@ -70,6 +68,7 @@ total resources: __219__
 <a href="/services/compute/https_health_checks/">https_health_checks</a><br />
 <a href="/services/compute/https_health_checks_iam_policies/">https_health_checks_iam_policies</a><br />
 <a href="/services/compute/image_family_views/">image_family_views</a><br />
+<a href="/services/compute/image_views/">image_views</a><br />
 <a href="/services/compute/images/">images</a><br />
 <a href="/services/compute/images_iam_policies/">images_iam_policies</a><br />
 <a href="/services/compute/instance_group_manager_resize_requests/">instance_group_manager_resize_requests</a><br />
@@ -115,28 +114,28 @@ total resources: __219__
 <a href="/services/compute/machine_images/">machine_images</a><br />
 <a href="/services/compute/machine_images_iam_policies/">machine_images_iam_policies</a><br />
 <a href="/services/compute/machine_types/">machine_types</a><br />
+<a href="/services/compute/managed_rulesets/">managed_rulesets</a><br />
 <a href="/services/compute/network_attachments/">network_attachments</a><br />
 <a href="/services/compute/network_attachments_iam_policies/">network_attachments_iam_policies</a><br />
 <a href="/services/compute/network_edge_security_services/">network_edge_security_services</a><br />
 <a href="/services/compute/network_endpoint_groups/">network_endpoint_groups</a><br />
 <a href="/services/compute/network_endpoint_groups_iam_policies/">network_endpoint_groups_iam_policies</a><br />
 <a href="/services/compute/network_endpoints/">network_endpoints</a><br />
-<a href="/services/compute/network_firewall_policies/">network_firewall_policies</a><br />
 <a href="/services/compute/network_profiles/">network_profiles</a><br />
 <a href="/services/compute/networks/">networks</a><br />
 <a href="/services/compute/networks_effective_firewalls/">networks_effective_firewalls</a><br />
 <a href="/services/compute/networks_peering/">networks_peering</a><br />
 <a href="/services/compute/networks_peering_routes/">networks_peering_routes</a><br />
-<a href="/services/compute/node_groups/">node_groups</a><br />
+<a href="/services/compute/node_groups/">node_groups</a>
+</div>
+<div class="providerDocColumn">
 <a href="/services/compute/node_groups_iam_policies/">node_groups_iam_policies</a><br />
 <a href="/services/compute/node_groups_nodes/">node_groups_nodes</a><br />
 <a href="/services/compute/node_templates/">node_templates</a><br />
 <a href="/services/compute/node_templates_iam_policies/">node_templates_iam_policies</a><br />
 <a href="/services/compute/node_types/">node_types</a><br />
 <a href="/services/compute/notification_endpoints/">notification_endpoints</a><br />
-<a href="/services/compute/operations/">operations</a>
-</div>
-<div class="providerDocColumn">
+<a href="/services/compute/operations/">operations</a><br />
 <a href="/services/compute/organization_security_policies/">organization_security_policies</a><br />
 <a href="/services/compute/organization_security_policies_association/">organization_security_policies_association</a><br />
 <a href="/services/compute/organization_security_policies_associations/">organization_security_policies_associations</a><br />
@@ -146,41 +145,26 @@ total resources: __219__
 <a href="/services/compute/packet_mirrorings/">packet_mirrorings</a><br />
 <a href="/services/compute/packet_mirrorings_iam_policies/">packet_mirrorings_iam_policies</a><br />
 <a href="/services/compute/preview_features/">preview_features</a><br />
+<a href="/services/compute/project_views/">project_views</a><br />
 <a href="/services/compute/projects/">projects</a><br />
 <a href="/services/compute/public_advertised_prefixes/">public_advertised_prefixes</a><br />
 <a href="/services/compute/public_delegated_prefixes/">public_delegated_prefixes</a><br />
-<a href="/services/compute/region_autoscalers_iam_policies/">region_autoscalers_iam_policies</a><br />
-<a href="/services/compute/region_backend_buckets/">region_backend_buckets</a><br />
-<a href="/services/compute/region_backend_buckets_iam_policies/">region_backend_buckets_iam_policies</a><br />
-<a href="/services/compute/region_backend_buckets_usable/">region_backend_buckets_usable</a><br />
-<a href="/services/compute/region_commitments/">region_commitments</a><br />
 <a href="/services/compute/region_composite_health_checks/">region_composite_health_checks</a><br />
 <a href="/services/compute/region_composite_health_checks_health/">region_composite_health_checks_health</a><br />
 <a href="/services/compute/region_composite_health_checks_iam_policies/">region_composite_health_checks_iam_policies</a><br />
-<a href="/services/compute/region_disks_kms_key/">region_disks_kms_key</a><br />
 <a href="/services/compute/region_health_aggregation_policies/">region_health_aggregation_policies</a><br />
 <a href="/services/compute/region_health_aggregation_policies_iam_policies/">region_health_aggregation_policies_iam_policies</a><br />
-<a href="/services/compute/region_health_check_services/">region_health_check_services</a><br />
 <a href="/services/compute/region_health_check_services_iam_policies/">region_health_check_services_iam_policies</a><br />
-<a href="/services/compute/region_health_checks_iam_policies/">region_health_checks_iam_policies</a><br />
 <a href="/services/compute/region_health_sources/">region_health_sources</a><br />
 <a href="/services/compute/region_health_sources_health/">region_health_sources_health</a><br />
 <a href="/services/compute/region_health_sources_iam_policies/">region_health_sources_iam_policies</a><br />
-<a href="/services/compute/region_instance_group_manager_resize_requests/">region_instance_group_manager_resize_requests</a><br />
-<a href="/services/compute/region_instance_groups_iam_policies/">region_instance_groups_iam_policies</a><br />
-<a href="/services/compute/region_instant_snapshot_groups/">region_instant_snapshot_groups</a><br />
-<a href="/services/compute/region_instant_snapshot_groups_iam_policies/">region_instant_snapshot_groups_iam_policies</a><br />
-<a href="/services/compute/region_notification_endpoints/">region_notification_endpoints</a><br />
 <a href="/services/compute/region_notification_endpoints_iam_policies/">region_notification_endpoints_iam_policies</a><br />
-<a href="/services/compute/region_snapshot_settings/">region_snapshot_settings</a><br />
-<a href="/services/compute/region_snapshots/">region_snapshots</a><br />
-<a href="/services/compute/region_snapshots_iam_policies/">region_snapshots_iam_policies</a><br />
-<a href="/services/compute/region_snapshots_kms_key/">region_snapshots_kms_key</a><br />
 <a href="/services/compute/regions/">regions</a><br />
 <a href="/services/compute/reliability_risks/">reliability_risks</a><br />
 <a href="/services/compute/reservation_blocks/">reservation_blocks</a><br />
 <a href="/services/compute/reservation_blocks_iam_policies/">reservation_blocks_iam_policies</a><br />
 <a href="/services/compute/reservation_slots/">reservation_slots</a><br />
+<a href="/services/compute/reservation_slots_health/">reservation_slots_health</a><br />
 <a href="/services/compute/reservation_slots_version/">reservation_slots_version</a><br />
 <a href="/services/compute/reservation_sub_blocks/">reservation_sub_blocks</a><br />
 <a href="/services/compute/reservation_sub_blocks_iam_policies/">reservation_sub_blocks_iam_policies</a><br />
@@ -237,6 +221,7 @@ total resources: __219__
 <a href="/services/compute/target_vpn_gateways/">target_vpn_gateways</a><br />
 <a href="/services/compute/url_maps/">url_maps</a><br />
 <a href="/services/compute/url_maps_iam_policies/">url_maps_iam_policies</a><br />
+<a href="/services/compute/vm_extension_policies/">vm_extension_policies</a><br />
 <a href="/services/compute/vpn_gateways/">vpn_gateways</a><br />
 <a href="/services/compute/vpn_gateways_iam_policies/">vpn_gateways_iam_policies</a><br />
 <a href="/services/compute/vpn_gateways_status/">vpn_gateways_status</a><br />
@@ -244,7 +229,6 @@ total resources: __219__
 <a href="/services/compute/wire_groups/">wire_groups</a><br />
 <a href="/services/compute/xpn_hosts/">xpn_hosts</a><br />
 <a href="/services/compute/xpn_resources/">xpn_resources</a><br />
-<a href="/services/compute/zone_vm_extension_policies/">zone_vm_extension_policies</a><br />
 <a href="/services/compute/zones/">zones</a>
 </div>
 </div>

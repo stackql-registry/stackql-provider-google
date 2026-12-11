@@ -61,6 +61,16 @@ The following fields are returned by `SELECT` queries:
     <td>Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when modifying objects. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations</td>
 </tr>
 <tr>
+    <td><CopyableCode code="appParams" /></td>
+    <td><code>object</code></td>
+    <td>Optional. AppParams contains the parameters for creating an AppHub Application. (id: AppParams)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="applicationTemplateComponent" /></td>
+    <td><code>object</code></td>
+    <td>Optional. Reference to component and revision in a composite ApplicationTemplate. (id: ComponentRef)</td>
+</tr>
+<tr>
     <td><CopyableCode code="boundaryType" /></td>
     <td><code>string</code></td>
     <td>Optional. Output only. BoundaryType describes the type of boundary the Unit Kind represents. (BOUNDARY_TYPE_UNSPECIFIED, BOUNDARY_TYPE_TENANT_PROJECT, BOUNDARY_TYPE_MANAGED_PROJECT)</td>
@@ -71,19 +81,24 @@ The following fields are returned by `SELECT` queries:
     <td>Output only. The timestamp when the resource was created.</td>
 </tr>
 <tr>
-    <td><CopyableCode code="defaultFlagRevisions" /></td>
-    <td><code>array</code></td>
-    <td>Optional. Default revisions of flags for this UnitKind. Newly created units will use the flag default_flag_revisions present at the time of creation.</td>
-</tr>
-<tr>
     <td><CopyableCode code="defaultRelease" /></td>
     <td><code>string</code></td>
     <td>Optional. A reference to the Release object to use as default for creating new units of this UnitKind (optional). If not specified, a new unit must explicitly reference which release to use for its creation.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="deleteTime" /></td>
+    <td><code>string (google-datetime)</code></td>
+    <td>Output only. The timestamp when the resource was marked for deletion (deletion is an asynchronous operation).</td>
+</tr>
+<tr>
     <td><CopyableCode code="dependencies" /></td>
     <td><code>array</code></td>
     <td>Optional. Immutable. List of other unit kinds that this release will depend on. Dependencies will be automatically provisioned if not found. Maximum 10.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="durationLimits" /></td>
+    <td><code>object</code></td>
+    <td>Optional. Defines the default duration limits for UnitOperations created from this UnitKind. These settings provide a baseline for execution time constraints. The limits specified here can be overridden by more specific settings on an individual UnitOperation resource. See the DurationLimits message definition for details on the constraints like minimum, maximum, and system default values for unit_operation_timeout. If not set, UnitOperations will use the system default duration limits unless overridden on the UnitOperation. (id: DurationLimits)</td>
 </tr>
 <tr>
     <td><CopyableCode code="etag" /></td>
@@ -145,6 +160,16 @@ The following fields are returned by `SELECT` queries:
     <td>Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when modifying objects. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations</td>
 </tr>
 <tr>
+    <td><CopyableCode code="appParams" /></td>
+    <td><code>object</code></td>
+    <td>Optional. AppParams contains the parameters for creating an AppHub Application. (id: AppParams)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="applicationTemplateComponent" /></td>
+    <td><code>object</code></td>
+    <td>Optional. Reference to component and revision in a composite ApplicationTemplate. (id: ComponentRef)</td>
+</tr>
+<tr>
     <td><CopyableCode code="boundaryType" /></td>
     <td><code>string</code></td>
     <td>Optional. Output only. BoundaryType describes the type of boundary the Unit Kind represents. (BOUNDARY_TYPE_UNSPECIFIED, BOUNDARY_TYPE_TENANT_PROJECT, BOUNDARY_TYPE_MANAGED_PROJECT)</td>
@@ -155,19 +180,24 @@ The following fields are returned by `SELECT` queries:
     <td>Output only. The timestamp when the resource was created.</td>
 </tr>
 <tr>
-    <td><CopyableCode code="defaultFlagRevisions" /></td>
-    <td><code>array</code></td>
-    <td>Optional. Default revisions of flags for this UnitKind. Newly created units will use the flag default_flag_revisions present at the time of creation.</td>
-</tr>
-<tr>
     <td><CopyableCode code="defaultRelease" /></td>
     <td><code>string</code></td>
     <td>Optional. A reference to the Release object to use as default for creating new units of this UnitKind (optional). If not specified, a new unit must explicitly reference which release to use for its creation.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="deleteTime" /></td>
+    <td><code>string (google-datetime)</code></td>
+    <td>Output only. The timestamp when the resource was marked for deletion (deletion is an asynchronous operation).</td>
+</tr>
+<tr>
     <td><CopyableCode code="dependencies" /></td>
     <td><code>array</code></td>
     <td>Optional. Immutable. List of other unit kinds that this release will depend on. Dependencies will be automatically provisioned if not found. Maximum 10.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="durationLimits" /></td>
+    <td><code>object</code></td>
+    <td>Optional. Defines the default duration limits for UnitOperations created from this UnitKind. These settings provide a baseline for execution time constraints. The limits specified here can be overridden by more specific settings on an individual UnitOperation resource. See the DurationLimits message definition for details on the constraints like minimum, maximum, and system default values for unit_operation_timeout. If not set, UnitOperations will use the system default duration limits unless overridden on the UnitOperation. (id: DurationLimits)</td>
 </tr>
 <tr>
     <td><CopyableCode code="etag" /></td>
@@ -227,36 +257,36 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-unitKindsId"><code>unitKindsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-unit_kinds_id"><code>unit_kinds_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Retrieve a single unit kind.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Retrieve a collection of unit kinds.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-unitKindId"><code>unitKindId</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-unit_kind_id"><code>unit_kind_id</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Create a new unit kind.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-unitKindsId"><code>unitKindsId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-unit_kinds_id"><code>unit_kinds_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Update a single unit kind.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-unitKindsId"><code>unitKindsId</code></a></td>
-    <td><a href="#parameter-etag"><code>etag</code></a>, <a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-unit_kinds_id"><code>unit_kinds_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-etag"><code>etag</code></a>, <a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Delete a single unit kind.</td>
 </tr>
 </tbody>
@@ -275,20 +305,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-unitKindsId">
-    <td><CopyableCode code="unitKindsId" /></td>
+<tr id="parameter-unit_kinds_id">
+    <td><CopyableCode code="unit_kinds_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: unitKindsId)</td>
 </tr>
 <tr id="parameter-etag">
     <td><CopyableCode code="etag" /></td>
@@ -300,40 +330,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-unitKindId">
-    <td><CopyableCode code="unitKindId" /></td>
+<tr id="parameter-unit_kind_id">
+    <td><CopyableCode code="unit_kind_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: unitKindId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
-<tr id="parameter-validateOnly">
-    <td><CopyableCode code="validateOnly" /></td>
+<tr id="parameter-validate_only">
+    <td><CopyableCode code="validate_only" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: validateOnly)</td>
 </tr>
 </tbody>
 </table>
@@ -355,11 +385,14 @@ Retrieve a single unit kind.
 SELECT
 name,
 annotations,
+appParams,
+applicationTemplateComponent,
 boundaryType,
 createTime,
-defaultFlagRevisions,
 defaultRelease,
+deleteTime,
 dependencies,
+durationLimits,
 etag,
 inputVariableMappings,
 labels,
@@ -368,9 +401,9 @@ saas,
 uid,
 updateTime
 FROM google.saasservicemgmt.unit_kinds
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND unitKindsId = '{{ unitKindsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND unit_kinds_id = '{{ unit_kinds_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -382,11 +415,14 @@ Retrieve a collection of unit kinds.
 SELECT
 name,
 annotations,
+appParams,
+applicationTemplateComponent,
 boundaryType,
 createTime,
-defaultFlagRevisions,
 defaultRelease,
+deleteTime,
 dependencies,
+durationLimits,
 etag,
 inputVariableMappings,
 labels,
@@ -395,12 +431,12 @@ saas,
 uid,
 updateTime
 FROM google.saasservicemgmt.unit_kinds
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -423,43 +459,50 @@ Create a new unit kind.
 ```sql
 INSERT INTO google.saasservicemgmt.unit_kinds (
 data__annotations,
-data__defaultFlagRevisions,
+data__appParams,
+data__applicationTemplateComponent,
 data__defaultRelease,
 data__dependencies,
+data__durationLimits,
 data__inputVariableMappings,
 data__labels,
 data__name,
 data__outputVariableMappings,
 data__saas,
+locations_id,
 projectsId,
-locationsId,
-requestId,
-unitKindId,
-validateOnly
+request_id,
+unit_kind_id,
+validate_only
 )
 SELECT 
 '{{ annotations }}',
-'{{ defaultFlagRevisions }}',
+'{{ appParams }}',
+'{{ applicationTemplateComponent }}',
 '{{ defaultRelease }}',
 '{{ dependencies }}',
+'{{ durationLimits }}',
 '{{ inputVariableMappings }}',
 '{{ labels }}',
 '{{ name }}',
 '{{ outputVariableMappings }}',
 '{{ saas }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ requestId }}',
-'{{ unitKindId }}',
-'{{ validateOnly }}'
+'{{ request_id }}',
+'{{ unit_kind_id }}',
+'{{ validate_only }}'
 RETURNING
 name,
 annotations,
+appParams,
+applicationTemplateComponent,
 boundaryType,
 createTime,
-defaultFlagRevisions,
 defaultRelease,
+deleteTime,
 dependencies,
+durationLimits,
 etag,
 inputVariableMappings,
 labels,
@@ -475,21 +518,33 @@ updateTime
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: unit_kinds
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the unit_kinds resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the unit_kinds resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the unit_kinds resource.
     - name: annotations
       value: "{{ annotations }}"
       description: |
         Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when modifying objects. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations
-    - name: defaultFlagRevisions
-      value:
-        - "{{ defaultFlagRevisions }}"
+    - name: appParams
       description: |
-        Optional. Default revisions of flags for this UnitKind. Newly created units will use the flag default_flag_revisions present at the time of creation.
+        Optional. AppParams contains the parameters for creating an AppHub Application.
+      value:
+        group: "{{ group }}"
+        scope:
+          type: "{{ type }}"
+    - name: applicationTemplateComponent
+      description: |
+        Optional. Reference to component and revision in a composite ApplicationTemplate.
+      value:
+        component: "{{ component }}"
+        compositeRef:
+          applicationTemplate: "{{ applicationTemplate }}"
+          revision: "{{ revision }}"
+          syncOperation: "{{ syncOperation }}"
+        revision: "{{ revision }}"
     - name: defaultRelease
       value: "{{ defaultRelease }}"
       description: |
@@ -500,6 +555,11 @@ updateTime
       value:
         - alias: "{{ alias }}"
           unitKind: "{{ unitKind }}"
+    - name: durationLimits
+      description: |
+        Optional. Defines the default duration limits for UnitOperations created from this UnitKind. These settings provide a baseline for execution time constraints. The limits specified here can be overridden by more specific settings on an individual UnitOperation resource. See the DurationLimits message definition for details on the constraints like minimum, maximum, and system default values for unit_operation_timeout. If not set, UnitOperations will use the system default duration limits unless overridden on the UnitOperation.
+      value:
+        unitOperationTimeout: "{{ unitOperationTimeout }}"
     - name: inputVariableMappings
       description: |
         Optional. List of inputVariables for this release that will either be retrieved from a dependency's outputVariables, or will be passed on to a dependency's inputVariables. Maximum 100.
@@ -536,12 +596,12 @@ updateTime
       value: "{{ saas }}"
       description: |
         Required. Immutable. A reference to the Saas that defines the product (managed service) that the producer wants to manage with App Lifecycle Manager. Part of the App Lifecycle Manager common data model. Immutable once set.
-    - name: requestId
-      value: "{{ requestId }}"
-    - name: unitKindId
-      value: "{{ unitKindId }}"
-    - name: validateOnly
-      value: {{ validateOnly }}
+    - name: request_id
+      value: "{{ request_id }}"
+    - name: unit_kind_id
+      value: "{{ unit_kind_id }}"
+    - name: validate_only
+      value: {{ validate_only }}
 `}</CodeBlock>
 
 </TabItem>
@@ -564,29 +624,34 @@ Update a single unit kind.
 UPDATE google.saasservicemgmt.unit_kinds
 SET 
 data__annotations = '{{ annotations }}',
-data__defaultFlagRevisions = '{{ defaultFlagRevisions }}',
+data__appParams = '{{ appParams }}',
+data__applicationTemplateComponent = '{{ applicationTemplateComponent }}',
 data__defaultRelease = '{{ defaultRelease }}',
 data__dependencies = '{{ dependencies }}',
+data__durationLimits = '{{ durationLimits }}',
 data__inputVariableMappings = '{{ inputVariableMappings }}',
 data__labels = '{{ labels }}',
 data__name = '{{ name }}',
 data__outputVariableMappings = '{{ outputVariableMappings }}',
 data__saas = '{{ saas }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND unitKindsId = '{{ unitKindsId }}' --required
-AND requestId = '{{ requestId}}'
-AND updateMask = '{{ updateMask}}'
-AND validateOnly = {{ validateOnly}}
+locations_id = '{{ locations_id }}' --required
+AND unit_kinds_id = '{{ unit_kinds_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id}}'
+AND update_mask = '{{ update_mask}}'
+AND validate_only = {{ validate_only}}
 RETURNING
 name,
 annotations,
+appParams,
+applicationTemplateComponent,
 boundaryType,
 createTime,
-defaultFlagRevisions,
 defaultRelease,
+deleteTime,
 dependencies,
+durationLimits,
 etag,
 inputVariableMappings,
 labels,
@@ -613,12 +678,12 @@ Delete a single unit kind.
 
 ```sql
 DELETE FROM google.saasservicemgmt.unit_kinds
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND unitKindsId = '{{ unitKindsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND unit_kinds_id = '{{ unit_kinds_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 AND etag = '{{ etag }}'
-AND requestId = '{{ requestId }}'
-AND validateOnly = '{{ validateOnly }}'
+AND request_id = '{{ request_id }}'
+AND validate_only = '{{ validate_only }}'
 ;
 ```
 </TabItem>

@@ -56,9 +56,14 @@ The following fields are returned by `SELECT` queries:
     <td>Identifier. The resource name of the provider.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="actorProviders" /></td>
+    <td><code>array</code></td>
+    <td>Optional. A list of the resource names of WorkloadIdentityPoolProviders in the same pool that are authorized to issue actor tokens for this provider. An actor token represents the identity of the acting party to whom authority is delegated. At most 3 actor providers can be specified.</td>
+</tr>
+<tr>
     <td><CopyableCode code="attributeCondition" /></td>
     <td><code>string</code></td>
-    <td>Optional. [A Common Expression Language](https://opensource.google/projects/cel) expression, in plain text, to restrict what otherwise valid authentication credentials issued by the provider should not be accepted. The expression must output a boolean representing whether to allow the federation. The following keywords may be referenced in the expressions: * `assertion`: JSON representing the authentication credential issued by the provider. * `google`: The Google attributes mapped from the assertion in the `attribute_mappings`. * `attribute`: The custom attributes mapped from the assertion in the `attribute_mappings`. The maximum length of the attribute condition expression is 4096 characters. If unspecified, all valid authentication credential are accepted. The following example shows how to only allow credentials with a mapped `google.groups` value of `admins`: ``` "'admins' in google.groups" ```</td>
+    <td>Optional. [A Common Expression Language](https://opensource.google/projects/cel) expression, in plain text, to restrict what otherwise valid authentication credentials issued by the provider should not be accepted. The expression must output a boolean representing whether to allow the federation. The following keywords may be referenced in the expressions: * `assertion`: JSON representing the authentication credential issued by the provider. * `google`: The Google attributes mapped from the assertion in the `attribute_mappings`. * `attribute`: The custom attributes mapped from the assertion in the `attribute_mappings`. The maximum length of the `attribute_condition` expression is 4,096 characters. Providing a condition longer than this will result in an error. If unspecified, all valid authentication credentials are accepted. However, multi-tenant identity providers (such as GitHub or Terraform Cloud) require an `attribute_condition` to prevent token spoofing. The following example shows how to only allow credentials with a mapped `google.groups` value of `admins`: ``` "'admins' in google.groups" ```</td>
 </tr>
 <tr>
     <td><CopyableCode code="attributeMapping" /></td>
@@ -130,9 +135,14 @@ The following fields are returned by `SELECT` queries:
     <td>Identifier. The resource name of the provider.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="actorProviders" /></td>
+    <td><code>array</code></td>
+    <td>Optional. A list of the resource names of WorkloadIdentityPoolProviders in the same pool that are authorized to issue actor tokens for this provider. An actor token represents the identity of the acting party to whom authority is delegated. At most 3 actor providers can be specified.</td>
+</tr>
+<tr>
     <td><CopyableCode code="attributeCondition" /></td>
     <td><code>string</code></td>
-    <td>Optional. [A Common Expression Language](https://opensource.google/projects/cel) expression, in plain text, to restrict what otherwise valid authentication credentials issued by the provider should not be accepted. The expression must output a boolean representing whether to allow the federation. The following keywords may be referenced in the expressions: * `assertion`: JSON representing the authentication credential issued by the provider. * `google`: The Google attributes mapped from the assertion in the `attribute_mappings`. * `attribute`: The custom attributes mapped from the assertion in the `attribute_mappings`. The maximum length of the attribute condition expression is 4096 characters. If unspecified, all valid authentication credential are accepted. The following example shows how to only allow credentials with a mapped `google.groups` value of `admins`: ``` "'admins' in google.groups" ```</td>
+    <td>Optional. [A Common Expression Language](https://opensource.google/projects/cel) expression, in plain text, to restrict what otherwise valid authentication credentials issued by the provider should not be accepted. The expression must output a boolean representing whether to allow the federation. The following keywords may be referenced in the expressions: * `assertion`: JSON representing the authentication credential issued by the provider. * `google`: The Google attributes mapped from the assertion in the `attribute_mappings`. * `attribute`: The custom attributes mapped from the assertion in the `attribute_mappings`. The maximum length of the `attribute_condition` expression is 4,096 characters. Providing a condition longer than this will result in an error. If unspecified, all valid authentication credentials are accepted. However, multi-tenant identity providers (such as GitHub or Terraform Cloud) require an `attribute_condition` to prevent token spoofing. The following example shows how to only allow credentials with a mapped `google.groups` value of `admins`: ``` "'admins' in google.groups" ```</td>
 </tr>
 <tr>
     <td><CopyableCode code="attributeMapping" /></td>
@@ -207,42 +217,42 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workloadIdentityPoolsId"><code>workloadIdentityPoolsId</code></a>, <a href="#parameter-providersId"><code>providersId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workload_identity_pools_id"><code>workload_identity_pools_id</code></a>, <a href="#parameter-providers_id"><code>providers_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets an individual WorkloadIdentityPoolProvider.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workloadIdentityPoolsId"><code>workloadIdentityPoolsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-showDeleted"><code>showDeleted</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workload_identity_pools_id"><code>workload_identity_pools_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-show_deleted"><code>show_deleted</code></a></td>
     <td>Lists all non-deleted WorkloadIdentityPoolProviders in a WorkloadIdentityPool. If `show_deleted` is set to `true`, then deleted providers are also listed.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workloadIdentityPoolsId"><code>workloadIdentityPoolsId</code></a></td>
-    <td><a href="#parameter-workloadIdentityPoolProviderId"><code>workloadIdentityPoolProviderId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workload_identity_pools_id"><code>workload_identity_pools_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-workload_identity_pool_provider_id"><code>workload_identity_pool_provider_id</code></a></td>
     <td>Creates a new WorkloadIdentityPoolProvider in a WorkloadIdentityPool. You cannot reuse the name of a deleted provider until 30 days after deletion.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workloadIdentityPoolsId"><code>workloadIdentityPoolsId</code></a>, <a href="#parameter-providersId"><code>providersId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workload_identity_pools_id"><code>workload_identity_pools_id</code></a>, <a href="#parameter-providers_id"><code>providers_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates an existing WorkloadIdentityPoolProvider.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workloadIdentityPoolsId"><code>workloadIdentityPoolsId</code></a>, <a href="#parameter-providersId"><code>providersId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workload_identity_pools_id"><code>workload_identity_pools_id</code></a>, <a href="#parameter-providers_id"><code>providers_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a WorkloadIdentityPoolProvider. Deleting a provider does not revoke credentials that have already been issued; they continue to grant access. You can undelete a provider for 30 days. After 30 days, deletion is permanent. You cannot update deleted providers. However, you can view and list them.</td>
 </tr>
 <tr>
     <td><a href="#undelete"><CopyableCode code="undelete" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workloadIdentityPoolsId"><code>workloadIdentityPoolsId</code></a>, <a href="#parameter-providersId"><code>providersId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workloadIdentityPoolsId"><code>workloadIdentityPoolsId</code></a>, <a href="#parameter-providersId"><code>providersId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Undeletes a WorkloadIdentityPoolProvider, as long as it was deleted fewer than 30 days ago.</td>
 </tr>
@@ -267,45 +277,60 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-providersId">
     <td><CopyableCode code="providersId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-providers_id">
+    <td><CopyableCode code="providers_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: providersId)</td>
+</tr>
 <tr id="parameter-workloadIdentityPoolsId">
     <td><CopyableCode code="workloadIdentityPoolsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-workload_identity_pools_id">
+    <td><CopyableCode code="workload_identity_pools_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: workloadIdentityPoolsId)</td>
+</tr>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-showDeleted">
-    <td><CopyableCode code="showDeleted" /></td>
+<tr id="parameter-show_deleted">
+    <td><CopyableCode code="show_deleted" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: showDeleted)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
-<tr id="parameter-workloadIdentityPoolProviderId">
-    <td><CopyableCode code="workloadIdentityPoolProviderId" /></td>
+<tr id="parameter-workload_identity_pool_provider_id">
+    <td><CopyableCode code="workload_identity_pool_provider_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: workloadIdentityPoolProviderId)</td>
 </tr>
 </tbody>
 </table>
@@ -326,6 +351,7 @@ Gets an individual WorkloadIdentityPoolProvider.
 ```sql
 SELECT
 name,
+actorProviders,
 attributeCondition,
 attributeMapping,
 aws,
@@ -338,10 +364,10 @@ saml,
 state,
 x509
 FROM google.iam.workload_identity_pool_providers
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND workloadIdentityPoolsId = '{{ workloadIdentityPoolsId }}' -- required
-AND providersId = '{{ providersId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND workload_identity_pools_id = '{{ workload_identity_pools_id }}' -- required
+AND providers_id = '{{ providers_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -352,6 +378,7 @@ Lists all non-deleted WorkloadIdentityPoolProviders in a WorkloadIdentityPool. I
 ```sql
 SELECT
 name,
+actorProviders,
 attributeCondition,
 attributeMapping,
 aws,
@@ -364,12 +391,12 @@ saml,
 state,
 x509
 FROM google.iam.workload_identity_pool_providers
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND workloadIdentityPoolsId = '{{ workloadIdentityPoolsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND showDeleted = '{{ showDeleted }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND workload_identity_pools_id = '{{ workload_identity_pools_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND show_deleted = '{{ show_deleted }}'
 ;
 ```
 </TabItem>
@@ -391,6 +418,7 @@ Creates a new WorkloadIdentityPoolProvider in a WorkloadIdentityPool. You cannot
 
 ```sql
 INSERT INTO google.iam.workload_identity_pool_providers (
+data__actorProviders,
 data__attributeCondition,
 data__attributeMapping,
 data__aws,
@@ -401,12 +429,13 @@ data__name,
 data__oidc,
 data__saml,
 data__x509,
+locations_id,
+workload_identity_pools_id,
 projectsId,
-locationsId,
-workloadIdentityPoolsId,
-workloadIdentityPoolProviderId
+workload_identity_pool_provider_id
 )
 SELECT 
+'{{ actorProviders }}',
 '{{ attributeCondition }}',
 '{{ attributeMapping }}',
 '{{ aws }}',
@@ -417,10 +446,10 @@ SELECT
 '{{ oidc }}',
 '{{ saml }}',
 '{{ x509 }}',
+'{{ locations_id }}',
+'{{ workload_identity_pools_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ workloadIdentityPoolsId }}',
-'{{ workloadIdentityPoolProviderId }}'
+'{{ workload_identity_pool_provider_id }}'
 RETURNING
 name,
 done,
@@ -435,19 +464,24 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: workload_identity_pool_providers
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the workload_identity_pool_providers resource.
+    - name: workload_identity_pools_id
+      value: "{{ workload_identity_pools_id }}"
+      description: Required parameter for the workload_identity_pool_providers resource.
     - name: projectsId
       value: "{{ projectsId }}"
       description: Required parameter for the workload_identity_pool_providers resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the workload_identity_pool_providers resource.
-    - name: workloadIdentityPoolsId
-      value: "{{ workloadIdentityPoolsId }}"
-      description: Required parameter for the workload_identity_pool_providers resource.
+    - name: actorProviders
+      value:
+        - "{{ actorProviders }}"
+      description: |
+        Optional. A list of the resource names of WorkloadIdentityPoolProviders in the same pool that are authorized to issue actor tokens for this provider. An actor token represents the identity of the acting party to whom authority is delegated. At most 3 actor providers can be specified.
     - name: attributeCondition
       value: "{{ attributeCondition }}"
       description: |
-        Optional. [A Common Expression Language](https://opensource.google/projects/cel) expression, in plain text, to restrict what otherwise valid authentication credentials issued by the provider should not be accepted. The expression must output a boolean representing whether to allow the federation. The following keywords may be referenced in the expressions: * \`assertion\`: JSON representing the authentication credential issued by the provider. * \`google\`: The Google attributes mapped from the assertion in the \`attribute_mappings\`. * \`attribute\`: The custom attributes mapped from the assertion in the \`attribute_mappings\`. The maximum length of the attribute condition expression is 4096 characters. If unspecified, all valid authentication credential are accepted. The following example shows how to only allow credentials with a mapped \`google.groups\` value of \`admins\`: \`\`\` "'admins' in google.groups" \`\`\`
+        Optional. [A Common Expression Language](https://opensource.google/projects/cel) expression, in plain text, to restrict what otherwise valid authentication credentials issued by the provider should not be accepted. The expression must output a boolean representing whether to allow the federation. The following keywords may be referenced in the expressions: * \`assertion\`: JSON representing the authentication credential issued by the provider. * \`google\`: The Google attributes mapped from the assertion in the \`attribute_mappings\`. * \`attribute\`: The custom attributes mapped from the assertion in the \`attribute_mappings\`. The maximum length of the \`attribute_condition\` expression is 4,096 characters. Providing a condition longer than this will result in an error. If unspecified, all valid authentication credentials are accepted. However, multi-tenant identity providers (such as GitHub or Terraform Cloud) require an \`attribute_condition\` to prevent token spoofing. The following example shows how to only allow credentials with a mapped \`google.groups\` value of \`admins\`: \`\`\` "'admins' in google.groups" \`\`\`
     - name: attributeMapping
       value: "{{ attributeMapping }}"
       description: |
@@ -479,6 +513,7 @@ response
       value:
         allowedAudiences:
           - "{{ allowedAudiences }}"
+        discoveryUri: "{{ discoveryUri }}"
         issuerUri: "{{ issuerUri }}"
         jwksJson: "{{ jwksJson }}"
     - name: saml
@@ -496,8 +531,8 @@ response
           trustAnchors:
             - pemCertificate: "{{ pemCertificate }}"
           trustDefaultSharedCa: {{ trustDefaultSharedCa }}
-    - name: workloadIdentityPoolProviderId
-      value: "{{ workloadIdentityPoolProviderId }}"
+    - name: workload_identity_pool_provider_id
+      value: "{{ workload_identity_pool_provider_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -519,6 +554,7 @@ Updates an existing WorkloadIdentityPoolProvider.
 ```sql
 UPDATE google.iam.workload_identity_pool_providers
 SET 
+data__actorProviders = '{{ actorProviders }}',
 data__attributeCondition = '{{ attributeCondition }}',
 data__attributeMapping = '{{ attributeMapping }}',
 data__aws = '{{ aws }}',
@@ -530,11 +566,11 @@ data__oidc = '{{ oidc }}',
 data__saml = '{{ saml }}',
 data__x509 = '{{ x509 }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND workloadIdentityPoolsId = '{{ workloadIdentityPoolsId }}' --required
-AND providersId = '{{ providersId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND workload_identity_pools_id = '{{ workload_identity_pools_id }}' --required
+AND providers_id = '{{ providers_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -560,10 +596,10 @@ Deletes a WorkloadIdentityPoolProvider. Deleting a provider does not revoke cred
 
 ```sql
 DELETE FROM google.iam.workload_identity_pool_providers
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND workloadIdentityPoolsId = '{{ workloadIdentityPoolsId }}' --required
-AND providersId = '{{ providersId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND workload_identity_pools_id = '{{ workload_identity_pools_id }}' --required
+AND providers_id = '{{ providers_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -571,6 +607,8 @@ AND providersId = '{{ providersId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="undelete"
@@ -584,10 +622,10 @@ Undeletes a WorkloadIdentityPoolProvider, as long as it was deleted fewer than 3
 
 ```sql
 EXEC google.iam.workload_identity_pool_providers.undelete 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @workloadIdentityPoolsId='{{ workloadIdentityPoolsId }}' --required, 
-@providersId='{{ providersId }}' --required
+@providersId='{{ providersId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>

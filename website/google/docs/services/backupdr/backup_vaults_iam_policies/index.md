@@ -53,7 +53,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#test_iam_permissions"><CopyableCode code="test_iam_permissions" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-backupVaultsId"><code>backupVaultsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-backupVaultsId"><code>backupVaultsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Returns the caller's permissions on a BackupVault resource. A caller is not required to have Google IAM permission to make this request.</td>
 </tr>
@@ -86,12 +86,14 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 </tbody>
 </table>
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="test_iam_permissions"
@@ -105,9 +107,9 @@ Returns the caller's permissions on a BackupVault resource. A caller is not requ
 
 ```sql
 EXEC google.backupdr.backup_vaults_iam_policies.test_iam_permissions 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@backupVaultsId='{{ backupVaultsId }}' --required 
+@backupVaultsId='{{ backupVaultsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "permissions": "{{ permissions }}"

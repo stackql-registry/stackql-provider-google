@@ -18,7 +18,7 @@ cloudnumberregistry service documentation.
 
 :::info[Service Summary]
 
-total resources: __7__  
+total resources: __8__  
 
 :::
 
@@ -32,6 +32,7 @@ total resources: __7__
 </div>
 <div class="providerDocColumn">
 <a href="/services/cloudnumberregistry/operations/">operations</a><br />
+<a href="/services/cloudnumberregistry/org_number_registries/">org_number_registries</a><br />
 <a href="/services/cloudnumberregistry/realms/">realms</a><br />
 <a href="/services/cloudnumberregistry/registry_books/">registry_books</a>
 </div>

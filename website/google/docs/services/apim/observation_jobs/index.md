@@ -137,42 +137,42 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-observationJobsId"><code>observationJobsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-observation_jobs_id"><code>observation_jobs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>GetObservationJob retrieves a single ObservationJob by name.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>ListObservationJobs gets all ObservationJobs for a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-observationJobId"><code>observationJobId</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-observation_job_id"><code>observation_job_id</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>CreateObservationJob creates a new ObservationJob but does not have any effecton its own. It is a configuration that can be used in an Observation Job to collect data about existing APIs.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-observationJobsId"><code>observationJobsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-observation_jobs_id"><code>observation_jobs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>DeleteObservationJob deletes an ObservationJob. This method will fail if the observation job is currently being used by any ObservationSource, even if not enabled.</td>
 </tr>
 <tr>
     <td><a href="#disable"><CopyableCode code="disable" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-observationJobsId"><code>observationJobsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-observationJobsId"><code>observationJobsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Disables the given ObservationJob.</td>
 </tr>
 <tr>
     <td><a href="#enable"><CopyableCode code="enable" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-observationJobsId"><code>observationJobsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-observationJobsId"><code>observationJobsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Enables the given ObservationJob.</td>
 </tr>
@@ -197,35 +197,45 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-observationJobsId">
     <td><CopyableCode code="observationJobsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-observation_jobs_id">
+    <td><CopyableCode code="observation_jobs_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: observationJobsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-observationJobId">
-    <td><CopyableCode code="observationJobId" /></td>
+<tr id="parameter-observation_job_id">
+    <td><CopyableCode code="observation_job_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: observationJobId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
 </tbody>
 </table>
@@ -251,9 +261,9 @@ sources,
 state,
 updateTime
 FROM google.apim.observation_jobs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND observationJobsId = '{{ observationJobsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND observation_jobs_id = '{{ observation_jobs_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -269,10 +279,10 @@ sources,
 state,
 updateTime
 FROM google.apim.observation_jobs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -296,18 +306,18 @@ CreateObservationJob creates a new ObservationJob but does not have any effecton
 INSERT INTO google.apim.observation_jobs (
 data__name,
 data__sources,
+locations_id,
 projectsId,
-locationsId,
-observationJobId,
-requestId
+observation_job_id,
+request_id
 )
 SELECT 
 '{{ name }}',
 '{{ sources }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ observationJobId }}',
-'{{ requestId }}'
+'{{ observation_job_id }}',
+'{{ request_id }}'
 RETURNING
 name,
 done,
@@ -322,11 +332,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: observation_jobs
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the observation_jobs resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the observation_jobs resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the observation_jobs resource.
     - name: name
       value: "{{ name }}"
@@ -337,10 +347,10 @@ response
         - "{{ sources }}"
       description: |
         Optional. These should be of the same kind of source.
-    - name: observationJobId
-      value: "{{ observationJobId }}"
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: observation_job_id
+      value: "{{ observation_job_id }}"
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -361,9 +371,9 @@ DeleteObservationJob deletes an ObservationJob. This method will fail if the obs
 
 ```sql
 DELETE FROM google.apim.observation_jobs
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND observationJobsId = '{{ observationJobsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND observation_jobs_id = '{{ observation_jobs_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -371,6 +381,8 @@ AND observationJobsId = '{{ observationJobsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="disable"
@@ -385,9 +397,9 @@ Disables the given ObservationJob.
 
 ```sql
 EXEC google.apim.observation_jobs.disable 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@observationJobsId='{{ observationJobsId }}' --required
+@observationJobsId='{{ observationJobsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -397,9 +409,9 @@ Enables the given ObservationJob.
 
 ```sql
 EXEC google.apim.observation_jobs.enable 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@observationJobsId='{{ observationJobsId }}' --required
+@observationJobsId='{{ observationJobsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>

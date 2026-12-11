@@ -86,6 +86,16 @@ The following fields are returned by `SELECT` queries:
     <td>Display Name of the analysis rule.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="satisfiesPzi" /></td>
+    <td><code>boolean</code></td>
+    <td>Output only. Whether this resource is zone isolated.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="satisfiesPzs" /></td>
+    <td><code>boolean</code></td>
+    <td>Output only. Whether this resource is zone separated.</td>
+</tr>
+<tr>
     <td><CopyableCode code="updateTime" /></td>
     <td><code>string (google-datetime)</code></td>
     <td>Output only. The most recent time at which this analysis rule was updated.</td>
@@ -140,6 +150,16 @@ The following fields are returned by `SELECT` queries:
     <td>Display Name of the analysis rule.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="satisfiesPzi" /></td>
+    <td><code>boolean</code></td>
+    <td>Output only. Whether this resource is zone isolated.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="satisfiesPzs" /></td>
+    <td><code>boolean</code></td>
+    <td>Output only. Whether this resource is zone separated.</td>
+</tr>
+<tr>
     <td><CopyableCode code="updateTime" /></td>
     <td><code>string (google-datetime)</code></td>
     <td>Output only. The most recent time at which this analysis rule was updated.</td>
@@ -167,35 +187,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-analysisRulesId"><code>analysisRulesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-analysis_rules_id"><code>analysis_rules_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Get a analysis rule.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists analysis rules.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates a analysis rule.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-analysisRulesId"><code>analysisRulesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-analysis_rules_id"><code>analysis_rules_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a analysis rule.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-analysisRulesId"><code>analysisRulesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-analysis_rules_id"><code>analysis_rules_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a analysis rule.</td>
 </tr>
@@ -215,35 +235,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-analysisRulesId">
-    <td><CopyableCode code="analysisRulesId" /></td>
+<tr id="parameter-analysis_rules_id">
+    <td><CopyableCode code="analysis_rules_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: analysisRulesId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -270,11 +290,13 @@ annotatorSelector,
 conversationFilter,
 createTime,
 displayName,
+satisfiesPzi,
+satisfiesPzs,
 updateTime
 FROM google.contactcenterinsights.analysis_rules
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND analysisRulesId = '{{ analysisRulesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND analysis_rules_id = '{{ analysis_rules_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -291,12 +313,14 @@ annotatorSelector,
 conversationFilter,
 createTime,
 displayName,
+satisfiesPzi,
+satisfiesPzs,
 updateTime
 FROM google.contactcenterinsights.analysis_rules
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -324,8 +348,8 @@ data__annotatorSelector,
 data__conversationFilter,
 data__displayName,
 data__name,
-projectsId,
-locationsId
+locations_id,
+projectsId
 )
 SELECT 
 {{ active }},
@@ -334,8 +358,8 @@ SELECT
 '{{ conversationFilter }}',
 '{{ displayName }}',
 '{{ name }}',
-'{{ projectsId }}',
-'{{ locationsId }}'
+'{{ locations_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 active,
@@ -344,6 +368,8 @@ annotatorSelector,
 conversationFilter,
 createTime,
 displayName,
+satisfiesPzi,
+satisfiesPzs,
 updateTime
 ;
 ```
@@ -353,11 +379,11 @@ updateTime
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: analysis_rules
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the analysis_rules resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the analysis_rules resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the analysis_rules resource.
     - name: active
       value: {{ active }}
@@ -433,10 +459,10 @@ data__conversationFilter = '{{ conversationFilter }}',
 data__displayName = '{{ displayName }}',
 data__name = '{{ name }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND analysisRulesId = '{{ analysisRulesId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND analysis_rules_id = '{{ analysis_rules_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 active,
@@ -445,6 +471,8 @@ annotatorSelector,
 conversationFilter,
 createTime,
 displayName,
+satisfiesPzi,
+satisfiesPzs,
 updateTime;
 ```
 </TabItem>
@@ -465,9 +493,9 @@ Deletes a analysis rule.
 
 ```sql
 DELETE FROM google.contactcenterinsights.analysis_rules
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND analysisRulesId = '{{ analysisRulesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND analysis_rules_id = '{{ analysis_rules_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

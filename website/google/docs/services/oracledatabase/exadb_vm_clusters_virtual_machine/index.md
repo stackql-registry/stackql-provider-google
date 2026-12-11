@@ -53,7 +53,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#remove_virtual_machine"><CopyableCode code="remove_virtual_machine" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-exadbVmClustersId"><code>exadbVmClustersId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-exadb_vm_clusters_id"><code>exadb_vm_clusters_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Removes virtual machines from an existing exadb vm cluster.</td>
 </tr>
@@ -73,20 +73,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-exadbVmClustersId">
-    <td><CopyableCode code="exadbVmClustersId" /></td>
+<tr id="parameter-exadb_vm_clusters_id">
+    <td><CopyableCode code="exadb_vm_clusters_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: exadbVmClustersId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 </tbody>
 </table>
@@ -105,9 +105,9 @@ Removes virtual machines from an existing exadb vm cluster.
 
 ```sql
 DELETE FROM google.oracledatabase.exadb_vm_clusters_virtual_machine
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND exadbVmClustersId = '{{ exadbVmClustersId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND exadb_vm_clusters_id = '{{ exadb_vm_clusters_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

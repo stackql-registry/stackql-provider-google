@@ -127,35 +127,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_analytics_datastores_get"><CopyableCode code="organizations_analytics_datastores_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-datastoresId"><code>datastoresId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-datastores_id"><code>datastores_id</code></a></td>
     <td></td>
     <td>Get a Datastore</td>
 </tr>
 <tr>
     <td><a href="#organizations_analytics_datastores_list"><CopyableCode code="organizations_analytics_datastores_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
-    <td><a href="#parameter-targetType"><code>targetType</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
+    <td><a href="#parameter-target_type"><code>target_type</code></a></td>
     <td>List Datastores</td>
 </tr>
 <tr>
     <td><a href="#organizations_analytics_datastores_create"><CopyableCode code="organizations_analytics_datastores_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
     <td></td>
     <td>Create a Datastore for an org</td>
 </tr>
 <tr>
     <td><a href="#organizations_analytics_datastores_update"><CopyableCode code="organizations_analytics_datastores_update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-datastoresId"><code>datastoresId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-datastores_id"><code>datastores_id</code></a></td>
     <td></td>
     <td>Update a Datastore</td>
 </tr>
 <tr>
     <td><a href="#organizations_analytics_datastores_delete"><CopyableCode code="organizations_analytics_datastores_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-datastoresId"><code>datastoresId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-datastores_id"><code>datastores_id</code></a></td>
     <td></td>
     <td>Delete a Datastore from an org.</td>
 </tr>
@@ -182,20 +182,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-datastoresId">
-    <td><CopyableCode code="datastoresId" /></td>
+<tr id="parameter-datastores_id">
+    <td><CopyableCode code="datastores_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: datastoresId)</td>
 </tr>
 <tr id="parameter-organizationsId">
     <td><CopyableCode code="organizationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-targetType">
-    <td><CopyableCode code="targetType" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
+</tr>
+<tr id="parameter-target_type">
+    <td><CopyableCode code="target_type" /></td>
+    <td><code>string</code></td>
+    <td> (wire: targetType)</td>
 </tr>
 </tbody>
 </table>
@@ -223,8 +228,8 @@ org,
 self,
 targetType
 FROM google.apigee.datastores
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND datastoresId = '{{ datastoresId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND datastores_id = '{{ datastores_id }}' -- required
 ;
 ```
 </TabItem>
@@ -236,8 +241,8 @@ List Datastores
 SELECT
 datastores
 FROM google.apigee.datastores
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND targetType = '{{ targetType }}'
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND target_type = '{{ target_type }}'
 ;
 ```
 </TabItem>
@@ -262,13 +267,13 @@ INSERT INTO google.apigee.datastores (
 data__datastoreConfig,
 data__displayName,
 data__targetType,
-organizationsId
+organizations_id
 )
 SELECT 
 '{{ datastoreConfig }}',
 '{{ displayName }}',
 '{{ targetType }}',
-'{{ organizationsId }}'
+'{{ organizations_id }}'
 RETURNING
 createTime,
 datastoreConfig,
@@ -285,8 +290,8 @@ targetType
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: datastores
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the datastores resource.
     - name: datastoreConfig
       description: |
@@ -330,8 +335,8 @@ data__datastoreConfig = '{{ datastoreConfig }}',
 data__displayName = '{{ displayName }}',
 data__targetType = '{{ targetType }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND datastoresId = '{{ datastoresId }}' --required
+organizations_id = '{{ organizations_id }}' --required
+AND datastores_id = '{{ datastores_id }}' --required
 RETURNING
 createTime,
 datastoreConfig,
@@ -359,8 +364,8 @@ Delete a Datastore from an org.
 
 ```sql
 DELETE FROM google.apigee.datastores
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND datastoresId = '{{ datastoresId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND datastores_id = '{{ datastores_id }}' --required
 ;
 ```
 </TabItem>
@@ -368,6 +373,8 @@ AND datastoresId = '{{ datastoresId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="organizations_analytics_datastores_test"

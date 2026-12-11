@@ -77,7 +77,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_refreshable_clones"><CopyableCode code="get_refreshable_clones" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-autonomousDatabasesId"><code>autonomousDatabasesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-autonomous_databases_id"><code>autonomous_databases_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the refreshable clones for a given Autonomous Database.</td>
 </tr>
@@ -97,20 +97,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-autonomousDatabasesId">
-    <td><CopyableCode code="autonomousDatabasesId" /></td>
+<tr id="parameter-autonomous_databases_id">
+    <td><CopyableCode code="autonomous_databases_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: autonomousDatabasesId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 </tbody>
 </table>
@@ -131,9 +131,9 @@ Gets the refreshable clones for a given Autonomous Database.
 SELECT
 autonomousDatabaseRefreshableClones
 FROM google.oracledatabase.autonomous_databases_refreshable_clones
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND autonomousDatabasesId = '{{ autonomousDatabasesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND autonomous_databases_id = '{{ autonomous_databases_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>

@@ -53,14 +53,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#add_public_key"><CopyableCode code="add_public_key" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-usersId"><code>usersId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a></td>
+    <td><a href="#parameter-users_id"><code>users_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a></td>
     <td></td>
     <td>Adds a public SSH key to an environment, allowing clients with the corresponding private key to connect to that environment via SSH. If a key with the same content already exists, this will error with ALREADY_EXISTS.</td>
 </tr>
 <tr>
     <td><a href="#remove_public_key"><CopyableCode code="remove_public_key" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-usersId"><code>usersId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a></td>
+    <td><a href="#parameter-users_id"><code>users_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a></td>
     <td></td>
     <td>Removes a public SSH key from an environment. Clients will no longer be able to connect to the environment using the corresponding private key. If a key with the same content is not present, this will error with NOT_FOUND.</td>
 </tr>
@@ -80,15 +80,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-environmentsId">
-    <td><CopyableCode code="environmentsId" /></td>
+<tr id="parameter-environments_id">
+    <td><CopyableCode code="environments_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: environmentsId)</td>
 </tr>
-<tr id="parameter-usersId">
-    <td><CopyableCode code="usersId" /></td>
+<tr id="parameter-users_id">
+    <td><CopyableCode code="users_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: usersId)</td>
 </tr>
 </tbody>
 </table>
@@ -109,13 +109,13 @@ Adds a public SSH key to an environment, allowing clients with the corresponding
 ```sql
 INSERT INTO google.cloudshell.public_keys (
 data__key,
-usersId,
-environmentsId
+users_id,
+environments_id
 )
 SELECT 
 '{{ key }}',
-'{{ usersId }}',
-'{{ environmentsId }}'
+'{{ users_id }}',
+'{{ environments_id }}'
 RETURNING
 name,
 done,
@@ -130,11 +130,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: public_keys
   props:
-    - name: usersId
-      value: "{{ usersId }}"
+    - name: users_id
+      value: "{{ users_id }}"
       description: Required parameter for the public_keys resource.
-    - name: environmentsId
-      value: "{{ environmentsId }}"
+    - name: environments_id
+      value: "{{ environments_id }}"
       description: Required parameter for the public_keys resource.
     - name: key
       value: "{{ key }}"
@@ -160,8 +160,8 @@ Removes a public SSH key from an environment. Clients will no longer be able to 
 
 ```sql
 DELETE FROM google.cloudshell.public_keys
-WHERE usersId = '{{ usersId }}' --required
-AND environmentsId = '{{ environmentsId }}' --required
+WHERE users_id = '{{ users_id }}' --required
+AND environments_id = '{{ environments_id }}' --required
 ;
 ```
 </TabItem>

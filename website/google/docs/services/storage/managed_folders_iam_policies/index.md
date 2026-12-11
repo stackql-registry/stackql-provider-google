@@ -87,15 +87,15 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_iam_policy"><CopyableCode code="get_iam_policy" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-bucket"><code>bucket</code></a>, <a href="#parameter-managedFolder"><code>managedFolder</code></a></td>
-    <td><a href="#parameter-optionsRequestedPolicyVersion"><code>optionsRequestedPolicyVersion</code></a>, <a href="#parameter-userProject"><code>userProject</code></a></td>
+    <td><a href="#parameter-bucket"><code>bucket</code></a>, <a href="#parameter-managed_folder"><code>managed_folder</code></a></td>
+    <td><a href="#parameter-options_requested_policy_version"><code>options_requested_policy_version</code></a>, <a href="#parameter-user_project"><code>user_project</code></a></td>
     <td>Returns an IAM policy for the specified managed folder.</td>
 </tr>
 <tr>
     <td><a href="#set_iam_policy"><CopyableCode code="set_iam_policy" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-bucket"><code>bucket</code></a>, <a href="#parameter-managedFolder"><code>managedFolder</code></a></td>
-    <td><a href="#parameter-userProject"><code>userProject</code></a></td>
+    <td><a href="#parameter-bucket"><code>bucket</code></a>, <a href="#parameter-managed_folder"><code>managed_folder</code></a></td>
+    <td><a href="#parameter-user_project"><code>user_project</code></a></td>
     <td>Updates an IAM policy for the specified managed folder.</td>
 </tr>
 <tr>
@@ -131,20 +131,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-managed_folder">
+    <td><CopyableCode code="managed_folder" /></td>
+    <td><code>string</code></td>
+    <td> (wire: managedFolder)</td>
+</tr>
 <tr id="parameter-permissions">
     <td><CopyableCode code="permissions" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-optionsRequestedPolicyVersion">
-    <td><CopyableCode code="optionsRequestedPolicyVersion" /></td>
+<tr id="parameter-options_requested_policy_version">
+    <td><CopyableCode code="options_requested_policy_version" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: optionsRequestedPolicyVersion)</td>
 </tr>
 <tr id="parameter-userProject">
     <td><CopyableCode code="userProject" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-user_project">
+    <td><CopyableCode code="user_project" /></td>
+    <td><code>string</code></td>
+    <td> (wire: userProject)</td>
 </tr>
 </tbody>
 </table>
@@ -168,9 +178,9 @@ members,
 role
 FROM google.storage.managed_folders_iam_policies
 WHERE bucket = '{{ bucket }}' -- required
-AND managedFolder = '{{ managedFolder }}' -- required
-AND optionsRequestedPolicyVersion = '{{ optionsRequestedPolicyVersion }}'
-AND userProject = '{{ userProject }}'
+AND managed_folder = '{{ managed_folder }}' -- required
+AND options_requested_policy_version = '{{ options_requested_policy_version }}'
+AND user_project = '{{ user_project }}'
 ;
 ```
 </TabItem>
@@ -199,8 +209,8 @@ data__resourceId = '{{ resourceId }}',
 data__version = {{ version }}
 WHERE 
 bucket = '{{ bucket }}' --required
-AND managedFolder = '{{ managedFolder }}' --required
-AND userProject = '{{ userProject}}'
+AND managed_folder = '{{ managed_folder }}' --required
+AND user_project = '{{ user_project}}'
 RETURNING
 bindings,
 etag,
@@ -213,6 +223,8 @@ version;
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="test_iam_permissions"

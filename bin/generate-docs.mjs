@@ -15,6 +15,9 @@ async function generateDocs() {
   const outputDir = getArg('--output-dir');
   const providerDataDir = getArg('--provider-data-dir');
   const sourceProject = getArg('--source-project');
+  // comma separated subset of fields,params,body: the surfaces rendered with
+  // the engine's snake_case aliases (see the Makefile docs-* targets)
+  const snakeCaseSurfaces = getArg('--snake-case-aliases');
 
   if (!providerName || !providerDir || !outputDir || !providerDataDir) {
     console.error('Error: Missing required arguments');
@@ -33,7 +36,11 @@ async function generateDocs() {
       providerDir,
       outputDir,
       providerDataDir,
-      sourceProject
+      sourceProject,
+      ...(snakeCaseSurfaces
+        ? { snakeCaseAliases: Object.fromEntries(
+            ['fields', 'params', 'body'].map(k => [k, snakeCaseSurfaces.split(',').map(v => v.trim()).includes(k)])) }
+        : {}),
     });
     
     console.log('Documentation generated successfully:', result);

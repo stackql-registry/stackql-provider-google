@@ -167,35 +167,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-supportEventSubscriptionsId"><code>supportEventSubscriptionsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-support_event_subscriptions_id"><code>support_event_subscriptions_id</code></a></td>
     <td></td>
     <td>Gets a support event subscription. EXAMPLES: cURL: ```shell support_event_subscription="organizations/123456789/supportEventSubscriptions/abcdef123456" curl \ --header "Authorization: Bearer $(gcloud auth print-access-token)" \ "https://cloudsupport.googleapis.com/v2/$support_event_subscription" ``` Python: ```python import googleapiclient.discovery api_version = "v2" supportApiService = googleapiclient.discovery.build( serviceName="cloudsupport", version=api_version, discoveryServiceUrl=f"https://cloudsupport.googleapis.com/$discovery/rest?version=&#123;api_version&#125;", ) request = supportApiService.supportEventSubscriptions().get( name="organizations/123456789/supportEventSubscriptions/abcdef123456" ) print(request.execute()) ```</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-showDeleted"><code>showDeleted</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-show_deleted"><code>show_deleted</code></a></td>
     <td>Lists support event subscriptions. EXAMPLES: cURL: ```shell parent="organizations/123456789" curl \ --header "Authorization: Bearer $(gcloud auth print-access-token)" \ "https://cloudsupport.googleapis.com/v2/$parent/supportEventSubscriptions" ``` Python: ```python import googleapiclient.discovery api_version = "v2" supportApiService = googleapiclient.discovery.build( serviceName="cloudsupport", version=api_version, discoveryServiceUrl=f"https://cloudsupport.googleapis.com/$discovery/rest?version=&#123;api_version&#125;", ) request = supportApiService.supportEventSubscriptions().list( parent="organizations/123456789" ) print(request.execute()) ```</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
     <td></td>
     <td>Creates a support event subscription for an organization. EXAMPLES: cURL: ```shell parent="organizations/123456789" curl \ --request POST \ --header "Authorization: Bearer $(gcloud auth print-access-token)" \ --header 'Content-Type: application/json' \ --data '&#123; "pub_sub_topic": "projects/my-project/topics/my-topic" &#125;' \ "https://cloudsupport.googleapis.com/v2/$parent/supportEventSubscriptions" ``` Python: ```python import googleapiclient.discovery api_version = "v2" supportApiService = googleapiclient.discovery.build( serviceName="cloudsupport", version=api_version, discoveryServiceUrl=f"https://cloudsupport.googleapis.com/$discovery/rest?version=&#123;api_version&#125;", ) request = supportApiService.supportEventSubscriptions().create( parent="organizations/123456789", body=&#123; "pub_sub_topic": "projects/my-project/topics/my-topic" &#125;, ) print(request.execute()) ```</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-supportEventSubscriptionsId"><code>supportEventSubscriptionsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-support_event_subscriptions_id"><code>support_event_subscriptions_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a support event subscription. EXAMPLES: cURL: ```shell support_event_subscription="organizations/123456789/supportEventSubscriptions/abcdef123456" curl \ --request PATCH \ --header "Authorization: Bearer $(gcloud auth print-access-token)" \ --header "Content-Type: application/json" \ --data '&#123; "pub_sub_topic": "projects/my-project/topics/new-topic" &#125;' \ "https://cloudsupport.googleapis.com/v2/$support_event_subscription?updateMask=pub_sub_topic" ``` Python: ```python import googleapiclient.discovery api_version = "v2" supportApiService = googleapiclient.discovery.build( serviceName="cloudsupport", version=api_version, discoveryServiceUrl=f"https://cloudsupport.googleapis.com/$discovery/rest?version=&#123;api_version&#125;", ) request = supportApiService.supportEventSubscriptions().patch( name="organizations/123456789/supportEventSubscriptions/abcdef123456", body=&#123; "pub_sub_topic": "projects/my-project/topics/new-topic" &#125;, ) print(request.execute()) ```</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-supportEventSubscriptionsId"><code>supportEventSubscriptionsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-support_event_subscriptions_id"><code>support_event_subscriptions_id</code></a></td>
     <td></td>
     <td>Soft deletes a support event subscription. EXAMPLES: cURL: ```shell support_event_subscription="organizations/123456789/supportEventSubscriptions/abcdef123456" curl \ --request DELETE \ --header "Authorization: Bearer $(gcloud auth print-access-token)" \ "https://cloudsupport.googleapis.com/v2/$support_event_subscription" ``` Python: ```python import googleapiclient.discovery api_version = "v2" supportApiService = googleapiclient.discovery.build( serviceName="cloudsupport", version=api_version, discoveryServiceUrl=f"https://cloudsupport.googleapis.com/$discovery/rest?version=&#123;api_version&#125;", ) request = supportApiService).supportEventSubscriptions().delete( name="organizations/123456789/supportEventSubscriptions/abcdef123456" ) print(request.execute()) ```</td>
 </tr>
@@ -234,35 +234,45 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: organizationsId)</td>
+</tr>
 <tr id="parameter-supportEventSubscriptionsId">
     <td><CopyableCode code="supportEventSubscriptionsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-support_event_subscriptions_id">
+    <td><CopyableCode code="support_event_subscriptions_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: supportEventSubscriptionsId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-showDeleted">
-    <td><CopyableCode code="showDeleted" /></td>
+<tr id="parameter-show_deleted">
+    <td><CopyableCode code="show_deleted" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: showDeleted)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -291,8 +301,8 @@ purgeTime,
 state,
 updateTime
 FROM google.cloudsupport.support_event_subscriptions
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND supportEventSubscriptionsId = '{{ supportEventSubscriptionsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND support_event_subscriptions_id = '{{ support_event_subscriptions_id }}' -- required
 ;
 ```
 </TabItem>
@@ -311,11 +321,11 @@ purgeTime,
 state,
 updateTime
 FROM google.cloudsupport.support_event_subscriptions
-WHERE organizationsId = '{{ organizationsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND showDeleted = '{{ showDeleted }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND show_deleted = '{{ show_deleted }}'
 ;
 ```
 </TabItem>
@@ -339,12 +349,12 @@ Creates a support event subscription for an organization. EXAMPLES: cURL: ```she
 INSERT INTO google.cloudsupport.support_event_subscriptions (
 data__name,
 data__pubSubTopic,
-organizationsId
+organizations_id
 )
 SELECT 
 '{{ name }}',
 '{{ pubSubTopic }}',
-'{{ organizationsId }}'
+'{{ organizations_id }}'
 RETURNING
 name,
 createTime,
@@ -362,8 +372,8 @@ updateTime
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: support_event_subscriptions
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the support_event_subscriptions resource.
     - name: name
       value: "{{ name }}"
@@ -397,9 +407,9 @@ SET
 data__name = '{{ name }}',
 data__pubSubTopic = '{{ pubSubTopic }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND supportEventSubscriptionsId = '{{ supportEventSubscriptionsId }}' --required
-AND updateMask = '{{ updateMask}}'
+organizations_id = '{{ organizations_id }}' --required
+AND support_event_subscriptions_id = '{{ support_event_subscriptions_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 createTime,
@@ -428,8 +438,8 @@ Soft deletes a support event subscription. EXAMPLES: cURL: ```shell support_even
 
 ```sql
 DELETE FROM google.cloudsupport.support_event_subscriptions
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND supportEventSubscriptionsId = '{{ supportEventSubscriptionsId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND support_event_subscriptions_id = '{{ support_event_subscriptions_id }}' --required
 ;
 ```
 </TabItem>
@@ -437,6 +447,8 @@ AND supportEventSubscriptionsId = '{{ supportEventSubscriptionsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="expunge"

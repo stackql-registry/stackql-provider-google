@@ -87,14 +87,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_iam_policy"><CopyableCode code="get_iam_policy" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workforcePoolsId"><code>workforcePoolsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workforce_pools_id"><code>workforce_pools_id</code></a></td>
     <td></td>
     <td>Gets IAM policies on a WorkforcePool.</td>
 </tr>
 <tr>
     <td><a href="#set_iam_policy"><CopyableCode code="set_iam_policy" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workforcePoolsId"><code>workforcePoolsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workforce_pools_id"><code>workforce_pools_id</code></a></td>
     <td></td>
     <td>Sets IAM policies on a WorkforcePool.</td>
 </tr>
@@ -126,10 +126,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-workforcePoolsId">
     <td><CopyableCode code="workforcePoolsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-workforce_pools_id">
+    <td><CopyableCode code="workforce_pools_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: workforcePoolsId)</td>
 </tr>
 </tbody>
 </table>
@@ -152,8 +162,8 @@ condition,
 members,
 role
 FROM google.iam.workforce_pools_iam_policies
-WHERE locationsId = '{{ locationsId }}' -- required
-AND workforcePoolsId = '{{ workforcePoolsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND workforce_pools_id = '{{ workforce_pools_id }}' -- required
 ;
 ```
 </TabItem>
@@ -178,8 +188,8 @@ SET
 data__policy = '{{ policy }}',
 data__updateMask = '{{ updateMask }}'
 WHERE 
-locationsId = '{{ locationsId }}' --required
-AND workforcePoolsId = '{{ workforcePoolsId }}' --required
+locations_id = '{{ locations_id }}' --required
+AND workforce_pools_id = '{{ workforce_pools_id }}' --required
 RETURNING
 auditConfigs,
 bindings,
@@ -191,6 +201,8 @@ version;
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="test_iam_permissions"

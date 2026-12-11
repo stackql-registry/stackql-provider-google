@@ -53,7 +53,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#add_subnetwork"><CopyableCode code="add_subnetwork" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-servicesId"><code>servicesId</code></a>, <a href="#parameter-servicesId1"><code>servicesId1</code></a>, <a href="#parameter-servicesId2"><code>servicesId2</code></a></td>
+    <td><a href="#parameter-services_id"><code>services_id</code></a>, <a href="#parameter-services_id_1"><code>services_id_1</code></a>, <a href="#parameter-services_id_2"><code>services_id_2</code></a></td>
     <td></td>
     <td>For service producers, provisions a new subnet in a peered service's shared VPC network in the requested region and with the requested size that's expressed as a CIDR range (number of leading bits of ipV4 network mask). The method checks against the assigned allocated ranges to find a non-conflicting IP address range. The method will reuse a subnet if subsequent calls contain the same subnet name, region, and prefix length. This method will make producer's tenant project to be a shared VPC service project as needed.</td>
 </tr>
@@ -73,20 +73,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-servicesId">
-    <td><CopyableCode code="servicesId" /></td>
+<tr id="parameter-services_id">
+    <td><CopyableCode code="services_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: servicesId)</td>
 </tr>
-<tr id="parameter-servicesId1">
-    <td><CopyableCode code="servicesId1" /></td>
+<tr id="parameter-services_id_1">
+    <td><CopyableCode code="services_id_1" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: servicesId1)</td>
 </tr>
-<tr id="parameter-servicesId2">
-    <td><CopyableCode code="servicesId2" /></td>
+<tr id="parameter-services_id_2">
+    <td><CopyableCode code="services_id_2" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: servicesId2)</td>
 </tr>
 </tbody>
 </table>
@@ -126,9 +126,9 @@ data__skipRequestedAddressValidation,
 data__subnetwork,
 data__subnetworkUsers,
 data__useCustomComputeIdempotencyWindow,
-servicesId,
-servicesId1,
-servicesId2
+services_id,
+services_id_1,
+services_id_2
 )
 SELECT 
 {{ allowSubnetCidrRoutesOverlap }},
@@ -151,9 +151,9 @@ SELECT
 '{{ subnetwork }}',
 '{{ subnetworkUsers }}',
 {{ useCustomComputeIdempotencyWindow }},
-'{{ servicesId }}',
-'{{ servicesId1 }}',
-'{{ servicesId2 }}'
+'{{ services_id }}',
+'{{ services_id_1 }}',
+'{{ services_id_2 }}'
 RETURNING
 name,
 done,
@@ -168,14 +168,14 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: services_subnetwork
   props:
-    - name: servicesId
-      value: "{{ servicesId }}"
+    - name: services_id
+      value: "{{ services_id }}"
       description: Required parameter for the services_subnetwork resource.
-    - name: servicesId1
-      value: "{{ servicesId1 }}"
+    - name: services_id_1
+      value: "{{ services_id_1 }}"
       description: Required parameter for the services_subnetwork resource.
-    - name: servicesId2
-      value: "{{ servicesId2 }}"
+    - name: services_id_2
+      value: "{{ services_id_2 }}"
       description: Required parameter for the services_subnetwork resource.
     - name: allowSubnetCidrRoutesOverlap
       value: {{ allowSubnetCidrRoutesOverlap }}

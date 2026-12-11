@@ -83,7 +83,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="error" /></td>
     <td><code>object</code></td>
-    <td>Output only. Provides details on the state of the Datacenter Connector in case of an error. (id: Status)</td>
+    <td>The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). (id: Status)</td>
 </tr>
 <tr>
     <td><CopyableCode code="registrationId" /></td>
@@ -167,7 +167,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="error" /></td>
     <td><code>object</code></td>
-    <td>Output only. Provides details on the state of the Datacenter Connector in case of an error. (id: Status)</td>
+    <td>The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). (id: Status)</td>
 </tr>
 <tr>
     <td><CopyableCode code="registrationId" /></td>
@@ -227,35 +227,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-sourcesId"><code>sourcesId</code></a>, <a href="#parameter-datacenterConnectorsId"><code>datacenterConnectorsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-sources_id"><code>sources_id</code></a>, <a href="#parameter-datacenter_connectors_id"><code>datacenter_connectors_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets details of a single DatacenterConnector.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-sourcesId"><code>sourcesId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-sources_id"><code>sources_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists DatacenterConnectors in a given Source.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-sourcesId"><code>sourcesId</code></a></td>
-    <td><a href="#parameter-datacenterConnectorId"><code>datacenterConnectorId</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-sources_id"><code>sources_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-datacenter_connector_id"><code>datacenter_connector_id</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Creates a new DatacenterConnector in a given Source.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-sourcesId"><code>sourcesId</code></a>, <a href="#parameter-datacenterConnectorsId"><code>datacenterConnectorsId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-sources_id"><code>sources_id</code></a>, <a href="#parameter-datacenter_connectors_id"><code>datacenter_connectors_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes a single DatacenterConnector.</td>
 </tr>
 <tr>
     <td><a href="#upgrade_appliance"><CopyableCode code="upgrade_appliance" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-sourcesId"><code>sourcesId</code></a>, <a href="#parameter-datacenterConnectorsId"><code>datacenterConnectorsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-sourcesId"><code>sourcesId</code></a>, <a href="#parameter-datacenterConnectorsId"><code>datacenterConnectorsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Upgrades the appliance relate to this DatacenterConnector to the in-place updateable version.</td>
 </tr>
@@ -280,50 +280,65 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-datacenter_connectors_id">
+    <td><CopyableCode code="datacenter_connectors_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: datacenterConnectorsId)</td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-sourcesId">
     <td><CopyableCode code="sourcesId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-datacenterConnectorId">
-    <td><CopyableCode code="datacenterConnectorId" /></td>
+<tr id="parameter-sources_id">
+    <td><CopyableCode code="sources_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: sourcesId)</td>
+</tr>
+<tr id="parameter-datacenter_connector_id">
+    <td><CopyableCode code="datacenter_connector_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: datacenterConnectorId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
 </tbody>
 </table>
@@ -358,10 +373,10 @@ updateTime,
 upgradeStatus,
 version
 FROM google.vmmigration.datacenter_connectors
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND sourcesId = '{{ sourcesId }}' -- required
-AND datacenterConnectorsId = '{{ datacenterConnectorsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND sources_id = '{{ sources_id }}' -- required
+AND datacenter_connectors_id = '{{ datacenter_connectors_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -386,13 +401,13 @@ updateTime,
 upgradeStatus,
 version
 FROM google.vmmigration.datacenter_connectors
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND sourcesId = '{{ sourcesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND sources_id = '{{ sources_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -417,21 +432,21 @@ INSERT INTO google.vmmigration.datacenter_connectors (
 data__registrationId,
 data__serviceAccount,
 data__version,
+locations_id,
+sources_id,
 projectsId,
-locationsId,
-sourcesId,
-datacenterConnectorId,
-requestId
+datacenter_connector_id,
+request_id
 )
 SELECT 
 '{{ registrationId }}',
 '{{ serviceAccount }}',
 '{{ version }}',
+'{{ locations_id }}',
+'{{ sources_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ sourcesId }}',
-'{{ datacenterConnectorId }}',
-'{{ requestId }}'
+'{{ datacenter_connector_id }}',
+'{{ request_id }}'
 RETURNING
 name,
 done,
@@ -446,14 +461,14 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: datacenter_connectors
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the datacenter_connectors resource.
+    - name: sources_id
+      value: "{{ sources_id }}"
+      description: Required parameter for the datacenter_connectors resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the datacenter_connectors resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the datacenter_connectors resource.
-    - name: sourcesId
-      value: "{{ sourcesId }}"
       description: Required parameter for the datacenter_connectors resource.
     - name: registrationId
       value: "{{ registrationId }}"
@@ -467,10 +482,10 @@ response
       value: "{{ version }}"
       description: |
         The version running in the DatacenterConnector. This is supplied by the OVA connector during the registration process and can not be modified.
-    - name: datacenterConnectorId
-      value: "{{ datacenterConnectorId }}"
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: datacenter_connector_id
+      value: "{{ datacenter_connector_id }}"
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -491,11 +506,11 @@ Deletes a single DatacenterConnector.
 
 ```sql
 DELETE FROM google.vmmigration.datacenter_connectors
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND sourcesId = '{{ sourcesId }}' --required
-AND datacenterConnectorsId = '{{ datacenterConnectorsId }}' --required
-AND requestId = '{{ requestId }}'
+WHERE locations_id = '{{ locations_id }}' --required
+AND sources_id = '{{ sources_id }}' --required
+AND datacenter_connectors_id = '{{ datacenter_connectors_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>
@@ -503,6 +518,8 @@ AND requestId = '{{ requestId }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="upgrade_appliance"
@@ -516,10 +533,10 @@ Upgrades the appliance relate to this DatacenterConnector to the in-place update
 
 ```sql
 EXEC google.vmmigration.datacenter_connectors.upgrade_appliance 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @sourcesId='{{ sourcesId }}' --required, 
-@datacenterConnectorsId='{{ datacenterConnectorsId }}' --required 
+@datacenterConnectorsId='{{ datacenterConnectorsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "requestId": "{{ requestId }}"

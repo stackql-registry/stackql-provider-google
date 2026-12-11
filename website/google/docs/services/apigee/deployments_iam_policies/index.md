@@ -87,14 +87,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_environments_deployments_get_iam_policy"><CopyableCode code="organizations_environments_deployments_get_iam_policy" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-deploymentsId"><code>deploymentsId</code></a></td>
-    <td><a href="#parameter-options.requestedPolicyVersion"><code>options.requestedPolicyVersion</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-deployments_id"><code>deployments_id</code></a></td>
+    <td><a href="#parameter-options.requested_policy_version"><code>options.requested_policy_version</code></a></td>
     <td>Gets the IAM policy on a deployment. For more information, see [Manage users, roles, and permissions using the API](https://cloud.google.com/apigee/docs/api-platform/system-administration/manage-users-roles). You must have the `apigee.deployments.getIamPolicy` permission to call this API.</td>
 </tr>
 <tr>
     <td><a href="#organizations_environments_deployments_set_iam_policy"><CopyableCode code="organizations_environments_deployments_set_iam_policy" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-deploymentsId"><code>deploymentsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-deployments_id"><code>deployments_id</code></a></td>
     <td></td>
     <td>Sets the IAM policy on a deployment, if the policy already exists it will be replaced. For more information, see [Manage users, roles, and permissions using the API](https://cloud.google.com/apigee/docs/api-platform/system-administration/manage-users-roles). You must have the `apigee.deployments.setIamPolicy` permission to call this API.</td>
 </tr>
@@ -126,20 +126,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-deployments_id">
+    <td><CopyableCode code="deployments_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: deploymentsId)</td>
+</tr>
 <tr id="parameter-environmentsId">
     <td><CopyableCode code="environmentsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-environments_id">
+    <td><CopyableCode code="environments_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: environmentsId)</td>
 </tr>
 <tr id="parameter-organizationsId">
     <td><CopyableCode code="organizationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-options.requestedPolicyVersion">
-    <td><CopyableCode code="options.requestedPolicyVersion" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: organizationsId)</td>
+</tr>
+<tr id="parameter-options.requested_policy_version">
+    <td><CopyableCode code="options.requested_policy_version" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: options.requestedPolicyVersion)</td>
 </tr>
 </tbody>
 </table>
@@ -162,10 +177,10 @@ condition,
 members,
 role
 FROM google.apigee.deployments_iam_policies
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND environmentsId = '{{ environmentsId }}' -- required
-AND deploymentsId = '{{ deploymentsId }}' -- required
-AND options.requestedPolicyVersion = '{{ options.requestedPolicyVersion }}'
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND environments_id = '{{ environments_id }}' -- required
+AND deployments_id = '{{ deployments_id }}' -- required
+AND options.requested_policy_version = '{{ options.requested_policy_version }}'
 ;
 ```
 </TabItem>
@@ -190,9 +205,9 @@ SET
 data__policy = '{{ policy }}',
 data__updateMask = '{{ updateMask }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND environmentsId = '{{ environmentsId }}' --required
-AND deploymentsId = '{{ deploymentsId }}' --required
+organizations_id = '{{ organizations_id }}' --required
+AND environments_id = '{{ environments_id }}' --required
+AND deployments_id = '{{ deployments_id }}' --required
 RETURNING
 auditConfigs,
 bindings,
@@ -204,6 +219,8 @@ version;
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="organizations_environments_deployments_test_iam_permissions"

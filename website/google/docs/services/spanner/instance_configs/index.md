@@ -56,6 +56,11 @@ The following fields are returned by `SELECT` queries:
     <td>A unique identifier for the instance configuration. Values are of the form `projects//instanceConfigs/a-z*`. User instance configuration must start with `custom-`.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="allowedProcessingUnits" /></td>
+    <td><code>array</code></td>
+    <td>Output only. Defines the ranges of allowed processing units supported by this instance configuration. If multiple ranges are specified, an instance using this configuration may use a valid increment in any of the given ranges. For example, an allowed_processing_units specification of `[&#123;min_processing_units:100, max_processing_units:900, processing_unit_increment:100&#125;, &#123;min_processing_units:1000, processing_unit_increment:1000&#125;]` specifies that the instance configuration supports instances with quantities of processing units in multiples of 100 processing units (100, 200, 300 and so on) up to and including 900 processing units and quantities that are at least 1000 processing units and multiples of 1000 processing units (1000, 2000, 3000 and so on).</td>
+</tr>
+<tr>
     <td><CopyableCode code="baseConfig" /></td>
     <td><code>string</code></td>
     <td>Base configuration name, e.g. projects//instanceConfigs/nam3, based on which this configuration is created. Only set for user-managed configurations. `base_config` must refer to a configuration of type `GOOGLE_MANAGED` in the same project as this configuration.</td>
@@ -138,6 +143,11 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="name" /></td>
     <td><code>string</code></td>
     <td>A unique identifier for the instance configuration. Values are of the form `projects//instanceConfigs/a-z*`. User instance configuration must start with `custom-`.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="allowedProcessingUnits" /></td>
+    <td><code>array</code></td>
+    <td>Output only. Defines the ranges of allowed processing units supported by this instance configuration. If multiple ranges are specified, an instance using this configuration may use a valid increment in any of the given ranges. For example, an allowed_processing_units specification of `[&#123;min_processing_units:100, max_processing_units:900, processing_unit_increment:100&#125;, &#123;min_processing_units:1000, processing_unit_increment:1000&#125;]` specifies that the instance configuration supports instances with quantities of processing units in multiples of 100 processing units (100, 200, 300 and so on) up to and including 900 processing units and quantities that are at least 1000 processing units and multiples of 1000 processing units (1000, 2000, 3000 and so on).</td>
 </tr>
 <tr>
     <td><CopyableCode code="baseConfig" /></td>
@@ -227,7 +237,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_instance_configs_get"><CopyableCode code="projects_instance_configs_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instanceConfigsId"><code>instanceConfigsId</code></a></td>
+    <td><a href="#parameter-instance_configs_id"><code>instance_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets information about a particular instance configuration.</td>
 </tr>
@@ -235,7 +245,7 @@ The following methods are available for this resource:
     <td><a href="#projects_instance_configs_list"><CopyableCode code="projects_instance_configs_list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists the supported instance configurations for a given project. Returns both Google-managed configurations and user-managed configurations.</td>
 </tr>
 <tr>
@@ -248,15 +258,15 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_instance_configs_patch"><CopyableCode code="projects_instance_configs_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instanceConfigsId"><code>instanceConfigsId</code></a></td>
+    <td><a href="#parameter-instance_configs_id"><code>instance_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Updates an instance configuration. The returned long-running operation can be used to track the progress of updating the instance. If the named instance configuration does not exist, returns `NOT_FOUND`. Only user-managed configurations can be updated. Immediately after the request returns: * The instance configuration's reconciling field is set to true. While the operation is pending: * Cancelling the operation sets its metadata's cancel_time. The operation is guaranteed to succeed at undoing all changes, after which point it terminates with a `CANCELLED` status. * All other attempts to modify the instance configuration are rejected. * Reading the instance configuration via the API continues to give the pre-request values. Upon completion of the returned operation: * Creating instances using the instance configuration uses the new values. * The new values of the instance configuration are readable via the API. * The instance configuration's reconciling field becomes false. The returned long-running operation will have a name of the format `/operations/` and can be used to track the instance configuration modification. The metadata field type is UpdateInstanceConfigMetadata. The response field type is InstanceConfig, if successful. Authorization requires `spanner.instanceConfigs.update` permission on the resource name.</td>
 </tr>
 <tr>
     <td><a href="#projects_instance_configs_delete"><CopyableCode code="projects_instance_configs_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instanceConfigsId"><code>instanceConfigsId</code></a></td>
-    <td><a href="#parameter-etag"><code>etag</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-instance_configs_id"><code>instance_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-etag"><code>etag</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Deletes the instance configuration. Deletion is only allowed when no instances are using the configuration. If any instances are using the configuration, returns `FAILED_PRECONDITION`. Only user-managed configurations can be deleted. Authorization requires `spanner.instanceConfigs.delete` permission on the resource name.</td>
 </tr>
 </tbody>
@@ -275,35 +285,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-instanceConfigsId">
-    <td><CopyableCode code="instanceConfigsId" /></td>
+<tr id="parameter-instance_configs_id">
+    <td><CopyableCode code="instance_configs_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: instanceConfigsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-etag">
     <td><CopyableCode code="etag" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-validateOnly">
-    <td><CopyableCode code="validateOnly" /></td>
+<tr id="parameter-validate_only">
+    <td><CopyableCode code="validate_only" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: validateOnly)</td>
 </tr>
 </tbody>
 </table>
@@ -324,6 +334,7 @@ Gets information about a particular instance configuration.
 ```sql
 SELECT
 name,
+allowedProcessingUnits,
 baseConfig,
 configType,
 displayName,
@@ -338,8 +349,8 @@ replicas,
 state,
 storageLimitPerProcessingUnit
 FROM google.spanner.instance_configs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND instanceConfigsId = '{{ instanceConfigsId }}' -- required
+WHERE instance_configs_id = '{{ instance_configs_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -350,6 +361,7 @@ Lists the supported instance configurations for a given project. Returns both Go
 ```sql
 SELECT
 name,
+allowedProcessingUnits,
 baseConfig,
 configType,
 displayName,
@@ -365,8 +377,8 @@ state,
 storageLimitPerProcessingUnit
 FROM google.spanner.instance_configs
 WHERE projectsId = '{{ projectsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -419,6 +431,10 @@ response
       description: |
         Required. The \`InstanceConfig\` proto of the configuration to create. \`instance_config.name\` must be \`/instanceConfigs/\`. \`instance_config.base_config\` must be a Google-managed configuration name, e.g. /instanceConfigs/us-east1, /instanceConfigs/nam3.
       value:
+        allowedProcessingUnits:
+          - maxProcessingUnits: {{ maxProcessingUnits }}
+            minProcessingUnits: {{ minProcessingUnits }}
+            processingUnitIncrement: {{ processingUnitIncrement }}
         baseConfig: "{{ baseConfig }}"
         configType: "{{ configType }}"
         displayName: "{{ displayName }}"
@@ -473,8 +489,8 @@ data__instanceConfig = '{{ instanceConfig }}',
 data__updateMask = '{{ updateMask }}',
 data__validateOnly = {{ validateOnly }}
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND instanceConfigsId = '{{ instanceConfigsId }}' --required
+instance_configs_id = '{{ instance_configs_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 RETURNING
 name,
 done,
@@ -500,10 +516,10 @@ Deletes the instance configuration. Deletion is only allowed when no instances a
 
 ```sql
 DELETE FROM google.spanner.instance_configs
-WHERE projectsId = '{{ projectsId }}' --required
-AND instanceConfigsId = '{{ instanceConfigsId }}' --required
+WHERE instance_configs_id = '{{ instance_configs_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 AND etag = '{{ etag }}'
-AND validateOnly = '{{ validateOnly }}'
+AND validate_only = '{{ validate_only }}'
 ;
 ```
 </TabItem>

@@ -87,8 +87,8 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_environments_analytics_admin_get_schemav2"><CopyableCode code="organizations_environments_analytics_admin_get_schemav2" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a></td>
-    <td><a href="#parameter-disableCache"><code>disableCache</code></a>, <a href="#parameter-type"><code>type</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a></td>
+    <td><a href="#parameter-disable_cache"><code>disable_cache</code></a>, <a href="#parameter-type"><code>type</code></a></td>
     <td>Gets a list of metrics and dimensions that can be used to create analytics queries and reports. Each schema element contains the name of the field, its associated type, and a flag indicating whether it is a standard or custom field.</td>
 </tr>
 </tbody>
@@ -107,20 +107,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-environmentsId">
-    <td><CopyableCode code="environmentsId" /></td>
+<tr id="parameter-environments_id">
+    <td><CopyableCode code="environments_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: environmentsId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
-<tr id="parameter-disableCache">
-    <td><CopyableCode code="disableCache" /></td>
+<tr id="parameter-disable_cache">
+    <td><CopyableCode code="disable_cache" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: disableCache)</td>
 </tr>
 <tr id="parameter-type">
     <td><CopyableCode code="type" /></td>
@@ -148,9 +148,9 @@ dimensions,
 meta,
 metrics
 FROM google.apigee.admin_schemav2
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND environmentsId = '{{ environmentsId }}' -- required
-AND disableCache = '{{ disableCache }}'
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND environments_id = '{{ environments_id }}' -- required
+AND disable_cache = '{{ disable_cache }}'
 AND type = '{{ type }}'
 ;
 ```

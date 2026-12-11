@@ -82,8 +82,8 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_groups_members_list"><CopyableCode code="projects_groups_members_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-groupsId"><code>groupsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-interval.endTime"><code>interval.endTime</code></a>, <a href="#parameter-interval.startTime"><code>interval.startTime</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-groups_id"><code>groups_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-interval.end_time"><code>interval.end_time</code></a>, <a href="#parameter-interval.start_time"><code>interval.start_time</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists the monitored resources that are members of a group.</td>
 </tr>
 </tbody>
@@ -102,40 +102,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-groupsId">
-    <td><CopyableCode code="groupsId" /></td>
+<tr id="parameter-groups_id">
+    <td><CopyableCode code="groups_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: groupsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-interval.endTime">
-    <td><CopyableCode code="interval.endTime" /></td>
+<tr id="parameter-interval.end_time">
+    <td><CopyableCode code="interval.end_time" /></td>
     <td><code>string (google-datetime)</code></td>
-    <td></td>
+    <td> (wire: interval.endTime)</td>
 </tr>
-<tr id="parameter-interval.startTime">
-    <td><CopyableCode code="interval.startTime" /></td>
+<tr id="parameter-interval.start_time">
+    <td><CopyableCode code="interval.start_time" /></td>
     <td><code>string (google-datetime)</code></td>
-    <td></td>
+    <td> (wire: interval.startTime)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -157,13 +157,13 @@ SELECT
 labels,
 type
 FROM google.monitoring.members
-WHERE projectsId = '{{ projectsId }}' -- required
-AND groupsId = '{{ groupsId }}' -- required
+WHERE groups_id = '{{ groups_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND interval.endTime = '{{ interval.endTime }}'
-AND interval.startTime = '{{ interval.startTime }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND interval.end_time = '{{ interval.end_time }}'
+AND interval.start_time = '{{ interval.start_time }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>

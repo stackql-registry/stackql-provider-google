@@ -87,8 +87,8 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_environments_stats_get"><CopyableCode code="organizations_environments_stats_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-statsId"><code>statsId</code></a></td>
-    <td><a href="#parameter-accuracy"><code>accuracy</code></a>, <a href="#parameter-aggTable"><code>aggTable</code></a>, <a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-offset"><code>offset</code></a>, <a href="#parameter-realtime"><code>realtime</code></a>, <a href="#parameter-select"><code>select</code></a>, <a href="#parameter-sonar"><code>sonar</code></a>, <a href="#parameter-sort"><code>sort</code></a>, <a href="#parameter-sortby"><code>sortby</code></a>, <a href="#parameter-timeRange"><code>timeRange</code></a>, <a href="#parameter-timeUnit"><code>timeUnit</code></a>, <a href="#parameter-topk"><code>topk</code></a>, <a href="#parameter-tsAscending"><code>tsAscending</code></a>, <a href="#parameter-tzo"><code>tzo</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-stats_id"><code>stats_id</code></a></td>
+    <td><a href="#parameter-accuracy"><code>accuracy</code></a>, <a href="#parameter-agg_table"><code>agg_table</code></a>, <a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-offset"><code>offset</code></a>, <a href="#parameter-realtime"><code>realtime</code></a>, <a href="#parameter-select"><code>select</code></a>, <a href="#parameter-sonar"><code>sonar</code></a>, <a href="#parameter-sort"><code>sort</code></a>, <a href="#parameter-sortby"><code>sortby</code></a>, <a href="#parameter-time_range"><code>time_range</code></a>, <a href="#parameter-time_unit"><code>time_unit</code></a>, <a href="#parameter-topk"><code>topk</code></a>, <a href="#parameter-ts_ascending"><code>ts_ascending</code></a>, <a href="#parameter-tzo"><code>tzo</code></a></td>
     <td>Retrieve metrics grouped by dimensions. The types of metrics you can retrieve include traffic, message counts, API call latency, response size, and cache hits and counts. Dimensions let you view metrics in meaningful groups. You can optionally pass dimensions as path parameters to the `stats` API. If dimensions are not specified, the metrics are computed on the entire set of data for the given time range.</td>
 </tr>
 </tbody>
@@ -107,30 +107,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-environmentsId">
-    <td><CopyableCode code="environmentsId" /></td>
+<tr id="parameter-environments_id">
+    <td><CopyableCode code="environments_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: environmentsId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
-<tr id="parameter-statsId">
-    <td><CopyableCode code="statsId" /></td>
+<tr id="parameter-stats_id">
+    <td><CopyableCode code="stats_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: statsId)</td>
 </tr>
 <tr id="parameter-accuracy">
     <td><CopyableCode code="accuracy" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-aggTable">
-    <td><CopyableCode code="aggTable" /></td>
+<tr id="parameter-agg_table">
+    <td><CopyableCode code="agg_table" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: aggTable)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
@@ -172,25 +172,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-timeRange">
-    <td><CopyableCode code="timeRange" /></td>
+<tr id="parameter-time_range">
+    <td><CopyableCode code="time_range" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: timeRange)</td>
 </tr>
-<tr id="parameter-timeUnit">
-    <td><CopyableCode code="timeUnit" /></td>
+<tr id="parameter-time_unit">
+    <td><CopyableCode code="time_unit" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: timeUnit)</td>
 </tr>
 <tr id="parameter-topk">
     <td><CopyableCode code="topk" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-tsAscending">
-    <td><CopyableCode code="tsAscending" /></td>
+<tr id="parameter-ts_ascending">
+    <td><CopyableCode code="ts_ascending" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: tsAscending)</td>
 </tr>
 <tr id="parameter-tzo">
     <td><CopyableCode code="tzo" /></td>
@@ -218,11 +218,11 @@ environments,
 hosts,
 metaData
 FROM google.apigee.stats
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND environmentsId = '{{ environmentsId }}' -- required
-AND statsId = '{{ statsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND environments_id = '{{ environments_id }}' -- required
+AND stats_id = '{{ stats_id }}' -- required
 AND accuracy = '{{ accuracy }}'
-AND aggTable = '{{ aggTable }}'
+AND agg_table = '{{ agg_table }}'
 AND filter = '{{ filter }}'
 AND limit = '{{ limit }}'
 AND offset = '{{ offset }}'
@@ -231,10 +231,10 @@ AND select = '{{ select }}'
 AND sonar = '{{ sonar }}'
 AND sort = '{{ sort }}'
 AND sortby = '{{ sortby }}'
-AND timeRange = '{{ timeRange }}'
-AND timeUnit = '{{ timeUnit }}'
+AND time_range = '{{ time_range }}'
+AND time_unit = '{{ time_unit }}'
 AND topk = '{{ topk }}'
-AND tsAscending = '{{ tsAscending }}'
+AND ts_ascending = '{{ ts_ascending }}'
 AND tzo = '{{ tzo }}'
 ;
 ```

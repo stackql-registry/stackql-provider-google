@@ -192,63 +192,63 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_developers_apps_attributes_get"><CopyableCode code="organizations_developers_apps_attributes_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-developersId"><code>developersId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a>, <a href="#parameter-attributesId"><code>attributesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-developers_id"><code>developers_id</code></a>, <a href="#parameter-apps_id"><code>apps_id</code></a>, <a href="#parameter-attributes_id"><code>attributes_id</code></a></td>
     <td></td>
     <td>Returns a developer app attribute.</td>
 </tr>
 <tr>
     <td><a href="#organizations_apiproducts_attributes_get"><CopyableCode code="organizations_apiproducts_attributes_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-apiproductsId"><code>apiproductsId</code></a>, <a href="#parameter-attributesId"><code>attributesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-apiproducts_id"><code>apiproducts_id</code></a>, <a href="#parameter-attributes_id"><code>attributes_id</code></a></td>
     <td></td>
     <td>Gets the value of an API product attribute.</td>
 </tr>
 <tr>
     <td><a href="#organizations_developers_apps_attributes_list"><CopyableCode code="organizations_developers_apps_attributes_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-developersId"><code>developersId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-developers_id"><code>developers_id</code></a>, <a href="#parameter-apps_id"><code>apps_id</code></a></td>
     <td></td>
     <td>Returns a list of all developer app attributes.</td>
 </tr>
 <tr>
     <td><a href="#organizations_developers_attributes_get"><CopyableCode code="organizations_developers_attributes_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-developersId"><code>developersId</code></a>, <a href="#parameter-attributesId"><code>attributesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-developers_id"><code>developers_id</code></a>, <a href="#parameter-attributes_id"><code>attributes_id</code></a></td>
     <td></td>
     <td>Returns the value of the specified developer attribute.</td>
 </tr>
 <tr>
     <td><a href="#organizations_apiproducts_attributes_list"><CopyableCode code="organizations_apiproducts_attributes_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-apiproductsId"><code>apiproductsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-apiproducts_id"><code>apiproducts_id</code></a></td>
     <td></td>
     <td>Lists all API product attributes.</td>
 </tr>
 <tr>
     <td><a href="#organizations_developers_attributes_list"><CopyableCode code="organizations_developers_attributes_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-developersId"><code>developersId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-developers_id"><code>developers_id</code></a></td>
     <td></td>
     <td>Returns a list of all developer attributes.</td>
 </tr>
 <tr>
     <td><a href="#organizations_developers_apps_attributes_delete"><CopyableCode code="organizations_developers_apps_attributes_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-developersId"><code>developersId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a>, <a href="#parameter-attributesId"><code>attributesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-developers_id"><code>developers_id</code></a>, <a href="#parameter-apps_id"><code>apps_id</code></a>, <a href="#parameter-attributes_id"><code>attributes_id</code></a></td>
     <td></td>
     <td>Deletes a developer app attribute.</td>
 </tr>
 <tr>
     <td><a href="#organizations_apiproducts_attributes_delete"><CopyableCode code="organizations_apiproducts_attributes_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-apiproductsId"><code>apiproductsId</code></a>, <a href="#parameter-attributesId"><code>attributesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-apiproducts_id"><code>apiproducts_id</code></a>, <a href="#parameter-attributes_id"><code>attributes_id</code></a></td>
     <td></td>
     <td>Deletes an API product attribute.</td>
 </tr>
 <tr>
     <td><a href="#organizations_developers_attributes_delete"><CopyableCode code="organizations_developers_attributes_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-developersId"><code>developersId</code></a>, <a href="#parameter-attributesId"><code>attributesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-developers_id"><code>developers_id</code></a>, <a href="#parameter-attributes_id"><code>attributes_id</code></a></td>
     <td></td>
     <td>Deletes a developer attribute.</td>
 </tr>
@@ -294,25 +294,50 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-apiproducts_id">
+    <td><CopyableCode code="apiproducts_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: apiproductsId)</td>
+</tr>
 <tr id="parameter-appsId">
     <td><CopyableCode code="appsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-apps_id">
+    <td><CopyableCode code="apps_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: appsId)</td>
 </tr>
 <tr id="parameter-attributesId">
     <td><CopyableCode code="attributesId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-attributes_id">
+    <td><CopyableCode code="attributes_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: attributesId)</td>
+</tr>
 <tr id="parameter-developersId">
     <td><CopyableCode code="developersId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-developers_id">
+    <td><CopyableCode code="developers_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: developersId)</td>
+</tr>
 <tr id="parameter-organizationsId">
     <td><CopyableCode code="organizationsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: organizationsId)</td>
 </tr>
 </tbody>
 </table>
@@ -339,10 +364,10 @@ SELECT
 name,
 value
 FROM google.apigee.attributes
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND developersId = '{{ developersId }}' -- required
-AND appsId = '{{ appsId }}' -- required
-AND attributesId = '{{ attributesId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND developers_id = '{{ developers_id }}' -- required
+AND apps_id = '{{ apps_id }}' -- required
+AND attributes_id = '{{ attributes_id }}' -- required
 ;
 ```
 </TabItem>
@@ -355,9 +380,9 @@ SELECT
 name,
 value
 FROM google.apigee.attributes
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND apiproductsId = '{{ apiproductsId }}' -- required
-AND attributesId = '{{ attributesId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND apiproducts_id = '{{ apiproducts_id }}' -- required
+AND attributes_id = '{{ attributes_id }}' -- required
 ;
 ```
 </TabItem>
@@ -369,9 +394,9 @@ Returns a list of all developer app attributes.
 SELECT
 attribute
 FROM google.apigee.attributes
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND developersId = '{{ developersId }}' -- required
-AND appsId = '{{ appsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND developers_id = '{{ developers_id }}' -- required
+AND apps_id = '{{ apps_id }}' -- required
 ;
 ```
 </TabItem>
@@ -384,9 +409,9 @@ SELECT
 name,
 value
 FROM google.apigee.attributes
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND developersId = '{{ developersId }}' -- required
-AND attributesId = '{{ attributesId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND developers_id = '{{ developers_id }}' -- required
+AND attributes_id = '{{ attributes_id }}' -- required
 ;
 ```
 </TabItem>
@@ -398,8 +423,8 @@ Lists all API product attributes.
 SELECT
 attribute
 FROM google.apigee.attributes
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND apiproductsId = '{{ apiproductsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND apiproducts_id = '{{ apiproducts_id }}' -- required
 ;
 ```
 </TabItem>
@@ -411,8 +436,8 @@ Returns a list of all developer attributes.
 SELECT
 attribute
 FROM google.apigee.attributes
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND developersId = '{{ developersId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND developers_id = '{{ developers_id }}' -- required
 ;
 ```
 </TabItem>
@@ -435,10 +460,10 @@ Deletes a developer app attribute.
 
 ```sql
 DELETE FROM google.apigee.attributes
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND developersId = '{{ developersId }}' --required
-AND appsId = '{{ appsId }}' --required
-AND attributesId = '{{ attributesId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND developers_id = '{{ developers_id }}' --required
+AND apps_id = '{{ apps_id }}' --required
+AND attributes_id = '{{ attributes_id }}' --required
 ;
 ```
 </TabItem>
@@ -448,9 +473,9 @@ Deletes an API product attribute.
 
 ```sql
 DELETE FROM google.apigee.attributes
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND apiproductsId = '{{ apiproductsId }}' --required
-AND attributesId = '{{ attributesId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND apiproducts_id = '{{ apiproducts_id }}' --required
+AND attributes_id = '{{ attributes_id }}' --required
 ;
 ```
 </TabItem>
@@ -460,9 +485,9 @@ Deletes a developer attribute.
 
 ```sql
 DELETE FROM google.apigee.attributes
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND developersId = '{{ developersId }}' --required
-AND attributesId = '{{ attributesId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND developers_id = '{{ developers_id }}' --required
+AND attributes_id = '{{ attributes_id }}' --required
 ;
 ```
 </TabItem>
@@ -470,6 +495,8 @@ AND attributesId = '{{ attributesId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="organizations_apiproducts_attributes_update_api_product_attribute"

@@ -66,6 +66,11 @@ The following fields are returned by `SELECT` queries:
     <td>Required. Maps attributes from the authentication credentials issued by an external identity provider to Google Cloud attributes, such as `subject` and `segment`. Each key must be a string specifying the Google Cloud IAM attribute to map to. The following keys are supported: * `google.subject`: The principal IAM is authenticating. You can reference this value in IAM bindings. This is also the subject that appears in Cloud Logging logs. This is a required field and the mapped subject cannot exceed 127 bytes. * `google.groups`: Groups the authenticating user belongs to. You can grant groups access to resources using an IAM `principalSet` binding; access applies to all members of the group. * `google.display_name`: The name of the authenticated user. This is an optional field and the mapped display name cannot exceed 100 bytes. If not set, `google.subject` will be displayed instead. This attribute cannot be referenced in IAM bindings. * `google.profile_photo`: The URL that specifies the authenticated user's thumbnail photo. This is an optional field. When set, the image will be visible as the user's profile picture. If not set, a generic user icon will be displayed instead. This attribute cannot be referenced in IAM bindings. * `google.posix_username`: The Linux username used by OS Login. This is an optional field and the mapped POSIX username cannot exceed 32 characters. The key must match the regex `^a-zA-Z0-9._&#123;0,31&#125;$`. This attribute cannot be referenced in IAM bindings. You can also provide custom attributes by specifying `attribute.&#123;custom_attribute&#125;`, where &#123;custom_attribute&#125; is the name of the custom attribute to be mapped. You can define a maximum of 50 custom attributes. The maximum length of a mapped attribute key is 100 characters, and the key may only contain the characters `[a-z0-9_]`. You can reference these attributes in IAM policies to define fine-grained access for a workforce pool to Google Cloud resources. For example: * `google.subject`: `principal://iam.googleapis.com/locations/global/workforcePools/&#123;pool&#125;/subject/&#123;value&#125;` * `google.groups`: `principalSet://iam.googleapis.com/locations/global/workforcePools/&#123;pool&#125;/group/&#123;value&#125;` * `attribute.&#123;custom_attribute&#125;`: `principalSet://iam.googleapis.com/locations/global/workforcePools/&#123;pool&#125;/attribute.&#123;custom_attribute&#125;/&#123;value&#125;` Each value must be a [Common Expression Language] (https://opensource.google/projects/cel) function that maps an identity provider credential to the normalized attribute specified by the corresponding map key. You can use the `assertion` keyword in the expression to access a JSON representation of the authentication credential issued by the provider. The maximum length of an attribute mapping expression is 2048 characters. When evaluated, the total size of all mapped attributes must not exceed 16 KB. For OIDC providers, you must supply a custom mapping that includes the `google.subject` attribute. For example, the following maps the `sub` claim of the incoming credential to the `subject` attribute on a Google token: ``` &#123;"google.subject": "assertion.sub"&#125; ```</td>
 </tr>
 <tr>
+    <td><CopyableCode code="attributeSyncInterval" /></td>
+    <td><code>string (google-duration)</code></td>
+    <td>Optional. An interval that determines how often user attributes are synced from the IdP. Must be between 30 minutes (1800s) and 12 hours (43200s). This configuration is used only when the Google Cloud session length policy is configured. When Google Cloud session length policy is configured and `attribute_sync_interval` is not configured, attributes are synced after a default interval of 30 minutes (1800s).</td>
+</tr>
+<tr>
     <td><CopyableCode code="description" /></td>
     <td><code>string</code></td>
     <td>Optional. A description of the provider. Cannot exceed 256 characters.</td>
@@ -113,12 +118,17 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="scimUsage" /></td>
     <td><code>string</code></td>
-    <td>Optional. Gemini Enterprise only. Specifies whether the workforce identity pool provider uses SCIM-managed groups instead of the `google.groups` attribute mapping for authorization checks. The `scim_usage` and `extended_attributes_oauth2_client` fields are mutually exclusive. A request that enables both fields on the same workforce identity pool provider will produce an error. (SCIM_USAGE_UNSPECIFIED, ENABLED_FOR_GROUPS)</td>
+    <td>Optional. Gemini Enterprise and Looker only. Specifies whether the workforce identity pool provider uses SCIM-managed groups, or users and groups. The `scim_usage` and `extended_attributes_oauth2_client` fields are mutually exclusive. A request that enables both fields on the same workforce identity pool provider will produce an error. (SCIM_USAGE_UNSPECIFIED, ENABLED_FOR_GROUPS, ENABLED_FOR_USERS_GROUPS)</td>
 </tr>
 <tr>
     <td><CopyableCode code="state" /></td>
     <td><code>string</code></td>
     <td>Output only. The state of the provider. (STATE_UNSPECIFIED, ACTIVE, DELETED)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="vendorType" /></td>
+    <td><code>string</code></td>
+    <td>Optional. The vendor type of the third-party identity provider. (VENDOR_TYPE_UNSPECIFIED, ENTRA_ID, OKTA, PING_FEDERATE, ADFS, KEYCLOAK, FORGE_ROCK, JUMP_CLOUD, ONE_LOGIN, GENERIC)</td>
 </tr>
 </tbody>
 </table>
@@ -150,6 +160,11 @@ The following fields are returned by `SELECT` queries:
     <td>Required. Maps attributes from the authentication credentials issued by an external identity provider to Google Cloud attributes, such as `subject` and `segment`. Each key must be a string specifying the Google Cloud IAM attribute to map to. The following keys are supported: * `google.subject`: The principal IAM is authenticating. You can reference this value in IAM bindings. This is also the subject that appears in Cloud Logging logs. This is a required field and the mapped subject cannot exceed 127 bytes. * `google.groups`: Groups the authenticating user belongs to. You can grant groups access to resources using an IAM `principalSet` binding; access applies to all members of the group. * `google.display_name`: The name of the authenticated user. This is an optional field and the mapped display name cannot exceed 100 bytes. If not set, `google.subject` will be displayed instead. This attribute cannot be referenced in IAM bindings. * `google.profile_photo`: The URL that specifies the authenticated user's thumbnail photo. This is an optional field. When set, the image will be visible as the user's profile picture. If not set, a generic user icon will be displayed instead. This attribute cannot be referenced in IAM bindings. * `google.posix_username`: The Linux username used by OS Login. This is an optional field and the mapped POSIX username cannot exceed 32 characters. The key must match the regex `^a-zA-Z0-9._&#123;0,31&#125;$`. This attribute cannot be referenced in IAM bindings. You can also provide custom attributes by specifying `attribute.&#123;custom_attribute&#125;`, where &#123;custom_attribute&#125; is the name of the custom attribute to be mapped. You can define a maximum of 50 custom attributes. The maximum length of a mapped attribute key is 100 characters, and the key may only contain the characters `[a-z0-9_]`. You can reference these attributes in IAM policies to define fine-grained access for a workforce pool to Google Cloud resources. For example: * `google.subject`: `principal://iam.googleapis.com/locations/global/workforcePools/&#123;pool&#125;/subject/&#123;value&#125;` * `google.groups`: `principalSet://iam.googleapis.com/locations/global/workforcePools/&#123;pool&#125;/group/&#123;value&#125;` * `attribute.&#123;custom_attribute&#125;`: `principalSet://iam.googleapis.com/locations/global/workforcePools/&#123;pool&#125;/attribute.&#123;custom_attribute&#125;/&#123;value&#125;` Each value must be a [Common Expression Language] (https://opensource.google/projects/cel) function that maps an identity provider credential to the normalized attribute specified by the corresponding map key. You can use the `assertion` keyword in the expression to access a JSON representation of the authentication credential issued by the provider. The maximum length of an attribute mapping expression is 2048 characters. When evaluated, the total size of all mapped attributes must not exceed 16 KB. For OIDC providers, you must supply a custom mapping that includes the `google.subject` attribute. For example, the following maps the `sub` claim of the incoming credential to the `subject` attribute on a Google token: ``` &#123;"google.subject": "assertion.sub"&#125; ```</td>
 </tr>
 <tr>
+    <td><CopyableCode code="attributeSyncInterval" /></td>
+    <td><code>string (google-duration)</code></td>
+    <td>Optional. An interval that determines how often user attributes are synced from the IdP. Must be between 30 minutes (1800s) and 12 hours (43200s). This configuration is used only when the Google Cloud session length policy is configured. When Google Cloud session length policy is configured and `attribute_sync_interval` is not configured, attributes are synced after a default interval of 30 minutes (1800s).</td>
+</tr>
+<tr>
     <td><CopyableCode code="description" /></td>
     <td><code>string</code></td>
     <td>Optional. A description of the provider. Cannot exceed 256 characters.</td>
@@ -197,12 +212,17 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="scimUsage" /></td>
     <td><code>string</code></td>
-    <td>Optional. Gemini Enterprise only. Specifies whether the workforce identity pool provider uses SCIM-managed groups instead of the `google.groups` attribute mapping for authorization checks. The `scim_usage` and `extended_attributes_oauth2_client` fields are mutually exclusive. A request that enables both fields on the same workforce identity pool provider will produce an error. (SCIM_USAGE_UNSPECIFIED, ENABLED_FOR_GROUPS)</td>
+    <td>Optional. Gemini Enterprise and Looker only. Specifies whether the workforce identity pool provider uses SCIM-managed groups, or users and groups. The `scim_usage` and `extended_attributes_oauth2_client` fields are mutually exclusive. A request that enables both fields on the same workforce identity pool provider will produce an error. (SCIM_USAGE_UNSPECIFIED, ENABLED_FOR_GROUPS, ENABLED_FOR_USERS_GROUPS)</td>
 </tr>
 <tr>
     <td><CopyableCode code="state" /></td>
     <td><code>string</code></td>
     <td>Output only. The state of the provider. (STATE_UNSPECIFIED, ACTIVE, DELETED)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="vendorType" /></td>
+    <td><code>string</code></td>
+    <td>Optional. The vendor type of the third-party identity provider. (VENDOR_TYPE_UNSPECIFIED, ENTRA_ID, OKTA, PING_FEDERATE, ADFS, KEYCLOAK, FORGE_ROCK, JUMP_CLOUD, ONE_LOGIN, GENERIC)</td>
 </tr>
 </tbody>
 </table>
@@ -227,35 +247,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workforcePoolsId"><code>workforcePoolsId</code></a>, <a href="#parameter-providersId"><code>providersId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workforce_pools_id"><code>workforce_pools_id</code></a>, <a href="#parameter-providers_id"><code>providers_id</code></a></td>
     <td></td>
     <td>Gets an individual WorkforcePoolProvider.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workforcePoolsId"><code>workforcePoolsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-showDeleted"><code>showDeleted</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workforce_pools_id"><code>workforce_pools_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-show_deleted"><code>show_deleted</code></a></td>
     <td>Lists all non-deleted WorkforcePoolProviders in a WorkforcePool. If `show_deleted` is set to `true`, then deleted providers are also listed.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workforcePoolsId"><code>workforcePoolsId</code></a></td>
-    <td><a href="#parameter-workforcePoolProviderId"><code>workforcePoolProviderId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workforce_pools_id"><code>workforce_pools_id</code></a></td>
+    <td><a href="#parameter-workforce_pool_provider_id"><code>workforce_pool_provider_id</code></a></td>
     <td>Creates a new WorkforcePoolProvider in a WorkforcePool. You cannot reuse the name of a deleted provider until 30 days after deletion.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workforcePoolsId"><code>workforcePoolsId</code></a>, <a href="#parameter-providersId"><code>providersId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workforce_pools_id"><code>workforce_pools_id</code></a>, <a href="#parameter-providers_id"><code>providers_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates an existing WorkforcePoolProvider.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workforcePoolsId"><code>workforcePoolsId</code></a>, <a href="#parameter-providersId"><code>providersId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workforce_pools_id"><code>workforce_pools_id</code></a>, <a href="#parameter-providers_id"><code>providers_id</code></a></td>
     <td></td>
     <td>Deletes a WorkforcePoolProvider. Deleting a provider does not revoke credentials that have already been issued; they continue to grant access. You can undelete a provider for 30 days. After 30 days, deletion is permanent. You cannot update deleted providers. However, you can view and list them.</td>
 </tr>
@@ -287,40 +307,55 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-providersId">
     <td><CopyableCode code="providersId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-providers_id">
+    <td><CopyableCode code="providers_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: providersId)</td>
 </tr>
 <tr id="parameter-workforcePoolsId">
     <td><CopyableCode code="workforcePoolsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-workforce_pools_id">
+    <td><CopyableCode code="workforce_pools_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: workforcePoolsId)</td>
+</tr>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-showDeleted">
-    <td><CopyableCode code="showDeleted" /></td>
+<tr id="parameter-show_deleted">
+    <td><CopyableCode code="show_deleted" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: showDeleted)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
-<tr id="parameter-workforcePoolProviderId">
-    <td><CopyableCode code="workforcePoolProviderId" /></td>
+<tr id="parameter-workforce_pool_provider_id">
+    <td><CopyableCode code="workforce_pool_provider_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: workforcePoolProviderId)</td>
 </tr>
 </tbody>
 </table>
@@ -343,6 +378,7 @@ SELECT
 name,
 attributeCondition,
 attributeMapping,
+attributeSyncInterval,
 description,
 detailedAuditLogging,
 disabled,
@@ -353,11 +389,12 @@ extraAttributesOauth2Client,
 oidc,
 saml,
 scimUsage,
-state
+state,
+vendorType
 FROM google.iam.workforce_pool_providers
-WHERE locationsId = '{{ locationsId }}' -- required
-AND workforcePoolsId = '{{ workforcePoolsId }}' -- required
-AND providersId = '{{ providersId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND workforce_pools_id = '{{ workforce_pools_id }}' -- required
+AND providers_id = '{{ providers_id }}' -- required
 ;
 ```
 </TabItem>
@@ -370,6 +407,7 @@ SELECT
 name,
 attributeCondition,
 attributeMapping,
+attributeSyncInterval,
 description,
 detailedAuditLogging,
 disabled,
@@ -380,13 +418,14 @@ extraAttributesOauth2Client,
 oidc,
 saml,
 scimUsage,
-state
+state,
+vendorType
 FROM google.iam.workforce_pool_providers
-WHERE locationsId = '{{ locationsId }}' -- required
-AND workforcePoolsId = '{{ workforcePoolsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND showDeleted = '{{ showDeleted }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND workforce_pools_id = '{{ workforce_pools_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND show_deleted = '{{ show_deleted }}'
 ;
 ```
 </TabItem>
@@ -410,6 +449,7 @@ Creates a new WorkforcePoolProvider in a WorkforcePool. You cannot reuse the nam
 INSERT INTO google.iam.workforce_pool_providers (
 data__attributeCondition,
 data__attributeMapping,
+data__attributeSyncInterval,
 data__description,
 data__detailedAuditLogging,
 data__disabled,
@@ -420,13 +460,15 @@ data__name,
 data__oidc,
 data__saml,
 data__scimUsage,
-locationsId,
-workforcePoolsId,
-workforcePoolProviderId
+data__vendorType,
+locations_id,
+workforce_pools_id,
+workforce_pool_provider_id
 )
 SELECT 
 '{{ attributeCondition }}',
 '{{ attributeMapping }}',
+'{{ attributeSyncInterval }}',
 '{{ description }}',
 {{ detailedAuditLogging }},
 {{ disabled }},
@@ -437,9 +479,10 @@ SELECT
 '{{ oidc }}',
 '{{ saml }}',
 '{{ scimUsage }}',
-'{{ locationsId }}',
-'{{ workforcePoolsId }}',
-'{{ workforcePoolProviderId }}'
+'{{ vendorType }}',
+'{{ locations_id }}',
+'{{ workforce_pools_id }}',
+'{{ workforce_pool_provider_id }}'
 RETURNING
 name,
 done,
@@ -454,11 +497,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: workforce_pool_providers
   props:
-    - name: locationsId
-      value: "{{ locationsId }}"
+    - name: locations_id
+      value: "{{ locations_id }}"
       description: Required parameter for the workforce_pool_providers resource.
-    - name: workforcePoolsId
-      value: "{{ workforcePoolsId }}"
+    - name: workforce_pools_id
+      value: "{{ workforce_pools_id }}"
       description: Required parameter for the workforce_pool_providers resource.
     - name: attributeCondition
       value: "{{ attributeCondition }}"
@@ -468,6 +511,10 @@ response
       value: "{{ attributeMapping }}"
       description: |
         Required. Maps attributes from the authentication credentials issued by an external identity provider to Google Cloud attributes, such as \`subject\` and \`segment\`. Each key must be a string specifying the Google Cloud IAM attribute to map to. The following keys are supported: * \`google.subject\`: The principal IAM is authenticating. You can reference this value in IAM bindings. This is also the subject that appears in Cloud Logging logs. This is a required field and the mapped subject cannot exceed 127 bytes. * \`google.groups\`: Groups the authenticating user belongs to. You can grant groups access to resources using an IAM \`principalSet\` binding; access applies to all members of the group. * \`google.display_name\`: The name of the authenticated user. This is an optional field and the mapped display name cannot exceed 100 bytes. If not set, \`google.subject\` will be displayed instead. This attribute cannot be referenced in IAM bindings. * \`google.profile_photo\`: The URL that specifies the authenticated user's thumbnail photo. This is an optional field. When set, the image will be visible as the user's profile picture. If not set, a generic user icon will be displayed instead. This attribute cannot be referenced in IAM bindings. * \`google.posix_username\`: The Linux username used by OS Login. This is an optional field and the mapped POSIX username cannot exceed 32 characters. The key must match the regex \`^a-zA-Z0-9._{0,31}$\`. This attribute cannot be referenced in IAM bindings. You can also provide custom attributes by specifying \`attribute.{custom_attribute}\`, where {custom_attribute} is the name of the custom attribute to be mapped. You can define a maximum of 50 custom attributes. The maximum length of a mapped attribute key is 100 characters, and the key may only contain the characters \`[a-z0-9_]\`. You can reference these attributes in IAM policies to define fine-grained access for a workforce pool to Google Cloud resources. For example: * \`google.subject\`: \`principal://iam.googleapis.com/locations/global/workforcePools/{pool}/subject/{value}\` * \`google.groups\`: \`principalSet://iam.googleapis.com/locations/global/workforcePools/{pool}/group/{value}\` * \`attribute.{custom_attribute}\`: \`principalSet://iam.googleapis.com/locations/global/workforcePools/{pool}/attribute.{custom_attribute}/{value}\` Each value must be a [Common Expression Language] (https://opensource.google/projects/cel) function that maps an identity provider credential to the normalized attribute specified by the corresponding map key. You can use the \`assertion\` keyword in the expression to access a JSON representation of the authentication credential issued by the provider. The maximum length of an attribute mapping expression is 2048 characters. When evaluated, the total size of all mapped attributes must not exceed 16 KB. For OIDC providers, you must supply a custom mapping that includes the \`google.subject\` attribute. For example, the following maps the \`sub\` claim of the incoming credential to the \`subject\` attribute on a Google token: \`\`\` {"google.subject": "assertion.sub"} \`\`\`
+    - name: attributeSyncInterval
+      value: "{{ attributeSyncInterval }}"
+      description: |
+        Optional. An interval that determines how often user attributes are synced from the IdP. Must be between 30 minutes (1800s) and 12 hours (43200s). This configuration is used only when the Google Cloud session length policy is configured. When Google Cloud session length policy is configured and \`attribute_sync_interval\` is not configured, attributes are synced after a default interval of 30 minutes (1800s).
     - name: description
       value: "{{ description }}"
       description: |
@@ -538,10 +585,15 @@ response
     - name: scimUsage
       value: "{{ scimUsage }}"
       description: |
-        Optional. Gemini Enterprise only. Specifies whether the workforce identity pool provider uses SCIM-managed groups instead of the \`google.groups\` attribute mapping for authorization checks. The \`scim_usage\` and \`extended_attributes_oauth2_client\` fields are mutually exclusive. A request that enables both fields on the same workforce identity pool provider will produce an error.
-      valid_values: ['SCIM_USAGE_UNSPECIFIED', 'ENABLED_FOR_GROUPS']
-    - name: workforcePoolProviderId
-      value: "{{ workforcePoolProviderId }}"
+        Optional. Gemini Enterprise and Looker only. Specifies whether the workforce identity pool provider uses SCIM-managed groups, or users and groups. The \`scim_usage\` and \`extended_attributes_oauth2_client\` fields are mutually exclusive. A request that enables both fields on the same workforce identity pool provider will produce an error.
+      valid_values: ['SCIM_USAGE_UNSPECIFIED', 'ENABLED_FOR_GROUPS', 'ENABLED_FOR_USERS_GROUPS']
+    - name: vendorType
+      value: "{{ vendorType }}"
+      description: |
+        Optional. The vendor type of the third-party identity provider.
+      valid_values: ['VENDOR_TYPE_UNSPECIFIED', 'ENTRA_ID', 'OKTA', 'PING_FEDERATE', 'ADFS', 'KEYCLOAK', 'FORGE_ROCK', 'JUMP_CLOUD', 'ONE_LOGIN', 'GENERIC']
+    - name: workforce_pool_provider_id
+      value: "{{ workforce_pool_provider_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -565,6 +617,7 @@ UPDATE google.iam.workforce_pool_providers
 SET 
 data__attributeCondition = '{{ attributeCondition }}',
 data__attributeMapping = '{{ attributeMapping }}',
+data__attributeSyncInterval = '{{ attributeSyncInterval }}',
 data__description = '{{ description }}',
 data__detailedAuditLogging = {{ detailedAuditLogging }},
 data__disabled = {{ disabled }},
@@ -574,12 +627,13 @@ data__extraAttributesOauth2Client = '{{ extraAttributesOauth2Client }}',
 data__name = '{{ name }}',
 data__oidc = '{{ oidc }}',
 data__saml = '{{ saml }}',
-data__scimUsage = '{{ scimUsage }}'
+data__scimUsage = '{{ scimUsage }}',
+data__vendorType = '{{ vendorType }}'
 WHERE 
-locationsId = '{{ locationsId }}' --required
-AND workforcePoolsId = '{{ workforcePoolsId }}' --required
-AND providersId = '{{ providersId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND workforce_pools_id = '{{ workforce_pools_id }}' --required
+AND providers_id = '{{ providers_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -605,9 +659,9 @@ Deletes a WorkforcePoolProvider. Deleting a provider does not revoke credentials
 
 ```sql
 DELETE FROM google.iam.workforce_pool_providers
-WHERE locationsId = '{{ locationsId }}' --required
-AND workforcePoolsId = '{{ workforcePoolsId }}' --required
-AND providersId = '{{ providersId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND workforce_pools_id = '{{ workforce_pools_id }}' --required
+AND providers_id = '{{ providers_id }}' --required
 ;
 ```
 </TabItem>
@@ -615,6 +669,8 @@ AND providersId = '{{ providersId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="undelete"
@@ -630,7 +686,7 @@ Undeletes a WorkforcePoolProvider, as long as it was deleted fewer than 30 days 
 EXEC google.iam.workforce_pool_providers.undelete 
 @locationsId='{{ locationsId }}' --required, 
 @workforcePoolsId='{{ workforcePoolsId }}' --required, 
-@providersId='{{ providersId }}' --required
+@providersId='{{ providersId }}' --required 
 ;
 ```
 </TabItem>

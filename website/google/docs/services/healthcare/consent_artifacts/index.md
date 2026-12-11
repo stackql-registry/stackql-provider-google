@@ -167,28 +167,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-consentStoresId"><code>consentStoresId</code></a>, <a href="#parameter-consentArtifactsId"><code>consentArtifactsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-datasets_id"><code>datasets_id</code></a>, <a href="#parameter-consent_stores_id"><code>consent_stores_id</code></a>, <a href="#parameter-consent_artifacts_id"><code>consent_artifacts_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the specified Consent artifact.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-consentStoresId"><code>consentStoresId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-datasets_id"><code>datasets_id</code></a>, <a href="#parameter-consent_stores_id"><code>consent_stores_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists the Consent artifacts in the specified consent store.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-consentStoresId"><code>consentStoresId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-datasets_id"><code>datasets_id</code></a>, <a href="#parameter-consent_stores_id"><code>consent_stores_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates a new Consent artifact in the parent consent store.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-consentStoresId"><code>consentStoresId</code></a>, <a href="#parameter-consentArtifactsId"><code>consentArtifactsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-datasets_id"><code>datasets_id</code></a>, <a href="#parameter-consent_stores_id"><code>consent_stores_id</code></a>, <a href="#parameter-consent_artifacts_id"><code>consent_artifacts_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes the specified Consent artifact. Fails if the artifact is referenced by the latest revision of any Consent.</td>
 </tr>
@@ -208,45 +208,45 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-consentArtifactsId">
-    <td><CopyableCode code="consentArtifactsId" /></td>
+<tr id="parameter-consent_artifacts_id">
+    <td><CopyableCode code="consent_artifacts_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: consentArtifactsId)</td>
 </tr>
-<tr id="parameter-consentStoresId">
-    <td><CopyableCode code="consentStoresId" /></td>
+<tr id="parameter-consent_stores_id">
+    <td><CopyableCode code="consent_stores_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: consentStoresId)</td>
 </tr>
-<tr id="parameter-datasetsId">
-    <td><CopyableCode code="datasetsId" /></td>
+<tr id="parameter-datasets_id">
+    <td><CopyableCode code="datasets_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: datasetsId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -275,11 +275,11 @@ userId,
 userSignature,
 witnessSignature
 FROM google.healthcare.consent_artifacts
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND datasetsId = '{{ datasetsId }}' -- required
-AND consentStoresId = '{{ consentStoresId }}' -- required
-AND consentArtifactsId = '{{ consentArtifactsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND datasets_id = '{{ datasets_id }}' -- required
+AND consent_stores_id = '{{ consent_stores_id }}' -- required
+AND consent_artifacts_id = '{{ consent_artifacts_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -298,13 +298,13 @@ userId,
 userSignature,
 witnessSignature
 FROM google.healthcare.consent_artifacts
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND datasetsId = '{{ datasetsId }}' -- required
-AND consentStoresId = '{{ consentStoresId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND datasets_id = '{{ datasets_id }}' -- required
+AND consent_stores_id = '{{ consent_stores_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -334,10 +334,10 @@ data__name,
 data__userId,
 data__userSignature,
 data__witnessSignature,
-projectsId,
-locationsId,
-datasetsId,
-consentStoresId
+locations_id,
+datasets_id,
+consent_stores_id,
+projectsId
 )
 SELECT 
 '{{ consentContentScreenshots }}',
@@ -348,10 +348,10 @@ SELECT
 '{{ userId }}',
 '{{ userSignature }}',
 '{{ witnessSignature }}',
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ datasetsId }}',
-'{{ consentStoresId }}'
+'{{ locations_id }}',
+'{{ datasets_id }}',
+'{{ consent_stores_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 consentContentScreenshots,
@@ -369,17 +369,17 @@ witnessSignature
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: consent_artifacts
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the consent_artifacts resource.
+    - name: datasets_id
+      value: "{{ datasets_id }}"
+      description: Required parameter for the consent_artifacts resource.
+    - name: consent_stores_id
+      value: "{{ consent_stores_id }}"
+      description: Required parameter for the consent_artifacts resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the consent_artifacts resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the consent_artifacts resource.
-    - name: datasetsId
-      value: "{{ datasetsId }}"
-      description: Required parameter for the consent_artifacts resource.
-    - name: consentStoresId
-      value: "{{ consentStoresId }}"
       description: Required parameter for the consent_artifacts resource.
     - name: consentContentScreenshots
       description: |
@@ -453,11 +453,11 @@ Deletes the specified Consent artifact. Fails if the artifact is referenced by t
 
 ```sql
 DELETE FROM google.healthcare.consent_artifacts
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND datasetsId = '{{ datasetsId }}' --required
-AND consentStoresId = '{{ consentStoresId }}' --required
-AND consentArtifactsId = '{{ consentArtifactsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND datasets_id = '{{ datasets_id }}' --required
+AND consent_stores_id = '{{ consent_stores_id }}' --required
+AND consent_artifacts_id = '{{ consent_artifacts_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

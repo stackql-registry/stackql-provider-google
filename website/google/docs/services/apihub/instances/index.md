@@ -78,7 +78,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="displayName" /></td>
     <td><code>string</code></td>
-    <td>Required. The display name for this plugin instance. Max length is 255 characters.</td>
+    <td>Required. The display name for this plugin instance. Max length is 500 characters.</td>
 </tr>
 <tr>
     <td><CopyableCode code="errorMessage" /></td>
@@ -147,7 +147,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="displayName" /></td>
     <td><code>string</code></td>
-    <td>Required. The display name for this plugin instance. Max length is 255 characters.</td>
+    <td>Required. The display name for this plugin instance. Max length is 500 characters.</td>
 </tr>
 <tr>
     <td><CopyableCode code="errorMessage" /></td>
@@ -197,63 +197,63 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-pluginsId"><code>pluginsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-plugins_id"><code>plugins_id</code></a>, <a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Get an API Hub plugin instance.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-pluginsId"><code>pluginsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-plugins_id"><code>plugins_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>List all the plugins in a given project and location. `-` can be used as wildcard value for &#123;plugin_id&#125;</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-pluginsId"><code>pluginsId</code></a></td>
-    <td><a href="#parameter-pluginInstanceId"><code>pluginInstanceId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-plugins_id"><code>plugins_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-plugin_instance_id"><code>plugin_instance_id</code></a></td>
     <td>Creates a Plugin instance in the API hub.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-pluginsId"><code>pluginsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-plugins_id"><code>plugins_id</code></a>, <a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a plugin instance in the API hub. The following fields in the plugin_instance can be updated currently: * display_name * schedule_cron_expression The update_mask should be used to specify the fields being updated. To update the auth_config and additional_config of the plugin instance, use the ApplyPluginInstanceConfig method.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-pluginsId"><code>pluginsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-plugins_id"><code>plugins_id</code></a>, <a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a plugin instance in the API hub.</td>
 </tr>
 <tr>
     <td><a href="#disable_action"><CopyableCode code="disable_action" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-pluginsId"><code>pluginsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-pluginsId"><code>pluginsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Disables a plugin instance in the API hub.</td>
 </tr>
 <tr>
     <td><a href="#enable_action"><CopyableCode code="enable_action" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-pluginsId"><code>pluginsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-pluginsId"><code>pluginsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Enables a plugin instance in the API hub.</td>
 </tr>
 <tr>
     <td><a href="#execute_action"><CopyableCode code="execute_action" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-pluginsId"><code>pluginsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-pluginsId"><code>pluginsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Executes a plugin instance in the API hub.</td>
 </tr>
 <tr>
     <td><a href="#manage_source_data"><CopyableCode code="manage_source_data" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-pluginsId"><code>pluginsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-pluginsId"><code>pluginsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Manages data for a given plugin instance.</td>
 </tr>
@@ -278,45 +278,60 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-instances_id">
+    <td><CopyableCode code="instances_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: instancesId)</td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-pluginsId">
     <td><CopyableCode code="pluginsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-plugins_id">
+    <td><CopyableCode code="plugins_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: pluginsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-pluginInstanceId">
-    <td><CopyableCode code="pluginInstanceId" /></td>
+<tr id="parameter-plugin_instance_id">
+    <td><CopyableCode code="plugin_instance_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pluginInstanceId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -348,10 +363,10 @@ sourceProjectId,
 state,
 updateTime
 FROM google.apihub.instances
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND pluginsId = '{{ pluginsId }}' -- required
-AND instancesId = '{{ instancesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND plugins_id = '{{ plugins_id }}' -- required
+AND instances_id = '{{ instances_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -373,12 +388,12 @@ sourceProjectId,
 state,
 updateTime
 FROM google.apihub.instances
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND pluginsId = '{{ pluginsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND plugins_id = '{{ plugins_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -407,10 +422,10 @@ data__displayName,
 data__name,
 data__sourceEnvironmentsConfig,
 data__sourceProjectId,
+locations_id,
+plugins_id,
 projectsId,
-locationsId,
-pluginsId,
-pluginInstanceId
+plugin_instance_id
 )
 SELECT 
 '{{ actions }}',
@@ -420,10 +435,10 @@ SELECT
 '{{ name }}',
 '{{ sourceEnvironmentsConfig }}',
 '{{ sourceProjectId }}',
+'{{ locations_id }}',
+'{{ plugins_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ pluginsId }}',
-'{{ pluginInstanceId }}'
+'{{ plugin_instance_id }}'
 RETURNING
 name,
 done,
@@ -438,14 +453,14 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: instances
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the instances resource.
+    - name: plugins_id
+      value: "{{ plugins_id }}"
+      description: Required parameter for the instances resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the instances resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the instances resource.
-    - name: pluginsId
-      value: "{{ pluginsId }}"
       description: Required parameter for the instances resource.
     - name: actions
       description: |
@@ -498,7 +513,7 @@ response
     - name: displayName
       value: "{{ displayName }}"
       description: |
-        Required. The display name for this plugin instance. Max length is 255 characters.
+        Required. The display name for this plugin instance. Max length is 500 characters.
     - name: name
       value: "{{ name }}"
       description: |
@@ -511,8 +526,8 @@ response
       value: "{{ sourceProjectId }}"
       description: |
         Optional. The source project id of the plugin instance. This will be the id of runtime project in case of Google Cloud based plugins and org id in case of non-Google Cloud based plugins. This field will be a required field for Google provided on-ramp plugins.
-    - name: pluginInstanceId
-      value: "{{ pluginInstanceId }}"
+    - name: plugin_instance_id
+      value: "{{ plugin_instance_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -542,11 +557,11 @@ data__name = '{{ name }}',
 data__sourceEnvironmentsConfig = '{{ sourceEnvironmentsConfig }}',
 data__sourceProjectId = '{{ sourceProjectId }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND pluginsId = '{{ pluginsId }}' --required
-AND instancesId = '{{ instancesId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND plugins_id = '{{ plugins_id }}' --required
+AND instances_id = '{{ instances_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 actions,
@@ -578,10 +593,10 @@ Deletes a plugin instance in the API hub.
 
 ```sql
 DELETE FROM google.apihub.instances
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND pluginsId = '{{ pluginsId }}' --required
-AND instancesId = '{{ instancesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND plugins_id = '{{ plugins_id }}' --required
+AND instances_id = '{{ instances_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -589,6 +604,8 @@ AND instancesId = '{{ instancesId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="disable_action"
@@ -605,10 +622,10 @@ Disables a plugin instance in the API hub.
 
 ```sql
 EXEC google.apihub.instances.disable_action 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @pluginsId='{{ pluginsId }}' --required, 
-@instancesId='{{ instancesId }}' --required 
+@instancesId='{{ instancesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "actionId": "{{ actionId }}"
@@ -622,10 +639,10 @@ Enables a plugin instance in the API hub.
 
 ```sql
 EXEC google.apihub.instances.enable_action 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @pluginsId='{{ pluginsId }}' --required, 
-@instancesId='{{ instancesId }}' --required 
+@instancesId='{{ instancesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "actionId": "{{ actionId }}"
@@ -639,10 +656,10 @@ Executes a plugin instance in the API hub.
 
 ```sql
 EXEC google.apihub.instances.execute_action 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @pluginsId='{{ pluginsId }}' --required, 
-@instancesId='{{ instancesId }}' --required 
+@instancesId='{{ instancesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "actionExecutionDetail": "{{ actionExecutionDetail }}"
@@ -656,10 +673,10 @@ Manages data for a given plugin instance.
 
 ```sql
 EXEC google.apihub.instances.manage_source_data 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @pluginsId='{{ pluginsId }}' --required, 
-@instancesId='{{ instancesId }}' --required 
+@instancesId='{{ instancesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "action": "{{ action }}", 

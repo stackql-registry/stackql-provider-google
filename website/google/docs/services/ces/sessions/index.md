@@ -53,21 +53,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#generate_chat_token"><CopyableCode code="generate_chat_token" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a>, <a href="#parameter-sessionsId"><code>sessionsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a>, <a href="#parameter-sessionsId"><code>sessionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Generates a session scoped token for chat widget to authenticate with Session APIs.</td>
 </tr>
 <tr>
     <td><a href="#run_session"><CopyableCode code="run_session" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a>, <a href="#parameter-sessionsId"><code>sessionsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a>, <a href="#parameter-sessionsId"><code>sessionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Initiates a single-turn interaction with the CES agent within a session.</td>
 </tr>
 <tr>
     <td><a href="#stream_run_session"><CopyableCode code="stream_run_session" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a>, <a href="#parameter-sessionsId"><code>sessionsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a>, <a href="#parameter-sessionsId"><code>sessionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Initiates a single-turn interaction with the CES agent. Uses server-side streaming to deliver incremental results and partial responses as they are generated. By default, complete responses (e.g., messages from callbacks or full LLM responses) are sent to the client as soon as they are available. To enable streaming individual text chunks directly from the model, set enable_text_streaming to true.</td>
 </tr>
@@ -100,7 +100,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-sessionsId">
     <td><CopyableCode code="sessionsId" /></td>
@@ -111,6 +111,8 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 </table>
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="generate_chat_token"
@@ -126,10 +128,10 @@ Generates a session scoped token for chat widget to authenticate with Session AP
 
 ```sql
 EXEC google.ces.sessions.generate_chat_token 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @appsId='{{ appsId }}' --required, 
-@sessionsId='{{ sessionsId }}' --required 
+@sessionsId='{{ sessionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "deployment": "{{ deployment }}", 
@@ -145,10 +147,10 @@ Initiates a single-turn interaction with the CES agent within a session.
 
 ```sql
 EXEC google.ces.sessions.run_session 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @appsId='{{ appsId }}' --required, 
-@sessionsId='{{ sessionsId }}' --required 
+@sessionsId='{{ sessionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "config": "{{ config }}", 
@@ -163,10 +165,10 @@ Initiates a single-turn interaction with the CES agent. Uses server-side streami
 
 ```sql
 EXEC google.ces.sessions.stream_run_session 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @appsId='{{ appsId }}' --required, 
-@sessionsId='{{ sessionsId }}' --required 
+@sessionsId='{{ sessionsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "config": "{{ config }}", 

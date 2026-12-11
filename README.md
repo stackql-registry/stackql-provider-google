@@ -22,6 +22,31 @@ make docs-serve-google   # serve a microsite locally
 
 The sections below document the underlying commands that the make targets wrap.
 
+## Project scope
+
+The `google` provider is project scoped: for the services whose paths sit predominantly under `projects/{...}`, that segment is hoisted into the OpenAPI server URL as a variable carrying `x-stackQL-envVar: GOOGLE_PROJECT` ([stackql/stackql#707](https://github.com/stackql/stackql/pull/707), stackql >= v0.10.601), so queries need no `WHERE project` clause:
+
+```bash
+export GOOGLE_PROJECT=my-project
+```
+
+```sql
+SELECT name, status, zone FROM google.compute.instances;
+```
+
+An explicit value still wins (`WHERE project = 'my-other-project'`), and with `GOOGLE_PROJECT` unset the parameter stays required. Services addressed mainly at the organization or folder level (`storage`, `logging`, `cloudresourcemanager`, `securitycenter`, `appengine` and others) are not scoped and take the project as a parameter as before. See the Project scope section of [CLAUDE.md](CLAUDE.md) for the generator rules; `make verify-project-scope` checks the generated specs.
+
+## Method overloading
+
+Where Google exposes the same thing at several scopes (organization, folder, project and billing account, or global, regional and zonal), the provider presents one resource and the keys in the `WHERE` clause choose the operation:
+
+```sql
+SELECT role, members FROM google.cloudresourcemanager.iam_policies WHERE organizationsId = '123456789012';
+SELECT role, members FROM google.cloudresourcemanager.iam_policies WHERE projectsId = 'my-project';
+```
+
+See the Method overloading section of [CLAUDE.md](CLAUDE.md) for how the generator merges, names and routes the operations.
+
 ## Overview
 
 This script performs the following steps:
@@ -84,7 +109,7 @@ cd ../../../stackql-registry/providers/stackql-provider-google/
 
 ## Smoke tests
 
-`test/smoke-test-google.js` runs an end-to-end test against a real GCP project (default `stackql-demo`), exercising query, mutation and lifecycle operations: it creates a VPC, subnet and e2-micro VM (observing state via `SELECT` after each step), stops and starts the VM via `EXEC` lifecycle methods, deletes everything, then creates, reads, updates and deletes a GCS bucket.
+`test/smoke-test-google.js` runs an end-to-end test against a real GCP project (default `stackql-demo`), exercising query, mutation and lifecycle operations: it checks `GOOGLE_PROJECT` server variable resolution (env-resolved, explicit override, unset), creates a VPC, subnet and e2-micro VM (observing state via `SELECT` after each step), stops and starts the VM via `EXEC` lifecycle methods, deletes everything, then creates, reads, updates and deletes a GCS bucket.
 
 Requires `stackql` on the PATH and `GOOGLE_CREDENTIALS` set to a service account key.
 

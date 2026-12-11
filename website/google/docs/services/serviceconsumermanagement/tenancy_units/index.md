@@ -97,21 +97,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-servicesId"><code>servicesId</code></a>, <a href="#parameter-servicesId1"><code>servicesId1</code></a>, <a href="#parameter-servicesId2"><code>servicesId2</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-services_id"><code>services_id</code></a>, <a href="#parameter-services_id_1"><code>services_id_1</code></a>, <a href="#parameter-services_id_2"><code>services_id_2</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Find the tenancy unit for a managed service and service consumer. This method shouldn't be used in a service producer's runtime path, for example to find the tenant project number when creating VMs. Service producers must persist the tenant project's information after the project is created.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-servicesId"><code>servicesId</code></a>, <a href="#parameter-servicesId1"><code>servicesId1</code></a>, <a href="#parameter-servicesId2"><code>servicesId2</code></a></td>
+    <td><a href="#parameter-services_id"><code>services_id</code></a>, <a href="#parameter-services_id_1"><code>services_id_1</code></a>, <a href="#parameter-services_id_2"><code>services_id_2</code></a></td>
     <td></td>
     <td>Creates a tenancy unit with no tenant resources. If tenancy unit already exists, it will be returned, however, in this case, returned TenancyUnit does not have tenant_resources field set and ListTenancyUnits has to be used to get a complete TenancyUnit with all fields populated.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-servicesId"><code>servicesId</code></a>, <a href="#parameter-servicesId1"><code>servicesId1</code></a>, <a href="#parameter-servicesId2"><code>servicesId2</code></a>, <a href="#parameter-tenancyUnitsId"><code>tenancyUnitsId</code></a></td>
+    <td><a href="#parameter-services_id"><code>services_id</code></a>, <a href="#parameter-services_id_1"><code>services_id_1</code></a>, <a href="#parameter-services_id_2"><code>services_id_2</code></a>, <a href="#parameter-tenancy_units_id"><code>tenancy_units_id</code></a></td>
     <td></td>
     <td>Delete a tenancy unit. Before you delete the tenancy unit, there should be no tenant resources in it that aren't in a DELETED state. Operation.</td>
 </tr>
@@ -167,25 +167,45 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-services_id">
+    <td><CopyableCode code="services_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: servicesId)</td>
+</tr>
+<tr id="parameter-services_id_1">
+    <td><CopyableCode code="services_id_1" /></td>
+    <td><code>string</code></td>
+    <td> (wire: servicesId1)</td>
+</tr>
+<tr id="parameter-services_id_2">
+    <td><CopyableCode code="services_id_2" /></td>
+    <td><code>string</code></td>
+    <td> (wire: servicesId2)</td>
+</tr>
 <tr id="parameter-tenancyUnitsId">
     <td><CopyableCode code="tenancyUnitsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-tenancy_units_id">
+    <td><CopyableCode code="tenancy_units_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: tenancyUnitsId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -210,12 +230,12 @@ createTime,
 service,
 tenantResources
 FROM google.serviceconsumermanagement.tenancy_units
-WHERE servicesId = '{{ servicesId }}' -- required
-AND servicesId1 = '{{ servicesId1 }}' -- required
-AND servicesId2 = '{{ servicesId2 }}' -- required
+WHERE services_id = '{{ services_id }}' -- required
+AND services_id_1 = '{{ services_id_1 }}' -- required
+AND services_id_2 = '{{ services_id_2 }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -238,15 +258,15 @@ Creates a tenancy unit with no tenant resources. If tenancy unit already exists,
 ```sql
 INSERT INTO google.serviceconsumermanagement.tenancy_units (
 data__tenancyUnitId,
-servicesId,
-servicesId1,
-servicesId2
+services_id,
+services_id_1,
+services_id_2
 )
 SELECT 
 '{{ tenancyUnitId }}',
-'{{ servicesId }}',
-'{{ servicesId1 }}',
-'{{ servicesId2 }}'
+'{{ services_id }}',
+'{{ services_id_1 }}',
+'{{ services_id_2 }}'
 RETURNING
 name,
 consumer,
@@ -261,14 +281,14 @@ tenantResources
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: tenancy_units
   props:
-    - name: servicesId
-      value: "{{ servicesId }}"
+    - name: services_id
+      value: "{{ services_id }}"
       description: Required parameter for the tenancy_units resource.
-    - name: servicesId1
-      value: "{{ servicesId1 }}"
+    - name: services_id_1
+      value: "{{ services_id_1 }}"
       description: Required parameter for the tenancy_units resource.
-    - name: servicesId2
-      value: "{{ servicesId2 }}"
+    - name: services_id_2
+      value: "{{ services_id_2 }}"
       description: Required parameter for the tenancy_units resource.
     - name: tenancyUnitId
       value: "{{ tenancyUnitId }}"
@@ -294,10 +314,10 @@ Delete a tenancy unit. Before you delete the tenancy unit, there should be no te
 
 ```sql
 DELETE FROM google.serviceconsumermanagement.tenancy_units
-WHERE servicesId = '{{ servicesId }}' --required
-AND servicesId1 = '{{ servicesId1 }}' --required
-AND servicesId2 = '{{ servicesId2 }}' --required
-AND tenancyUnitsId = '{{ tenancyUnitsId }}' --required
+WHERE services_id = '{{ services_id }}' --required
+AND services_id_1 = '{{ services_id_1 }}' --required
+AND services_id_2 = '{{ services_id_2 }}' --required
+AND tenancy_units_id = '{{ tenancy_units_id }}' --required
 ;
 ```
 </TabItem>
@@ -305,6 +325,8 @@ AND tenancyUnitsId = '{{ tenancyUnitsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="apply_project_config"

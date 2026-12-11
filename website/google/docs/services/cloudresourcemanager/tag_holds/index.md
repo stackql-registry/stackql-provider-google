@@ -97,22 +97,22 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-tagValuesId"><code>tagValuesId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-tag_values_id"><code>tag_values_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists TagHolds under a TagValue.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-tagValuesId"><code>tagValuesId</code></a></td>
-    <td><a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-tag_values_id"><code>tag_values_id</code></a></td>
+    <td><a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Creates a TagHold. Returns ALREADY_EXISTS if a TagHold with the same resource and origin exists under the same TagValue.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-tagValuesId"><code>tagValuesId</code></a>, <a href="#parameter-tagHoldsId"><code>tagHoldsId</code></a></td>
-    <td><a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-tag_values_id"><code>tag_values_id</code></a>, <a href="#parameter-tag_holds_id"><code>tag_holds_id</code></a></td>
+    <td><a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Deletes a TagHold.</td>
 </tr>
 </tbody>
@@ -131,35 +131,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-tagHoldsId">
-    <td><CopyableCode code="tagHoldsId" /></td>
+<tr id="parameter-tag_holds_id">
+    <td><CopyableCode code="tag_holds_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: tagHoldsId)</td>
 </tr>
-<tr id="parameter-tagValuesId">
-    <td><CopyableCode code="tagValuesId" /></td>
+<tr id="parameter-tag_values_id">
+    <td><CopyableCode code="tag_values_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: tagValuesId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-validateOnly">
-    <td><CopyableCode code="validateOnly" /></td>
+<tr id="parameter-validate_only">
+    <td><CopyableCode code="validate_only" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: validateOnly)</td>
 </tr>
 </tbody>
 </table>
@@ -184,10 +184,10 @@ helpLink,
 holder,
 origin
 FROM google.cloudresourcemanager.tag_holds
-WHERE tagValuesId = '{{ tagValuesId }}' -- required
+WHERE tag_values_id = '{{ tag_values_id }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -212,15 +212,15 @@ INSERT INTO google.cloudresourcemanager.tag_holds (
 data__helpLink,
 data__holder,
 data__origin,
-tagValuesId,
-validateOnly
+tag_values_id,
+validate_only
 )
 SELECT 
 '{{ helpLink }}',
 '{{ holder }}',
 '{{ origin }}',
-'{{ tagValuesId }}',
-'{{ validateOnly }}'
+'{{ tag_values_id }}',
+'{{ validate_only }}'
 RETURNING
 name,
 done,
@@ -235,8 +235,8 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: tag_holds
   props:
-    - name: tagValuesId
-      value: "{{ tagValuesId }}"
+    - name: tag_values_id
+      value: "{{ tag_values_id }}"
       description: Required parameter for the tag_holds resource.
     - name: helpLink
       value: "{{ helpLink }}"
@@ -250,8 +250,8 @@ response
       value: "{{ origin }}"
       description: |
         Optional. An optional string representing the origin of this request. This field should include human-understandable information to distinguish origins from each other. Must be less than 200 characters. E.g. \`migs-35678234\`
-    - name: validateOnly
-      value: {{ validateOnly }}
+    - name: validate_only
+      value: {{ validate_only }}
 `}</CodeBlock>
 
 </TabItem>
@@ -272,9 +272,9 @@ Deletes a TagHold.
 
 ```sql
 DELETE FROM google.cloudresourcemanager.tag_holds
-WHERE tagValuesId = '{{ tagValuesId }}' --required
-AND tagHoldsId = '{{ tagHoldsId }}' --required
-AND validateOnly = '{{ validateOnly }}'
+WHERE tag_values_id = '{{ tag_values_id }}' --required
+AND tag_holds_id = '{{ tag_holds_id }}' --required
+AND validate_only = '{{ validate_only }}'
 ;
 ```
 </TabItem>

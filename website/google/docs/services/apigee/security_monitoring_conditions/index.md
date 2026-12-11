@@ -197,36 +197,36 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_security_monitoring_conditions_get"><CopyableCode code="organizations_security_monitoring_conditions_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-securityMonitoringConditionsId"><code>securityMonitoringConditionsId</code></a></td>
-    <td><a href="#parameter-riskAssessmentType"><code>riskAssessmentType</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-security_monitoring_conditions_id"><code>security_monitoring_conditions_id</code></a></td>
+    <td><a href="#parameter-risk_assessment_type"><code>risk_assessment_type</code></a></td>
     <td>Get a security monitoring condition.</td>
 </tr>
 <tr>
     <td><a href="#organizations_security_monitoring_conditions_list"><CopyableCode code="organizations_security_monitoring_conditions_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-riskAssessmentType"><code>riskAssessmentType</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-risk_assessment_type"><code>risk_assessment_type</code></a></td>
     <td>List security monitoring conditions.</td>
 </tr>
 <tr>
     <td><a href="#organizations_security_monitoring_conditions_create"><CopyableCode code="organizations_security_monitoring_conditions_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
-    <td><a href="#parameter-securityMonitoringConditionId"><code>securityMonitoringConditionId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
+    <td><a href="#parameter-security_monitoring_condition_id"><code>security_monitoring_condition_id</code></a></td>
     <td>Create a security monitoring condition.</td>
 </tr>
 <tr>
     <td><a href="#organizations_security_monitoring_conditions_patch"><CopyableCode code="organizations_security_monitoring_conditions_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-securityMonitoringConditionsId"><code>securityMonitoringConditionsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-security_monitoring_conditions_id"><code>security_monitoring_conditions_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Update a security monitoring condition.</td>
 </tr>
 <tr>
     <td><a href="#organizations_security_monitoring_conditions_delete"><CopyableCode code="organizations_security_monitoring_conditions_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-securityMonitoringConditionsId"><code>securityMonitoringConditionsId</code></a></td>
-    <td><a href="#parameter-riskAssessmentType"><code>riskAssessmentType</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-security_monitoring_conditions_id"><code>security_monitoring_conditions_id</code></a></td>
+    <td><a href="#parameter-risk_assessment_type"><code>risk_assessment_type</code></a></td>
     <td>Delete a security monitoring condition.</td>
 </tr>
 </tbody>
@@ -245,45 +245,45 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
-<tr id="parameter-securityMonitoringConditionsId">
-    <td><CopyableCode code="securityMonitoringConditionsId" /></td>
+<tr id="parameter-security_monitoring_conditions_id">
+    <td><CopyableCode code="security_monitoring_conditions_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: securityMonitoringConditionsId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-riskAssessmentType">
-    <td><CopyableCode code="riskAssessmentType" /></td>
+<tr id="parameter-risk_assessment_type">
+    <td><CopyableCode code="risk_assessment_type" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: riskAssessmentType)</td>
 </tr>
-<tr id="parameter-securityMonitoringConditionId">
-    <td><CopyableCode code="securityMonitoringConditionId" /></td>
+<tr id="parameter-security_monitoring_condition_id">
+    <td><CopyableCode code="security_monitoring_condition_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: securityMonitoringConditionId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -315,9 +315,9 @@ totalDeployedResources,
 totalMonitoredResources,
 updateTime
 FROM google.apigee.security_monitoring_conditions
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND securityMonitoringConditionsId = '{{ securityMonitoringConditionsId }}' -- required
-AND riskAssessmentType = '{{ riskAssessmentType }}'
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND security_monitoring_conditions_id = '{{ security_monitoring_conditions_id }}' -- required
+AND risk_assessment_type = '{{ risk_assessment_type }}'
 ;
 ```
 </TabItem>
@@ -339,11 +339,11 @@ totalDeployedResources,
 totalMonitoredResources,
 updateTime
 FROM google.apigee.security_monitoring_conditions
-WHERE organizationsId = '{{ organizationsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND riskAssessmentType = '{{ riskAssessmentType }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND risk_assessment_type = '{{ risk_assessment_type }}'
 ;
 ```
 </TabItem>
@@ -372,8 +372,8 @@ data__name,
 data__profile,
 data__riskAssessmentType,
 data__scope,
-organizationsId,
-securityMonitoringConditionId
+organizations_id,
+security_monitoring_condition_id
 )
 SELECT 
 '{{ apiHubGateway }}',
@@ -383,8 +383,8 @@ SELECT
 '{{ profile }}',
 '{{ riskAssessmentType }}',
 '{{ scope }}',
-'{{ organizationsId }}',
-'{{ securityMonitoringConditionId }}'
+'{{ organizations_id }}',
+'{{ security_monitoring_condition_id }}'
 RETURNING
 name,
 apiHubGateway,
@@ -405,8 +405,8 @@ updateTime
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: security_monitoring_conditions
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the security_monitoring_conditions resource.
     - name: apiHubGateway
       value: "{{ apiHubGateway }}"
@@ -440,8 +440,8 @@ updateTime
       value: "{{ scope }}"
       description: |
         Optional. Scope of the security monitoring condition. When RiskAssessmentType is APIGEE, the scope should be set to the environment of the resources. When RiskAssessmentType is API_HUB, the scope should not be set.
-    - name: securityMonitoringConditionId
-      value: "{{ securityMonitoringConditionId }}"
+    - name: security_monitoring_condition_id
+      value: "{{ security_monitoring_condition_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -471,9 +471,9 @@ data__profile = '{{ profile }}',
 data__riskAssessmentType = '{{ riskAssessmentType }}',
 data__scope = '{{ scope }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND securityMonitoringConditionsId = '{{ securityMonitoringConditionsId }}' --required
-AND updateMask = '{{ updateMask}}'
+organizations_id = '{{ organizations_id }}' --required
+AND security_monitoring_conditions_id = '{{ security_monitoring_conditions_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 apiHubGateway,
@@ -505,9 +505,9 @@ Delete a security monitoring condition.
 
 ```sql
 DELETE FROM google.apigee.security_monitoring_conditions
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND securityMonitoringConditionsId = '{{ securityMonitoringConditionsId }}' --required
-AND riskAssessmentType = '{{ riskAssessmentType }}'
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND security_monitoring_conditions_id = '{{ security_monitoring_conditions_id }}' --required
+AND risk_assessment_type = '{{ risk_assessment_type }}'
 ;
 ```
 </TabItem>

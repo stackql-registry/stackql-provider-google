@@ -222,22 +222,22 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#folders_time_series_list"><CopyableCode code="folders_time_series_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a></td>
-    <td><a href="#parameter-aggregation.alignmentPeriod"><code>aggregation.alignmentPeriod</code></a>, <a href="#parameter-aggregation.crossSeriesReducer"><code>aggregation.crossSeriesReducer</code></a>, <a href="#parameter-aggregation.groupByFields"><code>aggregation.groupByFields</code></a>, <a href="#parameter-aggregation.perSeriesAligner"><code>aggregation.perSeriesAligner</code></a>, <a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-interval.endTime"><code>interval.endTime</code></a>, <a href="#parameter-interval.startTime"><code>interval.startTime</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-secondaryAggregation.alignmentPeriod"><code>secondaryAggregation.alignmentPeriod</code></a>, <a href="#parameter-secondaryAggregation.crossSeriesReducer"><code>secondaryAggregation.crossSeriesReducer</code></a>, <a href="#parameter-secondaryAggregation.groupByFields"><code>secondaryAggregation.groupByFields</code></a>, <a href="#parameter-secondaryAggregation.perSeriesAligner"><code>secondaryAggregation.perSeriesAligner</code></a>, <a href="#parameter-view"><code>view</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a></td>
+    <td><a href="#parameter-aggregation.alignment_period"><code>aggregation.alignment_period</code></a>, <a href="#parameter-aggregation.cross_series_reducer"><code>aggregation.cross_series_reducer</code></a>, <a href="#parameter-aggregation.group_by_fields"><code>aggregation.group_by_fields</code></a>, <a href="#parameter-aggregation.per_series_aligner"><code>aggregation.per_series_aligner</code></a>, <a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-interval.end_time"><code>interval.end_time</code></a>, <a href="#parameter-interval.start_time"><code>interval.start_time</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-secondary_aggregation.alignment_period"><code>secondary_aggregation.alignment_period</code></a>, <a href="#parameter-secondary_aggregation.cross_series_reducer"><code>secondary_aggregation.cross_series_reducer</code></a>, <a href="#parameter-secondary_aggregation.group_by_fields"><code>secondary_aggregation.group_by_fields</code></a>, <a href="#parameter-secondary_aggregation.per_series_aligner"><code>secondary_aggregation.per_series_aligner</code></a>, <a href="#parameter-view"><code>view</code></a></td>
     <td>Lists time series that match a filter.</td>
 </tr>
 <tr>
     <td><a href="#organizations_time_series_list"><CopyableCode code="organizations_time_series_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
-    <td><a href="#parameter-aggregation.alignmentPeriod"><code>aggregation.alignmentPeriod</code></a>, <a href="#parameter-aggregation.crossSeriesReducer"><code>aggregation.crossSeriesReducer</code></a>, <a href="#parameter-aggregation.groupByFields"><code>aggregation.groupByFields</code></a>, <a href="#parameter-aggregation.perSeriesAligner"><code>aggregation.perSeriesAligner</code></a>, <a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-interval.endTime"><code>interval.endTime</code></a>, <a href="#parameter-interval.startTime"><code>interval.startTime</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-secondaryAggregation.alignmentPeriod"><code>secondaryAggregation.alignmentPeriod</code></a>, <a href="#parameter-secondaryAggregation.crossSeriesReducer"><code>secondaryAggregation.crossSeriesReducer</code></a>, <a href="#parameter-secondaryAggregation.groupByFields"><code>secondaryAggregation.groupByFields</code></a>, <a href="#parameter-secondaryAggregation.perSeriesAligner"><code>secondaryAggregation.perSeriesAligner</code></a>, <a href="#parameter-view"><code>view</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
+    <td><a href="#parameter-aggregation.alignment_period"><code>aggregation.alignment_period</code></a>, <a href="#parameter-aggregation.cross_series_reducer"><code>aggregation.cross_series_reducer</code></a>, <a href="#parameter-aggregation.group_by_fields"><code>aggregation.group_by_fields</code></a>, <a href="#parameter-aggregation.per_series_aligner"><code>aggregation.per_series_aligner</code></a>, <a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-interval.end_time"><code>interval.end_time</code></a>, <a href="#parameter-interval.start_time"><code>interval.start_time</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-secondary_aggregation.alignment_period"><code>secondary_aggregation.alignment_period</code></a>, <a href="#parameter-secondary_aggregation.cross_series_reducer"><code>secondary_aggregation.cross_series_reducer</code></a>, <a href="#parameter-secondary_aggregation.group_by_fields"><code>secondary_aggregation.group_by_fields</code></a>, <a href="#parameter-secondary_aggregation.per_series_aligner"><code>secondary_aggregation.per_series_aligner</code></a>, <a href="#parameter-view"><code>view</code></a></td>
     <td>Lists time series that match a filter.</td>
 </tr>
 <tr>
     <td><a href="#projects_time_series_list"><CopyableCode code="projects_time_series_list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td><a href="#parameter-aggregation.alignmentPeriod"><code>aggregation.alignmentPeriod</code></a>, <a href="#parameter-aggregation.crossSeriesReducer"><code>aggregation.crossSeriesReducer</code></a>, <a href="#parameter-aggregation.groupByFields"><code>aggregation.groupByFields</code></a>, <a href="#parameter-aggregation.perSeriesAligner"><code>aggregation.perSeriesAligner</code></a>, <a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-interval.endTime"><code>interval.endTime</code></a>, <a href="#parameter-interval.startTime"><code>interval.startTime</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-secondaryAggregation.alignmentPeriod"><code>secondaryAggregation.alignmentPeriod</code></a>, <a href="#parameter-secondaryAggregation.crossSeriesReducer"><code>secondaryAggregation.crossSeriesReducer</code></a>, <a href="#parameter-secondaryAggregation.groupByFields"><code>secondaryAggregation.groupByFields</code></a>, <a href="#parameter-secondaryAggregation.perSeriesAligner"><code>secondaryAggregation.perSeriesAligner</code></a>, <a href="#parameter-view"><code>view</code></a></td>
+    <td><a href="#parameter-aggregation.alignment_period"><code>aggregation.alignment_period</code></a>, <a href="#parameter-aggregation.cross_series_reducer"><code>aggregation.cross_series_reducer</code></a>, <a href="#parameter-aggregation.group_by_fields"><code>aggregation.group_by_fields</code></a>, <a href="#parameter-aggregation.per_series_aligner"><code>aggregation.per_series_aligner</code></a>, <a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-interval.end_time"><code>interval.end_time</code></a>, <a href="#parameter-interval.start_time"><code>interval.start_time</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-secondary_aggregation.alignment_period"><code>secondary_aggregation.alignment_period</code></a>, <a href="#parameter-secondary_aggregation.cross_series_reducer"><code>secondary_aggregation.cross_series_reducer</code></a>, <a href="#parameter-secondary_aggregation.group_by_fields"><code>secondary_aggregation.group_by_fields</code></a>, <a href="#parameter-secondary_aggregation.per_series_aligner"><code>secondary_aggregation.per_series_aligner</code></a>, <a href="#parameter-view"><code>view</code></a></td>
     <td>Lists time series that match a filter.</td>
 </tr>
 <tr>
@@ -270,90 +270,90 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-foldersId">
-    <td><CopyableCode code="foldersId" /></td>
+<tr id="parameter-folders_id">
+    <td><CopyableCode code="folders_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: foldersId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-aggregation.alignmentPeriod">
-    <td><CopyableCode code="aggregation.alignmentPeriod" /></td>
+<tr id="parameter-aggregation.alignment_period">
+    <td><CopyableCode code="aggregation.alignment_period" /></td>
     <td><code>string (google-duration)</code></td>
-    <td></td>
+    <td> (wire: aggregation.alignmentPeriod)</td>
 </tr>
-<tr id="parameter-aggregation.crossSeriesReducer">
-    <td><CopyableCode code="aggregation.crossSeriesReducer" /></td>
+<tr id="parameter-aggregation.cross_series_reducer">
+    <td><CopyableCode code="aggregation.cross_series_reducer" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: aggregation.crossSeriesReducer)</td>
 </tr>
-<tr id="parameter-aggregation.groupByFields">
-    <td><CopyableCode code="aggregation.groupByFields" /></td>
+<tr id="parameter-aggregation.group_by_fields">
+    <td><CopyableCode code="aggregation.group_by_fields" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: aggregation.groupByFields)</td>
 </tr>
-<tr id="parameter-aggregation.perSeriesAligner">
-    <td><CopyableCode code="aggregation.perSeriesAligner" /></td>
+<tr id="parameter-aggregation.per_series_aligner">
+    <td><CopyableCode code="aggregation.per_series_aligner" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: aggregation.perSeriesAligner)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-interval.endTime">
-    <td><CopyableCode code="interval.endTime" /></td>
+<tr id="parameter-interval.end_time">
+    <td><CopyableCode code="interval.end_time" /></td>
     <td><code>string (google-datetime)</code></td>
-    <td></td>
+    <td> (wire: interval.endTime)</td>
 </tr>
-<tr id="parameter-interval.startTime">
-    <td><CopyableCode code="interval.startTime" /></td>
+<tr id="parameter-interval.start_time">
+    <td><CopyableCode code="interval.start_time" /></td>
     <td><code>string (google-datetime)</code></td>
-    <td></td>
+    <td> (wire: interval.startTime)</td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-secondaryAggregation.alignmentPeriod">
-    <td><CopyableCode code="secondaryAggregation.alignmentPeriod" /></td>
+<tr id="parameter-secondary_aggregation.alignment_period">
+    <td><CopyableCode code="secondary_aggregation.alignment_period" /></td>
     <td><code>string (google-duration)</code></td>
-    <td></td>
+    <td> (wire: secondaryAggregation.alignmentPeriod)</td>
 </tr>
-<tr id="parameter-secondaryAggregation.crossSeriesReducer">
-    <td><CopyableCode code="secondaryAggregation.crossSeriesReducer" /></td>
+<tr id="parameter-secondary_aggregation.cross_series_reducer">
+    <td><CopyableCode code="secondary_aggregation.cross_series_reducer" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: secondaryAggregation.crossSeriesReducer)</td>
 </tr>
-<tr id="parameter-secondaryAggregation.groupByFields">
-    <td><CopyableCode code="secondaryAggregation.groupByFields" /></td>
+<tr id="parameter-secondary_aggregation.group_by_fields">
+    <td><CopyableCode code="secondary_aggregation.group_by_fields" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: secondaryAggregation.groupByFields)</td>
 </tr>
-<tr id="parameter-secondaryAggregation.perSeriesAligner">
-    <td><CopyableCode code="secondaryAggregation.perSeriesAligner" /></td>
+<tr id="parameter-secondary_aggregation.per_series_aligner">
+    <td><CopyableCode code="secondary_aggregation.per_series_aligner" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: secondaryAggregation.perSeriesAligner)</td>
 </tr>
 <tr id="parameter-view">
     <td><CopyableCode code="view" /></td>
@@ -388,21 +388,21 @@ resource,
 unit,
 valueType
 FROM google.monitoring.time_series
-WHERE foldersId = '{{ foldersId }}' -- required
-AND aggregation.alignmentPeriod = '{{ aggregation.alignmentPeriod }}'
-AND aggregation.crossSeriesReducer = '{{ aggregation.crossSeriesReducer }}'
-AND aggregation.groupByFields = '{{ aggregation.groupByFields }}'
-AND aggregation.perSeriesAligner = '{{ aggregation.perSeriesAligner }}'
+WHERE folders_id = '{{ folders_id }}' -- required
+AND aggregation.alignment_period = '{{ aggregation.alignment_period }}'
+AND aggregation.cross_series_reducer = '{{ aggregation.cross_series_reducer }}'
+AND aggregation.group_by_fields = '{{ aggregation.group_by_fields }}'
+AND aggregation.per_series_aligner = '{{ aggregation.per_series_aligner }}'
 AND filter = '{{ filter }}'
-AND interval.endTime = '{{ interval.endTime }}'
-AND interval.startTime = '{{ interval.startTime }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND secondaryAggregation.alignmentPeriod = '{{ secondaryAggregation.alignmentPeriod }}'
-AND secondaryAggregation.crossSeriesReducer = '{{ secondaryAggregation.crossSeriesReducer }}'
-AND secondaryAggregation.groupByFields = '{{ secondaryAggregation.groupByFields }}'
-AND secondaryAggregation.perSeriesAligner = '{{ secondaryAggregation.perSeriesAligner }}'
+AND interval.end_time = '{{ interval.end_time }}'
+AND interval.start_time = '{{ interval.start_time }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND secondary_aggregation.alignment_period = '{{ secondary_aggregation.alignment_period }}'
+AND secondary_aggregation.cross_series_reducer = '{{ secondary_aggregation.cross_series_reducer }}'
+AND secondary_aggregation.group_by_fields = '{{ secondary_aggregation.group_by_fields }}'
+AND secondary_aggregation.per_series_aligner = '{{ secondary_aggregation.per_series_aligner }}'
 AND view = '{{ view }}'
 ;
 ```
@@ -422,21 +422,21 @@ resource,
 unit,
 valueType
 FROM google.monitoring.time_series
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND aggregation.alignmentPeriod = '{{ aggregation.alignmentPeriod }}'
-AND aggregation.crossSeriesReducer = '{{ aggregation.crossSeriesReducer }}'
-AND aggregation.groupByFields = '{{ aggregation.groupByFields }}'
-AND aggregation.perSeriesAligner = '{{ aggregation.perSeriesAligner }}'
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND aggregation.alignment_period = '{{ aggregation.alignment_period }}'
+AND aggregation.cross_series_reducer = '{{ aggregation.cross_series_reducer }}'
+AND aggregation.group_by_fields = '{{ aggregation.group_by_fields }}'
+AND aggregation.per_series_aligner = '{{ aggregation.per_series_aligner }}'
 AND filter = '{{ filter }}'
-AND interval.endTime = '{{ interval.endTime }}'
-AND interval.startTime = '{{ interval.startTime }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND secondaryAggregation.alignmentPeriod = '{{ secondaryAggregation.alignmentPeriod }}'
-AND secondaryAggregation.crossSeriesReducer = '{{ secondaryAggregation.crossSeriesReducer }}'
-AND secondaryAggregation.groupByFields = '{{ secondaryAggregation.groupByFields }}'
-AND secondaryAggregation.perSeriesAligner = '{{ secondaryAggregation.perSeriesAligner }}'
+AND interval.end_time = '{{ interval.end_time }}'
+AND interval.start_time = '{{ interval.start_time }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND secondary_aggregation.alignment_period = '{{ secondary_aggregation.alignment_period }}'
+AND secondary_aggregation.cross_series_reducer = '{{ secondary_aggregation.cross_series_reducer }}'
+AND secondary_aggregation.group_by_fields = '{{ secondary_aggregation.group_by_fields }}'
+AND secondary_aggregation.per_series_aligner = '{{ secondary_aggregation.per_series_aligner }}'
 AND view = '{{ view }}'
 ;
 ```
@@ -457,20 +457,20 @@ unit,
 valueType
 FROM google.monitoring.time_series
 WHERE projectsId = '{{ projectsId }}' -- required
-AND aggregation.alignmentPeriod = '{{ aggregation.alignmentPeriod }}'
-AND aggregation.crossSeriesReducer = '{{ aggregation.crossSeriesReducer }}'
-AND aggregation.groupByFields = '{{ aggregation.groupByFields }}'
-AND aggregation.perSeriesAligner = '{{ aggregation.perSeriesAligner }}'
+AND aggregation.alignment_period = '{{ aggregation.alignment_period }}'
+AND aggregation.cross_series_reducer = '{{ aggregation.cross_series_reducer }}'
+AND aggregation.group_by_fields = '{{ aggregation.group_by_fields }}'
+AND aggregation.per_series_aligner = '{{ aggregation.per_series_aligner }}'
 AND filter = '{{ filter }}'
-AND interval.endTime = '{{ interval.endTime }}'
-AND interval.startTime = '{{ interval.startTime }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND secondaryAggregation.alignmentPeriod = '{{ secondaryAggregation.alignmentPeriod }}'
-AND secondaryAggregation.crossSeriesReducer = '{{ secondaryAggregation.crossSeriesReducer }}'
-AND secondaryAggregation.groupByFields = '{{ secondaryAggregation.groupByFields }}'
-AND secondaryAggregation.perSeriesAligner = '{{ secondaryAggregation.perSeriesAligner }}'
+AND interval.end_time = '{{ interval.end_time }}'
+AND interval.start_time = '{{ interval.start_time }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND secondary_aggregation.alignment_period = '{{ secondary_aggregation.alignment_period }}'
+AND secondary_aggregation.cross_series_reducer = '{{ secondary_aggregation.cross_series_reducer }}'
+AND secondary_aggregation.group_by_fields = '{{ secondary_aggregation.group_by_fields }}'
+AND secondary_aggregation.per_series_aligner = '{{ secondary_aggregation.per_series_aligner }}'
 AND view = '{{ view }}'
 ;
 ```
@@ -535,6 +535,8 @@ SELECT
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_time_series_query"

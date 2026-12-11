@@ -18,7 +18,7 @@ dns service documentation.
 
 :::info[Service Summary]
 
-total resources: __10__  
+total resources: __13__  
 
 :::
 
@@ -27,11 +27,14 @@ total resources: __10__
 <div class="providerDocColumn">
 <a href="/services/dns/changes/">changes</a><br />
 <a href="/services/dns/dns_keys/">dns_keys</a><br />
+<a href="/services/dns/locations/">locations</a><br />
 <a href="/services/dns/managed_zone_operations/">managed_zone_operations</a><br />
 <a href="/services/dns/managed_zones/">managed_zones</a><br />
-<a href="/services/dns/managed_zones_iam_policies/">managed_zones_iam_policies</a>
+<a href="/services/dns/managed_zones_iam_policies/">managed_zones_iam_policies</a><br />
+<a href="/services/dns/operations/">operations</a>
 </div>
 <div class="providerDocColumn">
+<a href="/services/dns/outbound_endpoints/">outbound_endpoints</a><br />
 <a href="/services/dns/policies/">policies</a><br />
 <a href="/services/dns/projects/">projects</a><br />
 <a href="/services/dns/resource_record_sets/">resource_record_sets</a><br />

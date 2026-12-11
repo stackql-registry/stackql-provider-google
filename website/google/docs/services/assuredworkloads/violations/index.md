@@ -53,102 +53,117 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="name" /></td>
     <td><code>string</code></td>
-    <td>Output only. Immutable. Name of the Violation. Format: organizations/&#123;organization&#125;/locations/&#123;location&#125;/workloads/&#123;workload_id&#125;/violations/&#123;violations_id&#125;</td>
+    <td>Output only. Immutable. The resource name of the violation. Format: `organizations/&#123;organization&#125;/locations/&#123;location&#125;/workloads/&#123;workload_id&#125;/violations/&#123;violations_id&#125;`</td>
 </tr>
 <tr>
     <td><CopyableCode code="acknowledged" /></td>
     <td><code>boolean</code></td>
-    <td>A boolean that indicates if the violation is acknowledged</td>
+    <td>Whether the violation has been acknowledged.</td>
 </tr>
 <tr>
     <td><CopyableCode code="acknowledgementTime" /></td>
     <td><code>string (google-datetime)</code></td>
-    <td>Optional. Timestamp when this violation was acknowledged first. Check exception_contexts to find the last time the violation was acknowledged when there are more than one violations. This field will be absent when acknowledged field is marked as false.</td>
+    <td>Optional. The time when the violation was first acknowledged. To find the most recent time that the violation was acknowledged, check `exception_contexts`. This field is absent when `acknowledged` is `false`.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="affectedFrameworks" /></td>
+    <td><code>array</code></td>
+    <td>Output only. The IDs of the compliance frameworks that are affected by this violation. For example, `builtin-fedramp-high`. This field is only populated when using `VIOLATION_VIEW_DATA_BOUNDARY`.</td>
 </tr>
 <tr>
     <td><CopyableCode code="associatedOrgPolicyViolationId" /></td>
     <td><code>string</code></td>
-    <td>Optional. Output only. Violation Id of the org-policy violation due to which the resource violation is caused. Empty for org-policy violations.</td>
+    <td>Optional. Output only. For resource violations, the ID of the organization policy violation that caused this resource violation. This field is empty for organization policy violations.</td>
 </tr>
 <tr>
     <td><CopyableCode code="auditLogLink" /></td>
     <td><code>string</code></td>
-    <td>Output only. Immutable. Audit Log Link for violated resource Format: https://console.cloud.google.com/logs/query;query=&#123;logName&#125;&#123;protoPayload.resourceName&#125;&#123;timeRange&#125;&#123;folder&#125;</td>
+    <td>Output only. Immutable. A link to the Cloud Audit Logs entries for the violated resource. Format: `https://console.cloud.google.com/logs/query;query=&#123;logName&#125;&#123;protoPayload.resourceName&#125;&#123;timeRange&#125;&#123;folder&#125;`</td>
 </tr>
 <tr>
     <td><CopyableCode code="beginTime" /></td>
     <td><code>string (google-datetime)</code></td>
-    <td>Output only. Time of the event which triggered the Violation.</td>
+    <td>Output only. The time of the event that triggered the violation.</td>
 </tr>
 <tr>
     <td><CopyableCode code="category" /></td>
     <td><code>string</code></td>
-    <td>Output only. Category under which this violation is mapped. e.g. Location, Service Usage, Access, Encryption, etc.</td>
+    <td>Output only. The category that the violation is mapped to. For example, `Location`, `Service Usage`, `Access`, or `Encryption`.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="childResourceViolationCount" /></td>
+    <td><code>integer (int32)</code></td>
+    <td>Optional. Output only. For organization policy violations, the number of resource violations that are associated with this violation. This field is `0` for resource violations.</td>
 </tr>
 <tr>
     <td><CopyableCode code="description" /></td>
     <td><code>string</code></td>
-    <td>Output only. Description for the Violation. e.g. OrgPolicy gcp.resourceLocations has non compliant value.</td>
+    <td>Output only. A description of the violation. For example, `OrgPolicy gcp.resourceLocations has non compliant value.`</td>
 </tr>
 <tr>
     <td><CopyableCode code="exceptionAuditLogLink" /></td>
     <td><code>string</code></td>
-    <td>Output only. Immutable. Audit Log link to find business justification provided for violation exception. Format: https://console.cloud.google.com/logs/query;query=&#123;logName&#125;&#123;protoPayload.resourceName&#125;&#123;protoPayload.methodName&#125;&#123;timeRange&#125;&#123;organization&#125;</td>
+    <td>Output only. Immutable. A link to the Cloud Audit Logs entries that contain the business justification that was provided when the violation was acknowledged. Format: `https://console.cloud.google.com/logs/query;query=&#123;logName&#125;&#123;protoPayload.resourceName&#125;&#123;protoPayload.methodName&#125;&#123;timeRange&#125;&#123;organization&#125;`</td>
 </tr>
 <tr>
     <td><CopyableCode code="exceptionContexts" /></td>
     <td><code>array</code></td>
-    <td>Output only. List of all the exception detail added for the violation.</td>
+    <td>Output only. The details of all of the acknowledgements (exceptions) for the violation.</td>
 </tr>
 <tr>
     <td><CopyableCode code="nonCompliantOrgPolicy" /></td>
     <td><code>string</code></td>
-    <td>Output only. Immutable. Name of the OrgPolicy which was modified with non-compliant change and resulted this violation. Format: projects/&#123;project_number&#125;/policies/&#123;constraint_name&#125; folders/&#123;folder_id&#125;/policies/&#123;constraint_name&#125; organizations/&#123;organization_id&#125;/policies/&#123;constraint_name&#125;</td>
+    <td>Output only. Immutable. The name of the organization policy that was modified with a non-compliant change and resulted in this violation. Formats: * `projects/&#123;project_number&#125;/policies/&#123;constraint_name&#125;` * `folders/&#123;folder_id&#125;/policies/&#123;constraint_name&#125;` * `organizations/&#123;organization_id&#125;/policies/&#123;constraint_name&#125;`</td>
 </tr>
 <tr>
     <td><CopyableCode code="orgPolicyConstraint" /></td>
     <td><code>string</code></td>
-    <td>Output only. Immutable. The org-policy-constraint that was incorrectly changed, which resulted in this violation.</td>
+    <td>Output only. Immutable. Deprecated: This field is deprecated and might be removed in a future version of the API. Use `non_compliant_org_policy` instead, which contains the full resource name of the organization policy, including the constraint name. The organization policy constraint that was changed in a non-compliant way, which resulted in this violation.</td>
 </tr>
 <tr>
     <td><CopyableCode code="parentProjectNumber" /></td>
     <td><code>string</code></td>
-    <td>Optional. Output only. Parent project number where resource is present. Empty for org-policy violations.</td>
+    <td>Optional. Output only. For resource violations, the number of the project that contains the non-compliant resource. This field is empty for organization policy violations.</td>
 </tr>
 <tr>
     <td><CopyableCode code="remediation" /></td>
     <td><code>object</code></td>
-    <td>Output only. Compliance violation remediation (id: GoogleCloudAssuredworkloadsV1ViolationRemediation)</td>
+    <td>Output only. The remediation guidance for the violation. (id: GoogleCloudAssuredworkloadsV1ViolationRemediation)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="remediationMarkdown" /></td>
+    <td><code>string</code></td>
+    <td>Output only. The remediation instructions for the violation, in Markdown format. This field is only populated by `GetViolation` when using `VIOLATION_VIEW_DATA_BOUNDARY`. When this field isn't populated, see `remediation` instead.</td>
 </tr>
 <tr>
     <td><CopyableCode code="resolveTime" /></td>
     <td><code>string (google-datetime)</code></td>
-    <td>Output only. Time of the event which fixed the Violation. If the violation is ACTIVE this will be empty.</td>
+    <td>Output only. The time of the event that resolved the violation. This field is empty if the violation is unresolved.</td>
 </tr>
 <tr>
     <td><CopyableCode code="resourceName" /></td>
     <td><code>string</code></td>
-    <td>Optional. Output only. Name of the resource like //storage.googleapis.com/myprojectxyz-testbucket. Empty for org-policy violations.</td>
+    <td>Optional. Output only. For resource violations, the full resource name of the non-compliant resource. For example, `//storage.googleapis.com/myprojectxyz-testbucket`. This field is empty for organization policy violations.</td>
 </tr>
 <tr>
     <td><CopyableCode code="resourceType" /></td>
     <td><code>string</code></td>
-    <td>Optional. Output only. Type of the resource like compute.googleapis.com/Disk, etc. Empty for org-policy violations.</td>
+    <td>Optional. Output only. For resource violations, the type of the non-compliant resource. For example, `compute.googleapis.com/Disk`. This field is empty for organization policy violations.</td>
 </tr>
 <tr>
     <td><CopyableCode code="state" /></td>
     <td><code>string</code></td>
-    <td>Output only. State of the violation (STATE_UNSPECIFIED, RESOLVED, UNRESOLVED, EXCEPTION)</td>
+    <td>Output only. The state of the violation. (STATE_UNSPECIFIED, RESOLVED, UNRESOLVED, EXCEPTION)</td>
 </tr>
 <tr>
     <td><CopyableCode code="updateTime" /></td>
     <td><code>string (google-datetime)</code></td>
-    <td>Output only. The last time when the Violation record was updated.</td>
+    <td>Output only. The time when the violation record was last updated.</td>
 </tr>
 <tr>
     <td><CopyableCode code="violationType" /></td>
     <td><code>string</code></td>
-    <td>Output only. Type of the violation (VIOLATION_TYPE_UNSPECIFIED, ORG_POLICY, RESOURCE)</td>
+    <td>Output only. The type of the violation. (VIOLATION_TYPE_UNSPECIFIED, ORG_POLICY, RESOURCE)</td>
 </tr>
 </tbody>
 </table>
@@ -167,102 +182,117 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="name" /></td>
     <td><code>string</code></td>
-    <td>Output only. Immutable. Name of the Violation. Format: organizations/&#123;organization&#125;/locations/&#123;location&#125;/workloads/&#123;workload_id&#125;/violations/&#123;violations_id&#125;</td>
+    <td>Output only. Immutable. The resource name of the violation. Format: `organizations/&#123;organization&#125;/locations/&#123;location&#125;/workloads/&#123;workload_id&#125;/violations/&#123;violations_id&#125;`</td>
 </tr>
 <tr>
     <td><CopyableCode code="acknowledged" /></td>
     <td><code>boolean</code></td>
-    <td>A boolean that indicates if the violation is acknowledged</td>
+    <td>Whether the violation has been acknowledged.</td>
 </tr>
 <tr>
     <td><CopyableCode code="acknowledgementTime" /></td>
     <td><code>string (google-datetime)</code></td>
-    <td>Optional. Timestamp when this violation was acknowledged first. Check exception_contexts to find the last time the violation was acknowledged when there are more than one violations. This field will be absent when acknowledged field is marked as false.</td>
+    <td>Optional. The time when the violation was first acknowledged. To find the most recent time that the violation was acknowledged, check `exception_contexts`. This field is absent when `acknowledged` is `false`.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="affectedFrameworks" /></td>
+    <td><code>array</code></td>
+    <td>Output only. The IDs of the compliance frameworks that are affected by this violation. For example, `builtin-fedramp-high`. This field is only populated when using `VIOLATION_VIEW_DATA_BOUNDARY`.</td>
 </tr>
 <tr>
     <td><CopyableCode code="associatedOrgPolicyViolationId" /></td>
     <td><code>string</code></td>
-    <td>Optional. Output only. Violation Id of the org-policy violation due to which the resource violation is caused. Empty for org-policy violations.</td>
+    <td>Optional. Output only. For resource violations, the ID of the organization policy violation that caused this resource violation. This field is empty for organization policy violations.</td>
 </tr>
 <tr>
     <td><CopyableCode code="auditLogLink" /></td>
     <td><code>string</code></td>
-    <td>Output only. Immutable. Audit Log Link for violated resource Format: https://console.cloud.google.com/logs/query;query=&#123;logName&#125;&#123;protoPayload.resourceName&#125;&#123;timeRange&#125;&#123;folder&#125;</td>
+    <td>Output only. Immutable. A link to the Cloud Audit Logs entries for the violated resource. Format: `https://console.cloud.google.com/logs/query;query=&#123;logName&#125;&#123;protoPayload.resourceName&#125;&#123;timeRange&#125;&#123;folder&#125;`</td>
 </tr>
 <tr>
     <td><CopyableCode code="beginTime" /></td>
     <td><code>string (google-datetime)</code></td>
-    <td>Output only. Time of the event which triggered the Violation.</td>
+    <td>Output only. The time of the event that triggered the violation.</td>
 </tr>
 <tr>
     <td><CopyableCode code="category" /></td>
     <td><code>string</code></td>
-    <td>Output only. Category under which this violation is mapped. e.g. Location, Service Usage, Access, Encryption, etc.</td>
+    <td>Output only. The category that the violation is mapped to. For example, `Location`, `Service Usage`, `Access`, or `Encryption`.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="childResourceViolationCount" /></td>
+    <td><code>integer (int32)</code></td>
+    <td>Optional. Output only. For organization policy violations, the number of resource violations that are associated with this violation. This field is `0` for resource violations.</td>
 </tr>
 <tr>
     <td><CopyableCode code="description" /></td>
     <td><code>string</code></td>
-    <td>Output only. Description for the Violation. e.g. OrgPolicy gcp.resourceLocations has non compliant value.</td>
+    <td>Output only. A description of the violation. For example, `OrgPolicy gcp.resourceLocations has non compliant value.`</td>
 </tr>
 <tr>
     <td><CopyableCode code="exceptionAuditLogLink" /></td>
     <td><code>string</code></td>
-    <td>Output only. Immutable. Audit Log link to find business justification provided for violation exception. Format: https://console.cloud.google.com/logs/query;query=&#123;logName&#125;&#123;protoPayload.resourceName&#125;&#123;protoPayload.methodName&#125;&#123;timeRange&#125;&#123;organization&#125;</td>
+    <td>Output only. Immutable. A link to the Cloud Audit Logs entries that contain the business justification that was provided when the violation was acknowledged. Format: `https://console.cloud.google.com/logs/query;query=&#123;logName&#125;&#123;protoPayload.resourceName&#125;&#123;protoPayload.methodName&#125;&#123;timeRange&#125;&#123;organization&#125;`</td>
 </tr>
 <tr>
     <td><CopyableCode code="exceptionContexts" /></td>
     <td><code>array</code></td>
-    <td>Output only. List of all the exception detail added for the violation.</td>
+    <td>Output only. The details of all of the acknowledgements (exceptions) for the violation.</td>
 </tr>
 <tr>
     <td><CopyableCode code="nonCompliantOrgPolicy" /></td>
     <td><code>string</code></td>
-    <td>Output only. Immutable. Name of the OrgPolicy which was modified with non-compliant change and resulted this violation. Format: projects/&#123;project_number&#125;/policies/&#123;constraint_name&#125; folders/&#123;folder_id&#125;/policies/&#123;constraint_name&#125; organizations/&#123;organization_id&#125;/policies/&#123;constraint_name&#125;</td>
+    <td>Output only. Immutable. The name of the organization policy that was modified with a non-compliant change and resulted in this violation. Formats: * `projects/&#123;project_number&#125;/policies/&#123;constraint_name&#125;` * `folders/&#123;folder_id&#125;/policies/&#123;constraint_name&#125;` * `organizations/&#123;organization_id&#125;/policies/&#123;constraint_name&#125;`</td>
 </tr>
 <tr>
     <td><CopyableCode code="orgPolicyConstraint" /></td>
     <td><code>string</code></td>
-    <td>Output only. Immutable. The org-policy-constraint that was incorrectly changed, which resulted in this violation.</td>
+    <td>Output only. Immutable. Deprecated: This field is deprecated and might be removed in a future version of the API. Use `non_compliant_org_policy` instead, which contains the full resource name of the organization policy, including the constraint name. The organization policy constraint that was changed in a non-compliant way, which resulted in this violation.</td>
 </tr>
 <tr>
     <td><CopyableCode code="parentProjectNumber" /></td>
     <td><code>string</code></td>
-    <td>Optional. Output only. Parent project number where resource is present. Empty for org-policy violations.</td>
+    <td>Optional. Output only. For resource violations, the number of the project that contains the non-compliant resource. This field is empty for organization policy violations.</td>
 </tr>
 <tr>
     <td><CopyableCode code="remediation" /></td>
     <td><code>object</code></td>
-    <td>Output only. Compliance violation remediation (id: GoogleCloudAssuredworkloadsV1ViolationRemediation)</td>
+    <td>Output only. The remediation guidance for the violation. (id: GoogleCloudAssuredworkloadsV1ViolationRemediation)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="remediationMarkdown" /></td>
+    <td><code>string</code></td>
+    <td>Output only. The remediation instructions for the violation, in Markdown format. This field is only populated by `GetViolation` when using `VIOLATION_VIEW_DATA_BOUNDARY`. When this field isn't populated, see `remediation` instead.</td>
 </tr>
 <tr>
     <td><CopyableCode code="resolveTime" /></td>
     <td><code>string (google-datetime)</code></td>
-    <td>Output only. Time of the event which fixed the Violation. If the violation is ACTIVE this will be empty.</td>
+    <td>Output only. The time of the event that resolved the violation. This field is empty if the violation is unresolved.</td>
 </tr>
 <tr>
     <td><CopyableCode code="resourceName" /></td>
     <td><code>string</code></td>
-    <td>Optional. Output only. Name of the resource like //storage.googleapis.com/myprojectxyz-testbucket. Empty for org-policy violations.</td>
+    <td>Optional. Output only. For resource violations, the full resource name of the non-compliant resource. For example, `//storage.googleapis.com/myprojectxyz-testbucket`. This field is empty for organization policy violations.</td>
 </tr>
 <tr>
     <td><CopyableCode code="resourceType" /></td>
     <td><code>string</code></td>
-    <td>Optional. Output only. Type of the resource like compute.googleapis.com/Disk, etc. Empty for org-policy violations.</td>
+    <td>Optional. Output only. For resource violations, the type of the non-compliant resource. For example, `compute.googleapis.com/Disk`. This field is empty for organization policy violations.</td>
 </tr>
 <tr>
     <td><CopyableCode code="state" /></td>
     <td><code>string</code></td>
-    <td>Output only. State of the violation (STATE_UNSPECIFIED, RESOLVED, UNRESOLVED, EXCEPTION)</td>
+    <td>Output only. The state of the violation. (STATE_UNSPECIFIED, RESOLVED, UNRESOLVED, EXCEPTION)</td>
 </tr>
 <tr>
     <td><CopyableCode code="updateTime" /></td>
     <td><code>string (google-datetime)</code></td>
-    <td>Output only. The last time when the Violation record was updated.</td>
+    <td>Output only. The time when the violation record was last updated.</td>
 </tr>
 <tr>
     <td><CopyableCode code="violationType" /></td>
     <td><code>string</code></td>
-    <td>Output only. Type of the violation (VIOLATION_TYPE_UNSPECIFIED, ORG_POLICY, RESOURCE)</td>
+    <td>Output only. The type of the violation. (VIOLATION_TYPE_UNSPECIFIED, ORG_POLICY, RESOURCE)</td>
 </tr>
 </tbody>
 </table>
@@ -287,15 +317,15 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workloadsId"><code>workloadsId</code></a>, <a href="#parameter-violationsId"><code>violationsId</code></a></td>
-    <td></td>
-    <td>Retrieves Assured Workload Violation based on ID.</td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workloads_id"><code>workloads_id</code></a>, <a href="#parameter-violations_id"><code>violations_id</code></a></td>
+    <td><a href="#parameter-view"><code>view</code></a></td>
+    <td>Retrieves an Assured Workloads violation by its resource name.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workloadsId"><code>workloadsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-interval.endTime"><code>interval.endTime</code></a>, <a href="#parameter-interval.startTime"><code>interval.startTime</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workloads_id"><code>workloads_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-interval.end_time"><code>interval.end_time</code></a>, <a href="#parameter-interval.start_time"><code>interval.start_time</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-view"><code>view</code></a></td>
     <td>Lists the Violations in the AssuredWorkload Environment. Callers may also choose to read across multiple Workloads as per [AIP-159](https://google.aip.dev/159) by using '-' (the hyphen or dash character) as a wildcard character instead of workload-id in the parent. Format `organizations/&#123;org_id&#125;/locations/&#123;location&#125;/workloads/-`</td>
 </tr>
 <tr>
@@ -326,48 +356,73 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-organizationsId">
     <td><CopyableCode code="organizationsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: organizationsId)</td>
 </tr>
 <tr id="parameter-violationsId">
     <td><CopyableCode code="violationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-violations_id">
+    <td><CopyableCode code="violations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: violationsId)</td>
+</tr>
 <tr id="parameter-workloadsId">
     <td><CopyableCode code="workloadsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-workloads_id">
+    <td><CopyableCode code="workloads_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: workloadsId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-interval.endTime">
-    <td><CopyableCode code="interval.endTime" /></td>
+<tr id="parameter-interval.end_time">
+    <td><CopyableCode code="interval.end_time" /></td>
     <td><code>string (google-datetime)</code></td>
-    <td></td>
+    <td> (wire: interval.endTime)</td>
 </tr>
-<tr id="parameter-interval.startTime">
-    <td><CopyableCode code="interval.startTime" /></td>
+<tr id="parameter-interval.start_time">
+    <td><CopyableCode code="interval.start_time" /></td>
     <td><code>string (google-datetime)</code></td>
-    <td></td>
+    <td> (wire: interval.startTime)</td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
+    <td><code>string</code></td>
+    <td> (wire: pageToken)</td>
+</tr>
+<tr id="parameter-view">
+    <td><CopyableCode code="view" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
@@ -385,17 +440,19 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Retrieves Assured Workload Violation based on ID.
+Retrieves an Assured Workloads violation by its resource name.
 
 ```sql
 SELECT
 name,
 acknowledged,
 acknowledgementTime,
+affectedFrameworks,
 associatedOrgPolicyViolationId,
 auditLogLink,
 beginTime,
 category,
+childResourceViolationCount,
 description,
 exceptionAuditLogLink,
 exceptionContexts,
@@ -403,6 +460,7 @@ nonCompliantOrgPolicy,
 orgPolicyConstraint,
 parentProjectNumber,
 remediation,
+remediationMarkdown,
 resolveTime,
 resourceName,
 resourceType,
@@ -410,10 +468,11 @@ state,
 updateTime,
 violationType
 FROM google.assuredworkloads.violations
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND workloadsId = '{{ workloadsId }}' -- required
-AND violationsId = '{{ violationsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND workloads_id = '{{ workloads_id }}' -- required
+AND violations_id = '{{ violations_id }}' -- required
+AND view = '{{ view }}'
 ;
 ```
 </TabItem>
@@ -426,10 +485,12 @@ SELECT
 name,
 acknowledged,
 acknowledgementTime,
+affectedFrameworks,
 associatedOrgPolicyViolationId,
 auditLogLink,
 beginTime,
 category,
+childResourceViolationCount,
 description,
 exceptionAuditLogLink,
 exceptionContexts,
@@ -437,6 +498,7 @@ nonCompliantOrgPolicy,
 orgPolicyConstraint,
 parentProjectNumber,
 remediation,
+remediationMarkdown,
 resolveTime,
 resourceName,
 resourceType,
@@ -444,15 +506,16 @@ state,
 updateTime,
 violationType
 FROM google.assuredworkloads.violations
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND workloadsId = '{{ workloadsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND workloads_id = '{{ workloads_id }}' -- required
 AND filter = '{{ filter }}'
-AND interval.endTime = '{{ interval.endTime }}'
-AND interval.startTime = '{{ interval.startTime }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND interval.end_time = '{{ interval.end_time }}'
+AND interval.start_time = '{{ interval.start_time }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND view = '{{ view }}'
 ;
 ```
 </TabItem>
@@ -460,6 +523,8 @@ AND pageToken = '{{ pageToken }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="acknowledge"
@@ -481,7 +546,8 @@ EXEC google.assuredworkloads.violations.acknowledge
 '{
 "acknowledgeType": "{{ acknowledgeType }}", 
 "comment": "{{ comment }}", 
-"nonCompliantOrgPolicy": "{{ nonCompliantOrgPolicy }}"
+"nonCompliantOrgPolicy": "{{ nonCompliantOrgPolicy }}", 
+"view": "{{ view }}"
 }'
 ;
 ```

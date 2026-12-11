@@ -18,7 +18,7 @@ vmwareengine service documentation.
 
 :::info[Service Summary]
 
-total resources: __26__  
+total resources: __27__  
 
 :::
 
@@ -26,6 +26,7 @@ total resources: __26__
 <div class="row">
 <div class="providerDocColumn">
 <a href="/services/vmwareengine/announcements/">announcements</a><br />
+<a href="/services/vmwareengine/capacity_allocations/">capacity_allocations</a><br />
 <a href="/services/vmwareengine/clusters/">clusters</a><br />
 <a href="/services/vmwareengine/clusters_iam_policies/">clusters_iam_policies</a><br />
 <a href="/services/vmwareengine/datastores/">datastores</a><br />

@@ -18,7 +18,7 @@ networkservices service documentation.
 
 :::info[Service Summary]
 
-total resources: __27__  
+total resources: __28__  
 
 :::
 
@@ -28,6 +28,7 @@ total resources: __27__
 <a href="/services/networkservices/agent_connectivity_templates/">agent_connectivity_templates</a><br />
 <a href="/services/networkservices/agent_gateways/">agent_gateways</a><br />
 <a href="/services/networkservices/authz_extensions/">authz_extensions</a><br />
+<a href="/services/networkservices/cdn_edge_extensions/">cdn_edge_extensions</a><br />
 <a href="/services/networkservices/edge_cache_keysets_iam_policies/">edge_cache_keysets_iam_policies</a><br />
 <a href="/services/networkservices/edge_cache_origins_iam_policies/">edge_cache_origins_iam_policies</a><br />
 <a href="/services/networkservices/edge_cache_services_iam_policies/">edge_cache_services_iam_policies</a><br />
@@ -37,10 +38,10 @@ total resources: __27__
 <a href="/services/networkservices/grpc_routes/">grpc_routes</a><br />
 <a href="/services/networkservices/http_routes/">http_routes</a><br />
 <a href="/services/networkservices/lb_edge_extensions/">lb_edge_extensions</a><br />
-<a href="/services/networkservices/lb_route_extensions/">lb_route_extensions</a><br />
-<a href="/services/networkservices/lb_traffic_extensions/">lb_traffic_extensions</a>
+<a href="/services/networkservices/lb_route_extensions/">lb_route_extensions</a>
 </div>
 <div class="providerDocColumn">
+<a href="/services/networkservices/lb_traffic_extensions/">lb_traffic_extensions</a><br />
 <a href="/services/networkservices/locations/">locations</a><br />
 <a href="/services/networkservices/meshes/">meshes</a><br />
 <a href="/services/networkservices/multicast_consumer_associations/">multicast_consumer_associations</a><br />

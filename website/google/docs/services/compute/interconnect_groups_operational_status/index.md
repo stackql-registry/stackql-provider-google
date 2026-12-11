@@ -82,7 +82,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_operational_status"><CopyableCode code="get_operational_status" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-interconnectGroup"><code>interconnectGroup</code></a></td>
+    <td><a href="#parameter-interconnect_group"><code>interconnect_group</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td></td>
     <td>Returns the interconnectStatuses for the specified<br />InterconnectGroup.</td>
 </tr>
@@ -102,15 +102,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-interconnectGroup">
-    <td><CopyableCode code="interconnectGroup" /></td>
+<tr id="parameter-interconnect_group">
+    <td><CopyableCode code="interconnect_group" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: interconnectGroup)</td>
 </tr>
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 </tbody>
 </table>
@@ -132,8 +132,8 @@ SELECT
 etag,
 result
 FROM google.compute.interconnect_groups_operational_status
-WHERE project = '{{ project }}' -- required
-AND interconnectGroup = '{{ interconnectGroup }}' -- required
+WHERE interconnect_group = '{{ interconnect_group }}' -- required
+AND project = '{{ project }}' -- required
 ;
 ```
 </TabItem>

@@ -18,7 +18,7 @@ ces service documentation.
 
 :::info[Service Summary]
 
-total resources: __19__  
+total resources: __20__  
 
 :::
 
@@ -29,14 +29,15 @@ total resources: __19__
 <a href="/services/ces/apps/">apps</a><br />
 <a href="/services/ces/apps_extended_agent_card/">apps_extended_agent_card</a><br />
 <a href="/services/ces/apps_tool_schema/">apps_tool_schema</a><br />
+<a href="/services/ces/assistant_sessions/">assistant_sessions</a><br />
 <a href="/services/ces/changelogs/">changelogs</a><br />
 <a href="/services/ces/conversations/">conversations</a><br />
 <a href="/services/ces/deployments/">deployments</a><br />
 <a href="/services/ces/deployments_extended_agent_card/">deployments_extended_agent_card</a><br />
-<a href="/services/ces/examples/">examples</a><br />
-<a href="/services/ces/guardrails/">guardrails</a>
+<a href="/services/ces/examples/">examples</a>
 </div>
 <div class="providerDocColumn">
+<a href="/services/ces/guardrails/">guardrails</a><br />
 <a href="/services/ces/locations/">locations</a><br />
 <a href="/services/ces/message/">message</a><br />
 <a href="/services/ces/operations/">operations</a><br />

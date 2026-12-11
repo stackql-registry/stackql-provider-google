@@ -53,8 +53,8 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_collections_data_connector_mcp"><CopyableCode code="projects_locations_collections_data_connector_mcp" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a></td>
-    <td><a href="#parameter-contentType"><code>contentType</code></a>, <a href="#parameter-data"><code>data</code></a>, <a href="#parameter-extensions"><code>extensions</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-httpBody.contentType"><code>httpBody.contentType</code></a>, <a href="#parameter-httpBody.data"><code>httpBody.data</code></a>, <a href="#parameter-httpBody.extensions"><code>httpBody.extensions</code></a></td>
     <td>ServeMcpDeleteRequest serves a MCP DELETE request.</td>
 </tr>
 </tbody>
@@ -86,20 +86,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-contentType">
-    <td><CopyableCode code="contentType" /></td>
+<tr id="parameter-httpBody.contentType">
+    <td><CopyableCode code="httpBody.contentType" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-data">
-    <td><CopyableCode code="data" /></td>
+<tr id="parameter-httpBody.data">
+    <td><CopyableCode code="httpBody.data" /></td>
     <td><code>string (byte)</code></td>
     <td></td>
 </tr>
-<tr id="parameter-extensions">
-    <td><CopyableCode code="extensions" /></td>
+<tr id="parameter-httpBody.extensions">
+    <td><CopyableCode code="httpBody.extensions" /></td>
     <td><code>object</code></td>
     <td></td>
 </tr>
@@ -107,6 +107,8 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 </table>
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_locations_collections_data_connector_mcp"
@@ -120,12 +122,12 @@ ServeMcpDeleteRequest serves a MCP DELETE request.
 
 ```sql
 EXEC google.discoveryengine.data_connector.projects_locations_collections_data_connector_mcp 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @collectionsId='{{ collectionsId }}' --required, 
-@contentType='{{ contentType }}', 
-@data='{{ data }}', 
-@extensions='{{ extensions }}'
+@projectsId='{{ projectsId }}' --required, 
+@httpBody.contentType='{{ httpBody.contentType }}', 
+@httpBody.data='{{ httpBody.data }}', 
+@httpBody.extensions='{{ httpBody.extensions }}'
 ;
 ```
 </TabItem>

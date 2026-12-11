@@ -357,49 +357,49 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_org_roles"><CopyableCode code="get_org_roles" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-rolesId"><code>rolesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-roles_id"><code>roles_id</code></a></td>
     <td></td>
     <td>Gets the definition of a Role.</td>
 </tr>
 <tr>
     <td><a href="#get_project_roles"><CopyableCode code="get_project_roles" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-rolesId"><code>rolesId</code></a></td>
+    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-roles_id"><code>roles_id</code></a></td>
     <td></td>
     <td>Gets the definition of a Role.</td>
 </tr>
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-rolesId"><code>rolesId</code></a></td>
+    <td><a href="#parameter-roles_id"><code>roles_id</code></a></td>
     <td></td>
     <td>Gets the definition of a Role.</td>
 </tr>
 <tr>
     <td><a href="#list_org_roles"><CopyableCode code="list_org_roles" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-showDeleted"><code>showDeleted</code></a>, <a href="#parameter-view"><code>view</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-show_deleted"><code>show_deleted</code></a>, <a href="#parameter-view"><code>view</code></a></td>
     <td>Lists every predefined Role that IAM supports, or every custom role that is defined for an organization or project.</td>
 </tr>
 <tr>
     <td><a href="#list_project_roles"><CopyableCode code="list_project_roles" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-showDeleted"><code>showDeleted</code></a>, <a href="#parameter-view"><code>view</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-show_deleted"><code>show_deleted</code></a>, <a href="#parameter-view"><code>view</code></a></td>
     <td>Lists every predefined Role that IAM supports, or every custom role that is defined for an organization or project.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-parent"><code>parent</code></a>, <a href="#parameter-showDeleted"><code>showDeleted</code></a>, <a href="#parameter-view"><code>view</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-parent"><code>parent</code></a>, <a href="#parameter-show_deleted"><code>show_deleted</code></a>, <a href="#parameter-view"><code>view</code></a></td>
     <td>Lists every predefined Role that IAM supports, or every custom role that is defined for an organization or project.</td>
 </tr>
 <tr>
     <td><a href="#create_org_roles"><CopyableCode code="create_org_roles" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
     <td></td>
     <td>Creates a new custom Role.</td>
 </tr>
@@ -413,28 +413,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#patch_org_roles"><CopyableCode code="patch_org_roles" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-rolesId"><code>rolesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-roles_id"><code>roles_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the definition of a custom Role.</td>
 </tr>
 <tr>
     <td><a href="#patch_project_roles"><CopyableCode code="patch_project_roles" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-rolesId"><code>rolesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-roles_id"><code>roles_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the definition of a custom Role.</td>
 </tr>
 <tr>
     <td><a href="#delete_org_roles"><CopyableCode code="delete_org_roles" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-rolesId"><code>rolesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-roles_id"><code>roles_id</code></a></td>
     <td><a href="#parameter-etag"><code>etag</code></a></td>
     <td>Deletes a custom Role. When you delete a custom role, the following changes occur immediately: * You cannot bind a principal to the custom role in an IAM Policy. * Existing bindings to the custom role are not changed, but they have no effect. * By default, the response from ListRoles does not include the custom role. A deleted custom role still counts toward the [custom role limit](https://cloud.google.com/iam/help/limits) until it is permanently deleted. You have 7 days to undelete the custom role. After 7 days, the following changes occur: * The custom role is permanently deleted and cannot be recovered. * If an IAM policy contains a binding to the custom role, the binding is permanently removed. * The custom role no longer counts toward your custom role limit.</td>
 </tr>
 <tr>
     <td><a href="#delete_project_roles"><CopyableCode code="delete_project_roles" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-rolesId"><code>rolesId</code></a></td>
+    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-roles_id"><code>roles_id</code></a></td>
     <td><a href="#parameter-etag"><code>etag</code></a></td>
     <td>Deletes a custom Role. When you delete a custom role, the following changes occur immediately: * You cannot bind a principal to the custom role in an IAM Policy. * Existing bindings to the custom role are not changed, but they have no effect. * By default, the response from ListRoles does not include the custom role. A deleted custom role still counts toward the [custom role limit](https://cloud.google.com/iam/help/limits) until it is permanently deleted. You have 7 days to undelete the custom role. After 7 days, the following changes occur: * The custom role is permanently deleted and cannot be recovered. * If an IAM policy contains a binding to the custom role, the binding is permanently removed. * The custom role no longer counts toward your custom role limit.</td>
 </tr>
@@ -455,7 +455,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#undelete_project_roles"><CopyableCode code="undelete_project_roles" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-rolesId"><code>rolesId</code></a></td>
+    <td><a href="#parameter-rolesId"><code>rolesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Undeletes a custom Role.</td>
 </tr>
@@ -480,45 +480,55 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: organizationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-rolesId">
     <td><CopyableCode code="rolesId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-roles_id">
+    <td><CopyableCode code="roles_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: rolesId)</td>
+</tr>
 <tr id="parameter-etag">
     <td><CopyableCode code="etag" /></td>
     <td><code>string (byte)</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 <tr id="parameter-parent">
     <td><CopyableCode code="parent" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-showDeleted">
-    <td><CopyableCode code="showDeleted" /></td>
+<tr id="parameter-show_deleted">
+    <td><CopyableCode code="show_deleted" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: showDeleted)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 <tr id="parameter-view">
     <td><CopyableCode code="view" /></td>
@@ -555,8 +565,8 @@ includedPermissions,
 stage,
 title
 FROM google.iam.roles
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND rolesId = '{{ rolesId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND roles_id = '{{ roles_id }}' -- required
 ;
 ```
 </TabItem>
@@ -575,7 +585,7 @@ stage,
 title
 FROM google.iam.roles
 WHERE projectsId = '{{ projectsId }}' -- required
-AND rolesId = '{{ rolesId }}' -- required
+AND roles_id = '{{ roles_id }}' -- required
 ;
 ```
 </TabItem>
@@ -593,7 +603,7 @@ includedPermissions,
 stage,
 title
 FROM google.iam.roles
-WHERE rolesId = '{{ rolesId }}' -- required
+WHERE roles_id = '{{ roles_id }}' -- required
 ;
 ```
 </TabItem>
@@ -611,10 +621,10 @@ includedPermissions,
 stage,
 title
 FROM google.iam.roles
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND showDeleted = '{{ showDeleted }}'
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND show_deleted = '{{ show_deleted }}'
 AND view = '{{ view }}'
 ;
 ```
@@ -634,9 +644,9 @@ stage,
 title
 FROM google.iam.roles
 WHERE projectsId = '{{ projectsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND showDeleted = '{{ showDeleted }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND show_deleted = '{{ show_deleted }}'
 AND view = '{{ view }}'
 ;
 ```
@@ -655,10 +665,10 @@ includedPermissions,
 stage,
 title
 FROM google.iam.roles
-WHERE pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 AND parent = '{{ parent }}'
-AND showDeleted = '{{ showDeleted }}'
+AND show_deleted = '{{ show_deleted }}'
 AND view = '{{ view }}'
 ;
 ```
@@ -684,12 +694,12 @@ Creates a new custom Role.
 INSERT INTO google.iam.roles (
 data__role,
 data__roleId,
-organizationsId
+organizations_id
 )
 SELECT 
 '{{ role }}',
 '{{ roleId }}',
-'{{ organizationsId }}'
+'{{ organizations_id }}'
 RETURNING
 name,
 deleted,
@@ -731,8 +741,8 @@ title
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: roles
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the roles resource.
     - name: projectsId
       value: "{{ projectsId }}"
@@ -783,9 +793,9 @@ data__name = '{{ name }}',
 data__stage = '{{ stage }}',
 data__title = '{{ title }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND rolesId = '{{ rolesId }}' --required
-AND updateMask = '{{ updateMask}}'
+organizations_id = '{{ organizations_id }}' --required
+AND roles_id = '{{ roles_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 deleted,
@@ -812,8 +822,8 @@ data__stage = '{{ stage }}',
 data__title = '{{ title }}'
 WHERE 
 projectsId = '{{ projectsId }}' --required
-AND rolesId = '{{ rolesId }}' --required
-AND updateMask = '{{ updateMask}}'
+AND roles_id = '{{ roles_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 deleted,
@@ -842,8 +852,8 @@ Deletes a custom Role. When you delete a custom role, the following changes occu
 
 ```sql
 DELETE FROM google.iam.roles
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND rolesId = '{{ rolesId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND roles_id = '{{ roles_id }}' --required
 AND etag = '{{ etag }}'
 ;
 ```
@@ -855,7 +865,7 @@ Deletes a custom Role. When you delete a custom role, the following changes occu
 ```sql
 DELETE FROM google.iam.roles
 WHERE projectsId = '{{ projectsId }}' --required
-AND rolesId = '{{ rolesId }}' --required
+AND roles_id = '{{ roles_id }}' --required
 AND etag = '{{ etag }}'
 ;
 ```
@@ -864,6 +874,8 @@ AND etag = '{{ etag }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="query_grantable_roles"
@@ -910,8 +922,8 @@ Undeletes a custom Role.
 
 ```sql
 EXEC google.iam.roles.undelete_project_roles 
-@projectsId='{{ projectsId }}' --required, 
-@rolesId='{{ rolesId }}' --required 
+@rolesId='{{ rolesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "etag": "{{ etag }}"

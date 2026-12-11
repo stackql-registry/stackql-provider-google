@@ -192,7 +192,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-jobId"><code>jobId</code></a></td>
+    <td><a href="#parameter-job_id"><code>job_id</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
     <td><a href="#parameter-location"><code>location</code></a></td>
     <td>Returns information about a specific job. Job information is available for a six month period after creation. Requires that you're the person who ran the job, or have the Is Owner project role. # IAM Permissions Requires the `bigquery.jobs.get` permission on the job resource. If the user matches the creator of the job, the `bigquery.jobs.create` permission on the project is required instead.</td>
 </tr>
@@ -200,7 +200,7 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-projectId"><code>projectId</code></a></td>
-    <td><a href="#parameter-allUsers"><code>allUsers</code></a>, <a href="#parameter-maxCreationTime"><code>maxCreationTime</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-minCreationTime"><code>minCreationTime</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-parentJobId"><code>parentJobId</code></a>, <a href="#parameter-projection"><code>projection</code></a>, <a href="#parameter-stateFilter"><code>stateFilter</code></a></td>
+    <td><a href="#parameter-all_users"><code>all_users</code></a>, <a href="#parameter-max_creation_time"><code>max_creation_time</code></a>, <a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-min_creation_time"><code>min_creation_time</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-parent_job_id"><code>parent_job_id</code></a>, <a href="#parameter-projection"><code>projection</code></a>, <a href="#parameter-state_filter"><code>state_filter</code></a></td>
     <td>Lists all jobs that you started in the specified project. Job information is available for a six month period after creation. The job list is sorted in reverse chronological order, by job creation time. Requires the Can View project role, or the Is Owner project role if you set the allUsers property. # IAM Permissions Requires no specific IAM permission(s) to use this method. Users are able to list the jobs they created. Additional access is granted based on the following permissions: - Users with the `bigquery.jobs.listAll` permission can list all jobs with all metadata. - Users with the `bigquery.jobs.list` permission can list all jobs, but with redacted information for jobs they did not create.</td>
 </tr>
 <tr>
@@ -213,14 +213,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-jobId"><code>jobId</code></a></td>
+    <td><a href="#parameter-job_id"><code>job_id</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
     <td><a href="#parameter-location"><code>location</code></a></td>
     <td>Requests the deletion of the metadata of a job. This call returns when the job's metadata is deleted. # IAM Permissions Requires the `bigquery.jobs.delete` permission on the job resource.</td>
 </tr>
 <tr>
     <td><a href="#cancel"><CopyableCode code="cancel" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-jobId"><code>jobId</code></a></td>
+    <td><a href="#parameter-jobId"><code>jobId</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
     <td><a href="#parameter-location"><code>location</code></a></td>
     <td>Requests that a job be cancelled. This call will return immediately, and the client will need to poll for the job status to see if the cancel completed successfully. Cancelled jobs may still incur costs. # IAM Permissions Requires the `bigquery.jobs.update` permission on the job resource. If the user matches the creator of the job, the `bigquery.jobs.create` permission on the project is required instead.</td>
 </tr>
@@ -252,55 +252,60 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-job_id">
+    <td><CopyableCode code="job_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: jobId)</td>
+</tr>
 <tr id="parameter-projectId">
     <td><CopyableCode code="projectId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-allUsers">
-    <td><CopyableCode code="allUsers" /></td>
+<tr id="parameter-all_users">
+    <td><CopyableCode code="all_users" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: allUsers)</td>
 </tr>
 <tr id="parameter-location">
     <td><CopyableCode code="location" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-maxCreationTime">
-    <td><CopyableCode code="maxCreationTime" /></td>
+<tr id="parameter-max_creation_time">
+    <td><CopyableCode code="max_creation_time" /></td>
     <td><code>string (uint64)</code></td>
-    <td></td>
+    <td> (wire: maxCreationTime)</td>
 </tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
     <td><code>integer (uint32)</code></td>
-    <td></td>
+    <td> (wire: maxResults)</td>
 </tr>
-<tr id="parameter-minCreationTime">
-    <td><CopyableCode code="minCreationTime" /></td>
+<tr id="parameter-min_creation_time">
+    <td><CopyableCode code="min_creation_time" /></td>
     <td><code>string (uint64)</code></td>
-    <td></td>
+    <td> (wire: minCreationTime)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-parentJobId">
-    <td><CopyableCode code="parentJobId" /></td>
+<tr id="parameter-parent_job_id">
+    <td><CopyableCode code="parent_job_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: parentJobId)</td>
 </tr>
 <tr id="parameter-projection">
     <td><CopyableCode code="projection" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-stateFilter">
-    <td><CopyableCode code="stateFilter" /></td>
+<tr id="parameter-state_filter">
+    <td><CopyableCode code="state_filter" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: stateFilter)</td>
 </tr>
 </tbody>
 </table>
@@ -332,8 +337,8 @@ statistics,
 status,
 user_email
 FROM google.bigquery.jobs
-WHERE projectId = '{{ projectId }}' -- required
-AND jobId = '{{ jobId }}' -- required
+WHERE job_id = '{{ job_id }}' -- required
+AND projectId = '{{ projectId }}' -- required
 AND location = '{{ location }}'
 ;
 ```
@@ -356,14 +361,14 @@ status,
 user_email
 FROM google.bigquery.jobs
 WHERE projectId = '{{ projectId }}' -- required
-AND allUsers = '{{ allUsers }}'
-AND maxCreationTime = '{{ maxCreationTime }}'
-AND maxResults = '{{ maxResults }}'
-AND minCreationTime = '{{ minCreationTime }}'
-AND pageToken = '{{ pageToken }}'
-AND parentJobId = '{{ parentJobId }}'
+AND all_users = '{{ all_users }}'
+AND max_creation_time = '{{ max_creation_time }}'
+AND max_results = '{{ max_results }}'
+AND min_creation_time = '{{ min_creation_time }}'
+AND page_token = '{{ page_token }}'
+AND parent_job_id = '{{ parent_job_id }}'
 AND projection = '{{ projection }}'
-AND stateFilter = '{{ stateFilter }}'
+AND state_filter = '{{ state_filter }}'
 ;
 ```
 </TabItem>
@@ -449,7 +454,10 @@ user_email
           fieldDelimiter: "{{ fieldDelimiter }}"
           modelExtractOptions:
             trialId: "{{ trialId }}"
+          nativeGeographyExportEnabled: {{ nativeGeographyExportEnabled }}
           printHeader: {{ printHeader }}
+          secureContext:
+            secureParameterEntries: "{{ secureParameterEntries }}"
           sourceModel:
             datasetId: "{{ datasetId }}"
             modelId: "{{ modelId }}"
@@ -652,6 +660,8 @@ user_email
             keyResultStatement: "{{ keyResultStatement }}"
             statementByteBudget: "{{ statementByteBudget }}"
             statementTimeoutMs: "{{ statementTimeoutMs }}"
+          secureContext:
+            secureParameterEntries: "{{ secureParameterEntries }}"
           systemVariables:
             types: "{{ types }}"
             values: "{{ values }}"
@@ -696,8 +706,8 @@ Requests the deletion of the metadata of a job. This call returns when the job's
 
 ```sql
 DELETE FROM google.bigquery.jobs
-WHERE projectId = '{{ projectId }}' --required
-AND jobId = '{{ jobId }}' --required
+WHERE job_id = '{{ job_id }}' --required
+AND projectId = '{{ projectId }}' --required
 AND location = '{{ location }}'
 ;
 ```
@@ -706,6 +716,8 @@ AND location = '{{ location }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="cancel"
@@ -720,8 +732,8 @@ Requests that a job be cancelled. This call will return immediately, and the cli
 
 ```sql
 EXEC google.bigquery.jobs.cancel 
-@projectId='{{ projectId }}' --required, 
 @jobId='{{ jobId }}' --required, 
+@projectId='{{ projectId }}' --required, 
 @location='{{ location }}'
 ;
 ```
@@ -758,6 +770,7 @@ EXEC google.bigquery.jobs.query
 "queryResultsFormat": "{{ queryResultsFormat }}", 
 "requestId": "{{ requestId }}", 
 "reservation": "{{ reservation }}", 
+"secureContext": "{{ secureContext }}", 
 "timeoutMs": {{ timeoutMs }}, 
 "useLegacySql": {{ useLegacySql }}, 
 "useQueryCache": {{ useQueryCache }}, 

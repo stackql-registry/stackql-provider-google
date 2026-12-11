@@ -53,7 +53,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_studies_trials_add_measurement"><CopyableCode code="projects_locations_studies_trials_add_measurement" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-studiesId"><code>studiesId</code></a>, <a href="#parameter-trialsId"><code>trialsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-studies_id"><code>studies_id</code></a>, <a href="#parameter-trials_id"><code>trials_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Adds a measurement of the objective metrics to a trial. This measurement is assumed to have been taken before the trial is complete.</td>
 </tr>
@@ -73,25 +73,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-studiesId">
-    <td><CopyableCode code="studiesId" /></td>
+<tr id="parameter-studies_id">
+    <td><CopyableCode code="studies_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: studiesId)</td>
 </tr>
-<tr id="parameter-trialsId">
-    <td><CopyableCode code="trialsId" /></td>
+<tr id="parameter-trials_id">
+    <td><CopyableCode code="trials_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: trialsId)</td>
 </tr>
 </tbody>
 </table>
@@ -112,17 +112,17 @@ Adds a measurement of the objective metrics to a trial. This measurement is assu
 ```sql
 INSERT INTO google.ml.trials_measurement (
 data__measurement,
-projectsId,
-locationsId,
-studiesId,
-trialsId
+locations_id,
+studies_id,
+trials_id,
+projectsId
 )
 SELECT 
 '{{ measurement }}',
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ studiesId }}',
-'{{ trialsId }}'
+'{{ locations_id }}',
+'{{ studies_id }}',
+'{{ trials_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 clientId,
@@ -142,17 +142,17 @@ trialInfeasible
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: trials_measurement
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the trials_measurement resource.
+    - name: studies_id
+      value: "{{ studies_id }}"
+      description: Required parameter for the trials_measurement resource.
+    - name: trials_id
+      value: "{{ trials_id }}"
+      description: Required parameter for the trials_measurement resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the trials_measurement resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the trials_measurement resource.
-    - name: studiesId
-      value: "{{ studiesId }}"
-      description: Required parameter for the trials_measurement resource.
-    - name: trialsId
-      value: "{{ trialsId }}"
       description: Required parameter for the trials_measurement resource.
     - name: measurement
       description: |

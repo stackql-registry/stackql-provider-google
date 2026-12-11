@@ -178,14 +178,14 @@ The following methods are available for this resource:
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-bucket"><code>bucket</code></a>, <a href="#parameter-folder"><code>folder</code></a></td>
-    <td><a href="#parameter-ifMetagenerationMatch"><code>ifMetagenerationMatch</code></a>, <a href="#parameter-ifMetagenerationNotMatch"><code>ifMetagenerationNotMatch</code></a></td>
+    <td><a href="#parameter-if_metageneration_match"><code>if_metageneration_match</code></a>, <a href="#parameter-if_metageneration_not_match"><code>if_metageneration_not_match</code></a></td>
     <td>Returns metadata for the specified folder. Only applicable to buckets with hierarchical namespace enabled.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-bucket"><code>bucket</code></a></td>
-    <td><a href="#parameter-delimiter"><code>delimiter</code></a>, <a href="#parameter-endOffset"><code>endOffset</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-prefix"><code>prefix</code></a>, <a href="#parameter-startOffset"><code>startOffset</code></a></td>
+    <td><a href="#parameter-delimiter"><code>delimiter</code></a>, <a href="#parameter-end_offset"><code>end_offset</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-prefix"><code>prefix</code></a>, <a href="#parameter-start_offset"><code>start_offset</code></a></td>
     <td>Retrieves a list of folders matching the criteria. Only applicable to buckets with hierarchical namespace enabled.</td>
 </tr>
 <tr>
@@ -199,7 +199,7 @@ The following methods are available for this resource:
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-bucket"><code>bucket</code></a>, <a href="#parameter-folder"><code>folder</code></a></td>
-    <td><a href="#parameter-ifMetagenerationMatch"><code>ifMetagenerationMatch</code></a>, <a href="#parameter-ifMetagenerationNotMatch"><code>ifMetagenerationNotMatch</code></a></td>
+    <td><a href="#parameter-if_metageneration_match"><code>if_metageneration_match</code></a>, <a href="#parameter-if_metageneration_not_match"><code>if_metageneration_not_match</code></a></td>
     <td>Permanently deletes a folder. Only applicable to buckets with hierarchical namespace enabled.</td>
 </tr>
 <tr>
@@ -250,20 +250,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-endOffset">
-    <td><CopyableCode code="endOffset" /></td>
+<tr id="parameter-end_offset">
+    <td><CopyableCode code="end_offset" /></td>
     <td><code>string</code></td>
-    <td></td>
-</tr>
-<tr id="parameter-ifMetagenerationMatch">
-    <td><CopyableCode code="ifMetagenerationMatch" /></td>
-    <td><code>string (int64)</code></td>
-    <td></td>
-</tr>
-<tr id="parameter-ifMetagenerationNotMatch">
-    <td><CopyableCode code="ifMetagenerationNotMatch" /></td>
-    <td><code>string (int64)</code></td>
-    <td></td>
+    <td> (wire: endOffset)</td>
 </tr>
 <tr id="parameter-ifSourceMetagenerationMatch">
     <td><CopyableCode code="ifSourceMetagenerationMatch" /></td>
@@ -275,15 +265,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string (int64)</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
-    <td><code>integer (int32)</code></td>
-    <td></td>
+<tr id="parameter-if_metageneration_match">
+    <td><CopyableCode code="if_metageneration_match" /></td>
+    <td><code>string (int64)</code></td>
+    <td> (wire: ifMetagenerationMatch)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-if_metageneration_not_match">
+    <td><CopyableCode code="if_metageneration_not_match" /></td>
+    <td><code>string (int64)</code></td>
+    <td> (wire: ifMetagenerationNotMatch)</td>
+</tr>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
+    <td><code>integer (int32)</code></td>
+    <td> (wire: pageSize)</td>
+</tr>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 <tr id="parameter-prefix">
     <td><CopyableCode code="prefix" /></td>
@@ -295,10 +295,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>boolean</code></td>
     <td></td>
 </tr>
-<tr id="parameter-startOffset">
-    <td><CopyableCode code="startOffset" /></td>
+<tr id="parameter-start_offset">
+    <td><CopyableCode code="start_offset" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: startOffset)</td>
 </tr>
 </tbody>
 </table>
@@ -330,8 +330,8 @@ updateTime
 FROM google.storage.folders
 WHERE bucket = '{{ bucket }}' -- required
 AND folder = '{{ folder }}' -- required
-AND ifMetagenerationMatch = '{{ ifMetagenerationMatch }}'
-AND ifMetagenerationNotMatch = '{{ ifMetagenerationNotMatch }}'
+AND if_metageneration_match = '{{ if_metageneration_match }}'
+AND if_metageneration_not_match = '{{ if_metageneration_not_match }}'
 ;
 ```
 </TabItem>
@@ -353,11 +353,11 @@ updateTime
 FROM google.storage.folders
 WHERE bucket = '{{ bucket }}' -- required
 AND delimiter = '{{ delimiter }}'
-AND endOffset = '{{ endOffset }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND end_offset = '{{ end_offset }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 AND prefix = '{{ prefix }}'
-AND startOffset = '{{ startOffset }}'
+AND start_offset = '{{ start_offset }}'
 ;
 ```
 </TabItem>
@@ -486,8 +486,8 @@ Permanently deletes a folder. Only applicable to buckets with hierarchical names
 DELETE FROM google.storage.folders
 WHERE bucket = '{{ bucket }}' --required
 AND folder = '{{ folder }}' --required
-AND ifMetagenerationMatch = '{{ ifMetagenerationMatch }}'
-AND ifMetagenerationNotMatch = '{{ ifMetagenerationNotMatch }}'
+AND if_metageneration_match = '{{ if_metageneration_match }}'
+AND if_metageneration_not_match = '{{ if_metageneration_not_match }}'
 ;
 ```
 </TabItem>
@@ -495,6 +495,8 @@ AND ifMetagenerationNotMatch = '{{ ifMetagenerationNotMatch }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="rename"

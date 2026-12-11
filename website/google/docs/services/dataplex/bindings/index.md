@@ -127,28 +127,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_data_domains_bindings_get"><CopyableCode code="projects_locations_data_domains_bindings_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataDomainsId"><code>dataDomainsId</code></a>, <a href="#parameter-bindingsId"><code>bindingsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_domains_id"><code>data_domains_id</code></a>, <a href="#parameter-bindings_id"><code>bindings_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Retrieves a DataDomainBinding resource.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_domains_bindings_list"><CopyableCode code="projects_locations_data_domains_bindings_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataDomainsId"><code>dataDomainsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_domains_id"><code>data_domains_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists DataDomainBinding resources under a DataDomain.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_domains_bindings_create"><CopyableCode code="projects_locations_data_domains_bindings_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataDomainsId"><code>dataDomainsId</code></a></td>
-    <td><a href="#parameter-dataDomainBindingId"><code>dataDomainBindingId</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_domains_id"><code>data_domains_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-data_domain_binding_id"><code>data_domain_binding_id</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Creates a DataDomainBinding resource.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_domains_bindings_delete"><CopyableCode code="projects_locations_data_domains_bindings_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataDomainsId"><code>dataDomainsId</code></a>, <a href="#parameter-bindingsId"><code>bindingsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_domains_id"><code>data_domains_id</code></a>, <a href="#parameter-bindings_id"><code>bindings_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a DataDomainBinding resource.</td>
 </tr>
@@ -168,55 +168,55 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-bindingsId">
-    <td><CopyableCode code="bindingsId" /></td>
+<tr id="parameter-bindings_id">
+    <td><CopyableCode code="bindings_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: bindingsId)</td>
 </tr>
-<tr id="parameter-dataDomainsId">
-    <td><CopyableCode code="dataDomainsId" /></td>
+<tr id="parameter-data_domains_id">
+    <td><CopyableCode code="data_domains_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: dataDomainsId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-dataDomainBindingId">
-    <td><CopyableCode code="dataDomainBindingId" /></td>
+<tr id="parameter-data_domain_binding_id">
+    <td><CopyableCode code="data_domain_binding_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: dataDomainBindingId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-validateOnly">
-    <td><CopyableCode code="validateOnly" /></td>
+<tr id="parameter-validate_only">
+    <td><CopyableCode code="validate_only" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: validateOnly)</td>
 </tr>
 </tbody>
 </table>
@@ -241,10 +241,10 @@ createTime,
 resource,
 uid
 FROM google.dataplex.bindings
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND dataDomainsId = '{{ dataDomainsId }}' -- required
-AND bindingsId = '{{ bindingsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND data_domains_id = '{{ data_domains_id }}' -- required
+AND bindings_id = '{{ bindings_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -259,13 +259,13 @@ createTime,
 resource,
 uid
 FROM google.dataplex.bindings
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND dataDomainsId = '{{ dataDomainsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND data_domains_id = '{{ data_domains_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -289,20 +289,20 @@ Creates a DataDomainBinding resource.
 INSERT INTO google.dataplex.bindings (
 data__name,
 data__resource,
+locations_id,
+data_domains_id,
 projectsId,
-locationsId,
-dataDomainsId,
-dataDomainBindingId,
-validateOnly
+data_domain_binding_id,
+validate_only
 )
 SELECT 
 '{{ name }}',
 '{{ resource }}',
+'{{ locations_id }}',
+'{{ data_domains_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ dataDomainsId }}',
-'{{ dataDomainBindingId }}',
-'{{ validateOnly }}'
+'{{ data_domain_binding_id }}',
+'{{ validate_only }}'
 RETURNING
 name,
 done,
@@ -317,14 +317,14 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: bindings
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the bindings resource.
+    - name: data_domains_id
+      value: "{{ data_domains_id }}"
+      description: Required parameter for the bindings resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the bindings resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the bindings resource.
-    - name: dataDomainsId
-      value: "{{ dataDomainsId }}"
       description: Required parameter for the bindings resource.
     - name: name
       value: "{{ name }}"
@@ -334,10 +334,10 @@ response
       value: "{{ resource }}"
       description: |
         Required. Immutable. The full resource name of the Google Cloud resource to be bound (i.e. included together with its contents) to the DataDomain.Format: IAM Full resource name (https://docs.cloud.google.com/iam/docs/full-resource-names) Examples: - GCP Project: //cloudresourcemanager.googleapis.com/projects/{project-id} - BigQuery Dataset: //bigquery.googleapis.com/projects/{project-id}/datasets/{dataset-id} - BigQuery Table: //bigquery.googleapis.com/projects/{project-id}/datasets/{dataset-id}/tables/{table-id} - Dataplex Data Product: //dataplex.googleapis.com/projects/{project-number}/locations/{location}/dataProducts/{data-product-id}Authorization: the resource to be bound must first grant an IAM role with the resource-specific setIamPolicy permission to the DataDomain. Example: - resource: //bigquery.googleapis.com/projects/{project-id}/datasets/{dataset-id} - IAM role: with bigquery.datasets.setIamPolicy permission (e.g. roles/owner) - IAM member: principal://dataplex.googleapis.com/projects/{project-number}/name/locations/{location}/dataDomains/{data-domain-id}
-    - name: dataDomainBindingId
-      value: "{{ dataDomainBindingId }}"
-    - name: validateOnly
-      value: {{ validateOnly }}
+    - name: data_domain_binding_id
+      value: "{{ data_domain_binding_id }}"
+    - name: validate_only
+      value: {{ validate_only }}
 `}</CodeBlock>
 
 </TabItem>
@@ -358,10 +358,10 @@ Deletes a DataDomainBinding resource.
 
 ```sql
 DELETE FROM google.dataplex.bindings
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND dataDomainsId = '{{ dataDomainsId }}' --required
-AND bindingsId = '{{ bindingsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND data_domains_id = '{{ data_domains_id }}' --required
+AND bindings_id = '{{ bindings_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

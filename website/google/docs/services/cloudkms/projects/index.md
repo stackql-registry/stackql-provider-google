@@ -55,7 +55,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
-    <td>Returns the effective Cloud KMS Autokey configuration for a given project or folder.</td>
+    <td>Returns the effective Cloud KMS Autokey configuration for a given project or folder. Note on permissions: - If called on a project (`projects/&#123;project&#125;`), requires `cloudkms.projects.showEffectiveAutokeyConfig`. - If called on a folder (`folders/&#123;folder&#125;`), requires `cloudkms.folders.showEffectiveAutokeyConfig`.</td>
 </tr>
 <tr>
     <td><a href="#show_effective_key_access_justifications_enrollment_config"><CopyableCode code="show_effective_key_access_justifications_enrollment_config" /></a></td>
@@ -90,12 +90,14 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 </tbody>
 </table>
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="show_effective_autokey_config"
@@ -107,7 +109,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="show_effective_autokey_config">
 
-Returns the effective Cloud KMS Autokey configuration for a given project or folder.
+Returns the effective Cloud KMS Autokey configuration for a given project or folder. Note on permissions: - If called on a project (`projects/&#123;project&#125;`), requires `cloudkms.projects.showEffectiveAutokeyConfig`. - If called on a folder (`folders/&#123;folder&#125;`), requires `cloudkms.folders.showEffectiveAutokeyConfig`.
 
 ```sql
 EXEC google.cloudkms.projects.show_effective_autokey_config 

@@ -53,8 +53,8 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#add_server_certificate"><CopyableCode code="add_server_certificate" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
-    <td></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a></td>
     <td>Add a new trusted server certificate version for the specified instance using Certificate Authority Service (CAS) server CA. Required to prepare for a certificate rotation. If a server certificate version was previously added but never used in a certificate rotation, this operation replaces that version. There cannot be more than one certificate version waiting to be rotated in. For instances not using CAS server CA, use AddServerCa instead.</td>
 </tr>
 </tbody>
@@ -81,6 +81,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
+</tr>
+<tr id="parameter-location">
+    <td><CopyableCode code="location" /></td>
+    <td><code>string</code></td>
     <td></td>
 </tr>
 </tbody>
@@ -101,12 +106,14 @@ Add a new trusted server certificate version for the specified instance using Ce
 
 ```sql
 INSERT INTO google.sqladmin.instances_server_certificate (
+instance,
 project,
-instance
+location
 )
 SELECT 
+'{{ instance }}',
 '{{ project }}',
-'{{ instance }}'
+'{{ location }}'
 RETURNING
 name,
 acquireSsrsLeaseContext,
@@ -122,7 +129,11 @@ operationType,
 preCheckMajorVersionUpgradeContext,
 selfLink,
 startTime,
+startWorkloadCaptureContext,
+startWorkloadReplayContext,
 status,
+stopWorkloadCaptureContext,
+stopWorkloadReplayContext,
 subOperationType,
 targetId,
 targetLink,
@@ -136,12 +147,14 @@ user
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: instances_server_certificate
   props:
-    - name: project
-      value: "{{ project }}"
-      description: Required parameter for the instances_server_certificate resource.
     - name: instance
       value: "{{ instance }}"
       description: Required parameter for the instances_server_certificate resource.
+    - name: project
+      value: "{{ project }}"
+      description: Required parameter for the instances_server_certificate resource.
+    - name: location
+      value: "{{ location }}"
 `}</CodeBlock>
 
 </TabItem>

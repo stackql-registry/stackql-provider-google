@@ -142,49 +142,49 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_environments_get"><CopyableCode code="organizations_environments_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a></td>
     <td></td>
     <td>Gets environment details.</td>
 </tr>
 <tr>
     <td><a href="#organizations_security_profiles_environments_create"><CopyableCode code="organizations_security_profiles_environments_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-securityProfilesId"><code>securityProfilesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-security_profiles_id"><code>security_profiles_id</code></a></td>
     <td></td>
     <td>CreateSecurityProfileEnvironmentAssociation creates profile environment association i.e. attaches environment to security profile.</td>
 </tr>
 <tr>
     <td><a href="#organizations_environments_create"><CopyableCode code="organizations_environments_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
     <td><a href="#parameter-name"><code>name</code></a></td>
     <td>Creates an environment in an organization.</td>
 </tr>
 <tr>
     <td><a href="#organizations_environments_update_environment"><CopyableCode code="organizations_environments_update_environment" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a></td>
     <td></td>
     <td>Updates an existing environment. When updating properties, you must pass all existing properties to the API, even if they are not being changed. If you omit properties from the payload, the properties are removed. To get the current list of properties for the environment, use the [Get Environment API](./). **Note**: Both `PUT` and `POST` methods are supported for updating an existing environment.</td>
 </tr>
 <tr>
     <td><a href="#organizations_environments_update"><CopyableCode code="organizations_environments_update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a></td>
     <td></td>
     <td>Updates an existing environment. When updating properties, you must pass all existing properties to the API, even if they are not being changed. If you omit properties from the payload, the properties are removed. To get the current list of properties for the environment, use the [Get Environment API](./). **Note**: Both `PUT` and `POST` methods are supported for updating an existing environment.</td>
 </tr>
 <tr>
     <td><a href="#organizations_security_profiles_environments_delete"><CopyableCode code="organizations_security_profiles_environments_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-securityProfilesId"><code>securityProfilesId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-security_profiles_id"><code>security_profiles_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a></td>
     <td></td>
     <td>DeleteSecurityProfileEnvironmentAssociation removes profile environment association i.e. detaches environment from security profile.</td>
 </tr>
 <tr>
     <td><a href="#organizations_environments_delete"><CopyableCode code="organizations_environments_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a></td>
     <td></td>
     <td>Deletes an environment from an organization. **Warning: You must delete all key value maps and key value entries before you delete an environment.** Otherwise, if you re-create the environment the key value map entry operations will encounter encryption/decryption discrepancies.</td>
 </tr>
@@ -237,15 +237,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-environments_id">
+    <td><CopyableCode code="environments_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: environmentsId)</td>
+</tr>
 <tr id="parameter-organizationsId">
     <td><CopyableCode code="organizationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: organizationsId)</td>
+</tr>
 <tr id="parameter-securityProfilesId">
     <td><CopyableCode code="securityProfilesId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-security_profiles_id">
+    <td><CopyableCode code="security_profiles_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: securityProfilesId)</td>
 </tr>
 <tr id="parameter-name">
     <td><CopyableCode code="name" /></td>
@@ -289,8 +304,8 @@ properties,
 state,
 type
 FROM google.apigee.environments
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND environmentsId = '{{ environmentsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND environments_id = '{{ environments_id }}' -- required
 ;
 ```
 </TabItem>
@@ -315,14 +330,14 @@ CreateSecurityProfileEnvironmentAssociation creates profile environment associat
 INSERT INTO google.apigee.environments (
 data__name,
 data__securityProfileRevisionId,
-organizationsId,
-securityProfilesId
+organizations_id,
+security_profiles_id
 )
 SELECT 
 '{{ name }}',
 '{{ securityProfileRevisionId }}',
-'{{ organizationsId }}',
-'{{ securityProfilesId }}'
+'{{ organizations_id }}',
+'{{ security_profiles_id }}'
 RETURNING
 name,
 attachTime,
@@ -347,7 +362,7 @@ data__name,
 data__nodeConfig,
 data__properties,
 data__type,
-organizationsId,
+organizations_id,
 name
 )
 SELECT 
@@ -362,7 +377,7 @@ SELECT
 '{{ nodeConfig }}',
 '{{ properties }}',
 '{{ type }}',
-'{{ organizationsId }}',
+'{{ organizations_id }}',
 '{{ name }}'
 RETURNING
 name,
@@ -378,11 +393,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: environments
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the environments resource.
-    - name: securityProfilesId
-      value: "{{ securityProfilesId }}"
+    - name: security_profiles_id
+      value: "{{ security_profiles_id }}"
       description: Required parameter for the environments resource.
     - name: name
       value: "{{ name }}"
@@ -477,8 +492,8 @@ data__nodeConfig = '{{ nodeConfig }}',
 data__properties = '{{ properties }}',
 data__type = '{{ type }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND environmentsId = '{{ environmentsId }}' --required
+organizations_id = '{{ organizations_id }}' --required
+AND environments_id = '{{ environments_id }}' --required
 RETURNING
 name,
 apiProxyType,
@@ -526,8 +541,8 @@ data__nodeConfig = '{{ nodeConfig }}',
 data__properties = '{{ properties }}',
 data__type = '{{ type }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND environmentsId = '{{ environmentsId }}' --required
+organizations_id = '{{ organizations_id }}' --required
+AND environments_id = '{{ environments_id }}' --required
 RETURNING
 name,
 apiProxyType,
@@ -563,9 +578,9 @@ DeleteSecurityProfileEnvironmentAssociation removes profile environment associat
 
 ```sql
 DELETE FROM google.apigee.environments
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND securityProfilesId = '{{ securityProfilesId }}' --required
-AND environmentsId = '{{ environmentsId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND security_profiles_id = '{{ security_profiles_id }}' --required
+AND environments_id = '{{ environments_id }}' --required
 ;
 ```
 </TabItem>
@@ -575,8 +590,8 @@ Deletes an environment from an organization. **Warning: You must delete all key 
 
 ```sql
 DELETE FROM google.apigee.environments
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND environmentsId = '{{ environmentsId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND environments_id = '{{ environments_id }}' --required
 ;
 ```
 </TabItem>
@@ -584,6 +599,8 @@ AND environmentsId = '{{ environmentsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="organizations_environments_modify_environment"

@@ -247,70 +247,70 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-featureOnlineStoresId"><code>featureOnlineStoresId</code></a>, <a href="#parameter-featureViewsId"><code>featureViewsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-feature_online_stores_id"><code>feature_online_stores_id</code></a>, <a href="#parameter-feature_views_id"><code>feature_views_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets details of a single FeatureView.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-featureOnlineStoresId"><code>featureOnlineStoresId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-feature_online_stores_id"><code>feature_online_stores_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists FeatureViews in a given FeatureOnlineStore.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-featureOnlineStoresId"><code>featureOnlineStoresId</code></a></td>
-    <td><a href="#parameter-featureViewId"><code>featureViewId</code></a>, <a href="#parameter-runSyncImmediately"><code>runSyncImmediately</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-feature_online_stores_id"><code>feature_online_stores_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-feature_view_id"><code>feature_view_id</code></a>, <a href="#parameter-run_sync_immediately"><code>run_sync_immediately</code></a></td>
     <td>Creates a new FeatureView in a given FeatureOnlineStore.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-featureOnlineStoresId"><code>featureOnlineStoresId</code></a>, <a href="#parameter-featureViewsId"><code>featureViewsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-feature_online_stores_id"><code>feature_online_stores_id</code></a>, <a href="#parameter-feature_views_id"><code>feature_views_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the parameters of a single FeatureView.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-featureOnlineStoresId"><code>featureOnlineStoresId</code></a>, <a href="#parameter-featureViewsId"><code>featureViewsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-feature_online_stores_id"><code>feature_online_stores_id</code></a>, <a href="#parameter-feature_views_id"><code>feature_views_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a single FeatureView.</td>
 </tr>
 <tr>
     <td><a href="#direct_write"><CopyableCode code="direct_write" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-featureOnlineStoresId"><code>featureOnlineStoresId</code></a>, <a href="#parameter-featureViewsId"><code>featureViewsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-featureOnlineStoresId"><code>featureOnlineStoresId</code></a>, <a href="#parameter-featureViewsId"><code>featureViewsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Bidirectional streaming RPC to directly write to feature values in a feature view. Requests may not have a one-to-one mapping to responses and responses may be returned out-of-order to reduce latency.</td>
 </tr>
 <tr>
     <td><a href="#fetch_feature_values"><CopyableCode code="fetch_feature_values" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-featureOnlineStoresId"><code>featureOnlineStoresId</code></a>, <a href="#parameter-featureViewsId"><code>featureViewsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-featureOnlineStoresId"><code>featureOnlineStoresId</code></a>, <a href="#parameter-featureViewsId"><code>featureViewsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Fetch feature values under a FeatureView.</td>
 </tr>
 <tr>
     <td><a href="#generate_fetch_access_token"><CopyableCode code="generate_fetch_access_token" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-featureOnlineStoresId"><code>featureOnlineStoresId</code></a>, <a href="#parameter-featureViewsId"><code>featureViewsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-featureOnlineStoresId"><code>featureOnlineStoresId</code></a>, <a href="#parameter-featureViewsId"><code>featureViewsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>RPC to generate an access token for the given feature view. FeatureViews under the same FeatureOnlineStore share the same access token.</td>
 </tr>
 <tr>
     <td><a href="#search_nearest_entities"><CopyableCode code="search_nearest_entities" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-featureOnlineStoresId"><code>featureOnlineStoresId</code></a>, <a href="#parameter-featureViewsId"><code>featureViewsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-featureOnlineStoresId"><code>featureOnlineStoresId</code></a>, <a href="#parameter-featureViewsId"><code>featureViewsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Search the nearest entities under a FeatureView. Search only works for indexable feature view; if a feature view isn't indexable, returns Invalid argument response.</td>
 </tr>
 <tr>
     <td><a href="#sync"><CopyableCode code="sync" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-featureOnlineStoresId"><code>featureOnlineStoresId</code></a>, <a href="#parameter-featureViewsId"><code>featureViewsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-featureOnlineStoresId"><code>featureOnlineStoresId</code></a>, <a href="#parameter-featureViewsId"><code>featureViewsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Triggers on-demand sync for the FeatureView.</td>
 </tr>
@@ -340,50 +340,65 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-feature_online_stores_id">
+    <td><CopyableCode code="feature_online_stores_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: featureOnlineStoresId)</td>
+</tr>
+<tr id="parameter-feature_views_id">
+    <td><CopyableCode code="feature_views_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: featureViewsId)</td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-featureViewId">
-    <td><CopyableCode code="featureViewId" /></td>
+<tr id="parameter-feature_view_id">
+    <td><CopyableCode code="feature_view_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: featureViewId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-runSyncImmediately">
-    <td><CopyableCode code="runSyncImmediately" /></td>
+<tr id="parameter-run_sync_immediately">
+    <td><CopyableCode code="run_sync_immediately" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: runSyncImmediately)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -420,10 +435,10 @@ syncConfig,
 updateTime,
 vertexRagSource
 FROM google.aiplatform.feature_views
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND featureOnlineStoresId = '{{ featureOnlineStoresId }}' -- required
-AND featureViewsId = '{{ featureViewsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND feature_online_stores_id = '{{ feature_online_stores_id }}' -- required
+AND feature_views_id = '{{ feature_views_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -450,13 +465,13 @@ syncConfig,
 updateTime,
 vertexRagSource
 FROM google.aiplatform.feature_views
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND featureOnlineStoresId = '{{ featureOnlineStoresId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND feature_online_stores_id = '{{ feature_online_stores_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -488,11 +503,11 @@ data__optimizedConfig,
 data__serviceAgentType,
 data__syncConfig,
 data__vertexRagSource,
+locations_id,
+feature_online_stores_id,
 projectsId,
-locationsId,
-featureOnlineStoresId,
-featureViewId,
-runSyncImmediately
+feature_view_id,
+run_sync_immediately
 )
 SELECT 
 '{{ bigQuerySource }}',
@@ -505,11 +520,11 @@ SELECT
 '{{ serviceAgentType }}',
 '{{ syncConfig }}',
 '{{ vertexRagSource }}',
+'{{ locations_id }}',
+'{{ feature_online_stores_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ featureOnlineStoresId }}',
-'{{ featureViewId }}',
-'{{ runSyncImmediately }}'
+'{{ feature_view_id }}',
+'{{ run_sync_immediately }}'
 RETURNING
 name,
 done,
@@ -524,14 +539,14 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: feature_views
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the feature_views resource.
+    - name: feature_online_stores_id
+      value: "{{ feature_online_stores_id }}"
+      description: Required parameter for the feature_views resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the feature_views resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the feature_views resource.
-    - name: featureOnlineStoresId
-      value: "{{ featureOnlineStoresId }}"
       description: Required parameter for the feature_views resource.
     - name: bigQuerySource
       description: |
@@ -597,10 +612,10 @@ response
       value:
         ragCorpusId: "{{ ragCorpusId }}"
         uri: "{{ uri }}"
-    - name: featureViewId
-      value: "{{ featureViewId }}"
-    - name: runSyncImmediately
-      value: {{ runSyncImmediately }}
+    - name: feature_view_id
+      value: "{{ feature_view_id }}"
+    - name: run_sync_immediately
+      value: {{ run_sync_immediately }}
 `}</CodeBlock>
 
 </TabItem>
@@ -633,11 +648,11 @@ data__serviceAgentType = '{{ serviceAgentType }}',
 data__syncConfig = '{{ syncConfig }}',
 data__vertexRagSource = '{{ vertexRagSource }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND featureOnlineStoresId = '{{ featureOnlineStoresId }}' --required
-AND featureViewsId = '{{ featureViewsId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND feature_online_stores_id = '{{ feature_online_stores_id }}' --required
+AND feature_views_id = '{{ feature_views_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -663,10 +678,10 @@ Deletes a single FeatureView.
 
 ```sql
 DELETE FROM google.aiplatform.feature_views
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND featureOnlineStoresId = '{{ featureOnlineStoresId }}' --required
-AND featureViewsId = '{{ featureViewsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND feature_online_stores_id = '{{ feature_online_stores_id }}' --required
+AND feature_views_id = '{{ feature_views_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -674,6 +689,8 @@ AND featureViewsId = '{{ featureViewsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="direct_write"
@@ -691,10 +708,10 @@ Bidirectional streaming RPC to directly write to feature values in a feature vie
 
 ```sql
 EXEC google.aiplatform.feature_views.direct_write 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @featureOnlineStoresId='{{ featureOnlineStoresId }}' --required, 
-@featureViewsId='{{ featureViewsId }}' --required 
+@featureViewsId='{{ featureViewsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "dataKeyAndFeatureValues": "{{ dataKeyAndFeatureValues }}"
@@ -708,10 +725,10 @@ Fetch feature values under a FeatureView.
 
 ```sql
 EXEC google.aiplatform.feature_views.fetch_feature_values 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @featureOnlineStoresId='{{ featureOnlineStoresId }}' --required, 
-@featureViewsId='{{ featureViewsId }}' --required 
+@featureViewsId='{{ featureViewsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "dataFormat": "{{ dataFormat }}", 
@@ -726,10 +743,10 @@ RPC to generate an access token for the given feature view. FeatureViews under t
 
 ```sql
 EXEC google.aiplatform.feature_views.generate_fetch_access_token 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @featureOnlineStoresId='{{ featureOnlineStoresId }}' --required, 
-@featureViewsId='{{ featureViewsId }}' --required
+@featureViewsId='{{ featureViewsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -739,10 +756,10 @@ Search the nearest entities under a FeatureView. Search only works for indexable
 
 ```sql
 EXEC google.aiplatform.feature_views.search_nearest_entities 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @featureOnlineStoresId='{{ featureOnlineStoresId }}' --required, 
-@featureViewsId='{{ featureViewsId }}' --required 
+@featureViewsId='{{ featureViewsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "query": "{{ query }}", 
@@ -757,10 +774,10 @@ Triggers on-demand sync for the FeatureView.
 
 ```sql
 EXEC google.aiplatform.feature_views.sync 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @featureOnlineStoresId='{{ featureOnlineStoresId }}' --required, 
-@featureViewsId='{{ featureViewsId }}' --required
+@featureViewsId='{{ featureViewsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>

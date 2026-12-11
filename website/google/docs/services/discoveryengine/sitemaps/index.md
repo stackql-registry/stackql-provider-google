@@ -97,42 +97,42 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_collections_data_stores_site_search_engine_sitemaps_fetch"><CopyableCode code="projects_locations_collections_data_stores_site_search_engine_sitemaps_fetch" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a></td>
-    <td><a href="#parameter-matcher.urisMatcher.uris"><code>matcher.urisMatcher.uris</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-data_stores_id"><code>data_stores_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-matcher.uris_matcher.uris"><code>matcher.uris_matcher.uris</code></a></td>
     <td>Fetch Sitemaps in a DataStore.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_stores_site_search_engine_sitemaps_fetch"><CopyableCode code="projects_locations_data_stores_site_search_engine_sitemaps_fetch" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a></td>
-    <td><a href="#parameter-matcher.urisMatcher.uris"><code>matcher.urisMatcher.uris</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_stores_id"><code>data_stores_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-matcher.uris_matcher.uris"><code>matcher.uris_matcher.uris</code></a></td>
     <td>Fetch Sitemaps in a DataStore.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_data_stores_site_search_engine_sitemaps_create"><CopyableCode code="projects_locations_collections_data_stores_site_search_engine_sitemaps_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-data_stores_id"><code>data_stores_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates a Sitemap.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_stores_site_search_engine_sitemaps_create"><CopyableCode code="projects_locations_data_stores_site_search_engine_sitemaps_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_stores_id"><code>data_stores_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates a Sitemap.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_data_stores_site_search_engine_sitemaps_delete"><CopyableCode code="projects_locations_collections_data_stores_site_search_engine_sitemaps_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-sitemapsId"><code>sitemapsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-data_stores_id"><code>data_stores_id</code></a>, <a href="#parameter-sitemaps_id"><code>sitemaps_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a Sitemap.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_stores_site_search_engine_sitemaps_delete"><CopyableCode code="projects_locations_data_stores_site_search_engine_sitemaps_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-sitemapsId"><code>sitemapsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_stores_id"><code>data_stores_id</code></a>, <a href="#parameter-sitemaps_id"><code>sitemaps_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a Sitemap.</td>
 </tr>
@@ -152,35 +152,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-collectionsId">
-    <td><CopyableCode code="collectionsId" /></td>
+<tr id="parameter-collections_id">
+    <td><CopyableCode code="collections_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: collectionsId)</td>
 </tr>
-<tr id="parameter-dataStoresId">
-    <td><CopyableCode code="dataStoresId" /></td>
+<tr id="parameter-data_stores_id">
+    <td><CopyableCode code="data_stores_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: dataStoresId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-sitemapsId">
-    <td><CopyableCode code="sitemapsId" /></td>
+<tr id="parameter-sitemaps_id">
+    <td><CopyableCode code="sitemaps_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: sitemapsId)</td>
 </tr>
-<tr id="parameter-matcher.urisMatcher.uris">
-    <td><CopyableCode code="matcher.urisMatcher.uris" /></td>
+<tr id="parameter-matcher.uris_matcher.uris">
+    <td><CopyableCode code="matcher.uris_matcher.uris" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: matcher.urisMatcher.uris)</td>
 </tr>
 </tbody>
 </table>
@@ -202,11 +202,11 @@ Fetch Sitemaps in a DataStore.
 SELECT
 sitemapsMetadata
 FROM google.discoveryengine.sitemaps
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND collectionsId = '{{ collectionsId }}' -- required
-AND dataStoresId = '{{ dataStoresId }}' -- required
-AND matcher.urisMatcher.uris = '{{ matcher.urisMatcher.uris }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND collections_id = '{{ collections_id }}' -- required
+AND data_stores_id = '{{ data_stores_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND matcher.uris_matcher.uris = '{{ matcher.uris_matcher.uris }}'
 ;
 ```
 </TabItem>
@@ -218,10 +218,10 @@ Fetch Sitemaps in a DataStore.
 SELECT
 sitemapsMetadata
 FROM google.discoveryengine.sitemaps
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND dataStoresId = '{{ dataStoresId }}' -- required
-AND matcher.urisMatcher.uris = '{{ matcher.urisMatcher.uris }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND data_stores_id = '{{ data_stores_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND matcher.uris_matcher.uris = '{{ matcher.uris_matcher.uris }}'
 ;
 ```
 </TabItem>
@@ -245,17 +245,17 @@ Creates a Sitemap.
 ```sql
 INSERT INTO google.discoveryengine.sitemaps (
 data__uri,
-projectsId,
-locationsId,
-collectionsId,
-dataStoresId
+locations_id,
+collections_id,
+data_stores_id,
+projectsId
 )
 SELECT 
 '{{ uri }}',
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ collectionsId }}',
-'{{ dataStoresId }}'
+'{{ locations_id }}',
+'{{ collections_id }}',
+'{{ data_stores_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 done,
@@ -272,15 +272,15 @@ Creates a Sitemap.
 ```sql
 INSERT INTO google.discoveryengine.sitemaps (
 data__uri,
-projectsId,
-locationsId,
-dataStoresId
+locations_id,
+data_stores_id,
+projectsId
 )
 SELECT 
 '{{ uri }}',
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ dataStoresId }}'
+'{{ locations_id }}',
+'{{ data_stores_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 done,
@@ -295,17 +295,17 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: sitemaps
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the sitemaps resource.
+    - name: collections_id
+      value: "{{ collections_id }}"
+      description: Required parameter for the sitemaps resource.
+    - name: data_stores_id
+      value: "{{ data_stores_id }}"
+      description: Required parameter for the sitemaps resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the sitemaps resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the sitemaps resource.
-    - name: collectionsId
-      value: "{{ collectionsId }}"
-      description: Required parameter for the sitemaps resource.
-    - name: dataStoresId
-      value: "{{ dataStoresId }}"
       description: Required parameter for the sitemaps resource.
     - name: uri
       value: "{{ uri }}"
@@ -332,11 +332,11 @@ Deletes a Sitemap.
 
 ```sql
 DELETE FROM google.discoveryengine.sitemaps
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND collectionsId = '{{ collectionsId }}' --required
-AND dataStoresId = '{{ dataStoresId }}' --required
-AND sitemapsId = '{{ sitemapsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND collections_id = '{{ collections_id }}' --required
+AND data_stores_id = '{{ data_stores_id }}' --required
+AND sitemaps_id = '{{ sitemaps_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -346,10 +346,10 @@ Deletes a Sitemap.
 
 ```sql
 DELETE FROM google.discoveryengine.sitemaps
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND dataStoresId = '{{ dataStoresId }}' --required
-AND sitemapsId = '{{ sitemapsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND data_stores_id = '{{ data_stores_id }}' --required
+AND sitemaps_id = '{{ sitemaps_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

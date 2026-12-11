@@ -167,36 +167,36 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_data_products_data_assets_get"><CopyableCode code="projects_locations_data_products_data_assets_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataProductsId"><code>dataProductsId</code></a>, <a href="#parameter-dataAssetsId"><code>dataAssetsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_products_id"><code>data_products_id</code></a>, <a href="#parameter-data_assets_id"><code>data_assets_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a data asset.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_products_data_assets_list"><CopyableCode code="projects_locations_data_products_data_assets_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataProductsId"><code>dataProductsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_products_id"><code>data_products_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists data assets for a given data product.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_products_data_assets_create"><CopyableCode code="projects_locations_data_products_data_assets_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataProductsId"><code>dataProductsId</code></a></td>
-    <td><a href="#parameter-dataAssetId"><code>dataAssetId</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_products_id"><code>data_products_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-data_asset_id"><code>data_asset_id</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Creates a data asset.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_products_data_assets_patch"><CopyableCode code="projects_locations_data_products_data_assets_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataProductsId"><code>dataProductsId</code></a>, <a href="#parameter-dataAssetsId"><code>dataAssetsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_products_id"><code>data_products_id</code></a>, <a href="#parameter-data_assets_id"><code>data_assets_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Updates a data asset.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_products_data_assets_delete"><CopyableCode code="projects_locations_data_products_data_assets_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataProductsId"><code>dataProductsId</code></a>, <a href="#parameter-dataAssetsId"><code>dataAssetsId</code></a></td>
-    <td><a href="#parameter-etag"><code>etag</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_products_id"><code>data_products_id</code></a>, <a href="#parameter-data_assets_id"><code>data_assets_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-etag"><code>etag</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Deletes a data asset.</td>
 </tr>
 </tbody>
@@ -215,30 +215,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-dataAssetsId">
-    <td><CopyableCode code="dataAssetsId" /></td>
+<tr id="parameter-data_assets_id">
+    <td><CopyableCode code="data_assets_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: dataAssetsId)</td>
 </tr>
-<tr id="parameter-dataProductsId">
-    <td><CopyableCode code="dataProductsId" /></td>
+<tr id="parameter-data_products_id">
+    <td><CopyableCode code="data_products_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: dataProductsId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-dataAssetId">
-    <td><CopyableCode code="dataAssetId" /></td>
+<tr id="parameter-data_asset_id">
+    <td><CopyableCode code="data_asset_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: dataAssetId)</td>
 </tr>
 <tr id="parameter-etag">
     <td><CopyableCode code="etag" /></td>
@@ -250,30 +250,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
-<tr id="parameter-validateOnly">
-    <td><CopyableCode code="validateOnly" /></td>
+<tr id="parameter-validate_only">
+    <td><CopyableCode code="validate_only" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: validateOnly)</td>
 </tr>
 </tbody>
 </table>
@@ -302,10 +302,10 @@ resource,
 uid,
 updateTime
 FROM google.dataplex.data_assets
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND dataProductsId = '{{ dataProductsId }}' -- required
-AND dataAssetsId = '{{ dataAssetsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND data_products_id = '{{ data_products_id }}' -- required
+AND data_assets_id = '{{ data_assets_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -324,13 +324,13 @@ resource,
 uid,
 updateTime
 FROM google.dataplex.data_assets
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND dataProductsId = '{{ dataProductsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND data_products_id = '{{ data_products_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -357,11 +357,11 @@ data__etag,
 data__labels,
 data__name,
 data__resource,
+locations_id,
+data_products_id,
 projectsId,
-locationsId,
-dataProductsId,
-dataAssetId,
-validateOnly
+data_asset_id,
+validate_only
 )
 SELECT 
 '{{ accessGroupConfigs }}',
@@ -369,11 +369,11 @@ SELECT
 '{{ labels }}',
 '{{ name }}',
 '{{ resource }}',
+'{{ locations_id }}',
+'{{ data_products_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ dataProductsId }}',
-'{{ dataAssetId }}',
-'{{ validateOnly }}'
+'{{ data_asset_id }}',
+'{{ validate_only }}'
 RETURNING
 name,
 done,
@@ -388,14 +388,14 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: data_assets
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the data_assets resource.
+    - name: data_products_id
+      value: "{{ data_products_id }}"
+      description: Required parameter for the data_assets resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the data_assets resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the data_assets resource.
-    - name: dataProductsId
-      value: "{{ dataProductsId }}"
       description: Required parameter for the data_assets resource.
     - name: accessGroupConfigs
       value: "{{ accessGroupConfigs }}"
@@ -417,10 +417,10 @@ response
       value: "{{ resource }}"
       description: |
         Required. Immutable. Full resource name of the cloud resource represented by the data asset. This must follow https://cloud.google.com/iam/docs/full-resource-names. Example: //bigquery.googleapis.com/projects/my_project_123/datasets/dataset_456/tables/table_789 Only BigQuery tables and datasets are currently supported. Data asset creator must have getIamPolicy and setIamPolicy permissions on the resource. Data asset creator must also have resource specific get permission, for instance, bigquery.tables.get for BigQuery tables.
-    - name: dataAssetId
-      value: "{{ dataAssetId }}"
-    - name: validateOnly
-      value: {{ validateOnly }}
+    - name: data_asset_id
+      value: "{{ data_asset_id }}"
+    - name: validate_only
+      value: {{ validate_only }}
 `}</CodeBlock>
 
 </TabItem>
@@ -448,12 +448,12 @@ data__labels = '{{ labels }}',
 data__name = '{{ name }}',
 data__resource = '{{ resource }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND dataProductsId = '{{ dataProductsId }}' --required
-AND dataAssetsId = '{{ dataAssetsId }}' --required
-AND updateMask = '{{ updateMask}}'
-AND validateOnly = {{ validateOnly}}
+locations_id = '{{ locations_id }}' --required
+AND data_products_id = '{{ data_products_id }}' --required
+AND data_assets_id = '{{ data_assets_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
+AND validate_only = {{ validate_only}}
 RETURNING
 name,
 done,
@@ -479,12 +479,12 @@ Deletes a data asset.
 
 ```sql
 DELETE FROM google.dataplex.data_assets
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND dataProductsId = '{{ dataProductsId }}' --required
-AND dataAssetsId = '{{ dataAssetsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND data_products_id = '{{ data_products_id }}' --required
+AND data_assets_id = '{{ data_assets_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 AND etag = '{{ etag }}'
-AND validateOnly = '{{ validateOnly }}'
+AND validate_only = '{{ validate_only }}'
 ;
 ```
 </TabItem>

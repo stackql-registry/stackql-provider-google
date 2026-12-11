@@ -53,14 +53,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_resources_export_sbom"><CopyableCode code="projects_locations_resources_export_sbom" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-resourcesId"><code>resourcesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-resourcesId"><code>resourcesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Generates an SBOM for the given resource.</td>
 </tr>
 <tr>
     <td><a href="#projects_resources_export_sbom"><CopyableCode code="projects_resources_export_sbom" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-resourcesId"><code>resourcesId</code></a></td>
+    <td><a href="#parameter-resourcesId"><code>resourcesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Generates an SBOM for the given resource.</td>
 </tr>
@@ -88,7 +88,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-resourcesId">
     <td><CopyableCode code="resourcesId" /></td>
@@ -99,6 +99,8 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 </table>
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_locations_resources_export_sbom"
@@ -113,9 +115,9 @@ Generates an SBOM for the given resource.
 
 ```sql
 EXEC google.containeranalysis.resources.projects_locations_resources_export_sbom 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@resourcesId='{{ resourcesId }}' --required 
+@resourcesId='{{ resourcesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "cloudStorageLocation": "{{ cloudStorageLocation }}"
@@ -129,8 +131,8 @@ Generates an SBOM for the given resource.
 
 ```sql
 EXEC google.containeranalysis.resources.projects_resources_export_sbom 
-@projectsId='{{ projectsId }}' --required, 
-@resourcesId='{{ resourcesId }}' --required 
+@resourcesId='{{ resourcesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "cloudStorageLocation": "{{ cloudStorageLocation }}"

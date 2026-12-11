@@ -53,32 +53,32 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="name" /></td>
     <td><code>string</code></td>
-    <td>Identifier. Gemini Enterprise only. The resource name of the SCIM Tenant. Format: `locations/&#123;location&#125;/workforcePools/&#123;workforce_pool&#125;/providers/ &#123;workforce_pool_provider&#125;/scimTenants/&#123;scim_tenant&#125;`</td>
+    <td>Identifier. Gemini Enterprise and Looker only. The resource name of the SCIM Tenant. Format: `locations/&#123;location&#125;/workforcePools/&#123;workforce_pool&#125;/providers/ &#123;workforce_pool_provider&#125;/scimTenants/&#123;scim_tenant&#125;`</td>
 </tr>
 <tr>
     <td><CopyableCode code="baseUri" /></td>
     <td><code>string</code></td>
-    <td>Output only. Gemini Enterprise only. Represents the base URI as defined in [RFC 7644, Section 1.3](https://datatracker.ietf.org/doc/html/rfc7644#section-1.3). Clients must use this as the root address for managing resources under the tenant. Format: https://iamscim.googleapis.com/&#123;version&#125;/&#123;tenant_id&#125;/</td>
+    <td>Output only. Gemini Enterprise and Looker only. Represents the base URI as defined in [RFC 7644, Section 1.3](https://datatracker.ietf.org/doc/html/rfc7644#section-1.3). Clients must use this as the root address for managing resources under the tenant. Format: https://iamscim.googleapis.com/&#123;version&#125;/&#123;tenant_id&#125;/</td>
 </tr>
 <tr>
     <td><CopyableCode code="claimMapping" /></td>
     <td><code>object</code></td>
-    <td>Required. Immutable. Gemini Enterprise only. Maps SCIM attributes to Google attributes. This mapping is used to associate the attributes synced via SCIM with the Google Cloud attributes used in IAM policies for Workforce Identity Federation. SCIM-managed user and group attributes are mapped to `google.subject` and `google.group` respectively. Each key must be a string specifying the Google Cloud IAM attribute to map to. The supported keys are as follows: * `google.subject`: The principal IAM is authenticating. You can reference this value in IAM bindings. This is also the subject that appears in Cloud Logging logs. This is a required field and the mapped subject cannot exceed 127 bytes. * `google.group`: Group the authenticating user belongs to. You can grant group access to resources using an IAM `principalSet` binding; access applies to all members of the group. Each value must be a [Common Expression Language] (https://opensource.google/projects/cel) expression that maps SCIM user or group attribute to the normalized attribute specified by the corresponding map key. Example: To map the SCIM user's `externalId` to `google.subject` and the SCIM group's `externalId` to `google.group`: ``` &#123; "google.subject": "user.externalId", "google.group": "group.externalId" &#125; ```</td>
+    <td>Required. Immutable. Gemini Enterprise and Looker only. Maps SCIM attributes to Google attributes. This mapping is used to associate the attributes synced via SCIM with the Google Cloud attributes used in IAM policies for Workforce Identity Federation. SCIM-managed user and group attributes are mapped to `google.subject` and `google.group` respectively. Each key must be a string specifying the Google Cloud IAM attribute to map to. The supported keys are as follows: * `google.subject`: The principal IAM is authenticating. You can reference this value in IAM bindings. This is also the subject that appears in Cloud Logging logs. This is a required field and the mapped subject cannot exceed 127 bytes. * `google.group`: Group the authenticating user belongs to. You can grant group access to resources using an IAM `principalSet` binding; access applies to all members of the group. Each value must be a [Common Expression Language] (https://opensource.google/projects/cel) expression that maps SCIM user or group attribute to the normalized attribute specified by the corresponding map key. Example: To map the SCIM user's `externalId` to `google.subject` and the SCIM group's `externalId` to `google.group`: ``` &#123; "google.subject": "user.externalId", "google.group": "group.externalId" &#125; ```</td>
 </tr>
 <tr>
     <td><CopyableCode code="description" /></td>
     <td><code>string</code></td>
-    <td>Optional. Gemini Enterprise only. The description of the SCIM tenant. Cannot exceed 256 characters.</td>
+    <td>Optional. Gemini Enterprise and Looker only. The description of the SCIM tenant. Cannot exceed 256 characters.</td>
 </tr>
 <tr>
     <td><CopyableCode code="displayName" /></td>
     <td><code>string</code></td>
-    <td>Optional. Gemini Enterprise only. The display name of the SCIM tenant. Cannot exceed 32 characters.</td>
+    <td>Optional. Gemini Enterprise and Looker only. The display name of the SCIM tenant. Cannot exceed 32 characters.</td>
 </tr>
 <tr>
     <td><CopyableCode code="purgeTime" /></td>
     <td><code>string (google-datetime)</code></td>
-    <td>Output only. Gemini Enterprise only. The timestamp that represents the time when the SCIM tenant is purged.</td>
+    <td>Output only. Gemini Enterprise and Looker only. The timestamp that represents the time when the SCIM tenant is purged.</td>
 </tr>
 <tr>
     <td><CopyableCode code="serviceAgent" /></td>
@@ -88,7 +88,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="state" /></td>
     <td><code>string</code></td>
-    <td>Output only. Gemini Enterprise only. The state of the tenant. (STATE_UNSPECIFIED, ACTIVE, DELETED)</td>
+    <td>Output only. Gemini Enterprise and Looker only. The state of the tenant. (STATE_UNSPECIFIED, ACTIVE, DELETED)</td>
 </tr>
 </tbody>
 </table>
@@ -107,32 +107,32 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="name" /></td>
     <td><code>string</code></td>
-    <td>Identifier. Gemini Enterprise only. The resource name of the SCIM Tenant. Format: `locations/&#123;location&#125;/workforcePools/&#123;workforce_pool&#125;/providers/ &#123;workforce_pool_provider&#125;/scimTenants/&#123;scim_tenant&#125;`</td>
+    <td>Identifier. Gemini Enterprise and Looker only. The resource name of the SCIM Tenant. Format: `locations/&#123;location&#125;/workforcePools/&#123;workforce_pool&#125;/providers/ &#123;workforce_pool_provider&#125;/scimTenants/&#123;scim_tenant&#125;`</td>
 </tr>
 <tr>
     <td><CopyableCode code="baseUri" /></td>
     <td><code>string</code></td>
-    <td>Output only. Gemini Enterprise only. Represents the base URI as defined in [RFC 7644, Section 1.3](https://datatracker.ietf.org/doc/html/rfc7644#section-1.3). Clients must use this as the root address for managing resources under the tenant. Format: https://iamscim.googleapis.com/&#123;version&#125;/&#123;tenant_id&#125;/</td>
+    <td>Output only. Gemini Enterprise and Looker only. Represents the base URI as defined in [RFC 7644, Section 1.3](https://datatracker.ietf.org/doc/html/rfc7644#section-1.3). Clients must use this as the root address for managing resources under the tenant. Format: https://iamscim.googleapis.com/&#123;version&#125;/&#123;tenant_id&#125;/</td>
 </tr>
 <tr>
     <td><CopyableCode code="claimMapping" /></td>
     <td><code>object</code></td>
-    <td>Required. Immutable. Gemini Enterprise only. Maps SCIM attributes to Google attributes. This mapping is used to associate the attributes synced via SCIM with the Google Cloud attributes used in IAM policies for Workforce Identity Federation. SCIM-managed user and group attributes are mapped to `google.subject` and `google.group` respectively. Each key must be a string specifying the Google Cloud IAM attribute to map to. The supported keys are as follows: * `google.subject`: The principal IAM is authenticating. You can reference this value in IAM bindings. This is also the subject that appears in Cloud Logging logs. This is a required field and the mapped subject cannot exceed 127 bytes. * `google.group`: Group the authenticating user belongs to. You can grant group access to resources using an IAM `principalSet` binding; access applies to all members of the group. Each value must be a [Common Expression Language] (https://opensource.google/projects/cel) expression that maps SCIM user or group attribute to the normalized attribute specified by the corresponding map key. Example: To map the SCIM user's `externalId` to `google.subject` and the SCIM group's `externalId` to `google.group`: ``` &#123; "google.subject": "user.externalId", "google.group": "group.externalId" &#125; ```</td>
+    <td>Required. Immutable. Gemini Enterprise and Looker only. Maps SCIM attributes to Google attributes. This mapping is used to associate the attributes synced via SCIM with the Google Cloud attributes used in IAM policies for Workforce Identity Federation. SCIM-managed user and group attributes are mapped to `google.subject` and `google.group` respectively. Each key must be a string specifying the Google Cloud IAM attribute to map to. The supported keys are as follows: * `google.subject`: The principal IAM is authenticating. You can reference this value in IAM bindings. This is also the subject that appears in Cloud Logging logs. This is a required field and the mapped subject cannot exceed 127 bytes. * `google.group`: Group the authenticating user belongs to. You can grant group access to resources using an IAM `principalSet` binding; access applies to all members of the group. Each value must be a [Common Expression Language] (https://opensource.google/projects/cel) expression that maps SCIM user or group attribute to the normalized attribute specified by the corresponding map key. Example: To map the SCIM user's `externalId` to `google.subject` and the SCIM group's `externalId` to `google.group`: ``` &#123; "google.subject": "user.externalId", "google.group": "group.externalId" &#125; ```</td>
 </tr>
 <tr>
     <td><CopyableCode code="description" /></td>
     <td><code>string</code></td>
-    <td>Optional. Gemini Enterprise only. The description of the SCIM tenant. Cannot exceed 256 characters.</td>
+    <td>Optional. Gemini Enterprise and Looker only. The description of the SCIM tenant. Cannot exceed 256 characters.</td>
 </tr>
 <tr>
     <td><CopyableCode code="displayName" /></td>
     <td><code>string</code></td>
-    <td>Optional. Gemini Enterprise only. The display name of the SCIM tenant. Cannot exceed 32 characters.</td>
+    <td>Optional. Gemini Enterprise and Looker only. The display name of the SCIM tenant. Cannot exceed 32 characters.</td>
 </tr>
 <tr>
     <td><CopyableCode code="purgeTime" /></td>
     <td><code>string (google-datetime)</code></td>
-    <td>Output only. Gemini Enterprise only. The timestamp that represents the time when the SCIM tenant is purged.</td>
+    <td>Output only. Gemini Enterprise and Looker only. The timestamp that represents the time when the SCIM tenant is purged.</td>
 </tr>
 <tr>
     <td><CopyableCode code="serviceAgent" /></td>
@@ -142,7 +142,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="state" /></td>
     <td><code>string</code></td>
-    <td>Output only. Gemini Enterprise only. The state of the tenant. (STATE_UNSPECIFIED, ACTIVE, DELETED)</td>
+    <td>Output only. Gemini Enterprise and Looker only. The state of the tenant. (STATE_UNSPECIFIED, ACTIVE, DELETED)</td>
 </tr>
 </tbody>
 </table>
@@ -167,44 +167,44 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workforcePoolsId"><code>workforcePoolsId</code></a>, <a href="#parameter-providersId"><code>providersId</code></a>, <a href="#parameter-scimTenantsId"><code>scimTenantsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workforce_pools_id"><code>workforce_pools_id</code></a>, <a href="#parameter-providers_id"><code>providers_id</code></a>, <a href="#parameter-scim_tenants_id"><code>scim_tenants_id</code></a></td>
     <td></td>
-    <td>Gemini Enterprise only. Gets an individual WorkforcePoolProviderScimTenant.</td>
+    <td>Gemini Enterprise and Looker only. Gets an individual WorkforcePoolProviderScimTenant.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workforcePoolsId"><code>workforcePoolsId</code></a>, <a href="#parameter-providersId"><code>providersId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-showDeleted"><code>showDeleted</code></a></td>
-    <td>Gemini Enterprise only. Lists all non-deleted WorkforcePoolProviderScimTenants in a WorkforcePoolProvider. If `show_deleted` is set to `true`, then deleted SCIM tenants are also listed.</td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workforce_pools_id"><code>workforce_pools_id</code></a>, <a href="#parameter-providers_id"><code>providers_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-show_deleted"><code>show_deleted</code></a></td>
+    <td>Gemini Enterprise and Looker only. Lists all non-deleted WorkforcePoolProviderScimTenants in a WorkforcePoolProvider. If `show_deleted` is set to `true`, then deleted SCIM tenants are also listed.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workforcePoolsId"><code>workforcePoolsId</code></a>, <a href="#parameter-providersId"><code>providersId</code></a></td>
-    <td><a href="#parameter-workforcePoolProviderScimTenantId"><code>workforcePoolProviderScimTenantId</code></a></td>
-    <td>Gemini Enterprise only. Creates a new WorkforcePoolProviderScimTenant in a WorkforcePoolProvider. You cannot reuse the name of a deleted SCIM tenant until 30 days after deletion.</td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workforce_pools_id"><code>workforce_pools_id</code></a>, <a href="#parameter-providers_id"><code>providers_id</code></a></td>
+    <td><a href="#parameter-workforce_pool_provider_scim_tenant_id"><code>workforce_pool_provider_scim_tenant_id</code></a></td>
+    <td>Gemini Enterprise and Looker only. Creates a new WorkforcePoolProviderScimTenant in a WorkforcePoolProvider. You cannot reuse the name of a deleted SCIM tenant until 30 days after deletion.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workforcePoolsId"><code>workforcePoolsId</code></a>, <a href="#parameter-providersId"><code>providersId</code></a>, <a href="#parameter-scimTenantsId"><code>scimTenantsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
-    <td>Gemini Enterprise only. Updates an existing WorkforcePoolProviderScimTenant.</td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workforce_pools_id"><code>workforce_pools_id</code></a>, <a href="#parameter-providers_id"><code>providers_id</code></a>, <a href="#parameter-scim_tenants_id"><code>scim_tenants_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
+    <td>Gemini Enterprise and Looker only. Updates an existing WorkforcePoolProviderScimTenant.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workforcePoolsId"><code>workforcePoolsId</code></a>, <a href="#parameter-providersId"><code>providersId</code></a>, <a href="#parameter-scimTenantsId"><code>scimTenantsId</code></a></td>
-    <td><a href="#parameter-hardDelete"><code>hardDelete</code></a></td>
-    <td>Gemini Enterprise only. Deletes a WorkforcePoolProviderScimTenant. You can undelete a SCIM tenant for 30 days. After 30 days, deletion is permanent. You cannot update deleted SCIM tenants. However, you can view and list them.</td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workforce_pools_id"><code>workforce_pools_id</code></a>, <a href="#parameter-providers_id"><code>providers_id</code></a>, <a href="#parameter-scim_tenants_id"><code>scim_tenants_id</code></a></td>
+    <td><a href="#parameter-hard_delete"><code>hard_delete</code></a></td>
+    <td>Gemini Enterprise and Looker only. Deletes a WorkforcePoolProviderScimTenant. You can undelete a SCIM tenant for 30 days. After 30 days, deletion is permanent. You cannot update deleted SCIM tenants. However, you can view and list them.</td>
 </tr>
 <tr>
     <td><a href="#undelete"><CopyableCode code="undelete" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workforcePoolsId"><code>workforcePoolsId</code></a>, <a href="#parameter-providersId"><code>providersId</code></a>, <a href="#parameter-scimTenantsId"><code>scimTenantsId</code></a></td>
     <td></td>
-    <td>Gemini Enterprise only. Undeletes a WorkforcePoolProviderScimTenant, that was deleted fewer than 30 days ago.</td>
+    <td>Gemini Enterprise and Looker only. Undeletes a WorkforcePoolProviderScimTenant, that was deleted fewer than 30 days ago.</td>
 </tr>
 </tbody>
 </table>
@@ -227,50 +227,70 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-providersId">
     <td><CopyableCode code="providersId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-providers_id">
+    <td><CopyableCode code="providers_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: providersId)</td>
 </tr>
 <tr id="parameter-scimTenantsId">
     <td><CopyableCode code="scimTenantsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-scim_tenants_id">
+    <td><CopyableCode code="scim_tenants_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: scimTenantsId)</td>
+</tr>
 <tr id="parameter-workforcePoolsId">
     <td><CopyableCode code="workforcePoolsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-hardDelete">
-    <td><CopyableCode code="hardDelete" /></td>
-    <td><code>boolean</code></td>
-    <td></td>
+<tr id="parameter-workforce_pools_id">
+    <td><CopyableCode code="workforce_pools_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: workforcePoolsId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-hard_delete">
+    <td><CopyableCode code="hard_delete" /></td>
+    <td><code>boolean</code></td>
+    <td> (wire: hardDelete)</td>
+</tr>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-showDeleted">
-    <td><CopyableCode code="showDeleted" /></td>
+<tr id="parameter-show_deleted">
+    <td><CopyableCode code="show_deleted" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: showDeleted)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
-<tr id="parameter-workforcePoolProviderScimTenantId">
-    <td><CopyableCode code="workforcePoolProviderScimTenantId" /></td>
+<tr id="parameter-workforce_pool_provider_scim_tenant_id">
+    <td><CopyableCode code="workforce_pool_provider_scim_tenant_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: workforcePoolProviderScimTenantId)</td>
 </tr>
 </tbody>
 </table>
@@ -286,7 +306,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Gemini Enterprise only. Gets an individual WorkforcePoolProviderScimTenant.
+Gemini Enterprise and Looker only. Gets an individual WorkforcePoolProviderScimTenant.
 
 ```sql
 SELECT
@@ -299,16 +319,16 @@ purgeTime,
 serviceAgent,
 state
 FROM google.iam.scim_tenants
-WHERE locationsId = '{{ locationsId }}' -- required
-AND workforcePoolsId = '{{ workforcePoolsId }}' -- required
-AND providersId = '{{ providersId }}' -- required
-AND scimTenantsId = '{{ scimTenantsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND workforce_pools_id = '{{ workforce_pools_id }}' -- required
+AND providers_id = '{{ providers_id }}' -- required
+AND scim_tenants_id = '{{ scim_tenants_id }}' -- required
 ;
 ```
 </TabItem>
 <TabItem value="list">
 
-Gemini Enterprise only. Lists all non-deleted WorkforcePoolProviderScimTenants in a WorkforcePoolProvider. If `show_deleted` is set to `true`, then deleted SCIM tenants are also listed.
+Gemini Enterprise and Looker only. Lists all non-deleted WorkforcePoolProviderScimTenants in a WorkforcePoolProvider. If `show_deleted` is set to `true`, then deleted SCIM tenants are also listed.
 
 ```sql
 SELECT
@@ -321,12 +341,12 @@ purgeTime,
 serviceAgent,
 state
 FROM google.iam.scim_tenants
-WHERE locationsId = '{{ locationsId }}' -- required
-AND workforcePoolsId = '{{ workforcePoolsId }}' -- required
-AND providersId = '{{ providersId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND showDeleted = '{{ showDeleted }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND workforce_pools_id = '{{ workforce_pools_id }}' -- required
+AND providers_id = '{{ providers_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND show_deleted = '{{ show_deleted }}'
 ;
 ```
 </TabItem>
@@ -344,7 +364,7 @@ AND showDeleted = '{{ showDeleted }}'
 >
 <TabItem value="create">
 
-Gemini Enterprise only. Creates a new WorkforcePoolProviderScimTenant in a WorkforcePoolProvider. You cannot reuse the name of a deleted SCIM tenant until 30 days after deletion.
+Gemini Enterprise and Looker only. Creates a new WorkforcePoolProviderScimTenant in a WorkforcePoolProvider. You cannot reuse the name of a deleted SCIM tenant until 30 days after deletion.
 
 ```sql
 INSERT INTO google.iam.scim_tenants (
@@ -352,20 +372,20 @@ data__claimMapping,
 data__description,
 data__displayName,
 data__name,
-locationsId,
-workforcePoolsId,
-providersId,
-workforcePoolProviderScimTenantId
+locations_id,
+workforce_pools_id,
+providers_id,
+workforce_pool_provider_scim_tenant_id
 )
 SELECT 
 '{{ claimMapping }}',
 '{{ description }}',
 '{{ displayName }}',
 '{{ name }}',
-'{{ locationsId }}',
-'{{ workforcePoolsId }}',
-'{{ providersId }}',
-'{{ workforcePoolProviderScimTenantId }}'
+'{{ locations_id }}',
+'{{ workforce_pools_id }}',
+'{{ providers_id }}',
+'{{ workforce_pool_provider_scim_tenant_id }}'
 RETURNING
 name,
 baseUri,
@@ -383,33 +403,33 @@ state
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: scim_tenants
   props:
-    - name: locationsId
-      value: "{{ locationsId }}"
+    - name: locations_id
+      value: "{{ locations_id }}"
       description: Required parameter for the scim_tenants resource.
-    - name: workforcePoolsId
-      value: "{{ workforcePoolsId }}"
+    - name: workforce_pools_id
+      value: "{{ workforce_pools_id }}"
       description: Required parameter for the scim_tenants resource.
-    - name: providersId
-      value: "{{ providersId }}"
+    - name: providers_id
+      value: "{{ providers_id }}"
       description: Required parameter for the scim_tenants resource.
     - name: claimMapping
       value: "{{ claimMapping }}"
       description: |
-        Required. Immutable. Gemini Enterprise only. Maps SCIM attributes to Google attributes. This mapping is used to associate the attributes synced via SCIM with the Google Cloud attributes used in IAM policies for Workforce Identity Federation. SCIM-managed user and group attributes are mapped to \`google.subject\` and \`google.group\` respectively. Each key must be a string specifying the Google Cloud IAM attribute to map to. The supported keys are as follows: * \`google.subject\`: The principal IAM is authenticating. You can reference this value in IAM bindings. This is also the subject that appears in Cloud Logging logs. This is a required field and the mapped subject cannot exceed 127 bytes. * \`google.group\`: Group the authenticating user belongs to. You can grant group access to resources using an IAM \`principalSet\` binding; access applies to all members of the group. Each value must be a [Common Expression Language] (https://opensource.google/projects/cel) expression that maps SCIM user or group attribute to the normalized attribute specified by the corresponding map key. Example: To map the SCIM user's \`externalId\` to \`google.subject\` and the SCIM group's \`externalId\` to \`google.group\`: \`\`\` { "google.subject": "user.externalId", "google.group": "group.externalId" } \`\`\`
+        Required. Immutable. Gemini Enterprise and Looker only. Maps SCIM attributes to Google attributes. This mapping is used to associate the attributes synced via SCIM with the Google Cloud attributes used in IAM policies for Workforce Identity Federation. SCIM-managed user and group attributes are mapped to \`google.subject\` and \`google.group\` respectively. Each key must be a string specifying the Google Cloud IAM attribute to map to. The supported keys are as follows: * \`google.subject\`: The principal IAM is authenticating. You can reference this value in IAM bindings. This is also the subject that appears in Cloud Logging logs. This is a required field and the mapped subject cannot exceed 127 bytes. * \`google.group\`: Group the authenticating user belongs to. You can grant group access to resources using an IAM \`principalSet\` binding; access applies to all members of the group. Each value must be a [Common Expression Language] (https://opensource.google/projects/cel) expression that maps SCIM user or group attribute to the normalized attribute specified by the corresponding map key. Example: To map the SCIM user's \`externalId\` to \`google.subject\` and the SCIM group's \`externalId\` to \`google.group\`: \`\`\` { "google.subject": "user.externalId", "google.group": "group.externalId" } \`\`\`
     - name: description
       value: "{{ description }}"
       description: |
-        Optional. Gemini Enterprise only. The description of the SCIM tenant. Cannot exceed 256 characters.
+        Optional. Gemini Enterprise and Looker only. The description of the SCIM tenant. Cannot exceed 256 characters.
     - name: displayName
       value: "{{ displayName }}"
       description: |
-        Optional. Gemini Enterprise only. The display name of the SCIM tenant. Cannot exceed 32 characters.
+        Optional. Gemini Enterprise and Looker only. The display name of the SCIM tenant. Cannot exceed 32 characters.
     - name: name
       value: "{{ name }}"
       description: |
-        Identifier. Gemini Enterprise only. The resource name of the SCIM Tenant. Format: \`locations/{location}/workforcePools/{workforce_pool}/providers/ {workforce_pool_provider}/scimTenants/{scim_tenant}\`
-    - name: workforcePoolProviderScimTenantId
-      value: "{{ workforcePoolProviderScimTenantId }}"
+        Identifier. Gemini Enterprise and Looker only. The resource name of the SCIM Tenant. Format: \`locations/{location}/workforcePools/{workforce_pool}/providers/ {workforce_pool_provider}/scimTenants/{scim_tenant}\`
+    - name: workforce_pool_provider_scim_tenant_id
+      value: "{{ workforce_pool_provider_scim_tenant_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -426,7 +446,7 @@ state
 >
 <TabItem value="patch">
 
-Gemini Enterprise only. Updates an existing WorkforcePoolProviderScimTenant.
+Gemini Enterprise and Looker only. Updates an existing WorkforcePoolProviderScimTenant.
 
 ```sql
 UPDATE google.iam.scim_tenants
@@ -436,11 +456,11 @@ data__description = '{{ description }}',
 data__displayName = '{{ displayName }}',
 data__name = '{{ name }}'
 WHERE 
-locationsId = '{{ locationsId }}' --required
-AND workforcePoolsId = '{{ workforcePoolsId }}' --required
-AND providersId = '{{ providersId }}' --required
-AND scimTenantsId = '{{ scimTenantsId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND workforce_pools_id = '{{ workforce_pools_id }}' --required
+AND providers_id = '{{ providers_id }}' --required
+AND scim_tenants_id = '{{ scim_tenants_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 baseUri,
@@ -465,15 +485,15 @@ state;
 >
 <TabItem value="delete">
 
-Gemini Enterprise only. Deletes a WorkforcePoolProviderScimTenant. You can undelete a SCIM tenant for 30 days. After 30 days, deletion is permanent. You cannot update deleted SCIM tenants. However, you can view and list them.
+Gemini Enterprise and Looker only. Deletes a WorkforcePoolProviderScimTenant. You can undelete a SCIM tenant for 30 days. After 30 days, deletion is permanent. You cannot update deleted SCIM tenants. However, you can view and list them.
 
 ```sql
 DELETE FROM google.iam.scim_tenants
-WHERE locationsId = '{{ locationsId }}' --required
-AND workforcePoolsId = '{{ workforcePoolsId }}' --required
-AND providersId = '{{ providersId }}' --required
-AND scimTenantsId = '{{ scimTenantsId }}' --required
-AND hardDelete = '{{ hardDelete }}'
+WHERE locations_id = '{{ locations_id }}' --required
+AND workforce_pools_id = '{{ workforce_pools_id }}' --required
+AND providers_id = '{{ providers_id }}' --required
+AND scim_tenants_id = '{{ scim_tenants_id }}' --required
+AND hard_delete = '{{ hard_delete }}'
 ;
 ```
 </TabItem>
@@ -481,6 +501,8 @@ AND hardDelete = '{{ hardDelete }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="undelete"
@@ -490,14 +512,14 @@ AND hardDelete = '{{ hardDelete }}'
 >
 <TabItem value="undelete">
 
-Gemini Enterprise only. Undeletes a WorkforcePoolProviderScimTenant, that was deleted fewer than 30 days ago.
+Gemini Enterprise and Looker only. Undeletes a WorkforcePoolProviderScimTenant, that was deleted fewer than 30 days ago.
 
 ```sql
 EXEC google.iam.scim_tenants.undelete 
 @locationsId='{{ locationsId }}' --required, 
 @workforcePoolsId='{{ workforcePoolsId }}' --required, 
 @providersId='{{ providersId }}' --required, 
-@scimTenantsId='{{ scimTenantsId }}' --required
+@scimTenantsId='{{ scimTenantsId }}' --required 
 ;
 ```
 </TabItem>

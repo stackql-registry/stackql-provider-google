@@ -217,36 +217,36 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-googleApiSourcesId"><code>googleApiSourcesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-google_api_sources_id"><code>google_api_sources_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Get a single GoogleApiSource.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>List GoogleApiSources.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-googleApiSourceId"><code>googleApiSourceId</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-google_api_source_id"><code>google_api_source_id</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Create a new GoogleApiSource in a particular project and location.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-googleApiSourcesId"><code>googleApiSourcesId</code></a></td>
-    <td><a href="#parameter-allowMissing"><code>allowMissing</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-google_api_sources_id"><code>google_api_sources_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-allow_missing"><code>allow_missing</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Update a single GoogleApiSource.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-googleApiSourcesId"><code>googleApiSourcesId</code></a></td>
-    <td><a href="#parameter-allowMissing"><code>allowMissing</code></a>, <a href="#parameter-etag"><code>etag</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-google_api_sources_id"><code>google_api_sources_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-allow_missing"><code>allow_missing</code></a>, <a href="#parameter-etag"><code>etag</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Delete a single GoogleApiSource.</td>
 </tr>
 </tbody>
@@ -265,25 +265,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-googleApiSourcesId">
-    <td><CopyableCode code="googleApiSourcesId" /></td>
+<tr id="parameter-google_api_sources_id">
+    <td><CopyableCode code="google_api_sources_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: googleApiSourcesId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-allowMissing">
-    <td><CopyableCode code="allowMissing" /></td>
+<tr id="parameter-allow_missing">
+    <td><CopyableCode code="allow_missing" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: allowMissing)</td>
 </tr>
 <tr id="parameter-etag">
     <td><CopyableCode code="etag" /></td>
@@ -295,35 +295,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-googleApiSourceId">
-    <td><CopyableCode code="googleApiSourceId" /></td>
+<tr id="parameter-google_api_source_id">
+    <td><CopyableCode code="google_api_source_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: googleApiSourceId)</td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
-<tr id="parameter-validateOnly">
-    <td><CopyableCode code="validateOnly" /></td>
+<tr id="parameter-validate_only">
+    <td><CopyableCode code="validate_only" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: validateOnly)</td>
 </tr>
 </tbody>
 </table>
@@ -357,9 +357,9 @@ projectSubscriptions,
 uid,
 updateTime
 FROM google.eventarc.google_api_sources
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND googleApiSourcesId = '{{ googleApiSourcesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND google_api_sources_id = '{{ google_api_sources_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -383,12 +383,12 @@ projectSubscriptions,
 uid,
 updateTime
 FROM google.eventarc.google_api_sources
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -419,10 +419,10 @@ data__loggingConfig,
 data__name,
 data__organizationSubscription,
 data__projectSubscriptions,
+locations_id,
 projectsId,
-locationsId,
-googleApiSourceId,
-validateOnly
+google_api_source_id,
+validate_only
 )
 SELECT 
 '{{ annotations }}',
@@ -434,10 +434,10 @@ SELECT
 '{{ name }}',
 '{{ organizationSubscription }}',
 '{{ projectSubscriptions }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ googleApiSourceId }}',
-'{{ validateOnly }}'
+'{{ google_api_source_id }}',
+'{{ validate_only }}'
 RETURNING
 name,
 done,
@@ -452,11 +452,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: google_api_sources
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the google_api_sources resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the google_api_sources resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the google_api_sources resource.
     - name: annotations
       value: "{{ annotations }}"
@@ -498,10 +498,10 @@ response
       value:
         list:
           - "{{ list }}"
-    - name: googleApiSourceId
-      value: "{{ googleApiSourceId }}"
-    - name: validateOnly
-      value: {{ validateOnly }}
+    - name: google_api_source_id
+      value: "{{ google_api_source_id }}"
+    - name: validate_only
+      value: {{ validate_only }}
 `}</CodeBlock>
 
 </TabItem>
@@ -533,12 +533,12 @@ data__name = '{{ name }}',
 data__organizationSubscription = '{{ organizationSubscription }}',
 data__projectSubscriptions = '{{ projectSubscriptions }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND googleApiSourcesId = '{{ googleApiSourcesId }}' --required
-AND allowMissing = {{ allowMissing}}
-AND updateMask = '{{ updateMask}}'
-AND validateOnly = {{ validateOnly}}
+locations_id = '{{ locations_id }}' --required
+AND google_api_sources_id = '{{ google_api_sources_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND allow_missing = {{ allow_missing}}
+AND update_mask = '{{ update_mask}}'
+AND validate_only = {{ validate_only}}
 RETURNING
 name,
 done,
@@ -564,12 +564,12 @@ Delete a single GoogleApiSource.
 
 ```sql
 DELETE FROM google.eventarc.google_api_sources
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND googleApiSourcesId = '{{ googleApiSourcesId }}' --required
-AND allowMissing = '{{ allowMissing }}'
+WHERE locations_id = '{{ locations_id }}' --required
+AND google_api_sources_id = '{{ google_api_sources_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND allow_missing = '{{ allow_missing }}'
 AND etag = '{{ etag }}'
-AND validateOnly = '{{ validateOnly }}'
+AND validate_only = '{{ validate_only }}'
 ;
 ```
 </TabItem>

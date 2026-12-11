@@ -147,50 +147,50 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#folders_sources_findings_list"><CopyableCode code="folders_sources_findings_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-sourcesId"><code>sourcesId</code></a></td>
-    <td><a href="#parameter-compareDuration"><code>compareDuration</code></a>, <a href="#parameter-fieldMask"><code>fieldMask</code></a>, <a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-readTime"><code>readTime</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-sources_id"><code>sources_id</code></a></td>
+    <td><a href="#parameter-compare_duration"><code>compare_duration</code></a>, <a href="#parameter-field_mask"><code>field_mask</code></a>, <a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-read_time"><code>read_time</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#organizations_sources_findings_list"><CopyableCode code="organizations_sources_findings_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-sourcesId"><code>sourcesId</code></a></td>
-    <td><a href="#parameter-compareDuration"><code>compareDuration</code></a>, <a href="#parameter-fieldMask"><code>fieldMask</code></a>, <a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-readTime"><code>readTime</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-sources_id"><code>sources_id</code></a></td>
+    <td><a href="#parameter-compare_duration"><code>compare_duration</code></a>, <a href="#parameter-field_mask"><code>field_mask</code></a>, <a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-read_time"><code>read_time</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_sources_findings_list"><CopyableCode code="projects_sources_findings_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-sourcesId"><code>sourcesId</code></a></td>
-    <td><a href="#parameter-compareDuration"><code>compareDuration</code></a>, <a href="#parameter-fieldMask"><code>fieldMask</code></a>, <a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-readTime"><code>readTime</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-sources_id"><code>sources_id</code></a></td>
+    <td><a href="#parameter-compare_duration"><code>compare_duration</code></a>, <a href="#parameter-field_mask"><code>field_mask</code></a>, <a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-read_time"><code>read_time</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#organizations_sources_findings_create"><CopyableCode code="organizations_sources_findings_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-sourcesId"><code>sourcesId</code></a></td>
-    <td><a href="#parameter-findingId"><code>findingId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-sources_id"><code>sources_id</code></a></td>
+    <td><a href="#parameter-finding_id"><code>finding_id</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#folders_sources_findings_patch"><CopyableCode code="folders_sources_findings_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-sourcesId"><code>sourcesId</code></a>, <a href="#parameter-findingsId"><code>findingsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-sources_id"><code>sources_id</code></a>, <a href="#parameter-findings_id"><code>findings_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#organizations_sources_findings_patch"><CopyableCode code="organizations_sources_findings_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-sourcesId"><code>sourcesId</code></a>, <a href="#parameter-findingsId"><code>findingsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-sources_id"><code>sources_id</code></a>, <a href="#parameter-findings_id"><code>findings_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_sources_findings_patch"><CopyableCode code="projects_sources_findings_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-sourcesId"><code>sourcesId</code></a>, <a href="#parameter-findingsId"><code>findingsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-sources_id"><code>sources_id</code></a>, <a href="#parameter-findings_id"><code>findings_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td></td>
 </tr>
 <tr>
@@ -298,70 +298,95 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-findings_id">
+    <td><CopyableCode code="findings_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: findingsId)</td>
+</tr>
 <tr id="parameter-foldersId">
     <td><CopyableCode code="foldersId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-folders_id">
+    <td><CopyableCode code="folders_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: foldersId)</td>
 </tr>
 <tr id="parameter-organizationsId">
     <td><CopyableCode code="organizationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: organizationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: projectsId)</td>
 </tr>
 <tr id="parameter-sourcesId">
     <td><CopyableCode code="sourcesId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-compareDuration">
-    <td><CopyableCode code="compareDuration" /></td>
-    <td><code>string (google-duration)</code></td>
-    <td></td>
+<tr id="parameter-sources_id">
+    <td><CopyableCode code="sources_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: sourcesId)</td>
 </tr>
-<tr id="parameter-fieldMask">
-    <td><CopyableCode code="fieldMask" /></td>
+<tr id="parameter-compare_duration">
+    <td><CopyableCode code="compare_duration" /></td>
+    <td><code>string (google-duration)</code></td>
+    <td> (wire: compareDuration)</td>
+</tr>
+<tr id="parameter-field_mask">
+    <td><CopyableCode code="field_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: fieldMask)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-findingId">
-    <td><CopyableCode code="findingId" /></td>
+<tr id="parameter-finding_id">
+    <td><CopyableCode code="finding_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: findingId)</td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-readTime">
-    <td><CopyableCode code="readTime" /></td>
+<tr id="parameter-read_time">
+    <td><CopyableCode code="read_time" /></td>
     <td><code>string (google-datetime)</code></td>
-    <td></td>
+    <td> (wire: readTime)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -386,15 +411,15 @@ finding,
 resource,
 stateChange
 FROM google.securitycenter.findings
-WHERE foldersId = '{{ foldersId }}' -- required
-AND sourcesId = '{{ sourcesId }}' -- required
-AND compareDuration = '{{ compareDuration }}'
-AND fieldMask = '{{ fieldMask }}'
+WHERE folders_id = '{{ folders_id }}' -- required
+AND sources_id = '{{ sources_id }}' -- required
+AND compare_duration = '{{ compare_duration }}'
+AND field_mask = '{{ field_mask }}'
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND readTime = '{{ readTime }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND read_time = '{{ read_time }}'
 ;
 ```
 </TabItem>
@@ -408,15 +433,15 @@ finding,
 resource,
 stateChange
 FROM google.securitycenter.findings
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND sourcesId = '{{ sourcesId }}' -- required
-AND compareDuration = '{{ compareDuration }}'
-AND fieldMask = '{{ fieldMask }}'
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND sources_id = '{{ sources_id }}' -- required
+AND compare_duration = '{{ compare_duration }}'
+AND field_mask = '{{ field_mask }}'
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND readTime = '{{ readTime }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND read_time = '{{ read_time }}'
 ;
 ```
 </TabItem>
@@ -430,15 +455,15 @@ finding,
 resource,
 stateChange
 FROM google.securitycenter.findings
-WHERE projectsId = '{{ projectsId }}' -- required
-AND sourcesId = '{{ sourcesId }}' -- required
-AND compareDuration = '{{ compareDuration }}'
-AND fieldMask = '{{ fieldMask }}'
+WHERE projects_id = '{{ projects_id }}' -- required
+AND sources_id = '{{ sources_id }}' -- required
+AND compare_duration = '{{ compare_duration }}'
+AND field_mask = '{{ field_mask }}'
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND readTime = '{{ readTime }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND read_time = '{{ read_time }}'
 ;
 ```
 </TabItem>
@@ -477,6 +502,7 @@ data__chokepoint,
 data__cloudArmor,
 data__cloudDlpDataProfile,
 data__cloudDlpInspection,
+data__cloudRun,
 data__complianceDetails,
 data__compliances,
 data__connections,
@@ -486,6 +512,7 @@ data__dataAccessEvents,
 data__dataFlowEvents,
 data__dataRetentionDeletionEvents,
 data__database,
+data__dataproc,
 data__description,
 data__discoveredWorkload,
 data__disk,
@@ -526,9 +553,9 @@ data__state,
 data__toxicCombination,
 data__vertexAi,
 data__vulnerability,
-organizationsId,
-sourcesId,
-findingId
+organizations_id,
+sources_id,
+finding_id
 )
 SELECT 
 '{{ access }}',
@@ -548,6 +575,7 @@ SELECT
 '{{ cloudArmor }}',
 '{{ cloudDlpDataProfile }}',
 '{{ cloudDlpInspection }}',
+'{{ cloudRun }}',
 '{{ complianceDetails }}',
 '{{ compliances }}',
 '{{ connections }}',
@@ -557,6 +585,7 @@ SELECT
 '{{ dataFlowEvents }}',
 '{{ dataRetentionDeletionEvents }}',
 '{{ database }}',
+'{{ dataproc }}',
 '{{ description }}',
 '{{ discoveredWorkload }}',
 '{{ disk }}',
@@ -597,9 +626,9 @@ SELECT
 '{{ toxicCombination }}',
 '{{ vertexAi }}',
 '{{ vulnerability }}',
-'{{ organizationsId }}',
-'{{ sourcesId }}',
-'{{ findingId }}'
+'{{ organizations_id }}',
+'{{ sources_id }}',
+'{{ finding_id }}'
 RETURNING
 name,
 access,
@@ -619,6 +648,7 @@ chokepoint,
 cloudArmor,
 cloudDlpDataProfile,
 cloudDlpInspection,
+cloudRun,
 complianceDetails,
 compliances,
 connections,
@@ -629,6 +659,7 @@ dataAccessEvents,
 dataFlowEvents,
 dataRetentionDeletionEvents,
 database,
+dataproc,
 description,
 discoveredWorkload,
 disk,
@@ -681,11 +712,11 @@ vulnerability
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: findings
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the findings resource.
-    - name: sourcesId
-      value: "{{ sourcesId }}"
+    - name: sources_id
+      value: "{{ sources_id }}"
       description: Required parameter for the findings resource.
     - name: access
       value:
@@ -819,6 +850,10 @@ vulnerability
         infoType: "{{ infoType }}"
         infoTypeCount: "{{ infoTypeCount }}"
         inspectJob: "{{ inspectJob }}"
+    - name: cloudRun
+      value:
+        revisions:
+          - "{{ revisions }}"
     - name: complianceDetails
       value:
         cloudControl:
@@ -884,6 +919,10 @@ vulnerability
         query: "{{ query }}"
         userName: "{{ userName }}"
         version: "{{ version }}"
+    - name: dataproc
+      value:
+        clusters:
+          - name: "{{ name }}"
     - name: description
       value: "{{ description }}"
     - name: discoveredWorkload
@@ -911,18 +950,34 @@ vulnerability
       value:
         backendBucket: "{{ backendBucket }}"
         backendService: "{{ backendService }}"
+        detector: "{{ detector }}"
         exposedApplication: "{{ exposedApplication }}"
         exposedEndpoint: "{{ exposedEndpoint }}"
         exposedService: "{{ exposedService }}"
+        firewallDirection: "{{ firewallDirection }}"
+        firewallPolicyPriority: {{ firewallPolicyPriority }}
+        firewallPriority: {{ firewallPriority }}
+        firewallRuleType: "{{ firewallRuleType }}"
+        firewallSecureTargetTags:
+          - "{{ firewallSecureTargetTags }}"
+        firewallServiceAccount: "{{ firewallServiceAccount }}"
+        firewallSourceRanges:
+          - "{{ firewallSourceRanges }}"
+        firewallTargetTags:
+          - "{{ firewallTargetTags }}"
+        firewallTargetType: "{{ firewallTargetType }}"
         forwardingRule: "{{ forwardingRule }}"
         hostnameUri: "{{ hostnameUri }}"
         httpResponse:
           - path: "{{ path }}"
             statusCode: "{{ statusCode }}"
+        iapEnabled: {{ iapEnabled }}
         instanceGroup: "{{ instanceGroup }}"
         internalBackendService: "{{ internalBackendService }}"
         loadBalancerFirewallPolicy: "{{ loadBalancerFirewallPolicy }}"
+        loadBalancerType: "{{ loadBalancerType }}"
         networkEndpointGroup: "{{ networkEndpointGroup }}"
+        networkEndpointGroupType: "{{ networkEndpointGroupType }}"
         networkIngressFirewallPolicy: "{{ networkIngressFirewallPolicy }}"
         networkPathInsightsGenerationTime: "{{ networkPathInsightsGenerationTime }}"
         privateIpAddress: "{{ privateIpAddress }}"
@@ -1033,6 +1088,8 @@ vulnerability
               name: "{{ name }}"
               ns: "{{ ns }}"
             subjects: "{{ subjects }}"
+        clusters:
+          - name: "{{ name }}"
         nodePools:
           - name: "{{ name }}"
             nodes: "{{ nodes }}"
@@ -1227,12 +1284,17 @@ vulnerability
           packageVersion: "{{ packageVersion }}"
         providerRiskScore: "{{ providerRiskScore }}"
         reachable: {{ reachable }}
+        runtimeInfo:
+          evidence: "{{ evidence }}"
+          firstObservedTime: "{{ firstObservedTime }}"
+          impact: "{{ impact }}"
+          lastObservedTime: "{{ lastObservedTime }}"
         securityBulletin:
           bulletinId: "{{ bulletinId }}"
           submissionTime: "{{ submissionTime }}"
           suggestedUpgradeVersion: "{{ suggestedUpgradeVersion }}"
-    - name: findingId
-      value: "{{ findingId }}"
+    - name: finding_id
+      value: "{{ finding_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -1273,6 +1335,7 @@ data__chokepoint = '{{ chokepoint }}',
 data__cloudArmor = '{{ cloudArmor }}',
 data__cloudDlpDataProfile = '{{ cloudDlpDataProfile }}',
 data__cloudDlpInspection = '{{ cloudDlpInspection }}',
+data__cloudRun = '{{ cloudRun }}',
 data__complianceDetails = '{{ complianceDetails }}',
 data__compliances = '{{ compliances }}',
 data__connections = '{{ connections }}',
@@ -1282,6 +1345,7 @@ data__dataAccessEvents = '{{ dataAccessEvents }}',
 data__dataFlowEvents = '{{ dataFlowEvents }}',
 data__dataRetentionDeletionEvents = '{{ dataRetentionDeletionEvents }}',
 data__database = '{{ database }}',
+data__dataproc = '{{ dataproc }}',
 data__description = '{{ description }}',
 data__discoveredWorkload = '{{ discoveredWorkload }}',
 data__disk = '{{ disk }}',
@@ -1323,10 +1387,10 @@ data__toxicCombination = '{{ toxicCombination }}',
 data__vertexAi = '{{ vertexAi }}',
 data__vulnerability = '{{ vulnerability }}'
 WHERE 
-foldersId = '{{ foldersId }}' --required
-AND sourcesId = '{{ sourcesId }}' --required
-AND findingsId = '{{ findingsId }}' --required
-AND updateMask = '{{ updateMask}}'
+folders_id = '{{ folders_id }}' --required
+AND sources_id = '{{ sources_id }}' --required
+AND findings_id = '{{ findings_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 access,
@@ -1346,6 +1410,7 @@ chokepoint,
 cloudArmor,
 cloudDlpDataProfile,
 cloudDlpInspection,
+cloudRun,
 complianceDetails,
 compliances,
 connections,
@@ -1356,6 +1421,7 @@ dataAccessEvents,
 dataFlowEvents,
 dataRetentionDeletionEvents,
 database,
+dataproc,
 description,
 discoveredWorkload,
 disk,
@@ -1426,6 +1492,7 @@ data__chokepoint = '{{ chokepoint }}',
 data__cloudArmor = '{{ cloudArmor }}',
 data__cloudDlpDataProfile = '{{ cloudDlpDataProfile }}',
 data__cloudDlpInspection = '{{ cloudDlpInspection }}',
+data__cloudRun = '{{ cloudRun }}',
 data__complianceDetails = '{{ complianceDetails }}',
 data__compliances = '{{ compliances }}',
 data__connections = '{{ connections }}',
@@ -1435,6 +1502,7 @@ data__dataAccessEvents = '{{ dataAccessEvents }}',
 data__dataFlowEvents = '{{ dataFlowEvents }}',
 data__dataRetentionDeletionEvents = '{{ dataRetentionDeletionEvents }}',
 data__database = '{{ database }}',
+data__dataproc = '{{ dataproc }}',
 data__description = '{{ description }}',
 data__discoveredWorkload = '{{ discoveredWorkload }}',
 data__disk = '{{ disk }}',
@@ -1476,10 +1544,10 @@ data__toxicCombination = '{{ toxicCombination }}',
 data__vertexAi = '{{ vertexAi }}',
 data__vulnerability = '{{ vulnerability }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND sourcesId = '{{ sourcesId }}' --required
-AND findingsId = '{{ findingsId }}' --required
-AND updateMask = '{{ updateMask}}'
+organizations_id = '{{ organizations_id }}' --required
+AND sources_id = '{{ sources_id }}' --required
+AND findings_id = '{{ findings_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 access,
@@ -1499,6 +1567,7 @@ chokepoint,
 cloudArmor,
 cloudDlpDataProfile,
 cloudDlpInspection,
+cloudRun,
 complianceDetails,
 compliances,
 connections,
@@ -1509,6 +1578,7 @@ dataAccessEvents,
 dataFlowEvents,
 dataRetentionDeletionEvents,
 database,
+dataproc,
 description,
 discoveredWorkload,
 disk,
@@ -1579,6 +1649,7 @@ data__chokepoint = '{{ chokepoint }}',
 data__cloudArmor = '{{ cloudArmor }}',
 data__cloudDlpDataProfile = '{{ cloudDlpDataProfile }}',
 data__cloudDlpInspection = '{{ cloudDlpInspection }}',
+data__cloudRun = '{{ cloudRun }}',
 data__complianceDetails = '{{ complianceDetails }}',
 data__compliances = '{{ compliances }}',
 data__connections = '{{ connections }}',
@@ -1588,6 +1659,7 @@ data__dataAccessEvents = '{{ dataAccessEvents }}',
 data__dataFlowEvents = '{{ dataFlowEvents }}',
 data__dataRetentionDeletionEvents = '{{ dataRetentionDeletionEvents }}',
 data__database = '{{ database }}',
+data__dataproc = '{{ dataproc }}',
 data__description = '{{ description }}',
 data__discoveredWorkload = '{{ discoveredWorkload }}',
 data__disk = '{{ disk }}',
@@ -1629,10 +1701,10 @@ data__toxicCombination = '{{ toxicCombination }}',
 data__vertexAi = '{{ vertexAi }}',
 data__vulnerability = '{{ vulnerability }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND sourcesId = '{{ sourcesId }}' --required
-AND findingsId = '{{ findingsId }}' --required
-AND updateMask = '{{ updateMask}}'
+projects_id = '{{ projects_id }}' --required
+AND sources_id = '{{ sources_id }}' --required
+AND findings_id = '{{ findings_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 access,
@@ -1652,6 +1724,7 @@ chokepoint,
 cloudArmor,
 cloudDlpDataProfile,
 cloudDlpInspection,
+cloudRun,
 complianceDetails,
 compliances,
 connections,
@@ -1662,6 +1735,7 @@ dataAccessEvents,
 dataFlowEvents,
 dataRetentionDeletionEvents,
 database,
+dataproc,
 description,
 discoveredWorkload,
 disk,
@@ -1712,6 +1786,8 @@ vulnerability;
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="folders_findings_bulk_mute"

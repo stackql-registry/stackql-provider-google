@@ -87,14 +87,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_iam_policy"><CopyableCode code="get_iam_policy" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-billingAccountsId"><code>billingAccountsId</code></a></td>
-    <td><a href="#parameter-options.requestedPolicyVersion"><code>options.requestedPolicyVersion</code></a></td>
+    <td><a href="#parameter-billing_accounts_id"><code>billing_accounts_id</code></a></td>
+    <td><a href="#parameter-options.requested_policy_version"><code>options.requested_policy_version</code></a></td>
     <td>Gets the access control policy for a billing account. The caller must have the `billing.accounts.getIamPolicy` permission on the account, which is often given to billing account [viewers](https://cloud.google.com/billing/docs/how-to/billing-access).</td>
 </tr>
 <tr>
     <td><a href="#set_iam_policy"><CopyableCode code="set_iam_policy" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-billingAccountsId"><code>billingAccountsId</code></a></td>
+    <td><a href="#parameter-billing_accounts_id"><code>billing_accounts_id</code></a></td>
     <td></td>
     <td>Sets the access control policy for a billing account. Replaces any existing policy. The caller must have the `billing.accounts.setIamPolicy` permission on the account, which is often given to billing account [administrators](https://cloud.google.com/billing/docs/how-to/billing-access).</td>
 </tr>
@@ -126,10 +126,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-options.requestedPolicyVersion">
-    <td><CopyableCode code="options.requestedPolicyVersion" /></td>
+<tr id="parameter-billing_accounts_id">
+    <td><CopyableCode code="billing_accounts_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: billingAccountsId)</td>
+</tr>
+<tr id="parameter-options.requested_policy_version">
+    <td><CopyableCode code="options.requested_policy_version" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: options.requestedPolicyVersion)</td>
 </tr>
 </tbody>
 </table>
@@ -152,8 +157,8 @@ condition,
 members,
 role
 FROM google.cloudbilling.billing_accounts_iam_policies
-WHERE billingAccountsId = '{{ billingAccountsId }}' -- required
-AND options.requestedPolicyVersion = '{{ options.requestedPolicyVersion }}'
+WHERE billing_accounts_id = '{{ billing_accounts_id }}' -- required
+AND options.requested_policy_version = '{{ options.requested_policy_version }}'
 ;
 ```
 </TabItem>
@@ -178,7 +183,7 @@ SET
 data__policy = '{{ policy }}',
 data__updateMask = '{{ updateMask }}'
 WHERE 
-billingAccountsId = '{{ billingAccountsId }}' --required
+billing_accounts_id = '{{ billing_accounts_id }}' --required
 RETURNING
 auditConfigs,
 bindings,
@@ -190,6 +195,8 @@ version;
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="test_iam_permissions"

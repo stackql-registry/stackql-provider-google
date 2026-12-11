@@ -287,64 +287,64 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_apis_revisions_deployments_list"><CopyableCode code="organizations_apis_revisions_deployments_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-apisId"><code>apisId</code></a>, <a href="#parameter-revisionsId"><code>revisionsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-apis_id"><code>apis_id</code></a>, <a href="#parameter-revisions_id"><code>revisions_id</code></a></td>
     <td></td>
     <td>Lists all deployments of an API proxy revision.</td>
 </tr>
 <tr>
     <td><a href="#organizations_environments_apis_deployments_list"><CopyableCode code="organizations_environments_apis_deployments_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-apisId"><code>apisId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-apis_id"><code>apis_id</code></a></td>
     <td></td>
     <td>Lists all deployments of an API proxy in an environment.</td>
 </tr>
 <tr>
     <td><a href="#organizations_environments_deployments_get"><CopyableCode code="organizations_environments_deployments_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-deploymentsId"><code>deploymentsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-deployments_id"><code>deployments_id</code></a></td>
     <td></td>
     <td>Gets a particular deployment of Api proxy or a shared flow in an environment</td>
 </tr>
 <tr>
     <td><a href="#organizations_environments_sharedflows_deployments_list"><CopyableCode code="organizations_environments_sharedflows_deployments_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-sharedflowsId"><code>sharedflowsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-sharedflows_id"><code>sharedflows_id</code></a></td>
     <td></td>
     <td>Lists all deployments of a shared flow in an environment.</td>
 </tr>
 <tr>
     <td><a href="#organizations_sharedflows_revisions_deployments_list"><CopyableCode code="organizations_sharedflows_revisions_deployments_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-sharedflowsId"><code>sharedflowsId</code></a>, <a href="#parameter-revisionsId"><code>revisionsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-sharedflows_id"><code>sharedflows_id</code></a>, <a href="#parameter-revisions_id"><code>revisions_id</code></a></td>
     <td></td>
     <td>Lists all deployments of a shared flow revision.</td>
 </tr>
 <tr>
     <td><a href="#organizations_apis_deployments_list"><CopyableCode code="organizations_apis_deployments_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-apisId"><code>apisId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-apis_id"><code>apis_id</code></a></td>
     <td></td>
     <td>Lists all deployments of an API proxy.</td>
 </tr>
 <tr>
     <td><a href="#organizations_environments_deployments_list"><CopyableCode code="organizations_environments_deployments_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a></td>
-    <td><a href="#parameter-sharedFlows"><code>sharedFlows</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a></td>
+    <td><a href="#parameter-shared_flows"><code>shared_flows</code></a></td>
     <td>Lists all deployments of API proxies or shared flows in an environment.</td>
 </tr>
 <tr>
     <td><a href="#organizations_sharedflows_deployments_list"><CopyableCode code="organizations_sharedflows_deployments_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-sharedflowsId"><code>sharedflowsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-sharedflows_id"><code>sharedflows_id</code></a></td>
     <td></td>
     <td>Lists all deployments of a shared flow.</td>
 </tr>
 <tr>
     <td><a href="#organizations_deployments_list"><CopyableCode code="organizations_deployments_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
-    <td><a href="#parameter-sharedFlows"><code>sharedFlows</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
+    <td><a href="#parameter-shared_flows"><code>shared_flows</code></a></td>
     <td>Lists all deployments of API proxies or shared flows.</td>
 </tr>
 <tr>
@@ -382,40 +382,60 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-deploymentsId">
-    <td><CopyableCode code="deploymentsId" /></td>
+<tr id="parameter-apis_id">
+    <td><CopyableCode code="apis_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: apisId)</td>
+</tr>
+<tr id="parameter-deployments_id">
+    <td><CopyableCode code="deployments_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: deploymentsId)</td>
 </tr>
 <tr id="parameter-environmentsId">
     <td><CopyableCode code="environmentsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-environments_id">
+    <td><CopyableCode code="environments_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: environmentsId)</td>
+</tr>
 <tr id="parameter-organizationsId">
     <td><CopyableCode code="organizationsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: organizationsId)</td>
 </tr>
 <tr id="parameter-revisionsId">
     <td><CopyableCode code="revisionsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-sharedflowsId">
-    <td><CopyableCode code="sharedflowsId" /></td>
+<tr id="parameter-revisions_id">
+    <td><CopyableCode code="revisions_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: revisionsId)</td>
+</tr>
+<tr id="parameter-sharedflows_id">
+    <td><CopyableCode code="sharedflows_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: sharedflowsId)</td>
 </tr>
 <tr id="parameter-override">
     <td><CopyableCode code="override" /></td>
     <td><code>boolean</code></td>
     <td></td>
 </tr>
-<tr id="parameter-sharedFlows">
-    <td><CopyableCode code="sharedFlows" /></td>
+<tr id="parameter-shared_flows">
+    <td><CopyableCode code="shared_flows" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: sharedFlows)</td>
 </tr>
 </tbody>
 </table>
@@ -444,9 +464,9 @@ Lists all deployments of an API proxy revision.
 SELECT
 deployments
 FROM google.apigee.deployments
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND apisId = '{{ apisId }}' -- required
-AND revisionsId = '{{ revisionsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND apis_id = '{{ apis_id }}' -- required
+AND revisions_id = '{{ revisions_id }}' -- required
 ;
 ```
 </TabItem>
@@ -458,9 +478,9 @@ Lists all deployments of an API proxy in an environment.
 SELECT
 deployments
 FROM google.apigee.deployments
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND environmentsId = '{{ environmentsId }}' -- required
-AND apisId = '{{ apisId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND environments_id = '{{ environments_id }}' -- required
+AND apis_id = '{{ apis_id }}' -- required
 ;
 ```
 </TabItem>
@@ -482,9 +502,9 @@ routeConflicts,
 serviceAccount,
 state
 FROM google.apigee.deployments
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND environmentsId = '{{ environmentsId }}' -- required
-AND deploymentsId = '{{ deploymentsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND environments_id = '{{ environments_id }}' -- required
+AND deployments_id = '{{ deployments_id }}' -- required
 ;
 ```
 </TabItem>
@@ -496,9 +516,9 @@ Lists all deployments of a shared flow in an environment.
 SELECT
 deployments
 FROM google.apigee.deployments
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND environmentsId = '{{ environmentsId }}' -- required
-AND sharedflowsId = '{{ sharedflowsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND environments_id = '{{ environments_id }}' -- required
+AND sharedflows_id = '{{ sharedflows_id }}' -- required
 ;
 ```
 </TabItem>
@@ -510,9 +530,9 @@ Lists all deployments of a shared flow revision.
 SELECT
 deployments
 FROM google.apigee.deployments
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND sharedflowsId = '{{ sharedflowsId }}' -- required
-AND revisionsId = '{{ revisionsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND sharedflows_id = '{{ sharedflows_id }}' -- required
+AND revisions_id = '{{ revisions_id }}' -- required
 ;
 ```
 </TabItem>
@@ -524,8 +544,8 @@ Lists all deployments of an API proxy.
 SELECT
 deployments
 FROM google.apigee.deployments
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND apisId = '{{ apisId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND apis_id = '{{ apis_id }}' -- required
 ;
 ```
 </TabItem>
@@ -537,9 +557,9 @@ Lists all deployments of API proxies or shared flows in an environment.
 SELECT
 deployments
 FROM google.apigee.deployments
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND environmentsId = '{{ environmentsId }}' -- required
-AND sharedFlows = '{{ sharedFlows }}'
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND environments_id = '{{ environments_id }}' -- required
+AND shared_flows = '{{ shared_flows }}'
 ;
 ```
 </TabItem>
@@ -551,8 +571,8 @@ Lists all deployments of a shared flow.
 SELECT
 deployments
 FROM google.apigee.deployments
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND sharedflowsId = '{{ sharedflowsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND sharedflows_id = '{{ sharedflows_id }}' -- required
 ;
 ```
 </TabItem>
@@ -564,8 +584,8 @@ Lists all deployments of API proxies or shared flows.
 SELECT
 deployments
 FROM google.apigee.deployments
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND sharedFlows = '{{ sharedFlows }}'
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND shared_flows = '{{ shared_flows }}'
 ;
 ```
 </TabItem>
@@ -573,6 +593,8 @@ AND sharedFlows = '{{ sharedFlows }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="organizations_environments_apis_revisions_deployments_generate_deploy_change_report"

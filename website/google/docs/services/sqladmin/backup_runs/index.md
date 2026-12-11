@@ -277,28 +277,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-id"><code>id</code></a></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td></td>
     <td>Retrieves a resource containing information about a backup run.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
-    <td><a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all backup runs associated with the project or a given instance and configuration in the reverse chronological order of the backup initiation time.</td>
 </tr>
 <tr>
     <td><a href="#insert"><CopyableCode code="insert" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td></td>
     <td>Creates a new backup run on demand.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-id"><code>id</code></a></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td></td>
     <td>Deletes the backup taken by a backup run.</td>
 </tr>
@@ -331,17 +331,17 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: maxResults)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -381,9 +381,9 @@ timeZone,
 type,
 windowStartTime
 FROM google.sqladmin.backup_runs
-WHERE project = '{{ project }}' -- required
-AND instance = '{{ instance }}' -- required
+WHERE instance = '{{ instance }}' -- required
 AND id = '{{ id }}' -- required
+AND project = '{{ project }}' -- required
 ;
 ```
 </TabItem>
@@ -413,10 +413,10 @@ timeZone,
 type,
 windowStartTime
 FROM google.sqladmin.backup_runs
-WHERE project = '{{ project }}' -- required
-AND instance = '{{ instance }}' -- required
-AND maxResults = '{{ maxResults }}'
-AND pageToken = '{{ pageToken }}'
+WHERE instance = '{{ instance }}' -- required
+AND project = '{{ project }}' -- required
+AND max_results = '{{ max_results }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -455,8 +455,8 @@ data__status,
 data__timeZone,
 data__type,
 data__windowStartTime,
-project,
-instance
+instance,
+project
 )
 SELECT 
 '{{ backupKind }}',
@@ -476,8 +476,8 @@ SELECT
 '{{ timeZone }}',
 '{{ type }}',
 '{{ windowStartTime }}',
-'{{ project }}',
-'{{ instance }}'
+'{{ instance }}',
+'{{ project }}'
 RETURNING
 name,
 acquireSsrsLeaseContext,
@@ -493,7 +493,11 @@ operationType,
 preCheckMajorVersionUpgradeContext,
 selfLink,
 startTime,
+startWorkloadCaptureContext,
+startWorkloadReplayContext,
 status,
+stopWorkloadCaptureContext,
+stopWorkloadReplayContext,
 subOperationType,
 targetId,
 targetLink,
@@ -507,11 +511,11 @@ user
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: backup_runs
   props:
-    - name: project
-      value: "{{ project }}"
-      description: Required parameter for the backup_runs resource.
     - name: instance
       value: "{{ instance }}"
+      description: Required parameter for the backup_runs resource.
+    - name: project
+      value: "{{ project }}"
       description: Required parameter for the backup_runs resource.
     - name: backupKind
       value: "{{ backupKind }}"
@@ -526,6 +530,8 @@ user
       description: |
         Encryption configuration specific to a backup.
       value:
+        cmekSourceLogEncryptionEnforced: {{ cmekSourceLogEncryptionEnforced }}
+        confidentialMode: {{ confidentialMode }}
         kind: "{{ kind }}"
         kmsKeyName: "{{ kmsKeyName }}"
     - name: diskEncryptionStatus
@@ -611,9 +617,9 @@ Deletes the backup taken by a backup run.
 
 ```sql
 DELETE FROM google.sqladmin.backup_runs
-WHERE project = '{{ project }}' --required
-AND instance = '{{ instance }}' --required
+WHERE instance = '{{ instance }}' --required
 AND id = '{{ id }}' --required
+AND project = '{{ project }}' --required
 ;
 ```
 </TabItem>

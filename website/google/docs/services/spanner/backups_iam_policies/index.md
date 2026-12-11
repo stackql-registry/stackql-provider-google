@@ -87,21 +87,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_instances_backups_get_iam_policy"><CopyableCode code="projects_instances_backups_get_iam_policy" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-backupsId"><code>backupsId</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-backups_id"><code>backups_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the access control policy for a database or backup resource. Returns an empty policy if a database or backup exists but does not have a policy set. Authorization requires `spanner.databases.getIamPolicy` permission on resource. For backups, authorization requires `spanner.backups.getIamPolicy` permission on resource. For backup schedules, authorization requires `spanner.backupSchedules.getIamPolicy` permission on resource.</td>
 </tr>
 <tr>
     <td><a href="#projects_instances_backups_set_iam_policy"><CopyableCode code="projects_instances_backups_set_iam_policy" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-backupsId"><code>backupsId</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-backups_id"><code>backups_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Sets the access control policy on a database or backup resource. Replaces any existing policy. Authorization requires `spanner.databases.setIamPolicy` permission on resource. For backups, authorization requires `spanner.backups.setIamPolicy` permission on resource. For backup schedules, authorization requires `spanner.backupSchedules.setIamPolicy` permission on resource.</td>
 </tr>
 <tr>
     <td><a href="#projects_instances_backups_test_iam_permissions"><CopyableCode code="projects_instances_backups_test_iam_permissions" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-backupsId"><code>backupsId</code></a></td>
+    <td><a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-backupsId"><code>backupsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Returns permissions that the caller has on the specified database or backup resource. Attempting this RPC on a non-existent Cloud Spanner database will result in a NOT_FOUND error if the user has `spanner.databases.list` permission on the containing Cloud Spanner instance. Otherwise returns an empty set of permissions. Calling this method on a backup that does not exist will result in a NOT_FOUND error if the user has `spanner.backups.list` permission on the containing instance. Calling this method on a backup schedule that does not exist will result in a NOT_FOUND error if the user has `spanner.backupSchedules.list` permission on the containing database.</td>
 </tr>
@@ -126,15 +126,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-backups_id">
+    <td><CopyableCode code="backups_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: backupsId)</td>
+</tr>
 <tr id="parameter-instancesId">
     <td><CopyableCode code="instancesId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-instances_id">
+    <td><CopyableCode code="instances_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: instancesId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 </tbody>
 </table>
@@ -157,9 +167,9 @@ condition,
 members,
 role
 FROM google.spanner.backups_iam_policies
-WHERE projectsId = '{{ projectsId }}' -- required
-AND instancesId = '{{ instancesId }}' -- required
-AND backupsId = '{{ backupsId }}' -- required
+WHERE instances_id = '{{ instances_id }}' -- required
+AND backups_id = '{{ backups_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -183,9 +193,9 @@ REPLACE google.spanner.backups_iam_policies
 SET 
 data__policy = '{{ policy }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND instancesId = '{{ instancesId }}' --required
-AND backupsId = '{{ backupsId }}' --required
+instances_id = '{{ instances_id }}' --required
+AND backups_id = '{{ backups_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 RETURNING
 bindings,
 etag,
@@ -196,6 +206,8 @@ version;
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_instances_backups_test_iam_permissions"
@@ -209,9 +221,9 @@ Returns permissions that the caller has on the specified database or backup reso
 
 ```sql
 EXEC google.spanner.backups_iam_policies.projects_instances_backups_test_iam_permissions 
-@projectsId='{{ projectsId }}' --required, 
 @instancesId='{{ instancesId }}' --required, 
-@backupsId='{{ backupsId }}' --required 
+@backupsId='{{ backupsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "permissions": "{{ permissions }}"

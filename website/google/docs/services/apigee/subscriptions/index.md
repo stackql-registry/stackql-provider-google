@@ -217,42 +217,42 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_appgroups_subscriptions_get"><CopyableCode code="organizations_appgroups_subscriptions_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-appgroupsId"><code>appgroupsId</code></a>, <a href="#parameter-subscriptionsId"><code>subscriptionsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-appgroups_id"><code>appgroups_id</code></a>, <a href="#parameter-subscriptions_id"><code>subscriptions_id</code></a></td>
     <td></td>
     <td>Get an api product subscription for an appgroup.</td>
 </tr>
 <tr>
     <td><a href="#organizations_developers_subscriptions_get"><CopyableCode code="organizations_developers_subscriptions_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-developersId"><code>developersId</code></a>, <a href="#parameter-subscriptionsId"><code>subscriptionsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-developers_id"><code>developers_id</code></a>, <a href="#parameter-subscriptions_id"><code>subscriptions_id</code></a></td>
     <td></td>
     <td>Gets details for an API product subscription.</td>
 </tr>
 <tr>
     <td><a href="#organizations_appgroups_subscriptions_list"><CopyableCode code="organizations_appgroups_subscriptions_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-appgroupsId"><code>appgroupsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-appgroups_id"><code>appgroups_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>List all api product subscriptions for an appgroup.</td>
 </tr>
 <tr>
     <td><a href="#organizations_developers_subscriptions_list"><CopyableCode code="organizations_developers_subscriptions_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-developersId"><code>developersId</code></a></td>
-    <td><a href="#parameter-count"><code>count</code></a>, <a href="#parameter-startKey"><code>startKey</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-developers_id"><code>developers_id</code></a></td>
+    <td><a href="#parameter-count"><code>count</code></a>, <a href="#parameter-start_key"><code>start_key</code></a></td>
     <td>Lists all API product subscriptions for a developer.</td>
 </tr>
 <tr>
     <td><a href="#organizations_appgroups_subscriptions_create"><CopyableCode code="organizations_appgroups_subscriptions_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-appgroupsId"><code>appgroupsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-appgroups_id"><code>appgroups_id</code></a></td>
     <td></td>
     <td>Creates a subscription to an API product. </td>
 </tr>
 <tr>
     <td><a href="#organizations_developers_subscriptions_create"><CopyableCode code="organizations_developers_subscriptions_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-developersId"><code>developersId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-developers_id"><code>developers_id</code></a></td>
     <td></td>
     <td>Creates a subscription to an API product. </td>
 </tr>
@@ -291,40 +291,60 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-appgroups_id">
+    <td><CopyableCode code="appgroups_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: appgroupsId)</td>
+</tr>
 <tr id="parameter-developersId">
     <td><CopyableCode code="developersId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-developers_id">
+    <td><CopyableCode code="developers_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: developersId)</td>
 </tr>
 <tr id="parameter-organizationsId">
     <td><CopyableCode code="organizationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: organizationsId)</td>
+</tr>
 <tr id="parameter-subscriptionsId">
     <td><CopyableCode code="subscriptionsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-subscriptions_id">
+    <td><CopyableCode code="subscriptions_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: subscriptionsId)</td>
 </tr>
 <tr id="parameter-count">
     <td><CopyableCode code="count" /></td>
     <td><code>integer (int32)</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-startKey">
-    <td><CopyableCode code="startKey" /></td>
+<tr id="parameter-start_key">
+    <td><CopyableCode code="start_key" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: startKey)</td>
 </tr>
 </tbody>
 </table>
@@ -353,9 +373,9 @@ endTime,
 lastModifiedAt,
 startTime
 FROM google.apigee.subscriptions
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND appgroupsId = '{{ appgroupsId }}' -- required
-AND subscriptionsId = '{{ subscriptionsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND appgroups_id = '{{ appgroups_id }}' -- required
+AND subscriptions_id = '{{ subscriptions_id }}' -- required
 ;
 ```
 </TabItem>
@@ -372,9 +392,9 @@ endTime,
 lastModifiedAt,
 startTime
 FROM google.apigee.subscriptions
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND developersId = '{{ developersId }}' -- required
-AND subscriptionsId = '{{ subscriptionsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND developers_id = '{{ developers_id }}' -- required
+AND subscriptions_id = '{{ subscriptions_id }}' -- required
 ;
 ```
 </TabItem>
@@ -391,10 +411,10 @@ endTime,
 lastModifiedAt,
 startTime
 FROM google.apigee.subscriptions
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND appgroupsId = '{{ appgroupsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND appgroups_id = '{{ appgroups_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -407,10 +427,10 @@ SELECT
 developerSubscriptions,
 nextStartKey
 FROM google.apigee.subscriptions
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND developersId = '{{ developersId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND developers_id = '{{ developers_id }}' -- required
 AND count = '{{ count }}'
-AND startKey = '{{ startKey }}'
+AND start_key = '{{ start_key }}'
 ;
 ```
 </TabItem>
@@ -434,13 +454,13 @@ Creates a subscription to an API product.
 ```sql
 INSERT INTO google.apigee.subscriptions (
 data__apiproduct,
-organizationsId,
-appgroupsId
+organizations_id,
+appgroups_id
 )
 SELECT 
 '{{ apiproduct }}',
-'{{ organizationsId }}',
-'{{ appgroupsId }}'
+'{{ organizations_id }}',
+'{{ appgroups_id }}'
 RETURNING
 name,
 apiproduct,
@@ -460,15 +480,15 @@ INSERT INTO google.apigee.subscriptions (
 data__apiproduct,
 data__endTime,
 data__startTime,
-organizationsId,
-developersId
+organizations_id,
+developers_id
 )
 SELECT 
 '{{ apiproduct }}',
 '{{ endTime }}',
 '{{ startTime }}',
-'{{ organizationsId }}',
-'{{ developersId }}'
+'{{ organizations_id }}',
+'{{ developers_id }}'
 RETURNING
 name,
 apiproduct,
@@ -484,14 +504,14 @@ startTime
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: subscriptions
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the subscriptions resource.
-    - name: appgroupsId
-      value: "{{ appgroupsId }}"
+    - name: appgroups_id
+      value: "{{ appgroups_id }}"
       description: Required parameter for the subscriptions resource.
-    - name: developersId
-      value: "{{ developersId }}"
+    - name: developers_id
+      value: "{{ developers_id }}"
       description: Required parameter for the subscriptions resource.
     - name: apiproduct
       value: "{{ apiproduct }}"
@@ -512,6 +532,8 @@ startTime
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="organizations_appgroups_subscriptions_expire"

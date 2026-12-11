@@ -91,11 +91,6 @@ The following fields are returned by `SELECT` queries:
     <td>Optional. InspectConfig to use to produce findings. (id: GooglePrivacyDlpV2InspectConfig)</td>
 </tr>
 <tr>
-    <td><CopyableCode code="inspectTemplate" /></td>
-    <td><code>object</code></td>
-    <td>Optional. InspectTemplate to use to produce findings. Deprecated: use inspect_config instead. (id: GooglePrivacyDlpV2InspectTemplate)</td>
-</tr>
-<tr>
     <td><CopyableCode code="loggingConfigs" /></td>
     <td><code>array</code></td>
     <td>Optional. Log the actions taken by the content policy to external systems.</td>
@@ -170,11 +165,6 @@ The following fields are returned by `SELECT` queries:
     <td>Optional. InspectConfig to use to produce findings. (id: GooglePrivacyDlpV2InspectConfig)</td>
 </tr>
 <tr>
-    <td><CopyableCode code="inspectTemplate" /></td>
-    <td><code>object</code></td>
-    <td>Optional. InspectTemplate to use to produce findings. Deprecated: use inspect_config instead. (id: GooglePrivacyDlpV2InspectTemplate)</td>
-</tr>
-<tr>
     <td><CopyableCode code="loggingConfigs" /></td>
     <td><code>array</code></td>
     <td>Optional. Log the actions taken by the content policy to external systems.</td>
@@ -217,35 +207,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_content_policies_get"><CopyableCode code="projects_locations_content_policies_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-contentPoliciesId"><code>contentPoliciesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-content_policies_id"><code>content_policies_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Get a ContentPolicy.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_content_policies_list"><CopyableCode code="projects_locations_content_policies_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists ContentPolicies in a parent.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_content_policies_create"><CopyableCode code="projects_locations_content_policies_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Create a ContentPolicy.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_content_policies_patch"><CopyableCode code="projects_locations_content_policies_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-contentPoliciesId"><code>contentPoliciesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-content_policies_id"><code>content_policies_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Update a ContentPolicy.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_content_policies_delete"><CopyableCode code="projects_locations_content_policies_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-contentPoliciesId"><code>contentPoliciesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-content_policies_id"><code>content_policies_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Delete a ContentPolicy.</td>
 </tr>
@@ -265,30 +255,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-contentPoliciesId">
-    <td><CopyableCode code="contentPoliciesId" /></td>
+<tr id="parameter-content_policies_id">
+    <td><CopyableCode code="content_policies_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: contentPoliciesId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -316,15 +306,14 @@ errors,
 failedToScanSupportedFileType,
 inputTooLarge,
 inspectConfig,
-inspectTemplate,
 loggingConfigs,
 rules,
 unsupportedFileType,
 updateTime
 FROM google.dlp.content_policies
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND contentPoliciesId = '{{ contentPoliciesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND content_policies_id = '{{ content_policies_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -342,16 +331,15 @@ errors,
 failedToScanSupportedFileType,
 inputTooLarge,
 inspectConfig,
-inspectTemplate,
 loggingConfigs,
 rules,
 unsupportedFileType,
 updateTime
 FROM google.dlp.content_policies
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -375,14 +363,14 @@ Create a ContentPolicy.
 INSERT INTO google.dlp.content_policies (
 data__contentPolicy,
 data__contentPolicyId,
-projectsId,
-locationsId
+locations_id,
+projectsId
 )
 SELECT 
 '{{ contentPolicy }}',
 '{{ contentPolicyId }}',
-'{{ projectsId }}',
-'{{ locationsId }}'
+'{{ locations_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 createTime,
@@ -392,7 +380,6 @@ errors,
 failedToScanSupportedFileType,
 inputTooLarge,
 inspectConfig,
-inspectTemplate,
 loggingConfigs,
 rules,
 unsupportedFileType,
@@ -405,11 +392,11 @@ updateTime
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: content_policies
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the content_policies resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the content_policies resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the content_policies resource.
     - name: contentPolicy
       description: |
@@ -493,68 +480,6 @@ updateTime
           ruleSet:
             - infoTypes: "{{ infoTypes }}"
               rules: "{{ rules }}"
-        inspectTemplate:
-          allowLimitedAvailabilityInfoTypes: {{ allowLimitedAvailabilityInfoTypes }}
-          createTime: "{{ createTime }}"
-          description: "{{ description }}"
-          displayName: "{{ displayName }}"
-          inspectConfig:
-            contentOptions:
-              - "{{ contentOptions }}"
-            customInfoTypes:
-              - detectionRules: "{{ detectionRules }}"
-                dictionary:
-                  cloudStoragePath: "{{ cloudStoragePath }}"
-                  wordList: "{{ wordList }}"
-                exclusionType: "{{ exclusionType }}"
-                fileLabelInfoType:
-                  googleDriveLabel: "{{ googleDriveLabel }}"
-                  sensitivityLabel: "{{ sensitivityLabel }}"
-                infoType:
-                  name: "{{ name }}"
-                  sensitivityScore: "{{ sensitivityScore }}"
-                  version: "{{ version }}"
-                likelihood: "{{ likelihood }}"
-                metadataKeyValueExpression:
-                  keyRegex: "{{ keyRegex }}"
-                  valueRegex: "{{ valueRegex }}"
-                regex:
-                  groupIndexes: "{{ groupIndexes }}"
-                  pattern: "{{ pattern }}"
-                sensitivityScore:
-                  score: "{{ score }}"
-                storedType:
-                  createTime: "{{ createTime }}"
-                  name: "{{ name }}"
-                surrogateType: "{{ surrogateType }}"
-            excludeInfoTypes: {{ excludeInfoTypes }}
-            includeQuote: {{ includeQuote }}
-            infoTypes:
-              - name: "{{ name }}"
-                sensitivityScore:
-                  score: "{{ score }}"
-                version: "{{ version }}"
-            limits:
-              maxFindingsPerInfoType:
-                - infoType:
-                    name: "{{ name }}"
-                    sensitivityScore: "{{ sensitivityScore }}"
-                    version: "{{ version }}"
-                  maxFindings: {{ maxFindings }}
-              maxFindingsPerItem: {{ maxFindingsPerItem }}
-              maxFindingsPerRequest: {{ maxFindingsPerRequest }}
-            minLikelihood: "{{ minLikelihood }}"
-            minLikelihoodPerInfoType:
-              - infoType:
-                  name: "{{ name }}"
-                  sensitivityScore: "{{ sensitivityScore }}"
-                  version: "{{ version }}"
-                minLikelihood: "{{ minLikelihood }}"
-            ruleSet:
-              - infoTypes: "{{ infoTypes }}"
-                rules: "{{ rules }}"
-          name: "{{ name }}"
-          updateTime: "{{ updateTime }}"
         loggingConfigs:
           - logToBigQuery:
               datasetId: "{{ datasetId }}"
@@ -565,7 +490,6 @@ updateTime
           - action:
               returnVerdict: "{{ returnVerdict }}"
             conditions: "{{ conditions }}"
-            returnVerdict: "{{ returnVerdict }}"
         unsupportedFileType:
           returnVerdict: "{{ returnVerdict }}"
         updateTime: "{{ updateTime }}"
@@ -597,9 +521,9 @@ SET
 data__contentPolicy = '{{ contentPolicy }}',
 data__updateMask = '{{ updateMask }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND contentPoliciesId = '{{ contentPoliciesId }}' --required
+locations_id = '{{ locations_id }}' --required
+AND content_policies_id = '{{ content_policies_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 RETURNING
 name,
 createTime,
@@ -609,7 +533,6 @@ errors,
 failedToScanSupportedFileType,
 inputTooLarge,
 inspectConfig,
-inspectTemplate,
 loggingConfigs,
 rules,
 unsupportedFileType,
@@ -633,9 +556,9 @@ Delete a ContentPolicy.
 
 ```sql
 DELETE FROM google.dlp.content_policies
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND contentPoliciesId = '{{ contentPoliciesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND content_policies_id = '{{ content_policies_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

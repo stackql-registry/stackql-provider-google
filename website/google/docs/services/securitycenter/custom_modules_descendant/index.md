@@ -36,11 +36,8 @@ The following fields are returned by `SELECT` queries:
     defaultValue="folders_event_threat_detection_settings_custom_modules_list_descendant"
     values={[
         { label: 'folders_event_threat_detection_settings_custom_modules_list_descendant', value: 'folders_event_threat_detection_settings_custom_modules_list_descendant' },
-        { label: 'folders_security_health_analytics_settings_custom_modules_list_descendant', value: 'folders_security_health_analytics_settings_custom_modules_list_descendant' },
         { label: 'organizations_event_threat_detection_settings_custom_modules_list_descendant', value: 'organizations_event_threat_detection_settings_custom_modules_list_descendant' },
-        { label: 'organizations_security_health_analytics_settings_custom_modules_list_descendant', value: 'organizations_security_health_analytics_settings_custom_modules_list_descendant' },
-        { label: 'projects_event_threat_detection_settings_custom_modules_list_descendant', value: 'projects_event_threat_detection_settings_custom_modules_list_descendant' },
-        { label: 'projects_security_health_analytics_settings_custom_modules_list_descendant', value: 'projects_security_health_analytics_settings_custom_modules_list_descendant' }
+        { label: 'projects_event_threat_detection_settings_custom_modules_list_descendant', value: 'projects_event_threat_detection_settings_custom_modules_list_descendant' }
     ]}
 >
 <TabItem value="folders_event_threat_detection_settings_custom_modules_list_descendant">
@@ -96,60 +93,6 @@ The following fields are returned by `SELECT` queries:
 </tr>
 <tr>
     <td><CopyableCode code="type" /></td>
-    <td><code>string</code></td>
-    <td></td>
-</tr>
-<tr>
-    <td><CopyableCode code="updateTime" /></td>
-    <td><code>string (google-datetime)</code></td>
-    <td></td>
-</tr>
-</tbody>
-</table>
-</TabItem>
-<TabItem value="folders_security_health_analytics_settings_custom_modules_list_descendant">
-
-<table>
-<thead>
-    <tr>
-    <th>Name</th>
-    <th>Datatype</th>
-    <th>Description</th>
-    </tr>
-</thead>
-<tbody>
-<tr>
-    <td><CopyableCode code="name" /></td>
-    <td><code>string</code></td>
-    <td></td>
-</tr>
-<tr>
-    <td><CopyableCode code="ancestorModule" /></td>
-    <td><code>string</code></td>
-    <td></td>
-</tr>
-<tr>
-    <td><CopyableCode code="cloudProvider" /></td>
-    <td><code>string</code></td>
-    <td> (CLOUD_PROVIDER_UNSPECIFIED, GOOGLE_CLOUD_PLATFORM, AMAZON_WEB_SERVICES, MICROSOFT_AZURE)</td>
-</tr>
-<tr>
-    <td><CopyableCode code="customConfig" /></td>
-    <td><code>object</code></td>
-    <td> (id: GoogleCloudSecuritycenterV1CustomConfig)</td>
-</tr>
-<tr>
-    <td><CopyableCode code="displayName" /></td>
-    <td><code>string</code></td>
-    <td></td>
-</tr>
-<tr>
-    <td><CopyableCode code="enablementState" /></td>
-    <td><code>string</code></td>
-    <td> (ENABLEMENT_STATE_UNSPECIFIED, ENABLED, DISABLED, INHERITED)</td>
-</tr>
-<tr>
-    <td><CopyableCode code="lastEditor" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
@@ -225,60 +168,6 @@ The following fields are returned by `SELECT` queries:
 </tbody>
 </table>
 </TabItem>
-<TabItem value="organizations_security_health_analytics_settings_custom_modules_list_descendant">
-
-<table>
-<thead>
-    <tr>
-    <th>Name</th>
-    <th>Datatype</th>
-    <th>Description</th>
-    </tr>
-</thead>
-<tbody>
-<tr>
-    <td><CopyableCode code="name" /></td>
-    <td><code>string</code></td>
-    <td></td>
-</tr>
-<tr>
-    <td><CopyableCode code="ancestorModule" /></td>
-    <td><code>string</code></td>
-    <td></td>
-</tr>
-<tr>
-    <td><CopyableCode code="cloudProvider" /></td>
-    <td><code>string</code></td>
-    <td> (CLOUD_PROVIDER_UNSPECIFIED, GOOGLE_CLOUD_PLATFORM, AMAZON_WEB_SERVICES, MICROSOFT_AZURE)</td>
-</tr>
-<tr>
-    <td><CopyableCode code="customConfig" /></td>
-    <td><code>object</code></td>
-    <td> (id: GoogleCloudSecuritycenterV1CustomConfig)</td>
-</tr>
-<tr>
-    <td><CopyableCode code="displayName" /></td>
-    <td><code>string</code></td>
-    <td></td>
-</tr>
-<tr>
-    <td><CopyableCode code="enablementState" /></td>
-    <td><code>string</code></td>
-    <td> (ENABLEMENT_STATE_UNSPECIFIED, ENABLED, DISABLED, INHERITED)</td>
-</tr>
-<tr>
-    <td><CopyableCode code="lastEditor" /></td>
-    <td><code>string</code></td>
-    <td></td>
-</tr>
-<tr>
-    <td><CopyableCode code="updateTime" /></td>
-    <td><code>string (google-datetime)</code></td>
-    <td></td>
-</tr>
-</tbody>
-</table>
-</TabItem>
 <TabItem value="projects_event_threat_detection_settings_custom_modules_list_descendant">
 
 <table>
@@ -332,60 +221,6 @@ The following fields are returned by `SELECT` queries:
 </tr>
 <tr>
     <td><CopyableCode code="type" /></td>
-    <td><code>string</code></td>
-    <td></td>
-</tr>
-<tr>
-    <td><CopyableCode code="updateTime" /></td>
-    <td><code>string (google-datetime)</code></td>
-    <td></td>
-</tr>
-</tbody>
-</table>
-</TabItem>
-<TabItem value="projects_security_health_analytics_settings_custom_modules_list_descendant">
-
-<table>
-<thead>
-    <tr>
-    <th>Name</th>
-    <th>Datatype</th>
-    <th>Description</th>
-    </tr>
-</thead>
-<tbody>
-<tr>
-    <td><CopyableCode code="name" /></td>
-    <td><code>string</code></td>
-    <td></td>
-</tr>
-<tr>
-    <td><CopyableCode code="ancestorModule" /></td>
-    <td><code>string</code></td>
-    <td></td>
-</tr>
-<tr>
-    <td><CopyableCode code="cloudProvider" /></td>
-    <td><code>string</code></td>
-    <td> (CLOUD_PROVIDER_UNSPECIFIED, GOOGLE_CLOUD_PLATFORM, AMAZON_WEB_SERVICES, MICROSOFT_AZURE)</td>
-</tr>
-<tr>
-    <td><CopyableCode code="customConfig" /></td>
-    <td><code>object</code></td>
-    <td> (id: GoogleCloudSecuritycenterV1CustomConfig)</td>
-</tr>
-<tr>
-    <td><CopyableCode code="displayName" /></td>
-    <td><code>string</code></td>
-    <td></td>
-</tr>
-<tr>
-    <td><CopyableCode code="enablementState" /></td>
-    <td><code>string</code></td>
-    <td> (ENABLEMENT_STATE_UNSPECIFIED, ENABLED, DISABLED, INHERITED)</td>
-</tr>
-<tr>
-    <td><CopyableCode code="lastEditor" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
@@ -417,41 +252,41 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#folders_event_threat_detection_settings_custom_modules_list_descendant"><CopyableCode code="folders_event_threat_detection_settings_custom_modules_list_descendant" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
-    <td></td>
-</tr>
-<tr>
-    <td><a href="#folders_security_health_analytics_settings_custom_modules_list_descendant"><CopyableCode code="folders_security_health_analytics_settings_custom_modules_list_descendant" /></a></td>
-    <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#organizations_event_threat_detection_settings_custom_modules_list_descendant"><CopyableCode code="organizations_event_threat_detection_settings_custom_modules_list_descendant" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
-    <td></td>
-</tr>
-<tr>
-    <td><a href="#organizations_security_health_analytics_settings_custom_modules_list_descendant"><CopyableCode code="organizations_security_health_analytics_settings_custom_modules_list_descendant" /></a></td>
-    <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_event_threat_detection_settings_custom_modules_list_descendant"><CopyableCode code="projects_event_threat_detection_settings_custom_modules_list_descendant" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
+    <td></td>
+</tr>
+<tr>
+    <td><a href="#folders_security_health_analytics_settings_custom_modules_list_descendant"><CopyableCode code="folders_security_health_analytics_settings_custom_modules_list_descendant" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-foldersId"><code>foldersId</code></a></td>
+    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td></td>
+</tr>
+<tr>
+    <td><a href="#organizations_security_health_analytics_settings_custom_modules_list_descendant"><CopyableCode code="organizations_security_health_analytics_settings_custom_modules_list_descendant" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
     <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_security_health_analytics_settings_custom_modules_list_descendant"><CopyableCode code="projects_security_health_analytics_settings_custom_modules_list_descendant" /></a></td>
-    <td><CopyableCode code="select" /></td>
+    <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
     <td></td>
@@ -477,15 +312,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-folders_id">
+    <td><CopyableCode code="folders_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: foldersId)</td>
+</tr>
 <tr id="parameter-organizationsId">
     <td><CopyableCode code="organizationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: organizationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: projectsId)</td>
 </tr>
 <tr id="parameter-pageSize">
     <td><CopyableCode code="pageSize" /></td>
@@ -497,6 +347,16 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
+    <td><code>integer (int32)</code></td>
+    <td> (wire: pageSize)</td>
+</tr>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
+    <td><code>string</code></td>
+    <td> (wire: pageToken)</td>
+</tr>
 </tbody>
 </table>
 
@@ -506,11 +366,8 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     defaultValue="folders_event_threat_detection_settings_custom_modules_list_descendant"
     values={[
         { label: 'folders_event_threat_detection_settings_custom_modules_list_descendant', value: 'folders_event_threat_detection_settings_custom_modules_list_descendant' },
-        { label: 'folders_security_health_analytics_settings_custom_modules_list_descendant', value: 'folders_security_health_analytics_settings_custom_modules_list_descendant' },
         { label: 'organizations_event_threat_detection_settings_custom_modules_list_descendant', value: 'organizations_event_threat_detection_settings_custom_modules_list_descendant' },
-        { label: 'organizations_security_health_analytics_settings_custom_modules_list_descendant', value: 'organizations_security_health_analytics_settings_custom_modules_list_descendant' },
-        { label: 'projects_event_threat_detection_settings_custom_modules_list_descendant', value: 'projects_event_threat_detection_settings_custom_modules_list_descendant' },
-        { label: 'projects_security_health_analytics_settings_custom_modules_list_descendant', value: 'projects_security_health_analytics_settings_custom_modules_list_descendant' }
+        { label: 'projects_event_threat_detection_settings_custom_modules_list_descendant', value: 'projects_event_threat_detection_settings_custom_modules_list_descendant' }
     ]}
 >
 <TabItem value="folders_event_threat_detection_settings_custom_modules_list_descendant">
@@ -530,30 +387,9 @@ lastEditor,
 type,
 updateTime
 FROM google.securitycenter.custom_modules_descendant
-WHERE foldersId = '{{ foldersId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-;
-```
-</TabItem>
-<TabItem value="folders_security_health_analytics_settings_custom_modules_list_descendant">
-
-Successful response
-
-```sql
-SELECT
-name,
-ancestorModule,
-cloudProvider,
-customConfig,
-displayName,
-enablementState,
-lastEditor,
-updateTime
-FROM google.securitycenter.custom_modules_descendant
-WHERE foldersId = '{{ foldersId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE folders_id = '{{ folders_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -574,30 +410,9 @@ lastEditor,
 type,
 updateTime
 FROM google.securitycenter.custom_modules_descendant
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-;
-```
-</TabItem>
-<TabItem value="organizations_security_health_analytics_settings_custom_modules_list_descendant">
-
-Successful response
-
-```sql
-SELECT
-name,
-ancestorModule,
-cloudProvider,
-customConfig,
-displayName,
-enablementState,
-lastEditor,
-updateTime
-FROM google.securitycenter.custom_modules_descendant
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -618,9 +433,48 @@ lastEditor,
 type,
 updateTime
 FROM google.securitycenter.custom_modules_descendant
-WHERE projectsId = '{{ projectsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE projects_id = '{{ projects_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+;
+```
+</TabItem>
+</Tabs>
+
+
+## Lifecycle Methods
+
+EXEC variables use wire (API) names.
+
+<Tabs
+    defaultValue="folders_security_health_analytics_settings_custom_modules_list_descendant"
+    values={[
+        { label: 'folders_security_health_analytics_settings_custom_modules_list_descendant', value: 'folders_security_health_analytics_settings_custom_modules_list_descendant' },
+        { label: 'organizations_security_health_analytics_settings_custom_modules_list_descendant', value: 'organizations_security_health_analytics_settings_custom_modules_list_descendant' },
+        { label: 'projects_security_health_analytics_settings_custom_modules_list_descendant', value: 'projects_security_health_analytics_settings_custom_modules_list_descendant' }
+    ]}
+>
+<TabItem value="folders_security_health_analytics_settings_custom_modules_list_descendant">
+
+Successful response
+
+```sql
+EXEC google.securitycenter.custom_modules_descendant.folders_security_health_analytics_settings_custom_modules_list_descendant 
+@foldersId='{{ foldersId }}' --required, 
+@pageSize='{{ pageSize }}', 
+@pageToken='{{ pageToken }}'
+;
+```
+</TabItem>
+<TabItem value="organizations_security_health_analytics_settings_custom_modules_list_descendant">
+
+Successful response
+
+```sql
+EXEC google.securitycenter.custom_modules_descendant.organizations_security_health_analytics_settings_custom_modules_list_descendant 
+@organizationsId='{{ organizationsId }}' --required, 
+@pageSize='{{ pageSize }}', 
+@pageToken='{{ pageToken }}'
 ;
 ```
 </TabItem>
@@ -629,19 +483,10 @@ AND pageToken = '{{ pageToken }}'
 Successful response
 
 ```sql
-SELECT
-name,
-ancestorModule,
-cloudProvider,
-customConfig,
-displayName,
-enablementState,
-lastEditor,
-updateTime
-FROM google.securitycenter.custom_modules_descendant
-WHERE projectsId = '{{ projectsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+EXEC google.securitycenter.custom_modules_descendant.projects_security_health_analytics_settings_custom_modules_list_descendant 
+@projectsId='{{ projectsId }}' --required, 
+@pageSize='{{ pageSize }}', 
+@pageToken='{{ pageToken }}'
 ;
 ```
 </TabItem>

@@ -82,7 +82,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a></td>
+    <td><a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
     <td>Returns the Google service account that is used by Storage Transfer Service to access buckets in the project where transfers run or in other projects. Each Google service account is associated with one Google Cloud project. Users should add this service account to the Google Cloud Storage bucket ACLs to grant access to Storage Transfer Service. This service account is created and owned by Storage Transfer Service and can only be used by Storage Transfer Service.</td>
 </tr>
@@ -102,10 +102,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-projectId">
-    <td><CopyableCode code="projectId" /></td>
+<tr id="parameter-project_id">
+    <td><CopyableCode code="project_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectId)</td>
 </tr>
 </tbody>
 </table>
@@ -127,7 +127,7 @@ SELECT
 accountEmail,
 subjectId
 FROM google.storagetransfer.google_service_accounts
-WHERE projectId = '{{ projectId }}' -- required
+WHERE project_id = '{{ project_id }}' -- required
 ;
 ```
 </TabItem>

@@ -77,7 +77,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#retrieve_legacy_secret_key"><CopyableCode code="retrieve_legacy_secret_key" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-keysId"><code>keysId</code></a></td>
+    <td><a href="#parameter-keys_id"><code>keys_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Returns the secret key related to the specified public key. You must use the legacy secret key only in a 3rd party integration with legacy reCAPTCHA.</td>
 </tr>
@@ -97,15 +97,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-keysId">
-    <td><CopyableCode code="keysId" /></td>
+<tr id="parameter-keys_id">
+    <td><CopyableCode code="keys_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: keysId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 </tbody>
 </table>
@@ -126,8 +126,8 @@ Returns the secret key related to the specified public key. You must use the leg
 SELECT
 legacySecretKey
 FROM google.recaptchaenterprise.keys_legacy_secret_key
-WHERE projectsId = '{{ projectsId }}' -- required
-AND keysId = '{{ keysId }}' -- required
+WHERE keys_id = '{{ keys_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>

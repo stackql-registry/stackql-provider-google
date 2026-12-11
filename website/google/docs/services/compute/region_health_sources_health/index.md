@@ -87,7 +87,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_health"><CopyableCode code="get_health" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-healthSource"><code>healthSource</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-health_source"><code>health_source</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td></td>
     <td>Gets the most recent health check results for this<br />regional HealthSource.</td>
 </tr>
@@ -107,15 +107,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-healthSource">
-    <td><CopyableCode code="healthSource" /></td>
+<tr id="parameter-health_source">
+    <td><CopyableCode code="health_source" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: healthSource)</td>
 </tr>
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-region">
     <td><CopyableCode code="region" /></td>
@@ -143,9 +143,9 @@ healthState,
 kind,
 sources
 FROM google.compute.region_health_sources_health
-WHERE project = '{{ project }}' -- required
-AND region = '{{ region }}' -- required
-AND healthSource = '{{ healthSource }}' -- required
+WHERE region = '{{ region }}' -- required
+AND health_source = '{{ health_source }}' -- required
+AND project = '{{ project }}' -- required
 ;
 ```
 </TabItem>

@@ -35,8 +35,7 @@ The following fields are returned by `SELECT` queries:
 <Tabs
     defaultValue="get_route_policy"
     values={[
-        { label: 'get_route_policy', value: 'get_route_policy' },
-        { label: 'list_route_policies', value: 'list_route_policies' }
+        { label: 'get_route_policy', value: 'get_route_policy' }
     ]}
 >
 <TabItem value="get_route_policy">
@@ -54,60 +53,6 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="resource" /></td>
     <td><code>object</code></td>
     <td> (id: RoutePolicy)</td>
-</tr>
-</tbody>
-</table>
-</TabItem>
-<TabItem value="list_route_policies">
-
-<table>
-<thead>
-    <tr>
-    <th>Name</th>
-    <th>Datatype</th>
-    <th>Description</th>
-    </tr>
-</thead>
-<tbody>
-<tr>
-    <td><CopyableCode code="id" /></td>
-    <td><code>string</code></td>
-    <td>[Output Only] The unique identifier for the resource. This identifier is defined by the server.</td>
-</tr>
-<tr>
-    <td><CopyableCode code="etag" /></td>
-    <td><code>string</code></td>
-    <td></td>
-</tr>
-<tr>
-    <td><CopyableCode code="kind" /></td>
-    <td><code>string</code></td>
-    <td>Output only. [Output Only] Type of resource. Alwayscompute#routersListRoutePolicies for lists of route policies. (default: compute#routersListRoutePolicies)</td>
-</tr>
-<tr>
-    <td><CopyableCode code="nextPageToken" /></td>
-    <td><code>string</code></td>
-    <td>[Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results.</td>
-</tr>
-<tr>
-    <td><CopyableCode code="result" /></td>
-    <td><code>array</code></td>
-    <td>[Output Only] A list of route policies.</td>
-</tr>
-<tr>
-    <td><CopyableCode code="selfLink" /></td>
-    <td><code>string</code></td>
-    <td>Output only. [Output Only] Server-defined URL for this resource.</td>
-</tr>
-<tr>
-    <td><CopyableCode code="unreachables" /></td>
-    <td><code>array</code></td>
-    <td>Output only. [Output Only] Unreachable resources.</td>
-</tr>
-<tr>
-    <td><CopyableCode code="warning" /></td>
-    <td><code>object</code></td>
-    <td>[Output Only] Informational warning message.</td>
 </tr>
 </tbody>
 </table>
@@ -132,30 +77,30 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_route_policy"><CopyableCode code="get_route_policy" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-router"><code>router</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-router"><code>router</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td><a href="#parameter-policy"><code>policy</code></a></td>
     <td>Returns specified Route Policy</td>
 </tr>
 <tr>
-    <td><a href="#list_route_policies"><CopyableCode code="list_route_policies" /></a></td>
-    <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-router"><code>router</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a></td>
-    <td>Retrieves a list of router route policy subresources available to the<br />specified project.</td>
-</tr>
-<tr>
     <td><a href="#update_route_policy"><CopyableCode code="update_route_policy" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-router"><code>router</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-router"><code>router</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Updates or creates new Route Policy</td>
 </tr>
 <tr>
     <td><a href="#delete_route_policy"><CopyableCode code="delete_route_policy" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-router"><code>router</code></a></td>
-    <td><a href="#parameter-policy"><code>policy</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-router"><code>router</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-policy"><code>policy</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes Route Policy</td>
+</tr>
+<tr>
+    <td><a href="#list_route_policies"><CopyableCode code="list_route_policies" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-router"><code>router</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a></td>
+    <td>Retrieves a list of router route policy subresources available to the<br />specified project.</td>
 </tr>
 </tbody>
 </table>
@@ -176,7 +121,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-region">
     <td><CopyableCode code="region" /></td>
@@ -213,10 +158,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
 <tr id="parameter-returnPartialSuccess">
     <td><CopyableCode code="returnPartialSuccess" /></td>
@@ -231,8 +176,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <Tabs
     defaultValue="get_route_policy"
     values={[
-        { label: 'get_route_policy', value: 'get_route_policy' },
-        { label: 'list_route_policies', value: 'list_route_policies' }
+        { label: 'get_route_policy', value: 'get_route_policy' }
     ]}
 >
 <TabItem value="get_route_policy">
@@ -243,36 +187,10 @@ Returns specified Route Policy
 SELECT
 resource
 FROM google.compute.route_policies
-WHERE project = '{{ project }}' -- required
-AND region = '{{ region }}' -- required
+WHERE region = '{{ region }}' -- required
 AND router = '{{ router }}' -- required
+AND project = '{{ project }}' -- required
 AND policy = '{{ policy }}'
-;
-```
-</TabItem>
-<TabItem value="list_route_policies">
-
-Retrieves a list of router route policy subresources available to the<br />specified project.
-
-```sql
-SELECT
-id,
-etag,
-kind,
-nextPageToken,
-result,
-selfLink,
-unreachables,
-warning
-FROM google.compute.route_policies
-WHERE project = '{{ project }}' -- required
-AND region = '{{ region }}' -- required
-AND router = '{{ router }}' -- required
-AND filter = '{{ filter }}'
-AND maxResults = '{{ maxResults }}'
-AND orderBy = '{{ orderBy }}'
-AND pageToken = '{{ pageToken }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
 ;
 ```
 </TabItem>
@@ -300,10 +218,10 @@ data__name = '{{ name }}',
 data__terms = '{{ terms }}',
 data__type = '{{ type }}'
 WHERE 
-project = '{{ project }}' --required
-AND region = '{{ region }}' --required
+region = '{{ region }}' --required
 AND router = '{{ router }}' --required
-AND requestId = '{{ requestId}}'
+AND project = '{{ project }}' --required
+AND request_id = '{{ request_id}}'
 RETURNING
 id,
 name,
@@ -312,6 +230,7 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -351,11 +270,41 @@ Deletes Route Policy
 
 ```sql
 DELETE FROM google.compute.route_policies
-WHERE project = '{{ project }}' --required
-AND region = '{{ region }}' --required
+WHERE region = '{{ region }}' --required
 AND router = '{{ router }}' --required
+AND project = '{{ project }}' --required
 AND policy = '{{ policy }}'
-AND requestId = '{{ requestId }}'
+AND request_id = '{{ request_id }}'
+;
+```
+</TabItem>
+</Tabs>
+
+
+## Lifecycle Methods
+
+EXEC variables use wire (API) names.
+
+<Tabs
+    defaultValue="list_route_policies"
+    values={[
+        { label: 'list_route_policies', value: 'list_route_policies' }
+    ]}
+>
+<TabItem value="list_route_policies">
+
+Retrieves a list of router route policy subresources available to the<br />specified project.
+
+```sql
+EXEC google.compute.route_policies.list_route_policies 
+@region='{{ region }}' --required, 
+@router='{{ router }}' --required, 
+@project='{{ project }}' --required, 
+@filter='{{ filter }}', 
+@maxResults='{{ maxResults }}', 
+@orderBy='{{ orderBy }}', 
+@pageToken='{{ pageToken }}', 
+@returnPartialSuccess={{ returnPartialSuccess }}
 ;
 ```
 </TabItem>

@@ -297,77 +297,77 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_locations_stored_info_types_get"><CopyableCode code="organizations_locations_stored_info_types_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-storedInfoTypesId"><code>storedInfoTypesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-stored_info_types_id"><code>stored_info_types_id</code></a></td>
     <td></td>
     <td>Gets a stored infoType. See https://docs.cloud.google.com/sensitive-data-protection/docs/creating-stored-infotypes to learn more.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_stored_info_types_get"><CopyableCode code="projects_locations_stored_info_types_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-storedInfoTypesId"><code>storedInfoTypesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-stored_info_types_id"><code>stored_info_types_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a stored infoType. See https://docs.cloud.google.com/sensitive-data-protection/docs/creating-stored-infotypes to learn more.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_stored_info_types_list"><CopyableCode code="organizations_locations_stored_info_types_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-locationId"><code>locationId</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
+    <td><a href="#parameter-location_id"><code>location_id</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists stored infoTypes. See https://docs.cloud.google.com/sensitive-data-protection/docs/creating-stored-infotypes to learn more.</td>
 </tr>
 <tr>
     <td><a href="#organizations_stored_info_types_get"><CopyableCode code="organizations_stored_info_types_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-storedInfoTypesId"><code>storedInfoTypesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-stored_info_types_id"><code>stored_info_types_id</code></a></td>
     <td></td>
     <td>Gets a stored infoType. See https://docs.cloud.google.com/sensitive-data-protection/docs/creating-stored-infotypes to learn more.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_stored_info_types_list"><CopyableCode code="projects_locations_stored_info_types_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-locationId"><code>locationId</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-location_id"><code>location_id</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists stored infoTypes. See https://docs.cloud.google.com/sensitive-data-protection/docs/creating-stored-infotypes to learn more.</td>
 </tr>
 <tr>
     <td><a href="#projects_stored_info_types_get"><CopyableCode code="projects_stored_info_types_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-storedInfoTypesId"><code>storedInfoTypesId</code></a></td>
+    <td><a href="#parameter-stored_info_types_id"><code>stored_info_types_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a stored infoType. See https://docs.cloud.google.com/sensitive-data-protection/docs/creating-stored-infotypes to learn more.</td>
 </tr>
 <tr>
     <td><a href="#organizations_stored_info_types_list"><CopyableCode code="organizations_stored_info_types_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
-    <td><a href="#parameter-locationId"><code>locationId</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
+    <td><a href="#parameter-location_id"><code>location_id</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists stored infoTypes. See https://docs.cloud.google.com/sensitive-data-protection/docs/creating-stored-infotypes to learn more.</td>
 </tr>
 <tr>
     <td><a href="#projects_stored_info_types_list"><CopyableCode code="projects_stored_info_types_list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td><a href="#parameter-locationId"><code>locationId</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-location_id"><code>location_id</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists stored infoTypes. See https://docs.cloud.google.com/sensitive-data-protection/docs/creating-stored-infotypes to learn more.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_stored_info_types_create"><CopyableCode code="organizations_locations_stored_info_types_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
     <td></td>
     <td>Creates a pre-built stored infoType to be used for inspection. See https://docs.cloud.google.com/sensitive-data-protection/docs/creating-stored-infotypes to learn more.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_stored_info_types_create"><CopyableCode code="projects_locations_stored_info_types_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates a pre-built stored infoType to be used for inspection. See https://docs.cloud.google.com/sensitive-data-protection/docs/creating-stored-infotypes to learn more.</td>
 </tr>
 <tr>
     <td><a href="#organizations_stored_info_types_create"><CopyableCode code="organizations_stored_info_types_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
     <td></td>
     <td>Creates a pre-built stored infoType to be used for inspection. See https://docs.cloud.google.com/sensitive-data-protection/docs/creating-stored-infotypes to learn more.</td>
 </tr>
@@ -381,56 +381,56 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_locations_stored_info_types_patch"><CopyableCode code="organizations_locations_stored_info_types_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-storedInfoTypesId"><code>storedInfoTypesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-stored_info_types_id"><code>stored_info_types_id</code></a></td>
     <td></td>
     <td>Updates the stored infoType by creating a new version. The existing version will continue to be used until the new version is ready. See https://docs.cloud.google.com/sensitive-data-protection/docs/creating-stored-infotypes to learn more.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_stored_info_types_patch"><CopyableCode code="projects_locations_stored_info_types_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-storedInfoTypesId"><code>storedInfoTypesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-stored_info_types_id"><code>stored_info_types_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Updates the stored infoType by creating a new version. The existing version will continue to be used until the new version is ready. See https://docs.cloud.google.com/sensitive-data-protection/docs/creating-stored-infotypes to learn more.</td>
 </tr>
 <tr>
     <td><a href="#organizations_stored_info_types_patch"><CopyableCode code="organizations_stored_info_types_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-storedInfoTypesId"><code>storedInfoTypesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-stored_info_types_id"><code>stored_info_types_id</code></a></td>
     <td></td>
     <td>Updates the stored infoType by creating a new version. The existing version will continue to be used until the new version is ready. See https://docs.cloud.google.com/sensitive-data-protection/docs/creating-stored-infotypes to learn more.</td>
 </tr>
 <tr>
     <td><a href="#projects_stored_info_types_patch"><CopyableCode code="projects_stored_info_types_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-storedInfoTypesId"><code>storedInfoTypesId</code></a></td>
+    <td><a href="#parameter-stored_info_types_id"><code>stored_info_types_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Updates the stored infoType by creating a new version. The existing version will continue to be used until the new version is ready. See https://docs.cloud.google.com/sensitive-data-protection/docs/creating-stored-infotypes to learn more.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_stored_info_types_delete"><CopyableCode code="organizations_locations_stored_info_types_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-storedInfoTypesId"><code>storedInfoTypesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-stored_info_types_id"><code>stored_info_types_id</code></a></td>
     <td></td>
     <td>Deletes a stored infoType. See https://docs.cloud.google.com/sensitive-data-protection/docs/creating-stored-infotypes to learn more.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_stored_info_types_delete"><CopyableCode code="projects_locations_stored_info_types_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-storedInfoTypesId"><code>storedInfoTypesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-stored_info_types_id"><code>stored_info_types_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a stored infoType. See https://docs.cloud.google.com/sensitive-data-protection/docs/creating-stored-infotypes to learn more.</td>
 </tr>
 <tr>
     <td><a href="#organizations_stored_info_types_delete"><CopyableCode code="organizations_stored_info_types_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-storedInfoTypesId"><code>storedInfoTypesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-stored_info_types_id"><code>stored_info_types_id</code></a></td>
     <td></td>
     <td>Deletes a stored infoType. See https://docs.cloud.google.com/sensitive-data-protection/docs/creating-stored-infotypes to learn more.</td>
 </tr>
 <tr>
     <td><a href="#projects_stored_info_types_delete"><CopyableCode code="projects_stored_info_types_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-storedInfoTypesId"><code>storedInfoTypesId</code></a></td>
+    <td><a href="#parameter-stored_info_types_id"><code>stored_info_types_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a stored infoType. See https://docs.cloud.google.com/sensitive-data-protection/docs/creating-stored-infotypes to learn more.</td>
 </tr>
@@ -450,45 +450,45 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-storedInfoTypesId">
-    <td><CopyableCode code="storedInfoTypesId" /></td>
+<tr id="parameter-stored_info_types_id">
+    <td><CopyableCode code="stored_info_types_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: storedInfoTypesId)</td>
 </tr>
-<tr id="parameter-locationId">
-    <td><CopyableCode code="locationId" /></td>
+<tr id="parameter-location_id">
+    <td><CopyableCode code="location_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationId)</td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -518,9 +518,9 @@ name,
 currentVersion,
 pendingVersions
 FROM google.dlp.stored_info_types
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND storedInfoTypesId = '{{ storedInfoTypesId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND stored_info_types_id = '{{ stored_info_types_id }}' -- required
 ;
 ```
 </TabItem>
@@ -534,9 +534,9 @@ name,
 currentVersion,
 pendingVersions
 FROM google.dlp.stored_info_types
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND storedInfoTypesId = '{{ storedInfoTypesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND stored_info_types_id = '{{ stored_info_types_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -550,12 +550,12 @@ name,
 currentVersion,
 pendingVersions
 FROM google.dlp.stored_info_types
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND locationId = '{{ locationId }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND location_id = '{{ location_id }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -569,8 +569,8 @@ name,
 currentVersion,
 pendingVersions
 FROM google.dlp.stored_info_types
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND storedInfoTypesId = '{{ storedInfoTypesId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND stored_info_types_id = '{{ stored_info_types_id }}' -- required
 ;
 ```
 </TabItem>
@@ -584,12 +584,12 @@ name,
 currentVersion,
 pendingVersions
 FROM google.dlp.stored_info_types
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND locationId = '{{ locationId }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND location_id = '{{ location_id }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -603,8 +603,8 @@ name,
 currentVersion,
 pendingVersions
 FROM google.dlp.stored_info_types
-WHERE projectsId = '{{ projectsId }}' -- required
-AND storedInfoTypesId = '{{ storedInfoTypesId }}' -- required
+WHERE stored_info_types_id = '{{ stored_info_types_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -618,11 +618,11 @@ name,
 currentVersion,
 pendingVersions
 FROM google.dlp.stored_info_types
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND locationId = '{{ locationId }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND location_id = '{{ location_id }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -637,10 +637,10 @@ currentVersion,
 pendingVersions
 FROM google.dlp.stored_info_types
 WHERE projectsId = '{{ projectsId }}' -- required
-AND locationId = '{{ locationId }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND location_id = '{{ location_id }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -668,15 +668,15 @@ INSERT INTO google.dlp.stored_info_types (
 data__config,
 data__locationId,
 data__storedInfoTypeId,
-organizationsId,
-locationsId
+organizations_id,
+locations_id
 )
 SELECT 
 '{{ config }}',
 '{{ locationId }}',
 '{{ storedInfoTypeId }}',
-'{{ organizationsId }}',
-'{{ locationsId }}'
+'{{ organizations_id }}',
+'{{ locations_id }}'
 RETURNING
 name,
 currentVersion,
@@ -693,15 +693,15 @@ INSERT INTO google.dlp.stored_info_types (
 data__config,
 data__locationId,
 data__storedInfoTypeId,
-projectsId,
-locationsId
+locations_id,
+projectsId
 )
 SELECT 
 '{{ config }}',
 '{{ locationId }}',
 '{{ storedInfoTypeId }}',
-'{{ projectsId }}',
-'{{ locationsId }}'
+'{{ locations_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 currentVersion,
@@ -718,13 +718,13 @@ INSERT INTO google.dlp.stored_info_types (
 data__config,
 data__locationId,
 data__storedInfoTypeId,
-organizationsId
+organizations_id
 )
 SELECT 
 '{{ config }}',
 '{{ locationId }}',
 '{{ storedInfoTypeId }}',
-'{{ organizationsId }}'
+'{{ organizations_id }}'
 RETURNING
 name,
 currentVersion,
@@ -760,11 +760,11 @@ pendingVersions
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: stored_info_types
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the stored_info_types resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
+    - name: locations_id
+      value: "{{ locations_id }}"
       description: Required parameter for the stored_info_types resource.
     - name: projectsId
       value: "{{ projectsId }}"
@@ -832,9 +832,9 @@ SET
 data__config = '{{ config }}',
 data__updateMask = '{{ updateMask }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND storedInfoTypesId = '{{ storedInfoTypesId }}' --required
+organizations_id = '{{ organizations_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND stored_info_types_id = '{{ stored_info_types_id }}' --required
 RETURNING
 name,
 currentVersion,
@@ -851,9 +851,9 @@ SET
 data__config = '{{ config }}',
 data__updateMask = '{{ updateMask }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND storedInfoTypesId = '{{ storedInfoTypesId }}' --required
+locations_id = '{{ locations_id }}' --required
+AND stored_info_types_id = '{{ stored_info_types_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 RETURNING
 name,
 currentVersion,
@@ -870,8 +870,8 @@ SET
 data__config = '{{ config }}',
 data__updateMask = '{{ updateMask }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND storedInfoTypesId = '{{ storedInfoTypesId }}' --required
+organizations_id = '{{ organizations_id }}' --required
+AND stored_info_types_id = '{{ stored_info_types_id }}' --required
 RETURNING
 name,
 currentVersion,
@@ -888,8 +888,8 @@ SET
 data__config = '{{ config }}',
 data__updateMask = '{{ updateMask }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND storedInfoTypesId = '{{ storedInfoTypesId }}' --required
+stored_info_types_id = '{{ stored_info_types_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 RETURNING
 name,
 currentVersion,
@@ -916,9 +916,9 @@ Deletes a stored infoType. See https://docs.cloud.google.com/sensitive-data-prot
 
 ```sql
 DELETE FROM google.dlp.stored_info_types
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND storedInfoTypesId = '{{ storedInfoTypesId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND stored_info_types_id = '{{ stored_info_types_id }}' --required
 ;
 ```
 </TabItem>
@@ -928,9 +928,9 @@ Deletes a stored infoType. See https://docs.cloud.google.com/sensitive-data-prot
 
 ```sql
 DELETE FROM google.dlp.stored_info_types
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND storedInfoTypesId = '{{ storedInfoTypesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND stored_info_types_id = '{{ stored_info_types_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -940,8 +940,8 @@ Deletes a stored infoType. See https://docs.cloud.google.com/sensitive-data-prot
 
 ```sql
 DELETE FROM google.dlp.stored_info_types
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND storedInfoTypesId = '{{ storedInfoTypesId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND stored_info_types_id = '{{ stored_info_types_id }}' --required
 ;
 ```
 </TabItem>
@@ -951,8 +951,8 @@ Deletes a stored infoType. See https://docs.cloud.google.com/sensitive-data-prot
 
 ```sql
 DELETE FROM google.dlp.stored_info_types
-WHERE projectsId = '{{ projectsId }}' --required
-AND storedInfoTypesId = '{{ storedInfoTypesId }}' --required
+WHERE stored_info_types_id = '{{ stored_info_types_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

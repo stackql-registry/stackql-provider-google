@@ -36,7 +36,6 @@ The following fields are returned by `SELECT` queries:
     defaultValue="get"
     values={[
         { label: 'get', value: 'get' },
-        { label: 'query_deployed_models', value: 'query_deployed_models' },
         { label: 'list', value: 'list' }
     ]}
 >
@@ -90,45 +89,6 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="serviceAccount" /></td>
     <td><code>string</code></td>
     <td>The service account that the DeploymentResourcePool's container(s) run as. Specify the email address of the service account. If this service account is not specified, the container(s) run as a service account that doesn't have access to the resource project. Users deploying the Models to this DeploymentResourcePool must have the `iam.serviceAccounts.actAs` permission on this service account.</td>
-</tr>
-</tbody>
-</table>
-</TabItem>
-<TabItem value="query_deployed_models">
-
-<table>
-<thead>
-    <tr>
-    <th>Name</th>
-    <th>Datatype</th>
-    <th>Description</th>
-    </tr>
-</thead>
-<tbody>
-<tr>
-    <td><CopyableCode code="deployedModelRefs" /></td>
-    <td><code>array</code></td>
-    <td>References to the DeployedModels that share the specified deploymentResourcePool.</td>
-</tr>
-<tr>
-    <td><CopyableCode code="deployedModels" /></td>
-    <td><code>array</code></td>
-    <td>DEPRECATED Use deployed_model_refs instead.</td>
-</tr>
-<tr>
-    <td><CopyableCode code="nextPageToken" /></td>
-    <td><code>string</code></td>
-    <td>A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages.</td>
-</tr>
-<tr>
-    <td><CopyableCode code="totalDeployedModelCount" /></td>
-    <td><code>integer (int32)</code></td>
-    <td>The total number of DeployedModels on this DeploymentResourcePool.</td>
-</tr>
-<tr>
-    <td><CopyableCode code="totalEndpointCount" /></td>
-    <td><code>integer (int32)</code></td>
-    <td>The total number of Endpoints that have DeployedModels on this DeploymentResourcePool.</td>
 </tr>
 </tbody>
 </table>
@@ -207,44 +167,44 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-deploymentResourcePoolsId"><code>deploymentResourcePoolsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-deployment_resource_pools_id"><code>deployment_resource_pools_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Get a DeploymentResourcePool.</td>
 </tr>
 <tr>
-    <td><a href="#query_deployed_models"><CopyableCode code="query_deployed_models" /></a></td>
-    <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-deploymentResourcePoolsId"><code>deploymentResourcePoolsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
-    <td>List DeployedModels that have been deployed on this DeploymentResourcePool.</td>
-</tr>
-<tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>List DeploymentResourcePools in a location.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Create a DeploymentResourcePool.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-deploymentResourcePoolsId"><code>deploymentResourcePoolsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-deployment_resource_pools_id"><code>deployment_resource_pools_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Update a DeploymentResourcePool.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-deploymentResourcePoolsId"><code>deploymentResourcePoolsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-deployment_resource_pools_id"><code>deployment_resource_pools_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Delete a DeploymentResourcePool.</td>
+</tr>
+<tr>
+    <td><a href="#query_deployed_models"><CopyableCode code="query_deployed_models" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-deploymentResourcePoolsId"><code>deploymentResourcePoolsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td>List DeployedModels that have been deployed on this DeploymentResourcePool.</td>
 </tr>
 </tbody>
 </table>
@@ -267,15 +227,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-deployment_resource_pools_id">
+    <td><CopyableCode code="deployment_resource_pools_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: deploymentResourcePoolsId)</td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-pageSize">
     <td><CopyableCode code="pageSize" /></td>
@@ -287,10 +257,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
+    <td><code>integer (int32)</code></td>
+    <td> (wire: pageSize)</td>
+</tr>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
+    <td><code>string</code></td>
+    <td> (wire: pageToken)</td>
+</tr>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -301,7 +281,6 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     defaultValue="get"
     values={[
         { label: 'get', value: 'get' },
-        { label: 'query_deployed_models', value: 'query_deployed_models' },
         { label: 'list', value: 'list' }
     ]}
 >
@@ -320,29 +299,9 @@ satisfiesPzi,
 satisfiesPzs,
 serviceAccount
 FROM google.aiplatform.deployment_resource_pools
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND deploymentResourcePoolsId = '{{ deploymentResourcePoolsId }}' -- required
-;
-```
-</TabItem>
-<TabItem value="query_deployed_models">
-
-List DeployedModels that have been deployed on this DeploymentResourcePool.
-
-```sql
-SELECT
-deployedModelRefs,
-deployedModels,
-nextPageToken,
-totalDeployedModelCount,
-totalEndpointCount
-FROM google.aiplatform.deployment_resource_pools
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND deploymentResourcePoolsId = '{{ deploymentResourcePoolsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND deployment_resource_pools_id = '{{ deployment_resource_pools_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -361,10 +320,10 @@ satisfiesPzi,
 satisfiesPzs,
 serviceAccount
 FROM google.aiplatform.deployment_resource_pools
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -388,14 +347,14 @@ Create a DeploymentResourcePool.
 INSERT INTO google.aiplatform.deployment_resource_pools (
 data__deploymentResourcePool,
 data__deploymentResourcePoolId,
-projectsId,
-locationsId
+locations_id,
+projectsId
 )
 SELECT 
 '{{ deploymentResourcePool }}',
 '{{ deploymentResourcePoolId }}',
-'{{ projectsId }}',
-'{{ locationsId }}'
+'{{ locations_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 done,
@@ -410,11 +369,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: deployment_resource_pools
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the deployment_resource_pools resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the deployment_resource_pools resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the deployment_resource_pools resource.
     - name: deploymentResourcePool
       description: |
@@ -478,10 +437,10 @@ data__encryptionSpec = '{{ encryptionSpec }}',
 data__name = '{{ name }}',
 data__serviceAccount = '{{ serviceAccount }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND deploymentResourcePoolsId = '{{ deploymentResourcePoolsId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND deployment_resource_pools_id = '{{ deployment_resource_pools_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -507,9 +466,36 @@ Delete a DeploymentResourcePool.
 
 ```sql
 DELETE FROM google.aiplatform.deployment_resource_pools
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND deploymentResourcePoolsId = '{{ deploymentResourcePoolsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND deployment_resource_pools_id = '{{ deployment_resource_pools_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+;
+```
+</TabItem>
+</Tabs>
+
+
+## Lifecycle Methods
+
+EXEC variables use wire (API) names.
+
+<Tabs
+    defaultValue="query_deployed_models"
+    values={[
+        { label: 'query_deployed_models', value: 'query_deployed_models' }
+    ]}
+>
+<TabItem value="query_deployed_models">
+
+List DeployedModels that have been deployed on this DeploymentResourcePool.
+
+```sql
+EXEC google.aiplatform.deployment_resource_pools.query_deployed_models 
+@locationsId='{{ locationsId }}' --required, 
+@deploymentResourcePoolsId='{{ deploymentResourcePoolsId }}' --required, 
+@projectsId='{{ projectsId }}' --required, 
+@pageSize='{{ pageSize }}', 
+@pageToken='{{ pageToken }}'
 ;
 ```
 </TabItem>

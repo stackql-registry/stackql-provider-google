@@ -36,9 +36,7 @@ The following fields are returned by `SELECT` queries:
     defaultValue="get"
     values={[
         { label: 'get', value: 'get' },
-        { label: 'query_workloads', value: 'query_workloads' },
-        { label: 'list', value: 'list' },
-        { label: 'query', value: 'query' }
+        { label: 'list', value: 'list' }
     ]}
 >
 <TabItem value="get">
@@ -55,32 +53,32 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="name" /></td>
     <td><code>string</code></td>
-    <td>Identifier. The full resource name of the auth_provider. Format: projects/&#123;project&#125;/locations/&#123;location&#125;/authProviders/&#123;auth_provider&#125;</td>
+    <td>Identifier. The full resource name of the auth provider. Format: projects/&#123;project&#125;/locations/&#123;location&#125;/authProviders/&#123;auth_provider&#125;</td>
 </tr>
 <tr>
     <td><CopyableCode code="allowedScopes" /></td>
     <td><code>array</code></td>
-    <td>Optional. List of scopes that are allowed to be requested for this auth_provider. If this list is non-empty, only scopes within this list may be requested. If this list is empty, all scopes may be requested. Scopes appearing in `blocked_scopes` are disallowed even if they appear in `allowed_scopes`. The number of allowed scopes is limited to 200.</td>
+    <td>Optional. List of scopes that are allowed to be requested for this auth provider. If this list is non-empty, only scopes within this list may be requested. If this list is empty, all scopes may be requested. Scopes appearing in `blocked_scopes` are disallowed even if they appear in `allowed_scopes`. The number of allowed scopes is limited to 200.</td>
 </tr>
 <tr>
     <td><CopyableCode code="authProviderTypeParams" /></td>
     <td><code>object</code></td>
-    <td>Required. AuthProvider type specific parameters. (id: AuthProviderTypeParams)</td>
+    <td>Required. Parameters specific to the auth provider type. (id: AuthProviderTypeParams)</td>
 </tr>
 <tr>
     <td><CopyableCode code="blockedScopes" /></td>
     <td><code>array</code></td>
-    <td>Optional. List of scopes that are blocked from being requested for this auth_provider. If a scope appears in this list, it will not be requested, even if it also appears in `allowed_scopes`. `blocked_scopes` takes precedence over `allowed_scopes`. The number of blocked scopes is limited to 200.</td>
+    <td>Optional. List of scopes that are blocked from being requested for this auth provider. If a scope appears in this list, it will not be requested, even if it also appears in `allowed_scopes`. `blocked_scopes` takes precedence over `allowed_scopes`. The number of blocked scopes is limited to 200.</td>
 </tr>
 <tr>
     <td><CopyableCode code="createTime" /></td>
     <td><code>string (google-datetime)</code></td>
-    <td>Output only. [Output only] Create time stamp</td>
+    <td>Output only. The creation timestamp.</td>
 </tr>
 <tr>
     <td><CopyableCode code="deleted" /></td>
     <td><code>boolean</code></td>
-    <td>Output only. This is set to true if the auth_provider is deleted.</td>
+    <td>Output only. Set to `true` if the auth provider is deleted.</td>
 </tr>
 <tr>
     <td><CopyableCode code="description" /></td>
@@ -90,51 +88,32 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="expireTime" /></td>
     <td><code>string (google-datetime)</code></td>
-    <td>Output only. The time when the auth_provider will expire.</td>
+    <td>Output only. The time when the auth provider will expire.</td>
 </tr>
 <tr>
     <td><CopyableCode code="labels" /></td>
     <td><code>object</code></td>
-    <td>Optional. Labels as key value pairs</td>
+    <td>Optional. Labels as key-value pairs.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="policyMember" /></td>
+    <td><code>object</code></td>
+    <td>Output only. The IAM principal identifiers for this auth provider's resource identity, used to represent this resource in IAM policies. (id: ResourcePolicyMember)</td>
 </tr>
 <tr>
     <td><CopyableCode code="state" /></td>
     <td><code>string</code></td>
-    <td>Output only. The state of the auth_provider. (STATE_UNSPECIFIED, ENABLED, DISABLED)</td>
+    <td>Output only. The state of the auth provider. (STATE_UNSPECIFIED, ENABLED, DISABLED)</td>
 </tr>
 <tr>
     <td><CopyableCode code="updateTime" /></td>
     <td><code>string (google-datetime)</code></td>
-    <td>Output only. [Output only] Update time stamp</td>
+    <td>Output only. The update timestamp.</td>
 </tr>
 <tr>
     <td><CopyableCode code="workloadIds" /></td>
     <td><code>array</code></td>
-    <td>Optional. Input only. Represents the workload identity in IAM `principal://` format of the agent(s) that will use this AuthProvider. Example: `principal://agents.global.org-$&#123;ORG_ID&#125;.system.id.goog/resources/aiplatform/projects/&#123;PROJECT_ID&#125;/locations/&#123;LOCATIONS&#125;/reasoningEngines/&#123;ID&#125;`</td>
-</tr>
-</tbody>
-</table>
-</TabItem>
-<TabItem value="query_workloads">
-
-<table>
-<thead>
-    <tr>
-    <th>Name</th>
-    <th>Datatype</th>
-    <th>Description</th>
-    </tr>
-</thead>
-<tbody>
-<tr>
-    <td><CopyableCode code="nextPageToken" /></td>
-    <td><code>string</code></td>
-    <td>A token to retrieve the next page of results.</td>
-</tr>
-<tr>
-    <td><CopyableCode code="workloadIds" /></td>
-    <td><code>array</code></td>
-    <td>The unique list of workload identifiers (agents) that used the auth_provider.</td>
+    <td>Optional. Input only. Identifiers for the agents that will use this auth provider, starting with `principal://`. For example: `principal://agents.global.org-$&#123;ORG_ID&#125;.system.id.goog/resources/aiplatform/projects/&#123;PROJECT_ID&#125;/locations/&#123;LOCATIONS&#125;/reasoningEngines/&#123;ID&#125;`</td>
 </tr>
 </tbody>
 </table>
@@ -153,32 +132,32 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="name" /></td>
     <td><code>string</code></td>
-    <td>Identifier. The full resource name of the auth_provider. Format: projects/&#123;project&#125;/locations/&#123;location&#125;/authProviders/&#123;auth_provider&#125;</td>
+    <td>Identifier. The full resource name of the auth provider. Format: projects/&#123;project&#125;/locations/&#123;location&#125;/authProviders/&#123;auth_provider&#125;</td>
 </tr>
 <tr>
     <td><CopyableCode code="allowedScopes" /></td>
     <td><code>array</code></td>
-    <td>Optional. List of scopes that are allowed to be requested for this auth_provider. If this list is non-empty, only scopes within this list may be requested. If this list is empty, all scopes may be requested. Scopes appearing in `blocked_scopes` are disallowed even if they appear in `allowed_scopes`. The number of allowed scopes is limited to 200.</td>
+    <td>Optional. List of scopes that are allowed to be requested for this auth provider. If this list is non-empty, only scopes within this list may be requested. If this list is empty, all scopes may be requested. Scopes appearing in `blocked_scopes` are disallowed even if they appear in `allowed_scopes`. The number of allowed scopes is limited to 200.</td>
 </tr>
 <tr>
     <td><CopyableCode code="authProviderTypeParams" /></td>
     <td><code>object</code></td>
-    <td>Required. AuthProvider type specific parameters. (id: AuthProviderTypeParams)</td>
+    <td>Required. Parameters specific to the auth provider type. (id: AuthProviderTypeParams)</td>
 </tr>
 <tr>
     <td><CopyableCode code="blockedScopes" /></td>
     <td><code>array</code></td>
-    <td>Optional. List of scopes that are blocked from being requested for this auth_provider. If a scope appears in this list, it will not be requested, even if it also appears in `allowed_scopes`. `blocked_scopes` takes precedence over `allowed_scopes`. The number of blocked scopes is limited to 200.</td>
+    <td>Optional. List of scopes that are blocked from being requested for this auth provider. If a scope appears in this list, it will not be requested, even if it also appears in `allowed_scopes`. `blocked_scopes` takes precedence over `allowed_scopes`. The number of blocked scopes is limited to 200.</td>
 </tr>
 <tr>
     <td><CopyableCode code="createTime" /></td>
     <td><code>string (google-datetime)</code></td>
-    <td>Output only. [Output only] Create time stamp</td>
+    <td>Output only. The creation timestamp.</td>
 </tr>
 <tr>
     <td><CopyableCode code="deleted" /></td>
     <td><code>boolean</code></td>
-    <td>Output only. This is set to true if the auth_provider is deleted.</td>
+    <td>Output only. Set to `true` if the auth provider is deleted.</td>
 </tr>
 <tr>
     <td><CopyableCode code="description" /></td>
@@ -188,51 +167,32 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="expireTime" /></td>
     <td><code>string (google-datetime)</code></td>
-    <td>Output only. The time when the auth_provider will expire.</td>
+    <td>Output only. The time when the auth provider will expire.</td>
 </tr>
 <tr>
     <td><CopyableCode code="labels" /></td>
     <td><code>object</code></td>
-    <td>Optional. Labels as key value pairs</td>
+    <td>Optional. Labels as key-value pairs.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="policyMember" /></td>
+    <td><code>object</code></td>
+    <td>Output only. The IAM principal identifiers for this auth provider's resource identity, used to represent this resource in IAM policies. (id: ResourcePolicyMember)</td>
 </tr>
 <tr>
     <td><CopyableCode code="state" /></td>
     <td><code>string</code></td>
-    <td>Output only. The state of the auth_provider. (STATE_UNSPECIFIED, ENABLED, DISABLED)</td>
+    <td>Output only. The state of the auth provider. (STATE_UNSPECIFIED, ENABLED, DISABLED)</td>
 </tr>
 <tr>
     <td><CopyableCode code="updateTime" /></td>
     <td><code>string (google-datetime)</code></td>
-    <td>Output only. [Output only] Update time stamp</td>
+    <td>Output only. The update timestamp.</td>
 </tr>
 <tr>
     <td><CopyableCode code="workloadIds" /></td>
     <td><code>array</code></td>
-    <td>Optional. Input only. Represents the workload identity in IAM `principal://` format of the agent(s) that will use this AuthProvider. Example: `principal://agents.global.org-$&#123;ORG_ID&#125;.system.id.goog/resources/aiplatform/projects/&#123;PROJECT_ID&#125;/locations/&#123;LOCATIONS&#125;/reasoningEngines/&#123;ID&#125;`</td>
-</tr>
-</tbody>
-</table>
-</TabItem>
-<TabItem value="query">
-
-<table>
-<thead>
-    <tr>
-    <th>Name</th>
-    <th>Datatype</th>
-    <th>Description</th>
-    </tr>
-</thead>
-<tbody>
-<tr>
-    <td><CopyableCode code="authProviderNames" /></td>
-    <td><code>array</code></td>
-    <td>The unique list of auth_provider resource names used by the workload.</td>
-</tr>
-<tr>
-    <td><CopyableCode code="nextPageToken" /></td>
-    <td><code>string</code></td>
-    <td>A token identifying a page of results the server should return. If this field is omitted, there are no subsequent pages.</td>
+    <td>Optional. Input only. Identifiers for the agents that will use this auth provider, starting with `principal://`. For example: `principal://agents.global.org-$&#123;ORG_ID&#125;.system.id.goog/resources/aiplatform/projects/&#123;PROJECT_ID&#125;/locations/&#123;LOCATIONS&#125;/reasoningEngines/&#123;ID&#125;`</td>
 </tr>
 </tbody>
 </table>
@@ -257,79 +217,86 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-authProvidersId"><code>authProvidersId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-auth_providers_id"><code>auth_providers_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
-    <td>Gets details of a single AuthProvider.</td>
-</tr>
-<tr>
-    <td><a href="#query_workloads"><CopyableCode code="query_workloads" /></a></td>
-    <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-authProvidersId"><code>authProvidersId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
-    <td>Queries what all workloads are using a given auth_provider.</td>
+    <td>Gets details of a single auth provider.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-showDeleted"><code>showDeleted</code></a></td>
-    <td>Lists AuthProviders in a given project and location.</td>
-</tr>
-<tr>
-    <td><a href="#query"><CopyableCode code="query" /></a></td>
-    <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-workloadId"><code>workloadId</code></a></td>
-    <td>Queries what all auth_providers are used by a given workload_id.</td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-show_deleted"><code>show_deleted</code></a></td>
+    <td>Lists auth providers in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-authProviderId"><code>authProviderId</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
-    <td>Creates a new AuthProvider in a given project and location.</td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-auth_provider_id"><code>auth_provider_id</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
+    <td>Creates a new auth provider in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-authProvidersId"><code>authProvidersId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
-    <td>Updates the parameters of a single AuthProvider.</td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-auth_providers_id"><code>auth_providers_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
+    <td>Updates the parameters of a single auth provider.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-authProvidersId"><code>authProvidersId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
-    <td>Deletes a single AuthProvider.</td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-auth_providers_id"><code>auth_providers_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
+    <td>Deletes a single auth provider.</td>
 </tr>
 <tr>
     <td><a href="#disable"><CopyableCode code="disable" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-authProvidersId"><code>authProvidersId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-authProvidersId"><code>authProvidersId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
-    <td>Disables a single AuthProvider.</td>
+    <td>Disables a single auth provider.</td>
 </tr>
 <tr>
     <td><a href="#enable"><CopyableCode code="enable" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-authProvidersId"><code>authProvidersId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-authProvidersId"><code>authProvidersId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
-    <td>Enables a single AuthProvider.</td>
+    <td>Enables a single auth provider.</td>
+</tr>
+<tr>
+    <td><a href="#query"><CopyableCode code="query" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-workloadId"><code>workloadId</code></a></td>
+    <td>Queries which auth providers are used by a given workload ID.</td>
+</tr>
+<tr>
+    <td><a href="#query_workloads"><CopyableCode code="query_workloads" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-authProvidersId"><code>authProvidersId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td>Queries which workloads are using a given auth provider.</td>
+</tr>
+<tr>
+    <td><a href="#resolve_authorization"><CopyableCode code="resolve_authorization" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-authProvidersId"><code>authProvidersId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td></td>
+    <td>Resolves an authorization for a user on an auth provider, creating one if it does not exist or returning an existing one.</td>
 </tr>
 <tr>
     <td><a href="#revoke_authorization"><CopyableCode code="revoke_authorization" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-authProvidersId"><code>authProvidersId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-authProvidersId"><code>authProvidersId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
-    <td>Revokes all authorizations for a specific user on an AuthProvider. This deletes all authorization records associated with the user and AuthProvider, effectively revoking access across all agents.</td>
+    <td>Revokes all authorizations for a specific user on an auth provider. This deletes all authorization records associated with the user and auth provider, effectively revoking access across all agents.</td>
 </tr>
 <tr>
     <td><a href="#undelete"><CopyableCode code="undelete" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-authProvidersId"><code>authProvidersId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-authProvidersId"><code>authProvidersId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
-    <td>Undeletes a single AuthProvider.</td>
+    <td>Undeletes a single auth provider.</td>
 </tr>
 </tbody>
 </table>
@@ -352,30 +319,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-auth_providers_id">
+    <td><CopyableCode code="auth_providers_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: authProvidersId)</td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-authProviderId">
-    <td><CopyableCode code="authProviderId" /></td>
+<tr id="parameter-auth_provider_id">
+    <td><CopyableCode code="auth_provider_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: authProviderId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
 <tr id="parameter-pageSize">
     <td><CopyableCode code="pageSize" /></td>
@@ -387,20 +364,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
+    <td><code>integer (int32)</code></td>
+    <td> (wire: pageSize)</td>
+</tr>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-showDeleted">
-    <td><CopyableCode code="showDeleted" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: requestId)</td>
+</tr>
+<tr id="parameter-show_deleted">
+    <td><CopyableCode code="show_deleted" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: showDeleted)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 <tr id="parameter-workloadId">
     <td><CopyableCode code="workloadId" /></td>
@@ -416,14 +403,12 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     defaultValue="get"
     values={[
         { label: 'get', value: 'get' },
-        { label: 'query_workloads', value: 'query_workloads' },
-        { label: 'list', value: 'list' },
-        { label: 'query', value: 'query' }
+        { label: 'list', value: 'list' }
     ]}
 >
 <TabItem value="get">
 
-Gets details of a single AuthProvider.
+Gets details of a single auth provider.
 
 ```sql
 SELECT
@@ -436,36 +421,20 @@ deleted,
 description,
 expireTime,
 labels,
+policyMember,
 state,
 updateTime,
 workloadIds
 FROM google.agentidentity.auth_providers
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND authProvidersId = '{{ authProvidersId }}' -- required
-;
-```
-</TabItem>
-<TabItem value="query_workloads">
-
-Queries what all workloads are using a given auth_provider.
-
-```sql
-SELECT
-nextPageToken,
-workloadIds
-FROM google.agentidentity.auth_providers
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND authProvidersId = '{{ authProvidersId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND auth_providers_id = '{{ auth_providers_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
 <TabItem value="list">
 
-Lists AuthProviders in a given project and location.
+Lists auth providers in a given project and location.
 
 ```sql
 SELECT
@@ -478,34 +447,18 @@ deleted,
 description,
 expireTime,
 labels,
+policyMember,
 state,
 updateTime,
 workloadIds
 FROM google.agentidentity.auth_providers
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND showDeleted = '{{ showDeleted }}'
-;
-```
-</TabItem>
-<TabItem value="query">
-
-Queries what all auth_providers are used by a given workload_id.
-
-```sql
-SELECT
-authProviderNames,
-nextPageToken
-FROM google.agentidentity.auth_providers
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND workloadId = '{{ workloadId }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND show_deleted = '{{ show_deleted }}'
 ;
 ```
 </TabItem>
@@ -523,7 +476,7 @@ AND workloadId = '{{ workloadId }}'
 >
 <TabItem value="create">
 
-Creates a new AuthProvider in a given project and location.
+Creates a new auth provider in a given project and location.
 
 ```sql
 INSERT INTO google.agentidentity.auth_providers (
@@ -534,10 +487,10 @@ data__description,
 data__labels,
 data__name,
 data__workloadIds,
+locations_id,
 projectsId,
-locationsId,
-authProviderId,
-requestId
+auth_provider_id,
+request_id
 )
 SELECT 
 '{{ allowedScopes }}',
@@ -547,10 +500,10 @@ SELECT
 '{{ labels }}',
 '{{ name }}',
 '{{ workloadIds }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ authProviderId }}',
-'{{ requestId }}'
+'{{ auth_provider_id }}',
+'{{ request_id }}'
 RETURNING
 name,
 allowedScopes,
@@ -561,6 +514,7 @@ deleted,
 description,
 expireTime,
 labels,
+policyMember,
 state,
 updateTime,
 workloadIds
@@ -572,28 +526,33 @@ workloadIds
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: auth_providers
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the auth_providers resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the auth_providers resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the auth_providers resource.
     - name: allowedScopes
       value:
         - "{{ allowedScopes }}"
       description: |
-        Optional. List of scopes that are allowed to be requested for this auth_provider. If this list is non-empty, only scopes within this list may be requested. If this list is empty, all scopes may be requested. Scopes appearing in \`blocked_scopes\` are disallowed even if they appear in \`allowed_scopes\`. The number of allowed scopes is limited to 200.
+        Optional. List of scopes that are allowed to be requested for this auth provider. If this list is non-empty, only scopes within this list may be requested. If this list is empty, all scopes may be requested. Scopes appearing in \`blocked_scopes\` are disallowed even if they appear in \`allowed_scopes\`. The number of allowed scopes is limited to 200.
     - name: authProviderTypeParams
       description: |
-        Required. AuthProvider type specific parameters.
+        Required. Parameters specific to the auth provider type.
       value:
         apiKey:
           apiKey: "{{ apiKey }}"
+          apiKeySecretVersion: "{{ apiKeySecretVersion }}"
+        connectorReferenceAuthProvider:
+          authorizationDetails: "{{ authorizationDetails }}"
+          connector: "{{ connector }}"
         geAuthProvider: "{{ geAuthProvider }}"
         threeLeggedOauth:
           authorizationUrl: "{{ authorizationUrl }}"
           clientId: "{{ clientId }}"
           clientSecret: "{{ clientSecret }}"
+          clientSecretSecretVersion: "{{ clientSecretSecretVersion }}"
           defaultContinueUri: "{{ defaultContinueUri }}"
           enablePkce: {{ enablePkce }}
           redirectUrl: "{{ redirectUrl }}"
@@ -601,12 +560,30 @@ workloadIds
         twoLeggedOauth:
           clientId: "{{ clientId }}"
           clientSecret: "{{ clientSecret }}"
+          clientSecretSecretVersion: "{{ clientSecretSecretVersion }}"
           tokenUrl: "{{ tokenUrl }}"
+        xaaAuthProvider:
+          additionalParameters: "{{ additionalParameters }}"
+          clientAssertionJwtAuth:
+            clientId: "{{ clientId }}"
+          clientSecretAuth:
+            clientId: "{{ clientId }}"
+            clientSecret: "{{ clientSecret }}"
+          customIssuer:
+            issuer: "{{ issuer }}"
+            tokenUrl: "{{ tokenUrl }}"
+          googleAccount: "{{ googleAccount }}"
+          idJagInput: "{{ idJagInput }}"
+          idTokenInput:
+            agentIdentityPool: "{{ agentIdentityPool }}"
+            idJagAdditionalClaims: "{{ idJagAdditionalClaims }}"
+            idJagAuthProvider: "{{ idJagAuthProvider }}"
+          workforceIdentityFederation: "{{ workforceIdentityFederation }}"
     - name: blockedScopes
       value:
         - "{{ blockedScopes }}"
       description: |
-        Optional. List of scopes that are blocked from being requested for this auth_provider. If a scope appears in this list, it will not be requested, even if it also appears in \`allowed_scopes\`. \`blocked_scopes\` takes precedence over \`allowed_scopes\`. The number of blocked scopes is limited to 200.
+        Optional. List of scopes that are blocked from being requested for this auth provider. If a scope appears in this list, it will not be requested, even if it also appears in \`allowed_scopes\`. \`blocked_scopes\` takes precedence over \`allowed_scopes\`. The number of blocked scopes is limited to 200.
     - name: description
       value: "{{ description }}"
       description: |
@@ -614,20 +591,20 @@ workloadIds
     - name: labels
       value: "{{ labels }}"
       description: |
-        Optional. Labels as key value pairs
+        Optional. Labels as key-value pairs.
     - name: name
       value: "{{ name }}"
       description: |
-        Identifier. The full resource name of the auth_provider. Format: projects/{project}/locations/{location}/authProviders/{auth_provider}
+        Identifier. The full resource name of the auth provider. Format: projects/{project}/locations/{location}/authProviders/{auth_provider}
     - name: workloadIds
       value:
         - "{{ workloadIds }}"
       description: |
-        Optional. Input only. Represents the workload identity in IAM \`principal://\` format of the agent(s) that will use this AuthProvider. Example: \`principal://agents.global.org-\${ORG_ID}.system.id.goog/resources/aiplatform/projects/{PROJECT_ID}/locations/{LOCATIONS}/reasoningEngines/{ID}\`
-    - name: authProviderId
-      value: "{{ authProviderId }}"
-    - name: requestId
-      value: "{{ requestId }}"
+        Optional. Input only. Identifiers for the agents that will use this auth provider, starting with \`principal://\`. For example: \`principal://agents.global.org-\${ORG_ID}.system.id.goog/resources/aiplatform/projects/{PROJECT_ID}/locations/{LOCATIONS}/reasoningEngines/{ID}\`
+    - name: auth_provider_id
+      value: "{{ auth_provider_id }}"
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -644,7 +621,7 @@ workloadIds
 >
 <TabItem value="patch">
 
-Updates the parameters of a single AuthProvider.
+Updates the parameters of a single auth provider.
 
 ```sql
 UPDATE google.agentidentity.auth_providers
@@ -657,11 +634,11 @@ data__labels = '{{ labels }}',
 data__name = '{{ name }}',
 data__workloadIds = '{{ workloadIds }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND authProvidersId = '{{ authProvidersId }}' --required
-AND requestId = '{{ requestId}}'
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND auth_providers_id = '{{ auth_providers_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id}}'
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 allowedScopes,
@@ -672,6 +649,7 @@ deleted,
 description,
 expireTime,
 labels,
+policyMember,
 state,
 updateTime,
 workloadIds;
@@ -690,14 +668,14 @@ workloadIds;
 >
 <TabItem value="delete">
 
-Deletes a single AuthProvider.
+Deletes a single auth provider.
 
 ```sql
 DELETE FROM google.agentidentity.auth_providers
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND authProvidersId = '{{ authProvidersId }}' --required
-AND requestId = '{{ requestId }}'
+WHERE locations_id = '{{ locations_id }}' --required
+AND auth_providers_id = '{{ auth_providers_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>
@@ -706,24 +684,29 @@ AND requestId = '{{ requestId }}'
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
     defaultValue="disable"
     values={[
         { label: 'disable', value: 'disable' },
         { label: 'enable', value: 'enable' },
+        { label: 'query', value: 'query' },
+        { label: 'query_workloads', value: 'query_workloads' },
+        { label: 'resolve_authorization', value: 'resolve_authorization' },
         { label: 'revoke_authorization', value: 'revoke_authorization' },
         { label: 'undelete', value: 'undelete' }
     ]}
 >
 <TabItem value="disable">
 
-Disables a single AuthProvider.
+Disables a single auth provider.
 
 ```sql
 EXEC google.agentidentity.auth_providers.disable 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@authProvidersId='{{ authProvidersId }}' --required 
+@authProvidersId='{{ authProvidersId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "requestId": "{{ requestId }}"
@@ -733,13 +716,13 @@ EXEC google.agentidentity.auth_providers.disable
 </TabItem>
 <TabItem value="enable">
 
-Enables a single AuthProvider.
+Enables a single auth provider.
 
 ```sql
 EXEC google.agentidentity.auth_providers.enable 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@authProvidersId='{{ authProvidersId }}' --required 
+@authProvidersId='{{ authProvidersId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "requestId": "{{ requestId }}"
@@ -747,15 +730,59 @@ EXEC google.agentidentity.auth_providers.enable
 ;
 ```
 </TabItem>
+<TabItem value="query">
+
+Queries which auth providers are used by a given workload ID.
+
+```sql
+EXEC google.agentidentity.auth_providers.query 
+@locationsId='{{ locationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required, 
+@pageSize='{{ pageSize }}', 
+@pageToken='{{ pageToken }}', 
+@workloadId='{{ workloadId }}'
+;
+```
+</TabItem>
+<TabItem value="query_workloads">
+
+Queries which workloads are using a given auth provider.
+
+```sql
+EXEC google.agentidentity.auth_providers.query_workloads 
+@locationsId='{{ locationsId }}' --required, 
+@authProvidersId='{{ authProvidersId }}' --required, 
+@projectsId='{{ projectsId }}' --required, 
+@pageSize='{{ pageSize }}', 
+@pageToken='{{ pageToken }}'
+;
+```
+</TabItem>
+<TabItem value="resolve_authorization">
+
+Resolves an authorization for a user on an auth provider, creating one if it does not exist or returning an existing one.
+
+```sql
+EXEC google.agentidentity.auth_providers.resolve_authorization 
+@locationsId='{{ locationsId }}' --required, 
+@authProvidersId='{{ authProvidersId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
+@@json=
+'{
+"clientUserId": "{{ clientUserId }}"
+}'
+;
+```
+</TabItem>
 <TabItem value="revoke_authorization">
 
-Revokes all authorizations for a specific user on an AuthProvider. This deletes all authorization records associated with the user and AuthProvider, effectively revoking access across all agents.
+Revokes all authorizations for a specific user on an auth provider. This deletes all authorization records associated with the user and auth provider, effectively revoking access across all agents.
 
 ```sql
 EXEC google.agentidentity.auth_providers.revoke_authorization 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@authProvidersId='{{ authProvidersId }}' --required 
+@authProvidersId='{{ authProvidersId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "userId": "{{ userId }}"
@@ -765,13 +792,13 @@ EXEC google.agentidentity.auth_providers.revoke_authorization
 </TabItem>
 <TabItem value="undelete">
 
-Undeletes a single AuthProvider.
+Undeletes a single auth provider.
 
 ```sql
 EXEC google.agentidentity.auth_providers.undelete 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@authProvidersId='{{ authProvidersId }}' --required 
+@authProvidersId='{{ authProvidersId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "requestId": "{{ requestId }}"

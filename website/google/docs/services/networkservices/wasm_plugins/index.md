@@ -66,6 +66,16 @@ The following fields are returned by `SELECT` queries:
     <td>Optional. A human-readable description of the resource.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="kmsKeyName" /></td>
+    <td><code>string</code></td>
+    <td>Optional. The name of the customer-managed [CryptoKey](https://cloud.google.com/kms/docs/reference/rest/v1/projects.locations.keyRings.cryptoKeys) to be used to encrypt the `WasmPlugin` image (provided by image_uri) and configuration (provided by plugin_config_data or plugin_config_uri) that are stored by the `Service Extensions` product at rest. Format: `projects/&#123;project&#125;/locations/&#123;location&#125;/keyRings/&#123;keyring&#125;/cryptoKeys/&#123;key&#125;` By default, Google Cloud automatically encrypts all data at rest using Google-owned and Google-managed encryption keys. If you need ownership and control of the keys that protect your data at rest, you can specify a customer-managed encryption key (CMEK) to encrypt your `WasmPlugin` data. For more information, see [Using customer-managed encryption keys](https://cloud.google.com/service-extensions/docs/cmek).</td>
+</tr>
+<tr>
+    <td><CopyableCode code="kmsKeyVersion" /></td>
+    <td><code>string</code></td>
+    <td>Output only. The name of the specific [CryptoKeyVersion](https://cloud.google.com/kms/docs/reference/rest/v1/projects.locations.keyRings.cryptoKeys.cryptoKeyVersions) used to encrypt the `WasmPlugin` data, if the kms_key_name field is set. Format: `projects/&#123;project&#125;/locations/&#123;location&#125;/keyRings/&#123;keyring&#125;/cryptoKeys/&#123;key&#125;/cryptoKeyVersions/&#123;version&#125;` This is a read-only field. `WasmPlugin` data is automatically encrypted using the most recent `CryptoKeyVersion` of the `CryptoKey` provided in the `kms_key_name` field. See [Cloud KMS resources](https://cloud.google.com/kms/docs/resource-hierarchy) for more information.</td>
+</tr>
+<tr>
     <td><CopyableCode code="labels" /></td>
     <td><code>object</code></td>
     <td>Optional. Set of labels associated with the `WasmPlugin` resource. The format must comply with [the following requirements](https://cloud.google.com/compute/docs/labeling-resources#requirements).</td>
@@ -125,6 +135,16 @@ The following fields are returned by `SELECT` queries:
     <td>Optional. A human-readable description of the resource.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="kmsKeyName" /></td>
+    <td><code>string</code></td>
+    <td>Optional. The name of the customer-managed [CryptoKey](https://cloud.google.com/kms/docs/reference/rest/v1/projects.locations.keyRings.cryptoKeys) to be used to encrypt the `WasmPlugin` image (provided by image_uri) and configuration (provided by plugin_config_data or plugin_config_uri) that are stored by the `Service Extensions` product at rest. Format: `projects/&#123;project&#125;/locations/&#123;location&#125;/keyRings/&#123;keyring&#125;/cryptoKeys/&#123;key&#125;` By default, Google Cloud automatically encrypts all data at rest using Google-owned and Google-managed encryption keys. If you need ownership and control of the keys that protect your data at rest, you can specify a customer-managed encryption key (CMEK) to encrypt your `WasmPlugin` data. For more information, see [Using customer-managed encryption keys](https://cloud.google.com/service-extensions/docs/cmek).</td>
+</tr>
+<tr>
+    <td><CopyableCode code="kmsKeyVersion" /></td>
+    <td><code>string</code></td>
+    <td>Output only. The name of the specific [CryptoKeyVersion](https://cloud.google.com/kms/docs/reference/rest/v1/projects.locations.keyRings.cryptoKeys.cryptoKeyVersions) used to encrypt the `WasmPlugin` data, if the kms_key_name field is set. Format: `projects/&#123;project&#125;/locations/&#123;location&#125;/keyRings/&#123;keyring&#125;/cryptoKeys/&#123;key&#125;/cryptoKeyVersions/&#123;version&#125;` This is a read-only field. `WasmPlugin` data is automatically encrypted using the most recent `CryptoKeyVersion` of the `CryptoKey` provided in the `kms_key_name` field. See [Cloud KMS resources](https://cloud.google.com/kms/docs/resource-hierarchy) for more information.</td>
+</tr>
+<tr>
     <td><CopyableCode code="labels" /></td>
     <td><code>object</code></td>
     <td>Optional. Set of labels associated with the `WasmPlugin` resource. The format must comply with [the following requirements](https://cloud.google.com/compute/docs/labeling-resources#requirements).</td>
@@ -177,35 +197,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-wasmPluginsId"><code>wasmPluginsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-wasm_plugins_id"><code>wasm_plugins_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-view"><code>view</code></a></td>
     <td>Gets details of the specified `WasmPlugin` resource.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists `WasmPlugin` resources in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-wasmPluginId"><code>wasmPluginId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-wasm_plugin_id"><code>wasm_plugin_id</code></a></td>
     <td>Creates a new `WasmPlugin` resource in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-wasmPluginsId"><code>wasmPluginsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-wasm_plugins_id"><code>wasm_plugins_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the parameters of the specified `WasmPlugin` resource.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-wasmPluginsId"><code>wasmPluginsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-wasm_plugins_id"><code>wasm_plugins_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes the specified `WasmPlugin` resource.</td>
 </tr>
@@ -225,45 +245,45 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-wasmPluginsId">
-    <td><CopyableCode code="wasmPluginsId" /></td>
+<tr id="parameter-wasm_plugins_id">
+    <td><CopyableCode code="wasm_plugins_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: wasmPluginsId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 <tr id="parameter-view">
     <td><CopyableCode code="view" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-wasmPluginId">
-    <td><CopyableCode code="wasmPluginId" /></td>
+<tr id="parameter-wasm_plugin_id">
+    <td><CopyableCode code="wasm_plugin_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: wasmPluginId)</td>
 </tr>
 </tbody>
 </table>
@@ -286,6 +306,8 @@ SELECT
 name,
 createTime,
 description,
+kmsKeyName,
+kmsKeyVersion,
 labels,
 logConfig,
 mainVersionId,
@@ -293,9 +315,9 @@ updateTime,
 usedBy,
 versions
 FROM google.networkservices.wasm_plugins
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND wasmPluginsId = '{{ wasmPluginsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND wasm_plugins_id = '{{ wasm_plugins_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND view = '{{ view }}'
 ;
 ```
@@ -309,6 +331,8 @@ SELECT
 name,
 createTime,
 description,
+kmsKeyName,
+kmsKeyVersion,
 labels,
 logConfig,
 mainVersionId,
@@ -316,10 +340,10 @@ updateTime,
 usedBy,
 versions
 FROM google.networkservices.wasm_plugins
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -342,25 +366,27 @@ Creates a new `WasmPlugin` resource in a given project and location.
 ```sql
 INSERT INTO google.networkservices.wasm_plugins (
 data__description,
+data__kmsKeyName,
 data__labels,
 data__logConfig,
 data__mainVersionId,
 data__name,
 data__versions,
+locations_id,
 projectsId,
-locationsId,
-wasmPluginId
+wasm_plugin_id
 )
 SELECT 
 '{{ description }}',
+'{{ kmsKeyName }}',
 '{{ labels }}',
 '{{ logConfig }}',
 '{{ mainVersionId }}',
 '{{ name }}',
 '{{ versions }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ wasmPluginId }}'
+'{{ wasm_plugin_id }}'
 RETURNING
 name,
 done,
@@ -375,16 +401,20 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: wasm_plugins
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the wasm_plugins resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the wasm_plugins resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the wasm_plugins resource.
     - name: description
       value: "{{ description }}"
       description: |
         Optional. A human-readable description of the resource.
+    - name: kmsKeyName
+      value: "{{ kmsKeyName }}"
+      description: |
+        Optional. The name of the customer-managed [CryptoKey](https://cloud.google.com/kms/docs/reference/rest/v1/projects.locations.keyRings.cryptoKeys) to be used to encrypt the \`WasmPlugin\` image (provided by image_uri) and configuration (provided by plugin_config_data or plugin_config_uri) that are stored by the \`Service Extensions\` product at rest. Format: \`projects/{project}/locations/{location}/keyRings/{keyring}/cryptoKeys/{key}\` By default, Google Cloud automatically encrypts all data at rest using Google-owned and Google-managed encryption keys. If you need ownership and control of the keys that protect your data at rest, you can specify a customer-managed encryption key (CMEK) to encrypt your \`WasmPlugin\` data. For more information, see [Using customer-managed encryption keys](https://cloud.google.com/service-extensions/docs/cmek).
     - name: labels
       value: "{{ labels }}"
       description: |
@@ -408,8 +438,8 @@ response
       value: "{{ versions }}"
       description: |
         Optional. All versions of this \`WasmPlugin\` resource in the key-value format. The key is the resource ID, and the value is the \`VersionDetails\` object. Lets you create or update a \`WasmPlugin\` resource and its versions in a single request. When the \`main_version_id\` field is not empty, it must point to one of the \`VersionDetails\` objects in the map. If provided in a \`PATCH\` request, the new versions replace the previous set. Any version omitted from the \`versions\` field is removed. Because the \`WasmPluginVersion\` resource is immutable, if a \`WasmPluginVersion\` resource with the same name already exists and differs, the request fails. Note: In a \`GET\` request, this field is populated only if the field \`GetWasmPluginRequest.view\` is set to \`WASM_PLUGIN_VIEW_FULL\`.
-    - name: wasmPluginId
-      value: "{{ wasmPluginId }}"
+    - name: wasm_plugin_id
+      value: "{{ wasm_plugin_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -432,16 +462,17 @@ Updates the parameters of the specified `WasmPlugin` resource.
 UPDATE google.networkservices.wasm_plugins
 SET 
 data__description = '{{ description }}',
+data__kmsKeyName = '{{ kmsKeyName }}',
 data__labels = '{{ labels }}',
 data__logConfig = '{{ logConfig }}',
 data__mainVersionId = '{{ mainVersionId }}',
 data__name = '{{ name }}',
 data__versions = '{{ versions }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND wasmPluginsId = '{{ wasmPluginsId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND wasm_plugins_id = '{{ wasm_plugins_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -467,9 +498,9 @@ Deletes the specified `WasmPlugin` resource.
 
 ```sql
 DELETE FROM google.networkservices.wasm_plugins
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND wasmPluginsId = '{{ wasmPluginsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND wasm_plugins_id = '{{ wasm_plugins_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

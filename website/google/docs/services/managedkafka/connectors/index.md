@@ -127,63 +127,63 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectClustersId"><code>connectClustersId</code></a>, <a href="#parameter-connectorsId"><code>connectorsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-connect_clusters_id"><code>connect_clusters_id</code></a>, <a href="#parameter-connectors_id"><code>connectors_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Returns the properties of a single connector.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectClustersId"><code>connectClustersId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-connect_clusters_id"><code>connect_clusters_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists the connectors in a given Connect cluster.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectClustersId"><code>connectClustersId</code></a></td>
-    <td><a href="#parameter-connectorId"><code>connectorId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-connect_clusters_id"><code>connect_clusters_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-connector_id"><code>connector_id</code></a></td>
     <td>Creates a new connector in a given Connect cluster.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectClustersId"><code>connectClustersId</code></a>, <a href="#parameter-connectorsId"><code>connectorsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-connect_clusters_id"><code>connect_clusters_id</code></a>, <a href="#parameter-connectors_id"><code>connectors_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the properties of a connector.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectClustersId"><code>connectClustersId</code></a>, <a href="#parameter-connectorsId"><code>connectorsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-connect_clusters_id"><code>connect_clusters_id</code></a>, <a href="#parameter-connectors_id"><code>connectors_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a connector.</td>
 </tr>
 <tr>
     <td><a href="#pause"><CopyableCode code="pause" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectClustersId"><code>connectClustersId</code></a>, <a href="#parameter-connectorsId"><code>connectorsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectClustersId"><code>connectClustersId</code></a>, <a href="#parameter-connectorsId"><code>connectorsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Pauses the connector and its tasks.</td>
 </tr>
 <tr>
     <td><a href="#restart"><CopyableCode code="restart" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectClustersId"><code>connectClustersId</code></a>, <a href="#parameter-connectorsId"><code>connectorsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectClustersId"><code>connectClustersId</code></a>, <a href="#parameter-connectorsId"><code>connectorsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Restarts the connector.</td>
 </tr>
 <tr>
     <td><a href="#resume"><CopyableCode code="resume" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectClustersId"><code>connectClustersId</code></a>, <a href="#parameter-connectorsId"><code>connectorsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectClustersId"><code>connectClustersId</code></a>, <a href="#parameter-connectorsId"><code>connectorsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Resumes the connector and its tasks.</td>
 </tr>
 <tr>
     <td><a href="#stop"><CopyableCode code="stop" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectClustersId"><code>connectClustersId</code></a>, <a href="#parameter-connectorsId"><code>connectorsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-connectClustersId"><code>connectClustersId</code></a>, <a href="#parameter-connectorsId"><code>connectorsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Stops the connector.</td>
 </tr>
@@ -208,40 +208,55 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-connect_clusters_id">
+    <td><CopyableCode code="connect_clusters_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: connectClustersId)</td>
+</tr>
 <tr id="parameter-connectorsId">
     <td><CopyableCode code="connectorsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-connectors_id">
+    <td><CopyableCode code="connectors_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: connectorsId)</td>
 </tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-connectorId">
-    <td><CopyableCode code="connectorId" /></td>
+<tr id="parameter-connector_id">
+    <td><CopyableCode code="connector_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: connectorId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -266,10 +281,10 @@ configs,
 state,
 taskRestartPolicy
 FROM google.managedkafka.connectors
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND connectClustersId = '{{ connectClustersId }}' -- required
-AND connectorsId = '{{ connectorsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND connect_clusters_id = '{{ connect_clusters_id }}' -- required
+AND connectors_id = '{{ connectors_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -284,11 +299,11 @@ configs,
 state,
 taskRestartPolicy
 FROM google.managedkafka.connectors
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND connectClustersId = '{{ connectClustersId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND connect_clusters_id = '{{ connect_clusters_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -313,19 +328,19 @@ INSERT INTO google.managedkafka.connectors (
 data__configs,
 data__name,
 data__taskRestartPolicy,
+locations_id,
+connect_clusters_id,
 projectsId,
-locationsId,
-connectClustersId,
-connectorId
+connector_id
 )
 SELECT 
 '{{ configs }}',
 '{{ name }}',
 '{{ taskRestartPolicy }}',
+'{{ locations_id }}',
+'{{ connect_clusters_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ connectClustersId }}',
-'{{ connectorId }}'
+'{{ connector_id }}'
 RETURNING
 name,
 configs,
@@ -339,14 +354,14 @@ taskRestartPolicy
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: connectors
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the connectors resource.
+    - name: connect_clusters_id
+      value: "{{ connect_clusters_id }}"
+      description: Required parameter for the connectors resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the connectors resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the connectors resource.
-    - name: connectClustersId
-      value: "{{ connectClustersId }}"
       description: Required parameter for the connectors resource.
     - name: configs
       value: "{{ configs }}"
@@ -363,8 +378,8 @@ taskRestartPolicy
         maximumBackoff: "{{ maximumBackoff }}"
         minimumBackoff: "{{ minimumBackoff }}"
         taskRetryDisabled: {{ taskRetryDisabled }}
-    - name: connectorId
-      value: "{{ connectorId }}"
+    - name: connector_id
+      value: "{{ connector_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -390,11 +405,11 @@ data__configs = '{{ configs }}',
 data__name = '{{ name }}',
 data__taskRestartPolicy = '{{ taskRestartPolicy }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND connectClustersId = '{{ connectClustersId }}' --required
-AND connectorsId = '{{ connectorsId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND connect_clusters_id = '{{ connect_clusters_id }}' --required
+AND connectors_id = '{{ connectors_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 configs,
@@ -419,10 +434,10 @@ Deletes a connector.
 
 ```sql
 DELETE FROM google.managedkafka.connectors
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND connectClustersId = '{{ connectClustersId }}' --required
-AND connectorsId = '{{ connectorsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND connect_clusters_id = '{{ connect_clusters_id }}' --required
+AND connectors_id = '{{ connectors_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -430,6 +445,8 @@ AND connectorsId = '{{ connectorsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="pause"
@@ -446,10 +463,10 @@ Pauses the connector and its tasks.
 
 ```sql
 EXEC google.managedkafka.connectors.pause 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @connectClustersId='{{ connectClustersId }}' --required, 
-@connectorsId='{{ connectorsId }}' --required
+@connectorsId='{{ connectorsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -459,10 +476,10 @@ Restarts the connector.
 
 ```sql
 EXEC google.managedkafka.connectors.restart 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @connectClustersId='{{ connectClustersId }}' --required, 
-@connectorsId='{{ connectorsId }}' --required
+@connectorsId='{{ connectorsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -472,10 +489,10 @@ Resumes the connector and its tasks.
 
 ```sql
 EXEC google.managedkafka.connectors.resume 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @connectClustersId='{{ connectClustersId }}' --required, 
-@connectorsId='{{ connectorsId }}' --required
+@connectorsId='{{ connectorsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -485,10 +502,10 @@ Stops the connector.
 
 ```sql
 EXEC google.managedkafka.connectors.stop 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @connectClustersId='{{ connectClustersId }}' --required, 
-@connectorsId='{{ connectorsId }}' --required
+@connectorsId='{{ connectorsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>

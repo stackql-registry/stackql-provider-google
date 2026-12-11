@@ -18,7 +18,7 @@ contactcenteraiplatform service documentation.
 
 :::info[Service Summary]
 
-total resources: __3__  
+total resources: __4__  
 
 :::
 
@@ -29,6 +29,7 @@ total resources: __3__
 <a href="/services/contactcenteraiplatform/locations/">locations</a>
 </div>
 <div class="providerDocColumn">
-<a href="/services/contactcenteraiplatform/operations/">operations</a>
+<a href="/services/contactcenteraiplatform/operations/">operations</a><br />
+<a href="/services/contactcenteraiplatform/phone_numbers/">phone_numbers</a>
 </div>
 </div>

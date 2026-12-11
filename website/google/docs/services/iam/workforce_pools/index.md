@@ -177,35 +177,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workforcePoolsId"><code>workforcePoolsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workforce_pools_id"><code>workforce_pools_id</code></a></td>
     <td></td>
     <td>Gets an individual WorkforcePool.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-parent"><code>parent</code></a>, <a href="#parameter-showDeleted"><code>showDeleted</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-parent"><code>parent</code></a>, <a href="#parameter-show_deleted"><code>show_deleted</code></a></td>
     <td>Lists all non-deleted WorkforcePools under the specified parent. If `show_deleted` is set to `true`, then deleted pools are also listed.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-workforcePoolId"><code>workforcePoolId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a></td>
+    <td><a href="#parameter-workforce_pool_id"><code>workforce_pool_id</code></a></td>
     <td>Creates a new WorkforcePool. You cannot reuse the name of a deleted pool until 30 days after deletion.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workforcePoolsId"><code>workforcePoolsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workforce_pools_id"><code>workforce_pools_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates an existing WorkforcePool.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workforcePoolsId"><code>workforcePoolsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workforce_pools_id"><code>workforce_pools_id</code></a></td>
     <td></td>
     <td>Deletes a WorkforcePool. You cannot use a deleted WorkforcePool to exchange external credentials for Google Cloud credentials. However, deletion does not revoke credentials that have already been issued. Credentials issued for a deleted pool do not grant access to resources. If the pool is undeleted, and the credentials are not expired, they grant access again. You can undelete a pool for 30 days. After 30 days, deletion is permanent. You cannot update deleted pools. However, you can view and list them.</td>
 </tr>
@@ -237,40 +237,50 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-workforcePoolsId">
     <td><CopyableCode code="workforcePoolsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
-    <td><code>integer (int32)</code></td>
-    <td></td>
-</tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-workforce_pools_id">
+    <td><CopyableCode code="workforce_pools_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: workforcePoolsId)</td>
+</tr>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
+    <td><code>integer (int32)</code></td>
+    <td> (wire: pageSize)</td>
+</tr>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
+    <td><code>string</code></td>
+    <td> (wire: pageToken)</td>
 </tr>
 <tr id="parameter-parent">
     <td><CopyableCode code="parent" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-showDeleted">
-    <td><CopyableCode code="showDeleted" /></td>
+<tr id="parameter-show_deleted">
+    <td><CopyableCode code="show_deleted" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: showDeleted)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
-<tr id="parameter-workforcePoolId">
-    <td><CopyableCode code="workforcePoolId" /></td>
+<tr id="parameter-workforce_pool_id">
+    <td><CopyableCode code="workforce_pool_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: workforcePoolId)</td>
 </tr>
 </tbody>
 </table>
@@ -300,8 +310,8 @@ parent,
 sessionDuration,
 state
 FROM google.iam.workforce_pools
-WHERE locationsId = '{{ locationsId }}' -- required
-AND workforcePoolsId = '{{ workforcePoolsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND workforce_pools_id = '{{ workforce_pools_id }}' -- required
 ;
 ```
 </TabItem>
@@ -321,11 +331,11 @@ parent,
 sessionDuration,
 state
 FROM google.iam.workforce_pools
-WHERE locationsId = '{{ locationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 AND parent = '{{ parent }}'
-AND showDeleted = '{{ showDeleted }}'
+AND show_deleted = '{{ show_deleted }}'
 ;
 ```
 </TabItem>
@@ -354,8 +364,8 @@ data__displayName,
 data__name,
 data__parent,
 data__sessionDuration,
-locationsId,
-workforcePoolId
+locations_id,
+workforce_pool_id
 )
 SELECT 
 '{{ accessRestrictions }}',
@@ -365,8 +375,8 @@ SELECT
 '{{ name }}',
 '{{ parent }}',
 '{{ sessionDuration }}',
-'{{ locationsId }}',
-'{{ workforcePoolId }}'
+'{{ locations_id }}',
+'{{ workforce_pool_id }}'
 RETURNING
 name,
 done,
@@ -381,8 +391,8 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: workforce_pools
   props:
-    - name: locationsId
-      value: "{{ locationsId }}"
+    - name: locations_id
+      value: "{{ locations_id }}"
       description: Required parameter for the workforce_pools resource.
     - name: accessRestrictions
       description: |
@@ -415,8 +425,8 @@ response
       value: "{{ sessionDuration }}"
       description: |
         Optional. Duration that the Google Cloud access tokens, console sign-in sessions, and \`gcloud\` sign-in sessions from this pool are valid. Must be greater than 15 minutes (900s) and less than 12 hours (43200s). If \`session_duration\` is not configured, minted credentials have a default duration of one hour (3600s). For SAML providers, the lifetime of the token is the minimum of the \`session_duration\` and the \`SessionNotOnOrAfter\` claim in the SAML assertion.
-    - name: workforcePoolId
-      value: "{{ workforcePoolId }}"
+    - name: workforce_pool_id
+      value: "{{ workforce_pool_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -446,9 +456,9 @@ data__name = '{{ name }}',
 data__parent = '{{ parent }}',
 data__sessionDuration = '{{ sessionDuration }}'
 WHERE 
-locationsId = '{{ locationsId }}' --required
-AND workforcePoolsId = '{{ workforcePoolsId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND workforce_pools_id = '{{ workforce_pools_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -474,8 +484,8 @@ Deletes a WorkforcePool. You cannot use a deleted WorkforcePool to exchange exte
 
 ```sql
 DELETE FROM google.iam.workforce_pools
-WHERE locationsId = '{{ locationsId }}' --required
-AND workforcePoolsId = '{{ workforcePoolsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND workforce_pools_id = '{{ workforce_pools_id }}' --required
 ;
 ```
 </TabItem>
@@ -483,6 +493,8 @@ AND workforcePoolsId = '{{ workforcePoolsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="undelete"
@@ -497,7 +509,7 @@ Undeletes a WorkforcePool, as long as it was deleted fewer than 30 days ago.
 ```sql
 EXEC google.iam.workforce_pools.undelete 
 @locationsId='{{ locationsId }}' --required, 
-@workforcePoolsId='{{ workforcePoolsId }}' --required
+@workforcePoolsId='{{ workforcePoolsId }}' --required 
 ;
 ```
 </TabItem>

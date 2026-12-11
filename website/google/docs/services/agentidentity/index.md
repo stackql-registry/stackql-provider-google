@@ -18,7 +18,7 @@ agentidentity service documentation.
 
 :::info[Service Summary]
 
-total resources: __5__  
+total resources: __6__  
 
 :::
 
@@ -31,6 +31,7 @@ total resources: __5__
 </div>
 <div class="providerDocColumn">
 <a href="/services/agentidentity/authorizations/">authorizations</a><br />
+<a href="/services/agentidentity/authorizations_iam_policies/">authorizations_iam_policies</a><br />
 <a href="/services/agentidentity/locations/">locations</a>
 </div>
 </div>

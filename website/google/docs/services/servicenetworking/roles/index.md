@@ -53,7 +53,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#add"><CopyableCode code="add" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-servicesId"><code>servicesId</code></a></td>
+    <td><a href="#parameter-services_id"><code>services_id</code></a></td>
     <td></td>
     <td>Service producers can use this method to add roles in the shared VPC host project. Each role is bound to the provided member. Each role must be selected from within an allowlisted set of roles. Each role is applied at only the granularity specified in the allowlist.</td>
 </tr>
@@ -73,10 +73,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-servicesId">
-    <td><CopyableCode code="servicesId" /></td>
+<tr id="parameter-services_id">
+    <td><CopyableCode code="services_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: servicesId)</td>
 </tr>
 </tbody>
 </table>
@@ -98,12 +98,12 @@ Service producers can use this method to add roles in the shared VPC host projec
 INSERT INTO google.servicenetworking.roles (
 data__consumerNetwork,
 data__policyBinding,
-servicesId
+services_id
 )
 SELECT 
 '{{ consumerNetwork }}',
 '{{ policyBinding }}',
-'{{ servicesId }}'
+'{{ services_id }}'
 RETURNING
 name,
 done,
@@ -118,8 +118,8 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: roles
   props:
-    - name: servicesId
-      value: "{{ servicesId }}"
+    - name: services_id
+      value: "{{ services_id }}"
       description: Required parameter for the roles resource.
     - name: consumerNetwork
       value: "{{ consumerNetwork }}"

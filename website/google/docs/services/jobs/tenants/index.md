@@ -107,7 +107,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-tenantsId"><code>tenantsId</code></a></td>
+    <td><a href="#parameter-tenants_id"><code>tenants_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Retrieves specified tenant.</td>
 </tr>
@@ -115,7 +115,7 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all tenants associated with the project.</td>
 </tr>
 <tr>
@@ -128,21 +128,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-tenantsId"><code>tenantsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-tenants_id"><code>tenants_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates specified tenant.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-tenantsId"><code>tenantsId</code></a></td>
+    <td><a href="#parameter-tenants_id"><code>tenants_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes specified tenant.</td>
 </tr>
 <tr>
     <td><a href="#complete_query"><CopyableCode code="complete_query" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-tenantsId"><code>tenantsId</code></a></td>
+    <td><a href="#parameter-tenantsId"><code>tenantsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-company"><code>company</code></a>, <a href="#parameter-languageCodes"><code>languageCodes</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-query"><code>query</code></a>, <a href="#parameter-scope"><code>scope</code></a>, <a href="#parameter-type"><code>type</code></a></td>
     <td>Completes the specified prefix with keyword suggestions. Intended for use by a job search auto-complete search box.</td>
 </tr>
@@ -165,12 +165,17 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-tenantsId">
     <td><CopyableCode code="tenantsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-tenants_id">
+    <td><CopyableCode code="tenants_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: tenantsId)</td>
 </tr>
 <tr id="parameter-company">
     <td><CopyableCode code="company" /></td>
@@ -187,10 +192,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>integer (int32)</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
+    <td><code>integer (int32)</code></td>
+    <td> (wire: pageSize)</td>
+</tr>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 <tr id="parameter-query">
     <td><CopyableCode code="query" /></td>
@@ -207,10 +217,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -233,8 +243,8 @@ SELECT
 name,
 externalId
 FROM google.jobs.tenants
-WHERE projectsId = '{{ projectsId }}' -- required
-AND tenantsId = '{{ tenantsId }}' -- required
+WHERE tenants_id = '{{ tenants_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -248,8 +258,8 @@ name,
 externalId
 FROM google.jobs.tenants
 WHERE projectsId = '{{ projectsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -325,9 +335,9 @@ SET
 data__externalId = '{{ externalId }}',
 data__name = '{{ name }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND tenantsId = '{{ tenantsId }}' --required
-AND updateMask = '{{ updateMask}}'
+tenants_id = '{{ tenants_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 externalId;
@@ -350,8 +360,8 @@ Deletes specified tenant.
 
 ```sql
 DELETE FROM google.jobs.tenants
-WHERE projectsId = '{{ projectsId }}' --required
-AND tenantsId = '{{ tenantsId }}' --required
+WHERE tenants_id = '{{ tenants_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -359,6 +369,8 @@ AND tenantsId = '{{ tenantsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="complete_query"
@@ -372,8 +384,8 @@ Completes the specified prefix with keyword suggestions. Intended for use by a j
 
 ```sql
 EXEC google.jobs.tenants.complete_query 
-@projectsId='{{ projectsId }}' --required, 
 @tenantsId='{{ tenantsId }}' --required, 
+@projectsId='{{ projectsId }}' --required, 
 @company='{{ company }}', 
 @languageCodes='{{ languageCodes }}', 
 @pageSize='{{ pageSize }}', 

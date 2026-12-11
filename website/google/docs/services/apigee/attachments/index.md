@@ -187,56 +187,56 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_envgroups_attachments_get"><CopyableCode code="organizations_envgroups_attachments_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-envgroupsId"><code>envgroupsId</code></a>, <a href="#parameter-attachmentsId"><code>attachmentsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-envgroups_id"><code>envgroups_id</code></a>, <a href="#parameter-attachments_id"><code>attachments_id</code></a></td>
     <td></td>
     <td>Gets an environment group attachment.</td>
 </tr>
 <tr>
     <td><a href="#organizations_instances_attachments_get"><CopyableCode code="organizations_instances_attachments_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-attachmentsId"><code>attachmentsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-attachments_id"><code>attachments_id</code></a></td>
     <td></td>
     <td>Gets an attachment. **Note:** Not supported for Apigee hybrid.</td>
 </tr>
 <tr>
     <td><a href="#organizations_envgroups_attachments_list"><CopyableCode code="organizations_envgroups_attachments_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-envgroupsId"><code>envgroupsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-envgroups_id"><code>envgroups_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all attachments of an environment group.</td>
 </tr>
 <tr>
     <td><a href="#organizations_instances_attachments_list"><CopyableCode code="organizations_instances_attachments_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-instances_id"><code>instances_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all attachments to an instance. **Note:** Not supported for Apigee hybrid.</td>
 </tr>
 <tr>
     <td><a href="#organizations_envgroups_attachments_create"><CopyableCode code="organizations_envgroups_attachments_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-envgroupsId"><code>envgroupsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-envgroups_id"><code>envgroups_id</code></a></td>
     <td></td>
     <td>Creates a new attachment of an environment to an environment group.</td>
 </tr>
 <tr>
     <td><a href="#organizations_instances_attachments_create"><CopyableCode code="organizations_instances_attachments_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-instances_id"><code>instances_id</code></a></td>
     <td></td>
     <td>Creates a new attachment of an environment to an instance. **Note:** Not supported for Apigee hybrid.</td>
 </tr>
 <tr>
     <td><a href="#organizations_envgroups_attachments_delete"><CopyableCode code="organizations_envgroups_attachments_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-envgroupsId"><code>envgroupsId</code></a>, <a href="#parameter-attachmentsId"><code>attachmentsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-envgroups_id"><code>envgroups_id</code></a>, <a href="#parameter-attachments_id"><code>attachments_id</code></a></td>
     <td></td>
     <td>Deletes an environment group attachment.</td>
 </tr>
 <tr>
     <td><a href="#organizations_instances_attachments_delete"><CopyableCode code="organizations_instances_attachments_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-attachmentsId"><code>attachmentsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-attachments_id"><code>attachments_id</code></a></td>
     <td></td>
     <td>Deletes an attachment. **Note:** Not supported for Apigee hybrid.</td>
 </tr>
@@ -256,35 +256,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-attachmentsId">
-    <td><CopyableCode code="attachmentsId" /></td>
+<tr id="parameter-attachments_id">
+    <td><CopyableCode code="attachments_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: attachmentsId)</td>
 </tr>
-<tr id="parameter-envgroupsId">
-    <td><CopyableCode code="envgroupsId" /></td>
+<tr id="parameter-envgroups_id">
+    <td><CopyableCode code="envgroups_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: envgroupsId)</td>
 </tr>
-<tr id="parameter-instancesId">
-    <td><CopyableCode code="instancesId" /></td>
+<tr id="parameter-instances_id">
+    <td><CopyableCode code="instances_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: instancesId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -311,9 +311,9 @@ createdAt,
 environment,
 environmentGroupId
 FROM google.apigee.attachments
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND envgroupsId = '{{ envgroupsId }}' -- required
-AND attachmentsId = '{{ attachmentsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND envgroups_id = '{{ envgroups_id }}' -- required
+AND attachments_id = '{{ attachments_id }}' -- required
 ;
 ```
 </TabItem>
@@ -327,9 +327,9 @@ name,
 createdAt,
 environment
 FROM google.apigee.attachments
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND instancesId = '{{ instancesId }}' -- required
-AND attachmentsId = '{{ attachmentsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND instances_id = '{{ instances_id }}' -- required
+AND attachments_id = '{{ attachments_id }}' -- required
 ;
 ```
 </TabItem>
@@ -344,10 +344,10 @@ createdAt,
 environment,
 environmentGroupId
 FROM google.apigee.attachments
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND envgroupsId = '{{ envgroupsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND envgroups_id = '{{ envgroups_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -361,10 +361,10 @@ name,
 createdAt,
 environment
 FROM google.apigee.attachments
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND instancesId = '{{ instancesId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND instances_id = '{{ instances_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -389,14 +389,14 @@ Creates a new attachment of an environment to an environment group.
 INSERT INTO google.apigee.attachments (
 data__environment,
 data__name,
-organizationsId,
-envgroupsId
+organizations_id,
+envgroups_id
 )
 SELECT 
 '{{ environment }}',
 '{{ name }}',
-'{{ organizationsId }}',
-'{{ envgroupsId }}'
+'{{ organizations_id }}',
+'{{ envgroups_id }}'
 RETURNING
 name,
 done,
@@ -413,13 +413,13 @@ Creates a new attachment of an environment to an instance. **Note:** Not support
 ```sql
 INSERT INTO google.apigee.attachments (
 data__environment,
-organizationsId,
-instancesId
+organizations_id,
+instances_id
 )
 SELECT 
 '{{ environment }}',
-'{{ organizationsId }}',
-'{{ instancesId }}'
+'{{ organizations_id }}',
+'{{ instances_id }}'
 RETURNING
 name,
 done,
@@ -434,14 +434,14 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: attachments
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the attachments resource.
-    - name: envgroupsId
-      value: "{{ envgroupsId }}"
+    - name: envgroups_id
+      value: "{{ envgroups_id }}"
       description: Required parameter for the attachments resource.
-    - name: instancesId
-      value: "{{ instancesId }}"
+    - name: instances_id
+      value: "{{ instances_id }}"
       description: Required parameter for the attachments resource.
     - name: environment
       value: "{{ environment }}"
@@ -472,9 +472,9 @@ Deletes an environment group attachment.
 
 ```sql
 DELETE FROM google.apigee.attachments
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND envgroupsId = '{{ envgroupsId }}' --required
-AND attachmentsId = '{{ attachmentsId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND envgroups_id = '{{ envgroups_id }}' --required
+AND attachments_id = '{{ attachments_id }}' --required
 ;
 ```
 </TabItem>
@@ -484,9 +484,9 @@ Deletes an attachment. **Note:** Not supported for Apigee hybrid.
 
 ```sql
 DELETE FROM google.apigee.attachments
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND instancesId = '{{ instancesId }}' --required
-AND attachmentsId = '{{ attachmentsId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND instances_id = '{{ instances_id }}' --required
+AND attachments_id = '{{ attachments_id }}' --required
 ;
 ```
 </TabItem>

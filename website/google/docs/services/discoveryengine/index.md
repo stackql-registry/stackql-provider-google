@@ -18,7 +18,7 @@ discoveryengine service documentation.
 
 :::info[Service Summary]
 
-total resources: __48__  
+total resources: __50__  
 
 :::
 
@@ -34,6 +34,7 @@ total resources: __48__
 <a href="/services/discoveryengine/cmek_configs/">cmek_configs</a><br />
 <a href="/services/discoveryengine/collections/">collections</a><br />
 <a href="/services/discoveryengine/collections_data_connector/">collections_data_connector</a><br />
+<a href="/services/discoveryengine/collections_iam_policies/">collections_iam_policies</a><br />
 <a href="/services/discoveryengine/completion_config/">completion_config</a><br />
 <a href="/services/discoveryengine/completion_suggestions/">completion_suggestions</a><br />
 <a href="/services/discoveryengine/controls/">controls</a><br />
@@ -42,15 +43,16 @@ total resources: __48__
 <a href="/services/discoveryengine/data_connector/">data_connector</a><br />
 <a href="/services/discoveryengine/data_store_operations/">data_store_operations</a><br />
 <a href="/services/discoveryengine/data_stores/">data_stores</a><br />
+<a href="/services/discoveryengine/data_stores_iam_policies/">data_stores_iam_policies</a><br />
 <a href="/services/discoveryengine/data_stores_site_search_engine/">data_stores_site_search_engine</a><br />
 <a href="/services/discoveryengine/documents/">documents</a><br />
 <a href="/services/discoveryengine/engines/">engines</a><br />
 <a href="/services/discoveryengine/engines_iam_policies/">engines_iam_policies</a><br />
 <a href="/services/discoveryengine/grounding_configs/">grounding_configs</a><br />
-<a href="/services/discoveryengine/identity_mapping_stores/">identity_mapping_stores</a><br />
-<a href="/services/discoveryengine/identity_mapping_stores_identity_mappings/">identity_mapping_stores_identity_mappings</a>
+<a href="/services/discoveryengine/identity_mapping_stores/">identity_mapping_stores</a>
 </div>
 <div class="providerDocColumn">
+<a href="/services/discoveryengine/identity_mapping_stores_identity_mappings/">identity_mapping_stores_identity_mappings</a><br />
 <a href="/services/discoveryengine/license_configs/">license_configs</a><br />
 <a href="/services/discoveryengine/license_configs_usage_stats/">license_configs_usage_stats</a><br />
 <a href="/services/discoveryengine/locations/">locations</a><br />

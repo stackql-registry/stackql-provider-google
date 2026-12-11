@@ -151,6 +151,8 @@ FROM google.logging.entries
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
     defaultValue="entries_copy"
     values={[

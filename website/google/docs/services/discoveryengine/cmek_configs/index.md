@@ -132,28 +132,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_cmek_configs_get"><CopyableCode code="projects_locations_cmek_configs_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-cmekConfigsId"><code>cmekConfigsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-cmek_configs_id"><code>cmek_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the CmekConfig.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_cmek_configs_list"><CopyableCode code="projects_locations_cmek_configs_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Lists all the CmekConfigs with the project.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_cmek_configs_patch"><CopyableCode code="projects_locations_cmek_configs_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-cmekConfigsId"><code>cmekConfigsId</code></a></td>
-    <td><a href="#parameter-setDefault"><code>setDefault</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-cmek_configs_id"><code>cmek_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-set_default"><code>set_default</code></a></td>
     <td>Provisions a CMEK key for use in a location of a customer's project. This method will also conduct location validation on the provided cmekConfig to make sure the key is valid and can be used in the selected location.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_cmek_configs_delete"><CopyableCode code="projects_locations_cmek_configs_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-cmekConfigsId"><code>cmekConfigsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-cmek_configs_id"><code>cmek_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>De-provisions a CmekConfig.</td>
 </tr>
@@ -173,25 +173,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-cmekConfigsId">
-    <td><CopyableCode code="cmekConfigsId" /></td>
+<tr id="parameter-cmek_configs_id">
+    <td><CopyableCode code="cmek_configs_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: cmekConfigsId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-setDefault">
-    <td><CopyableCode code="setDefault" /></td>
+<tr id="parameter-set_default">
+    <td><CopyableCode code="set_default" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: setDefault)</td>
 </tr>
 </tbody>
 </table>
@@ -220,9 +220,9 @@ notebooklmState,
 singleRegionKeys,
 state
 FROM google.discoveryengine.cmek_configs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND cmekConfigsId = '{{ cmekConfigsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND cmek_configs_id = '{{ cmek_configs_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -234,8 +234,8 @@ Lists all the CmekConfigs with the project.
 SELECT
 cmekConfigs
 FROM google.discoveryengine.cmek_configs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -261,10 +261,10 @@ data__kmsKey = '{{ kmsKey }}',
 data__name = '{{ name }}',
 data__singleRegionKeys = '{{ singleRegionKeys }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND cmekConfigsId = '{{ cmekConfigsId }}' --required
-AND setDefault = {{ setDefault}}
+locations_id = '{{ locations_id }}' --required
+AND cmek_configs_id = '{{ cmek_configs_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND set_default = {{ set_default}}
 RETURNING
 name,
 done,
@@ -290,9 +290,9 @@ De-provisions a CmekConfig.
 
 ```sql
 DELETE FROM google.discoveryengine.cmek_configs
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND cmekConfigsId = '{{ cmekConfigsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND cmek_configs_id = '{{ cmek_configs_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

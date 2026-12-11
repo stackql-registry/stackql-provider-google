@@ -45,6 +45,8 @@ process_char_code_replacements() {
     process_char_codes "/networksecurity/rules/" "networksecurity/rules/index.md"
     process_char_codes "/networksecurity/tls_inspection_policies/" "networksecurity/tls_inspection_policies/index.md"
     process_char_codes "/networksecurity/url_lists/" "networksecurity/url_lists/index.md"
+    process_char_codes "/health/subscribers/" "health/subscribers/index.md"
+    process_char_codes "/health/subscriptions/" "health/subscriptions/index.md"
 }
 
 # Process character code replacements in a specific file
@@ -93,6 +95,8 @@ process_broken_links() {
     process_path "/datacatalog/entry_groups/" "datacatalog/entry_groups/index.md"
     process_path "/datalabeling/evaluation_jobs/" "datalabeling/evaluation_jobs/index.md"
     process_path "/domains/registrations/" "domains/registrations/index.md"
+    process_path "/cloudasset/feeds/" "cloudasset/feeds/index.md"
+    process_path "/cloudscheduler/jobs/" "cloudscheduler/jobs/index.md"
     process_path "/eventarc/triggers/" "eventarc/triggers/index.md"
     process_path "/ml/models/" "ml/models/index.md"
     process_path "/ml/versions/" "ml/versions/index.md"
@@ -152,10 +156,11 @@ sed -i 's|\[setSyncAuthorization\](organizations/setSyncAuthorization)|\[setSync
 sed -i 's|\[setSyncAuthorization\](setSyncAuthorization)|\[setSyncAuthorization\](https://cloud.google.com/apigee/docs/reference/apis/apigee/rest/v1/organizations/setSyncAuthorization)|g' "website/google/docs/services/apigee/sync_authorization/index.md"
 sed -i 's|\[BillingType\](#BillingType)|\[BillingType\](https://cloud.google.com/apigee/docs/reference/apis/apigee/rest/v1/organizations#billingtype)|g' "website/google/docs/services/apigee/organizations/index.md"
 sed -i 's|\[RuntimeType\](#RuntimeType)|\[RuntimeType\](https://cloud.google.com/apigee/docs/reference/apis/apigee/rest/v1/organizations#runtimetype)|g' "website/google/docs/services/apigee/organizations/index.md"
-sed -i 's|\[`EntryType`\](#entrytype)|\[`EntryType`\](https://cloud.google.com/data-catalog/docs/reference/rest/v1/projects.locations.entryGroups.entries#entrytype)|g' "website/google/docs/services/datacatalog/entries/index.md"
 sed -i 's|\[`predictionClass`\](#Version.FIELDS.prediction_class)|`predictionClass`|g' "website/google/docs/services/ml/versions/index.md"
 sed -i 's|\[`runtimeVersion`\](#Version.FIELDS.runtime_version)|`runtimeVersion`|g' "website/google/docs/services/ml/versions/index.md"
 sed -i 's|\[`packageUris` field\](#Version.FIELDS.package_uris)|`packageUris` field|g' "website/google/docs/services/ml/versions/index.md"
+
+sed -i 's|\[max_process_per_link\](google.cloud.datacatalog.lineage.v1.SearchLineageStreamingRequest.limits.max_process_per_link)|`max_process_per_link`|g' "website/google/docs/services/datalineage/locations/index.md"
 
 # Kubernetes moved its annotations page and the old user-guide URL returns 404.
 # Discovery descriptions still carry the old URL (saasservicemgmt today), so fix it tree-wide.

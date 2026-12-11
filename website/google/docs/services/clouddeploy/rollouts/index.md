@@ -317,56 +317,56 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-deliveryPipelinesId"><code>deliveryPipelinesId</code></a>, <a href="#parameter-releasesId"><code>releasesId</code></a>, <a href="#parameter-rolloutsId"><code>rolloutsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-delivery_pipelines_id"><code>delivery_pipelines_id</code></a>, <a href="#parameter-releases_id"><code>releases_id</code></a>, <a href="#parameter-rollouts_id"><code>rollouts_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets details of a single Rollout.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-deliveryPipelinesId"><code>deliveryPipelinesId</code></a>, <a href="#parameter-releasesId"><code>releasesId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-delivery_pipelines_id"><code>delivery_pipelines_id</code></a>, <a href="#parameter-releases_id"><code>releases_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists Rollouts in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-deliveryPipelinesId"><code>deliveryPipelinesId</code></a>, <a href="#parameter-releasesId"><code>releasesId</code></a></td>
-    <td><a href="#parameter-overrideDeployPolicy"><code>overrideDeployPolicy</code></a>, <a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-rolloutId"><code>rolloutId</code></a>, <a href="#parameter-startingPhaseId"><code>startingPhaseId</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-delivery_pipelines_id"><code>delivery_pipelines_id</code></a>, <a href="#parameter-releases_id"><code>releases_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-override_deploy_policy"><code>override_deploy_policy</code></a>, <a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-rollout_id"><code>rollout_id</code></a>, <a href="#parameter-starting_phase_id"><code>starting_phase_id</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Creates a new Rollout in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#advance"><CopyableCode code="advance" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-deliveryPipelinesId"><code>deliveryPipelinesId</code></a>, <a href="#parameter-releasesId"><code>releasesId</code></a>, <a href="#parameter-rolloutsId"><code>rolloutsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-deliveryPipelinesId"><code>deliveryPipelinesId</code></a>, <a href="#parameter-releasesId"><code>releasesId</code></a>, <a href="#parameter-rolloutsId"><code>rolloutsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Advances a Rollout in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#approve"><CopyableCode code="approve" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-deliveryPipelinesId"><code>deliveryPipelinesId</code></a>, <a href="#parameter-releasesId"><code>releasesId</code></a>, <a href="#parameter-rolloutsId"><code>rolloutsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-deliveryPipelinesId"><code>deliveryPipelinesId</code></a>, <a href="#parameter-releasesId"><code>releasesId</code></a>, <a href="#parameter-rolloutsId"><code>rolloutsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Approves a Rollout.</td>
 </tr>
 <tr>
     <td><a href="#cancel"><CopyableCode code="cancel" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-deliveryPipelinesId"><code>deliveryPipelinesId</code></a>, <a href="#parameter-releasesId"><code>releasesId</code></a>, <a href="#parameter-rolloutsId"><code>rolloutsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-deliveryPipelinesId"><code>deliveryPipelinesId</code></a>, <a href="#parameter-releasesId"><code>releasesId</code></a>, <a href="#parameter-rolloutsId"><code>rolloutsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Cancels a Rollout in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#ignore_job"><CopyableCode code="ignore_job" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-deliveryPipelinesId"><code>deliveryPipelinesId</code></a>, <a href="#parameter-releasesId"><code>releasesId</code></a>, <a href="#parameter-rolloutsId"><code>rolloutsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-deliveryPipelinesId"><code>deliveryPipelinesId</code></a>, <a href="#parameter-releasesId"><code>releasesId</code></a>, <a href="#parameter-rolloutsId"><code>rolloutsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Ignores the specified Job in a Rollout.</td>
 </tr>
 <tr>
     <td><a href="#retry_job"><CopyableCode code="retry_job" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-deliveryPipelinesId"><code>deliveryPipelinesId</code></a>, <a href="#parameter-releasesId"><code>releasesId</code></a>, <a href="#parameter-rolloutsId"><code>rolloutsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-deliveryPipelinesId"><code>deliveryPipelinesId</code></a>, <a href="#parameter-releasesId"><code>releasesId</code></a>, <a href="#parameter-rolloutsId"><code>rolloutsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Retries the specified Job in a Rollout.</td>
 </tr>
@@ -391,70 +391,90 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-delivery_pipelines_id">
+    <td><CopyableCode code="delivery_pipelines_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: deliveryPipelinesId)</td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-releasesId">
     <td><CopyableCode code="releasesId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-releases_id">
+    <td><CopyableCode code="releases_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: releasesId)</td>
+</tr>
 <tr id="parameter-rolloutsId">
     <td><CopyableCode code="rolloutsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-rollouts_id">
+    <td><CopyableCode code="rollouts_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: rolloutsId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-overrideDeployPolicy">
-    <td><CopyableCode code="overrideDeployPolicy" /></td>
+<tr id="parameter-override_deploy_policy">
+    <td><CopyableCode code="override_deploy_policy" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: overrideDeployPolicy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-rolloutId">
-    <td><CopyableCode code="rolloutId" /></td>
+<tr id="parameter-rollout_id">
+    <td><CopyableCode code="rollout_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: rolloutId)</td>
 </tr>
-<tr id="parameter-startingPhaseId">
-    <td><CopyableCode code="startingPhaseId" /></td>
+<tr id="parameter-starting_phase_id">
+    <td><CopyableCode code="starting_phase_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: startingPhaseId)</td>
 </tr>
-<tr id="parameter-validateOnly">
-    <td><CopyableCode code="validateOnly" /></td>
+<tr id="parameter-validate_only">
+    <td><CopyableCode code="validate_only" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: validateOnly)</td>
 </tr>
 </tbody>
 </table>
@@ -498,11 +518,11 @@ state,
 targetId,
 uid
 FROM google.clouddeploy.rollouts
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND deliveryPipelinesId = '{{ deliveryPipelinesId }}' -- required
-AND releasesId = '{{ releasesId }}' -- required
-AND rolloutsId = '{{ rolloutsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND delivery_pipelines_id = '{{ delivery_pipelines_id }}' -- required
+AND releases_id = '{{ releases_id }}' -- required
+AND rollouts_id = '{{ rollouts_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -536,14 +556,14 @@ state,
 targetId,
 uid
 FROM google.clouddeploy.rollouts
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND deliveryPipelinesId = '{{ deliveryPipelinesId }}' -- required
-AND releasesId = '{{ releasesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND delivery_pipelines_id = '{{ delivery_pipelines_id }}' -- required
+AND releases_id = '{{ releases_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -571,15 +591,15 @@ data__etag,
 data__labels,
 data__name,
 data__targetId,
+locations_id,
+delivery_pipelines_id,
+releases_id,
 projectsId,
-locationsId,
-deliveryPipelinesId,
-releasesId,
-overrideDeployPolicy,
-requestId,
-rolloutId,
-startingPhaseId,
-validateOnly
+override_deploy_policy,
+request_id,
+rollout_id,
+starting_phase_id,
+validate_only
 )
 SELECT 
 '{{ annotations }}',
@@ -588,15 +608,15 @@ SELECT
 '{{ labels }}',
 '{{ name }}',
 '{{ targetId }}',
+'{{ locations_id }}',
+'{{ delivery_pipelines_id }}',
+'{{ releases_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ deliveryPipelinesId }}',
-'{{ releasesId }}',
-'{{ overrideDeployPolicy }}',
-'{{ requestId }}',
-'{{ rolloutId }}',
-'{{ startingPhaseId }}',
-'{{ validateOnly }}'
+'{{ override_deploy_policy }}',
+'{{ request_id }}',
+'{{ rollout_id }}',
+'{{ starting_phase_id }}',
+'{{ validate_only }}'
 RETURNING
 name,
 done,
@@ -611,17 +631,17 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: rollouts
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the rollouts resource.
+    - name: delivery_pipelines_id
+      value: "{{ delivery_pipelines_id }}"
+      description: Required parameter for the rollouts resource.
+    - name: releases_id
+      value: "{{ releases_id }}"
+      description: Required parameter for the rollouts resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the rollouts resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the rollouts resource.
-    - name: deliveryPipelinesId
-      value: "{{ deliveryPipelinesId }}"
-      description: Required parameter for the rollouts resource.
-    - name: releasesId
-      value: "{{ releasesId }}"
       description: Required parameter for the rollouts resource.
     - name: annotations
       value: "{{ annotations }}"
@@ -647,16 +667,16 @@ response
       value: "{{ targetId }}"
       description: |
         Required. The ID of Target to which this \`Rollout\` is deploying.
-    - name: overrideDeployPolicy
-      value: "{{ overrideDeployPolicy }}"
-    - name: requestId
-      value: "{{ requestId }}"
-    - name: rolloutId
-      value: "{{ rolloutId }}"
-    - name: startingPhaseId
-      value: "{{ startingPhaseId }}"
-    - name: validateOnly
-      value: {{ validateOnly }}
+    - name: override_deploy_policy
+      value: "{{ override_deploy_policy }}"
+    - name: request_id
+      value: "{{ request_id }}"
+    - name: rollout_id
+      value: "{{ rollout_id }}"
+    - name: starting_phase_id
+      value: "{{ starting_phase_id }}"
+    - name: validate_only
+      value: {{ validate_only }}
 `}</CodeBlock>
 
 </TabItem>
@@ -664,6 +684,8 @@ response
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="advance"
@@ -681,11 +703,11 @@ Advances a Rollout in a given project and location.
 
 ```sql
 EXEC google.clouddeploy.rollouts.advance 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @deliveryPipelinesId='{{ deliveryPipelinesId }}' --required, 
 @releasesId='{{ releasesId }}' --required, 
-@rolloutsId='{{ rolloutsId }}' --required 
+@rolloutsId='{{ rolloutsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "overrideDeployPolicy": "{{ overrideDeployPolicy }}", 
@@ -700,11 +722,11 @@ Approves a Rollout.
 
 ```sql
 EXEC google.clouddeploy.rollouts.approve 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @deliveryPipelinesId='{{ deliveryPipelinesId }}' --required, 
 @releasesId='{{ releasesId }}' --required, 
-@rolloutsId='{{ rolloutsId }}' --required 
+@rolloutsId='{{ rolloutsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "approved": {{ approved }}, 
@@ -719,11 +741,11 @@ Cancels a Rollout in a given project and location.
 
 ```sql
 EXEC google.clouddeploy.rollouts.cancel 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @deliveryPipelinesId='{{ deliveryPipelinesId }}' --required, 
 @releasesId='{{ releasesId }}' --required, 
-@rolloutsId='{{ rolloutsId }}' --required 
+@rolloutsId='{{ rolloutsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "overrideDeployPolicy": "{{ overrideDeployPolicy }}"
@@ -737,11 +759,11 @@ Ignores the specified Job in a Rollout.
 
 ```sql
 EXEC google.clouddeploy.rollouts.ignore_job 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @deliveryPipelinesId='{{ deliveryPipelinesId }}' --required, 
 @releasesId='{{ releasesId }}' --required, 
-@rolloutsId='{{ rolloutsId }}' --required 
+@rolloutsId='{{ rolloutsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "jobId": "{{ jobId }}", 
@@ -757,11 +779,11 @@ Retries the specified Job in a Rollout.
 
 ```sql
 EXEC google.clouddeploy.rollouts.retry_job 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @deliveryPipelinesId='{{ deliveryPipelinesId }}' --required, 
 @releasesId='{{ releasesId }}' --required, 
-@rolloutsId='{{ rolloutsId }}' --required 
+@rolloutsId='{{ rolloutsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "jobId": "{{ jobId }}", 

@@ -147,35 +147,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_catalogs_controls_get"><CopyableCode code="projects_locations_catalogs_controls_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-controlsId"><code>controlsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-catalogs_id"><code>catalogs_id</code></a>, <a href="#parameter-controls_id"><code>controls_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a Control.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_catalogs_controls_list"><CopyableCode code="projects_locations_catalogs_controls_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-catalogs_id"><code>catalogs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all Controls by their parent Catalog.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_catalogs_controls_create"><CopyableCode code="projects_locations_catalogs_controls_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a></td>
-    <td><a href="#parameter-controlId"><code>controlId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-catalogs_id"><code>catalogs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-control_id"><code>control_id</code></a></td>
     <td>Creates a Control. If the Control to create already exists, an ALREADY_EXISTS error is returned.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_catalogs_controls_patch"><CopyableCode code="projects_locations_catalogs_controls_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-controlsId"><code>controlsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-catalogs_id"><code>catalogs_id</code></a>, <a href="#parameter-controls_id"><code>controls_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a Control. Control cannot be set to a different oneof field, if so an INVALID_ARGUMENT is returned. If the Control to update does not exist, a NOT_FOUND error is returned.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_catalogs_controls_delete"><CopyableCode code="projects_locations_catalogs_controls_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a>, <a href="#parameter-controlsId"><code>controlsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-catalogs_id"><code>catalogs_id</code></a>, <a href="#parameter-controls_id"><code>controls_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a Control. If the Control to delete does not exist, a NOT_FOUND error is returned.</td>
 </tr>
@@ -195,50 +195,50 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-catalogsId">
-    <td><CopyableCode code="catalogsId" /></td>
+<tr id="parameter-catalogs_id">
+    <td><CopyableCode code="catalogs_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: catalogsId)</td>
 </tr>
-<tr id="parameter-controlsId">
-    <td><CopyableCode code="controlsId" /></td>
+<tr id="parameter-controls_id">
+    <td><CopyableCode code="controls_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: controlsId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-controlId">
-    <td><CopyableCode code="controlId" /></td>
+<tr id="parameter-control_id">
+    <td><CopyableCode code="control_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: controlId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -265,10 +265,10 @@ rule,
 searchSolutionUseCase,
 solutionTypes
 FROM google.retail.controls
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND catalogsId = '{{ catalogsId }}' -- required
-AND controlsId = '{{ controlsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND catalogs_id = '{{ catalogs_id }}' -- required
+AND controls_id = '{{ controls_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -285,12 +285,12 @@ rule,
 searchSolutionUseCase,
 solutionTypes
 FROM google.retail.controls
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND catalogsId = '{{ catalogsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND catalogs_id = '{{ catalogs_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -317,10 +317,10 @@ data__name,
 data__rule,
 data__searchSolutionUseCase,
 data__solutionTypes,
+locations_id,
+catalogs_id,
 projectsId,
-locationsId,
-catalogsId,
-controlId
+control_id
 )
 SELECT 
 '{{ displayName }}',
@@ -328,10 +328,10 @@ SELECT
 '{{ rule }}',
 '{{ searchSolutionUseCase }}',
 '{{ solutionTypes }}',
+'{{ locations_id }}',
+'{{ catalogs_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ catalogsId }}',
-'{{ controlId }}'
+'{{ control_id }}'
 RETURNING
 name,
 associatedServingConfigIds,
@@ -347,14 +347,14 @@ solutionTypes
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: controls
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the controls resource.
+    - name: catalogs_id
+      value: "{{ catalogs_id }}"
+      description: Required parameter for the controls resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the controls resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the controls resource.
-    - name: catalogsId
-      value: "{{ catalogsId }}"
       description: Required parameter for the controls resource.
     - name: displayName
       value: "{{ displayName }}"
@@ -428,8 +428,8 @@ solutionTypes
         - "{{ solutionTypes }}"
       description: |
         Required. Immutable. The solution types that the control is used for. Currently we support setting only one type of solution at creation time. Only \`SOLUTION_TYPE_SEARCH\` value is supported at the moment. If no solution type is provided at creation time, will default to SOLUTION_TYPE_SEARCH.
-    - name: controlId
-      value: "{{ controlId }}"
+    - name: control_id
+      value: "{{ control_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -457,11 +457,11 @@ data__rule = '{{ rule }}',
 data__searchSolutionUseCase = '{{ searchSolutionUseCase }}',
 data__solutionTypes = '{{ solutionTypes }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND catalogsId = '{{ catalogsId }}' --required
-AND controlsId = '{{ controlsId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND catalogs_id = '{{ catalogs_id }}' --required
+AND controls_id = '{{ controls_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 associatedServingConfigIds,
@@ -488,10 +488,10 @@ Deletes a Control. If the Control to delete does not exist, a NOT_FOUND error is
 
 ```sql
 DELETE FROM google.retail.controls
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND catalogsId = '{{ catalogsId }}' --required
-AND controlsId = '{{ controlsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND catalogs_id = '{{ catalogs_id }}' --required
+AND controls_id = '{{ controls_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

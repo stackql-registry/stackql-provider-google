@@ -18,7 +18,7 @@ datacatalog service documentation.
 
 :::info[Service Summary]
 
-total resources: __18__  
+total resources: __9__  
 
 :::
 
@@ -28,21 +28,12 @@ total resources: __18__
 <a href="/services/datacatalog/catalog/">catalog</a><br />
 <a href="/services/datacatalog/config/">config</a><br />
 <a href="/services/datacatalog/effective_config/">effective_config</a><br />
-<a href="/services/datacatalog/entries/">entries</a><br />
-<a href="/services/datacatalog/entries_iam_policies/">entries_iam_policies</a><br />
-<a href="/services/datacatalog/entry_groups/">entry_groups</a><br />
-<a href="/services/datacatalog/entry_groups_iam_policies/">entry_groups_iam_policies</a><br />
-<a href="/services/datacatalog/enum_values/">enum_values</a><br />
-<a href="/services/datacatalog/fields/">fields</a>
+<a href="/services/datacatalog/locations/">locations</a><br />
+<a href="/services/datacatalog/operations/">operations</a>
 </div>
 <div class="providerDocColumn">
-<a href="/services/datacatalog/locations/">locations</a><br />
-<a href="/services/datacatalog/operations/">operations</a><br />
 <a href="/services/datacatalog/policy_tags/">policy_tags</a><br />
 <a href="/services/datacatalog/policy_tags_iam_policies/">policy_tags_iam_policies</a><br />
-<a href="/services/datacatalog/tag_templates/">tag_templates</a><br />
-<a href="/services/datacatalog/tag_templates_iam_policies/">tag_templates_iam_policies</a><br />
-<a href="/services/datacatalog/tags/">tags</a><br />
 <a href="/services/datacatalog/taxonomies/">taxonomies</a><br />
 <a href="/services/datacatalog/taxonomies_iam_policies/">taxonomies_iam_policies</a>
 </div>

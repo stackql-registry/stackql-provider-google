@@ -112,7 +112,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-brandsId"><code>brandsId</code></a></td>
+    <td><a href="#parameter-brands_id"><code>brands_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Retrieves the OAuth brand of the project.</td>
 </tr>
@@ -146,15 +146,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-brandsId">
-    <td><CopyableCode code="brandsId" /></td>
+<tr id="parameter-brands_id">
+    <td><CopyableCode code="brands_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: brandsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 </tbody>
 </table>
@@ -179,8 +179,8 @@ applicationTitle,
 orgInternalOnly,
 supportEmail
 FROM google.iap.brands
-WHERE projectsId = '{{ projectsId }}' -- required
-AND brandsId = '{{ brandsId }}' -- required
+WHERE brands_id = '{{ brands_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>

@@ -71,6 +71,11 @@ The following fields are returned by `SELECT` queries:
     <td>Optional. Brief description of the template.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="displayName" /></td>
+    <td><code>string</code></td>
+    <td>Optional. User-friendly display name for the session template. Can be up to 63 characters.</td>
+</tr>
+<tr>
     <td><CopyableCode code="environmentConfig" /></td>
     <td><code>object</code></td>
     <td>Optional. Environment configuration for session execution. (id: EnvironmentConfig)</td>
@@ -140,6 +145,11 @@ The following fields are returned by `SELECT` queries:
     <td>Optional. Brief description of the template.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="displayName" /></td>
+    <td><code>string</code></td>
+    <td>Optional. User-friendly display name for the session template. Can be up to 63 characters.</td>
+</tr>
+<tr>
     <td><CopyableCode code="environmentConfig" /></td>
     <td><code>object</code></td>
     <td>Optional. Environment configuration for session execution. (id: EnvironmentConfig)</td>
@@ -197,35 +207,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_session_templates_get"><CopyableCode code="projects_locations_session_templates_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-sessionTemplatesId"><code>sessionTemplatesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-session_templates_id"><code>session_templates_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the resource representation for a session template.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_session_templates_list"><CopyableCode code="projects_locations_session_templates_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists session templates.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_session_templates_create"><CopyableCode code="projects_locations_session_templates_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Create a session template synchronously.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_session_templates_patch"><CopyableCode code="projects_locations_session_templates_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-sessionTemplatesId"><code>sessionTemplatesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-session_templates_id"><code>session_templates_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Updates the session template synchronously.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_session_templates_delete"><CopyableCode code="projects_locations_session_templates_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-sessionTemplatesId"><code>sessionTemplatesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-session_templates_id"><code>session_templates_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a session template.</td>
 </tr>
@@ -245,35 +255,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-sessionTemplatesId">
-    <td><CopyableCode code="sessionTemplatesId" /></td>
+<tr id="parameter-session_templates_id">
+    <td><CopyableCode code="session_templates_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: sessionTemplatesId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -297,6 +307,7 @@ name,
 createTime,
 creator,
 description,
+displayName,
 environmentConfig,
 jupyterSession,
 labels,
@@ -305,9 +316,9 @@ sparkConnectSession,
 updateTime,
 uuid
 FROM google.dataproc.session_templates
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND sessionTemplatesId = '{{ sessionTemplatesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND session_templates_id = '{{ session_templates_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -321,6 +332,7 @@ name,
 createTime,
 creator,
 description,
+displayName,
 environmentConfig,
 jupyterSession,
 labels,
@@ -329,11 +341,11 @@ sparkConnectSession,
 updateTime,
 uuid
 FROM google.dataproc.session_templates
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -356,30 +368,33 @@ Create a session template synchronously.
 ```sql
 INSERT INTO google.dataproc.session_templates (
 data__description,
+data__displayName,
 data__environmentConfig,
 data__jupyterSession,
 data__labels,
 data__name,
 data__runtimeConfig,
 data__sparkConnectSession,
-projectsId,
-locationsId
+locations_id,
+projectsId
 )
 SELECT 
 '{{ description }}',
+'{{ displayName }}',
 '{{ environmentConfig }}',
 '{{ jupyterSession }}',
 '{{ labels }}',
 '{{ name }}',
 '{{ runtimeConfig }}',
 '{{ sparkConnectSession }}',
-'{{ projectsId }}',
-'{{ locationsId }}'
+'{{ locations_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 createTime,
 creator,
 description,
+displayName,
 environmentConfig,
 jupyterSession,
 labels,
@@ -395,16 +410,20 @@ uuid
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: session_templates
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the session_templates resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the session_templates resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the session_templates resource.
     - name: description
       value: "{{ description }}"
       description: |
         Optional. Brief description of the template.
+    - name: displayName
+      value: "{{ displayName }}"
+      description: |
+        Optional. User-friendly display name for the session template. Can be up to 63 characters.
     - name: environmentConfig
       description: |
         Optional. Environment configuration for session execution.
@@ -480,6 +499,7 @@ Updates the session template synchronously.
 UPDATE google.dataproc.session_templates
 SET 
 data__description = '{{ description }}',
+data__displayName = '{{ displayName }}',
 data__environmentConfig = '{{ environmentConfig }}',
 data__jupyterSession = '{{ jupyterSession }}',
 data__labels = '{{ labels }}',
@@ -487,14 +507,15 @@ data__name = '{{ name }}',
 data__runtimeConfig = '{{ runtimeConfig }}',
 data__sparkConnectSession = '{{ sparkConnectSession }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND sessionTemplatesId = '{{ sessionTemplatesId }}' --required
+locations_id = '{{ locations_id }}' --required
+AND session_templates_id = '{{ session_templates_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 RETURNING
 name,
 createTime,
 creator,
 description,
+displayName,
 environmentConfig,
 jupyterSession,
 labels,
@@ -521,9 +542,9 @@ Deletes a session template.
 
 ```sql
 DELETE FROM google.dataproc.session_templates
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND sessionTemplatesId = '{{ sessionTemplatesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND session_templates_id = '{{ session_templates_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

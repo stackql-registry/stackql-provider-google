@@ -207,22 +207,22 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-devicesId"><code>devicesId</code></a>, <a href="#parameter-deviceUsersId"><code>deviceUsersId</code></a>, <a href="#parameter-clientStatesId"><code>clientStatesId</code></a></td>
+    <td><a href="#parameter-devices_id"><code>devices_id</code></a>, <a href="#parameter-device_users_id"><code>device_users_id</code></a>, <a href="#parameter-client_states_id"><code>client_states_id</code></a></td>
     <td><a href="#parameter-customer"><code>customer</code></a></td>
     <td>Gets the client state for the device user</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-devicesId"><code>devicesId</code></a>, <a href="#parameter-deviceUsersId"><code>deviceUsersId</code></a></td>
-    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-devices_id"><code>devices_id</code></a>, <a href="#parameter-device_users_id"><code>device_users_id</code></a></td>
+    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists the client states for the given search query.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-devicesId"><code>devicesId</code></a>, <a href="#parameter-deviceUsersId"><code>deviceUsersId</code></a>, <a href="#parameter-clientStatesId"><code>clientStatesId</code></a></td>
-    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-devices_id"><code>devices_id</code></a>, <a href="#parameter-device_users_id"><code>device_users_id</code></a>, <a href="#parameter-client_states_id"><code>client_states_id</code></a></td>
+    <td><a href="#parameter-customer"><code>customer</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the client state for the device user **Note**: This method is available only to customers who have one of the following SKUs: Enterprise Standard, Enterprise Plus, Enterprise for Education, and Cloud Identity Premium</td>
 </tr>
 </tbody>
@@ -241,20 +241,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-clientStatesId">
-    <td><CopyableCode code="clientStatesId" /></td>
+<tr id="parameter-client_states_id">
+    <td><CopyableCode code="client_states_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: clientStatesId)</td>
 </tr>
-<tr id="parameter-deviceUsersId">
-    <td><CopyableCode code="deviceUsersId" /></td>
+<tr id="parameter-device_users_id">
+    <td><CopyableCode code="device_users_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: deviceUsersId)</td>
 </tr>
-<tr id="parameter-devicesId">
-    <td><CopyableCode code="devicesId" /></td>
+<tr id="parameter-devices_id">
+    <td><CopyableCode code="devices_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: devicesId)</td>
 </tr>
 <tr id="parameter-customer">
     <td><CopyableCode code="customer" /></td>
@@ -266,20 +266,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -312,9 +312,9 @@ managed,
 ownerType,
 scoreReason
 FROM google.cloudidentity.client_states
-WHERE devicesId = '{{ devicesId }}' -- required
-AND deviceUsersId = '{{ deviceUsersId }}' -- required
-AND clientStatesId = '{{ clientStatesId }}' -- required
+WHERE devices_id = '{{ devices_id }}' -- required
+AND device_users_id = '{{ device_users_id }}' -- required
+AND client_states_id = '{{ client_states_id }}' -- required
 AND customer = '{{ customer }}'
 ;
 ```
@@ -338,12 +338,12 @@ managed,
 ownerType,
 scoreReason
 FROM google.cloudidentity.client_states
-WHERE devicesId = '{{ devicesId }}' -- required
-AND deviceUsersId = '{{ deviceUsersId }}' -- required
+WHERE devices_id = '{{ devices_id }}' -- required
+AND device_users_id = '{{ device_users_id }}' -- required
 AND customer = '{{ customer }}'
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -374,11 +374,11 @@ data__keyValuePairs = '{{ keyValuePairs }}',
 data__managed = '{{ managed }}',
 data__scoreReason = '{{ scoreReason }}'
 WHERE 
-devicesId = '{{ devicesId }}' --required
-AND deviceUsersId = '{{ deviceUsersId }}' --required
-AND clientStatesId = '{{ clientStatesId }}' --required
+devices_id = '{{ devices_id }}' --required
+AND device_users_id = '{{ device_users_id }}' --required
+AND client_states_id = '{{ client_states_id }}' --required
 AND customer = '{{ customer}}'
-AND updateMask = '{{ updateMask}}'
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,

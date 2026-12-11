@@ -197,35 +197,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_sites_apidocs_get"><CopyableCode code="organizations_sites_apidocs_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-sitesId"><code>sitesId</code></a>, <a href="#parameter-apidocsId"><code>apidocsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-sites_id"><code>sites_id</code></a>, <a href="#parameter-apidocs_id"><code>apidocs_id</code></a></td>
     <td></td>
     <td>Gets a catalog item.</td>
 </tr>
 <tr>
     <td><a href="#organizations_sites_apidocs_list"><CopyableCode code="organizations_sites_apidocs_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-sitesId"><code>sitesId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-sites_id"><code>sites_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Returns the catalog items associated with a portal.</td>
 </tr>
 <tr>
     <td><a href="#organizations_sites_apidocs_create"><CopyableCode code="organizations_sites_apidocs_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-sitesId"><code>sitesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-sites_id"><code>sites_id</code></a></td>
     <td></td>
     <td>Creates a new catalog item.</td>
 </tr>
 <tr>
     <td><a href="#organizations_sites_apidocs_update"><CopyableCode code="organizations_sites_apidocs_update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-sitesId"><code>sitesId</code></a>, <a href="#parameter-apidocsId"><code>apidocsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-sites_id"><code>sites_id</code></a>, <a href="#parameter-apidocs_id"><code>apidocs_id</code></a></td>
     <td></td>
     <td>Updates a catalog item.</td>
 </tr>
 <tr>
     <td><a href="#organizations_sites_apidocs_delete"><CopyableCode code="organizations_sites_apidocs_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-sitesId"><code>sitesId</code></a>, <a href="#parameter-apidocsId"><code>apidocsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-sites_id"><code>sites_id</code></a>, <a href="#parameter-apidocs_id"><code>apidocs_id</code></a></td>
     <td></td>
     <td>Deletes a catalog item.</td>
 </tr>
@@ -245,30 +245,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-apidocsId">
-    <td><CopyableCode code="apidocsId" /></td>
+<tr id="parameter-apidocs_id">
+    <td><CopyableCode code="apidocs_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: apidocsId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
-<tr id="parameter-sitesId">
-    <td><CopyableCode code="sitesId" /></td>
+<tr id="parameter-sites_id">
+    <td><CopyableCode code="sites_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: sitesId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -294,9 +294,9 @@ message,
 requestId,
 status
 FROM google.apigee.apidocs
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND sitesId = '{{ sitesId }}' -- required
-AND apidocsId = '{{ apidocsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND sites_id = '{{ sites_id }}' -- required
+AND apidocs_id = '{{ apidocs_id }}' -- required
 ;
 ```
 </TabItem>
@@ -324,10 +324,10 @@ specId,
 title,
 visibility
 FROM google.apigee.apidocs
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND sitesId = '{{ sitesId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND sites_id = '{{ sites_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -363,8 +363,8 @@ data__requireCallbackUrl,
 data__specId,
 data__title,
 data__visibility,
-organizationsId,
-sitesId
+organizations_id,
+sites_id
 )
 SELECT 
 {{ anonAllowed }},
@@ -381,8 +381,8 @@ SELECT
 '{{ specId }}',
 '{{ title }}',
 {{ visibility }},
-'{{ organizationsId }}',
-'{{ sitesId }}'
+'{{ organizations_id }}',
+'{{ sites_id }}'
 RETURNING
 data,
 errorCode,
@@ -397,11 +397,11 @@ status
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: apidocs
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the apidocs resource.
-    - name: sitesId
-      value: "{{ sitesId }}"
+    - name: sites_id
+      value: "{{ sites_id }}"
       description: Required parameter for the apidocs resource.
     - name: anonAllowed
       value: {{ anonAllowed }}
@@ -496,9 +496,9 @@ data__specId = '{{ specId }}',
 data__title = '{{ title }}',
 data__visibility = {{ visibility }}
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND sitesId = '{{ sitesId }}' --required
-AND apidocsId = '{{ apidocsId }}' --required
+organizations_id = '{{ organizations_id }}' --required
+AND sites_id = '{{ sites_id }}' --required
+AND apidocs_id = '{{ apidocs_id }}' --required
 RETURNING
 data,
 errorCode,
@@ -524,9 +524,9 @@ Deletes a catalog item.
 
 ```sql
 DELETE FROM google.apigee.apidocs
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND sitesId = '{{ sitesId }}' --required
-AND apidocsId = '{{ apidocsId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND sites_id = '{{ sites_id }}' --required
+AND apidocs_id = '{{ apidocs_id }}' --required
 ;
 ```
 </TabItem>

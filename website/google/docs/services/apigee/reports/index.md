@@ -202,35 +202,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_reports_get"><CopyableCode code="organizations_reports_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-reportsId"><code>reportsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-reports_id"><code>reports_id</code></a></td>
     <td></td>
     <td>Retrieve a custom report definition.</td>
 </tr>
 <tr>
     <td><a href="#organizations_reports_list"><CopyableCode code="organizations_reports_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
     <td><a href="#parameter-expand"><code>expand</code></a></td>
     <td>Return a list of Custom Reports</td>
 </tr>
 <tr>
     <td><a href="#organizations_reports_create"><CopyableCode code="organizations_reports_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
     <td></td>
     <td>Creates a Custom Report for an Organization. A Custom Report provides Apigee Customers to create custom dashboards in addition to the standard dashboards which are provided. The Custom Report in its simplest form contains specifications about metrics, dimensions and filters. It is important to note that the custom report by itself does not provide an executable entity. The Edge UI converts the custom report definition into an analytics query and displays the result in a chart.</td>
 </tr>
 <tr>
     <td><a href="#organizations_reports_update"><CopyableCode code="organizations_reports_update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-reportsId"><code>reportsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-reports_id"><code>reports_id</code></a></td>
     <td></td>
     <td>Update an existing custom report definition</td>
 </tr>
 <tr>
     <td><a href="#organizations_reports_delete"><CopyableCode code="organizations_reports_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-reportsId"><code>reportsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-reports_id"><code>reports_id</code></a></td>
     <td></td>
     <td>Deletes an existing custom report definition</td>
 </tr>
@@ -250,15 +250,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
-<tr id="parameter-reportsId">
-    <td><CopyableCode code="reportsId" /></td>
+<tr id="parameter-reports_id">
+    <td><CopyableCode code="reports_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: reportsId)</td>
 </tr>
 <tr id="parameter-expand">
     <td><CopyableCode code="expand" /></td>
@@ -306,8 +306,8 @@ timeUnit,
 toTime,
 topk
 FROM google.apigee.reports
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND reportsId = '{{ reportsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND reports_id = '{{ reports_id }}' -- required
 ;
 ```
 </TabItem>
@@ -319,7 +319,7 @@ Return a list of Custom Reports
 SELECT
 qualifier
 FROM google.apigee.reports
-WHERE organizationsId = '{{ organizationsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
 AND expand = '{{ expand }}'
 ;
 ```
@@ -359,7 +359,7 @@ data__tags,
 data__timeUnit,
 data__toTime,
 data__topk,
-organizationsId
+organizations_id
 )
 SELECT 
 '{{ chartType }}',
@@ -379,7 +379,7 @@ SELECT
 '{{ timeUnit }}',
 '{{ toTime }}',
 '{{ topk }}',
-'{{ organizationsId }}'
+'{{ organizations_id }}'
 RETURNING
 name,
 chartType,
@@ -411,8 +411,8 @@ topk
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: reports
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the reports resource.
     - name: chartType
       value: "{{ chartType }}"
@@ -529,8 +529,8 @@ data__timeUnit = '{{ timeUnit }}',
 data__toTime = '{{ toTime }}',
 data__topk = '{{ topk }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND reportsId = '{{ reportsId }}' --required
+organizations_id = '{{ organizations_id }}' --required
+AND reports_id = '{{ reports_id }}' --required
 RETURNING
 name,
 chartType,
@@ -573,8 +573,8 @@ Deletes an existing custom report definition
 
 ```sql
 DELETE FROM google.apigee.reports
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND reportsId = '{{ reportsId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND reports_id = '{{ reports_id }}' --required
 ;
 ```
 </TabItem>

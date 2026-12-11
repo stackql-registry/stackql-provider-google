@@ -187,35 +187,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dependenciesId"><code>dependenciesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-dependencies_id"><code>dependencies_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Get details about a dependency resource in the API hub.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>List dependencies based on the provided filter and pagination parameters.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-dependencyId"><code>dependencyId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-dependency_id"><code>dependency_id</code></a></td>
     <td>Create a dependency between two entities in the API hub.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dependenciesId"><code>dependenciesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-dependencies_id"><code>dependencies_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Update a dependency based on the update_mask provided in the request. The following fields in the dependency can be updated: * description</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dependenciesId"><code>dependenciesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-dependencies_id"><code>dependencies_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Delete the dependency resource.</td>
 </tr>
@@ -235,45 +235,45 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-dependenciesId">
-    <td><CopyableCode code="dependenciesId" /></td>
+<tr id="parameter-dependencies_id">
+    <td><CopyableCode code="dependencies_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: dependenciesId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-dependencyId">
-    <td><CopyableCode code="dependencyId" /></td>
+<tr id="parameter-dependency_id">
+    <td><CopyableCode code="dependency_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: dependencyId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -304,9 +304,9 @@ state,
 supplier,
 updateTime
 FROM google.apihub.dependencies
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND dependenciesId = '{{ dependenciesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND dependencies_id = '{{ dependencies_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -327,11 +327,11 @@ state,
 supplier,
 updateTime
 FROM google.apihub.dependencies
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -358,9 +358,9 @@ data__consumer,
 data__description,
 data__name,
 data__supplier,
+locations_id,
 projectsId,
-locationsId,
-dependencyId
+dependency_id
 )
 SELECT 
 '{{ attributes }}',
@@ -368,9 +368,9 @@ SELECT
 '{{ description }}',
 '{{ name }}',
 '{{ supplier }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ dependencyId }}'
+'{{ dependency_id }}'
 RETURNING
 name,
 attributes,
@@ -390,11 +390,11 @@ updateTime
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: dependencies
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the dependencies resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the dependencies resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the dependencies resource.
     - name: attributes
       value: "{{ attributes }}"
@@ -422,8 +422,8 @@ updateTime
         displayName: "{{ displayName }}"
         externalApiResourceName: "{{ externalApiResourceName }}"
         operationResourceName: "{{ operationResourceName }}"
-    - name: dependencyId
-      value: "{{ dependencyId }}"
+    - name: dependency_id
+      value: "{{ dependency_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -451,10 +451,10 @@ data__description = '{{ description }}',
 data__name = '{{ name }}',
 data__supplier = '{{ supplier }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND dependenciesId = '{{ dependenciesId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND dependencies_id = '{{ dependencies_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 attributes,
@@ -485,9 +485,9 @@ Delete the dependency resource.
 
 ```sql
 DELETE FROM google.apihub.dependencies
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND dependenciesId = '{{ dependenciesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND dependencies_id = '{{ dependencies_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

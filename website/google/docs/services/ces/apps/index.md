@@ -71,6 +71,11 @@ The following fields are returned by `SELECT` queries:
     <td>Output only. Timestamp when the app was created.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="dashboardSettings" /></td>
+    <td><code>object</code></td>
+    <td>Optional. App-specific dashboard settings for linking and configuring Contact Center Insights dashboards. (id: DashboardSettings)</td>
+</tr>
+<tr>
     <td><CopyableCode code="dataStoreSettings" /></td>
     <td><code>object</code></td>
     <td>Optional. The data store settings for the app. (id: DataStoreSettings)</td>
@@ -225,6 +230,11 @@ The following fields are returned by `SELECT` queries:
     <td>Output only. Timestamp when the app was created.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="dashboardSettings" /></td>
+    <td><code>object</code></td>
+    <td>Optional. App-specific dashboard settings for linking and configuring Contact Center Insights dashboards. (id: DashboardSettings)</td>
+</tr>
+<tr>
     <td><CopyableCode code="dataStoreSettings" /></td>
     <td><code>object</code></td>
     <td>Optional. The data store settings for the app. (id: DataStoreSettings)</td>
@@ -367,56 +377,63 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-apps_id"><code>apps_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets details of the specified app.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists apps in the given project and location.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-appId"><code>appId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-app_id"><code>app_id</code></a></td>
     <td>Creates a new app in the given project and location.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-apps_id"><code>apps_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the specified app.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-apps_id"><code>apps_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-etag"><code>etag</code></a></td>
     <td>Deletes the specified app.</td>
 </tr>
 <tr>
     <td><a href="#execute_tool"><CopyableCode code="execute_tool" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Executes the given tool with the given arguments.</td>
 </tr>
 <tr>
     <td><a href="#export_app"><CopyableCode code="export_app" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Exports the specified app.</td>
 </tr>
 <tr>
+    <td><a href="#generate_onboarding_suggestions"><CopyableCode code="generate_onboarding_suggestions" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td></td>
+    <td>Generates personalized onboarding suggestions for the Arc zero state: classifies the requesting user (new / exploring / returning) from their assistant-session history in the app and returns suggestion chips (resume a session, continue work, or start something new) to render before any message is sent.</td>
+</tr>
+<tr>
     <td><a href="#import_app"><CopyableCode code="import_app" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Imports the specified app.</td>
 </tr>
@@ -441,20 +458,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-apps_id">
+    <td><CopyableCode code="apps_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: appsId)</td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-appId">
-    <td><CopyableCode code="appId" /></td>
+<tr id="parameter-app_id">
+    <td><CopyableCode code="app_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: appId)</td>
 </tr>
 <tr id="parameter-etag">
     <td><CopyableCode code="etag" /></td>
@@ -466,25 +493,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -508,6 +535,7 @@ name,
 audioProcessingConfig,
 clientCertificateSettings,
 createTime,
+dashboardSettings,
 dataStoreSettings,
 defaultChannelProfile,
 deploymentCount,
@@ -533,9 +561,9 @@ validationErrors,
 variableDeclarations,
 vpcScSettings
 FROM google.ces.apps
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND appsId = '{{ appsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND apps_id = '{{ apps_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -549,6 +577,7 @@ name,
 audioProcessingConfig,
 clientCertificateSettings,
 createTime,
+dashboardSettings,
 dataStoreSettings,
 defaultChannelProfile,
 deploymentCount,
@@ -574,12 +603,12 @@ validationErrors,
 variableDeclarations,
 vpcScSettings
 FROM google.ces.apps
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -603,6 +632,7 @@ Creates a new app in the given project and location.
 INSERT INTO google.ces.apps (
 data__audioProcessingConfig,
 data__clientCertificateSettings,
+data__dashboardSettings,
 data__dataStoreSettings,
 data__defaultChannelProfile,
 data__description,
@@ -623,13 +653,14 @@ data__timeZoneSettings,
 data__toolExecutionMode,
 data__variableDeclarations,
 data__vpcScSettings,
+locations_id,
 projectsId,
-locationsId,
-appId
+app_id
 )
 SELECT 
 '{{ audioProcessingConfig }}',
 '{{ clientCertificateSettings }}',
+'{{ dashboardSettings }}',
 '{{ dataStoreSettings }}',
 '{{ defaultChannelProfile }}',
 '{{ description }}',
@@ -650,9 +681,9 @@ SELECT
 '{{ toolExecutionMode }}',
 '{{ variableDeclarations }}',
 '{{ vpcScSettings }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ appId }}'
+'{{ app_id }}'
 RETURNING
 name,
 done,
@@ -667,11 +698,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: apps
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the apps resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the apps resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the apps resource.
     - name: audioProcessingConfig
       description: |
@@ -685,6 +716,15 @@ response
         bargeInConfig:
           bargeInAwareness: {{ bargeInAwareness }}
           disableBargeIn: {{ disableBargeIn }}
+        customVoiceSamples:
+          - consentAudioGcsUri: "{{ consentAudioGcsUri }}"
+            name: "{{ name }}"
+            previewAudioContent: "{{ previewAudioContent }}"
+            previewText: "{{ previewText }}"
+            voiceInstruction: "{{ voiceInstruction }}"
+            voiceInstructionMode: "{{ voiceInstructionMode }}"
+            voiceSampleGcsUri: "{{ voiceSampleGcsUri }}"
+            warnings: "{{ warnings }}"
         inactivityTimeout: "{{ inactivityTimeout }}"
         synthesizeSpeechConfigs: "{{ synthesizeSpeechConfigs }}"
     - name: clientCertificateSettings
@@ -694,6 +734,11 @@ response
         passphrase: "{{ passphrase }}"
         privateKey: "{{ privateKey }}"
         tlsCertificate: "{{ tlsCertificate }}"
+    - name: dashboardSettings
+      description: |
+        Optional. App-specific dashboard settings for linking and configuring Contact Center Insights dashboards.
+      value:
+        defaultDashboard: "{{ defaultDashboard }}"
     - name: dataStoreSettings
       description: |
         Optional. The data store settings for the app.
@@ -708,6 +753,14 @@ response
         channelType: "{{ channelType }}"
         disableBargeInControl: {{ disableBargeInControl }}
         disableDtmf: {{ disableDtmf }}
+        googleTelephonyConfig:
+          countryCode: {{ countryCode }}
+          phoneNumber:
+            conversationProfile: "{{ conversationProfile }}"
+            name: "{{ name }}"
+            phoneNumber: "{{ phoneNumber }}"
+          phoneNumberType: "{{ phoneNumberType }}"
+          region: "{{ region }}"
         instagramConfig:
           description: "{{ description }}"
           displayName: "{{ displayName }}"
@@ -815,6 +868,7 @@ response
           deidentifyTemplate: "{{ deidentifyTemplate }}"
           enableRedaction: {{ enableRedaction }}
           inspectTemplate: "{{ inspectTemplate }}"
+        requiredRecordingConsent: {{ requiredRecordingConsent }}
         unredactedAudioRecordingConfig:
           gcsBucket: "{{ gcsBucket }}"
           gcsPathPrefix: "{{ gcsPathPrefix }}"
@@ -832,6 +886,7 @@ response
       value:
         model: "{{ model }}"
         temperature: {{ temperature }}
+        thinkingLevel: "{{ thinkingLevel }}"
     - name: name
       value: "{{ name }}"
       description: |
@@ -2580,8 +2635,8 @@ response
       value:
         allowedOrigins:
           - "{{ allowedOrigins }}"
-    - name: appId
-      value: "{{ appId }}"
+    - name: app_id
+      value: "{{ app_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -2605,6 +2660,7 @@ UPDATE google.ces.apps
 SET 
 data__audioProcessingConfig = '{{ audioProcessingConfig }}',
 data__clientCertificateSettings = '{{ clientCertificateSettings }}',
+data__dashboardSettings = '{{ dashboardSettings }}',
 data__dataStoreSettings = '{{ dataStoreSettings }}',
 data__defaultChannelProfile = '{{ defaultChannelProfile }}',
 data__description = '{{ description }}',
@@ -2626,15 +2682,16 @@ data__toolExecutionMode = '{{ toolExecutionMode }}',
 data__variableDeclarations = '{{ variableDeclarations }}',
 data__vpcScSettings = '{{ vpcScSettings }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND appsId = '{{ appsId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND apps_id = '{{ apps_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 audioProcessingConfig,
 clientCertificateSettings,
 createTime,
+dashboardSettings,
 dataStoreSettings,
 defaultChannelProfile,
 deploymentCount,
@@ -2678,9 +2735,9 @@ Deletes the specified app.
 
 ```sql
 DELETE FROM google.ces.apps
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND appsId = '{{ appsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND apps_id = '{{ apps_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 AND etag = '{{ etag }}'
 ;
 ```
@@ -2690,11 +2747,14 @@ AND etag = '{{ etag }}'
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
     defaultValue="execute_tool"
     values={[
         { label: 'execute_tool', value: 'execute_tool' },
         { label: 'export_app', value: 'export_app' },
+        { label: 'generate_onboarding_suggestions', value: 'generate_onboarding_suggestions' },
         { label: 'import_app', value: 'import_app' }
     ]}
 >
@@ -2704,9 +2764,9 @@ Executes the given tool with the given arguments.
 
 ```sql
 EXEC google.ces.apps.execute_tool 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@appsId='{{ appsId }}' --required 
+@appsId='{{ appsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "args": "{{ args }}", 
@@ -2725,14 +2785,30 @@ Exports the specified app.
 
 ```sql
 EXEC google.ces.apps.export_app 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@appsId='{{ appsId }}' --required 
+@appsId='{{ appsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "appVersion": "{{ appVersion }}", 
 "exportFormat": "{{ exportFormat }}", 
 "gcsUri": "{{ gcsUri }}"
+}'
+;
+```
+</TabItem>
+<TabItem value="generate_onboarding_suggestions">
+
+Generates personalized onboarding suggestions for the Arc zero state: classifies the requesting user (new / exploring / returning) from their assistant-session history in the app and returns suggestion chips (resume a session, continue work, or start something new) to render before any message is sent.
+
+```sql
+EXEC google.ces.apps.generate_onboarding_suggestions 
+@locationsId='{{ locationsId }}' --required, 
+@appsId='{{ appsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
+@@json=
+'{
+"maxSuggestions": {{ maxSuggestions }}
 }'
 ;
 ```
@@ -2743,8 +2819,8 @@ Imports the specified app.
 
 ```sql
 EXEC google.ces.apps.import_app 
-@projectsId='{{ projectsId }}' --required, 
-@locationsId='{{ locationsId }}' --required 
+@locationsId='{{ locationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "appContent": "{{ appContent }}", 
@@ -2752,7 +2828,9 @@ EXEC google.ces.apps.import_app
 "displayName": "{{ displayName }}", 
 "gcsUri": "{{ gcsUri }}", 
 "ignoreAppLock": {{ ignoreAppLock }}, 
-"importOptions": "{{ importOptions }}"
+"importOptions": "{{ importOptions }}", 
+"jsonPatchContent": "{{ jsonPatchContent }}", 
+"jsonPatchGcsUri": "{{ jsonPatchGcsUri }}"
 }'
 ;
 ```

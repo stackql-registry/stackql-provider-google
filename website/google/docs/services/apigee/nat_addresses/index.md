@@ -117,28 +117,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_instances_nat_addresses_get"><CopyableCode code="organizations_instances_nat_addresses_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-natAddressesId"><code>natAddressesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-nat_addresses_id"><code>nat_addresses_id</code></a></td>
     <td></td>
     <td>Gets the details of a NAT address. **Note:** Not supported for Apigee hybrid.</td>
 </tr>
 <tr>
     <td><a href="#organizations_instances_nat_addresses_list"><CopyableCode code="organizations_instances_nat_addresses_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-instances_id"><code>instances_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists the NAT addresses for an Apigee instance. **Note:** Not supported for Apigee hybrid.</td>
 </tr>
 <tr>
     <td><a href="#organizations_instances_nat_addresses_create"><CopyableCode code="organizations_instances_nat_addresses_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-instances_id"><code>instances_id</code></a></td>
     <td></td>
     <td>Creates a NAT address. The address is created in the RESERVED state and a static external IP address will be provisioned. At this time, the instance will not use this IP address for Internet egress traffic. The address can be activated for use once any required firewall IP whitelisting has been completed. **Note:** Not supported for Apigee hybrid.</td>
 </tr>
 <tr>
     <td><a href="#organizations_instances_nat_addresses_delete"><CopyableCode code="organizations_instances_nat_addresses_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-natAddressesId"><code>natAddressesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-nat_addresses_id"><code>nat_addresses_id</code></a></td>
     <td></td>
     <td>Deletes the NAT address. Connections that are actively using the address are drained before it is removed. **Note:** Not supported for Apigee hybrid.</td>
 </tr>
@@ -170,25 +170,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-instances_id">
+    <td><CopyableCode code="instances_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: instancesId)</td>
+</tr>
 <tr id="parameter-natAddressesId">
     <td><CopyableCode code="natAddressesId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-nat_addresses_id">
+    <td><CopyableCode code="nat_addresses_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: natAddressesId)</td>
 </tr>
 <tr id="parameter-organizationsId">
     <td><CopyableCode code="organizationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
-    <td><code>integer (int32)</code></td>
-    <td></td>
-</tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
+</tr>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
+    <td><code>integer (int32)</code></td>
+    <td> (wire: pageSize)</td>
+</tr>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
+    <td><code>string</code></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -212,9 +227,9 @@ name,
 ipAddress,
 state
 FROM google.apigee.nat_addresses
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND instancesId = '{{ instancesId }}' -- required
-AND natAddressesId = '{{ natAddressesId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND instances_id = '{{ instances_id }}' -- required
+AND nat_addresses_id = '{{ nat_addresses_id }}' -- required
 ;
 ```
 </TabItem>
@@ -228,10 +243,10 @@ name,
 ipAddress,
 state
 FROM google.apigee.nat_addresses
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND instancesId = '{{ instancesId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND instances_id = '{{ instances_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -254,13 +269,13 @@ Creates a NAT address. The address is created in the RESERVED state and a static
 ```sql
 INSERT INTO google.apigee.nat_addresses (
 data__name,
-organizationsId,
-instancesId
+organizations_id,
+instances_id
 )
 SELECT 
 '{{ name }}',
-'{{ organizationsId }}',
-'{{ instancesId }}'
+'{{ organizations_id }}',
+'{{ instances_id }}'
 RETURNING
 name,
 done,
@@ -275,11 +290,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: nat_addresses
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the nat_addresses resource.
-    - name: instancesId
-      value: "{{ instancesId }}"
+    - name: instances_id
+      value: "{{ instances_id }}"
       description: Required parameter for the nat_addresses resource.
     - name: name
       value: "{{ name }}"
@@ -305,9 +320,9 @@ Deletes the NAT address. Connections that are actively using the address are dra
 
 ```sql
 DELETE FROM google.apigee.nat_addresses
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND instancesId = '{{ instancesId }}' --required
-AND natAddressesId = '{{ natAddressesId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND instances_id = '{{ instances_id }}' --required
+AND nat_addresses_id = '{{ nat_addresses_id }}' --required
 ;
 ```
 </TabItem>
@@ -315,6 +330,8 @@ AND natAddressesId = '{{ natAddressesId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="organizations_instances_nat_addresses_activate"

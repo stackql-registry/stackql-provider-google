@@ -52,7 +52,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="name" /></td>
     <td><code>string</code></td>
-    <td>Output only. The resource name, in the format `projects/*/policy`. There is at most one policy per project.</td>
+    <td>Identifier. The resource name, in the format `projects/*/policy`. There is at most one policy per project.</td>
 </tr>
 <tr>
     <td><CopyableCode code="admissionWhitelistPatterns" /></td>
@@ -127,7 +127,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_policy"><CopyableCode code="get_policy" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a></td>
     <td></td>
     <td>Gets the current system policy in the specified location.</td>
 </tr>
@@ -147,10 +147,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 </tbody>
 </table>
@@ -181,7 +181,7 @@ kubernetesNamespaceAdmissionRules,
 kubernetesServiceAccountAdmissionRules,
 updateTime
 FROM google.binaryauthorization.systempolicy_policy
-WHERE locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
 ;
 ```
 </TabItem>

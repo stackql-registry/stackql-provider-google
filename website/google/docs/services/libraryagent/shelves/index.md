@@ -107,7 +107,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-shelvesId"><code>shelvesId</code></a></td>
+    <td><a href="#parameter-shelves_id"><code>shelves_id</code></a></td>
     <td></td>
     <td>Gets a shelf. Returns NOT_FOUND if the shelf does not exist.</td>
 </tr>
@@ -115,7 +115,7 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists shelves. The order is unspecified but deterministic. Newly created shelves will not necessarily be added to the end of this list.</td>
 </tr>
 </tbody>
@@ -134,20 +134,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-shelvesId">
-    <td><CopyableCode code="shelvesId" /></td>
+<tr id="parameter-shelves_id">
+    <td><CopyableCode code="shelves_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: shelvesId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -170,7 +170,7 @@ SELECT
 name,
 theme
 FROM google.libraryagent.shelves
-WHERE shelvesId = '{{ shelvesId }}' -- required
+WHERE shelves_id = '{{ shelves_id }}' -- required
 ;
 ```
 </TabItem>
@@ -183,8 +183,8 @@ SELECT
 name,
 theme
 FROM google.libraryagent.shelves
-WHERE pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>

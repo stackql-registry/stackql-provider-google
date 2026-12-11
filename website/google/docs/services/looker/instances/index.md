@@ -63,7 +63,12 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="adminSettings" /></td>
     <td><code>object</code></td>
-    <td>Looker Instance Admin settings. (id: AdminSettings)</td>
+    <td>Optional. Looker Instance Admin settings. (id: AdminSettings)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="authType" /></td>
+    <td><code>object</code></td>
+    <td>Optional. Auth type for the Looker instance. (id: AuthType)</td>
 </tr>
 <tr>
     <td><CopyableCode code="catalogIntegrationOptOut" /></td>
@@ -78,7 +83,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="consumerNetwork" /></td>
     <td><code>string</code></td>
-    <td>Network name in the consumer project. Format: `projects/&#123;project&#125;/global/networks/&#123;network&#125;`. Note that the consumer network may be in a different GCP project than the consumer project that is hosting the Looker Instance.</td>
+    <td>Optional. Network name in the consumer project. Format: `projects/&#123;project&#125;/global/networks/&#123;network&#125;`. Note that the consumer network may be in a different GCP project than the consumer project that is hosting the Looker Instance.</td>
 </tr>
 <tr>
     <td><CopyableCode code="controlledEgressConfig" /></td>
@@ -98,12 +103,12 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="customDomain" /></td>
     <td><code>object</code></td>
-    <td>Custom domain configuration for the instance. (id: CustomDomain)</td>
+    <td>Optional. Custom domain configuration for the instance. (id: CustomDomain)</td>
 </tr>
 <tr>
     <td><CopyableCode code="denyMaintenancePeriod" /></td>
     <td><code>object</code></td>
-    <td>Maintenance denial period for this instance. (id: DenyMaintenancePeriod)</td>
+    <td>Optional. Maintenance denial period for this instance. (id: DenyMaintenancePeriod)</td>
 </tr>
 <tr>
     <td><CopyableCode code="egressPublicIp" /></td>
@@ -113,7 +118,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="encryptionConfig" /></td>
     <td><code>object</code></td>
-    <td>Encryption configuration (CMEK). Only set if CMEK has been enabled on the instance. (id: EncryptionConfig)</td>
+    <td>Optional. Encryption configuration (CMEK). Only set if CMEK has been enabled on the instance. (id: EncryptionConfig)</td>
 </tr>
 <tr>
     <td><CopyableCode code="fipsEnabled" /></td>
@@ -163,17 +168,17 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="maintenanceSchedule" /></td>
     <td><code>object</code></td>
-    <td>Maintenance schedule for this instance. (id: MaintenanceSchedule)</td>
+    <td>Output only. Maintenance schedule for this instance. (id: MaintenanceSchedule)</td>
 </tr>
 <tr>
     <td><CopyableCode code="maintenanceWindow" /></td>
     <td><code>object</code></td>
-    <td>Maintenance window for this instance. (id: MaintenanceWindow)</td>
+    <td>Optional. Maintenance window for this instance. (id: MaintenanceWindow)</td>
 </tr>
 <tr>
     <td><CopyableCode code="oauthConfig" /></td>
     <td><code>object</code></td>
-    <td>Looker instance OAuth login settings. (id: OAuthConfig)</td>
+    <td>Optional. Looker instance OAuth login settings. (id: OAuthConfig)</td>
 </tr>
 <tr>
     <td><CopyableCode code="periodicExportConfig" /></td>
@@ -183,12 +188,12 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="platformEdition" /></td>
     <td><code>string</code></td>
-    <td>Platform edition. (PLATFORM_EDITION_UNSPECIFIED, LOOKER_CORE_TRIAL, LOOKER_CORE_STANDARD, LOOKER_CORE_STANDARD_ANNUAL, LOOKER_CORE_ENTERPRISE_ANNUAL, LOOKER_CORE_EMBED_ANNUAL, LOOKER_CORE_NONPROD_STANDARD_ANNUAL, LOOKER_CORE_NONPROD_ENTERPRISE_ANNUAL, LOOKER_CORE_NONPROD_EMBED_ANNUAL, LOOKER_CORE_TRIAL_STANDARD, LOOKER_CORE_TRIAL_ENTERPRISE, LOOKER_CORE_TRIAL_EMBED)</td>
+    <td>Optional. Platform edition. Marked as OPTIONAL for backward compatibility, though it is required during instance creation. (PLATFORM_EDITION_UNSPECIFIED, LOOKER_CORE_TRIAL, LOOKER_CORE_STANDARD, LOOKER_CORE_STANDARD_ANNUAL, LOOKER_CORE_ENTERPRISE_ANNUAL, LOOKER_CORE_EMBED_ANNUAL, LOOKER_CORE_NONPROD_STANDARD_ANNUAL, LOOKER_CORE_NONPROD_ENTERPRISE_ANNUAL, LOOKER_CORE_NONPROD_EMBED_ANNUAL, LOOKER_CORE_TRIAL_STANDARD, LOOKER_CORE_TRIAL_ENTERPRISE, LOOKER_CORE_TRIAL_EMBED)</td>
 </tr>
 <tr>
     <td><CopyableCode code="privateIpEnabled" /></td>
     <td><code>boolean</code></td>
-    <td>Whether private IP is enabled on the Looker instance.</td>
+    <td>Optional. Whether private IP is enabled on the Looker instance.</td>
 </tr>
 <tr>
     <td><CopyableCode code="pscConfig" /></td>
@@ -203,7 +208,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="publicIpEnabled" /></td>
     <td><code>boolean</code></td>
-    <td>Whether public IP is enabled on the Looker instance.</td>
+    <td>Optional. Whether public IP is enabled on the Looker instance.</td>
 </tr>
 <tr>
     <td><CopyableCode code="releaseChannel" /></td>
@@ -213,7 +218,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="reservedRange" /></td>
     <td><code>string</code></td>
-    <td>Name of a reserved IP address range within the Instance.consumer_network, to be used for private services access connection. May or may not be specified in a create request.</td>
+    <td>Optional. Name of a reserved IP address range within the Instance.consumer_network, to be used for private services access connection. May or may not be specified in a create request.</td>
 </tr>
 <tr>
     <td><CopyableCode code="satisfiesPzi" /></td>
@@ -277,7 +282,12 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="adminSettings" /></td>
     <td><code>object</code></td>
-    <td>Looker Instance Admin settings. (id: AdminSettings)</td>
+    <td>Optional. Looker Instance Admin settings. (id: AdminSettings)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="authType" /></td>
+    <td><code>object</code></td>
+    <td>Optional. Auth type for the Looker instance. (id: AuthType)</td>
 </tr>
 <tr>
     <td><CopyableCode code="catalogIntegrationOptOut" /></td>
@@ -292,7 +302,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="consumerNetwork" /></td>
     <td><code>string</code></td>
-    <td>Network name in the consumer project. Format: `projects/&#123;project&#125;/global/networks/&#123;network&#125;`. Note that the consumer network may be in a different GCP project than the consumer project that is hosting the Looker Instance.</td>
+    <td>Optional. Network name in the consumer project. Format: `projects/&#123;project&#125;/global/networks/&#123;network&#125;`. Note that the consumer network may be in a different GCP project than the consumer project that is hosting the Looker Instance.</td>
 </tr>
 <tr>
     <td><CopyableCode code="controlledEgressConfig" /></td>
@@ -312,12 +322,12 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="customDomain" /></td>
     <td><code>object</code></td>
-    <td>Custom domain configuration for the instance. (id: CustomDomain)</td>
+    <td>Optional. Custom domain configuration for the instance. (id: CustomDomain)</td>
 </tr>
 <tr>
     <td><CopyableCode code="denyMaintenancePeriod" /></td>
     <td><code>object</code></td>
-    <td>Maintenance denial period for this instance. (id: DenyMaintenancePeriod)</td>
+    <td>Optional. Maintenance denial period for this instance. (id: DenyMaintenancePeriod)</td>
 </tr>
 <tr>
     <td><CopyableCode code="egressPublicIp" /></td>
@@ -327,7 +337,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="encryptionConfig" /></td>
     <td><code>object</code></td>
-    <td>Encryption configuration (CMEK). Only set if CMEK has been enabled on the instance. (id: EncryptionConfig)</td>
+    <td>Optional. Encryption configuration (CMEK). Only set if CMEK has been enabled on the instance. (id: EncryptionConfig)</td>
 </tr>
 <tr>
     <td><CopyableCode code="fipsEnabled" /></td>
@@ -377,17 +387,17 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="maintenanceSchedule" /></td>
     <td><code>object</code></td>
-    <td>Maintenance schedule for this instance. (id: MaintenanceSchedule)</td>
+    <td>Output only. Maintenance schedule for this instance. (id: MaintenanceSchedule)</td>
 </tr>
 <tr>
     <td><CopyableCode code="maintenanceWindow" /></td>
     <td><code>object</code></td>
-    <td>Maintenance window for this instance. (id: MaintenanceWindow)</td>
+    <td>Optional. Maintenance window for this instance. (id: MaintenanceWindow)</td>
 </tr>
 <tr>
     <td><CopyableCode code="oauthConfig" /></td>
     <td><code>object</code></td>
-    <td>Looker instance OAuth login settings. (id: OAuthConfig)</td>
+    <td>Optional. Looker instance OAuth login settings. (id: OAuthConfig)</td>
 </tr>
 <tr>
     <td><CopyableCode code="periodicExportConfig" /></td>
@@ -397,12 +407,12 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="platformEdition" /></td>
     <td><code>string</code></td>
-    <td>Platform edition. (PLATFORM_EDITION_UNSPECIFIED, LOOKER_CORE_TRIAL, LOOKER_CORE_STANDARD, LOOKER_CORE_STANDARD_ANNUAL, LOOKER_CORE_ENTERPRISE_ANNUAL, LOOKER_CORE_EMBED_ANNUAL, LOOKER_CORE_NONPROD_STANDARD_ANNUAL, LOOKER_CORE_NONPROD_ENTERPRISE_ANNUAL, LOOKER_CORE_NONPROD_EMBED_ANNUAL, LOOKER_CORE_TRIAL_STANDARD, LOOKER_CORE_TRIAL_ENTERPRISE, LOOKER_CORE_TRIAL_EMBED)</td>
+    <td>Optional. Platform edition. Marked as OPTIONAL for backward compatibility, though it is required during instance creation. (PLATFORM_EDITION_UNSPECIFIED, LOOKER_CORE_TRIAL, LOOKER_CORE_STANDARD, LOOKER_CORE_STANDARD_ANNUAL, LOOKER_CORE_ENTERPRISE_ANNUAL, LOOKER_CORE_EMBED_ANNUAL, LOOKER_CORE_NONPROD_STANDARD_ANNUAL, LOOKER_CORE_NONPROD_ENTERPRISE_ANNUAL, LOOKER_CORE_NONPROD_EMBED_ANNUAL, LOOKER_CORE_TRIAL_STANDARD, LOOKER_CORE_TRIAL_ENTERPRISE, LOOKER_CORE_TRIAL_EMBED)</td>
 </tr>
 <tr>
     <td><CopyableCode code="privateIpEnabled" /></td>
     <td><code>boolean</code></td>
-    <td>Whether private IP is enabled on the Looker instance.</td>
+    <td>Optional. Whether private IP is enabled on the Looker instance.</td>
 </tr>
 <tr>
     <td><CopyableCode code="pscConfig" /></td>
@@ -417,7 +427,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="publicIpEnabled" /></td>
     <td><code>boolean</code></td>
-    <td>Whether public IP is enabled on the Looker instance.</td>
+    <td>Optional. Whether public IP is enabled on the Looker instance.</td>
 </tr>
 <tr>
     <td><CopyableCode code="releaseChannel" /></td>
@@ -427,7 +437,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="reservedRange" /></td>
     <td><code>string</code></td>
-    <td>Name of a reserved IP address range within the Instance.consumer_network, to be used for private services access connection. May or may not be specified in a create request.</td>
+    <td>Optional. Name of a reserved IP address range within the Instance.consumer_network, to be used for private services access connection. May or may not be specified in a create request.</td>
 </tr>
 <tr>
     <td><CopyableCode code="satisfiesPzi" /></td>
@@ -487,70 +497,70 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets details of a single Instance.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-showDeleted"><code>showDeleted</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-show_deleted"><code>show_deleted</code></a></td>
     <td>Lists Instances in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-instanceId"><code>instanceId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-instance_id"><code>instance_id</code></a></td>
     <td>Creates a new Instance in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Update Instance.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-force"><code>force</code></a></td>
     <td>Delete instance.</td>
 </tr>
 <tr>
     <td><a href="#export"><CopyableCode code="export" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Export instance.</td>
 </tr>
 <tr>
     <td><a href="#import"><CopyableCode code="import" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Import instance.</td>
 </tr>
 <tr>
     <td><a href="#restart"><CopyableCode code="restart" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Restart instance.</td>
 </tr>
 <tr>
     <td><a href="#restore"><CopyableCode code="restore" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Restore Looker instance.</td>
 </tr>
 <tr>
     <td><a href="#undelete"><CopyableCode code="undelete" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Undeletes Looker instance.</td>
 </tr>
@@ -575,45 +585,55 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-instances_id">
+    <td><CopyableCode code="instances_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: instancesId)</td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-force">
     <td><CopyableCode code="force" /></td>
     <td><code>boolean</code></td>
     <td></td>
 </tr>
-<tr id="parameter-instanceId">
-    <td><CopyableCode code="instanceId" /></td>
+<tr id="parameter-instance_id">
+    <td><CopyableCode code="instance_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: instanceId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-showDeleted">
-    <td><CopyableCode code="showDeleted" /></td>
+<tr id="parameter-show_deleted">
+    <td><CopyableCode code="show_deleted" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: showDeleted)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -636,6 +656,7 @@ SELECT
 name,
 acceleratedSecurityPatchEnabled,
 adminSettings,
+authType,
 catalogIntegrationOptOut,
 classType,
 consumerNetwork,
@@ -674,9 +695,9 @@ suspendedTime,
 updateTime,
 userMetadata
 FROM google.looker.instances
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND instancesId = '{{ instancesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND instances_id = '{{ instances_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -689,6 +710,7 @@ SELECT
 name,
 acceleratedSecurityPatchEnabled,
 adminSettings,
+authType,
 catalogIntegrationOptOut,
 classType,
 consumerNetwork,
@@ -727,11 +749,11 @@ suspendedTime,
 updateTime,
 userMetadata
 FROM google.looker.instances
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND showDeleted = '{{ showDeleted }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND show_deleted = '{{ show_deleted }}'
 ;
 ```
 </TabItem>
@@ -755,6 +777,7 @@ Creates a new Instance in a given project and location.
 INSERT INTO google.looker.instances (
 data__acceleratedSecurityPatchEnabled,
 data__adminSettings,
+data__authType,
 data__catalogIntegrationOptOut,
 data__classType,
 data__consumerNetwork,
@@ -767,7 +790,6 @@ data__fipsEnabled,
 data__geminiEnabled,
 data__ingressIpAllowlistConfig,
 data__linkedLspProjectNumber,
-data__maintenanceSchedule,
 data__maintenanceWindow,
 data__oauthConfig,
 data__periodicExportConfig,
@@ -779,13 +801,14 @@ data__publicIpEnabled,
 data__releaseChannel,
 data__reservedRange,
 data__userMetadata,
+locations_id,
 projectsId,
-locationsId,
-instanceId
+instance_id
 )
 SELECT 
 {{ acceleratedSecurityPatchEnabled }},
 '{{ adminSettings }}',
+'{{ authType }}',
 {{ catalogIntegrationOptOut }},
 '{{ classType }}',
 '{{ consumerNetwork }}',
@@ -798,7 +821,6 @@ SELECT
 {{ geminiEnabled }},
 '{{ ingressIpAllowlistConfig }}',
 '{{ linkedLspProjectNumber }}',
-'{{ maintenanceSchedule }}',
 '{{ maintenanceWindow }}',
 '{{ oauthConfig }}',
 '{{ periodicExportConfig }}',
@@ -810,9 +832,9 @@ SELECT
 '{{ releaseChannel }}',
 '{{ reservedRange }}',
 '{{ userMetadata }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ instanceId }}'
+'{{ instance_id }}'
 RETURNING
 name,
 done,
@@ -827,11 +849,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: instances
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the instances resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the instances resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the instances resource.
     - name: acceleratedSecurityPatchEnabled
       value: {{ acceleratedSecurityPatchEnabled }}
@@ -839,10 +861,16 @@ response
         Optional. Accelerated security patch enabled for the instance.
     - name: adminSettings
       description: |
-        Looker Instance Admin settings.
+        Optional. Looker Instance Admin settings.
       value:
         allowedEmailDomains:
           - "{{ allowedEmailDomains }}"
+    - name: authType
+      description: |
+        Optional. Auth type for the Looker instance.
+      value:
+        googleAuthEnabled: {{ googleAuthEnabled }}
+        workforceAuthEnabled: {{ workforceAuthEnabled }}
     - name: catalogIntegrationOptOut
       value: {{ catalogIntegrationOptOut }}
       description: |
@@ -855,7 +883,7 @@ response
     - name: consumerNetwork
       value: "{{ consumerNetwork }}"
       description: |
-        Network name in the consumer project. Format: \`projects/{project}/global/networks/{network}\`. Note that the consumer network may be in a different GCP project than the consumer project that is hosting the Looker Instance.
+        Optional. Network name in the consumer project. Format: \`projects/{project}/global/networks/{network}\`. Note that the consumer network may be in a different GCP project than the consumer project that is hosting the Looker Instance.
     - name: controlledEgressConfig
       description: |
         Optional. Controlled egress configuration.
@@ -871,13 +899,13 @@ response
         Optional. Whether controlled egress is enabled on the Looker instance.
     - name: customDomain
       description: |
-        Custom domain configuration for the instance.
+        Optional. Custom domain configuration for the instance.
       value:
         domain: "{{ domain }}"
         state: "{{ state }}"
     - name: denyMaintenancePeriod
       description: |
-        Maintenance denial period for this instance.
+        Optional. Maintenance denial period for this instance.
       value:
         endDate:
           day: {{ day }}
@@ -894,7 +922,7 @@ response
           seconds: {{ seconds }}
     - name: encryptionConfig
       description: |
-        Encryption configuration (CMEK). Only set if CMEK has been enabled on the instance.
+        Optional. Encryption configuration (CMEK). Only set if CMEK has been enabled on the instance.
       value:
         kmsKeyName: "{{ kmsKeyName }}"
         kmsKeyNameVersion: "{{ kmsKeyNameVersion }}"
@@ -920,15 +948,9 @@ response
       value: "{{ linkedLspProjectNumber }}"
       description: |
         Optional. Linked Google Cloud Project Number for Looker Studio Pro.
-    - name: maintenanceSchedule
-      description: |
-        Maintenance schedule for this instance.
-      value:
-        endTime: "{{ endTime }}"
-        startTime: "{{ startTime }}"
     - name: maintenanceWindow
       description: |
-        Maintenance window for this instance.
+        Optional. Maintenance window for this instance.
       value:
         dayOfWeek: "{{ dayOfWeek }}"
         startTime:
@@ -938,7 +960,7 @@ response
           seconds: {{ seconds }}
     - name: oauthConfig
       description: |
-        Looker instance OAuth login settings.
+        Optional. Looker instance OAuth login settings.
       value:
         clientId: "{{ clientId }}"
         clientSecret: "{{ clientSecret }}"
@@ -957,12 +979,12 @@ response
     - name: platformEdition
       value: "{{ platformEdition }}"
       description: |
-        Platform edition.
+        Optional. Platform edition. Marked as OPTIONAL for backward compatibility, though it is required during instance creation.
       valid_values: ['PLATFORM_EDITION_UNSPECIFIED', 'LOOKER_CORE_TRIAL', 'LOOKER_CORE_STANDARD', 'LOOKER_CORE_STANDARD_ANNUAL', 'LOOKER_CORE_ENTERPRISE_ANNUAL', 'LOOKER_CORE_EMBED_ANNUAL', 'LOOKER_CORE_NONPROD_STANDARD_ANNUAL', 'LOOKER_CORE_NONPROD_ENTERPRISE_ANNUAL', 'LOOKER_CORE_NONPROD_EMBED_ANNUAL', 'LOOKER_CORE_TRIAL_STANDARD', 'LOOKER_CORE_TRIAL_ENTERPRISE', 'LOOKER_CORE_TRIAL_EMBED']
     - name: privateIpEnabled
       value: {{ privateIpEnabled }}
       description: |
-        Whether private IP is enabled on the Looker instance.
+        Optional. Whether private IP is enabled on the Looker instance.
     - name: pscConfig
       description: |
         Optional. PSC configuration. Used when \`psc_enabled\` is true.
@@ -983,7 +1005,7 @@ response
     - name: publicIpEnabled
       value: {{ publicIpEnabled }}
       description: |
-        Whether public IP is enabled on the Looker instance.
+        Optional. Whether public IP is enabled on the Looker instance.
     - name: releaseChannel
       value: "{{ releaseChannel }}"
       description: |
@@ -992,7 +1014,7 @@ response
     - name: reservedRange
       value: "{{ reservedRange }}"
       description: |
-        Name of a reserved IP address range within the Instance.consumer_network, to be used for private services access connection. May or may not be specified in a create request.
+        Optional. Name of a reserved IP address range within the Instance.consumer_network, to be used for private services access connection. May or may not be specified in a create request.
     - name: userMetadata
       description: |
         Optional. User metadata.
@@ -1000,8 +1022,8 @@ response
         additionalDeveloperUserCount: {{ additionalDeveloperUserCount }}
         additionalStandardUserCount: {{ additionalStandardUserCount }}
         additionalViewerUserCount: {{ additionalViewerUserCount }}
-    - name: instanceId
-      value: "{{ instanceId }}"
+    - name: instance_id
+      value: "{{ instance_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -1025,6 +1047,7 @@ UPDATE google.looker.instances
 SET 
 data__acceleratedSecurityPatchEnabled = {{ acceleratedSecurityPatchEnabled }},
 data__adminSettings = '{{ adminSettings }}',
+data__authType = '{{ authType }}',
 data__catalogIntegrationOptOut = {{ catalogIntegrationOptOut }},
 data__classType = '{{ classType }}',
 data__consumerNetwork = '{{ consumerNetwork }}',
@@ -1037,7 +1060,6 @@ data__fipsEnabled = {{ fipsEnabled }},
 data__geminiEnabled = {{ geminiEnabled }},
 data__ingressIpAllowlistConfig = '{{ ingressIpAllowlistConfig }}',
 data__linkedLspProjectNumber = '{{ linkedLspProjectNumber }}',
-data__maintenanceSchedule = '{{ maintenanceSchedule }}',
 data__maintenanceWindow = '{{ maintenanceWindow }}',
 data__oauthConfig = '{{ oauthConfig }}',
 data__periodicExportConfig = '{{ periodicExportConfig }}',
@@ -1050,10 +1072,10 @@ data__releaseChannel = '{{ releaseChannel }}',
 data__reservedRange = '{{ reservedRange }}',
 data__userMetadata = '{{ userMetadata }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND instancesId = '{{ instancesId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND instances_id = '{{ instances_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -1079,9 +1101,9 @@ Delete instance.
 
 ```sql
 DELETE FROM google.looker.instances
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND instancesId = '{{ instancesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND instances_id = '{{ instances_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 AND force = '{{ force }}'
 ;
 ```
@@ -1090,6 +1112,8 @@ AND force = '{{ force }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="export"
@@ -1107,9 +1131,9 @@ Export instance.
 
 ```sql
 EXEC google.looker.instances.export 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@instancesId='{{ instancesId }}' --required 
+@instancesId='{{ instancesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "encryptionConfig": "{{ encryptionConfig }}", 
@@ -1124,9 +1148,9 @@ Import instance.
 
 ```sql
 EXEC google.looker.instances.import 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@instancesId='{{ instancesId }}' --required 
+@instancesId='{{ instancesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "gcsUri": "{{ gcsUri }}"
@@ -1140,9 +1164,9 @@ Restart instance.
 
 ```sql
 EXEC google.looker.instances.restart 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@instancesId='{{ instancesId }}' --required
+@instancesId='{{ instancesId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -1152,9 +1176,9 @@ Restore Looker instance.
 
 ```sql
 EXEC google.looker.instances.restore 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@instancesId='{{ instancesId }}' --required 
+@instancesId='{{ instancesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "backup": "{{ backup }}"
@@ -1168,9 +1192,9 @@ Undeletes Looker instance.
 
 ```sql
 EXEC google.looker.instances.undelete 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@instancesId='{{ instancesId }}' --required
+@instancesId='{{ instancesId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>

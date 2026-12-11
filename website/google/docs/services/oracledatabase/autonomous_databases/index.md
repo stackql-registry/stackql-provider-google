@@ -58,12 +58,12 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="adminPassword" /></td>
     <td><code>string</code></td>
-    <td>Optional. Immutable. The password for the default ADMIN user. Note: Only one of `admin_password_secret_version` or `admin_password` can be populated.</td>
+    <td>Optional. Input only. Immutable. The password for the default ADMIN user. Note: Only one of `admin_password_secret_version` or `admin_password` can be populated.</td>
 </tr>
 <tr>
     <td><CopyableCode code="adminPasswordSecretVersion" /></td>
     <td><code>string</code></td>
-    <td>Optional. Immutable. The resource name of a secret version in Secret Manager which contains the database admin user's password. Format: projects/&#123;project&#125;/secrets/&#123;secret&#125;/versions/&#123;version&#125;. Note: Only one of `admin_password_secret_version` or `admin_password` can be populated.</td>
+    <td>Optional. Input only. Immutable. The resource name of a secret version in Secret Manager which contains the database admin user's password. Format: projects/&#123;project&#125;/secrets/&#123;secret&#125;/versions/&#123;version&#125;. Note: Only one of `admin_password_secret_version` or `admin_password` can be populated.</td>
 </tr>
 <tr>
     <td><CopyableCode code="cidr" /></td>
@@ -152,12 +152,12 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="adminPassword" /></td>
     <td><code>string</code></td>
-    <td>Optional. Immutable. The password for the default ADMIN user. Note: Only one of `admin_password_secret_version` or `admin_password` can be populated.</td>
+    <td>Optional. Input only. Immutable. The password for the default ADMIN user. Note: Only one of `admin_password_secret_version` or `admin_password` can be populated.</td>
 </tr>
 <tr>
     <td><CopyableCode code="adminPasswordSecretVersion" /></td>
     <td><code>string</code></td>
-    <td>Optional. Immutable. The resource name of a secret version in Secret Manager which contains the database admin user's password. Format: projects/&#123;project&#125;/secrets/&#123;secret&#125;/versions/&#123;version&#125;. Note: Only one of `admin_password_secret_version` or `admin_password` can be populated.</td>
+    <td>Optional. Input only. Immutable. The resource name of a secret version in Secret Manager which contains the database admin user's password. Format: projects/&#123;project&#125;/secrets/&#123;secret&#125;/versions/&#123;version&#125;. Note: Only one of `admin_password_secret_version` or `admin_password` can be populated.</td>
 </tr>
 <tr>
     <td><CopyableCode code="cidr" /></td>
@@ -247,91 +247,91 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-autonomousDatabasesId"><code>autonomousDatabasesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-autonomous_databases_id"><code>autonomous_databases_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the details of a single Autonomous Database.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists the Autonomous Databases in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-autonomousDatabaseId"><code>autonomousDatabaseId</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-autonomous_database_id"><code>autonomous_database_id</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Creates a new Autonomous Database in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-autonomousDatabasesId"><code>autonomousDatabasesId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-autonomous_databases_id"><code>autonomous_databases_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the parameters of a single Autonomous Database.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-autonomousDatabasesId"><code>autonomousDatabasesId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-autonomous_databases_id"><code>autonomous_databases_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes a single Autonomous Database.</td>
 </tr>
 <tr>
     <td><a href="#failover"><CopyableCode code="failover" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-autonomousDatabasesId"><code>autonomousDatabasesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-autonomousDatabasesId"><code>autonomousDatabasesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Initiates a failover to target autonomous database from the associated primary database.</td>
 </tr>
 <tr>
     <td><a href="#generate_wallet"><CopyableCode code="generate_wallet" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-autonomousDatabasesId"><code>autonomousDatabasesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-autonomousDatabasesId"><code>autonomousDatabasesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Generates a wallet for an Autonomous Database.</td>
 </tr>
 <tr>
     <td><a href="#refresh"><CopyableCode code="refresh" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-autonomousDatabasesId"><code>autonomousDatabasesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-autonomousDatabasesId"><code>autonomousDatabasesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Refreshes the refreshable clone of an Autonomous Database.</td>
 </tr>
 <tr>
     <td><a href="#restart"><CopyableCode code="restart" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-autonomousDatabasesId"><code>autonomousDatabasesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-autonomousDatabasesId"><code>autonomousDatabasesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Restarts an Autonomous Database.</td>
 </tr>
 <tr>
     <td><a href="#restore"><CopyableCode code="restore" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-autonomousDatabasesId"><code>autonomousDatabasesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-autonomousDatabasesId"><code>autonomousDatabasesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Restores a single Autonomous Database.</td>
 </tr>
 <tr>
     <td><a href="#start"><CopyableCode code="start" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-autonomousDatabasesId"><code>autonomousDatabasesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-autonomousDatabasesId"><code>autonomousDatabasesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Starts an Autonomous Database.</td>
 </tr>
 <tr>
     <td><a href="#stop"><CopyableCode code="stop" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-autonomousDatabasesId"><code>autonomousDatabasesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-autonomousDatabasesId"><code>autonomousDatabasesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Stops an Autonomous Database.</td>
 </tr>
 <tr>
     <td><a href="#switchover"><CopyableCode code="switchover" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-autonomousDatabasesId"><code>autonomousDatabasesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-autonomousDatabasesId"><code>autonomousDatabasesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Initiates a switchover of specified autonomous database to the associated peer database.</td>
 </tr>
@@ -356,50 +356,60 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-autonomous_databases_id">
+    <td><CopyableCode code="autonomous_databases_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: autonomousDatabasesId)</td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-autonomousDatabaseId">
-    <td><CopyableCode code="autonomousDatabaseId" /></td>
+<tr id="parameter-autonomous_database_id">
+    <td><CopyableCode code="autonomous_database_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: autonomousDatabaseId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -436,9 +446,9 @@ peerAutonomousDatabases,
 properties,
 sourceConfig
 FROM google.oracledatabase.autonomous_databases
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND autonomousDatabasesId = '{{ autonomousDatabasesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND autonomous_databases_id = '{{ autonomous_databases_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -465,12 +475,12 @@ peerAutonomousDatabases,
 properties,
 sourceConfig
 FROM google.oracledatabase.autonomous_databases
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -504,10 +514,10 @@ data__odbNetwork,
 data__odbSubnet,
 data__properties,
 data__sourceConfig,
+locations_id,
 projectsId,
-locationsId,
-autonomousDatabaseId,
-requestId
+autonomous_database_id,
+request_id
 )
 SELECT 
 '{{ adminPassword }}',
@@ -522,10 +532,10 @@ SELECT
 '{{ odbSubnet }}',
 '{{ properties }}',
 '{{ sourceConfig }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ autonomousDatabaseId }}',
-'{{ requestId }}'
+'{{ autonomous_database_id }}',
+'{{ request_id }}'
 RETURNING
 name,
 done,
@@ -540,20 +550,20 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: autonomous_databases
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the autonomous_databases resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the autonomous_databases resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the autonomous_databases resource.
     - name: adminPassword
       value: "{{ adminPassword }}"
       description: |
-        Optional. Immutable. The password for the default ADMIN user. Note: Only one of \`admin_password_secret_version\` or \`admin_password\` can be populated.
+        Optional. Input only. Immutable. The password for the default ADMIN user. Note: Only one of \`admin_password_secret_version\` or \`admin_password\` can be populated.
     - name: adminPasswordSecretVersion
       value: "{{ adminPasswordSecretVersion }}"
       description: |
-        Optional. Immutable. The resource name of a secret version in Secret Manager which contains the database admin user's password. Format: projects/{project}/secrets/{secret}/versions/{version}. Note: Only one of \`admin_password_secret_version\` or \`admin_password\` can be populated.
+        Optional. Input only. Immutable. The resource name of a secret version in Secret Manager which contains the database admin user's password. Format: projects/{project}/secrets/{secret}/versions/{version}. Note: Only one of \`admin_password_secret_version\` or \`admin_password\` can be populated.
     - name: cidr
       value: "{{ cidr }}"
       description: |
@@ -726,10 +736,10 @@ response
         refreshableMode: "{{ refreshableMode }}"
         sourceType: "{{ sourceType }}"
         useLatestAvailableBackup: {{ useLatestAvailableBackup }}
-    - name: autonomousDatabaseId
-      value: "{{ autonomousDatabaseId }}"
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: autonomous_database_id
+      value: "{{ autonomous_database_id }}"
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -764,11 +774,11 @@ data__odbSubnet = '{{ odbSubnet }}',
 data__properties = '{{ properties }}',
 data__sourceConfig = '{{ sourceConfig }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND autonomousDatabasesId = '{{ autonomousDatabasesId }}' --required
-AND requestId = '{{ requestId}}'
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND autonomous_databases_id = '{{ autonomous_databases_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id}}'
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -794,10 +804,10 @@ Deletes a single Autonomous Database.
 
 ```sql
 DELETE FROM google.oracledatabase.autonomous_databases
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND autonomousDatabasesId = '{{ autonomousDatabasesId }}' --required
-AND requestId = '{{ requestId }}'
+WHERE locations_id = '{{ locations_id }}' --required
+AND autonomous_databases_id = '{{ autonomous_databases_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>
@@ -805,6 +815,8 @@ AND requestId = '{{ requestId }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="failover"
@@ -825,9 +837,9 @@ Initiates a failover to target autonomous database from the associated primary d
 
 ```sql
 EXEC google.oracledatabase.autonomous_databases.failover 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@autonomousDatabasesId='{{ autonomousDatabasesId }}' --required 
+@autonomousDatabasesId='{{ autonomousDatabasesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "peerAutonomousDatabase": "{{ peerAutonomousDatabase }}"
@@ -841,9 +853,9 @@ Generates a wallet for an Autonomous Database.
 
 ```sql
 EXEC google.oracledatabase.autonomous_databases.generate_wallet 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@autonomousDatabasesId='{{ autonomousDatabasesId }}' --required 
+@autonomousDatabasesId='{{ autonomousDatabasesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "isRegional": {{ isRegional }}, 
@@ -859,9 +871,9 @@ Refreshes the refreshable clone of an Autonomous Database.
 
 ```sql
 EXEC google.oracledatabase.autonomous_databases.refresh 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@autonomousDatabasesId='{{ autonomousDatabasesId }}' --required 
+@autonomousDatabasesId='{{ autonomousDatabasesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "refreshCutoffTime": "{{ refreshCutoffTime }}"
@@ -875,9 +887,9 @@ Restarts an Autonomous Database.
 
 ```sql
 EXEC google.oracledatabase.autonomous_databases.restart 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@autonomousDatabasesId='{{ autonomousDatabasesId }}' --required
+@autonomousDatabasesId='{{ autonomousDatabasesId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -887,9 +899,9 @@ Restores a single Autonomous Database.
 
 ```sql
 EXEC google.oracledatabase.autonomous_databases.restore 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@autonomousDatabasesId='{{ autonomousDatabasesId }}' --required 
+@autonomousDatabasesId='{{ autonomousDatabasesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "restoreTime": "{{ restoreTime }}"
@@ -903,9 +915,9 @@ Starts an Autonomous Database.
 
 ```sql
 EXEC google.oracledatabase.autonomous_databases.start 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@autonomousDatabasesId='{{ autonomousDatabasesId }}' --required
+@autonomousDatabasesId='{{ autonomousDatabasesId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -915,9 +927,9 @@ Stops an Autonomous Database.
 
 ```sql
 EXEC google.oracledatabase.autonomous_databases.stop 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@autonomousDatabasesId='{{ autonomousDatabasesId }}' --required
+@autonomousDatabasesId='{{ autonomousDatabasesId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -927,9 +939,9 @@ Initiates a switchover of specified autonomous database to the associated peer d
 
 ```sql
 EXEC google.oracledatabase.autonomous_databases.switchover 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@autonomousDatabasesId='{{ autonomousDatabasesId }}' --required 
+@autonomousDatabasesId='{{ autonomousDatabasesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "peerAutonomousDatabase": "{{ peerAutonomousDatabase }}"

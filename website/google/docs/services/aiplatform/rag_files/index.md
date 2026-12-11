@@ -217,35 +217,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-ragCorporaId"><code>ragCorporaId</code></a>, <a href="#parameter-ragFilesId"><code>ragFilesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-rag_corpora_id"><code>rag_corpora_id</code></a>, <a href="#parameter-rag_files_id"><code>rag_files_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a RagFile.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-ragCorporaId"><code>ragCorporaId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-rag_corpora_id"><code>rag_corpora_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists RagFiles in a RagCorpus.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-ragCorporaId"><code>ragCorporaId</code></a>, <a href="#parameter-ragFilesId"><code>ragFilesId</code></a></td>
-    <td><a href="#parameter-forceDelete"><code>forceDelete</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-rag_corpora_id"><code>rag_corpora_id</code></a>, <a href="#parameter-rag_files_id"><code>rag_files_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-force_delete"><code>force_delete</code></a></td>
     <td>Deletes a RagFile.</td>
 </tr>
 <tr>
     <td><a href="#import"><CopyableCode code="import" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-ragCorporaId"><code>ragCorporaId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-ragCorporaId"><code>ragCorporaId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Import files from Google Cloud Storage or Google Drive into a RagCorpus.</td>
 </tr>
 <tr>
     <td><a href="#upload"><CopyableCode code="upload" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-ragCorporaId"><code>ragCorporaId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-ragCorporaId"><code>ragCorporaId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Upload a file into a RagCorpus.</td>
 </tr>
@@ -270,35 +270,45 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-ragCorporaId">
     <td><CopyableCode code="ragCorporaId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-ragFilesId">
-    <td><CopyableCode code="ragFilesId" /></td>
+<tr id="parameter-rag_corpora_id">
+    <td><CopyableCode code="rag_corpora_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: ragCorporaId)</td>
 </tr>
-<tr id="parameter-forceDelete">
-    <td><CopyableCode code="forceDelete" /></td>
+<tr id="parameter-rag_files_id">
+    <td><CopyableCode code="rag_files_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: ragFilesId)</td>
+</tr>
+<tr id="parameter-force_delete">
+    <td><CopyableCode code="force_delete" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: forceDelete)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -332,10 +342,10 @@ slackSource,
 updateTime,
 userMetadata
 FROM google.aiplatform.rag_files
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND ragCorporaId = '{{ ragCorporaId }}' -- required
-AND ragFilesId = '{{ ragFilesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND rag_corpora_id = '{{ rag_corpora_id }}' -- required
+AND rag_files_id = '{{ rag_files_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -359,11 +369,11 @@ slackSource,
 updateTime,
 userMetadata
 FROM google.aiplatform.rag_files
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND ragCorporaId = '{{ ragCorporaId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND rag_corpora_id = '{{ rag_corpora_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -384,11 +394,11 @@ Deletes a RagFile.
 
 ```sql
 DELETE FROM google.aiplatform.rag_files
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND ragCorporaId = '{{ ragCorporaId }}' --required
-AND ragFilesId = '{{ ragFilesId }}' --required
-AND forceDelete = '{{ forceDelete }}'
+WHERE locations_id = '{{ locations_id }}' --required
+AND rag_corpora_id = '{{ rag_corpora_id }}' --required
+AND rag_files_id = '{{ rag_files_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND force_delete = '{{ force_delete }}'
 ;
 ```
 </TabItem>
@@ -396,6 +406,8 @@ AND forceDelete = '{{ forceDelete }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="import"
@@ -410,9 +422,9 @@ Import files from Google Cloud Storage or Google Drive into a RagCorpus.
 
 ```sql
 EXEC google.aiplatform.rag_files.import 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@ragCorporaId='{{ ragCorporaId }}' --required 
+@ragCorporaId='{{ ragCorporaId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "importRagFilesConfig": "{{ importRagFilesConfig }}"
@@ -426,9 +438,9 @@ Upload a file into a RagCorpus.
 
 ```sql
 EXEC google.aiplatform.rag_files.upload 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@ragCorporaId='{{ ragCorporaId }}' --required 
+@ragCorporaId='{{ ragCorporaId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "ragFile": "{{ ragFile }}", 

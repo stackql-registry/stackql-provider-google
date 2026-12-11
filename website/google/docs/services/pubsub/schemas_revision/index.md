@@ -53,8 +53,8 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_schemas_delete_revision"><CopyableCode code="projects_schemas_delete_revision" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-schemasId"><code>schemasId</code></a></td>
-    <td><a href="#parameter-revisionId"><code>revisionId</code></a></td>
+    <td><a href="#parameter-schemas_id"><code>schemas_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-revision_id"><code>revision_id</code></a></td>
     <td>Deletes a specific schema revision.</td>
 </tr>
 </tbody>
@@ -76,17 +76,17 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-schemasId">
-    <td><CopyableCode code="schemasId" /></td>
+<tr id="parameter-schemas_id">
+    <td><CopyableCode code="schemas_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: schemasId)</td>
 </tr>
-<tr id="parameter-revisionId">
-    <td><CopyableCode code="revisionId" /></td>
+<tr id="parameter-revision_id">
+    <td><CopyableCode code="revision_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: revisionId)</td>
 </tr>
 </tbody>
 </table>
@@ -105,9 +105,9 @@ Deletes a specific schema revision.
 
 ```sql
 DELETE FROM google.pubsub.schemas_revision
-WHERE projectsId = '{{ projectsId }}' --required
-AND schemasId = '{{ schemasId }}' --required
-AND revisionId = '{{ revisionId }}'
+WHERE schemas_id = '{{ schemas_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND revision_id = '{{ revision_id }}'
 ;
 ```
 </TabItem>

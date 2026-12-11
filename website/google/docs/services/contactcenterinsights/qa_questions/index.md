@@ -106,6 +106,16 @@ The following fields are returned by `SELECT` queries:
     <td>The type of question. (QA_QUESTION_TYPE_UNSPECIFIED, CUSTOMIZABLE, PREDEFINED)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="satisfiesPzi" /></td>
+    <td><code>boolean</code></td>
+    <td>Output only. Whether this resource is zone isolated.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="satisfiesPzs" /></td>
+    <td><code>boolean</code></td>
+    <td>Output only. Whether this resource is zone separated.</td>
+</tr>
+<tr>
     <td><CopyableCode code="tags" /></td>
     <td><code>array</code></td>
     <td>Questions are tagged for categorization and scoring. Tags can either be: - Default Tags: These are predefined categories. They are identified by their string value (e.g., "BUSINESS", "COMPLIANCE", and "CUSTOMER"). - Custom Tags: These are user-defined categories. They are identified by their full resource name (e.g., projects/&#123;project&#125;/locations/&#123;location&#125;/qaQuestionTags/&#123;qa_question_tag&#125;). Both default and custom tags are used to group questions and to influence the scoring of each question.</td>
@@ -190,6 +200,16 @@ The following fields are returned by `SELECT` queries:
     <td>The type of question. (QA_QUESTION_TYPE_UNSPECIFIED, CUSTOMIZABLE, PREDEFINED)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="satisfiesPzi" /></td>
+    <td><code>boolean</code></td>
+    <td>Output only. Whether this resource is zone isolated.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="satisfiesPzs" /></td>
+    <td><code>boolean</code></td>
+    <td>Output only. Whether this resource is zone separated.</td>
+</tr>
+<tr>
     <td><CopyableCode code="tags" /></td>
     <td><code>array</code></td>
     <td>Questions are tagged for categorization and scoring. Tags can either be: - Default Tags: These are predefined categories. They are identified by their string value (e.g., "BUSINESS", "COMPLIANCE", and "CUSTOMER"). - Custom Tags: These are user-defined categories. They are identified by their full resource name (e.g., projects/&#123;project&#125;/locations/&#123;location&#125;/qaQuestionTags/&#123;qa_question_tag&#125;). Both default and custom tags are used to group questions and to influence the scoring of each question.</td>
@@ -227,35 +247,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-qaScorecardsId"><code>qaScorecardsId</code></a>, <a href="#parameter-revisionsId"><code>revisionsId</code></a>, <a href="#parameter-qaQuestionsId"><code>qaQuestionsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-qa_scorecards_id"><code>qa_scorecards_id</code></a>, <a href="#parameter-revisions_id"><code>revisions_id</code></a>, <a href="#parameter-qa_questions_id"><code>qa_questions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a QaQuestion.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-qaScorecardsId"><code>qaScorecardsId</code></a>, <a href="#parameter-revisionsId"><code>revisionsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-qa_scorecards_id"><code>qa_scorecards_id</code></a>, <a href="#parameter-revisions_id"><code>revisions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists QaQuestions.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-qaScorecardsId"><code>qaScorecardsId</code></a>, <a href="#parameter-revisionsId"><code>revisionsId</code></a></td>
-    <td><a href="#parameter-qaQuestionId"><code>qaQuestionId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-qa_scorecards_id"><code>qa_scorecards_id</code></a>, <a href="#parameter-revisions_id"><code>revisions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-qa_question_id"><code>qa_question_id</code></a></td>
     <td>Create a QaQuestion.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-qaScorecardsId"><code>qaScorecardsId</code></a>, <a href="#parameter-revisionsId"><code>revisionsId</code></a>, <a href="#parameter-qaQuestionsId"><code>qaQuestionsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-qa_scorecards_id"><code>qa_scorecards_id</code></a>, <a href="#parameter-revisions_id"><code>revisions_id</code></a>, <a href="#parameter-qa_questions_id"><code>qa_questions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a QaQuestion.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-qaScorecardsId"><code>qaScorecardsId</code></a>, <a href="#parameter-revisionsId"><code>revisionsId</code></a>, <a href="#parameter-qaQuestionsId"><code>qaQuestionsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-qa_scorecards_id"><code>qa_scorecards_id</code></a>, <a href="#parameter-revisions_id"><code>revisions_id</code></a>, <a href="#parameter-qa_questions_id"><code>qa_questions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a QaQuestion.</td>
 </tr>
@@ -275,50 +295,50 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-qaQuestionsId">
-    <td><CopyableCode code="qaQuestionsId" /></td>
+<tr id="parameter-qa_questions_id">
+    <td><CopyableCode code="qa_questions_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: qaQuestionsId)</td>
 </tr>
-<tr id="parameter-qaScorecardsId">
-    <td><CopyableCode code="qaScorecardsId" /></td>
+<tr id="parameter-qa_scorecards_id">
+    <td><CopyableCode code="qa_scorecards_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: qaScorecardsId)</td>
 </tr>
-<tr id="parameter-revisionsId">
-    <td><CopyableCode code="revisionsId" /></td>
+<tr id="parameter-revisions_id">
+    <td><CopyableCode code="revisions_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: revisionsId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-qaQuestionId">
-    <td><CopyableCode code="qaQuestionId" /></td>
+<tr id="parameter-qa_question_id">
+    <td><CopyableCode code="qa_question_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: qaQuestionId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -349,15 +369,17 @@ predefinedQuestionConfig,
 qaQuestionDataOptions,
 questionBody,
 questionType,
+satisfiesPzi,
+satisfiesPzs,
 tags,
 tuningMetadata,
 updateTime
 FROM google.contactcenterinsights.qa_questions
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND qaScorecardsId = '{{ qaScorecardsId }}' -- required
-AND revisionsId = '{{ revisionsId }}' -- required
-AND qaQuestionsId = '{{ qaQuestionsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND qa_scorecards_id = '{{ qa_scorecards_id }}' -- required
+AND revisions_id = '{{ revisions_id }}' -- required
+AND qa_questions_id = '{{ qa_questions_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -378,16 +400,18 @@ predefinedQuestionConfig,
 qaQuestionDataOptions,
 questionBody,
 questionType,
+satisfiesPzi,
+satisfiesPzs,
 tags,
 tuningMetadata,
 updateTime
 FROM google.contactcenterinsights.qa_questions
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND qaScorecardsId = '{{ qaScorecardsId }}' -- required
-AND revisionsId = '{{ revisionsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND qa_scorecards_id = '{{ qa_scorecards_id }}' -- required
+AND revisions_id = '{{ revisions_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -421,11 +445,11 @@ data__questionBody,
 data__questionType,
 data__tags,
 data__tuningMetadata,
+locations_id,
+qa_scorecards_id,
+revisions_id,
 projectsId,
-locationsId,
-qaScorecardsId,
-revisionsId,
-qaQuestionId
+qa_question_id
 )
 SELECT 
 '{{ abbreviation }}',
@@ -440,11 +464,11 @@ SELECT
 '{{ questionType }}',
 '{{ tags }}',
 '{{ tuningMetadata }}',
+'{{ locations_id }}',
+'{{ qa_scorecards_id }}',
+'{{ revisions_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ qaScorecardsId }}',
-'{{ revisionsId }}',
-'{{ qaQuestionId }}'
+'{{ qa_question_id }}'
 RETURNING
 name,
 abbreviation,
@@ -457,6 +481,8 @@ predefinedQuestionConfig,
 qaQuestionDataOptions,
 questionBody,
 questionType,
+satisfiesPzi,
+satisfiesPzs,
 tags,
 tuningMetadata,
 updateTime
@@ -468,17 +494,17 @@ updateTime
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: qa_questions
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the qa_questions resource.
+    - name: qa_scorecards_id
+      value: "{{ qa_scorecards_id }}"
+      description: Required parameter for the qa_questions resource.
+    - name: revisions_id
+      value: "{{ revisions_id }}"
+      description: Required parameter for the qa_questions resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the qa_questions resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the qa_questions resource.
-    - name: qaScorecardsId
-      value: "{{ qaScorecardsId }}"
-      description: Required parameter for the qa_questions resource.
-    - name: revisionsId
-      value: "{{ revisionsId }}"
       description: Required parameter for the qa_questions resource.
     - name: abbreviation
       value: "{{ abbreviation }}"
@@ -544,8 +570,8 @@ updateTime
           - "{{ datasetValidationWarnings }}"
         totalValidLabelCount: "{{ totalValidLabelCount }}"
         tuningError: "{{ tuningError }}"
-    - name: qaQuestionId
-      value: "{{ qaQuestionId }}"
+    - name: qa_question_id
+      value: "{{ qa_question_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -580,12 +606,12 @@ data__questionType = '{{ questionType }}',
 data__tags = '{{ tags }}',
 data__tuningMetadata = '{{ tuningMetadata }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND qaScorecardsId = '{{ qaScorecardsId }}' --required
-AND revisionsId = '{{ revisionsId }}' --required
-AND qaQuestionsId = '{{ qaQuestionsId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND qa_scorecards_id = '{{ qa_scorecards_id }}' --required
+AND revisions_id = '{{ revisions_id }}' --required
+AND qa_questions_id = '{{ qa_questions_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 abbreviation,
@@ -598,6 +624,8 @@ predefinedQuestionConfig,
 qaQuestionDataOptions,
 questionBody,
 questionType,
+satisfiesPzi,
+satisfiesPzs,
 tags,
 tuningMetadata,
 updateTime;
@@ -620,11 +648,11 @@ Deletes a QaQuestion.
 
 ```sql
 DELETE FROM google.contactcenterinsights.qa_questions
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND qaScorecardsId = '{{ qaScorecardsId }}' --required
-AND revisionsId = '{{ revisionsId }}' --required
-AND qaQuestionsId = '{{ qaQuestionsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND qa_scorecards_id = '{{ qa_scorecards_id }}' --required
+AND revisions_id = '{{ revisions_id }}' --required
+AND qa_questions_id = '{{ qa_questions_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

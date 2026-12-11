@@ -87,15 +87,15 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_iap_settings"><CopyableCode code="get_iap_settings" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-v1Id"><code>v1Id</code></a></td>
+    <td><a href="#parameter-v_1_id"><code>v_1_id</code></a></td>
     <td></td>
     <td>Gets the IAP settings on a particular IAP protected resource.</td>
 </tr>
 <tr>
     <td><a href="#update_iap_settings"><CopyableCode code="update_iap_settings" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-v1Id"><code>v1Id</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-v_1_id"><code>v_1_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the IAP settings on a particular IAP protected resource. It replaces all fields unless the `update_mask` is set.</td>
 </tr>
 </tbody>
@@ -114,15 +114,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-v1Id">
-    <td><CopyableCode code="v1Id" /></td>
+<tr id="parameter-v_1_id">
+    <td><CopyableCode code="v_1_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: v1Id)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -145,7 +145,7 @@ name,
 accessSettings,
 applicationSettings
 FROM google.iap.iap_settings
-WHERE v1Id = '{{ v1Id }}' -- required
+WHERE v_1_id = '{{ v_1_id }}' -- required
 ;
 ```
 </TabItem>
@@ -171,8 +171,8 @@ data__accessSettings = '{{ accessSettings }}',
 data__applicationSettings = '{{ applicationSettings }}',
 data__name = '{{ name }}'
 WHERE 
-v1Id = '{{ v1Id }}' --required
-AND updateMask = '{{ updateMask}}'
+v_1_id = '{{ v_1_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 accessSettings,

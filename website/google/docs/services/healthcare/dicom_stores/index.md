@@ -137,112 +137,112 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-dicomStoresId"><code>dicomStoresId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-datasets_id"><code>datasets_id</code></a>, <a href="#parameter-dicom_stores_id"><code>dicom_stores_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the specified DICOM store.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-datasets_id"><code>datasets_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists the DICOM stores in the given dataset.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a></td>
-    <td><a href="#parameter-dicomStoreId"><code>dicomStoreId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-datasets_id"><code>datasets_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-dicom_store_id"><code>dicom_store_id</code></a></td>
     <td>Creates a new DICOM store within the parent dataset.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-dicomStoresId"><code>dicomStoresId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-datasets_id"><code>datasets_id</code></a>, <a href="#parameter-dicom_stores_id"><code>dicom_stores_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the specified DICOM store.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-dicomStoresId"><code>dicomStoresId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-datasets_id"><code>datasets_id</code></a>, <a href="#parameter-dicom_stores_id"><code>dicom_stores_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes the specified DICOM store and removes all images that are contained within it.</td>
 </tr>
 <tr>
     <td><a href="#deidentify"><CopyableCode code="deidentify" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-dicomStoresId"><code>dicomStoresId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-dicomStoresId"><code>dicomStoresId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>De-identifies data from the source store and writes it to the destination store. The metadata field type is OperationMetadata. If the request is successful, the response field type is DeidentifyDicomStoreSummary. If errors occur, error is set. The LRO result may still be successful if de-identification fails for some DICOM instances. The output DICOM store will not contain these failed resources. Failed resource totals are tracked in Operation.metadata. Error details are also logged to Cloud Logging (see [Viewing error logs in Cloud Logging](https://cloud.google.com/healthcare/docs/how-tos/logging)).</td>
 </tr>
 <tr>
     <td><a href="#export"><CopyableCode code="export" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-dicomStoresId"><code>dicomStoresId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-dicomStoresId"><code>dicomStoresId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Exports data to the specified destination by copying it from the DICOM store. Errors are also logged to Cloud Logging. For more information, see [Viewing error logs in Cloud Logging](https://cloud.google.com/healthcare/docs/how-tos/logging). The metadata field type is OperationMetadata.</td>
 </tr>
 <tr>
     <td><a href="#import"><CopyableCode code="import" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-dicomStoresId"><code>dicomStoresId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-dicomStoresId"><code>dicomStoresId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Imports data into the DICOM store by copying it from the specified source. Errors are logged to Cloud Logging. For more information, see [Viewing error logs in Cloud Logging](https://cloud.google.com/healthcare/docs/how-tos/logging). The metadata field type is OperationMetadata.</td>
 </tr>
 <tr>
     <td><a href="#retrieve_bulkdata"><CopyableCode code="retrieve_bulkdata" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-dicomStoresId"><code>dicomStoresId</code></a>, <a href="#parameter-studiesId"><code>studiesId</code></a>, <a href="#parameter-seriesId"><code>seriesId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-bulkdataId"><code>bulkdataId</code></a>, <a href="#parameter-bulkdataId1"><code>bulkdataId1</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-dicomStoresId"><code>dicomStoresId</code></a>, <a href="#parameter-studiesId"><code>studiesId</code></a>, <a href="#parameter-seriesId"><code>seriesId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-bulkdataId"><code>bulkdataId</code></a>, <a href="#parameter-bulkdataId1"><code>bulkdataId1</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Returns uncompressed, unencoded bytes representing the referenced bulkdata tag from an instance. See [Retrieve Transaction](https://dicom.nema.org/medical/dicom/current/output/html/part18.html#sect_10.4). For details on the implementation of RetrieveBulkdata, see [Bulkdata resources](https://cloud.google.com/healthcare/docs/dicom#bulkdata-resources) in the Cloud Healthcare API conformance statement. For samples that show how to call RetrieveBulkdata, see [Retrieve bulkdata](https://cloud.google.com/healthcare/docs/how-tos/dicomweb#retrieve-bulkdata).</td>
 </tr>
 <tr>
     <td><a href="#retrieve_frames"><CopyableCode code="retrieve_frames" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-dicomStoresId"><code>dicomStoresId</code></a>, <a href="#parameter-studiesId"><code>studiesId</code></a>, <a href="#parameter-seriesId"><code>seriesId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-framesId"><code>framesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-dicomStoresId"><code>dicomStoresId</code></a>, <a href="#parameter-studiesId"><code>studiesId</code></a>, <a href="#parameter-seriesId"><code>seriesId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-framesId"><code>framesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>RetrieveFrames returns instances associated with the given study, series, SOP Instance UID and frame numbers. See [RetrieveTransaction] (https://dicom.nema.org/medical/dicom/current/output/html/part18.html#sect_10.4&#125;. For details on the implementation of RetrieveFrames, see [DICOM frames](https://cloud.google.com/healthcare/docs/dicom#dicom_frames) in the Cloud Healthcare API conformance statement. For samples that show how to call RetrieveFrames, see [Retrieve DICOM data](https://cloud.google.com/healthcare/docs/how-tos/dicomweb#retrieve-dicom).</td>
 </tr>
 <tr>
     <td><a href="#retrieve_rendered"><CopyableCode code="retrieve_rendered" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-dicomStoresId"><code>dicomStoresId</code></a>, <a href="#parameter-studiesId"><code>studiesId</code></a>, <a href="#parameter-seriesId"><code>seriesId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-framesId"><code>framesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-dicomStoresId"><code>dicomStoresId</code></a>, <a href="#parameter-studiesId"><code>studiesId</code></a>, <a href="#parameter-seriesId"><code>seriesId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-framesId"><code>framesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-viewport"><code>viewport</code></a></td>
     <td>RetrieveRenderedFrames returns instances associated with the given study, series, SOP Instance UID and frame numbers in an acceptable Rendered Media Type. See [RetrieveTransaction] (https://dicom.nema.org/medical/dicom/current/output/html/part18.html#sect_10.4). For details on the implementation of RetrieveRenderedFrames, see [Rendered resources](https://cloud.google.com/healthcare/docs/dicom#rendered_resources) in the Cloud Healthcare API conformance statement. For samples that show how to call RetrieveRenderedFrames, see [Retrieve consumer image formats](https://cloud.google.com/healthcare/docs/how-tos/dicomweb#retrieve-consumer).</td>
 </tr>
 <tr>
     <td><a href="#search_for_instances"><CopyableCode code="search_for_instances" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-dicomStoresId"><code>dicomStoresId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-dicomStoresId"><code>dicomStoresId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>SearchForInstances returns a list of matching instances. See [Search Transaction] (https://dicom.nema.org/medical/dicom/current/output/html/part18.html#sect_10.6). For details on the implementation of SearchForInstances, see [Search transaction](https://cloud.google.com/healthcare/docs/dicom#search_transaction) in the Cloud Healthcare API conformance statement. For samples that show how to call SearchForInstances, see [Search for DICOM data](https://cloud.google.com/healthcare/docs/how-tos/dicomweb#search-dicom).</td>
 </tr>
 <tr>
     <td><a href="#search_for_series"><CopyableCode code="search_for_series" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-dicomStoresId"><code>dicomStoresId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-dicomStoresId"><code>dicomStoresId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>SearchForSeries returns a list of matching series. See [Search Transaction] (https://dicom.nema.org/medical/dicom/current/output/html/part18.html#sect_10.6). For details on the implementation of SearchForSeries, see [Search transaction](https://cloud.google.com/healthcare/docs/dicom#search_transaction) in the Cloud Healthcare API conformance statement. For samples that show how to call SearchForSeries, see [Search for DICOM data](https://cloud.google.com/healthcare/docs/how-tos/dicomweb#search-dicom).</td>
 </tr>
 <tr>
     <td><a href="#search_for_studies"><CopyableCode code="search_for_studies" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-dicomStoresId"><code>dicomStoresId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-dicomStoresId"><code>dicomStoresId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>SearchForStudies returns a list of matching studies. See [Search Transaction] (https://dicom.nema.org/medical/dicom/current/output/html/part18.html#sect_10.6). For details on the implementation of SearchForStudies, see [Search transaction](https://cloud.google.com/healthcare/docs/dicom#search_transaction) in the Cloud Healthcare API conformance statement. For samples that show how to call SearchForStudies, see [Search for DICOM data](https://cloud.google.com/healthcare/docs/how-tos/dicomweb#search-dicom).</td>
 </tr>
 <tr>
     <td><a href="#set_blob_storage_settings"><CopyableCode code="set_blob_storage_settings" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-dicomStoresId"><code>dicomStoresId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-dicomStoresId"><code>dicomStoresId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>SetBlobStorageSettings sets the blob storage settings of the specified resources.</td>
 </tr>
 <tr>
     <td><a href="#store_instances"><CopyableCode code="store_instances" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-dicomStoresId"><code>dicomStoresId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-datasetsId"><code>datasetsId</code></a>, <a href="#parameter-dicomStoresId"><code>dicomStoresId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>StoreInstances stores DICOM instances associated with study instance unique identifiers (SUID). See [Store Transaction] (https://dicom.nema.org/medical/dicom/current/output/html/part18.html#sect_10.5). For details on the implementation of StoreInstances, see [Store transaction](https://cloud.google.com/healthcare/docs/dicom#store_transaction) in the Cloud Healthcare API conformance statement. For samples that show how to call StoreInstances, see [Store DICOM data](https://cloud.google.com/healthcare/docs/how-tos/dicomweb#store-dicom).</td>
 </tr>
@@ -277,10 +277,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-datasets_id">
+    <td><CopyableCode code="datasets_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: datasetsId)</td>
+</tr>
 <tr id="parameter-dicomStoresId">
     <td><CopyableCode code="dicomStoresId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-dicom_stores_id">
+    <td><CopyableCode code="dicom_stores_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: dicomStoresId)</td>
 </tr>
 <tr id="parameter-framesId">
     <td><CopyableCode code="framesId" /></td>
@@ -297,10 +307,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-seriesId">
     <td><CopyableCode code="seriesId" /></td>
@@ -312,30 +327,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-dicomStoreId">
-    <td><CopyableCode code="dicomStoreId" /></td>
+<tr id="parameter-dicom_store_id">
+    <td><CopyableCode code="dicom_store_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: dicomStoreId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 <tr id="parameter-viewport">
     <td><CopyableCode code="viewport" /></td>
@@ -366,10 +381,10 @@ notificationConfig,
 notificationConfigs,
 streamConfigs
 FROM google.healthcare.dicom_stores
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND datasetsId = '{{ datasetsId }}' -- required
-AND dicomStoresId = '{{ dicomStoresId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND datasets_id = '{{ datasets_id }}' -- required
+AND dicom_stores_id = '{{ dicom_stores_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -385,12 +400,12 @@ notificationConfig,
 notificationConfigs,
 streamConfigs
 FROM google.healthcare.dicom_stores
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND datasetsId = '{{ datasetsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND datasets_id = '{{ datasets_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -417,10 +432,10 @@ data__name,
 data__notificationConfig,
 data__notificationConfigs,
 data__streamConfigs,
+locations_id,
+datasets_id,
 projectsId,
-locationsId,
-datasetsId,
-dicomStoreId
+dicom_store_id
 )
 SELECT 
 '{{ labels }}',
@@ -428,10 +443,10 @@ SELECT
 '{{ notificationConfig }}',
 '{{ notificationConfigs }}',
 '{{ streamConfigs }}',
+'{{ locations_id }}',
+'{{ datasets_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ datasetsId }}',
-'{{ dicomStoreId }}'
+'{{ dicom_store_id }}'
 RETURNING
 name,
 labels,
@@ -446,14 +461,14 @@ streamConfigs
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: dicom_stores
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the dicom_stores resource.
+    - name: datasets_id
+      value: "{{ datasets_id }}"
+      description: Required parameter for the dicom_stores resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the dicom_stores resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the dicom_stores resource.
-    - name: datasetsId
-      value: "{{ datasetsId }}"
       description: Required parameter for the dicom_stores resource.
     - name: labels
       value: "{{ labels }}"
@@ -485,8 +500,8 @@ streamConfigs
             schemaJson: "{{ schemaJson }}"
             tableUri: "{{ tableUri }}"
             writeDisposition: "{{ writeDisposition }}"
-    - name: dicomStoreId
-      value: "{{ dicomStoreId }}"
+    - name: dicom_store_id
+      value: "{{ dicom_store_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -514,11 +529,11 @@ data__notificationConfig = '{{ notificationConfig }}',
 data__notificationConfigs = '{{ notificationConfigs }}',
 data__streamConfigs = '{{ streamConfigs }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND datasetsId = '{{ datasetsId }}' --required
-AND dicomStoresId = '{{ dicomStoresId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND datasets_id = '{{ datasets_id }}' --required
+AND dicom_stores_id = '{{ dicom_stores_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 labels,
@@ -544,10 +559,10 @@ Deletes the specified DICOM store and removes all images that are contained with
 
 ```sql
 DELETE FROM google.healthcare.dicom_stores
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND datasetsId = '{{ datasetsId }}' --required
-AND dicomStoresId = '{{ dicomStoresId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND datasets_id = '{{ datasets_id }}' --required
+AND dicom_stores_id = '{{ dicom_stores_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -555,6 +570,8 @@ AND dicomStoresId = '{{ dicomStoresId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="deidentify"
@@ -578,10 +595,10 @@ De-identifies data from the source store and writes it to the destination store.
 
 ```sql
 EXEC google.healthcare.dicom_stores.deidentify 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @datasetsId='{{ datasetsId }}' --required, 
-@dicomStoresId='{{ dicomStoresId }}' --required 
+@dicomStoresId='{{ dicomStoresId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "config": "{{ config }}", 
@@ -598,13 +615,14 @@ Exports data to the specified destination by copying it from the DICOM store. Er
 
 ```sql
 EXEC google.healthcare.dicom_stores.export 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @datasetsId='{{ datasetsId }}' --required, 
-@dicomStoresId='{{ dicomStoresId }}' --required 
+@dicomStoresId='{{ dicomStoresId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "bigqueryDestination": "{{ bigqueryDestination }}", 
+"filterConfig": "{{ filterConfig }}", 
 "gcsDestination": "{{ gcsDestination }}"
 }'
 ;
@@ -616,10 +634,10 @@ Imports data into the DICOM store by copying it from the specified source. Error
 
 ```sql
 EXEC google.healthcare.dicom_stores.import 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @datasetsId='{{ datasetsId }}' --required, 
-@dicomStoresId='{{ dicomStoresId }}' --required 
+@dicomStoresId='{{ dicomStoresId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "blobStorageSettings": "{{ blobStorageSettings }}", 
@@ -634,7 +652,6 @@ Returns uncompressed, unencoded bytes representing the referenced bulkdata tag f
 
 ```sql
 EXEC google.healthcare.dicom_stores.retrieve_bulkdata 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @datasetsId='{{ datasetsId }}' --required, 
 @dicomStoresId='{{ dicomStoresId }}' --required, 
@@ -642,7 +659,8 @@ EXEC google.healthcare.dicom_stores.retrieve_bulkdata
 @seriesId='{{ seriesId }}' --required, 
 @instancesId='{{ instancesId }}' --required, 
 @bulkdataId='{{ bulkdataId }}' --required, 
-@bulkdataId1='{{ bulkdataId1 }}' --required
+@bulkdataId1='{{ bulkdataId1 }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -652,14 +670,14 @@ RetrieveFrames returns instances associated with the given study, series, SOP In
 
 ```sql
 EXEC google.healthcare.dicom_stores.retrieve_frames 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @datasetsId='{{ datasetsId }}' --required, 
 @dicomStoresId='{{ dicomStoresId }}' --required, 
 @studiesId='{{ studiesId }}' --required, 
 @seriesId='{{ seriesId }}' --required, 
 @instancesId='{{ instancesId }}' --required, 
-@framesId='{{ framesId }}' --required
+@framesId='{{ framesId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -669,7 +687,6 @@ RetrieveRenderedFrames returns instances associated with the given study, series
 
 ```sql
 EXEC google.healthcare.dicom_stores.retrieve_rendered 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @datasetsId='{{ datasetsId }}' --required, 
 @dicomStoresId='{{ dicomStoresId }}' --required, 
@@ -677,6 +694,7 @@ EXEC google.healthcare.dicom_stores.retrieve_rendered
 @seriesId='{{ seriesId }}' --required, 
 @instancesId='{{ instancesId }}' --required, 
 @framesId='{{ framesId }}' --required, 
+@projectsId='{{ projectsId }}' --required, 
 @viewport='{{ viewport }}'
 ;
 ```
@@ -687,10 +705,10 @@ SearchForInstances returns a list of matching instances. See [Search Transaction
 
 ```sql
 EXEC google.healthcare.dicom_stores.search_for_instances 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @datasetsId='{{ datasetsId }}' --required, 
-@dicomStoresId='{{ dicomStoresId }}' --required
+@dicomStoresId='{{ dicomStoresId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -700,10 +718,10 @@ SearchForSeries returns a list of matching series. See [Search Transaction] (htt
 
 ```sql
 EXEC google.healthcare.dicom_stores.search_for_series 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @datasetsId='{{ datasetsId }}' --required, 
-@dicomStoresId='{{ dicomStoresId }}' --required
+@dicomStoresId='{{ dicomStoresId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -713,10 +731,10 @@ SearchForStudies returns a list of matching studies. See [Search Transaction] (h
 
 ```sql
 EXEC google.healthcare.dicom_stores.search_for_studies 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @datasetsId='{{ datasetsId }}' --required, 
-@dicomStoresId='{{ dicomStoresId }}' --required
+@dicomStoresId='{{ dicomStoresId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -726,10 +744,10 @@ SetBlobStorageSettings sets the blob storage settings of the specified resources
 
 ```sql
 EXEC google.healthcare.dicom_stores.set_blob_storage_settings 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @datasetsId='{{ datasetsId }}' --required, 
-@dicomStoresId='{{ dicomStoresId }}' --required 
+@dicomStoresId='{{ dicomStoresId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "blobStorageSettings": "{{ blobStorageSettings }}", 
@@ -744,10 +762,10 @@ StoreInstances stores DICOM instances associated with study instance unique iden
 
 ```sql
 EXEC google.healthcare.dicom_stores.store_instances 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @datasetsId='{{ datasetsId }}' --required, 
-@dicomStoresId='{{ dicomStoresId }}' --required 
+@dicomStoresId='{{ dicomStoresId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "contentType": "{{ contentType }}", 

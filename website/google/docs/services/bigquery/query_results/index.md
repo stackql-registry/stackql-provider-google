@@ -132,8 +132,8 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_query_results"><CopyableCode code="get_query_results" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-jobId"><code>jobId</code></a></td>
-    <td><a href="#parameter-formatOptions.timestampOutputFormat"><code>formatOptions.timestampOutputFormat</code></a>, <a href="#parameter-formatOptions.useInt64Timestamp"><code>formatOptions.useInt64Timestamp</code></a>, <a href="#parameter-location"><code>location</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-startIndex"><code>startIndex</code></a>, <a href="#parameter-timeoutMs"><code>timeoutMs</code></a></td>
+    <td><a href="#parameter-job_id"><code>job_id</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
+    <td><a href="#parameter-format_options.timestamp_output_format"><code>format_options.timestamp_output_format</code></a>, <a href="#parameter-format_options.use_int_64_timestamp"><code>format_options.use_int_64_timestamp</code></a>, <a href="#parameter-location"><code>location</code></a>, <a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-start_index"><code>start_index</code></a>, <a href="#parameter-timeout_ms"><code>timeout_ms</code></a></td>
     <td>RPC to get the results of a query job. # IAM Permissions Requires the following IAM permission(s) to use this method: - `bigquery.jobs.get` on the job. - `bigquery.tables.getData` on the destination table. If the user matches the creator of the job, the following IAM permission(s) are required instead: - `bigquery.jobs.create` on the project. - `bigquery.tables.getData` on the destination table.</td>
 </tr>
 </tbody>
@@ -152,50 +152,50 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-jobId">
-    <td><CopyableCode code="jobId" /></td>
+<tr id="parameter-job_id">
+    <td><CopyableCode code="job_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: jobId)</td>
 </tr>
 <tr id="parameter-projectId">
     <td><CopyableCode code="projectId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-formatOptions.timestampOutputFormat">
-    <td><CopyableCode code="formatOptions.timestampOutputFormat" /></td>
+<tr id="parameter-format_options.timestamp_output_format">
+    <td><CopyableCode code="format_options.timestamp_output_format" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: formatOptions.timestampOutputFormat)</td>
 </tr>
-<tr id="parameter-formatOptions.useInt64Timestamp">
-    <td><CopyableCode code="formatOptions.useInt64Timestamp" /></td>
+<tr id="parameter-format_options.use_int_64_timestamp">
+    <td><CopyableCode code="format_options.use_int_64_timestamp" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: formatOptions.useInt64Timestamp)</td>
 </tr>
 <tr id="parameter-location">
     <td><CopyableCode code="location" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
     <td><code>integer (uint32)</code></td>
-    <td></td>
+    <td> (wire: maxResults)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-startIndex">
-    <td><CopyableCode code="startIndex" /></td>
+<tr id="parameter-start_index">
+    <td><CopyableCode code="start_index" /></td>
     <td><code>string (uint64)</code></td>
-    <td></td>
+    <td> (wire: startIndex)</td>
 </tr>
-<tr id="parameter-timeoutMs">
-    <td><CopyableCode code="timeoutMs" /></td>
+<tr id="parameter-timeout_ms">
+    <td><CopyableCode code="timeout_ms" /></td>
     <td><code>integer (uint32)</code></td>
-    <td></td>
+    <td> (wire: timeoutMs)</td>
 </tr>
 </tbody>
 </table>
@@ -227,15 +227,15 @@ schema,
 totalBytesProcessed,
 totalRows
 FROM google.bigquery.query_results
-WHERE projectId = '{{ projectId }}' -- required
-AND jobId = '{{ jobId }}' -- required
-AND formatOptions.timestampOutputFormat = '{{ formatOptions.timestampOutputFormat }}'
-AND formatOptions.useInt64Timestamp = '{{ formatOptions.useInt64Timestamp }}'
+WHERE job_id = '{{ job_id }}' -- required
+AND projectId = '{{ projectId }}' -- required
+AND format_options.timestamp_output_format = '{{ format_options.timestamp_output_format }}'
+AND format_options.use_int_64_timestamp = '{{ format_options.use_int_64_timestamp }}'
 AND location = '{{ location }}'
-AND maxResults = '{{ maxResults }}'
-AND pageToken = '{{ pageToken }}'
-AND startIndex = '{{ startIndex }}'
-AND timeoutMs = '{{ timeoutMs }}'
+AND max_results = '{{ max_results }}'
+AND page_token = '{{ page_token }}'
+AND start_index = '{{ start_index }}'
+AND timeout_ms = '{{ timeout_ms }}'
 ;
 ```
 </TabItem>

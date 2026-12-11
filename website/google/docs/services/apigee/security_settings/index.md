@@ -82,15 +82,15 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_get_security_settings"><CopyableCode code="organizations_get_security_settings" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
     <td></td>
     <td>GetSecuritySettings gets the security settings for API Security.</td>
 </tr>
 <tr>
     <td><a href="#organizations_update_security_settings"><CopyableCode code="organizations_update_security_settings" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>UpdateSecuritySettings updates the current security settings for API Security.</td>
 </tr>
 </tbody>
@@ -109,15 +109,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -139,7 +139,7 @@ SELECT
 name,
 mlRetrainingFeedbackEnabled
 FROM google.apigee.security_settings
-WHERE organizationsId = '{{ organizationsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
 ;
 ```
 </TabItem>
@@ -164,8 +164,8 @@ SET
 data__mlRetrainingFeedbackEnabled = {{ mlRetrainingFeedbackEnabled }},
 data__name = '{{ name }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND updateMask = '{{ updateMask}}'
+organizations_id = '{{ organizations_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 mlRetrainingFeedbackEnabled;

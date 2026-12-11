@@ -80,21 +80,21 @@ The following methods are available for this resource:
     <td><a href="#download"><CopyableCode code="download" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-bucket"><code>bucket</code></a>, <a href="#parameter-object"><code>object</code></a></td>
-    <td><a href="#parameter-generation"><code>generation</code></a>, <a href="#parameter-ifGenerationMatch"><code>ifGenerationMatch</code></a>, <a href="#parameter-ifGenerationNotMatch"><code>ifGenerationNotMatch</code></a>, <a href="#parameter-ifMetagenerationMatch"><code>ifMetagenerationMatch</code></a>, <a href="#parameter-ifMetagenerationNotMatch"><code>ifMetagenerationNotMatch</code></a>, <a href="#parameter-projection"><code>projection</code></a>, <a href="#parameter-restoreToken"><code>restoreToken</code></a>, <a href="#parameter-softDeleted"><code>softDeleted</code></a>, <a href="#parameter-userProject"><code>userProject</code></a></td>
+    <td><a href="#parameter-generation"><code>generation</code></a>, <a href="#parameter-if_generation_match"><code>if_generation_match</code></a>, <a href="#parameter-if_generation_not_match"><code>if_generation_not_match</code></a>, <a href="#parameter-if_metageneration_match"><code>if_metageneration_match</code></a>, <a href="#parameter-if_metageneration_not_match"><code>if_metageneration_not_match</code></a>, <a href="#parameter-projection"><code>projection</code></a>, <a href="#parameter-restore_token"><code>restore_token</code></a>, <a href="#parameter-soft_deleted"><code>soft_deleted</code></a>, <a href="#parameter-user_project"><code>user_project</code></a></td>
     <td>Downloads the content of an object as text and returns it in the contents field. Text (non-binary) objects only: content is read as a string, so binary object content is unsupported and may be mangled (base64 encoding is not supported). Object names containing slashes must be URL-encoded in the object parameter (for example env%2Fterraform.tfstate), as with the objects get method.</td>
 </tr>
 <tr>
     <td><a href="#upload"><CopyableCode code="upload" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-bucket"><code>bucket</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-data__contents"><code>data__contents</code></a></td>
-    <td><a href="#parameter-contentEncoding"><code>contentEncoding</code></a>, <a href="#parameter-ifGenerationMatch"><code>ifGenerationMatch</code></a>, <a href="#parameter-ifGenerationNotMatch"><code>ifGenerationNotMatch</code></a>, <a href="#parameter-ifMetagenerationMatch"><code>ifMetagenerationMatch</code></a>, <a href="#parameter-ifMetagenerationNotMatch"><code>ifMetagenerationNotMatch</code></a>, <a href="#parameter-kmsKeyName"><code>kmsKeyName</code></a>, <a href="#parameter-predefinedAcl"><code>predefinedAcl</code></a>, <a href="#parameter-projection"><code>projection</code></a>, <a href="#parameter-userProject"><code>userProject</code></a></td>
+    <td><a href="#parameter-content_encoding"><code>content_encoding</code></a>, <a href="#parameter-if_generation_match"><code>if_generation_match</code></a>, <a href="#parameter-if_generation_not_match"><code>if_generation_not_match</code></a>, <a href="#parameter-if_metageneration_match"><code>if_metageneration_match</code></a>, <a href="#parameter-if_metageneration_not_match"><code>if_metageneration_not_match</code></a>, <a href="#parameter-kms_key_name"><code>kms_key_name</code></a>, <a href="#parameter-predefined_acl"><code>predefined_acl</code></a>, <a href="#parameter-projection"><code>projection</code></a>, <a href="#parameter-user_project"><code>user_project</code></a></td>
     <td>Uploads object content provided as a text string in the contents field, creating the object or overwriting the content of an existing object (use ifGenerationMatch = 0 for a create-only conditional write). Text (non-binary) content only: binary content is unsupported and may be mangled (base64 encoding is not supported). When the content is itself valid JSON (for example a terraform.tfstate file), wrap the value in the string() function - for example data__contents = string('&#123;...&#125;') - to store it byte-for-byte; without string() the stackql parser interprets valid JSON values as objects and the content is stored as normalized (compact) JSON.</td>
 </tr>
 <tr>
     <td><a href="#upload"><CopyableCode code="upload" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-bucket"><code>bucket</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-data__contents"><code>data__contents</code></a></td>
-    <td><a href="#parameter-contentEncoding"><code>contentEncoding</code></a>, <a href="#parameter-ifGenerationMatch"><code>ifGenerationMatch</code></a>, <a href="#parameter-ifGenerationNotMatch"><code>ifGenerationNotMatch</code></a>, <a href="#parameter-ifMetagenerationMatch"><code>ifMetagenerationMatch</code></a>, <a href="#parameter-ifMetagenerationNotMatch"><code>ifMetagenerationNotMatch</code></a>, <a href="#parameter-kmsKeyName"><code>kmsKeyName</code></a>, <a href="#parameter-predefinedAcl"><code>predefinedAcl</code></a>, <a href="#parameter-projection"><code>projection</code></a>, <a href="#parameter-userProject"><code>userProject</code></a></td>
+    <td><a href="#parameter-content_encoding"><code>content_encoding</code></a>, <a href="#parameter-if_generation_match"><code>if_generation_match</code></a>, <a href="#parameter-if_generation_not_match"><code>if_generation_not_match</code></a>, <a href="#parameter-if_metageneration_match"><code>if_metageneration_match</code></a>, <a href="#parameter-if_metageneration_not_match"><code>if_metageneration_not_match</code></a>, <a href="#parameter-kms_key_name"><code>kms_key_name</code></a>, <a href="#parameter-predefined_acl"><code>predefined_acl</code></a>, <a href="#parameter-projection"><code>projection</code></a>, <a href="#parameter-user_project"><code>user_project</code></a></td>
     <td>Uploads object content provided as a text string in the contents field, creating the object or overwriting the content of an existing object (use ifGenerationMatch = 0 for a create-only conditional write). Text (non-binary) content only: binary content is unsupported and may be mangled (base64 encoding is not supported). When the content is itself valid JSON (for example a terraform.tfstate file), wrap the value in the string() function - for example data__contents = string('&#123;...&#125;') - to store it byte-for-byte; without string() the stackql parser interprets valid JSON values as objects and the content is stored as normalized (compact) JSON.</td>
 </tr>
 </tbody>
@@ -128,65 +128,65 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-contentEncoding">
-    <td><CopyableCode code="contentEncoding" /></td>
+<tr id="parameter-content_encoding">
+    <td><CopyableCode code="content_encoding" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: contentEncoding)</td>
 </tr>
 <tr id="parameter-generation">
     <td><CopyableCode code="generation" /></td>
     <td><code>string (int64)</code></td>
     <td></td>
 </tr>
-<tr id="parameter-ifGenerationMatch">
-    <td><CopyableCode code="ifGenerationMatch" /></td>
+<tr id="parameter-if_generation_match">
+    <td><CopyableCode code="if_generation_match" /></td>
     <td><code>string (int64)</code></td>
-    <td></td>
+    <td> (wire: ifGenerationMatch)</td>
 </tr>
-<tr id="parameter-ifGenerationNotMatch">
-    <td><CopyableCode code="ifGenerationNotMatch" /></td>
+<tr id="parameter-if_generation_not_match">
+    <td><CopyableCode code="if_generation_not_match" /></td>
     <td><code>string (int64)</code></td>
-    <td></td>
+    <td> (wire: ifGenerationNotMatch)</td>
 </tr>
-<tr id="parameter-ifMetagenerationMatch">
-    <td><CopyableCode code="ifMetagenerationMatch" /></td>
+<tr id="parameter-if_metageneration_match">
+    <td><CopyableCode code="if_metageneration_match" /></td>
     <td><code>string (int64)</code></td>
-    <td></td>
+    <td> (wire: ifMetagenerationMatch)</td>
 </tr>
-<tr id="parameter-ifMetagenerationNotMatch">
-    <td><CopyableCode code="ifMetagenerationNotMatch" /></td>
+<tr id="parameter-if_metageneration_not_match">
+    <td><CopyableCode code="if_metageneration_not_match" /></td>
     <td><code>string (int64)</code></td>
-    <td></td>
+    <td> (wire: ifMetagenerationNotMatch)</td>
 </tr>
-<tr id="parameter-kmsKeyName">
-    <td><CopyableCode code="kmsKeyName" /></td>
+<tr id="parameter-kms_key_name">
+    <td><CopyableCode code="kms_key_name" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: kmsKeyName)</td>
 </tr>
-<tr id="parameter-predefinedAcl">
-    <td><CopyableCode code="predefinedAcl" /></td>
+<tr id="parameter-predefined_acl">
+    <td><CopyableCode code="predefined_acl" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: predefinedAcl)</td>
 </tr>
 <tr id="parameter-projection">
     <td><CopyableCode code="projection" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-restoreToken">
-    <td><CopyableCode code="restoreToken" /></td>
+<tr id="parameter-restore_token">
+    <td><CopyableCode code="restore_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: restoreToken)</td>
 </tr>
-<tr id="parameter-softDeleted">
-    <td><CopyableCode code="softDeleted" /></td>
+<tr id="parameter-soft_deleted">
+    <td><CopyableCode code="soft_deleted" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: softDeleted)</td>
 </tr>
-<tr id="parameter-userProject">
-    <td><CopyableCode code="userProject" /></td>
+<tr id="parameter-user_project">
+    <td><CopyableCode code="user_project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: userProject)</td>
 </tr>
 </tbody>
 </table>
@@ -210,14 +210,14 @@ FROM google.storage.objects_content
 WHERE bucket = '{{ bucket }}' -- required
 AND object = '{{ object }}' -- required
 AND generation = '{{ generation }}'
-AND ifGenerationMatch = '{{ ifGenerationMatch }}'
-AND ifGenerationNotMatch = '{{ ifGenerationNotMatch }}'
-AND ifMetagenerationMatch = '{{ ifMetagenerationMatch }}'
-AND ifMetagenerationNotMatch = '{{ ifMetagenerationNotMatch }}'
+AND if_generation_match = '{{ if_generation_match }}'
+AND if_generation_not_match = '{{ if_generation_not_match }}'
+AND if_metageneration_match = '{{ if_metageneration_match }}'
+AND if_metageneration_not_match = '{{ if_metageneration_not_match }}'
 AND projection = '{{ projection }}'
-AND restoreToken = '{{ restoreToken }}'
-AND softDeleted = '{{ softDeleted }}'
-AND userProject = '{{ userProject }}'
+AND restore_token = '{{ restore_token }}'
+AND soft_deleted = '{{ soft_deleted }}'
+AND user_project = '{{ user_project }}'
 ;
 ```
 </TabItem>
@@ -242,29 +242,29 @@ INSERT INTO google.storage.objects_content (
 data__contents,
 bucket,
 name,
-contentEncoding,
-ifGenerationMatch,
-ifGenerationNotMatch,
-ifMetagenerationMatch,
-ifMetagenerationNotMatch,
-kmsKeyName,
-predefinedAcl,
+content_encoding,
+if_generation_match,
+if_generation_not_match,
+if_metageneration_match,
+if_metageneration_not_match,
+kms_key_name,
+predefined_acl,
 projection,
-userProject
+user_project
 )
 SELECT 
 '{{ contents }}' /* required */,
 '{{ bucket }}',
 '{{ name }}',
-'{{ contentEncoding }}',
-'{{ ifGenerationMatch }}',
-'{{ ifGenerationNotMatch }}',
-'{{ ifMetagenerationMatch }}',
-'{{ ifMetagenerationNotMatch }}',
-'{{ kmsKeyName }}',
-'{{ predefinedAcl }}',
+'{{ content_encoding }}',
+'{{ if_generation_match }}',
+'{{ if_generation_not_match }}',
+'{{ if_metageneration_match }}',
+'{{ if_metageneration_not_match }}',
+'{{ kms_key_name }}',
+'{{ predefined_acl }}',
 '{{ projection }}',
-'{{ userProject }}'
+'{{ user_project }}'
 RETURNING
 id,
 name,
@@ -303,7 +303,8 @@ timeCreated,
 timeDeleted,
 timeFinalized,
 timeStorageClassUpdated,
-updated
+updated,
+zonalAvailabilityInfo
 ;
 ```
 </TabItem>
@@ -322,24 +323,24 @@ updated
       value: "{{ contents }}"
       description: |
         The text content of the object. Text (non-binary) content only.
-    - name: contentEncoding
-      value: "{{ contentEncoding }}"
-    - name: ifGenerationMatch
-      value: "{{ ifGenerationMatch }}"
-    - name: ifGenerationNotMatch
-      value: "{{ ifGenerationNotMatch }}"
-    - name: ifMetagenerationMatch
-      value: "{{ ifMetagenerationMatch }}"
-    - name: ifMetagenerationNotMatch
-      value: "{{ ifMetagenerationNotMatch }}"
-    - name: kmsKeyName
-      value: "{{ kmsKeyName }}"
-    - name: predefinedAcl
-      value: "{{ predefinedAcl }}"
+    - name: content_encoding
+      value: "{{ content_encoding }}"
+    - name: if_generation_match
+      value: "{{ if_generation_match }}"
+    - name: if_generation_not_match
+      value: "{{ if_generation_not_match }}"
+    - name: if_metageneration_match
+      value: "{{ if_metageneration_match }}"
+    - name: if_metageneration_not_match
+      value: "{{ if_metageneration_not_match }}"
+    - name: kms_key_name
+      value: "{{ kms_key_name }}"
+    - name: predefined_acl
+      value: "{{ predefined_acl }}"
     - name: projection
       value: "{{ projection }}"
-    - name: userProject
-      value: "{{ userProject }}"
+    - name: user_project
+      value: "{{ user_project }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -366,15 +367,15 @@ WHERE
 bucket = '{{ bucket }}' --required
 AND name = '{{ name }}' --required
 AND data__contents = '{{ contents }}' --required
-AND contentEncoding = '{{ contentEncoding}}'
-AND ifGenerationMatch = '{{ ifGenerationMatch}}'
-AND ifGenerationNotMatch = '{{ ifGenerationNotMatch}}'
-AND ifMetagenerationMatch = '{{ ifMetagenerationMatch}}'
-AND ifMetagenerationNotMatch = '{{ ifMetagenerationNotMatch}}'
-AND kmsKeyName = '{{ kmsKeyName}}'
-AND predefinedAcl = '{{ predefinedAcl}}'
+AND content_encoding = '{{ content_encoding}}'
+AND if_generation_match = '{{ if_generation_match}}'
+AND if_generation_not_match = '{{ if_generation_not_match}}'
+AND if_metageneration_match = '{{ if_metageneration_match}}'
+AND if_metageneration_not_match = '{{ if_metageneration_not_match}}'
+AND kms_key_name = '{{ kms_key_name}}'
+AND predefined_acl = '{{ predefined_acl}}'
 AND projection = '{{ projection}}'
-AND userProject = '{{ userProject}}'
+AND user_project = '{{ user_project}}'
 RETURNING
 id,
 name,
@@ -413,7 +414,8 @@ timeCreated,
 timeDeleted,
 timeFinalized,
 timeStorageClassUpdated,
-updated;
+updated,
+zonalAvailabilityInfo;
 ```
 </TabItem>
 </Tabs>

@@ -82,15 +82,15 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_security_settings"><CopyableCode code="get_security_settings" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-groupsId"><code>groupsId</code></a></td>
-    <td><a href="#parameter-readMask"><code>readMask</code></a></td>
+    <td><a href="#parameter-groups_id"><code>groups_id</code></a></td>
+    <td><a href="#parameter-read_mask"><code>read_mask</code></a></td>
     <td>Get Security Settings</td>
 </tr>
 <tr>
     <td><a href="#update_security_settings"><CopyableCode code="update_security_settings" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-groupsId"><code>groupsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-groups_id"><code>groups_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Update Security Settings</td>
 </tr>
 </tbody>
@@ -109,20 +109,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-groupsId">
-    <td><CopyableCode code="groupsId" /></td>
+<tr id="parameter-groups_id">
+    <td><CopyableCode code="groups_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: groupsId)</td>
 </tr>
-<tr id="parameter-readMask">
-    <td><CopyableCode code="readMask" /></td>
+<tr id="parameter-read_mask">
+    <td><CopyableCode code="read_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: readMask)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -144,8 +144,8 @@ SELECT
 name,
 memberRestriction
 FROM google.cloudidentity.groups_security_settings
-WHERE groupsId = '{{ groupsId }}' -- required
-AND readMask = '{{ readMask }}'
+WHERE groups_id = '{{ groups_id }}' -- required
+AND read_mask = '{{ read_mask }}'
 ;
 ```
 </TabItem>
@@ -169,8 +169,8 @@ UPDATE google.cloudidentity.groups_security_settings
 SET 
 data__memberRestriction = '{{ memberRestriction }}'
 WHERE 
-groupsId = '{{ groupsId }}' --required
-AND updateMask = '{{ updateMask}}'
+groups_id = '{{ groups_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,

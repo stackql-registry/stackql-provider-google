@@ -81,9 +81,14 @@ The following fields are returned by `SELECT` queries:
     <td>Set to true to make the table protected against data loss. i.e. deleting the following resources through Admin APIs are prohibited: * The table. * The column families in the table. * The instance containing the table. Note one can still delete the data stored in the table through Data APIs.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="effectiveAutomatedBackupPolicy" /></td>
+    <td><code>object</code></td>
+    <td>Output only. The effective automated backup policy applied to the table. This represents the policy actually in effect, which may be a system-default policy if the user has not explicitly configured one. Views: `SCHEMA_VIEW`, `FULL`. (id: AutomatedBackupPolicy)</td>
+</tr>
+<tr>
     <td><CopyableCode code="granularity" /></td>
     <td><code>string</code></td>
-    <td>Immutable. The granularity at which timestamps are stored in this table. Timestamps not matching the granularity will be rejected. If unspecified at creation time, the value will be set to `MILLIS`. Views: `SCHEMA_VIEW`, `FULL`. (TIMESTAMP_GRANULARITY_UNSPECIFIED, MILLIS)</td>
+    <td>Immutable. The granularity at which timestamps are stored in this table. Timestamps not matching the granularity will be rejected. If unspecified at creation time, the value will be set to `MILLIS`. Views: `SCHEMA_VIEW`, `FULL`. (TIMESTAMP_GRANULARITY_UNSPECIFIED, MILLIS, MICROS)</td>
 </tr>
 <tr>
     <td><CopyableCode code="restoreInfo" /></td>
@@ -150,9 +155,14 @@ The following fields are returned by `SELECT` queries:
     <td>Set to true to make the table protected against data loss. i.e. deleting the following resources through Admin APIs are prohibited: * The table. * The column families in the table. * The instance containing the table. Note one can still delete the data stored in the table through Data APIs.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="effectiveAutomatedBackupPolicy" /></td>
+    <td><code>object</code></td>
+    <td>Output only. The effective automated backup policy applied to the table. This represents the policy actually in effect, which may be a system-default policy if the user has not explicitly configured one. Views: `SCHEMA_VIEW`, `FULL`. (id: AutomatedBackupPolicy)</td>
+</tr>
+<tr>
     <td><CopyableCode code="granularity" /></td>
     <td><code>string</code></td>
-    <td>Immutable. The granularity at which timestamps are stored in this table. Timestamps not matching the granularity will be rejected. If unspecified at creation time, the value will be set to `MILLIS`. Views: `SCHEMA_VIEW`, `FULL`. (TIMESTAMP_GRANULARITY_UNSPECIFIED, MILLIS)</td>
+    <td>Immutable. The granularity at which timestamps are stored in this table. Timestamps not matching the granularity will be rejected. If unspecified at creation time, the value will be set to `MILLIS`. Views: `SCHEMA_VIEW`, `FULL`. (TIMESTAMP_GRANULARITY_UNSPECIFIED, MILLIS, MICROS)</td>
 </tr>
 <tr>
     <td><CopyableCode code="restoreInfo" /></td>
@@ -197,77 +207,77 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-tablesId"><code>tablesId</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-tables_id"><code>tables_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-view"><code>view</code></a></td>
     <td>Gets metadata information about the specified table.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-view"><code>view</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-view"><code>view</code></a></td>
     <td>Lists all tables served from a specified instance.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates a new table in the specified instance. The table can be created with a full set of initial column families, specified in the request.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-tablesId"><code>tablesId</code></a></td>
-    <td><a href="#parameter-ignoreWarnings"><code>ignoreWarnings</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-tables_id"><code>tables_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-ignore_warnings"><code>ignore_warnings</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a specified table.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-tablesId"><code>tablesId</code></a></td>
+    <td><a href="#parameter-instances_id"><code>instances_id</code></a>, <a href="#parameter-tables_id"><code>tables_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Permanently deletes a specified table and all of its data.</td>
 </tr>
 <tr>
     <td><a href="#check_consistency"><CopyableCode code="check_consistency" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-tablesId"><code>tablesId</code></a></td>
+    <td><a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-tablesId"><code>tablesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Checks replication consistency based on a consistency token, that is, if replication has caught up based on the conditions specified in the token and the check request.</td>
 </tr>
 <tr>
     <td><a href="#drop_row_range"><CopyableCode code="drop_row_range" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-tablesId"><code>tablesId</code></a></td>
+    <td><a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-tablesId"><code>tablesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Permanently drop/delete a row range from a specified table. The request can specify whether to delete all rows in a table, or only those that match a particular prefix. Note that row key prefixes used here are treated as service data. For more information about how service data is handled, see the [Google Cloud Privacy Notice](https://cloud.google.com/terms/cloud-privacy-notice).</td>
 </tr>
 <tr>
     <td><a href="#generate_consistency_token"><CopyableCode code="generate_consistency_token" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-tablesId"><code>tablesId</code></a></td>
+    <td><a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-tablesId"><code>tablesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
-    <td>Generates a consistency token for a Table, which can be used in CheckConsistency to check whether mutations to the table that finished before this call started have been replicated. The tokens will be available for 90 days.</td>
+    <td>Generates a consistency token for a Table, which can be used in CheckConsistency to check whether mutations to the table that finished before this call started have been replicated. The tokens will be available for 30 days.</td>
 </tr>
 <tr>
     <td><a href="#modify_column_families"><CopyableCode code="modify_column_families" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-tablesId"><code>tablesId</code></a></td>
+    <td><a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-tablesId"><code>tablesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Performs a series of column family modifications on the specified table. Either all or none of the modifications will occur before this method returns, but data requests received prior to that point may see a table where only some modifications have taken effect.</td>
 </tr>
 <tr>
     <td><a href="#restore"><CopyableCode code="restore" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a></td>
+    <td><a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Create a new table by restoring from a completed backup. The returned table long-running operation can be used to track the progress of the operation, and to cancel it. The metadata field type is RestoreTableMetadata. The response type is Table, if successful.</td>
 </tr>
 <tr>
     <td><a href="#undelete"><CopyableCode code="undelete" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-tablesId"><code>tablesId</code></a></td>
+    <td><a href="#parameter-instancesId"><code>instancesId</code></a>, <a href="#parameter-tablesId"><code>tablesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Restores a specified table which was accidentally deleted.</td>
 </tr>
@@ -292,35 +302,45 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-instances_id">
+    <td><CopyableCode code="instances_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: instancesId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-tablesId">
     <td><CopyableCode code="tablesId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-ignoreWarnings">
-    <td><CopyableCode code="ignoreWarnings" /></td>
-    <td><code>boolean</code></td>
-    <td></td>
-</tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
-    <td><code>integer (int32)</code></td>
-    <td></td>
-</tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-tables_id">
+    <td><CopyableCode code="tables_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: tablesId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-ignore_warnings">
+    <td><CopyableCode code="ignore_warnings" /></td>
+    <td><code>boolean</code></td>
+    <td> (wire: ignoreWarnings)</td>
+</tr>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
+    <td><code>integer (int32)</code></td>
+    <td> (wire: pageSize)</td>
+</tr>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
+    <td><code>string</code></td>
+    <td> (wire: pageToken)</td>
+</tr>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 <tr id="parameter-view">
     <td><CopyableCode code="view" /></td>
@@ -351,15 +371,16 @@ changeStreamConfig,
 clusterStates,
 columnFamilies,
 deletionProtection,
+effectiveAutomatedBackupPolicy,
 granularity,
 restoreInfo,
 rowKeySchema,
 stats,
 tieredStorageConfig
 FROM google.bigtableadmin.tables
-WHERE projectsId = '{{ projectsId }}' -- required
-AND instancesId = '{{ instancesId }}' -- required
-AND tablesId = '{{ tablesId }}' -- required
+WHERE instances_id = '{{ instances_id }}' -- required
+AND tables_id = '{{ tables_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND view = '{{ view }}'
 ;
 ```
@@ -376,16 +397,17 @@ changeStreamConfig,
 clusterStates,
 columnFamilies,
 deletionProtection,
+effectiveAutomatedBackupPolicy,
 granularity,
 restoreInfo,
 rowKeySchema,
 stats,
 tieredStorageConfig
 FROM google.bigtableadmin.tables
-WHERE projectsId = '{{ projectsId }}' -- required
-AND instancesId = '{{ instancesId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE instances_id = '{{ instances_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 AND view = '{{ view }}'
 ;
 ```
@@ -411,15 +433,15 @@ INSERT INTO google.bigtableadmin.tables (
 data__initialSplits,
 data__table,
 data__tableId,
-projectsId,
-instancesId
+instances_id,
+projectsId
 )
 SELECT 
 '{{ initialSplits }}',
 '{{ table }}',
 '{{ tableId }}',
-'{{ projectsId }}',
-'{{ instancesId }}'
+'{{ instances_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 automatedBackupPolicy,
@@ -427,6 +449,7 @@ changeStreamConfig,
 clusterStates,
 columnFamilies,
 deletionProtection,
+effectiveAutomatedBackupPolicy,
 granularity,
 restoreInfo,
 rowKeySchema,
@@ -440,11 +463,11 @@ tieredStorageConfig
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: tables
   props:
+    - name: instances_id
+      value: "{{ instances_id }}"
+      description: Required parameter for the tables resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the tables resource.
-    - name: instancesId
-      value: "{{ instancesId }}"
       description: Required parameter for the tables resource.
     - name: initialSplits
       description: |
@@ -456,7 +479,9 @@ tieredStorageConfig
         Required. The Table to create.
       value:
         automatedBackupPolicy:
+          disabled: {{ disabled }}
           frequency: "{{ frequency }}"
+          keepHotDuration: "{{ keepHotDuration }}"
           locations:
             - "{{ locations }}"
           retentionPeriod: "{{ retentionPeriod }}"
@@ -465,6 +490,13 @@ tieredStorageConfig
         clusterStates: "{{ clusterStates }}"
         columnFamilies: "{{ columnFamilies }}"
         deletionProtection: {{ deletionProtection }}
+        effectiveAutomatedBackupPolicy:
+          disabled: {{ disabled }}
+          frequency: "{{ frequency }}"
+          keepHotDuration: "{{ keepHotDuration }}"
+          locations:
+            - "{{ locations }}"
+          retentionPeriod: "{{ retentionPeriod }}"
         granularity: "{{ granularity }}"
         name: "{{ name }}"
         restoreInfo:
@@ -563,11 +595,11 @@ data__name = '{{ name }}',
 data__rowKeySchema = '{{ rowKeySchema }}',
 data__tieredStorageConfig = '{{ tieredStorageConfig }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND instancesId = '{{ instancesId }}' --required
-AND tablesId = '{{ tablesId }}' --required
-AND ignoreWarnings = {{ ignoreWarnings}}
-AND updateMask = '{{ updateMask}}'
+instances_id = '{{ instances_id }}' --required
+AND tables_id = '{{ tables_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND ignore_warnings = {{ ignore_warnings}}
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -593,9 +625,9 @@ Permanently deletes a specified table and all of its data.
 
 ```sql
 DELETE FROM google.bigtableadmin.tables
-WHERE projectsId = '{{ projectsId }}' --required
-AND instancesId = '{{ instancesId }}' --required
-AND tablesId = '{{ tablesId }}' --required
+WHERE instances_id = '{{ instances_id }}' --required
+AND tables_id = '{{ tables_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -603,6 +635,8 @@ AND tablesId = '{{ tablesId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="check_consistency"
@@ -621,9 +655,9 @@ Checks replication consistency based on a consistency token, that is, if replica
 
 ```sql
 EXEC google.bigtableadmin.tables.check_consistency 
-@projectsId='{{ projectsId }}' --required, 
 @instancesId='{{ instancesId }}' --required, 
-@tablesId='{{ tablesId }}' --required 
+@tablesId='{{ tablesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "consistencyToken": "{{ consistencyToken }}", 
@@ -639,9 +673,9 @@ Permanently drop/delete a row range from a specified table. The request can spec
 
 ```sql
 EXEC google.bigtableadmin.tables.drop_row_range 
-@projectsId='{{ projectsId }}' --required, 
 @instancesId='{{ instancesId }}' --required, 
-@tablesId='{{ tablesId }}' --required 
+@tablesId='{{ tablesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "deleteAllDataFromTable": {{ deleteAllDataFromTable }}, 
@@ -652,13 +686,13 @@ EXEC google.bigtableadmin.tables.drop_row_range
 </TabItem>
 <TabItem value="generate_consistency_token">
 
-Generates a consistency token for a Table, which can be used in CheckConsistency to check whether mutations to the table that finished before this call started have been replicated. The tokens will be available for 90 days.
+Generates a consistency token for a Table, which can be used in CheckConsistency to check whether mutations to the table that finished before this call started have been replicated. The tokens will be available for 30 days.
 
 ```sql
 EXEC google.bigtableadmin.tables.generate_consistency_token 
-@projectsId='{{ projectsId }}' --required, 
 @instancesId='{{ instancesId }}' --required, 
-@tablesId='{{ tablesId }}' --required
+@tablesId='{{ tablesId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -668,9 +702,9 @@ Performs a series of column family modifications on the specified table. Either 
 
 ```sql
 EXEC google.bigtableadmin.tables.modify_column_families 
-@projectsId='{{ projectsId }}' --required, 
 @instancesId='{{ instancesId }}' --required, 
-@tablesId='{{ tablesId }}' --required 
+@tablesId='{{ tablesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "ignoreWarnings": {{ ignoreWarnings }}, 
@@ -685,8 +719,8 @@ Create a new table by restoring from a completed backup. The returned table long
 
 ```sql
 EXEC google.bigtableadmin.tables.restore 
-@projectsId='{{ projectsId }}' --required, 
-@instancesId='{{ instancesId }}' --required 
+@instancesId='{{ instancesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "backup": "{{ backup }}", 
@@ -701,9 +735,9 @@ Restores a specified table which was accidentally deleted.
 
 ```sql
 EXEC google.bigtableadmin.tables.undelete 
-@projectsId='{{ projectsId }}' --required, 
 @instancesId='{{ instancesId }}' --required, 
-@tablesId='{{ tablesId }}' --required
+@tablesId='{{ tablesId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>

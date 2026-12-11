@@ -457,70 +457,70 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_workload_identity_pool_namespace_managed_identity_workload_source_operations"><CopyableCode code="get_workload_identity_pool_namespace_managed_identity_workload_source_operations" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workloadIdentityPoolsId"><code>workloadIdentityPoolsId</code></a>, <a href="#parameter-namespacesId"><code>namespacesId</code></a>, <a href="#parameter-managedIdentitiesId"><code>managedIdentitiesId</code></a>, <a href="#parameter-workloadSourcesId"><code>workloadSourcesId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workload_identity_pools_id"><code>workload_identity_pools_id</code></a>, <a href="#parameter-namespaces_id"><code>namespaces_id</code></a>, <a href="#parameter-managed_identities_id"><code>managed_identities_id</code></a>, <a href="#parameter-workload_sources_id"><code>workload_sources_id</code></a>, <a href="#parameter-operations_id"><code>operations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.</td>
 </tr>
 <tr>
     <td><a href="#get_workload_identity_pool_namespace_managed_identity_operations"><CopyableCode code="get_workload_identity_pool_namespace_managed_identity_operations" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workloadIdentityPoolsId"><code>workloadIdentityPoolsId</code></a>, <a href="#parameter-namespacesId"><code>namespacesId</code></a>, <a href="#parameter-managedIdentitiesId"><code>managedIdentitiesId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workload_identity_pools_id"><code>workload_identity_pools_id</code></a>, <a href="#parameter-namespaces_id"><code>namespaces_id</code></a>, <a href="#parameter-managed_identities_id"><code>managed_identities_id</code></a>, <a href="#parameter-operations_id"><code>operations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.</td>
 </tr>
 <tr>
     <td><a href="#get_workload_identity_pool_provider_key_operations"><CopyableCode code="get_workload_identity_pool_provider_key_operations" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workloadIdentityPoolsId"><code>workloadIdentityPoolsId</code></a>, <a href="#parameter-providersId"><code>providersId</code></a>, <a href="#parameter-keysId"><code>keysId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workload_identity_pools_id"><code>workload_identity_pools_id</code></a>, <a href="#parameter-providers_id"><code>providers_id</code></a>, <a href="#parameter-keys_id"><code>keys_id</code></a>, <a href="#parameter-operations_id"><code>operations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.</td>
 </tr>
 <tr>
     <td><a href="#get_workforce_pool_provider_key_operations"><CopyableCode code="get_workforce_pool_provider_key_operations" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workforcePoolsId"><code>workforcePoolsId</code></a>, <a href="#parameter-providersId"><code>providersId</code></a>, <a href="#parameter-keysId"><code>keysId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workforce_pools_id"><code>workforce_pools_id</code></a>, <a href="#parameter-providers_id"><code>providers_id</code></a>, <a href="#parameter-keys_id"><code>keys_id</code></a>, <a href="#parameter-operations_id"><code>operations_id</code></a></td>
     <td></td>
     <td>Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.</td>
 </tr>
 <tr>
     <td><a href="#get_workload_identity_pool_namespace_operations"><CopyableCode code="get_workload_identity_pool_namespace_operations" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workloadIdentityPoolsId"><code>workloadIdentityPoolsId</code></a>, <a href="#parameter-namespacesId"><code>namespacesId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workload_identity_pools_id"><code>workload_identity_pools_id</code></a>, <a href="#parameter-namespaces_id"><code>namespaces_id</code></a>, <a href="#parameter-operations_id"><code>operations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.</td>
 </tr>
 <tr>
     <td><a href="#get_workload_identity_pool_provider_operations"><CopyableCode code="get_workload_identity_pool_provider_operations" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workloadIdentityPoolsId"><code>workloadIdentityPoolsId</code></a>, <a href="#parameter-providersId"><code>providersId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workload_identity_pools_id"><code>workload_identity_pools_id</code></a>, <a href="#parameter-providers_id"><code>providers_id</code></a>, <a href="#parameter-operations_id"><code>operations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.</td>
 </tr>
 <tr>
     <td><a href="#get_workforce_pool_provider_operations"><CopyableCode code="get_workforce_pool_provider_operations" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workforcePoolsId"><code>workforcePoolsId</code></a>, <a href="#parameter-providersId"><code>providersId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workforce_pools_id"><code>workforce_pools_id</code></a>, <a href="#parameter-providers_id"><code>providers_id</code></a>, <a href="#parameter-operations_id"><code>operations_id</code></a></td>
     <td></td>
     <td>Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.</td>
 </tr>
 <tr>
     <td><a href="#get_workforce_pool_subject_operations"><CopyableCode code="get_workforce_pool_subject_operations" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workforcePoolsId"><code>workforcePoolsId</code></a>, <a href="#parameter-subjectsId"><code>subjectsId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workforce_pools_id"><code>workforce_pools_id</code></a>, <a href="#parameter-subjects_id"><code>subjects_id</code></a>, <a href="#parameter-operations_id"><code>operations_id</code></a></td>
     <td></td>
     <td>Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.</td>
 </tr>
 <tr>
     <td><a href="#get_workload_identity_pool_operations"><CopyableCode code="get_workload_identity_pool_operations" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workloadIdentityPoolsId"><code>workloadIdentityPoolsId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workload_identity_pools_id"><code>workload_identity_pools_id</code></a>, <a href="#parameter-operations_id"><code>operations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.</td>
 </tr>
 <tr>
     <td><a href="#get_workforce_pool_operations"><CopyableCode code="get_workforce_pool_operations" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-workforcePoolsId"><code>workforcePoolsId</code></a>, <a href="#parameter-operationsId"><code>operationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-workforce_pools_id"><code>workforce_pools_id</code></a>, <a href="#parameter-operations_id"><code>operations_id</code></a></td>
     <td></td>
     <td>Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.</td>
 </tr>
@@ -540,60 +540,60 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-keysId">
-    <td><CopyableCode code="keysId" /></td>
+<tr id="parameter-keys_id">
+    <td><CopyableCode code="keys_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: keysId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
-<tr id="parameter-managedIdentitiesId">
-    <td><CopyableCode code="managedIdentitiesId" /></td>
+<tr id="parameter-managed_identities_id">
+    <td><CopyableCode code="managed_identities_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: managedIdentitiesId)</td>
 </tr>
-<tr id="parameter-namespacesId">
-    <td><CopyableCode code="namespacesId" /></td>
+<tr id="parameter-namespaces_id">
+    <td><CopyableCode code="namespaces_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: namespacesId)</td>
 </tr>
-<tr id="parameter-operationsId">
-    <td><CopyableCode code="operationsId" /></td>
+<tr id="parameter-operations_id">
+    <td><CopyableCode code="operations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: operationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-providersId">
-    <td><CopyableCode code="providersId" /></td>
+<tr id="parameter-providers_id">
+    <td><CopyableCode code="providers_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: providersId)</td>
 </tr>
-<tr id="parameter-subjectsId">
-    <td><CopyableCode code="subjectsId" /></td>
+<tr id="parameter-subjects_id">
+    <td><CopyableCode code="subjects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: subjectsId)</td>
 </tr>
-<tr id="parameter-workforcePoolsId">
-    <td><CopyableCode code="workforcePoolsId" /></td>
+<tr id="parameter-workforce_pools_id">
+    <td><CopyableCode code="workforce_pools_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: workforcePoolsId)</td>
 </tr>
-<tr id="parameter-workloadIdentityPoolsId">
-    <td><CopyableCode code="workloadIdentityPoolsId" /></td>
+<tr id="parameter-workload_identity_pools_id">
+    <td><CopyableCode code="workload_identity_pools_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: workloadIdentityPoolsId)</td>
 </tr>
-<tr id="parameter-workloadSourcesId">
-    <td><CopyableCode code="workloadSourcesId" /></td>
+<tr id="parameter-workload_sources_id">
+    <td><CopyableCode code="workload_sources_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: workloadSourcesId)</td>
 </tr>
 </tbody>
 </table>
@@ -627,13 +627,13 @@ error,
 metadata,
 response
 FROM google.iam.operations
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND workloadIdentityPoolsId = '{{ workloadIdentityPoolsId }}' -- required
-AND namespacesId = '{{ namespacesId }}' -- required
-AND managedIdentitiesId = '{{ managedIdentitiesId }}' -- required
-AND workloadSourcesId = '{{ workloadSourcesId }}' -- required
-AND operationsId = '{{ operationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND workload_identity_pools_id = '{{ workload_identity_pools_id }}' -- required
+AND namespaces_id = '{{ namespaces_id }}' -- required
+AND managed_identities_id = '{{ managed_identities_id }}' -- required
+AND workload_sources_id = '{{ workload_sources_id }}' -- required
+AND operations_id = '{{ operations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -649,12 +649,12 @@ error,
 metadata,
 response
 FROM google.iam.operations
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND workloadIdentityPoolsId = '{{ workloadIdentityPoolsId }}' -- required
-AND namespacesId = '{{ namespacesId }}' -- required
-AND managedIdentitiesId = '{{ managedIdentitiesId }}' -- required
-AND operationsId = '{{ operationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND workload_identity_pools_id = '{{ workload_identity_pools_id }}' -- required
+AND namespaces_id = '{{ namespaces_id }}' -- required
+AND managed_identities_id = '{{ managed_identities_id }}' -- required
+AND operations_id = '{{ operations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -670,12 +670,12 @@ error,
 metadata,
 response
 FROM google.iam.operations
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND workloadIdentityPoolsId = '{{ workloadIdentityPoolsId }}' -- required
-AND providersId = '{{ providersId }}' -- required
-AND keysId = '{{ keysId }}' -- required
-AND operationsId = '{{ operationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND workload_identity_pools_id = '{{ workload_identity_pools_id }}' -- required
+AND providers_id = '{{ providers_id }}' -- required
+AND keys_id = '{{ keys_id }}' -- required
+AND operations_id = '{{ operations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -691,11 +691,11 @@ error,
 metadata,
 response
 FROM google.iam.operations
-WHERE locationsId = '{{ locationsId }}' -- required
-AND workforcePoolsId = '{{ workforcePoolsId }}' -- required
-AND providersId = '{{ providersId }}' -- required
-AND keysId = '{{ keysId }}' -- required
-AND operationsId = '{{ operationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND workforce_pools_id = '{{ workforce_pools_id }}' -- required
+AND providers_id = '{{ providers_id }}' -- required
+AND keys_id = '{{ keys_id }}' -- required
+AND operations_id = '{{ operations_id }}' -- required
 ;
 ```
 </TabItem>
@@ -711,11 +711,11 @@ error,
 metadata,
 response
 FROM google.iam.operations
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND workloadIdentityPoolsId = '{{ workloadIdentityPoolsId }}' -- required
-AND namespacesId = '{{ namespacesId }}' -- required
-AND operationsId = '{{ operationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND workload_identity_pools_id = '{{ workload_identity_pools_id }}' -- required
+AND namespaces_id = '{{ namespaces_id }}' -- required
+AND operations_id = '{{ operations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -731,11 +731,11 @@ error,
 metadata,
 response
 FROM google.iam.operations
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND workloadIdentityPoolsId = '{{ workloadIdentityPoolsId }}' -- required
-AND providersId = '{{ providersId }}' -- required
-AND operationsId = '{{ operationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND workload_identity_pools_id = '{{ workload_identity_pools_id }}' -- required
+AND providers_id = '{{ providers_id }}' -- required
+AND operations_id = '{{ operations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -751,10 +751,10 @@ error,
 metadata,
 response
 FROM google.iam.operations
-WHERE locationsId = '{{ locationsId }}' -- required
-AND workforcePoolsId = '{{ workforcePoolsId }}' -- required
-AND providersId = '{{ providersId }}' -- required
-AND operationsId = '{{ operationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND workforce_pools_id = '{{ workforce_pools_id }}' -- required
+AND providers_id = '{{ providers_id }}' -- required
+AND operations_id = '{{ operations_id }}' -- required
 ;
 ```
 </TabItem>
@@ -770,10 +770,10 @@ error,
 metadata,
 response
 FROM google.iam.operations
-WHERE locationsId = '{{ locationsId }}' -- required
-AND workforcePoolsId = '{{ workforcePoolsId }}' -- required
-AND subjectsId = '{{ subjectsId }}' -- required
-AND operationsId = '{{ operationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND workforce_pools_id = '{{ workforce_pools_id }}' -- required
+AND subjects_id = '{{ subjects_id }}' -- required
+AND operations_id = '{{ operations_id }}' -- required
 ;
 ```
 </TabItem>
@@ -789,10 +789,10 @@ error,
 metadata,
 response
 FROM google.iam.operations
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND workloadIdentityPoolsId = '{{ workloadIdentityPoolsId }}' -- required
-AND operationsId = '{{ operationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND workload_identity_pools_id = '{{ workload_identity_pools_id }}' -- required
+AND operations_id = '{{ operations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -808,9 +808,9 @@ error,
 metadata,
 response
 FROM google.iam.operations
-WHERE locationsId = '{{ locationsId }}' -- required
-AND workforcePoolsId = '{{ workforcePoolsId }}' -- required
-AND operationsId = '{{ operationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND workforce_pools_id = '{{ workforce_pools_id }}' -- required
+AND operations_id = '{{ operations_id }}' -- required
 ;
 ```
 </TabItem>

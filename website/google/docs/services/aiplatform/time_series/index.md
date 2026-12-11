@@ -187,56 +187,56 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-tensorboardsId"><code>tensorboardsId</code></a>, <a href="#parameter-experimentsId"><code>experimentsId</code></a>, <a href="#parameter-runsId"><code>runsId</code></a>, <a href="#parameter-timeSeriesId"><code>timeSeriesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-tensorboards_id"><code>tensorboards_id</code></a>, <a href="#parameter-experiments_id"><code>experiments_id</code></a>, <a href="#parameter-runs_id"><code>runs_id</code></a>, <a href="#parameter-time_series_id"><code>time_series_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a TensorboardTimeSeries.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-tensorboardsId"><code>tensorboardsId</code></a>, <a href="#parameter-experimentsId"><code>experimentsId</code></a>, <a href="#parameter-runsId"><code>runsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-readMask"><code>readMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-tensorboards_id"><code>tensorboards_id</code></a>, <a href="#parameter-experiments_id"><code>experiments_id</code></a>, <a href="#parameter-runs_id"><code>runs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-read_mask"><code>read_mask</code></a></td>
     <td>Lists TensorboardTimeSeries in a Location.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-tensorboardsId"><code>tensorboardsId</code></a>, <a href="#parameter-experimentsId"><code>experimentsId</code></a>, <a href="#parameter-runsId"><code>runsId</code></a></td>
-    <td><a href="#parameter-tensorboardTimeSeriesId"><code>tensorboardTimeSeriesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-tensorboards_id"><code>tensorboards_id</code></a>, <a href="#parameter-experiments_id"><code>experiments_id</code></a>, <a href="#parameter-runs_id"><code>runs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-tensorboard_time_series_id"><code>tensorboard_time_series_id</code></a></td>
     <td>Creates a TensorboardTimeSeries.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-tensorboardsId"><code>tensorboardsId</code></a>, <a href="#parameter-experimentsId"><code>experimentsId</code></a>, <a href="#parameter-runsId"><code>runsId</code></a>, <a href="#parameter-timeSeriesId"><code>timeSeriesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-tensorboards_id"><code>tensorboards_id</code></a>, <a href="#parameter-experiments_id"><code>experiments_id</code></a>, <a href="#parameter-runs_id"><code>runs_id</code></a>, <a href="#parameter-time_series_id"><code>time_series_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a TensorboardTimeSeries.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-tensorboardsId"><code>tensorboardsId</code></a>, <a href="#parameter-experimentsId"><code>experimentsId</code></a>, <a href="#parameter-runsId"><code>runsId</code></a>, <a href="#parameter-timeSeriesId"><code>timeSeriesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-tensorboards_id"><code>tensorboards_id</code></a>, <a href="#parameter-experiments_id"><code>experiments_id</code></a>, <a href="#parameter-runs_id"><code>runs_id</code></a>, <a href="#parameter-time_series_id"><code>time_series_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a TensorboardTimeSeries.</td>
 </tr>
 <tr>
     <td><a href="#export_tensorboard_time_series"><CopyableCode code="export_tensorboard_time_series" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-tensorboardsId"><code>tensorboardsId</code></a>, <a href="#parameter-experimentsId"><code>experimentsId</code></a>, <a href="#parameter-runsId"><code>runsId</code></a>, <a href="#parameter-timeSeriesId"><code>timeSeriesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-tensorboardsId"><code>tensorboardsId</code></a>, <a href="#parameter-experimentsId"><code>experimentsId</code></a>, <a href="#parameter-runsId"><code>runsId</code></a>, <a href="#parameter-timeSeriesId"><code>timeSeriesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Exports a TensorboardTimeSeries' data. Data is returned in paginated responses.</td>
 </tr>
 <tr>
     <td><a href="#read"><CopyableCode code="read" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-tensorboardsId"><code>tensorboardsId</code></a>, <a href="#parameter-experimentsId"><code>experimentsId</code></a>, <a href="#parameter-runsId"><code>runsId</code></a>, <a href="#parameter-timeSeriesId"><code>timeSeriesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-tensorboardsId"><code>tensorboardsId</code></a>, <a href="#parameter-experimentsId"><code>experimentsId</code></a>, <a href="#parameter-runsId"><code>runsId</code></a>, <a href="#parameter-timeSeriesId"><code>timeSeriesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-maxDataPoints"><code>maxDataPoints</code></a></td>
     <td>Reads a TensorboardTimeSeries' data. By default, if the number of data points stored is less than 1000, all data is returned. Otherwise, 1000 data points is randomly selected from this time series and returned. This value can be changed by changing max_data_points, which can't be greater than 10k.</td>
 </tr>
 <tr>
     <td><a href="#read_blob_data"><CopyableCode code="read_blob_data" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-tensorboardsId"><code>tensorboardsId</code></a>, <a href="#parameter-experimentsId"><code>experimentsId</code></a>, <a href="#parameter-runsId"><code>runsId</code></a>, <a href="#parameter-timeSeriesId"><code>timeSeriesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-tensorboardsId"><code>tensorboardsId</code></a>, <a href="#parameter-experimentsId"><code>experimentsId</code></a>, <a href="#parameter-runsId"><code>runsId</code></a>, <a href="#parameter-timeSeriesId"><code>timeSeriesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-blobIds"><code>blobIds</code></a></td>
     <td>Gets bytes of TensorboardBlobs. This is to allow reading blob data stored in consumer project's Cloud Storage bucket without users having to obtain Cloud Storage access permission.</td>
 </tr>
@@ -261,30 +261,55 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-experiments_id">
+    <td><CopyableCode code="experiments_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: experimentsId)</td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-runsId">
     <td><CopyableCode code="runsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-runs_id">
+    <td><CopyableCode code="runs_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: runsId)</td>
+</tr>
 <tr id="parameter-tensorboardsId">
     <td><CopyableCode code="tensorboardsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-tensorboards_id">
+    <td><CopyableCode code="tensorboards_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: tensorboardsId)</td>
+</tr>
 <tr id="parameter-timeSeriesId">
     <td><CopyableCode code="timeSeriesId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-time_series_id">
+    <td><CopyableCode code="time_series_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: timeSeriesId)</td>
 </tr>
 <tr id="parameter-blobIds">
     <td><CopyableCode code="blobIds" /></td>
@@ -301,35 +326,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>integer (int32)</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-readMask">
-    <td><CopyableCode code="readMask" /></td>
+<tr id="parameter-read_mask">
+    <td><CopyableCode code="read_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: readMask)</td>
 </tr>
-<tr id="parameter-tensorboardTimeSeriesId">
-    <td><CopyableCode code="tensorboardTimeSeriesId" /></td>
+<tr id="parameter-tensorboard_time_series_id">
+    <td><CopyableCode code="tensorboard_time_series_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: tensorboardTimeSeriesId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -360,12 +385,12 @@ pluginName,
 updateTime,
 valueType
 FROM google.aiplatform.time_series
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND tensorboardsId = '{{ tensorboardsId }}' -- required
-AND experimentsId = '{{ experimentsId }}' -- required
-AND runsId = '{{ runsId }}' -- required
-AND timeSeriesId = '{{ timeSeriesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND tensorboards_id = '{{ tensorboards_id }}' -- required
+AND experiments_id = '{{ experiments_id }}' -- required
+AND runs_id = '{{ runs_id }}' -- required
+AND time_series_id = '{{ time_series_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -386,16 +411,16 @@ pluginName,
 updateTime,
 valueType
 FROM google.aiplatform.time_series
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND tensorboardsId = '{{ tensorboardsId }}' -- required
-AND experimentsId = '{{ experimentsId }}' -- required
-AND runsId = '{{ runsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND tensorboards_id = '{{ tensorboards_id }}' -- required
+AND experiments_id = '{{ experiments_id }}' -- required
+AND runs_id = '{{ runs_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND readMask = '{{ readMask }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND read_mask = '{{ read_mask }}'
 ;
 ```
 </TabItem>
@@ -423,12 +448,12 @@ data__etag,
 data__pluginData,
 data__pluginName,
 data__valueType,
+locations_id,
+tensorboards_id,
+experiments_id,
+runs_id,
 projectsId,
-locationsId,
-tensorboardsId,
-experimentsId,
-runsId,
-tensorboardTimeSeriesId
+tensorboard_time_series_id
 )
 SELECT 
 '{{ description }}',
@@ -437,12 +462,12 @@ SELECT
 '{{ pluginData }}',
 '{{ pluginName }}',
 '{{ valueType }}',
+'{{ locations_id }}',
+'{{ tensorboards_id }}',
+'{{ experiments_id }}',
+'{{ runs_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ tensorboardsId }}',
-'{{ experimentsId }}',
-'{{ runsId }}',
-'{{ tensorboardTimeSeriesId }}'
+'{{ tensorboard_time_series_id }}'
 RETURNING
 name,
 createTime,
@@ -462,20 +487,20 @@ valueType
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: time_series
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the time_series resource.
+    - name: tensorboards_id
+      value: "{{ tensorboards_id }}"
+      description: Required parameter for the time_series resource.
+    - name: experiments_id
+      value: "{{ experiments_id }}"
+      description: Required parameter for the time_series resource.
+    - name: runs_id
+      value: "{{ runs_id }}"
+      description: Required parameter for the time_series resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the time_series resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the time_series resource.
-    - name: tensorboardsId
-      value: "{{ tensorboardsId }}"
-      description: Required parameter for the time_series resource.
-    - name: experimentsId
-      value: "{{ experimentsId }}"
-      description: Required parameter for the time_series resource.
-    - name: runsId
-      value: "{{ runsId }}"
       description: Required parameter for the time_series resource.
     - name: description
       value: "{{ description }}"
@@ -502,8 +527,8 @@ valueType
       description: |
         Required. Immutable. Type of TensorboardTimeSeries value.
       valid_values: ['VALUE_TYPE_UNSPECIFIED', 'SCALAR', 'TENSOR', 'BLOB_SEQUENCE']
-    - name: tensorboardTimeSeriesId
-      value: "{{ tensorboardTimeSeriesId }}"
+    - name: tensorboard_time_series_id
+      value: "{{ tensorboard_time_series_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -532,13 +557,13 @@ data__pluginData = '{{ pluginData }}',
 data__pluginName = '{{ pluginName }}',
 data__valueType = '{{ valueType }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND tensorboardsId = '{{ tensorboardsId }}' --required
-AND experimentsId = '{{ experimentsId }}' --required
-AND runsId = '{{ runsId }}' --required
-AND timeSeriesId = '{{ timeSeriesId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND tensorboards_id = '{{ tensorboards_id }}' --required
+AND experiments_id = '{{ experiments_id }}' --required
+AND runs_id = '{{ runs_id }}' --required
+AND time_series_id = '{{ time_series_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 createTime,
@@ -569,12 +594,12 @@ Deletes a TensorboardTimeSeries.
 
 ```sql
 DELETE FROM google.aiplatform.time_series
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND tensorboardsId = '{{ tensorboardsId }}' --required
-AND experimentsId = '{{ experimentsId }}' --required
-AND runsId = '{{ runsId }}' --required
-AND timeSeriesId = '{{ timeSeriesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND tensorboards_id = '{{ tensorboards_id }}' --required
+AND experiments_id = '{{ experiments_id }}' --required
+AND runs_id = '{{ runs_id }}' --required
+AND time_series_id = '{{ time_series_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -582,6 +607,8 @@ AND timeSeriesId = '{{ timeSeriesId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="export_tensorboard_time_series"
@@ -597,12 +624,12 @@ Exports a TensorboardTimeSeries' data. Data is returned in paginated responses.
 
 ```sql
 EXEC google.aiplatform.time_series.export_tensorboard_time_series 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @tensorboardsId='{{ tensorboardsId }}' --required, 
 @experimentsId='{{ experimentsId }}' --required, 
 @runsId='{{ runsId }}' --required, 
-@timeSeriesId='{{ timeSeriesId }}' --required 
+@timeSeriesId='{{ timeSeriesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "filter": "{{ filter }}", 
@@ -619,12 +646,12 @@ Reads a TensorboardTimeSeries' data. By default, if the number of data points st
 
 ```sql
 EXEC google.aiplatform.time_series.read 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @tensorboardsId='{{ tensorboardsId }}' --required, 
 @experimentsId='{{ experimentsId }}' --required, 
 @runsId='{{ runsId }}' --required, 
 @timeSeriesId='{{ timeSeriesId }}' --required, 
+@projectsId='{{ projectsId }}' --required, 
 @filter='{{ filter }}', 
 @maxDataPoints='{{ maxDataPoints }}'
 ;
@@ -636,12 +663,12 @@ Gets bytes of TensorboardBlobs. This is to allow reading blob data stored in con
 
 ```sql
 EXEC google.aiplatform.time_series.read_blob_data 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @tensorboardsId='{{ tensorboardsId }}' --required, 
 @experimentsId='{{ experimentsId }}' --required, 
 @runsId='{{ runsId }}' --required, 
 @timeSeriesId='{{ timeSeriesId }}' --required, 
+@projectsId='{{ projectsId }}' --required, 
 @blobIds='{{ blobIds }}'
 ;
 ```

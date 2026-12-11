@@ -76,6 +76,16 @@ The following fields are returned by `SELECT` queries:
     <td>The sample rule for the assessment rule. (id: GoogleCloudContactcenterinsightsV1SampleRule)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="satisfiesPzi" /></td>
+    <td><code>boolean</code></td>
+    <td>Output only. Whether this resource is zone isolated.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="satisfiesPzs" /></td>
+    <td><code>boolean</code></td>
+    <td>Output only. Whether this resource is zone separated.</td>
+</tr>
+<tr>
     <td><CopyableCode code="scheduleInfo" /></td>
     <td><code>object</code></td>
     <td>Schedule info for the assessment rule. (id: GoogleCloudContactcenterinsightsV1ScheduleInfo)</td>
@@ -125,6 +135,16 @@ The following fields are returned by `SELECT` queries:
     <td>The sample rule for the assessment rule. (id: GoogleCloudContactcenterinsightsV1SampleRule)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="satisfiesPzi" /></td>
+    <td><code>boolean</code></td>
+    <td>Output only. Whether this resource is zone isolated.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="satisfiesPzs" /></td>
+    <td><code>boolean</code></td>
+    <td>Output only. Whether this resource is zone separated.</td>
+</tr>
+<tr>
     <td><CopyableCode code="scheduleInfo" /></td>
     <td><code>object</code></td>
     <td>Schedule info for the assessment rule. (id: GoogleCloudContactcenterinsightsV1ScheduleInfo)</td>
@@ -157,35 +177,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-assessmentRulesId"><code>assessmentRulesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-assessment_rules_id"><code>assessment_rules_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Get an assessment rule.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists assessment rules.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-assessmentRuleId"><code>assessmentRuleId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-assessment_rule_id"><code>assessment_rule_id</code></a></td>
     <td>Creates an assessment rule.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-assessmentRulesId"><code>assessmentRulesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-assessment_rules_id"><code>assessment_rules_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates an assessment rule.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-assessmentRulesId"><code>assessmentRulesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-assessment_rules_id"><code>assessment_rules_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes an assessment rule.</td>
 </tr>
@@ -205,40 +225,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-assessmentRulesId">
-    <td><CopyableCode code="assessmentRulesId" /></td>
+<tr id="parameter-assessment_rules_id">
+    <td><CopyableCode code="assessment_rules_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: assessmentRulesId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-assessmentRuleId">
-    <td><CopyableCode code="assessmentRuleId" /></td>
+<tr id="parameter-assessment_rule_id">
+    <td><CopyableCode code="assessment_rule_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: assessmentRuleId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -263,12 +283,14 @@ active,
 createTime,
 displayName,
 sampleRule,
+satisfiesPzi,
+satisfiesPzs,
 scheduleInfo,
 updateTime
 FROM google.contactcenterinsights.assessment_rules
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND assessmentRulesId = '{{ assessmentRulesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND assessment_rules_id = '{{ assessment_rules_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -283,13 +305,15 @@ active,
 createTime,
 displayName,
 sampleRule,
+satisfiesPzi,
+satisfiesPzs,
 scheduleInfo,
 updateTime
 FROM google.contactcenterinsights.assessment_rules
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -316,9 +340,9 @@ data__displayName,
 data__name,
 data__sampleRule,
 data__scheduleInfo,
+locations_id,
 projectsId,
-locationsId,
-assessmentRuleId
+assessment_rule_id
 )
 SELECT 
 {{ active }},
@@ -326,15 +350,17 @@ SELECT
 '{{ name }}',
 '{{ sampleRule }}',
 '{{ scheduleInfo }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ assessmentRuleId }}'
+'{{ assessment_rule_id }}'
 RETURNING
 name,
 active,
 createTime,
 displayName,
 sampleRule,
+satisfiesPzi,
+satisfiesPzs,
 scheduleInfo,
 updateTime
 ;
@@ -345,11 +371,11 @@ updateTime
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: assessment_rules
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the assessment_rules resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the assessment_rules resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the assessment_rules resource.
     - name: active
       value: {{ active }}
@@ -379,8 +405,8 @@ updateTime
         schedule: "{{ schedule }}"
         startTime: "{{ startTime }}"
         timeZone: "{{ timeZone }}"
-    - name: assessmentRuleId
-      value: "{{ assessmentRuleId }}"
+    - name: assessment_rule_id
+      value: "{{ assessment_rule_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -408,16 +434,18 @@ data__name = '{{ name }}',
 data__sampleRule = '{{ sampleRule }}',
 data__scheduleInfo = '{{ scheduleInfo }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND assessmentRulesId = '{{ assessmentRulesId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND assessment_rules_id = '{{ assessment_rules_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 active,
 createTime,
 displayName,
 sampleRule,
+satisfiesPzi,
+satisfiesPzs,
 scheduleInfo,
 updateTime;
 ```
@@ -439,9 +467,9 @@ Deletes an assessment rule.
 
 ```sql
 DELETE FROM google.contactcenterinsights.assessment_rules
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND assessmentRulesId = '{{ assessmentRulesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND assessment_rules_id = '{{ assessment_rules_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

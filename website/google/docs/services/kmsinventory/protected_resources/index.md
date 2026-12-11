@@ -51,9 +51,16 @@ The following methods are available for this resource:
 </thead>
 <tbody>
 <tr>
-    <td><a href="#search"><CopyableCode code="search" /></a></td>
+    <td><a href="#organizations_protected_resources_search"><CopyableCode code="organizations_protected_resources_search" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
+    <td><a href="#parameter-cryptoKey"><code>cryptoKey</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-resourceTypes"><code>resourceTypes</code></a></td>
+    <td>Returns metadata about the resources protected by the given Cloud KMS CryptoKey in the given Cloud organization/project.</td>
+</tr>
+<tr>
+    <td><a href="#search"><CopyableCode code="search" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-cryptoKey"><code>cryptoKey</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-resourceTypes"><code>resourceTypes</code></a></td>
     <td>Returns metadata about the resources protected by the given Cloud KMS CryptoKey in the given Cloud organization/project.</td>
 </tr>
@@ -77,6 +84,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><CopyableCode code="organizationsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-projectsId">
+    <td><CopyableCode code="projectsId" /></td>
+    <td><code>string</code></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-cryptoKey">
     <td><CopyableCode code="cryptoKey" /></td>
@@ -103,19 +115,36 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
-    defaultValue="search"
+    defaultValue="organizations_protected_resources_search"
     values={[
+        { label: 'organizations_protected_resources_search', value: 'organizations_protected_resources_search' },
         { label: 'search', value: 'search' }
     ]}
 >
+<TabItem value="organizations_protected_resources_search">
+
+Returns metadata about the resources protected by the given Cloud KMS CryptoKey in the given Cloud organization/project.
+
+```sql
+EXEC google.kmsinventory.protected_resources.organizations_protected_resources_search 
+@organizationsId='{{ organizationsId }}' --required, 
+@cryptoKey='{{ cryptoKey }}', 
+@pageSize='{{ pageSize }}', 
+@pageToken='{{ pageToken }}', 
+@resourceTypes='{{ resourceTypes }}'
+;
+```
+</TabItem>
 <TabItem value="search">
 
 Returns metadata about the resources protected by the given Cloud KMS CryptoKey in the given Cloud organization/project.
 
 ```sql
 EXEC google.kmsinventory.protected_resources.search 
-@organizationsId='{{ organizationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required, 
 @cryptoKey='{{ cryptoKey }}', 
 @pageSize='{{ pageSize }}', 
 @pageToken='{{ pageToken }}', 

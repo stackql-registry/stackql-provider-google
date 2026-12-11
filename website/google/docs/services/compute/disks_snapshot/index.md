@@ -53,8 +53,15 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#create_snapshot"><CopyableCode code="create_snapshot" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-disk"><code>disk</code></a></td>
-    <td><a href="#parameter-guestFlush"><code>guestFlush</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-disk"><code>disk</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-guest_flush"><code>guest_flush</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
+    <td>Creates a snapshot of a specified persistent disk. For regular snapshot<br />creation, consider using snapshots.insert<br />instead, as that method supports more features, such as creating snapshots<br />in a project different from the source disk project.</td>
+</tr>
+<tr>
+    <td><a href="#region_disks_create_snapshot"><CopyableCode code="region_disks_create_snapshot" /></a></td>
+    <td><CopyableCode code="insert" /></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-disk"><code>disk</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Creates a snapshot of a specified persistent disk. For regular snapshot<br />creation, consider using snapshots.insert<br />instead, as that method supports more features, such as creating snapshots<br />in a project different from the source disk project.</td>
 </tr>
 </tbody>
@@ -81,6 +88,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
+</tr>
+<tr id="parameter-region">
+    <td><CopyableCode code="region" /></td>
+    <td><code>string</code></td>
     <td></td>
 </tr>
 <tr id="parameter-zone">
@@ -88,15 +100,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-guestFlush">
-    <td><CopyableCode code="guestFlush" /></td>
+<tr id="parameter-guest_flush">
+    <td><CopyableCode code="guest_flush" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: guestFlush)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
 </tbody>
 </table>
@@ -107,6 +119,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     defaultValue="create_snapshot"
     values={[
         { label: 'create_snapshot', value: 'create_snapshot' },
+        { label: 'region_disks_create_snapshot', value: 'region_disks_create_snapshot' },
         { label: 'Manifest', value: 'manifest' }
     ]}
 >
@@ -132,11 +145,11 @@ data__sourceDiskForRecoveryCheckpoint,
 data__sourceInstantSnapshot,
 data__sourceInstantSnapshotEncryptionKey,
 data__storageLocations,
-project,
 zone,
 disk,
-guestFlush,
-requestId
+project,
+guest_flush,
+request_id
 )
 SELECT 
 '{{ chainName }}',
@@ -155,11 +168,11 @@ SELECT
 '{{ sourceInstantSnapshot }}',
 '{{ sourceInstantSnapshotEncryptionKey }}',
 '{{ storageLocations }}',
-'{{ project }}',
 '{{ zone }}',
 '{{ disk }}',
-'{{ guestFlush }}',
-'{{ requestId }}'
+'{{ project }}',
+'{{ guest_flush }}',
+'{{ request_id }}'
 RETURNING
 id,
 name,
@@ -168,6 +181,87 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
+getVersionOperationMetadata,
+httpErrorMessage,
+httpErrorStatusCode,
+insertTime,
+instancesBulkInsertOperationMetadata,
+kind,
+operationGroupId,
+operationType,
+progress,
+region,
+selfLink,
+setCommonInstanceMetadataOperationMetadata,
+startTime,
+status,
+statusMessage,
+targetId,
+targetLink,
+user,
+warnings,
+zone
+;
+```
+</TabItem>
+<TabItem value="region_disks_create_snapshot">
+
+Creates a snapshot of a specified persistent disk. For regular snapshot<br />creation, consider using snapshots.insert<br />instead, as that method supports more features, such as creating snapshots<br />in a project different from the source disk project.
+
+```sql
+INSERT INTO google.compute.disks_snapshot (
+data__chainName,
+data__description,
+data__guestFlush,
+data__labelFingerprint,
+data__labels,
+data__locationHint,
+data__name,
+data__params,
+data__snapshotEncryptionKey,
+data__snapshotType,
+data__sourceDisk,
+data__sourceDiskEncryptionKey,
+data__sourceDiskForRecoveryCheckpoint,
+data__sourceInstantSnapshot,
+data__sourceInstantSnapshotEncryptionKey,
+data__storageLocations,
+region,
+disk,
+project,
+request_id
+)
+SELECT 
+'{{ chainName }}',
+'{{ description }}',
+{{ guestFlush }},
+'{{ labelFingerprint }}',
+'{{ labels }}',
+'{{ locationHint }}',
+'{{ name }}',
+'{{ params }}',
+'{{ snapshotEncryptionKey }}',
+'{{ snapshotType }}',
+'{{ sourceDisk }}',
+'{{ sourceDiskEncryptionKey }}',
+'{{ sourceDiskForRecoveryCheckpoint }}',
+'{{ sourceInstantSnapshot }}',
+'{{ sourceInstantSnapshotEncryptionKey }}',
+'{{ storageLocations }}',
+'{{ region }}',
+'{{ disk }}',
+'{{ project }}',
+'{{ request_id }}'
+RETURNING
+id,
+name,
+clientOperationId,
+creationTimestamp,
+description,
+endTime,
+error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -196,14 +290,17 @@ zone
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: disks_snapshot
   props:
-    - name: project
-      value: "{{ project }}"
-      description: Required parameter for the disks_snapshot resource.
     - name: zone
       value: "{{ zone }}"
       description: Required parameter for the disks_snapshot resource.
     - name: disk
       value: "{{ disk }}"
+      description: Required parameter for the disks_snapshot resource.
+    - name: project
+      value: "{{ project }}"
+      description: Required parameter for the disks_snapshot resource.
+    - name: region
+      value: "{{ region }}"
       description: Required parameter for the disks_snapshot resource.
     - name: chainName
       value: "{{ chainName }}"
@@ -285,7 +382,8 @@ zone
     - name: snapshotType
       value: "{{ snapshotType }}"
       description: |
-        Indicates the type of the snapshot.
+        Indicates the type of the snapshot. Valid values are ARCHIVE
+        or STANDARD. The default is STANDARD.
       valid_values: ['ARCHIVE', 'STANDARD']
     - name: sourceDisk
       value: "{{ sourceDisk }}"
@@ -332,10 +430,10 @@ zone
       description: |
         Cloud Storage bucket storage location of the snapshot (regional or
         multi-regional).
-    - name: guestFlush
-      value: {{ guestFlush }}
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: guest_flush
+      value: {{ guest_flush }}
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>

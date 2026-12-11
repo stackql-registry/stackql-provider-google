@@ -102,8 +102,8 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_guest_attributes"><CopyableCode code="get_guest_attributes" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
-    <td><a href="#parameter-queryPath"><code>queryPath</code></a>, <a href="#parameter-variableKey"><code>variableKey</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-query_path"><code>query_path</code></a>, <a href="#parameter-variable_key"><code>variable_key</code></a></td>
     <td>Returns the specified guest attributes entry.</td>
 </tr>
 </tbody>
@@ -130,22 +130,22 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-zone">
     <td><CopyableCode code="zone" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-queryPath">
-    <td><CopyableCode code="queryPath" /></td>
+<tr id="parameter-query_path">
+    <td><CopyableCode code="query_path" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: queryPath)</td>
 </tr>
-<tr id="parameter-variableKey">
-    <td><CopyableCode code="variableKey" /></td>
+<tr id="parameter-variable_key">
+    <td><CopyableCode code="variable_key" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: variableKey)</td>
 </tr>
 </tbody>
 </table>
@@ -171,11 +171,11 @@ selfLink,
 variableKey,
 variableValue
 FROM google.compute.instances_guest_attributes
-WHERE project = '{{ project }}' -- required
-AND zone = '{{ zone }}' -- required
+WHERE zone = '{{ zone }}' -- required
 AND instance = '{{ instance }}' -- required
-AND queryPath = '{{ queryPath }}'
-AND variableKey = '{{ variableKey }}'
+AND project = '{{ project }}' -- required
+AND query_path = '{{ query_path }}'
+AND variable_key = '{{ variable_key }}'
 ;
 ```
 </TabItem>

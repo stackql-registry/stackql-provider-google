@@ -187,7 +187,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-networkEdgeSecurityService"><code>networkEdgeSecurityService</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-network_edge_security_service"><code>network_edge_security_service</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td></td>
     <td>Gets a specified NetworkEdgeSecurityService.</td>
 </tr>
@@ -195,28 +195,28 @@ The following methods are available for this resource:
     <td><a href="#aggregated_list"><CopyableCode code="aggregated_list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-project"><code>project</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-includeAllScopes"><code>includeAllScopes</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a>, <a href="#parameter-serviceProjectNumber"><code>serviceProjectNumber</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-include_all_scopes"><code>include_all_scopes</code></a>, <a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a>, <a href="#parameter-service_project_number"><code>service_project_number</code></a></td>
     <td>Retrieves the list of all NetworkEdgeSecurityService resources available to<br />the specified project.<br /><br />To prevent failure, Google recommends that you set the<br />`returnPartialSuccess` parameter to `true`.</td>
 </tr>
 <tr>
     <td><a href="#insert"><CopyableCode code="insert" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-region"><code>region</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Creates a new service in the specified project using the data included in<br />the request.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-networkEdgeSecurityService"><code>networkEdgeSecurityService</code></a></td>
-    <td><a href="#parameter-paths"><code>paths</code></a>, <a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-network_edge_security_service"><code>network_edge_security_service</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-paths"><code>paths</code></a>, <a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Patches the specified policy with the data included in the request.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-networkEdgeSecurityService"><code>networkEdgeSecurityService</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-network_edge_security_service"><code>network_edge_security_service</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes the specified service.</td>
 </tr>
 </tbody>
@@ -235,15 +235,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-networkEdgeSecurityService">
-    <td><CopyableCode code="networkEdgeSecurityService" /></td>
+<tr id="parameter-network_edge_security_service">
+    <td><CopyableCode code="network_edge_security_service" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: networkEdgeSecurityService)</td>
 </tr>
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-region">
     <td><CopyableCode code="region" /></td>
@@ -255,55 +255,55 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-includeAllScopes">
-    <td><CopyableCode code="includeAllScopes" /></td>
+<tr id="parameter-include_all_scopes">
+    <td><CopyableCode code="include_all_scopes" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: includeAllScopes)</td>
 </tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
     <td><code>integer (uint32)</code></td>
-    <td></td>
+    <td> (wire: maxResults)</td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 <tr id="parameter-paths">
     <td><CopyableCode code="paths" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-returnPartialSuccess">
-    <td><CopyableCode code="returnPartialSuccess" /></td>
+<tr id="parameter-return_partial_success">
+    <td><CopyableCode code="return_partial_success" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: returnPartialSuccess)</td>
 </tr>
-<tr id="parameter-serviceProjectNumber">
-    <td><CopyableCode code="serviceProjectNumber" /></td>
+<tr id="parameter-service_project_number">
+    <td><CopyableCode code="service_project_number" /></td>
     <td><code>string (int64)</code></td>
-    <td></td>
+    <td> (wire: serviceProjectNumber)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
-<tr id="parameter-validateOnly">
-    <td><CopyableCode code="validateOnly" /></td>
+<tr id="parameter-validate_only">
+    <td><CopyableCode code="validate_only" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: validateOnly)</td>
 </tr>
 </tbody>
 </table>
@@ -334,9 +334,9 @@ securityPolicy,
 selfLink,
 selfLinkWithId
 FROM google.compute.network_edge_security_services
-WHERE project = '{{ project }}' -- required
-AND region = '{{ region }}' -- required
-AND networkEdgeSecurityService = '{{ networkEdgeSecurityService }}' -- required
+WHERE region = '{{ region }}' -- required
+AND network_edge_security_service = '{{ network_edge_security_service }}' -- required
+AND project = '{{ project }}' -- required
 ;
 ```
 </TabItem>
@@ -359,12 +359,12 @@ selfLinkWithId
 FROM google.compute.network_edge_security_services
 WHERE project = '{{ project }}' -- required
 AND filter = '{{ filter }}'
-AND includeAllScopes = '{{ includeAllScopes }}'
-AND maxResults = '{{ maxResults }}'
-AND orderBy = '{{ orderBy }}'
-AND pageToken = '{{ pageToken }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
-AND serviceProjectNumber = '{{ serviceProjectNumber }}'
+AND include_all_scopes = '{{ include_all_scopes }}'
+AND max_results = '{{ max_results }}'
+AND order_by = '{{ order_by }}'
+AND page_token = '{{ page_token }}'
+AND return_partial_success = '{{ return_partial_success }}'
+AND service_project_number = '{{ service_project_number }}'
 ;
 ```
 </TabItem>
@@ -390,20 +390,20 @@ data__description,
 data__fingerprint,
 data__name,
 data__securityPolicy,
-project,
 region,
-requestId,
-validateOnly
+project,
+request_id,
+validate_only
 )
 SELECT 
 '{{ description }}',
 '{{ fingerprint }}',
 '{{ name }}',
 '{{ securityPolicy }}',
-'{{ project }}',
 '{{ region }}',
-'{{ requestId }}',
-'{{ validateOnly }}'
+'{{ project }}',
+'{{ request_id }}',
+'{{ validate_only }}'
 RETURNING
 id,
 name,
@@ -412,6 +412,7 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -440,11 +441,11 @@ zone
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: network_edge_security_services
   props:
-    - name: project
-      value: "{{ project }}"
-      description: Required parameter for the network_edge_security_services resource.
     - name: region
       value: "{{ region }}"
+      description: Required parameter for the network_edge_security_services resource.
+    - name: project
+      value: "{{ project }}"
       description: Required parameter for the network_edge_security_services resource.
     - name: description
       value: "{{ description }}"
@@ -476,10 +477,10 @@ zone
       description: |
         The resource URL for the network edge security service associated with this
         network edge security service.
-    - name: requestId
-      value: "{{ requestId }}"
-    - name: validateOnly
-      value: {{ validateOnly }}
+    - name: request_id
+      value: "{{ request_id }}"
+    - name: validate_only
+      value: {{ validate_only }}
 `}</CodeBlock>
 
 </TabItem>
@@ -506,12 +507,12 @@ data__fingerprint = '{{ fingerprint }}',
 data__name = '{{ name }}',
 data__securityPolicy = '{{ securityPolicy }}'
 WHERE 
-project = '{{ project }}' --required
-AND region = '{{ region }}' --required
-AND networkEdgeSecurityService = '{{ networkEdgeSecurityService }}' --required
+region = '{{ region }}' --required
+AND network_edge_security_service = '{{ network_edge_security_service }}' --required
+AND project = '{{ project }}' --required
 AND paths = '{{ paths}}'
-AND requestId = '{{ requestId}}'
-AND updateMask = '{{ updateMask}}'
+AND request_id = '{{ request_id}}'
+AND update_mask = '{{ update_mask}}'
 RETURNING
 id,
 name,
@@ -520,6 +521,7 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -559,10 +561,10 @@ Deletes the specified service.
 
 ```sql
 DELETE FROM google.compute.network_edge_security_services
-WHERE project = '{{ project }}' --required
-AND region = '{{ region }}' --required
-AND networkEdgeSecurityService = '{{ networkEdgeSecurityService }}' --required
-AND requestId = '{{ requestId }}'
+WHERE region = '{{ region }}' --required
+AND network_edge_security_service = '{{ network_edge_security_service }}' --required
+AND project = '{{ project }}' --required
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>

@@ -53,7 +53,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="id" /></td>
     <td><code>string</code></td>
-    <td>The ID of the resource, including the project number, bucket name and anywhere cache ID.</td>
+    <td>The ID of the resource, including the bucket name and Anywhere Cache ID, in the format &#123;bucket&#125;/&#123;anywhereCacheId&#125;. For example, example-bucket/us-east1-b.</td>
 </tr>
 <tr>
     <td><CopyableCode code="admissionPolicy" /></td>
@@ -132,7 +132,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="id" /></td>
     <td><code>string</code></td>
-    <td>The ID of the resource, including the project number, bucket name and anywhere cache ID.</td>
+    <td>The ID of the resource, including the bucket name and Anywhere Cache ID, in the format &#123;bucket&#125;/&#123;anywhereCacheId&#125;. For example, example-bucket/us-east1-b.</td>
 </tr>
 <tr>
     <td><CopyableCode code="admissionPolicy" /></td>
@@ -217,7 +217,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-bucket"><code>bucket</code></a>, <a href="#parameter-anywhereCacheId"><code>anywhereCacheId</code></a></td>
+    <td><a href="#parameter-bucket"><code>bucket</code></a>, <a href="#parameter-anywhere_cache_id"><code>anywhere_cache_id</code></a></td>
     <td></td>
     <td>Returns the metadata of an Anywhere Cache instance.</td>
 </tr>
@@ -225,7 +225,7 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-bucket"><code>bucket</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Returns a list of Anywhere Cache instances of the bucket matching the criteria.</td>
 </tr>
 <tr>
@@ -238,7 +238,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-bucket"><code>bucket</code></a>, <a href="#parameter-anywhereCacheId"><code>anywhereCacheId</code></a></td>
+    <td><a href="#parameter-bucket"><code>bucket</code></a>, <a href="#parameter-anywhere_cache_id"><code>anywhere_cache_id</code></a></td>
     <td></td>
     <td>Updates the config of an Anywhere Cache instance.</td>
 </tr>
@@ -250,18 +250,11 @@ The following methods are available for this resource:
     <td>Disables an Anywhere Cache instance.</td>
 </tr>
 <tr>
-    <td><a href="#pause"><CopyableCode code="pause" /></a></td>
-    <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-bucket"><code>bucket</code></a>, <a href="#parameter-anywhereCacheId"><code>anywhereCacheId</code></a></td>
-    <td></td>
-    <td>Pauses an Anywhere Cache instance.</td>
-</tr>
-<tr>
     <td><a href="#resume"><CopyableCode code="resume" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-bucket"><code>bucket</code></a>, <a href="#parameter-anywhereCacheId"><code>anywhereCacheId</code></a></td>
     <td></td>
-    <td>Resumes a paused or disabled Anywhere Cache instance.</td>
+    <td>Resumes a disabled Anywhere Cache instance.</td>
 </tr>
 </tbody>
 </table>
@@ -284,20 +277,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-anywhere_cache_id">
+    <td><CopyableCode code="anywhere_cache_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: anywhereCacheId)</td>
+</tr>
 <tr id="parameter-bucket">
     <td><CopyableCode code="bucket" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -332,7 +330,7 @@ updateTime,
 zone
 FROM google.storage.anywhere_caches
 WHERE bucket = '{{ bucket }}' -- required
-AND anywhereCacheId = '{{ anywhereCacheId }}' -- required
+AND anywhere_cache_id = '{{ anywhere_cache_id }}' -- required
 ;
 ```
 </TabItem>
@@ -357,8 +355,8 @@ updateTime,
 zone
 FROM google.storage.anywhere_caches
 WHERE bucket = '{{ bucket }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -448,7 +446,7 @@ selfLink
     - name: id
       value: "{{ id }}"
       description: |
-        The ID of the resource, including the project number, bucket name and anywhere cache ID.
+        The ID of the resource, including the bucket name and Anywhere Cache ID, in the format {bucket}/{anywhereCacheId}. For example, example-bucket/us-east1-b.
     - name: ingestOnWrite
       value: {{ ingestOnWrite }}
       description: |
@@ -518,7 +516,7 @@ data__updateTime = '{{ updateTime }}',
 data__zone = '{{ zone }}'
 WHERE 
 bucket = '{{ bucket }}' --required
-AND anywhereCacheId = '{{ anywhereCacheId }}' --required
+AND anywhere_cache_id = '{{ anywhere_cache_id }}' --required
 RETURNING
 name,
 done,
@@ -534,11 +532,12 @@ selfLink;
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
     defaultValue="disable"
     values={[
         { label: 'disable', value: 'disable' },
-        { label: 'pause', value: 'pause' },
         { label: 'resume', value: 'resume' }
     ]}
 >
@@ -553,20 +552,9 @@ EXEC google.storage.anywhere_caches.disable
 ;
 ```
 </TabItem>
-<TabItem value="pause">
-
-Pauses an Anywhere Cache instance.
-
-```sql
-EXEC google.storage.anywhere_caches.pause 
-@bucket='{{ bucket }}' --required, 
-@anywhereCacheId='{{ anywhereCacheId }}' --required
-;
-```
-</TabItem>
 <TabItem value="resume">
 
-Resumes a paused or disabled Anywhere Cache instance.
+Resumes a disabled Anywhere Cache instance.
 
 ```sql
 EXEC google.storage.anywhere_caches.resume 

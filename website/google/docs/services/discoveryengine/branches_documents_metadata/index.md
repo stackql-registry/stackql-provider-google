@@ -97,15 +97,15 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_collections_data_stores_branches_batch_get_documents_metadata"><CopyableCode code="projects_locations_collections_data_stores_branches_batch_get_documents_metadata" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-branchesId"><code>branchesId</code></a></td>
-    <td><a href="#parameter-matcher.fhirMatcher.fhirResources"><code>matcher.fhirMatcher.fhirResources</code></a>, <a href="#parameter-matcher.urisMatcher.uris"><code>matcher.urisMatcher.uris</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-data_stores_id"><code>data_stores_id</code></a>, <a href="#parameter-branches_id"><code>branches_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-matcher.fhir_matcher.fhir_resources"><code>matcher.fhir_matcher.fhir_resources</code></a>, <a href="#parameter-matcher.uris_matcher.uris"><code>matcher.uris_matcher.uris</code></a></td>
     <td>Gets index freshness metadata for Documents. Supported for website search only.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_stores_branches_batch_get_documents_metadata"><CopyableCode code="projects_locations_data_stores_branches_batch_get_documents_metadata" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-branchesId"><code>branchesId</code></a></td>
-    <td><a href="#parameter-matcher.fhirMatcher.fhirResources"><code>matcher.fhirMatcher.fhirResources</code></a>, <a href="#parameter-matcher.urisMatcher.uris"><code>matcher.urisMatcher.uris</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_stores_id"><code>data_stores_id</code></a>, <a href="#parameter-branches_id"><code>branches_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-matcher.fhir_matcher.fhir_resources"><code>matcher.fhir_matcher.fhir_resources</code></a>, <a href="#parameter-matcher.uris_matcher.uris"><code>matcher.uris_matcher.uris</code></a></td>
     <td>Gets index freshness metadata for Documents. Supported for website search only.</td>
 </tr>
 </tbody>
@@ -124,40 +124,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-branchesId">
-    <td><CopyableCode code="branchesId" /></td>
+<tr id="parameter-branches_id">
+    <td><CopyableCode code="branches_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: branchesId)</td>
 </tr>
-<tr id="parameter-collectionsId">
-    <td><CopyableCode code="collectionsId" /></td>
+<tr id="parameter-collections_id">
+    <td><CopyableCode code="collections_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: collectionsId)</td>
 </tr>
-<tr id="parameter-dataStoresId">
-    <td><CopyableCode code="dataStoresId" /></td>
+<tr id="parameter-data_stores_id">
+    <td><CopyableCode code="data_stores_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: dataStoresId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-matcher.fhirMatcher.fhirResources">
-    <td><CopyableCode code="matcher.fhirMatcher.fhirResources" /></td>
+<tr id="parameter-matcher.fhir_matcher.fhir_resources">
+    <td><CopyableCode code="matcher.fhir_matcher.fhir_resources" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: matcher.fhirMatcher.fhirResources)</td>
 </tr>
-<tr id="parameter-matcher.urisMatcher.uris">
-    <td><CopyableCode code="matcher.urisMatcher.uris" /></td>
+<tr id="parameter-matcher.uris_matcher.uris">
+    <td><CopyableCode code="matcher.uris_matcher.uris" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: matcher.urisMatcher.uris)</td>
 </tr>
 </tbody>
 </table>
@@ -179,13 +179,13 @@ Gets index freshness metadata for Documents. Supported for website search only.
 SELECT
 documentsMetadata
 FROM google.discoveryengine.branches_documents_metadata
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND collectionsId = '{{ collectionsId }}' -- required
-AND dataStoresId = '{{ dataStoresId }}' -- required
-AND branchesId = '{{ branchesId }}' -- required
-AND matcher.fhirMatcher.fhirResources = '{{ matcher.fhirMatcher.fhirResources }}'
-AND matcher.urisMatcher.uris = '{{ matcher.urisMatcher.uris }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND collections_id = '{{ collections_id }}' -- required
+AND data_stores_id = '{{ data_stores_id }}' -- required
+AND branches_id = '{{ branches_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND matcher.fhir_matcher.fhir_resources = '{{ matcher.fhir_matcher.fhir_resources }}'
+AND matcher.uris_matcher.uris = '{{ matcher.uris_matcher.uris }}'
 ;
 ```
 </TabItem>
@@ -197,12 +197,12 @@ Gets index freshness metadata for Documents. Supported for website search only.
 SELECT
 documentsMetadata
 FROM google.discoveryengine.branches_documents_metadata
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND dataStoresId = '{{ dataStoresId }}' -- required
-AND branchesId = '{{ branchesId }}' -- required
-AND matcher.fhirMatcher.fhirResources = '{{ matcher.fhirMatcher.fhirResources }}'
-AND matcher.urisMatcher.uris = '{{ matcher.urisMatcher.uris }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND data_stores_id = '{{ data_stores_id }}' -- required
+AND branches_id = '{{ branches_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND matcher.fhir_matcher.fhir_resources = '{{ matcher.fhir_matcher.fhir_resources }}'
+AND matcher.uris_matcher.uris = '{{ matcher.uris_matcher.uris }}'
 ;
 ```
 </TabItem>

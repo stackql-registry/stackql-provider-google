@@ -59,6 +59,11 @@ The following fields are returned by `SELECT` queries:
     <td><code>boolean</code></td>
     <td>If set to true, disables GenAI caching. Otherwise caching is enabled.</td>
 </tr>
+<tr>
+    <td><CopyableCode code="retentionConfig" /></td>
+    <td><code>object</code></td>
+    <td>Optional. Project-level retention type for implicit caching. On `GetCacheConfig` this is populated with the retention the project gets: a project that has stated no preference reports `DURABLE`. On `UpdateCacheConfig`, leaving it unset means the project states no preference. Whether that clears an existing preference depends on `update_mask`; see that field. (id: GoogleCloudAiplatformV1CacheConfigRetentionConfig)</td>
+</tr>
 </tbody>
 </table>
 </TabItem>
@@ -90,7 +95,7 @@ The following methods are available for this resource:
     <td><a href="#update_cache_config"><CopyableCode code="update_cache_config" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a cache config.</td>
 </tr>
 </tbody>
@@ -112,7 +117,12 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
+</tr>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
+    <td><code>string (google-fieldmask)</code></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -132,7 +142,8 @@ Gets a GenAI cache config.
 ```sql
 SELECT
 name,
-disableCache
+disableCache,
+retentionConfig
 FROM google.aiplatform.cache_config
 WHERE projectsId = '{{ projectsId }}' -- required
 ;
@@ -157,9 +168,11 @@ Updates a cache config.
 UPDATE google.aiplatform.cache_config
 SET 
 data__disableCache = {{ disableCache }},
-data__name = '{{ name }}'
+data__name = '{{ name }}',
+data__retentionConfig = '{{ retentionConfig }}'
 WHERE 
 projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,

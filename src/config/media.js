@@ -59,6 +59,12 @@ export const mediaUploadMethods = {
 export const mediaMethodEntryOverrides = {
     storage: {
         'storage.objects.download': {
+            // metadata-only request block: the download operation has no body, so
+            // this exists purely to give its parameters snake_case aliases
+            // (generation, if_generation_match, ...) in line with every other method
+            request: {
+                nativeCasing: 'camel',
+            },
             response: {
                 mediaType: 'application/octet-stream',
                 openAPIDocKey: '200',
@@ -72,6 +78,9 @@ export const mediaMethodEntryOverrides = {
         'storage.objects.upload': {
             request: {
                 mediaType: 'application/octet-stream',
+                // parameters only (name, ifGenerationMatch, ...): the transform below
+                // short-circuits body marshalling, so contents is untouched by casing
+                nativeCasing: 'camel',
                 required: ['contents'],
                 schema_override: {
                     $ref: '#/components/schemas/ObjectContentUploadBody',

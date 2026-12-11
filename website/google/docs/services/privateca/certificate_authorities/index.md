@@ -33,32 +33,12 @@ Creates, updates, deletes, gets or lists a <code>certificate_authorities</code> 
 The following fields are returned by `SELECT` queries:
 
 <Tabs
-    defaultValue="fetch"
+    defaultValue="get"
     values={[
-        { label: 'fetch', value: 'fetch' },
         { label: 'get', value: 'get' },
         { label: 'list', value: 'list' }
     ]}
 >
-<TabItem value="fetch">
-
-<table>
-<thead>
-    <tr>
-    <th>Name</th>
-    <th>Datatype</th>
-    <th>Description</th>
-    </tr>
-</thead>
-<tbody>
-<tr>
-    <td><CopyableCode code="pemCsr" /></td>
-    <td><code>string</code></td>
-    <td>Output only. The PEM-encoded signed certificate signing request (CSR).</td>
-</tr>
-</tbody>
-</table>
-</TabItem>
 <TabItem value="get">
 
 <table>
@@ -305,72 +285,72 @@ The following methods are available for this resource:
 </thead>
 <tbody>
 <tr>
-    <td><a href="#fetch"><CopyableCode code="fetch" /></a></td>
-    <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-caPoolsId"><code>caPoolsId</code></a>, <a href="#parameter-certificateAuthoritiesId"><code>certificateAuthoritiesId</code></a></td>
-    <td></td>
-    <td>Fetch a certificate signing request (CSR) from a CertificateAuthority that is in state AWAITING_USER_ACTIVATION and is of type SUBORDINATE. The CSR must then be signed by the desired parent Certificate Authority, which could be another CertificateAuthority resource, or could be an on-prem certificate authority. See also ActivateCertificateAuthority.</td>
-</tr>
-<tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-caPoolsId"><code>caPoolsId</code></a>, <a href="#parameter-certificateAuthoritiesId"><code>certificateAuthoritiesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-ca_pools_id"><code>ca_pools_id</code></a>, <a href="#parameter-certificate_authorities_id"><code>certificate_authorities_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Returns a CertificateAuthority.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-caPoolsId"><code>caPoolsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-ca_pools_id"><code>ca_pools_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists CertificateAuthorities.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-caPoolsId"><code>caPoolsId</code></a></td>
-    <td><a href="#parameter-certificateAuthorityId"><code>certificateAuthorityId</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-ca_pools_id"><code>ca_pools_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-certificate_authority_id"><code>certificate_authority_id</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Create a new CertificateAuthority in a given Project and Location.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-caPoolsId"><code>caPoolsId</code></a>, <a href="#parameter-certificateAuthoritiesId"><code>certificateAuthoritiesId</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-ca_pools_id"><code>ca_pools_id</code></a>, <a href="#parameter-certificate_authorities_id"><code>certificate_authorities_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Update a CertificateAuthority.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-caPoolsId"><code>caPoolsId</code></a>, <a href="#parameter-certificateAuthoritiesId"><code>certificateAuthoritiesId</code></a></td>
-    <td><a href="#parameter-ignoreActiveCertificates"><code>ignoreActiveCertificates</code></a>, <a href="#parameter-ignoreDependentResources"><code>ignoreDependentResources</code></a>, <a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-skipGracePeriod"><code>skipGracePeriod</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-ca_pools_id"><code>ca_pools_id</code></a>, <a href="#parameter-certificate_authorities_id"><code>certificate_authorities_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-ignore_active_certificates"><code>ignore_active_certificates</code></a>, <a href="#parameter-ignore_dependent_resources"><code>ignore_dependent_resources</code></a>, <a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-skip_grace_period"><code>skip_grace_period</code></a></td>
     <td>Delete a CertificateAuthority.</td>
 </tr>
 <tr>
     <td><a href="#activate"><CopyableCode code="activate" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-caPoolsId"><code>caPoolsId</code></a>, <a href="#parameter-certificateAuthoritiesId"><code>certificateAuthoritiesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-caPoolsId"><code>caPoolsId</code></a>, <a href="#parameter-certificateAuthoritiesId"><code>certificateAuthoritiesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Activate a CertificateAuthority that is in state AWAITING_USER_ACTIVATION and is of type SUBORDINATE. After the parent Certificate Authority signs a certificate signing request from FetchCertificateAuthorityCsr, this method can complete the activation process.</td>
 </tr>
 <tr>
     <td><a href="#disable"><CopyableCode code="disable" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-caPoolsId"><code>caPoolsId</code></a>, <a href="#parameter-certificateAuthoritiesId"><code>certificateAuthoritiesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-caPoolsId"><code>caPoolsId</code></a>, <a href="#parameter-certificateAuthoritiesId"><code>certificateAuthoritiesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Disable a CertificateAuthority.</td>
 </tr>
 <tr>
     <td><a href="#enable"><CopyableCode code="enable" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-caPoolsId"><code>caPoolsId</code></a>, <a href="#parameter-certificateAuthoritiesId"><code>certificateAuthoritiesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-caPoolsId"><code>caPoolsId</code></a>, <a href="#parameter-certificateAuthoritiesId"><code>certificateAuthoritiesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Enable a CertificateAuthority.</td>
 </tr>
 <tr>
+    <td><a href="#fetch"><CopyableCode code="fetch" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-caPoolsId"><code>caPoolsId</code></a>, <a href="#parameter-certificateAuthoritiesId"><code>certificateAuthoritiesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td></td>
+    <td>Fetch a certificate signing request (CSR) from a CertificateAuthority that is in state AWAITING_USER_ACTIVATION and is of type SUBORDINATE. The CSR must then be signed by the desired parent Certificate Authority, which could be another CertificateAuthority resource, or could be an on-prem certificate authority. See also ActivateCertificateAuthority.</td>
+</tr>
+<tr>
     <td><a href="#undelete"><CopyableCode code="undelete" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-caPoolsId"><code>caPoolsId</code></a>, <a href="#parameter-certificateAuthoritiesId"><code>certificateAuthoritiesId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-caPoolsId"><code>caPoolsId</code></a>, <a href="#parameter-certificateAuthoritiesId"><code>certificateAuthoritiesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Undelete a CertificateAuthority that has been deleted.</td>
 </tr>
@@ -395,70 +375,85 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-ca_pools_id">
+    <td><CopyableCode code="ca_pools_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: caPoolsId)</td>
+</tr>
 <tr id="parameter-certificateAuthoritiesId">
     <td><CopyableCode code="certificateAuthoritiesId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-certificate_authorities_id">
+    <td><CopyableCode code="certificate_authorities_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: certificateAuthoritiesId)</td>
 </tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-certificateAuthorityId">
-    <td><CopyableCode code="certificateAuthorityId" /></td>
+<tr id="parameter-certificate_authority_id">
+    <td><CopyableCode code="certificate_authority_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: certificateAuthorityId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-ignoreActiveCertificates">
-    <td><CopyableCode code="ignoreActiveCertificates" /></td>
+<tr id="parameter-ignore_active_certificates">
+    <td><CopyableCode code="ignore_active_certificates" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: ignoreActiveCertificates)</td>
 </tr>
-<tr id="parameter-ignoreDependentResources">
-    <td><CopyableCode code="ignoreDependentResources" /></td>
+<tr id="parameter-ignore_dependent_resources">
+    <td><CopyableCode code="ignore_dependent_resources" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: ignoreDependentResources)</td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-skipGracePeriod">
-    <td><CopyableCode code="skipGracePeriod" /></td>
+<tr id="parameter-skip_grace_period">
+    <td><CopyableCode code="skip_grace_period" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: skipGracePeriod)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -466,28 +461,12 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 ## `SELECT` examples
 
 <Tabs
-    defaultValue="fetch"
+    defaultValue="get"
     values={[
-        { label: 'fetch', value: 'fetch' },
         { label: 'get', value: 'get' },
         { label: 'list', value: 'list' }
     ]}
 >
-<TabItem value="fetch">
-
-Fetch a certificate signing request (CSR) from a CertificateAuthority that is in state AWAITING_USER_ACTIVATION and is of type SUBORDINATE. The CSR must then be signed by the desired parent Certificate Authority, which could be another CertificateAuthority resource, or could be an on-prem certificate authority. See also ActivateCertificateAuthority.
-
-```sql
-SELECT
-pemCsr
-FROM google.privateca.certificate_authorities
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND caPoolsId = '{{ caPoolsId }}' -- required
-AND certificateAuthoritiesId = '{{ certificateAuthoritiesId }}' -- required
-;
-```
-</TabItem>
 <TabItem value="get">
 
 Returns a CertificateAuthority.
@@ -515,10 +494,10 @@ type,
 updateTime,
 userDefinedAccessUrls
 FROM google.privateca.certificate_authorities
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND caPoolsId = '{{ caPoolsId }}' -- required
-AND certificateAuthoritiesId = '{{ certificateAuthoritiesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND ca_pools_id = '{{ ca_pools_id }}' -- required
+AND certificate_authorities_id = '{{ certificate_authorities_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -549,13 +528,13 @@ type,
 updateTime,
 userDefinedAccessUrls
 FROM google.privateca.certificate_authorities
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND caPoolsId = '{{ caPoolsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND ca_pools_id = '{{ ca_pools_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -586,11 +565,11 @@ data__name,
 data__subordinateConfig,
 data__type,
 data__userDefinedAccessUrls,
+locations_id,
+ca_pools_id,
 projectsId,
-locationsId,
-caPoolsId,
-certificateAuthorityId,
-requestId
+certificate_authority_id,
+request_id
 )
 SELECT 
 '{{ config }}',
@@ -602,11 +581,11 @@ SELECT
 '{{ subordinateConfig }}',
 '{{ type }}',
 '{{ userDefinedAccessUrls }}',
+'{{ locations_id }}',
+'{{ ca_pools_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ caPoolsId }}',
-'{{ certificateAuthorityId }}',
-'{{ requestId }}'
+'{{ certificate_authority_id }}',
+'{{ request_id }}'
 RETURNING
 name,
 done,
@@ -621,14 +600,14 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: certificate_authorities
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the certificate_authorities resource.
+    - name: ca_pools_id
+      value: "{{ ca_pools_id }}"
+      description: Required parameter for the certificate_authorities resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the certificate_authorities resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the certificate_authorities resource.
-    - name: caPoolsId
-      value: "{{ caPoolsId }}"
       description: Required parameter for the certificate_authorities resource.
     - name: config
       description: |
@@ -727,6 +706,7 @@ response
       value:
         algorithm: "{{ algorithm }}"
         cloudKmsKeyVersion: "{{ cloudKmsKeyVersion }}"
+        protectionLevel: "{{ protectionLevel }}"
     - name: labels
       value: "{{ labels }}"
       description: |
@@ -760,10 +740,10 @@ response
           - "{{ aiaIssuingCertificateUrls }}"
         crlAccessUrls:
           - "{{ crlAccessUrls }}"
-    - name: certificateAuthorityId
-      value: "{{ certificateAuthorityId }}"
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: certificate_authority_id
+      value: "{{ certificate_authority_id }}"
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -795,12 +775,12 @@ data__subordinateConfig = '{{ subordinateConfig }}',
 data__type = '{{ type }}',
 data__userDefinedAccessUrls = '{{ userDefinedAccessUrls }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND caPoolsId = '{{ caPoolsId }}' --required
-AND certificateAuthoritiesId = '{{ certificateAuthoritiesId }}' --required
-AND requestId = '{{ requestId}}'
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND ca_pools_id = '{{ ca_pools_id }}' --required
+AND certificate_authorities_id = '{{ certificate_authorities_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND request_id = '{{ request_id}}'
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -826,14 +806,14 @@ Delete a CertificateAuthority.
 
 ```sql
 DELETE FROM google.privateca.certificate_authorities
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND caPoolsId = '{{ caPoolsId }}' --required
-AND certificateAuthoritiesId = '{{ certificateAuthoritiesId }}' --required
-AND ignoreActiveCertificates = '{{ ignoreActiveCertificates }}'
-AND ignoreDependentResources = '{{ ignoreDependentResources }}'
-AND requestId = '{{ requestId }}'
-AND skipGracePeriod = '{{ skipGracePeriod }}'
+WHERE locations_id = '{{ locations_id }}' --required
+AND ca_pools_id = '{{ ca_pools_id }}' --required
+AND certificate_authorities_id = '{{ certificate_authorities_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND ignore_active_certificates = '{{ ignore_active_certificates }}'
+AND ignore_dependent_resources = '{{ ignore_dependent_resources }}'
+AND request_id = '{{ request_id }}'
+AND skip_grace_period = '{{ skip_grace_period }}'
 ;
 ```
 </TabItem>
@@ -842,12 +822,15 @@ AND skipGracePeriod = '{{ skipGracePeriod }}'
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
     defaultValue="activate"
     values={[
         { label: 'activate', value: 'activate' },
         { label: 'disable', value: 'disable' },
         { label: 'enable', value: 'enable' },
+        { label: 'fetch', value: 'fetch' },
         { label: 'undelete', value: 'undelete' }
     ]}
 >
@@ -857,10 +840,10 @@ Activate a CertificateAuthority that is in state AWAITING_USER_ACTIVATION and is
 
 ```sql
 EXEC google.privateca.certificate_authorities.activate 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @caPoolsId='{{ caPoolsId }}' --required, 
-@certificateAuthoritiesId='{{ certificateAuthoritiesId }}' --required 
+@certificateAuthoritiesId='{{ certificateAuthoritiesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "pemCaCertificate": "{{ pemCaCertificate }}", 
@@ -876,10 +859,10 @@ Disable a CertificateAuthority.
 
 ```sql
 EXEC google.privateca.certificate_authorities.disable 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @caPoolsId='{{ caPoolsId }}' --required, 
-@certificateAuthoritiesId='{{ certificateAuthoritiesId }}' --required 
+@certificateAuthoritiesId='{{ certificateAuthoritiesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "ignoreDependentResources": {{ ignoreDependentResources }}, 
@@ -894,14 +877,27 @@ Enable a CertificateAuthority.
 
 ```sql
 EXEC google.privateca.certificate_authorities.enable 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @caPoolsId='{{ caPoolsId }}' --required, 
-@certificateAuthoritiesId='{{ certificateAuthoritiesId }}' --required 
+@certificateAuthoritiesId='{{ certificateAuthoritiesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "requestId": "{{ requestId }}"
 }'
+;
+```
+</TabItem>
+<TabItem value="fetch">
+
+Fetch a certificate signing request (CSR) from a CertificateAuthority that is in state AWAITING_USER_ACTIVATION and is of type SUBORDINATE. The CSR must then be signed by the desired parent Certificate Authority, which could be another CertificateAuthority resource, or could be an on-prem certificate authority. See also ActivateCertificateAuthority.
+
+```sql
+EXEC google.privateca.certificate_authorities.fetch 
+@locationsId='{{ locationsId }}' --required, 
+@caPoolsId='{{ caPoolsId }}' --required, 
+@certificateAuthoritiesId='{{ certificateAuthoritiesId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -911,10 +907,10 @@ Undelete a CertificateAuthority that has been deleted.
 
 ```sql
 EXEC google.privateca.certificate_authorities.undelete 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @caPoolsId='{{ caPoolsId }}' --required, 
-@certificateAuthoritiesId='{{ certificateAuthoritiesId }}' --required 
+@certificateAuthoritiesId='{{ certificateAuthoritiesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "requestId": "{{ requestId }}"

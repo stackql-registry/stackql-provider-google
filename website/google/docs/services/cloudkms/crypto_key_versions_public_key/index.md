@@ -52,7 +52,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="name" /></td>
     <td><code>string</code></td>
-    <td>The name of the CryptoKeyVersion public key. Provided here for verification. NOTE: This field is in Beta.</td>
+    <td>The name of the CryptoKeyVersion public key. Provided here for verification.</td>
 </tr>
 <tr>
     <td><CopyableCode code="algorithm" /></td>
@@ -67,7 +67,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="pemCrc32c" /></td>
     <td><code>string (int64)</code></td>
-    <td>Integrity verification field. A CRC32C checksum of the returned PublicKey.pem. An integrity check of PublicKey.pem can be performed by computing the CRC32C checksum of PublicKey.pem and comparing your results to this field. Discard the response in case of non-matching checksum values, and perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed `2^32-1`, and can be safely downconverted to uint32 in languages that support this type. NOTE: This field is in Beta.</td>
+    <td>Integrity verification field. A CRC32C checksum of the returned PublicKey.pem. An integrity check of PublicKey.pem can be performed by computing the CRC32C checksum of PublicKey.pem and comparing your results to this field. Discard the response in case of non-matching checksum values, and perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed `2^32-1`, and can be safely downconverted to uint32 in languages that support this type.</td>
 </tr>
 <tr>
     <td><CopyableCode code="protectionLevel" /></td>
@@ -107,8 +107,8 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_public_key"><CopyableCode code="get_public_key" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-keyRingsId"><code>keyRingsId</code></a>, <a href="#parameter-cryptoKeysId"><code>cryptoKeysId</code></a>, <a href="#parameter-cryptoKeyVersionsId"><code>cryptoKeyVersionsId</code></a></td>
-    <td><a href="#parameter-publicKeyFormat"><code>publicKeyFormat</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-key_rings_id"><code>key_rings_id</code></a>, <a href="#parameter-crypto_keys_id"><code>crypto_keys_id</code></a>, <a href="#parameter-crypto_key_versions_id"><code>crypto_key_versions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-public_key_format"><code>public_key_format</code></a></td>
     <td>Returns the public key for the given CryptoKeyVersion. The CryptoKey.purpose must be ASYMMETRIC_SIGN or ASYMMETRIC_DECRYPT.</td>
 </tr>
 </tbody>
@@ -127,35 +127,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-cryptoKeyVersionsId">
-    <td><CopyableCode code="cryptoKeyVersionsId" /></td>
+<tr id="parameter-crypto_key_versions_id">
+    <td><CopyableCode code="crypto_key_versions_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: cryptoKeyVersionsId)</td>
 </tr>
-<tr id="parameter-cryptoKeysId">
-    <td><CopyableCode code="cryptoKeysId" /></td>
+<tr id="parameter-crypto_keys_id">
+    <td><CopyableCode code="crypto_keys_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: cryptoKeysId)</td>
 </tr>
-<tr id="parameter-keyRingsId">
-    <td><CopyableCode code="keyRingsId" /></td>
+<tr id="parameter-key_rings_id">
+    <td><CopyableCode code="key_rings_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: keyRingsId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-publicKeyFormat">
-    <td><CopyableCode code="publicKeyFormat" /></td>
+<tr id="parameter-public_key_format">
+    <td><CopyableCode code="public_key_format" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: publicKeyFormat)</td>
 </tr>
 </tbody>
 </table>
@@ -182,12 +182,12 @@ protectionLevel,
 publicKey,
 publicKeyFormat
 FROM google.cloudkms.crypto_key_versions_public_key
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND keyRingsId = '{{ keyRingsId }}' -- required
-AND cryptoKeysId = '{{ cryptoKeysId }}' -- required
-AND cryptoKeyVersionsId = '{{ cryptoKeyVersionsId }}' -- required
-AND publicKeyFormat = '{{ publicKeyFormat }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND key_rings_id = '{{ key_rings_id }}' -- required
+AND crypto_keys_id = '{{ crypto_keys_id }}' -- required
+AND crypto_key_versions_id = '{{ crypto_key_versions_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND public_key_format = '{{ public_key_format }}'
 ;
 ```
 </TabItem>

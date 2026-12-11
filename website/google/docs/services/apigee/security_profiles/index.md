@@ -207,35 +207,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_security_profiles_get"><CopyableCode code="organizations_security_profiles_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-securityProfilesId"><code>securityProfilesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-security_profiles_id"><code>security_profiles_id</code></a></td>
     <td></td>
     <td>GetSecurityProfile gets the specified security profile. Returns NOT_FOUND if security profile is not present for the specified organization.</td>
 </tr>
 <tr>
     <td><a href="#organizations_security_profiles_list"><CopyableCode code="organizations_security_profiles_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>ListSecurityProfiles lists all the security profiles associated with the org including attached and unattached profiles.</td>
 </tr>
 <tr>
     <td><a href="#organizations_security_profiles_create"><CopyableCode code="organizations_security_profiles_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
-    <td><a href="#parameter-securityProfileId"><code>securityProfileId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
+    <td><a href="#parameter-security_profile_id"><code>security_profile_id</code></a></td>
     <td>CreateSecurityProfile create a new custom security profile.</td>
 </tr>
 <tr>
     <td><a href="#organizations_security_profiles_patch"><CopyableCode code="organizations_security_profiles_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-securityProfilesId"><code>securityProfilesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-security_profiles_id"><code>security_profiles_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>UpdateSecurityProfile update the metadata of security profile.</td>
 </tr>
 <tr>
     <td><a href="#organizations_security_profiles_delete"><CopyableCode code="organizations_security_profiles_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-securityProfilesId"><code>securityProfilesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-security_profiles_id"><code>security_profiles_id</code></a></td>
     <td></td>
     <td>DeleteSecurityProfile delete a profile with all its revisions.</td>
 </tr>
@@ -255,35 +255,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
-<tr id="parameter-securityProfilesId">
-    <td><CopyableCode code="securityProfilesId" /></td>
+<tr id="parameter-security_profiles_id">
+    <td><CopyableCode code="security_profiles_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: securityProfilesId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-securityProfileId">
-    <td><CopyableCode code="securityProfileId" /></td>
+<tr id="parameter-security_profile_id">
+    <td><CopyableCode code="security_profile_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: securityProfileId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -316,8 +316,8 @@ revisionPublishTime,
 revisionUpdateTime,
 scoringConfigs
 FROM google.apigee.security_profiles
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND securityProfilesId = '{{ securityProfilesId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND security_profiles_id = '{{ security_profiles_id }}' -- required
 ;
 ```
 </TabItem>
@@ -340,9 +340,9 @@ revisionPublishTime,
 revisionUpdateTime,
 scoringConfigs
 FROM google.apigee.security_profiles
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -370,8 +370,8 @@ data__environments,
 data__name,
 data__profileConfig,
 data__scoringConfigs,
-organizationsId,
-securityProfileId
+organizations_id,
+security_profile_id
 )
 SELECT 
 '{{ description }}',
@@ -380,8 +380,8 @@ SELECT
 '{{ name }}',
 '{{ profileConfig }}',
 '{{ scoringConfigs }}',
-'{{ organizationsId }}',
-'{{ securityProfileId }}'
+'{{ organizations_id }}',
+'{{ security_profile_id }}'
 RETURNING
 name,
 description,
@@ -403,8 +403,8 @@ scoringConfigs
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: security_profiles
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the security_profiles resource.
     - name: description
       value: "{{ description }}"
@@ -442,8 +442,8 @@ scoringConfigs
         - description: "{{ description }}"
           scorePath: "{{ scorePath }}"
           title: "{{ title }}"
-    - name: securityProfileId
-      value: "{{ securityProfileId }}"
+    - name: security_profile_id
+      value: "{{ security_profile_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -472,9 +472,9 @@ data__name = '{{ name }}',
 data__profileConfig = '{{ profileConfig }}',
 data__scoringConfigs = '{{ scoringConfigs }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND securityProfilesId = '{{ securityProfilesId }}' --required
-AND updateMask = '{{ updateMask}}'
+organizations_id = '{{ organizations_id }}' --required
+AND security_profiles_id = '{{ security_profiles_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 description,
@@ -507,8 +507,8 @@ DeleteSecurityProfile delete a profile with all its revisions.
 
 ```sql
 DELETE FROM google.apigee.security_profiles
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND securityProfilesId = '{{ securityProfilesId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND security_profiles_id = '{{ security_profiles_id }}' --required
 ;
 ```
 </TabItem>

@@ -252,63 +252,63 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#folders_event_threat_detection_settings_custom_modules_list"><CopyableCode code="folders_event_threat_detection_settings_custom_modules_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#organizations_event_threat_detection_settings_custom_modules_list"><CopyableCode code="organizations_event_threat_detection_settings_custom_modules_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_event_threat_detection_settings_custom_modules_list"><CopyableCode code="projects_event_threat_detection_settings_custom_modules_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#folders_event_threat_detection_settings_custom_modules_create"><CopyableCode code="folders_event_threat_detection_settings_custom_modules_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#organizations_event_threat_detection_settings_custom_modules_create"><CopyableCode code="organizations_event_threat_detection_settings_custom_modules_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_event_threat_detection_settings_custom_modules_create"><CopyableCode code="projects_event_threat_detection_settings_custom_modules_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#folders_event_threat_detection_settings_custom_modules_delete"><CopyableCode code="folders_event_threat_detection_settings_custom_modules_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-customModulesId"><code>customModulesId</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-custom_modules_id"><code>custom_modules_id</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#organizations_event_threat_detection_settings_custom_modules_delete"><CopyableCode code="organizations_event_threat_detection_settings_custom_modules_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-customModulesId"><code>customModulesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-custom_modules_id"><code>custom_modules_id</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_event_threat_detection_settings_custom_modules_delete"><CopyableCode code="projects_event_threat_detection_settings_custom_modules_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-customModulesId"><code>customModulesId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-custom_modules_id"><code>custom_modules_id</code></a></td>
     <td></td>
     <td></td>
 </tr>
@@ -328,35 +328,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-customModulesId">
-    <td><CopyableCode code="customModulesId" /></td>
+<tr id="parameter-custom_modules_id">
+    <td><CopyableCode code="custom_modules_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: customModulesId)</td>
 </tr>
-<tr id="parameter-foldersId">
-    <td><CopyableCode code="foldersId" /></td>
+<tr id="parameter-folders_id">
+    <td><CopyableCode code="folders_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: foldersId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -388,9 +388,9 @@ lastEditor,
 type,
 updateTime
 FROM google.securitycenter.event_threat_detection_modules
-WHERE foldersId = '{{ foldersId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE folders_id = '{{ folders_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -411,9 +411,9 @@ lastEditor,
 type,
 updateTime
 FROM google.securitycenter.event_threat_detection_modules
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -434,9 +434,9 @@ lastEditor,
 type,
 updateTime
 FROM google.securitycenter.event_threat_detection_modules
-WHERE projectsId = '{{ projectsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE projects_id = '{{ projects_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -467,7 +467,7 @@ data__displayName,
 data__enablementState,
 data__name,
 data__type,
-foldersId
+folders_id
 )
 SELECT 
 '{{ cloudProvider }}',
@@ -477,7 +477,7 @@ SELECT
 '{{ enablementState }}',
 '{{ name }}',
 '{{ type }}',
-'{{ foldersId }}'
+'{{ folders_id }}'
 RETURNING
 name,
 ancestorModule,
@@ -505,7 +505,7 @@ data__displayName,
 data__enablementState,
 data__name,
 data__type,
-organizationsId
+organizations_id
 )
 SELECT 
 '{{ cloudProvider }}',
@@ -515,7 +515,7 @@ SELECT
 '{{ enablementState }}',
 '{{ name }}',
 '{{ type }}',
-'{{ organizationsId }}'
+'{{ organizations_id }}'
 RETURNING
 name,
 ancestorModule,
@@ -543,7 +543,7 @@ data__displayName,
 data__enablementState,
 data__name,
 data__type,
-projectsId
+projects_id
 )
 SELECT 
 '{{ cloudProvider }}',
@@ -553,7 +553,7 @@ SELECT
 '{{ enablementState }}',
 '{{ name }}',
 '{{ type }}',
-'{{ projectsId }}'
+'{{ projects_id }}'
 RETURNING
 name,
 ancestorModule,
@@ -573,14 +573,14 @@ updateTime
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: event_threat_detection_modules
   props:
-    - name: foldersId
-      value: "{{ foldersId }}"
+    - name: folders_id
+      value: "{{ folders_id }}"
       description: Required parameter for the event_threat_detection_modules resource.
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the event_threat_detection_modules resource.
-    - name: projectsId
-      value: "{{ projectsId }}"
+    - name: projects_id
+      value: "{{ projects_id }}"
       description: Required parameter for the event_threat_detection_modules resource.
     - name: cloudProvider
       value: "{{ cloudProvider }}"
@@ -620,8 +620,8 @@ No description available.
 
 ```sql
 DELETE FROM google.securitycenter.event_threat_detection_modules
-WHERE foldersId = '{{ foldersId }}' --required
-AND customModulesId = '{{ customModulesId }}' --required
+WHERE folders_id = '{{ folders_id }}' --required
+AND custom_modules_id = '{{ custom_modules_id }}' --required
 ;
 ```
 </TabItem>
@@ -631,8 +631,8 @@ No description available.
 
 ```sql
 DELETE FROM google.securitycenter.event_threat_detection_modules
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND customModulesId = '{{ customModulesId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND custom_modules_id = '{{ custom_modules_id }}' --required
 ;
 ```
 </TabItem>
@@ -642,8 +642,8 @@ No description available.
 
 ```sql
 DELETE FROM google.securitycenter.event_threat_detection_modules
-WHERE projectsId = '{{ projectsId }}' --required
-AND customModulesId = '{{ customModulesId }}' --required
+WHERE projects_id = '{{ projects_id }}' --required
+AND custom_modules_id = '{{ custom_modules_id }}' --required
 ;
 ```
 </TabItem>

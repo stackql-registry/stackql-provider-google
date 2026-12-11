@@ -577,21 +577,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_notes_get"><CopyableCode code="projects_locations_notes_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-notesId"><code>notesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-notes_id"><code>notes_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the specified note.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_notes_list"><CopyableCode code="projects_locations_notes_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a></td>
     <td>Lists notes for the specified project.</td>
 </tr>
 <tr>
     <td><a href="#projects_notes_get"><CopyableCode code="projects_notes_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-notesId"><code>notesId</code></a></td>
+    <td><a href="#parameter-notes_id"><code>notes_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the specified note.</td>
 </tr>
@@ -599,22 +599,15 @@ The following methods are available for this resource:
     <td><a href="#projects_notes_list"><CopyableCode code="projects_notes_list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-returnPartialSuccess"><code>returnPartialSuccess</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-return_partial_success"><code>return_partial_success</code></a></td>
     <td>Lists notes for the specified project.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_notes_batch_create"><CopyableCode code="projects_locations_notes_batch_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates new notes in batch.</td>
-</tr>
-<tr>
-    <td><a href="#projects_locations_notes_create"><CopyableCode code="projects_locations_notes_create" /></a></td>
-    <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-noteId"><code>noteId</code></a></td>
-    <td>Creates a new note.</td>
 </tr>
 <tr>
     <td><a href="#projects_notes_batch_create"><CopyableCode code="projects_notes_batch_create" /></a></td>
@@ -624,39 +617,46 @@ The following methods are available for this resource:
     <td>Creates new notes in batch.</td>
 </tr>
 <tr>
-    <td><a href="#projects_notes_create"><CopyableCode code="projects_notes_create" /></a></td>
-    <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td><a href="#parameter-noteId"><code>noteId</code></a></td>
-    <td>Creates a new note.</td>
-</tr>
-<tr>
     <td><a href="#projects_locations_notes_patch"><CopyableCode code="projects_locations_notes_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-notesId"><code>notesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-notes_id"><code>notes_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the specified note.</td>
 </tr>
 <tr>
     <td><a href="#projects_notes_patch"><CopyableCode code="projects_notes_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-notesId"><code>notesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-notes_id"><code>notes_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the specified note.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_notes_delete"><CopyableCode code="projects_locations_notes_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-notesId"><code>notesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-notes_id"><code>notes_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes the specified note.</td>
 </tr>
 <tr>
     <td><a href="#projects_notes_delete"><CopyableCode code="projects_notes_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-notesId"><code>notesId</code></a></td>
+    <td><a href="#parameter-notes_id"><code>notes_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes the specified note.</td>
+</tr>
+<tr>
+    <td><a href="#projects_locations_notes_create"><CopyableCode code="projects_locations_notes_create" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-noteId"><code>noteId</code></a></td>
+    <td>Creates a new note.</td>
+</tr>
+<tr>
+    <td><a href="#projects_notes_create"><CopyableCode code="projects_notes_create" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-noteId"><code>noteId</code></a></td>
+    <td>Creates a new note.</td>
 </tr>
 </tbody>
 </table>
@@ -679,15 +679,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-notesId">
-    <td><CopyableCode code="notesId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
+</tr>
+<tr id="parameter-notes_id">
+    <td><CopyableCode code="notes_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: notesId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
@@ -699,25 +704,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-returnPartialSuccess">
-    <td><CopyableCode code="returnPartialSuccess" /></td>
+<tr id="parameter-return_partial_success">
+    <td><CopyableCode code="return_partial_success" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: returnPartialSuccess)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -763,9 +768,9 @@ upgrade,
 vulnerability,
 vulnerabilityAssessment
 FROM google.containeranalysis.notes
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND notesId = '{{ notesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND notes_id = '{{ notes_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -799,12 +804,12 @@ upgrade,
 vulnerability,
 vulnerabilityAssessment
 FROM google.containeranalysis.notes
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND return_partial_success = '{{ return_partial_success }}'
 ;
 ```
 </TabItem>
@@ -838,8 +843,8 @@ upgrade,
 vulnerability,
 vulnerabilityAssessment
 FROM google.containeranalysis.notes
-WHERE projectsId = '{{ projectsId }}' -- required
-AND notesId = '{{ notesId }}' -- required
+WHERE notes_id = '{{ notes_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -875,9 +880,9 @@ vulnerabilityAssessment
 FROM google.containeranalysis.notes
 WHERE projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND returnPartialSuccess = '{{ returnPartialSuccess }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND return_partial_success = '{{ return_partial_success }}'
 ;
 ```
 </TabItem>
@@ -890,9 +895,7 @@ AND returnPartialSuccess = '{{ returnPartialSuccess }}'
     defaultValue="projects_locations_notes_batch_create"
     values={[
         { label: 'projects_locations_notes_batch_create', value: 'projects_locations_notes_batch_create' },
-        { label: 'projects_locations_notes_create', value: 'projects_locations_notes_create' },
         { label: 'projects_notes_batch_create', value: 'projects_notes_batch_create' },
-        { label: 'projects_notes_create', value: 'projects_notes_create' },
         { label: 'Manifest', value: 'manifest' }
     ]}
 >
@@ -903,102 +906,15 @@ Creates new notes in batch.
 ```sql
 INSERT INTO google.containeranalysis.notes (
 data__notes,
-projectsId,
-locationsId
+locations_id,
+projectsId
 )
 SELECT 
 '{{ notes }}',
-'{{ projectsId }}',
-'{{ locationsId }}'
+'{{ locations_id }}',
+'{{ projectsId }}'
 RETURNING
 notes
-;
-```
-</TabItem>
-<TabItem value="projects_locations_notes_create">
-
-Creates a new note.
-
-```sql
-INSERT INTO google.containeranalysis.notes (
-data__aiSkillAnalysis,
-data__attestation,
-data__build,
-data__compliance,
-data__createTime,
-data__deployment,
-data__discovery,
-data__dsseAttestation,
-data__expirationTime,
-data__image,
-data__kind,
-data__longDescription,
-data__name,
-data__package,
-data__relatedNoteNames,
-data__relatedUrl,
-data__sbomReference,
-data__secret,
-data__shortDescription,
-data__updateTime,
-data__upgrade,
-data__vulnerability,
-data__vulnerabilityAssessment,
-projectsId,
-locationsId,
-noteId
-)
-SELECT 
-'{{ aiSkillAnalysis }}',
-'{{ attestation }}',
-'{{ build }}',
-'{{ compliance }}',
-'{{ createTime }}',
-'{{ deployment }}',
-'{{ discovery }}',
-'{{ dsseAttestation }}',
-'{{ expirationTime }}',
-'{{ image }}',
-'{{ kind }}',
-'{{ longDescription }}',
-'{{ name }}',
-'{{ package }}',
-'{{ relatedNoteNames }}',
-'{{ relatedUrl }}',
-'{{ sbomReference }}',
-'{{ secret }}',
-'{{ shortDescription }}',
-'{{ updateTime }}',
-'{{ upgrade }}',
-'{{ vulnerability }}',
-'{{ vulnerabilityAssessment }}',
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ noteId }}'
-RETURNING
-name,
-aiSkillAnalysis,
-attestation,
-build,
-compliance,
-createTime,
-deployment,
-discovery,
-dsseAttestation,
-expirationTime,
-image,
-kind,
-longDescription,
-package,
-relatedNoteNames,
-relatedUrl,
-sbomReference,
-secret,
-shortDescription,
-updateTime,
-upgrade,
-vulnerability,
-vulnerabilityAssessment
 ;
 ```
 </TabItem>
@@ -1019,421 +935,21 @@ notes
 ;
 ```
 </TabItem>
-<TabItem value="projects_notes_create">
-
-Creates a new note.
-
-```sql
-INSERT INTO google.containeranalysis.notes (
-data__aiSkillAnalysis,
-data__attestation,
-data__build,
-data__compliance,
-data__createTime,
-data__deployment,
-data__discovery,
-data__dsseAttestation,
-data__expirationTime,
-data__image,
-data__kind,
-data__longDescription,
-data__name,
-data__package,
-data__relatedNoteNames,
-data__relatedUrl,
-data__sbomReference,
-data__secret,
-data__shortDescription,
-data__updateTime,
-data__upgrade,
-data__vulnerability,
-data__vulnerabilityAssessment,
-projectsId,
-noteId
-)
-SELECT 
-'{{ aiSkillAnalysis }}',
-'{{ attestation }}',
-'{{ build }}',
-'{{ compliance }}',
-'{{ createTime }}',
-'{{ deployment }}',
-'{{ discovery }}',
-'{{ dsseAttestation }}',
-'{{ expirationTime }}',
-'{{ image }}',
-'{{ kind }}',
-'{{ longDescription }}',
-'{{ name }}',
-'{{ package }}',
-'{{ relatedNoteNames }}',
-'{{ relatedUrl }}',
-'{{ sbomReference }}',
-'{{ secret }}',
-'{{ shortDescription }}',
-'{{ updateTime }}',
-'{{ upgrade }}',
-'{{ vulnerability }}',
-'{{ vulnerabilityAssessment }}',
-'{{ projectsId }}',
-'{{ noteId }}'
-RETURNING
-name,
-aiSkillAnalysis,
-attestation,
-build,
-compliance,
-createTime,
-deployment,
-discovery,
-dsseAttestation,
-expirationTime,
-image,
-kind,
-longDescription,
-package,
-relatedNoteNames,
-relatedUrl,
-sbomReference,
-secret,
-shortDescription,
-updateTime,
-upgrade,
-vulnerability,
-vulnerabilityAssessment
-;
-```
-</TabItem>
 <TabItem value="manifest">
 
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: notes
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the notes resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the notes resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the notes resource.
     - name: notes
       value: "{{ notes }}"
       description: |
         Required. The notes to create. Max allowed length is 1000.
-    - name: aiSkillAnalysis
-      value: "{{ aiSkillAnalysis }}"
-      description: |
-        A note describing an AI skill analysis.
-    - name: attestation
-      description: |
-        A note describing an attestation role.
-      value:
-        hint:
-          humanReadableName: "{{ humanReadableName }}"
-    - name: build
-      description: |
-        A note describing build provenance for a verifiable build.
-      value:
-        builderVersion: "{{ builderVersion }}"
-    - name: compliance
-      description: |
-        A note describing a compliance check.
-      value:
-        cisBenchmark:
-          profileLevel: {{ profileLevel }}
-          severity: "{{ severity }}"
-        description: "{{ description }}"
-        impact: "{{ impact }}"
-        rationale: "{{ rationale }}"
-        remediation: "{{ remediation }}"
-        scanInstructions: "{{ scanInstructions }}"
-        title: "{{ title }}"
-        version:
-          - benchmarkDocument: "{{ benchmarkDocument }}"
-            cpeUri: "{{ cpeUri }}"
-            version: "{{ version }}"
-    - name: createTime
-      value: "{{ createTime }}"
-      description: |
-        Output only. The time this note was created. This field can be used as a filter in list requests.
-    - name: deployment
-      description: |
-        A note describing something that can be deployed.
-      value:
-        resourceUri:
-          - "{{ resourceUri }}"
-    - name: discovery
-      description: |
-        A note describing the initial analysis of a resource.
-      value:
-        analysisKind: "{{ analysisKind }}"
-    - name: dsseAttestation
-      description: |
-        A note describing a dsse attestation note.
-      value:
-        hint:
-          humanReadableName: "{{ humanReadableName }}"
-    - name: expirationTime
-      value: "{{ expirationTime }}"
-      description: |
-        Time of expiration for this note. Empty if note does not expire.
-    - name: image
-      description: |
-        A note describing a base image.
-      value:
-        fingerprint:
-          v1Name: "{{ v1Name }}"
-          v2Blob:
-            - "{{ v2Blob }}"
-          v2Name: "{{ v2Name }}"
-        resourceUrl: "{{ resourceUrl }}"
-    - name: kind
-      value: "{{ kind }}"
-      description: |
-        Output only. The type of analysis. This field can be used as a filter in list requests.
-      valid_values: ['NOTE_KIND_UNSPECIFIED', 'VULNERABILITY', 'BUILD', 'IMAGE', 'PACKAGE', 'DEPLOYMENT', 'DISCOVERY', 'ATTESTATION', 'UPGRADE', 'COMPLIANCE', 'DSSE_ATTESTATION', 'VULNERABILITY_ASSESSMENT', 'SBOM_REFERENCE', 'SECRET', 'AI_SKILL_ANALYSIS']
-    - name: longDescription
-      value: "{{ longDescription }}"
-      description: |
-        A detailed description of this note.
-    - name: name
-      value: "{{ name }}"
-      description: |
-        Output only. The name of the note in the form of \`projects/[PROVIDER_ID]/notes/[NOTE_ID]\`.
-    - name: package
-      description: |
-        A note describing a package hosted by various package managers.
-      value:
-        architecture: "{{ architecture }}"
-        cpeUri: "{{ cpeUri }}"
-        description: "{{ description }}"
-        digest:
-          - algo: "{{ algo }}"
-            digestBytes: "{{ digestBytes }}"
-        distribution:
-          - architecture: "{{ architecture }}"
-            cpeUri: "{{ cpeUri }}"
-            description: "{{ description }}"
-            latestVersion:
-              epoch: {{ epoch }}
-              fullName: "{{ fullName }}"
-              inclusive: {{ inclusive }}
-              kind: "{{ kind }}"
-              name: "{{ name }}"
-              revision: "{{ revision }}"
-            maintainer: "{{ maintainer }}"
-            url: "{{ url }}"
-        license:
-          comments: "{{ comments }}"
-          expression: "{{ expression }}"
-        maintainer: "{{ maintainer }}"
-        name: "{{ name }}"
-        packageType: "{{ packageType }}"
-        url: "{{ url }}"
-        version:
-          epoch: {{ epoch }}
-          fullName: "{{ fullName }}"
-          inclusive: {{ inclusive }}
-          kind: "{{ kind }}"
-          name: "{{ name }}"
-          revision: "{{ revision }}"
-    - name: relatedNoteNames
-      value:
-        - "{{ relatedNoteNames }}"
-      description: |
-        Other notes related to this note.
-    - name: relatedUrl
-      description: |
-        URLs associated with this note.
-      value:
-        - label: "{{ label }}"
-          url: "{{ url }}"
-    - name: sbomReference
-      description: |
-        A note describing an SBOM reference.
-      value:
-        format: "{{ format }}"
-        version: "{{ version }}"
-    - name: secret
-      value: "{{ secret }}"
-      description: |
-        A note describing a secret.
-    - name: shortDescription
-      value: "{{ shortDescription }}"
-      description: |
-        A one sentence description of this note.
-    - name: updateTime
-      value: "{{ updateTime }}"
-      description: |
-        Output only. The time this note was last updated. This field can be used as a filter in list requests.
-    - name: upgrade
-      description: |
-        A note describing available package upgrades.
-      value:
-        distributions:
-          - classification: "{{ classification }}"
-            cpeUri: "{{ cpeUri }}"
-            cve: "{{ cve }}"
-            severity: "{{ severity }}"
-        package: "{{ package }}"
-        version:
-          epoch: {{ epoch }}
-          fullName: "{{ fullName }}"
-          inclusive: {{ inclusive }}
-          kind: "{{ kind }}"
-          name: "{{ name }}"
-          revision: "{{ revision }}"
-        windowsUpdate:
-          categories:
-            - categoryId: "{{ categoryId }}"
-              name: "{{ name }}"
-          description: "{{ description }}"
-          identity:
-            revision: {{ revision }}
-            updateId: "{{ updateId }}"
-          kbArticleIds:
-            - "{{ kbArticleIds }}"
-          lastPublishedTimestamp: "{{ lastPublishedTimestamp }}"
-          supportUrl: "{{ supportUrl }}"
-          title: "{{ title }}"
-    - name: vulnerability
-      description: |
-        A note describing a package vulnerability.
-      value:
-        advisoryPublishTime: "{{ advisoryPublishTime }}"
-        cvssScore: {{ cvssScore }}
-        cvssV2:
-          attackComplexity: "{{ attackComplexity }}"
-          attackRequirements: "{{ attackRequirements }}"
-          attackVector: "{{ attackVector }}"
-          authentication: "{{ authentication }}"
-          availabilityImpact: "{{ availabilityImpact }}"
-          baseScore: {{ baseScore }}
-          confidentialityImpact: "{{ confidentialityImpact }}"
-          exploitMaturity: "{{ exploitMaturity }}"
-          exploitabilityScore: {{ exploitabilityScore }}
-          impactScore: {{ impactScore }}
-          integrityImpact: "{{ integrityImpact }}"
-          privilegesRequired: "{{ privilegesRequired }}"
-          scope: "{{ scope }}"
-          subsequentSystemAvailabilityImpact: "{{ subsequentSystemAvailabilityImpact }}"
-          subsequentSystemConfidentialityImpact: "{{ subsequentSystemConfidentialityImpact }}"
-          subsequentSystemIntegrityImpact: "{{ subsequentSystemIntegrityImpact }}"
-          userInteraction: "{{ userInteraction }}"
-          vulnerableSystemAvailabilityImpact: "{{ vulnerableSystemAvailabilityImpact }}"
-          vulnerableSystemConfidentialityImpact: "{{ vulnerableSystemConfidentialityImpact }}"
-          vulnerableSystemIntegrityImpact: "{{ vulnerableSystemIntegrityImpact }}"
-        cvssV3:
-          attackComplexity: "{{ attackComplexity }}"
-          attackVector: "{{ attackVector }}"
-          availabilityImpact: "{{ availabilityImpact }}"
-          baseScore: {{ baseScore }}
-          confidentialityImpact: "{{ confidentialityImpact }}"
-          exploitabilityScore: {{ exploitabilityScore }}
-          impactScore: {{ impactScore }}
-          integrityImpact: "{{ integrityImpact }}"
-          privilegesRequired: "{{ privilegesRequired }}"
-          scope: "{{ scope }}"
-          userInteraction: "{{ userInteraction }}"
-        cvssV4:
-          attackComplexity: "{{ attackComplexity }}"
-          attackRequirements: "{{ attackRequirements }}"
-          attackVector: "{{ attackVector }}"
-          authentication: "{{ authentication }}"
-          availabilityImpact: "{{ availabilityImpact }}"
-          baseScore: {{ baseScore }}
-          confidentialityImpact: "{{ confidentialityImpact }}"
-          exploitMaturity: "{{ exploitMaturity }}"
-          exploitabilityScore: {{ exploitabilityScore }}
-          impactScore: {{ impactScore }}
-          integrityImpact: "{{ integrityImpact }}"
-          privilegesRequired: "{{ privilegesRequired }}"
-          scope: "{{ scope }}"
-          subsequentSystemAvailabilityImpact: "{{ subsequentSystemAvailabilityImpact }}"
-          subsequentSystemConfidentialityImpact: "{{ subsequentSystemConfidentialityImpact }}"
-          subsequentSystemIntegrityImpact: "{{ subsequentSystemIntegrityImpact }}"
-          userInteraction: "{{ userInteraction }}"
-          vulnerableSystemAvailabilityImpact: "{{ vulnerableSystemAvailabilityImpact }}"
-          vulnerableSystemConfidentialityImpact: "{{ vulnerableSystemConfidentialityImpact }}"
-          vulnerableSystemIntegrityImpact: "{{ vulnerableSystemIntegrityImpact }}"
-        cvssVersion: "{{ cvssVersion }}"
-        details:
-          - affectedCpeUri: "{{ affectedCpeUri }}"
-            affectedPackage: "{{ affectedPackage }}"
-            affectedVersionEnd:
-              epoch: {{ epoch }}
-              fullName: "{{ fullName }}"
-              inclusive: {{ inclusive }}
-              kind: "{{ kind }}"
-              name: "{{ name }}"
-              revision: "{{ revision }}"
-            affectedVersionStart:
-              epoch: {{ epoch }}
-              fullName: "{{ fullName }}"
-              inclusive: {{ inclusive }}
-              kind: "{{ kind }}"
-              name: "{{ name }}"
-              revision: "{{ revision }}"
-            description: "{{ description }}"
-            fixedCpeUri: "{{ fixedCpeUri }}"
-            fixedPackage: "{{ fixedPackage }}"
-            fixedVersion:
-              epoch: {{ epoch }}
-              fullName: "{{ fullName }}"
-              inclusive: {{ inclusive }}
-              kind: "{{ kind }}"
-              name: "{{ name }}"
-              revision: "{{ revision }}"
-            isObsolete: {{ isObsolete }}
-            packageType: "{{ packageType }}"
-            severityName: "{{ severityName }}"
-            source: "{{ source }}"
-            sourceUpdateTime: "{{ sourceUpdateTime }}"
-            vendor: "{{ vendor }}"
-        severity: "{{ severity }}"
-        sourceUpdateTime: "{{ sourceUpdateTime }}"
-        windowsDetails:
-          - cpeUri: "{{ cpeUri }}"
-            description: "{{ description }}"
-            fixingKbs: "{{ fixingKbs }}"
-            name: "{{ name }}"
-    - name: vulnerabilityAssessment
-      description: |
-        A note describing a vulnerability assessment.
-      value:
-        assessment:
-          cve: "{{ cve }}"
-          impacts:
-            - "{{ impacts }}"
-          justification:
-            details: "{{ details }}"
-            justificationType: "{{ justificationType }}"
-          longDescription: "{{ longDescription }}"
-          relatedUris:
-            - label: "{{ label }}"
-              url: "{{ url }}"
-          remediations:
-            - details: "{{ details }}"
-              remediationType: "{{ remediationType }}"
-              remediationUri:
-                label: "{{ label }}"
-                url: "{{ url }}"
-          shortDescription: "{{ shortDescription }}"
-          state: "{{ state }}"
-          vulnerabilityId: "{{ vulnerabilityId }}"
-        languageCode: "{{ languageCode }}"
-        longDescription: "{{ longDescription }}"
-        product:
-          genericUri: "{{ genericUri }}"
-          id: "{{ id }}"
-          name: "{{ name }}"
-        publisher:
-          issuingAuthority: "{{ issuingAuthority }}"
-          name: "{{ name }}"
-          publisherNamespace: "{{ publisherNamespace }}"
-        shortDescription: "{{ shortDescription }}"
-        title: "{{ title }}"
-    - name: noteId
-      value: "{{ noteId }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -1480,10 +996,10 @@ data__upgrade = '{{ upgrade }}',
 data__vulnerability = '{{ vulnerability }}',
 data__vulnerabilityAssessment = '{{ vulnerabilityAssessment }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND notesId = '{{ notesId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND notes_id = '{{ notes_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 aiSkillAnalysis,
@@ -1541,9 +1057,9 @@ data__upgrade = '{{ upgrade }}',
 data__vulnerability = '{{ vulnerability }}',
 data__vulnerabilityAssessment = '{{ vulnerabilityAssessment }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND notesId = '{{ notesId }}' --required
-AND updateMask = '{{ updateMask}}'
+notes_id = '{{ notes_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 aiSkillAnalysis,
@@ -1588,9 +1104,9 @@ Deletes the specified note.
 
 ```sql
 DELETE FROM google.containeranalysis.notes
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND notesId = '{{ notesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND notes_id = '{{ notes_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -1600,8 +1116,97 @@ Deletes the specified note.
 
 ```sql
 DELETE FROM google.containeranalysis.notes
-WHERE projectsId = '{{ projectsId }}' --required
-AND notesId = '{{ notesId }}' --required
+WHERE notes_id = '{{ notes_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+;
+```
+</TabItem>
+</Tabs>
+
+
+## Lifecycle Methods
+
+EXEC variables use wire (API) names.
+
+<Tabs
+    defaultValue="projects_locations_notes_create"
+    values={[
+        { label: 'projects_locations_notes_create', value: 'projects_locations_notes_create' },
+        { label: 'projects_notes_create', value: 'projects_notes_create' }
+    ]}
+>
+<TabItem value="projects_locations_notes_create">
+
+Creates a new note.
+
+```sql
+EXEC google.containeranalysis.notes.projects_locations_notes_create 
+@locationsId='{{ locationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required, 
+@noteId='{{ noteId }}' 
+@@json=
+'{
+"aiSkillAnalysis": "{{ aiSkillAnalysis }}", 
+"attestation": "{{ attestation }}", 
+"build": "{{ build }}", 
+"compliance": "{{ compliance }}", 
+"createTime": "{{ createTime }}", 
+"deployment": "{{ deployment }}", 
+"discovery": "{{ discovery }}", 
+"dsseAttestation": "{{ dsseAttestation }}", 
+"expirationTime": "{{ expirationTime }}", 
+"image": "{{ image }}", 
+"kind": "{{ kind }}", 
+"longDescription": "{{ longDescription }}", 
+"name": "{{ name }}", 
+"package": "{{ package }}", 
+"relatedNoteNames": "{{ relatedNoteNames }}", 
+"relatedUrl": "{{ relatedUrl }}", 
+"sbomReference": "{{ sbomReference }}", 
+"secret": "{{ secret }}", 
+"shortDescription": "{{ shortDescription }}", 
+"updateTime": "{{ updateTime }}", 
+"upgrade": "{{ upgrade }}", 
+"vulnerability": "{{ vulnerability }}", 
+"vulnerabilityAssessment": "{{ vulnerabilityAssessment }}"
+}'
+;
+```
+</TabItem>
+<TabItem value="projects_notes_create">
+
+Creates a new note.
+
+```sql
+EXEC google.containeranalysis.notes.projects_notes_create 
+@projectsId='{{ projectsId }}' --required, 
+@noteId='{{ noteId }}' 
+@@json=
+'{
+"aiSkillAnalysis": "{{ aiSkillAnalysis }}", 
+"attestation": "{{ attestation }}", 
+"build": "{{ build }}", 
+"compliance": "{{ compliance }}", 
+"createTime": "{{ createTime }}", 
+"deployment": "{{ deployment }}", 
+"discovery": "{{ discovery }}", 
+"dsseAttestation": "{{ dsseAttestation }}", 
+"expirationTime": "{{ expirationTime }}", 
+"image": "{{ image }}", 
+"kind": "{{ kind }}", 
+"longDescription": "{{ longDescription }}", 
+"name": "{{ name }}", 
+"package": "{{ package }}", 
+"relatedNoteNames": "{{ relatedNoteNames }}", 
+"relatedUrl": "{{ relatedUrl }}", 
+"sbomReference": "{{ sbomReference }}", 
+"secret": "{{ secret }}", 
+"shortDescription": "{{ shortDescription }}", 
+"updateTime": "{{ updateTime }}", 
+"upgrade": "{{ upgrade }}", 
+"vulnerability": "{{ vulnerability }}", 
+"vulnerabilityAssessment": "{{ vulnerabilityAssessment }}"
+}'
 ;
 ```
 </TabItem>

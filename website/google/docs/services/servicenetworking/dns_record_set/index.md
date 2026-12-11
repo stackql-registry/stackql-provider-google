@@ -92,8 +92,8 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-servicesId"><code>servicesId</code></a></td>
-    <td><a href="#parameter-consumerNetwork"><code>consumerNetwork</code></a>, <a href="#parameter-domain"><code>domain</code></a>, <a href="#parameter-type"><code>type</code></a>, <a href="#parameter-zone"><code>zone</code></a></td>
+    <td><a href="#parameter-services_id"><code>services_id</code></a></td>
+    <td><a href="#parameter-consumer_network"><code>consumer_network</code></a>, <a href="#parameter-domain"><code>domain</code></a>, <a href="#parameter-type"><code>type</code></a>, <a href="#parameter-zone"><code>zone</code></a></td>
     <td>Producers can use this method to retrieve information about the DNS record set added to the private zone inside the shared tenant host project associated with a consumer network.</td>
 </tr>
 </tbody>
@@ -112,15 +112,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-servicesId">
-    <td><CopyableCode code="servicesId" /></td>
+<tr id="parameter-services_id">
+    <td><CopyableCode code="services_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: servicesId)</td>
 </tr>
-<tr id="parameter-consumerNetwork">
-    <td><CopyableCode code="consumerNetwork" /></td>
+<tr id="parameter-consumer_network">
+    <td><CopyableCode code="consumer_network" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: consumerNetwork)</td>
 </tr>
 <tr id="parameter-domain">
     <td><CopyableCode code="domain" /></td>
@@ -159,8 +159,8 @@ domain,
 ttl,
 type
 FROM google.servicenetworking.dns_record_set
-WHERE servicesId = '{{ servicesId }}' -- required
-AND consumerNetwork = '{{ consumerNetwork }}'
+WHERE services_id = '{{ services_id }}' -- required
+AND consumer_network = '{{ consumer_network }}'
 AND domain = '{{ domain }}'
 AND type = '{{ type }}'
 AND zone = '{{ zone }}'

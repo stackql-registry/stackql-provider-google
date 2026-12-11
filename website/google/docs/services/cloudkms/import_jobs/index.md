@@ -207,22 +207,22 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-keyRingsId"><code>keyRingsId</code></a>, <a href="#parameter-importJobsId"><code>importJobsId</code></a></td>
-    <td><a href="#parameter-publicKeyFormat"><code>publicKeyFormat</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-key_rings_id"><code>key_rings_id</code></a>, <a href="#parameter-import_jobs_id"><code>import_jobs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-public_key_format"><code>public_key_format</code></a></td>
     <td>Returns metadata for a given ImportJob.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-keyRingsId"><code>keyRingsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-key_rings_id"><code>key_rings_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists ImportJobs.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-keyRingsId"><code>keyRingsId</code></a></td>
-    <td><a href="#parameter-importJobId"><code>importJobId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-key_rings_id"><code>key_rings_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-import_job_id"><code>import_job_id</code></a></td>
     <td>Create a new ImportJob within a KeyRing. ImportJob.import_method is required.</td>
 </tr>
 </tbody>
@@ -241,55 +241,55 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-importJobsId">
-    <td><CopyableCode code="importJobsId" /></td>
+<tr id="parameter-import_jobs_id">
+    <td><CopyableCode code="import_jobs_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: importJobsId)</td>
 </tr>
-<tr id="parameter-keyRingsId">
-    <td><CopyableCode code="keyRingsId" /></td>
+<tr id="parameter-key_rings_id">
+    <td><CopyableCode code="key_rings_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: keyRingsId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-importJobId">
-    <td><CopyableCode code="importJobId" /></td>
+<tr id="parameter-import_job_id">
+    <td><CopyableCode code="import_job_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: importJobId)</td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-publicKeyFormat">
-    <td><CopyableCode code="publicKeyFormat" /></td>
+<tr id="parameter-public_key_format">
+    <td><CopyableCode code="public_key_format" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: publicKeyFormat)</td>
 </tr>
 </tbody>
 </table>
@@ -322,11 +322,11 @@ publicKey,
 publicKeyFormat,
 state
 FROM google.cloudkms.import_jobs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND keyRingsId = '{{ keyRingsId }}' -- required
-AND importJobsId = '{{ importJobsId }}' -- required
-AND publicKeyFormat = '{{ publicKeyFormat }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND key_rings_id = '{{ key_rings_id }}' -- required
+AND import_jobs_id = '{{ import_jobs_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND public_key_format = '{{ public_key_format }}'
 ;
 ```
 </TabItem>
@@ -349,13 +349,13 @@ publicKey,
 publicKeyFormat,
 state
 FROM google.cloudkms.import_jobs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND keyRingsId = '{{ keyRingsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND key_rings_id = '{{ key_rings_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -380,19 +380,19 @@ INSERT INTO google.cloudkms.import_jobs (
 data__cryptoKeyBackend,
 data__importMethod,
 data__protectionLevel,
+locations_id,
+key_rings_id,
 projectsId,
-locationsId,
-keyRingsId,
-importJobId
+import_job_id
 )
 SELECT 
 '{{ cryptoKeyBackend }}',
 '{{ importMethod }}',
 '{{ protectionLevel }}',
+'{{ locations_id }}',
+'{{ key_rings_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ keyRingsId }}',
-'{{ importJobId }}'
+'{{ import_job_id }}'
 RETURNING
 name,
 attestation,
@@ -414,14 +414,14 @@ state
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: import_jobs
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the import_jobs resource.
+    - name: key_rings_id
+      value: "{{ key_rings_id }}"
+      description: Required parameter for the import_jobs resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the import_jobs resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the import_jobs resource.
-    - name: keyRingsId
-      value: "{{ keyRingsId }}"
       description: Required parameter for the import_jobs resource.
     - name: cryptoKeyBackend
       value: "{{ cryptoKeyBackend }}"
@@ -437,8 +437,8 @@ state
       description: |
         Required. Immutable. The protection level of the ImportJob. This must match the protection_level of the version_template on the CryptoKey you attempt to import into.
       valid_values: ['PROTECTION_LEVEL_UNSPECIFIED', 'SOFTWARE', 'HSM', 'EXTERNAL', 'EXTERNAL_VPC', 'HSM_SINGLE_TENANT']
-    - name: importJobId
-      value: "{{ importJobId }}"
+    - name: import_job_id
+      value: "{{ import_job_id }}"
 `}</CodeBlock>
 
 </TabItem>

@@ -87,7 +87,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_health"><CopyableCode code="get_health" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-compositeHealthCheck"><code>compositeHealthCheck</code></a></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-composite_health_check"><code>composite_health_check</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td></td>
     <td>Gets the most recent health check results for this<br />regional CompositeHealthCheck.</td>
 </tr>
@@ -107,15 +107,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-compositeHealthCheck">
-    <td><CopyableCode code="compositeHealthCheck" /></td>
+<tr id="parameter-composite_health_check">
+    <td><CopyableCode code="composite_health_check" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: compositeHealthCheck)</td>
 </tr>
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-region">
     <td><CopyableCode code="region" /></td>
@@ -143,9 +143,9 @@ healthSources,
 healthState,
 kind
 FROM google.compute.region_composite_health_checks_health
-WHERE project = '{{ project }}' -- required
-AND region = '{{ region }}' -- required
-AND compositeHealthCheck = '{{ compositeHealthCheck }}' -- required
+WHERE region = '{{ region }}' -- required
+AND composite_health_check = '{{ composite_health_check }}' -- required
+AND project = '{{ project }}' -- required
 ;
 ```
 </TabItem>

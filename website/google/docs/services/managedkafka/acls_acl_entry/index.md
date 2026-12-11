@@ -53,14 +53,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#add_acl_entry"><CopyableCode code="add_acl_entry" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a>, <a href="#parameter-aclsId"><code>aclsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-clusters_id"><code>clusters_id</code></a>, <a href="#parameter-acls_id"><code>acls_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Incremental update: Adds an acl entry to an acl. Creates the acl if it does not exist yet.</td>
 </tr>
 <tr>
     <td><a href="#remove_acl_entry"><CopyableCode code="remove_acl_entry" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a>, <a href="#parameter-aclsId"><code>aclsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-clusters_id"><code>clusters_id</code></a>, <a href="#parameter-acls_id"><code>acls_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Incremental update: Removes an acl entry from an acl. Deletes the acl if its acl entries become empty (i.e. if the removed entry was the last one in the acl).</td>
 </tr>
@@ -80,25 +80,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-aclsId">
-    <td><CopyableCode code="aclsId" /></td>
+<tr id="parameter-acls_id">
+    <td><CopyableCode code="acls_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: aclsId)</td>
 </tr>
-<tr id="parameter-clustersId">
-    <td><CopyableCode code="clustersId" /></td>
+<tr id="parameter-clusters_id">
+    <td><CopyableCode code="clusters_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: clustersId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 </tbody>
 </table>
@@ -122,20 +122,20 @@ data__host,
 data__operation,
 data__permissionType,
 data__principal,
-projectsId,
-locationsId,
-clustersId,
-aclsId
+locations_id,
+clusters_id,
+acls_id,
+projectsId
 )
 SELECT 
 '{{ host }}',
 '{{ operation }}',
 '{{ permissionType }}',
 '{{ principal }}',
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ clustersId }}',
-'{{ aclsId }}'
+'{{ locations_id }}',
+'{{ clusters_id }}',
+'{{ acls_id }}',
+'{{ projectsId }}'
 RETURNING
 acl,
 aclCreated
@@ -147,17 +147,17 @@ aclCreated
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: acls_acl_entry
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the acls_acl_entry resource.
+    - name: clusters_id
+      value: "{{ clusters_id }}"
+      description: Required parameter for the acls_acl_entry resource.
+    - name: acls_id
+      value: "{{ acls_id }}"
+      description: Required parameter for the acls_acl_entry resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the acls_acl_entry resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the acls_acl_entry resource.
-    - name: clustersId
-      value: "{{ clustersId }}"
-      description: Required parameter for the acls_acl_entry resource.
-    - name: aclsId
-      value: "{{ aclsId }}"
       description: Required parameter for the acls_acl_entry resource.
     - name: host
       value: "{{ host }}"
@@ -195,10 +195,10 @@ Incremental update: Removes an acl entry from an acl. Deletes the acl if its acl
 
 ```sql
 DELETE FROM google.managedkafka.acls_acl_entry
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND clustersId = '{{ clustersId }}' --required
-AND aclsId = '{{ aclsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND clusters_id = '{{ clusters_id }}' --required
+AND acls_id = '{{ acls_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

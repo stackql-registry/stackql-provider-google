@@ -18,7 +18,7 @@ apihub service documentation.
 
 :::info[Service Summary]
 
-total resources: __25__  
+total resources: __26__  
 
 :::
 
@@ -37,9 +37,10 @@ total resources: __25__
 <a href="/services/apihub/discovered_api_observations/">discovered_api_observations</a><br />
 <a href="/services/apihub/discovered_api_operations/">discovered_api_operations</a><br />
 <a href="/services/apihub/external_apis/">external_apis</a><br />
-<a href="/services/apihub/host_project_registrations/">host_project_registrations</a>
+<a href="/services/apihub/generated_spec_apis/">generated_spec_apis</a>
 </div>
 <div class="providerDocColumn">
+<a href="/services/apihub/host_project_registrations/">host_project_registrations</a><br />
 <a href="/services/apihub/instances/">instances</a><br />
 <a href="/services/apihub/locations/">locations</a><br />
 <a href="/services/apihub/operations/">operations</a><br />

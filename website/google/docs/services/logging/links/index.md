@@ -417,126 +417,126 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#billing_accounts_locations_buckets_links_get"><CopyableCode code="billing_accounts_locations_buckets_links_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-billingAccountsId"><code>billingAccountsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-bucketsId"><code>bucketsId</code></a>, <a href="#parameter-linksId"><code>linksId</code></a></td>
+    <td><a href="#parameter-billing_accounts_id"><code>billing_accounts_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-buckets_id"><code>buckets_id</code></a>, <a href="#parameter-links_id"><code>links_id</code></a></td>
     <td></td>
     <td>Gets a link.</td>
 </tr>
 <tr>
     <td><a href="#folders_locations_buckets_links_get"><CopyableCode code="folders_locations_buckets_links_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-bucketsId"><code>bucketsId</code></a>, <a href="#parameter-linksId"><code>linksId</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-buckets_id"><code>buckets_id</code></a>, <a href="#parameter-links_id"><code>links_id</code></a></td>
     <td></td>
     <td>Gets a link.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_buckets_links_get"><CopyableCode code="organizations_locations_buckets_links_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-bucketsId"><code>bucketsId</code></a>, <a href="#parameter-linksId"><code>linksId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-buckets_id"><code>buckets_id</code></a>, <a href="#parameter-links_id"><code>links_id</code></a></td>
     <td></td>
     <td>Gets a link.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_buckets_links_get"><CopyableCode code="projects_locations_buckets_links_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-bucketsId"><code>bucketsId</code></a>, <a href="#parameter-linksId"><code>linksId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-buckets_id"><code>buckets_id</code></a>, <a href="#parameter-links_id"><code>links_id</code></a></td>
     <td></td>
     <td>Gets a link.</td>
 </tr>
 <tr>
     <td><a href="#billing_accounts_locations_buckets_links_list"><CopyableCode code="billing_accounts_locations_buckets_links_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-billingAccountsId"><code>billingAccountsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-bucketsId"><code>bucketsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-billing_accounts_id"><code>billing_accounts_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-buckets_id"><code>buckets_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists links.</td>
 </tr>
 <tr>
     <td><a href="#folders_locations_buckets_links_list"><CopyableCode code="folders_locations_buckets_links_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-bucketsId"><code>bucketsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-buckets_id"><code>buckets_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists links.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_buckets_links_list"><CopyableCode code="organizations_locations_buckets_links_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-bucketsId"><code>bucketsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-buckets_id"><code>buckets_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists links.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_buckets_links_list"><CopyableCode code="projects_locations_buckets_links_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-bucketsId"><code>bucketsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-buckets_id"><code>buckets_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists links.</td>
 </tr>
 <tr>
     <td><a href="#locations_buckets_links_list"><CopyableCode code="locations_buckets_links_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-parentType"><code>parentType</code></a>, <a href="#parameter-parent"><code>parent</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-parent_type"><code>parent_type</code></a>, <a href="#parameter-parent"><code>parent</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists links.</td>
 </tr>
 <tr>
     <td><a href="#billing_accounts_locations_buckets_links_create"><CopyableCode code="billing_accounts_locations_buckets_links_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-billingAccountsId"><code>billingAccountsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-bucketsId"><code>bucketsId</code></a></td>
-    <td><a href="#parameter-linkId"><code>linkId</code></a></td>
+    <td><a href="#parameter-billing_accounts_id"><code>billing_accounts_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-buckets_id"><code>buckets_id</code></a></td>
+    <td><a href="#parameter-link_id"><code>link_id</code></a></td>
     <td>Asynchronously creates a linked dataset in BigQuery which makes it possible to use BigQuery to read the logs stored in the log bucket. A log bucket may currently only contain one link.</td>
 </tr>
 <tr>
     <td><a href="#folders_locations_buckets_links_create"><CopyableCode code="folders_locations_buckets_links_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-bucketsId"><code>bucketsId</code></a></td>
-    <td><a href="#parameter-linkId"><code>linkId</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-buckets_id"><code>buckets_id</code></a></td>
+    <td><a href="#parameter-link_id"><code>link_id</code></a></td>
     <td>Asynchronously creates a linked dataset in BigQuery which makes it possible to use BigQuery to read the logs stored in the log bucket. A log bucket may currently only contain one link.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_buckets_links_create"><CopyableCode code="organizations_locations_buckets_links_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-bucketsId"><code>bucketsId</code></a></td>
-    <td><a href="#parameter-linkId"><code>linkId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-buckets_id"><code>buckets_id</code></a></td>
+    <td><a href="#parameter-link_id"><code>link_id</code></a></td>
     <td>Asynchronously creates a linked dataset in BigQuery which makes it possible to use BigQuery to read the logs stored in the log bucket. A log bucket may currently only contain one link.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_buckets_links_create"><CopyableCode code="projects_locations_buckets_links_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-bucketsId"><code>bucketsId</code></a></td>
-    <td><a href="#parameter-linkId"><code>linkId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-buckets_id"><code>buckets_id</code></a></td>
+    <td><a href="#parameter-link_id"><code>link_id</code></a></td>
     <td>Asynchronously creates a linked dataset in BigQuery which makes it possible to use BigQuery to read the logs stored in the log bucket. A log bucket may currently only contain one link.</td>
 </tr>
 <tr>
     <td><a href="#locations_buckets_links_create"><CopyableCode code="locations_buckets_links_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-parentType"><code>parentType</code></a>, <a href="#parameter-parent"><code>parent</code></a></td>
-    <td><a href="#parameter-linkId"><code>linkId</code></a></td>
+    <td><a href="#parameter-parent_type"><code>parent_type</code></a>, <a href="#parameter-parent"><code>parent</code></a></td>
+    <td><a href="#parameter-link_id"><code>link_id</code></a></td>
     <td>Asynchronously creates a linked dataset in BigQuery which makes it possible to use BigQuery to read the logs stored in the log bucket. A log bucket may currently only contain one link.</td>
 </tr>
 <tr>
     <td><a href="#billing_accounts_locations_buckets_links_delete"><CopyableCode code="billing_accounts_locations_buckets_links_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-billingAccountsId"><code>billingAccountsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-bucketsId"><code>bucketsId</code></a>, <a href="#parameter-linksId"><code>linksId</code></a></td>
+    <td><a href="#parameter-billing_accounts_id"><code>billing_accounts_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-buckets_id"><code>buckets_id</code></a>, <a href="#parameter-links_id"><code>links_id</code></a></td>
     <td></td>
     <td>Deletes a link. This will also delete the corresponding BigQuery linked dataset.</td>
 </tr>
 <tr>
     <td><a href="#folders_locations_buckets_links_delete"><CopyableCode code="folders_locations_buckets_links_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-bucketsId"><code>bucketsId</code></a>, <a href="#parameter-linksId"><code>linksId</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-buckets_id"><code>buckets_id</code></a>, <a href="#parameter-links_id"><code>links_id</code></a></td>
     <td></td>
     <td>Deletes a link. This will also delete the corresponding BigQuery linked dataset.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_buckets_links_delete"><CopyableCode code="organizations_locations_buckets_links_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-bucketsId"><code>bucketsId</code></a>, <a href="#parameter-linksId"><code>linksId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-buckets_id"><code>buckets_id</code></a>, <a href="#parameter-links_id"><code>links_id</code></a></td>
     <td></td>
     <td>Deletes a link. This will also delete the corresponding BigQuery linked dataset.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_buckets_links_delete"><CopyableCode code="projects_locations_buckets_links_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-bucketsId"><code>bucketsId</code></a>, <a href="#parameter-linksId"><code>linksId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-buckets_id"><code>buckets_id</code></a>, <a href="#parameter-links_id"><code>links_id</code></a></td>
     <td></td>
     <td>Deletes a link. This will also delete the corresponding BigQuery linked dataset.</td>
 </tr>
@@ -556,65 +556,65 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-billingAccountsId">
-    <td><CopyableCode code="billingAccountsId" /></td>
+<tr id="parameter-billing_accounts_id">
+    <td><CopyableCode code="billing_accounts_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: billingAccountsId)</td>
 </tr>
-<tr id="parameter-bucketsId">
-    <td><CopyableCode code="bucketsId" /></td>
+<tr id="parameter-buckets_id">
+    <td><CopyableCode code="buckets_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: bucketsId)</td>
 </tr>
-<tr id="parameter-foldersId">
-    <td><CopyableCode code="foldersId" /></td>
+<tr id="parameter-folders_id">
+    <td><CopyableCode code="folders_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: foldersId)</td>
 </tr>
-<tr id="parameter-linksId">
-    <td><CopyableCode code="linksId" /></td>
+<tr id="parameter-links_id">
+    <td><CopyableCode code="links_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: linksId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
 <tr id="parameter-parent">
     <td><CopyableCode code="parent" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-parentType">
-    <td><CopyableCode code="parentType" /></td>
+<tr id="parameter-parent_type">
+    <td><CopyableCode code="parent_type" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: parentType)</td>
 </tr>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
 </tr>
-<tr id="parameter-linkId">
-    <td><CopyableCode code="linkId" /></td>
+<tr id="parameter-link_id">
+    <td><CopyableCode code="link_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: linkId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -647,10 +647,10 @@ createTime,
 description,
 lifecycleState
 FROM google.logging.links
-WHERE billingAccountsId = '{{ billingAccountsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND bucketsId = '{{ bucketsId }}' -- required
-AND linksId = '{{ linksId }}' -- required
+WHERE billing_accounts_id = '{{ billing_accounts_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND buckets_id = '{{ buckets_id }}' -- required
+AND links_id = '{{ links_id }}' -- required
 ;
 ```
 </TabItem>
@@ -666,10 +666,10 @@ createTime,
 description,
 lifecycleState
 FROM google.logging.links
-WHERE foldersId = '{{ foldersId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND bucketsId = '{{ bucketsId }}' -- required
-AND linksId = '{{ linksId }}' -- required
+WHERE folders_id = '{{ folders_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND buckets_id = '{{ buckets_id }}' -- required
+AND links_id = '{{ links_id }}' -- required
 ;
 ```
 </TabItem>
@@ -685,10 +685,10 @@ createTime,
 description,
 lifecycleState
 FROM google.logging.links
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND bucketsId = '{{ bucketsId }}' -- required
-AND linksId = '{{ linksId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND buckets_id = '{{ buckets_id }}' -- required
+AND links_id = '{{ links_id }}' -- required
 ;
 ```
 </TabItem>
@@ -704,10 +704,10 @@ createTime,
 description,
 lifecycleState
 FROM google.logging.links
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND bucketsId = '{{ bucketsId }}' -- required
-AND linksId = '{{ linksId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND buckets_id = '{{ buckets_id }}' -- required
+AND links_id = '{{ links_id }}' -- required
 ;
 ```
 </TabItem>
@@ -723,11 +723,11 @@ createTime,
 description,
 lifecycleState
 FROM google.logging.links
-WHERE billingAccountsId = '{{ billingAccountsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND bucketsId = '{{ bucketsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE billing_accounts_id = '{{ billing_accounts_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND buckets_id = '{{ buckets_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -743,11 +743,11 @@ createTime,
 description,
 lifecycleState
 FROM google.logging.links
-WHERE foldersId = '{{ foldersId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND bucketsId = '{{ bucketsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE folders_id = '{{ folders_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND buckets_id = '{{ buckets_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -763,11 +763,11 @@ createTime,
 description,
 lifecycleState
 FROM google.logging.links
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND bucketsId = '{{ bucketsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND buckets_id = '{{ buckets_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -783,11 +783,11 @@ createTime,
 description,
 lifecycleState
 FROM google.logging.links
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND bucketsId = '{{ bucketsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE projects_id = '{{ projects_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND buckets_id = '{{ buckets_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -803,10 +803,10 @@ createTime,
 description,
 lifecycleState
 FROM google.logging.links
-WHERE parentType = '{{ parentType }}' -- required
+WHERE parent_type = '{{ parent_type }}' -- required
 AND parent = '{{ parent }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -834,18 +834,18 @@ Asynchronously creates a linked dataset in BigQuery which makes it possible to u
 INSERT INTO google.logging.links (
 data__bigqueryDataset,
 data__description,
-billingAccountsId,
-locationsId,
-bucketsId,
-linkId
+billing_accounts_id,
+locations_id,
+buckets_id,
+link_id
 )
 SELECT 
 '{{ bigqueryDataset }}',
 '{{ description }}',
-'{{ billingAccountsId }}',
-'{{ locationsId }}',
-'{{ bucketsId }}',
-'{{ linkId }}'
+'{{ billing_accounts_id }}',
+'{{ locations_id }}',
+'{{ buckets_id }}',
+'{{ link_id }}'
 RETURNING
 name,
 done,
@@ -863,18 +863,18 @@ Asynchronously creates a linked dataset in BigQuery which makes it possible to u
 INSERT INTO google.logging.links (
 data__bigqueryDataset,
 data__description,
-foldersId,
-locationsId,
-bucketsId,
-linkId
+folders_id,
+locations_id,
+buckets_id,
+link_id
 )
 SELECT 
 '{{ bigqueryDataset }}',
 '{{ description }}',
-'{{ foldersId }}',
-'{{ locationsId }}',
-'{{ bucketsId }}',
-'{{ linkId }}'
+'{{ folders_id }}',
+'{{ locations_id }}',
+'{{ buckets_id }}',
+'{{ link_id }}'
 RETURNING
 name,
 done,
@@ -892,18 +892,18 @@ Asynchronously creates a linked dataset in BigQuery which makes it possible to u
 INSERT INTO google.logging.links (
 data__bigqueryDataset,
 data__description,
-organizationsId,
-locationsId,
-bucketsId,
-linkId
+organizations_id,
+locations_id,
+buckets_id,
+link_id
 )
 SELECT 
 '{{ bigqueryDataset }}',
 '{{ description }}',
-'{{ organizationsId }}',
-'{{ locationsId }}',
-'{{ bucketsId }}',
-'{{ linkId }}'
+'{{ organizations_id }}',
+'{{ locations_id }}',
+'{{ buckets_id }}',
+'{{ link_id }}'
 RETURNING
 name,
 done,
@@ -921,18 +921,18 @@ Asynchronously creates a linked dataset in BigQuery which makes it possible to u
 INSERT INTO google.logging.links (
 data__bigqueryDataset,
 data__description,
-projectsId,
-locationsId,
-bucketsId,
-linkId
+projects_id,
+locations_id,
+buckets_id,
+link_id
 )
 SELECT 
 '{{ bigqueryDataset }}',
 '{{ description }}',
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ bucketsId }}',
-'{{ linkId }}'
+'{{ projects_id }}',
+'{{ locations_id }}',
+'{{ buckets_id }}',
+'{{ link_id }}'
 RETURNING
 name,
 done,
@@ -950,16 +950,16 @@ Asynchronously creates a linked dataset in BigQuery which makes it possible to u
 INSERT INTO google.logging.links (
 data__bigqueryDataset,
 data__description,
-parentType,
+parent_type,
 parent,
-linkId
+link_id
 )
 SELECT 
 '{{ bigqueryDataset }}',
 '{{ description }}',
-'{{ parentType }}',
+'{{ parent_type }}',
 '{{ parent }}',
-'{{ linkId }}'
+'{{ link_id }}'
 RETURNING
 name,
 done,
@@ -974,26 +974,26 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: links
   props:
-    - name: billingAccountsId
-      value: "{{ billingAccountsId }}"
+    - name: billing_accounts_id
+      value: "{{ billing_accounts_id }}"
       description: Required parameter for the links resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
+    - name: locations_id
+      value: "{{ locations_id }}"
       description: Required parameter for the links resource.
-    - name: bucketsId
-      value: "{{ bucketsId }}"
+    - name: buckets_id
+      value: "{{ buckets_id }}"
       description: Required parameter for the links resource.
-    - name: foldersId
-      value: "{{ foldersId }}"
+    - name: folders_id
+      value: "{{ folders_id }}"
       description: Required parameter for the links resource.
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the links resource.
-    - name: projectsId
-      value: "{{ projectsId }}"
+    - name: projects_id
+      value: "{{ projects_id }}"
       description: Required parameter for the links resource.
-    - name: parentType
-      value: "{{ parentType }}"
+    - name: parent_type
+      value: "{{ parent_type }}"
       description: Required parameter for the links resource.
     - name: parent
       value: "{{ parent }}"
@@ -1007,8 +1007,8 @@ response
       value: "{{ description }}"
       description: |
         Optional. Describes this link.The maximum length of the description is 8000 characters.
-    - name: linkId
-      value: "{{ linkId }}"
+    - name: link_id
+      value: "{{ link_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -1032,10 +1032,10 @@ Deletes a link. This will also delete the corresponding BigQuery linked dataset.
 
 ```sql
 DELETE FROM google.logging.links
-WHERE billingAccountsId = '{{ billingAccountsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND bucketsId = '{{ bucketsId }}' --required
-AND linksId = '{{ linksId }}' --required
+WHERE billing_accounts_id = '{{ billing_accounts_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND buckets_id = '{{ buckets_id }}' --required
+AND links_id = '{{ links_id }}' --required
 ;
 ```
 </TabItem>
@@ -1045,10 +1045,10 @@ Deletes a link. This will also delete the corresponding BigQuery linked dataset.
 
 ```sql
 DELETE FROM google.logging.links
-WHERE foldersId = '{{ foldersId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND bucketsId = '{{ bucketsId }}' --required
-AND linksId = '{{ linksId }}' --required
+WHERE folders_id = '{{ folders_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND buckets_id = '{{ buckets_id }}' --required
+AND links_id = '{{ links_id }}' --required
 ;
 ```
 </TabItem>
@@ -1058,10 +1058,10 @@ Deletes a link. This will also delete the corresponding BigQuery linked dataset.
 
 ```sql
 DELETE FROM google.logging.links
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND bucketsId = '{{ bucketsId }}' --required
-AND linksId = '{{ linksId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND buckets_id = '{{ buckets_id }}' --required
+AND links_id = '{{ links_id }}' --required
 ;
 ```
 </TabItem>
@@ -1071,10 +1071,10 @@ Deletes a link. This will also delete the corresponding BigQuery linked dataset.
 
 ```sql
 DELETE FROM google.logging.links
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND bucketsId = '{{ bucketsId }}' --required
-AND linksId = '{{ linksId }}' --required
+WHERE projects_id = '{{ projects_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND buckets_id = '{{ buckets_id }}' --required
+AND links_id = '{{ links_id }}' --required
 ;
 ```
 </TabItem>

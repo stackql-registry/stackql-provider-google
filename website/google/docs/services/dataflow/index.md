@@ -18,13 +18,14 @@ dataflow service documentation.
 
 :::info[Service Summary]
 
-total resources: __14__  
+total resources: __15__  
 
 :::
 
 ## Resources
 <div class="row">
 <div class="providerDocColumn">
+<a href="/services/dataflow/config_store_settings/">config_store_settings</a><br />
 <a href="/services/dataflow/debug/">debug</a><br />
 <a href="/services/dataflow/debug_config/">debug_config</a><br />
 <a href="/services/dataflow/debug_worker_stacktraces/">debug_worker_stacktraces</a><br />

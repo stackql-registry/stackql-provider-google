@@ -672,43 +672,43 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_collections_data_stores_widget_configs_get"><CopyableCode code="projects_locations_collections_data_stores_widget_configs_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-widgetConfigsId"><code>widgetConfigsId</code></a></td>
-    <td><a href="#parameter-acceptCache"><code>acceptCache</code></a>, <a href="#parameter-getWidgetConfigRequestOption.turnOffCollectionComponents"><code>getWidgetConfigRequestOption.turnOffCollectionComponents</code></a>, <a href="#parameter-languageCode"><code>languageCode</code></a>, <a href="#parameter-modelInfoView"><code>modelInfoView</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-data_stores_id"><code>data_stores_id</code></a>, <a href="#parameter-widget_configs_id"><code>widget_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-accept_cache"><code>accept_cache</code></a>, <a href="#parameter-get_widget_config_request_option.turn_off_collection_components"><code>get_widget_config_request_option.turn_off_collection_components</code></a>, <a href="#parameter-language_code"><code>language_code</code></a>, <a href="#parameter-model_info_view"><code>model_info_view</code></a></td>
     <td>Gets a WidgetConfig.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_engines_widget_configs_get"><CopyableCode code="projects_locations_collections_engines_widget_configs_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-enginesId"><code>enginesId</code></a>, <a href="#parameter-widgetConfigsId"><code>widgetConfigsId</code></a></td>
-    <td><a href="#parameter-acceptCache"><code>acceptCache</code></a>, <a href="#parameter-getWidgetConfigRequestOption.turnOffCollectionComponents"><code>getWidgetConfigRequestOption.turnOffCollectionComponents</code></a>, <a href="#parameter-languageCode"><code>languageCode</code></a>, <a href="#parameter-modelInfoView"><code>modelInfoView</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-engines_id"><code>engines_id</code></a>, <a href="#parameter-widget_configs_id"><code>widget_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-accept_cache"><code>accept_cache</code></a>, <a href="#parameter-get_widget_config_request_option.turn_off_collection_components"><code>get_widget_config_request_option.turn_off_collection_components</code></a>, <a href="#parameter-language_code"><code>language_code</code></a>, <a href="#parameter-model_info_view"><code>model_info_view</code></a></td>
     <td>Gets a WidgetConfig.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_stores_widget_configs_get"><CopyableCode code="projects_locations_data_stores_widget_configs_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-widgetConfigsId"><code>widgetConfigsId</code></a></td>
-    <td><a href="#parameter-acceptCache"><code>acceptCache</code></a>, <a href="#parameter-getWidgetConfigRequestOption.turnOffCollectionComponents"><code>getWidgetConfigRequestOption.turnOffCollectionComponents</code></a>, <a href="#parameter-languageCode"><code>languageCode</code></a>, <a href="#parameter-modelInfoView"><code>modelInfoView</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_stores_id"><code>data_stores_id</code></a>, <a href="#parameter-widget_configs_id"><code>widget_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-accept_cache"><code>accept_cache</code></a>, <a href="#parameter-get_widget_config_request_option.turn_off_collection_components"><code>get_widget_config_request_option.turn_off_collection_components</code></a>, <a href="#parameter-language_code"><code>language_code</code></a>, <a href="#parameter-model_info_view"><code>model_info_view</code></a></td>
     <td>Gets a WidgetConfig.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_data_stores_widget_configs_patch"><CopyableCode code="projects_locations_collections_data_stores_widget_configs_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-widgetConfigsId"><code>widgetConfigsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-data_stores_id"><code>data_stores_id</code></a>, <a href="#parameter-widget_configs_id"><code>widget_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Update a WidgetConfig.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_engines_widget_configs_patch"><CopyableCode code="projects_locations_collections_engines_widget_configs_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-enginesId"><code>enginesId</code></a>, <a href="#parameter-widgetConfigsId"><code>widgetConfigsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-engines_id"><code>engines_id</code></a>, <a href="#parameter-widget_configs_id"><code>widget_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Update a WidgetConfig.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_stores_widget_configs_patch"><CopyableCode code="projects_locations_data_stores_widget_configs_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataStoresId"><code>dataStoresId</code></a>, <a href="#parameter-widgetConfigsId"><code>widgetConfigsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_stores_id"><code>data_stores_id</code></a>, <a href="#parameter-widget_configs_id"><code>widget_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Update a WidgetConfig.</td>
 </tr>
 </tbody>
@@ -727,60 +727,60 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-collectionsId">
-    <td><CopyableCode code="collectionsId" /></td>
+<tr id="parameter-collections_id">
+    <td><CopyableCode code="collections_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: collectionsId)</td>
 </tr>
-<tr id="parameter-dataStoresId">
-    <td><CopyableCode code="dataStoresId" /></td>
+<tr id="parameter-data_stores_id">
+    <td><CopyableCode code="data_stores_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: dataStoresId)</td>
 </tr>
-<tr id="parameter-enginesId">
-    <td><CopyableCode code="enginesId" /></td>
+<tr id="parameter-engines_id">
+    <td><CopyableCode code="engines_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: enginesId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-widgetConfigsId">
-    <td><CopyableCode code="widgetConfigsId" /></td>
+<tr id="parameter-widget_configs_id">
+    <td><CopyableCode code="widget_configs_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: widgetConfigsId)</td>
 </tr>
-<tr id="parameter-acceptCache">
-    <td><CopyableCode code="acceptCache" /></td>
+<tr id="parameter-accept_cache">
+    <td><CopyableCode code="accept_cache" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: acceptCache)</td>
 </tr>
-<tr id="parameter-getWidgetConfigRequestOption.turnOffCollectionComponents">
-    <td><CopyableCode code="getWidgetConfigRequestOption.turnOffCollectionComponents" /></td>
+<tr id="parameter-get_widget_config_request_option.turn_off_collection_components">
+    <td><CopyableCode code="get_widget_config_request_option.turn_off_collection_components" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: getWidgetConfigRequestOption.turnOffCollectionComponents)</td>
 </tr>
-<tr id="parameter-languageCode">
-    <td><CopyableCode code="languageCode" /></td>
+<tr id="parameter-language_code">
+    <td><CopyableCode code="language_code" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: languageCode)</td>
 </tr>
-<tr id="parameter-modelInfoView">
-    <td><CopyableCode code="modelInfoView" /></td>
+<tr id="parameter-model_info_view">
+    <td><CopyableCode code="model_info_view" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: modelInfoView)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -840,15 +840,15 @@ uiBranding,
 uiSettings,
 updateTime
 FROM google.discoveryengine.widget_configs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND collectionsId = '{{ collectionsId }}' -- required
-AND dataStoresId = '{{ dataStoresId }}' -- required
-AND widgetConfigsId = '{{ widgetConfigsId }}' -- required
-AND acceptCache = '{{ acceptCache }}'
-AND getWidgetConfigRequestOption.turnOffCollectionComponents = '{{ getWidgetConfigRequestOption.turnOffCollectionComponents }}'
-AND languageCode = '{{ languageCode }}'
-AND modelInfoView = '{{ modelInfoView }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND collections_id = '{{ collections_id }}' -- required
+AND data_stores_id = '{{ data_stores_id }}' -- required
+AND widget_configs_id = '{{ widget_configs_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND accept_cache = '{{ accept_cache }}'
+AND get_widget_config_request_option.turn_off_collection_components = '{{ get_widget_config_request_option.turn_off_collection_components }}'
+AND language_code = '{{ language_code }}'
+AND model_info_view = '{{ model_info_view }}'
 ;
 ```
 </TabItem>
@@ -897,15 +897,15 @@ uiBranding,
 uiSettings,
 updateTime
 FROM google.discoveryengine.widget_configs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND collectionsId = '{{ collectionsId }}' -- required
-AND enginesId = '{{ enginesId }}' -- required
-AND widgetConfigsId = '{{ widgetConfigsId }}' -- required
-AND acceptCache = '{{ acceptCache }}'
-AND getWidgetConfigRequestOption.turnOffCollectionComponents = '{{ getWidgetConfigRequestOption.turnOffCollectionComponents }}'
-AND languageCode = '{{ languageCode }}'
-AND modelInfoView = '{{ modelInfoView }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND collections_id = '{{ collections_id }}' -- required
+AND engines_id = '{{ engines_id }}' -- required
+AND widget_configs_id = '{{ widget_configs_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND accept_cache = '{{ accept_cache }}'
+AND get_widget_config_request_option.turn_off_collection_components = '{{ get_widget_config_request_option.turn_off_collection_components }}'
+AND language_code = '{{ language_code }}'
+AND model_info_view = '{{ model_info_view }}'
 ;
 ```
 </TabItem>
@@ -954,14 +954,14 @@ uiBranding,
 uiSettings,
 updateTime
 FROM google.discoveryengine.widget_configs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND dataStoresId = '{{ dataStoresId }}' -- required
-AND widgetConfigsId = '{{ widgetConfigsId }}' -- required
-AND acceptCache = '{{ acceptCache }}'
-AND getWidgetConfigRequestOption.turnOffCollectionComponents = '{{ getWidgetConfigRequestOption.turnOffCollectionComponents }}'
-AND languageCode = '{{ languageCode }}'
-AND modelInfoView = '{{ modelInfoView }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND data_stores_id = '{{ data_stores_id }}' -- required
+AND widget_configs_id = '{{ widget_configs_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND accept_cache = '{{ accept_cache }}'
+AND get_widget_config_request_option.turn_off_collection_components = '{{ get_widget_config_request_option.turn_off_collection_components }}'
+AND language_code = '{{ language_code }}'
+AND model_info_view = '{{ model_info_view }}'
 ;
 ```
 </TabItem>
@@ -1010,12 +1010,12 @@ data__solutionType = '{{ solutionType }}',
 data__uiBranding = '{{ uiBranding }}',
 data__uiSettings = '{{ uiSettings }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND collectionsId = '{{ collectionsId }}' --required
-AND dataStoresId = '{{ dataStoresId }}' --required
-AND widgetConfigsId = '{{ widgetConfigsId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND collections_id = '{{ collections_id }}' --required
+AND data_stores_id = '{{ data_stores_id }}' --required
+AND widget_configs_id = '{{ widget_configs_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 accessSettings,
@@ -1089,12 +1089,12 @@ data__solutionType = '{{ solutionType }}',
 data__uiBranding = '{{ uiBranding }}',
 data__uiSettings = '{{ uiSettings }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND collectionsId = '{{ collectionsId }}' --required
-AND enginesId = '{{ enginesId }}' --required
-AND widgetConfigsId = '{{ widgetConfigsId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND collections_id = '{{ collections_id }}' --required
+AND engines_id = '{{ engines_id }}' --required
+AND widget_configs_id = '{{ widget_configs_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 accessSettings,
@@ -1168,11 +1168,11 @@ data__solutionType = '{{ solutionType }}',
 data__uiBranding = '{{ uiBranding }}',
 data__uiSettings = '{{ uiSettings }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND dataStoresId = '{{ dataStoresId }}' --required
-AND widgetConfigsId = '{{ widgetConfigsId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND data_stores_id = '{{ data_stores_id }}' --required
+AND widget_configs_id = '{{ widget_configs_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 accessSettings,

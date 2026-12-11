@@ -83,7 +83,7 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
-    <td><a href="#parameter-databaseVersion"><code>databaseVersion</code></a>, <a href="#parameter-flagScope"><code>flagScope</code></a></td>
+    <td><a href="#parameter-database_version"><code>database_version</code></a>, <a href="#parameter-flag_scope"><code>flag_scope</code></a></td>
     <td>Lists all available database flags for Cloud SQL instances.</td>
 </tr>
 </tbody>
@@ -102,15 +102,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-databaseVersion">
-    <td><CopyableCode code="databaseVersion" /></td>
+<tr id="parameter-database_version">
+    <td><CopyableCode code="database_version" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: databaseVersion)</td>
 </tr>
-<tr id="parameter-flagScope">
-    <td><CopyableCode code="flagScope" /></td>
+<tr id="parameter-flag_scope">
+    <td><CopyableCode code="flag_scope" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: flagScope)</td>
 </tr>
 </tbody>
 </table>
@@ -132,8 +132,8 @@ SELECT
 items,
 kind
 FROM google.sqladmin.flags
-WHERE databaseVersion = '{{ databaseVersion }}'
-AND flagScope = '{{ flagScope }}'
+WHERE database_version = '{{ database_version }}'
+AND flag_scope = '{{ flag_scope }}'
 ;
 ```
 </TabItem>

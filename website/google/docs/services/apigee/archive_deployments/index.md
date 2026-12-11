@@ -147,35 +147,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_environments_archive_deployments_get"><CopyableCode code="organizations_environments_archive_deployments_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-archiveDeploymentsId"><code>archiveDeploymentsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-archive_deployments_id"><code>archive_deployments_id</code></a></td>
     <td></td>
     <td>Gets the specified ArchiveDeployment.</td>
 </tr>
 <tr>
     <td><a href="#organizations_environments_archive_deployments_list"><CopyableCode code="organizations_environments_archive_deployments_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists the ArchiveDeployments in the specified Environment.</td>
 </tr>
 <tr>
     <td><a href="#organizations_environments_archive_deployments_create"><CopyableCode code="organizations_environments_archive_deployments_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a></td>
     <td></td>
     <td>Creates a new ArchiveDeployment.</td>
 </tr>
 <tr>
     <td><a href="#organizations_environments_archive_deployments_patch"><CopyableCode code="organizations_environments_archive_deployments_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-archiveDeploymentsId"><code>archiveDeploymentsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-archive_deployments_id"><code>archive_deployments_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates an existing ArchiveDeployment. Labels can modified but most of the other fields are not modifiable.</td>
 </tr>
 <tr>
     <td><a href="#organizations_environments_archive_deployments_delete"><CopyableCode code="organizations_environments_archive_deployments_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-archiveDeploymentsId"><code>archiveDeploymentsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-archive_deployments_id"><code>archive_deployments_id</code></a></td>
     <td></td>
     <td>Deletes an archive deployment.</td>
 </tr>
@@ -214,35 +214,50 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-archive_deployments_id">
+    <td><CopyableCode code="archive_deployments_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: archiveDeploymentsId)</td>
+</tr>
 <tr id="parameter-environmentsId">
     <td><CopyableCode code="environmentsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-environments_id">
+    <td><CopyableCode code="environments_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: environmentsId)</td>
 </tr>
 <tr id="parameter-organizationsId">
     <td><CopyableCode code="organizationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: organizationsId)</td>
+</tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -269,9 +284,9 @@ labels,
 operation,
 updatedAt
 FROM google.apigee.archive_deployments
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND environmentsId = '{{ environmentsId }}' -- required
-AND archiveDeploymentsId = '{{ archiveDeploymentsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND environments_id = '{{ environments_id }}' -- required
+AND archive_deployments_id = '{{ archive_deployments_id }}' -- required
 ;
 ```
 </TabItem>
@@ -288,11 +303,11 @@ labels,
 operation,
 updatedAt
 FROM google.apigee.archive_deployments
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND environmentsId = '{{ environmentsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND environments_id = '{{ environments_id }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -317,15 +332,15 @@ INSERT INTO google.apigee.archive_deployments (
 data__gcsUri,
 data__labels,
 data__name,
-organizationsId,
-environmentsId
+organizations_id,
+environments_id
 )
 SELECT 
 '{{ gcsUri }}',
 '{{ labels }}',
 '{{ name }}',
-'{{ organizationsId }}',
-'{{ environmentsId }}'
+'{{ organizations_id }}',
+'{{ environments_id }}'
 RETURNING
 name,
 done,
@@ -340,11 +355,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: archive_deployments
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the archive_deployments resource.
-    - name: environmentsId
-      value: "{{ environmentsId }}"
+    - name: environments_id
+      value: "{{ environments_id }}"
       description: Required parameter for the archive_deployments resource.
     - name: gcsUri
       value: "{{ gcsUri }}"
@@ -383,10 +398,10 @@ data__gcsUri = '{{ gcsUri }}',
 data__labels = '{{ labels }}',
 data__name = '{{ name }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND environmentsId = '{{ environmentsId }}' --required
-AND archiveDeploymentsId = '{{ archiveDeploymentsId }}' --required
-AND updateMask = '{{ updateMask}}'
+organizations_id = '{{ organizations_id }}' --required
+AND environments_id = '{{ environments_id }}' --required
+AND archive_deployments_id = '{{ archive_deployments_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 createdAt,
@@ -413,9 +428,9 @@ Deletes an archive deployment.
 
 ```sql
 DELETE FROM google.apigee.archive_deployments
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND environmentsId = '{{ environmentsId }}' --required
-AND archiveDeploymentsId = '{{ archiveDeploymentsId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND environments_id = '{{ environments_id }}' --required
+AND archive_deployments_id = '{{ archive_deployments_id }}' --required
 ;
 ```
 </TabItem>
@@ -423,6 +438,8 @@ AND archiveDeploymentsId = '{{ archiveDeploymentsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="organizations_environments_archive_deployments_generate_download_url"

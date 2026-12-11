@@ -177,15 +177,15 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-bucket"><code>bucket</code></a>, <a href="#parameter-managedFolder"><code>managedFolder</code></a></td>
-    <td><a href="#parameter-ifMetagenerationMatch"><code>ifMetagenerationMatch</code></a>, <a href="#parameter-ifMetagenerationNotMatch"><code>ifMetagenerationNotMatch</code></a></td>
+    <td><a href="#parameter-bucket"><code>bucket</code></a>, <a href="#parameter-managed_folder"><code>managed_folder</code></a></td>
+    <td><a href="#parameter-if_metageneration_match"><code>if_metageneration_match</code></a>, <a href="#parameter-if_metageneration_not_match"><code>if_metageneration_not_match</code></a></td>
     <td>Returns metadata of the specified managed folder.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-bucket"><code>bucket</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-prefix"><code>prefix</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-prefix"><code>prefix</code></a></td>
     <td>Lists managed folders in the given bucket.</td>
 </tr>
 <tr>
@@ -198,15 +198,15 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-bucket"><code>bucket</code></a>, <a href="#parameter-managedFolder"><code>managedFolder</code></a></td>
-    <td><a href="#parameter-ifMetagenerationMatch"><code>ifMetagenerationMatch</code></a>, <a href="#parameter-ifMetagenerationNotMatch"><code>ifMetagenerationNotMatch</code></a></td>
+    <td><a href="#parameter-bucket"><code>bucket</code></a>, <a href="#parameter-managed_folder"><code>managed_folder</code></a></td>
+    <td><a href="#parameter-if_metageneration_match"><code>if_metageneration_match</code></a>, <a href="#parameter-if_metageneration_not_match"><code>if_metageneration_not_match</code></a></td>
     <td>Updates a managed folder using patch semantics.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-bucket"><code>bucket</code></a>, <a href="#parameter-managedFolder"><code>managedFolder</code></a></td>
-    <td><a href="#parameter-allowNonEmpty"><code>allowNonEmpty</code></a>, <a href="#parameter-ifMetagenerationMatch"><code>ifMetagenerationMatch</code></a>, <a href="#parameter-ifMetagenerationNotMatch"><code>ifMetagenerationNotMatch</code></a></td>
+    <td><a href="#parameter-bucket"><code>bucket</code></a>, <a href="#parameter-managed_folder"><code>managed_folder</code></a></td>
+    <td><a href="#parameter-allow_non_empty"><code>allow_non_empty</code></a>, <a href="#parameter-if_metageneration_match"><code>if_metageneration_match</code></a>, <a href="#parameter-if_metageneration_not_match"><code>if_metageneration_not_match</code></a></td>
     <td>Permanently deletes a managed folder.</td>
 </tr>
 </tbody>
@@ -230,35 +230,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-managedFolder">
-    <td><CopyableCode code="managedFolder" /></td>
+<tr id="parameter-managed_folder">
+    <td><CopyableCode code="managed_folder" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: managedFolder)</td>
 </tr>
-<tr id="parameter-allowNonEmpty">
-    <td><CopyableCode code="allowNonEmpty" /></td>
+<tr id="parameter-allow_non_empty">
+    <td><CopyableCode code="allow_non_empty" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: allowNonEmpty)</td>
 </tr>
-<tr id="parameter-ifMetagenerationMatch">
-    <td><CopyableCode code="ifMetagenerationMatch" /></td>
+<tr id="parameter-if_metageneration_match">
+    <td><CopyableCode code="if_metageneration_match" /></td>
     <td><code>string (int64)</code></td>
-    <td></td>
+    <td> (wire: ifMetagenerationMatch)</td>
 </tr>
-<tr id="parameter-ifMetagenerationNotMatch">
-    <td><CopyableCode code="ifMetagenerationNotMatch" /></td>
+<tr id="parameter-if_metageneration_not_match">
+    <td><CopyableCode code="if_metageneration_not_match" /></td>
     <td><code>string (int64)</code></td>
-    <td></td>
+    <td> (wire: ifMetagenerationNotMatch)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 <tr id="parameter-prefix">
     <td><CopyableCode code="prefix" /></td>
@@ -294,9 +294,9 @@ selfLink,
 updateTime
 FROM google.storage.managed_folders
 WHERE bucket = '{{ bucket }}' -- required
-AND managedFolder = '{{ managedFolder }}' -- required
-AND ifMetagenerationMatch = '{{ ifMetagenerationMatch }}'
-AND ifMetagenerationNotMatch = '{{ ifMetagenerationNotMatch }}'
+AND managed_folder = '{{ managed_folder }}' -- required
+AND if_metageneration_match = '{{ if_metageneration_match }}'
+AND if_metageneration_not_match = '{{ if_metageneration_not_match }}'
 ;
 ```
 </TabItem>
@@ -317,8 +317,8 @@ selfLink,
 updateTime
 FROM google.storage.managed_folders
 WHERE bucket = '{{ bucket }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 AND prefix = '{{ prefix }}'
 ;
 ```
@@ -454,9 +454,9 @@ data__selfLink = '{{ selfLink }}',
 data__updateTime = '{{ updateTime }}'
 WHERE 
 bucket = '{{ bucket }}' --required
-AND managedFolder = '{{ managedFolder }}' --required
-AND ifMetagenerationMatch = '{{ ifMetagenerationMatch}}'
-AND ifMetagenerationNotMatch = '{{ ifMetagenerationNotMatch}}'
+AND managed_folder = '{{ managed_folder }}' --required
+AND if_metageneration_match = '{{ if_metageneration_match}}'
+AND if_metageneration_not_match = '{{ if_metageneration_not_match}}'
 RETURNING
 id,
 name,
@@ -487,10 +487,10 @@ Permanently deletes a managed folder.
 ```sql
 DELETE FROM google.storage.managed_folders
 WHERE bucket = '{{ bucket }}' --required
-AND managedFolder = '{{ managedFolder }}' --required
-AND allowNonEmpty = '{{ allowNonEmpty }}'
-AND ifMetagenerationMatch = '{{ ifMetagenerationMatch }}'
-AND ifMetagenerationNotMatch = '{{ ifMetagenerationNotMatch }}'
+AND managed_folder = '{{ managed_folder }}' --required
+AND allow_non_empty = '{{ allow_non_empty }}'
+AND if_metageneration_match = '{{ if_metageneration_match }}'
+AND if_metageneration_not_match = '{{ if_metageneration_not_match }}'
 ;
 ```
 </TabItem>

@@ -116,6 +116,11 @@ The following fields are returned by `SELECT` queries:
     <td>Optional. Metadata about the evaluation run, can be used by the caller to store additional tracking information about the evaluation run.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="serviceAccount" /></td>
+    <td><code>string</code></td>
+    <td>Optional. The service account to run the evaluation run as. If set, the run uses this service account to access Google Cloud resources. Access is limited to the IAM permissions that you grant to the service account. Must be provided if an inference config sets `harbor_run_config`, `data_agent_config`. If no inference config requires this field, setting it returns an error. The caller must have the `iam.serviceAccounts.actAs` permission on this service account, and the project's [Vertex AI Service Agent](https://cloud.google.com/vertex-ai/docs/general/access-control#service-agents) must have the `roles/iam.serviceAccountTokenCreator` role on it.</td>
+</tr>
+<tr>
     <td><CopyableCode code="state" /></td>
     <td><code>string</code></td>
     <td>Output only. The state of the evaluation run. (STATE_UNSPECIFIED, PENDING, RUNNING, SUCCEEDED, FAILED, CANCELLED, INFERENCE, GENERATING_RUBRICS, GENERATING_LOSS_CLUSTERS)</td>
@@ -200,6 +205,11 @@ The following fields are returned by `SELECT` queries:
     <td>Optional. Metadata about the evaluation run, can be used by the caller to store additional tracking information about the evaluation run.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="serviceAccount" /></td>
+    <td><code>string</code></td>
+    <td>Optional. The service account to run the evaluation run as. If set, the run uses this service account to access Google Cloud resources. Access is limited to the IAM permissions that you grant to the service account. Must be provided if an inference config sets `harbor_run_config`, `data_agent_config`. If no inference config requires this field, setting it returns an error. The caller must have the `iam.serviceAccounts.actAs` permission on this service account, and the project's [Vertex AI Service Agent](https://cloud.google.com/vertex-ai/docs/general/access-control#service-agents) must have the `roles/iam.serviceAccountTokenCreator` role on it.</td>
+</tr>
+<tr>
     <td><CopyableCode code="state" /></td>
     <td><code>string</code></td>
     <td>Output only. The state of the evaluation run. (STATE_UNSPECIFIED, PENDING, RUNNING, SUCCEEDED, FAILED, CANCELLED, INFERENCE, GENERATING_RUBRICS, GENERATING_LOSS_CLUSTERS)</td>
@@ -227,35 +237,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-evaluationRunsId"><code>evaluationRunsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-evaluation_runs_id"><code>evaluation_runs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets an Evaluation Run.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists Evaluation Runs.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates an Evaluation Run.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-evaluationRunsId"><code>evaluationRunsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-evaluation_runs_id"><code>evaluation_runs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes an Evaluation Run.</td>
 </tr>
 <tr>
     <td><a href="#cancel"><CopyableCode code="cancel" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-evaluationRunsId"><code>evaluationRunsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-evaluationRunsId"><code>evaluationRunsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Cancels an Evaluation Run. Attempts to cancel a running Evaluation Run asynchronously. Status of run can be checked via GetEvaluationRun.</td>
 </tr>
@@ -280,35 +290,45 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-evaluation_runs_id">
+    <td><CopyableCode code="evaluation_runs_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: evaluationRunsId)</td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -341,11 +361,12 @@ evaluationSetSnapshot,
 inferenceConfigs,
 labels,
 metadata,
+serviceAccount,
 state
 FROM google.aiplatform.evaluation_runs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND evaluationRunsId = '{{ evaluationRunsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND evaluation_runs_id = '{{ evaluation_runs_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -368,14 +389,15 @@ evaluationSetSnapshot,
 inferenceConfigs,
 labels,
 metadata,
+serviceAccount,
 state
 FROM google.aiplatform.evaluation_runs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -405,8 +427,9 @@ data__inferenceConfigs,
 data__labels,
 data__metadata,
 data__name,
-projectsId,
-locationsId
+data__serviceAccount,
+locations_id,
+projectsId
 )
 SELECT 
 '{{ dataSource }}',
@@ -417,8 +440,9 @@ SELECT
 '{{ labels }}',
 '{{ metadata }}',
 '{{ name }}',
-'{{ projectsId }}',
-'{{ locationsId }}'
+'{{ serviceAccount }}',
+'{{ locations_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 completionTime,
@@ -433,6 +457,7 @@ evaluationSetSnapshot,
 inferenceConfigs,
 labels,
 metadata,
+serviceAccount,
 state
 ;
 ```
@@ -442,11 +467,11 @@ state
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: evaluation_runs
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the evaluation_runs resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the evaluation_runs resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the evaluation_runs resource.
     - name: dataSource
       description: |
@@ -475,6 +500,7 @@ state
       description: |
         Optional. The configuration used for the evaluation. Optional when analysis_configs is provided.
       value:
+        allowCrossRegionModel: {{ allowCrossRegionModel }}
         autoraterConfig:
           autoraterModel: "{{ autoraterModel }}"
           generationConfig:
@@ -490,6 +516,8 @@ state
                 - "{{ languageCodes }}"
               languageHints:
                 languageCodes: "{{ languageCodes }}"
+              mode: "{{ mode }}"
+              sourceText: "{{ sourceText }}"
               wordTimestamp: {{ wordTimestamp }}
             candidateCount: {{ candidateCount }}
             enableAffectiveDialog: {{ enableAffectiveDialog }}
@@ -645,9 +673,11 @@ state
               languageCode: "{{ languageCode }}"
               multiSpeakerVoiceConfig:
                 speakerVoiceConfigs: "{{ speakerVoiceConfigs }}"
+              textNormalization: "{{ textNormalization }}"
               voiceConfig:
                 prebuiltVoiceConfig: "{{ prebuiltVoiceConfig }}"
                 replicatedVoiceConfig: "{{ replicatedVoiceConfig }}"
+                voice: "{{ voice }}"
             stopSequences:
               - "{{ stopSequences }}"
             temperature: {{ temperature }}
@@ -657,6 +687,9 @@ state
               thinkingLevel: "{{ thinkingLevel }}"
             topK: {{ topK }}
             topP: {{ topP }}
+            translationConfig:
+              echoTargetLanguage: {{ echoTargetLanguage }}
+              targetLanguageCode: "{{ targetLanguageCode }}"
           sampleCount: {{ sampleCount }}
         cloudLoggingConfig:
           project: "{{ project }}"
@@ -705,6 +738,7 @@ state
                   thinkingConfig: "{{ thinkingConfig }}"
                   topK: {{ topK }}
                   topP: {{ topP }}
+                  translationConfig: "{{ translationConfig }}"
                 sampleCount: {{ sampleCount }}
               metricPromptTemplate: "{{ metricPromptTemplate }}"
               predefinedRubricGenerationSpec:
@@ -820,6 +854,7 @@ state
                   thinkingConfig: "{{ thinkingConfig }}"
                   topK: {{ topK }}
                   topP: {{ topP }}
+                  translationConfig: "{{ translationConfig }}"
                 sampleCount: {{ sampleCount }}
               metricPromptTemplate: "{{ metricPromptTemplate }}"
               rubricGenerationSpec:
@@ -874,6 +909,7 @@ state
                   thinkingConfig: "{{ thinkingConfig }}"
                   topK: {{ topK }}
                   topP: {{ topP }}
+                  translationConfig: "{{ translationConfig }}"
                 sampleCount: {{ sampleCount }}
               promptTemplate: "{{ promptTemplate }}"
               rubricContentType: "{{ rubricContentType }}"
@@ -896,6 +932,10 @@ state
       value: "{{ name }}"
       description: |
         Identifier. The resource name of the EvaluationRun. This is a unique identifier. Format: \`projects/{project}/locations/{location}/evaluationRuns/{evaluation_run}\`
+    - name: serviceAccount
+      value: "{{ serviceAccount }}"
+      description: |
+        Optional. The service account to run the evaluation run as. If set, the run uses this service account to access Google Cloud resources. Access is limited to the IAM permissions that you grant to the service account. Must be provided if an inference config sets \`harbor_run_config\`, \`data_agent_config\`. If no inference config requires this field, setting it returns an error. The caller must have the \`iam.serviceAccounts.actAs\` permission on this service account, and the project's [Vertex AI Service Agent](https://cloud.google.com/vertex-ai/docs/general/access-control#service-agents) must have the \`roles/iam.serviceAccountTokenCreator\` role on it.
 `}</CodeBlock>
 
 </TabItem>
@@ -916,9 +956,9 @@ Deletes an Evaluation Run.
 
 ```sql
 DELETE FROM google.aiplatform.evaluation_runs
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND evaluationRunsId = '{{ evaluationRunsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND evaluation_runs_id = '{{ evaluation_runs_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -926,6 +966,8 @@ AND evaluationRunsId = '{{ evaluationRunsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="cancel"
@@ -939,9 +981,9 @@ Cancels an Evaluation Run. Attempts to cancel a running Evaluation Run asynchron
 
 ```sql
 EXEC google.aiplatform.evaluation_runs.cancel 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@evaluationRunsId='{{ evaluationRunsId }}' --required
+@evaluationRunsId='{{ evaluationRunsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>

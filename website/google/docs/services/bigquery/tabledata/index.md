@@ -97,14 +97,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-datasetId"><code>datasetId</code></a>, <a href="#parameter-tableId"><code>tableId</code></a></td>
-    <td><a href="#parameter-formatOptions.timestampOutputFormat"><code>formatOptions.timestampOutputFormat</code></a>, <a href="#parameter-formatOptions.useInt64Timestamp"><code>formatOptions.useInt64Timestamp</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-selectedFields"><code>selectedFields</code></a>, <a href="#parameter-startIndex"><code>startIndex</code></a></td>
+    <td><a href="#parameter-dataset_id"><code>dataset_id</code></a>, <a href="#parameter-table_id"><code>table_id</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
+    <td><a href="#parameter-format_options.timestamp_output_format"><code>format_options.timestamp_output_format</code></a>, <a href="#parameter-format_options.use_int_64_timestamp"><code>format_options.use_int_64_timestamp</code></a>, <a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-selected_fields"><code>selected_fields</code></a>, <a href="#parameter-start_index"><code>start_index</code></a></td>
     <td>List the content of a table in rows. # IAM Permissions Requires the `bigquery.tables.getData` permission on the table.</td>
 </tr>
 <tr>
     <td><a href="#insert_all"><CopyableCode code="insert_all" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-datasetId"><code>datasetId</code></a>, <a href="#parameter-tableId"><code>tableId</code></a></td>
+    <td><a href="#parameter-dataset_id"><code>dataset_id</code></a>, <a href="#parameter-table_id"><code>table_id</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
     <td></td>
     <td>Streams data into BigQuery one record at a time without needing to run a load job. # IAM Permissions Requires the following IAM permission(s) to use this method: - `bigquery.tables.updateData` on the table. - `bigquery.tables.get` on the table. - `bigquery.datasets.get` on the dataset.</td>
 </tr>
@@ -124,50 +124,50 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-datasetId">
-    <td><CopyableCode code="datasetId" /></td>
+<tr id="parameter-dataset_id">
+    <td><CopyableCode code="dataset_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: datasetId)</td>
 </tr>
 <tr id="parameter-projectId">
     <td><CopyableCode code="projectId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-tableId">
-    <td><CopyableCode code="tableId" /></td>
+<tr id="parameter-table_id">
+    <td><CopyableCode code="table_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: tableId)</td>
 </tr>
-<tr id="parameter-formatOptions.timestampOutputFormat">
-    <td><CopyableCode code="formatOptions.timestampOutputFormat" /></td>
+<tr id="parameter-format_options.timestamp_output_format">
+    <td><CopyableCode code="format_options.timestamp_output_format" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: formatOptions.timestampOutputFormat)</td>
 </tr>
-<tr id="parameter-formatOptions.useInt64Timestamp">
-    <td><CopyableCode code="formatOptions.useInt64Timestamp" /></td>
+<tr id="parameter-format_options.use_int_64_timestamp">
+    <td><CopyableCode code="format_options.use_int_64_timestamp" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: formatOptions.useInt64Timestamp)</td>
 </tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
     <td><code>integer (uint32)</code></td>
-    <td></td>
+    <td> (wire: maxResults)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-selectedFields">
-    <td><CopyableCode code="selectedFields" /></td>
+<tr id="parameter-selected_fields">
+    <td><CopyableCode code="selected_fields" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: selectedFields)</td>
 </tr>
-<tr id="parameter-startIndex">
-    <td><CopyableCode code="startIndex" /></td>
+<tr id="parameter-start_index">
+    <td><CopyableCode code="start_index" /></td>
     <td><code>string (uint64)</code></td>
-    <td></td>
+    <td> (wire: startIndex)</td>
 </tr>
 </tbody>
 </table>
@@ -192,15 +192,15 @@ pageToken,
 rows,
 totalRows
 FROM google.bigquery.tabledata
-WHERE projectId = '{{ projectId }}' -- required
-AND datasetId = '{{ datasetId }}' -- required
-AND tableId = '{{ tableId }}' -- required
-AND formatOptions.timestampOutputFormat = '{{ formatOptions.timestampOutputFormat }}'
-AND formatOptions.useInt64Timestamp = '{{ formatOptions.useInt64Timestamp }}'
-AND maxResults = '{{ maxResults }}'
-AND pageToken = '{{ pageToken }}'
-AND selectedFields = '{{ selectedFields }}'
-AND startIndex = '{{ startIndex }}'
+WHERE dataset_id = '{{ dataset_id }}' -- required
+AND table_id = '{{ table_id }}' -- required
+AND projectId = '{{ projectId }}' -- required
+AND format_options.timestamp_output_format = '{{ format_options.timestamp_output_format }}'
+AND format_options.use_int_64_timestamp = '{{ format_options.use_int_64_timestamp }}'
+AND max_results = '{{ max_results }}'
+AND page_token = '{{ page_token }}'
+AND selected_fields = '{{ selected_fields }}'
+AND start_index = '{{ start_index }}'
 ;
 ```
 </TabItem>
@@ -228,9 +228,9 @@ data__rows,
 data__skipInvalidRows,
 data__templateSuffix,
 data__traceId,
-projectId,
-datasetId,
-tableId
+dataset_id,
+table_id,
+projectId
 )
 SELECT 
 {{ ignoreUnknownValues }},
@@ -239,9 +239,9 @@ SELECT
 {{ skipInvalidRows }},
 '{{ templateSuffix }}',
 '{{ traceId }}',
-'{{ projectId }}',
-'{{ datasetId }}',
-'{{ tableId }}'
+'{{ dataset_id }}',
+'{{ table_id }}',
+'{{ projectId }}'
 RETURNING
 insertErrors,
 kind
@@ -253,14 +253,14 @@ kind
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: tabledata
   props:
+    - name: dataset_id
+      value: "{{ dataset_id }}"
+      description: Required parameter for the tabledata resource.
+    - name: table_id
+      value: "{{ table_id }}"
+      description: Required parameter for the tabledata resource.
     - name: projectId
       value: "{{ projectId }}"
-      description: Required parameter for the tabledata resource.
-    - name: datasetId
-      value: "{{ datasetId }}"
-      description: Required parameter for the tabledata resource.
-    - name: tableId
-      value: "{{ tableId }}"
       description: Required parameter for the tabledata resource.
     - name: ignoreUnknownValues
       value: {{ ignoreUnknownValues }}

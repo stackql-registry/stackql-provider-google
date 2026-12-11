@@ -187,35 +187,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_data_domains_get"><CopyableCode code="projects_locations_data_domains_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataDomainsId"><code>dataDomainsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_domains_id"><code>data_domains_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Retrieves a DataDomain resource.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_domains_list"><CopyableCode code="projects_locations_data_domains_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists DataDomain resources in a project and location.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_domains_create"><CopyableCode code="projects_locations_data_domains_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-dataDomainId"><code>dataDomainId</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-data_domain_id"><code>data_domain_id</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Creates a DataDomain resource.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_domains_patch"><CopyableCode code="projects_locations_data_domains_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataDomainsId"><code>dataDomainsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_domains_id"><code>data_domains_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Updates a DataDomain resource.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_data_domains_delete"><CopyableCode code="projects_locations_data_domains_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataDomainsId"><code>dataDomainsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_domains_id"><code>data_domains_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a DataDomain resource (allowed only when there are no bindings).</td>
 </tr>
@@ -235,55 +235,55 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-dataDomainsId">
-    <td><CopyableCode code="dataDomainsId" /></td>
+<tr id="parameter-data_domains_id">
+    <td><CopyableCode code="data_domains_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: dataDomainsId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-dataDomainId">
-    <td><CopyableCode code="dataDomainId" /></td>
+<tr id="parameter-data_domain_id">
+    <td><CopyableCode code="data_domain_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: dataDomainId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
-<tr id="parameter-validateOnly">
-    <td><CopyableCode code="validateOnly" /></td>
+<tr id="parameter-validate_only">
+    <td><CopyableCode code="validate_only" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: validateOnly)</td>
 </tr>
 </tbody>
 </table>
@@ -314,9 +314,9 @@ policyMember,
 uid,
 updateTime
 FROM google.dataplex.data_domains
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND dataDomainsId = '{{ dataDomainsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND data_domains_id = '{{ data_domains_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -337,12 +337,12 @@ policyMember,
 uid,
 updateTime
 FROM google.dataplex.data_domains
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -370,10 +370,10 @@ data__displayName,
 data__labels,
 data__name,
 data__parentDataDomain,
+locations_id,
 projectsId,
-locationsId,
-dataDomainId,
-validateOnly
+data_domain_id,
+validate_only
 )
 SELECT 
 '{{ contacts }}',
@@ -382,10 +382,10 @@ SELECT
 '{{ labels }}',
 '{{ name }}',
 '{{ parentDataDomain }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ dataDomainId }}',
-'{{ validateOnly }}'
+'{{ data_domain_id }}',
+'{{ validate_only }}'
 RETURNING
 name,
 done,
@@ -400,11 +400,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: data_domains
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the data_domains resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the data_domains resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the data_domains resource.
     - name: contacts
       description: |
@@ -434,10 +434,10 @@ response
       value: "{{ parentDataDomain }}"
       description: |
         Optional. Immutable. The resource name of the parent DataDomain. Empty if this is a top-level DataDomain. Format: projects/{project_id_or_number}/locations/{location}/dataDomains/{parent_data_domain_id} This field is immutable after creation.
-    - name: dataDomainId
-      value: "{{ dataDomainId }}"
-    - name: validateOnly
-      value: {{ validateOnly }}
+    - name: data_domain_id
+      value: "{{ data_domain_id }}"
+    - name: validate_only
+      value: {{ validate_only }}
 `}</CodeBlock>
 
 </TabItem>
@@ -466,11 +466,11 @@ data__labels = '{{ labels }}',
 data__name = '{{ name }}',
 data__parentDataDomain = '{{ parentDataDomain }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND dataDomainsId = '{{ dataDomainsId }}' --required
-AND updateMask = '{{ updateMask}}'
-AND validateOnly = {{ validateOnly}}
+locations_id = '{{ locations_id }}' --required
+AND data_domains_id = '{{ data_domains_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
+AND validate_only = {{ validate_only}}
 RETURNING
 name,
 done,
@@ -496,9 +496,9 @@ Deletes a DataDomain resource (allowed only when there are no bindings).
 
 ```sql
 DELETE FROM google.dataplex.data_domains
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND dataDomainsId = '{{ dataDomainsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND data_domains_id = '{{ data_domains_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

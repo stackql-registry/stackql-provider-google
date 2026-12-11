@@ -187,7 +187,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_notification_channels_get"><CopyableCode code="projects_notification_channels_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-notificationChannelsId"><code>notificationChannelsId</code></a></td>
+    <td><a href="#parameter-notification_channels_id"><code>notification_channels_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a single notification channel. The channel includes the relevant configuration details with which the channel was created. However, the response may truncate or omit passwords, API keys, or other private key matter and thus the response may not be 100% identical to the information that was supplied in the call to the create method.</td>
 </tr>
@@ -195,7 +195,7 @@ The following methods are available for this resource:
     <td><a href="#projects_notification_channels_list"><CopyableCode code="projects_notification_channels_list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists the notification channels that have been created for the project. To list the types of notification channels that are supported, use the ListNotificationChannelDescriptors method.</td>
 </tr>
 <tr>
@@ -208,28 +208,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_notification_channels_patch"><CopyableCode code="projects_notification_channels_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-notificationChannelsId"><code>notificationChannelsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-notification_channels_id"><code>notification_channels_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a notification channel. Fields not specified in the field mask remain unchanged.Design your application to single-thread API calls that modify the state of notification channels in a single project. This includes calls to CreateNotificationChannel, DeleteNotificationChannel and UpdateNotificationChannel.</td>
 </tr>
 <tr>
     <td><a href="#projects_notification_channels_delete"><CopyableCode code="projects_notification_channels_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-notificationChannelsId"><code>notificationChannelsId</code></a></td>
+    <td><a href="#parameter-notification_channels_id"><code>notification_channels_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-force"><code>force</code></a></td>
     <td>Deletes a notification channel.Design your application to single-thread API calls that modify the state of notification channels in a single project. This includes calls to CreateNotificationChannel, DeleteNotificationChannel and UpdateNotificationChannel.</td>
 </tr>
 <tr>
     <td><a href="#projects_notification_channels_send_verification_code"><CopyableCode code="projects_notification_channels_send_verification_code" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-notificationChannelsId"><code>notificationChannelsId</code></a></td>
+    <td><a href="#parameter-notificationChannelsId"><code>notificationChannelsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Causes a verification code to be delivered to the channel. The code can then be supplied in VerifyNotificationChannel to verify the channel.</td>
 </tr>
 <tr>
     <td><a href="#projects_notification_channels_verify"><CopyableCode code="projects_notification_channels_verify" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-notificationChannelsId"><code>notificationChannelsId</code></a></td>
+    <td><a href="#parameter-notificationChannelsId"><code>notificationChannelsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Verifies a NotificationChannel by proving receipt of the code delivered to the channel as a result of calling SendNotificationChannelVerificationCode.</td>
 </tr>
@@ -254,10 +254,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-notification_channels_id">
+    <td><CopyableCode code="notification_channels_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: notificationChannelsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
@@ -269,25 +274,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>boolean</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -318,8 +323,8 @@ type,
 userLabels,
 verificationStatus
 FROM google.monitoring.notification_channels
-WHERE projectsId = '{{ projectsId }}' -- required
-AND notificationChannelsId = '{{ notificationChannelsId }}' -- required
+WHERE notification_channels_id = '{{ notification_channels_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -342,9 +347,9 @@ verificationStatus
 FROM google.monitoring.notification_channels
 WHERE projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -489,9 +494,9 @@ data__type = '{{ type }}',
 data__userLabels = '{{ userLabels }}',
 data__verificationStatus = '{{ verificationStatus }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND notificationChannelsId = '{{ notificationChannelsId }}' --required
-AND updateMask = '{{ updateMask}}'
+notification_channels_id = '{{ notification_channels_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 creationRecord,
@@ -522,8 +527,8 @@ Deletes a notification channel.Design your application to single-thread API call
 
 ```sql
 DELETE FROM google.monitoring.notification_channels
-WHERE projectsId = '{{ projectsId }}' --required
-AND notificationChannelsId = '{{ notificationChannelsId }}' --required
+WHERE notification_channels_id = '{{ notification_channels_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 AND force = '{{ force }}'
 ;
 ```
@@ -532,6 +537,8 @@ AND force = '{{ force }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_notification_channels_send_verification_code"
@@ -546,8 +553,8 @@ Causes a verification code to be delivered to the channel. The code can then be 
 
 ```sql
 EXEC google.monitoring.notification_channels.projects_notification_channels_send_verification_code 
-@projectsId='{{ projectsId }}' --required, 
-@notificationChannelsId='{{ notificationChannelsId }}' --required
+@notificationChannelsId='{{ notificationChannelsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -557,8 +564,8 @@ Verifies a NotificationChannel by proving receipt of the code delivered to the c
 
 ```sql
 EXEC google.monitoring.notification_channels.projects_notification_channels_verify 
-@projectsId='{{ projectsId }}' --required, 
-@notificationChannelsId='{{ notificationChannelsId }}' --required 
+@notificationChannelsId='{{ notificationChannelsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "code": "{{ code }}"

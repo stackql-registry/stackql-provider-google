@@ -167,22 +167,22 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-singleTenantHsmInstancesId"><code>singleTenantHsmInstancesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-single_tenant_hsm_instances_id"><code>single_tenant_hsm_instances_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Returns metadata for a given SingleTenantHsmInstance.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-showDeleted"><code>showDeleted</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-show_deleted"><code>show_deleted</code></a></td>
     <td>Lists SingleTenantHsmInstances.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-singleTenantHsmInstanceId"><code>singleTenantHsmInstanceId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-single_tenant_hsm_instance_id"><code>single_tenant_hsm_instance_id</code></a></td>
     <td>Creates a new SingleTenantHsmInstance in a given Project and Location. User must create a RegisterTwoFactorAuthKeys proposal with this single-tenant HSM instance to finish setup of the instance.</td>
 </tr>
 </tbody>
@@ -201,50 +201,50 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-singleTenantHsmInstancesId">
-    <td><CopyableCode code="singleTenantHsmInstancesId" /></td>
+<tr id="parameter-single_tenant_hsm_instances_id">
+    <td><CopyableCode code="single_tenant_hsm_instances_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: singleTenantHsmInstancesId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-showDeleted">
-    <td><CopyableCode code="showDeleted" /></td>
+<tr id="parameter-show_deleted">
+    <td><CopyableCode code="show_deleted" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: showDeleted)</td>
 </tr>
-<tr id="parameter-singleTenantHsmInstanceId">
-    <td><CopyableCode code="singleTenantHsmInstanceId" /></td>
+<tr id="parameter-single_tenant_hsm_instance_id">
+    <td><CopyableCode code="single_tenant_hsm_instance_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: singleTenantHsmInstanceId)</td>
 </tr>
 </tbody>
 </table>
@@ -273,9 +273,9 @@ quorumAuth,
 state,
 unrefreshedDurationUntilDisable
 FROM google.cloudkms.single_tenant_hsm_instances
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND singleTenantHsmInstancesId = '{{ singleTenantHsmInstancesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND single_tenant_hsm_instances_id = '{{ single_tenant_hsm_instances_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -294,13 +294,13 @@ quorumAuth,
 state,
 unrefreshedDurationUntilDisable
 FROM google.cloudkms.single_tenant_hsm_instances
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND showDeleted = '{{ showDeleted }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND show_deleted = '{{ show_deleted }}'
 ;
 ```
 </TabItem>
@@ -325,17 +325,17 @@ INSERT INTO google.cloudkms.single_tenant_hsm_instances (
 data__keyPortabilityEnabled,
 data__name,
 data__quorumAuth,
+locations_id,
 projectsId,
-locationsId,
-singleTenantHsmInstanceId
+single_tenant_hsm_instance_id
 )
 SELECT 
 {{ keyPortabilityEnabled }},
 '{{ name }}',
 '{{ quorumAuth }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ singleTenantHsmInstanceId }}'
+'{{ single_tenant_hsm_instance_id }}'
 RETURNING
 name,
 done,
@@ -350,11 +350,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: single_tenant_hsm_instances
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the single_tenant_hsm_instances resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the single_tenant_hsm_instances resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the single_tenant_hsm_instances resource.
     - name: keyPortabilityEnabled
       value: {{ keyPortabilityEnabled }}
@@ -372,8 +372,8 @@ response
         totalApproverCount: {{ totalApproverCount }}
         twoFactorPublicKeyPems:
           - "{{ twoFactorPublicKeyPems }}"
-    - name: singleTenantHsmInstanceId
-      value: "{{ singleTenantHsmInstanceId }}"
+    - name: single_tenant_hsm_instance_id
+      value: "{{ single_tenant_hsm_instance_id }}"
 `}</CodeBlock>
 
 </TabItem>

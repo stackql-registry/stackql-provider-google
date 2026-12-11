@@ -237,7 +237,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-transferJobsId"><code>transferJobsId</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
+    <td><a href="#parameter-transfer_jobs_id"><code>transfer_jobs_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
     <td>Gets a transfer job.</td>
 </tr>
@@ -245,7 +245,7 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-filter"><code>filter</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists transfer jobs.</td>
 </tr>
 <tr>
@@ -258,14 +258,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-transferJobsId"><code>transferJobsId</code></a></td>
+    <td><a href="#parameter-transfer_jobs_id"><code>transfer_jobs_id</code></a></td>
     <td></td>
     <td>Updates a transfer job. Updating a job's transfer spec does not affect transfer operations that are running already. **Note:** The job's status field can be modified using this RPC (for example, to set a job's status to DELETED, DISABLED, or ENABLED).</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-transferJobsId"><code>transferJobsId</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
+    <td><a href="#parameter-transfer_jobs_id"><code>transfer_jobs_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
     <td>Deletes a transfer job. Deleting a transfer job sets its status to DELETED.</td>
 </tr>
@@ -297,25 +297,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-projectId">
-    <td><CopyableCode code="projectId" /></td>
+<tr id="parameter-project_id">
+    <td><CopyableCode code="project_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectId)</td>
 </tr>
 <tr id="parameter-transferJobsId">
     <td><CopyableCode code="transferJobsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
-    <td><code>integer (int32)</code></td>
-    <td></td>
-</tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-transfer_jobs_id">
+    <td><CopyableCode code="transfer_jobs_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: transferJobsId)</td>
+</tr>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
+    <td><code>integer (int32)</code></td>
+    <td> (wire: pageSize)</td>
+</tr>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
+    <td><code>string</code></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -351,8 +356,8 @@ serviceAccount,
 status,
 transferSpec
 FROM google.storagetransfer.transfer_jobs
-WHERE transferJobsId = '{{ transferJobsId }}' -- required
-AND projectId = '{{ projectId }}' -- required
+WHERE transfer_jobs_id = '{{ transfer_jobs_id }}' -- required
+AND project_id = '{{ project_id }}' -- required
 ;
 ```
 </TabItem>
@@ -379,8 +384,8 @@ status,
 transferSpec
 FROM google.storagetransfer.transfer_jobs
 WHERE filter = '{{ filter }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -675,7 +680,7 @@ data__projectId = '{{ projectId }}',
 data__transferJob = '{{ transferJob }}',
 data__updateTransferJobFieldMask = '{{ updateTransferJobFieldMask }}'
 WHERE 
-transferJobsId = '{{ transferJobsId }}' --required
+transfer_jobs_id = '{{ transfer_jobs_id }}' --required
 RETURNING
 name,
 creationTime,
@@ -711,8 +716,8 @@ Deletes a transfer job. Deleting a transfer job sets its status to DELETED.
 
 ```sql
 DELETE FROM google.storagetransfer.transfer_jobs
-WHERE transferJobsId = '{{ transferJobsId }}' --required
-AND projectId = '{{ projectId }}' --required
+WHERE transfer_jobs_id = '{{ transfer_jobs_id }}' --required
+AND project_id = '{{ project_id }}' --required
 ;
 ```
 </TabItem>
@@ -720,6 +725,8 @@ AND projectId = '{{ projectId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="run"

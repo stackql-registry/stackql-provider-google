@@ -36,6 +36,7 @@ The following fields are returned by `SELECT` queries:
     defaultValue="get"
     values={[
         { label: 'get', value: 'get' },
+        { label: 'publishers_models_get', value: 'publishers_models_get' },
         { label: 'list', value: 'list' }
     ]}
 >
@@ -224,6 +225,65 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="versionUpdateTime" /></td>
     <td><code>string (google-datetime)</code></td>
     <td>Output only. Timestamp when this version was most recently updated.</td>
+</tr>
+</tbody>
+</table>
+</TabItem>
+<TabItem value="publishers_models_get">
+
+<table>
+<thead>
+    <tr>
+    <th>Name</th>
+    <th>Datatype</th>
+    <th>Description</th>
+    </tr>
+</thead>
+<tbody>
+<tr>
+    <td><CopyableCode code="name" /></td>
+    <td><code>string</code></td>
+    <td>Output only. Identifier. The resource name of the PublisherModel.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="frameworks" /></td>
+    <td><code>array</code></td>
+    <td>Optional. Additional information about the model's Frameworks.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="launchStage" /></td>
+    <td><code>string</code></td>
+    <td>Optional. Indicates the launch stage of the model. (LAUNCH_STAGE_UNSPECIFIED, EXPERIMENTAL, PRIVATE_PREVIEW, PUBLIC_PREVIEW, GA)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="openSourceCategory" /></td>
+    <td><code>string</code></td>
+    <td>Required. Indicates the open source category of the publisher model. (OPEN_SOURCE_CATEGORY_UNSPECIFIED, PROPRIETARY, GOOGLE_OWNED_OSS_WITH_GOOGLE_CHECKPOINT, THIRD_PARTY_OWNED_OSS_WITH_GOOGLE_CHECKPOINT, GOOGLE_OWNED_OSS, THIRD_PARTY_OWNED_OSS)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="predictSchemata" /></td>
+    <td><code>object</code></td>
+    <td>Optional. The schemata that describes formats of the PublisherModel's predictions and explanations as given and returned via PredictionService.Predict. (id: GoogleCloudAiplatformV1PredictSchemata)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="publisherModelTemplate" /></td>
+    <td><code>string</code></td>
+    <td>Optional. Output only. Immutable. Used to indicate this model has a publisher model and provide the template of the publisher model resource name.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="supportedActions" /></td>
+    <td><code>object</code></td>
+    <td>Optional. Supported call-to-action options. (id: GoogleCloudAiplatformV1PublisherModelCallToAction)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="versionId" /></td>
+    <td><code>string</code></td>
+    <td>Output only. Immutable. The version ID of the PublisherModel. A new version is committed when a new model version is uploaded under an existing model id. It is an auto-incrementing decimal number in string representation.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="versionState" /></td>
+    <td><code>string</code></td>
+    <td>Optional. Indicates the state of the model version. (VERSION_STATE_UNSPECIFIED, VERSION_STATE_STABLE, VERSION_STATE_UNSTABLE)</td>
 </tr>
 </tbody>
 </table>
@@ -437,63 +497,77 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-models_id"><code>models_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets a Model.</td>
 </tr>
 <tr>
+    <td><a href="#publishers_models_get"><CopyableCode code="publishers_models_get" /></a></td>
+    <td><CopyableCode code="select" /></td>
+    <td><a href="#parameter-publishers_id"><code>publishers_id</code></a>, <a href="#parameter-models_id"><code>models_id</code></a></td>
+    <td><a href="#parameter-hugging_face_token"><code>hugging_face_token</code></a>, <a href="#parameter-is_hugging_face_model"><code>is_hugging_face_model</code></a>, <a href="#parameter-language_code"><code>language_code</code></a>, <a href="#parameter-view"><code>view</code></a></td>
+    <td>Gets a Model Garden publisher model.</td>
+</tr>
+<tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-readMask"><code>readMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-read_mask"><code>read_mask</code></a></td>
     <td>Lists Models in a Location.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-models_id"><code>models_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a Model.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-models_id"><code>models_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a Model. A model cannot be deleted if any Endpoint resource has a DeployedModel based on the model in its deployed_models field.</td>
 </tr>
 <tr>
+    <td><a href="#batch_embed_contents"><CopyableCode code="batch_embed_contents" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-publishersId"><code>publishersId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td></td>
+    <td>Generates embeddings directly from multiple contents.</td>
+</tr>
+<tr>
     <td><a href="#compute_tokens"><CopyableCode code="compute_tokens" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-publishersId"><code>publishersId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-publishersId"><code>publishersId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Return a list of tokens based on the input text.</td>
 </tr>
 <tr>
     <td><a href="#copy"><CopyableCode code="copy" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Copies an already existing Vertex AI Model into the specified Location. The source Model must exist in the same Project. When copying custom Models, the users themselves are responsible for Model.metadata content to be region-agnostic, as well as making sure that any resources (e.g. files) it depends on remain accessible.</td>
 </tr>
 <tr>
     <td><a href="#count_tokens"><CopyableCode code="count_tokens" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-publishersId"><code>publishersId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-publishersId"><code>publishersId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Perform a token counting.</td>
 </tr>
 <tr>
     <td><a href="#embed_content"><CopyableCode code="embed_content" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-publishersId"><code>publishersId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-publishersId"><code>publishersId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Embed content with multimodal inputs.</td>
 </tr>
 <tr>
     <td><a href="#export"><CopyableCode code="export" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Exports a trained, exportable Model to a location specified by the user. A Model is considered to be exportable if it has at least one supported export format.</td>
 </tr>
@@ -507,70 +581,112 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#generate_content"><CopyableCode code="generate_content" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-publishersId"><code>publishersId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-publishersId"><code>publishersId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Generate content with multimodal inputs.</td>
 </tr>
 <tr>
     <td><a href="#merge_version_aliases"><CopyableCode code="merge_version_aliases" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Merges a set of aliases for a Model version.</td>
 </tr>
 <tr>
     <td><a href="#predict"><CopyableCode code="predict" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-publishersId"><code>publishersId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-publishersId"><code>publishersId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#predict_long_running"><CopyableCode code="predict_long_running" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-publishersId"><code>publishersId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-publishersId"><code>publishersId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
+    <td><a href="#publishers_models_compute_tokens"><CopyableCode code="publishers_models_compute_tokens" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-publishersId"><code>publishersId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a></td>
+    <td></td>
+    <td>Return a list of tokens based on the input text.</td>
+</tr>
+<tr>
+    <td><a href="#publishers_models_count_tokens"><CopyableCode code="publishers_models_count_tokens" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-publishersId"><code>publishersId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a></td>
+    <td></td>
+    <td>Perform a token counting.</td>
+</tr>
+<tr>
+    <td><a href="#publishers_models_generate_content"><CopyableCode code="publishers_models_generate_content" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-publishersId"><code>publishersId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a></td>
+    <td></td>
+    <td>Generate content with multimodal inputs.</td>
+</tr>
+<tr>
+    <td><a href="#publishers_models_predict"><CopyableCode code="publishers_models_predict" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-publishersId"><code>publishersId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a></td>
+    <td></td>
+    <td></td>
+</tr>
+<tr>
+    <td><a href="#publishers_models_predict_long_running"><CopyableCode code="publishers_models_predict_long_running" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-publishersId"><code>publishersId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a></td>
+    <td></td>
+    <td></td>
+</tr>
+<tr>
+    <td><a href="#publishers_models_stream_generate_content"><CopyableCode code="publishers_models_stream_generate_content" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-publishersId"><code>publishersId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a></td>
+    <td></td>
+    <td>Generate content with multimodal inputs with streaming support.</td>
+</tr>
+<tr>
     <td><a href="#raw_predict"><CopyableCode code="raw_predict" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-publishersId"><code>publishersId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-publishersId"><code>publishersId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Perform an online prediction with an arbitrary HTTP payload. The response includes the following HTTP headers: * `X-Vertex-AI-Endpoint-Id`: ID of the Endpoint that served this prediction. * `X-Vertex-AI-Deployed-Model-Id`: ID of the Endpoint's DeployedModel that served this prediction.</td>
 </tr>
 <tr>
     <td><a href="#server_streaming_predict"><CopyableCode code="server_streaming_predict" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-publishersId"><code>publishersId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-publishersId"><code>publishersId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Perform a server-side streaming online prediction request for Vertex LLM streaming.</td>
 </tr>
 <tr>
     <td><a href="#stream_generate_content"><CopyableCode code="stream_generate_content" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-publishersId"><code>publishersId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-publishersId"><code>publishersId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Generate content with multimodal inputs with streaming support.</td>
 </tr>
 <tr>
     <td><a href="#stream_raw_predict"><CopyableCode code="stream_raw_predict" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-publishersId"><code>publishersId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-publishersId"><code>publishersId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Perform a streaming online prediction with an arbitrary HTTP payload.</td>
 </tr>
 <tr>
     <td><a href="#update_explanation_dataset"><CopyableCode code="update_explanation_dataset" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Incrementally update the dataset used for an examples model.</td>
 </tr>
 <tr>
     <td><a href="#upload"><CopyableCode code="upload" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Uploads a Model artifact into Vertex AI.</td>
 </tr>
@@ -595,49 +711,84 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-modelsId">
     <td><CopyableCode code="modelsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-models_id">
+    <td><CopyableCode code="models_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: modelsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-publishersId">
     <td><CopyableCode code="publishersId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-publishers_id">
+    <td><CopyableCode code="publishers_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: publishersId)</td>
+</tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-hugging_face_token">
+    <td><CopyableCode code="hugging_face_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: huggingFaceToken)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-is_hugging_face_model">
+    <td><CopyableCode code="is_hugging_face_model" /></td>
+    <td><code>boolean</code></td>
+    <td> (wire: isHuggingFaceModel)</td>
+</tr>
+<tr id="parameter-language_code">
+    <td><CopyableCode code="language_code" /></td>
+    <td><code>string</code></td>
+    <td> (wire: languageCode)</td>
+</tr>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
+    <td><code>string</code></td>
+    <td> (wire: orderBy)</td>
+</tr>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-readMask">
-    <td><CopyableCode code="readMask" /></td>
+<tr id="parameter-read_mask">
+    <td><CopyableCode code="read_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: readMask)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
+    <td> (wire: updateMask)</td>
+</tr>
+<tr id="parameter-view">
+    <td><CopyableCode code="view" /></td>
+    <td><code>string</code></td>
     <td></td>
 </tr>
 </tbody>
@@ -649,6 +800,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     defaultValue="get"
     values={[
         { label: 'get', value: 'get' },
+        { label: 'publishers_models_get', value: 'publishers_models_get' },
         { label: 'list', value: 'list' }
     ]}
 >
@@ -694,9 +846,34 @@ versionDescription,
 versionId,
 versionUpdateTime
 FROM google.aiplatform.models
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND modelsId = '{{ modelsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND models_id = '{{ models_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+;
+```
+</TabItem>
+<TabItem value="publishers_models_get">
+
+Gets a Model Garden publisher model.
+
+```sql
+SELECT
+name,
+frameworks,
+launchStage,
+openSourceCategory,
+predictSchemata,
+publisherModelTemplate,
+supportedActions,
+versionId,
+versionState
+FROM google.aiplatform.models
+WHERE publishers_id = '{{ publishers_id }}' -- required
+AND models_id = '{{ models_id }}' -- required
+AND hugging_face_token = '{{ hugging_face_token }}'
+AND is_hugging_face_model = '{{ is_hugging_face_model }}'
+AND language_code = '{{ language_code }}'
+AND view = '{{ view }}'
 ;
 ```
 </TabItem>
@@ -742,13 +919,13 @@ versionDescription,
 versionId,
 versionUpdateTime
 FROM google.aiplatform.models
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND readMask = '{{ readMask }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND read_mask = '{{ read_mask }}'
 ;
 ```
 </TabItem>
@@ -789,10 +966,10 @@ data__predictSchemata = '{{ predictSchemata }}',
 data__versionAliases = '{{ versionAliases }}',
 data__versionDescription = '{{ versionDescription }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND modelsId = '{{ modelsId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND models_id = '{{ models_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 artifactUri,
@@ -848,9 +1025,9 @@ Deletes a Model. A model cannot be deleted if any Endpoint resource has a Deploy
 
 ```sql
 DELETE FROM google.aiplatform.models
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND modelsId = '{{ modelsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND models_id = '{{ models_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -859,9 +1036,12 @@ AND modelsId = '{{ modelsId }}' --required
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
-    defaultValue="compute_tokens"
+    defaultValue="batch_embed_contents"
     values={[
+        { label: 'batch_embed_contents', value: 'batch_embed_contents' },
         { label: 'compute_tokens', value: 'compute_tokens' },
         { label: 'copy', value: 'copy' },
         { label: 'count_tokens', value: 'count_tokens' },
@@ -872,6 +1052,12 @@ AND modelsId = '{{ modelsId }}' --required
         { label: 'merge_version_aliases', value: 'merge_version_aliases' },
         { label: 'predict', value: 'predict' },
         { label: 'predict_long_running', value: 'predict_long_running' },
+        { label: 'publishers_models_compute_tokens', value: 'publishers_models_compute_tokens' },
+        { label: 'publishers_models_count_tokens', value: 'publishers_models_count_tokens' },
+        { label: 'publishers_models_generate_content', value: 'publishers_models_generate_content' },
+        { label: 'publishers_models_predict', value: 'publishers_models_predict' },
+        { label: 'publishers_models_predict_long_running', value: 'publishers_models_predict_long_running' },
+        { label: 'publishers_models_stream_generate_content', value: 'publishers_models_stream_generate_content' },
         { label: 'raw_predict', value: 'raw_predict' },
         { label: 'server_streaming_predict', value: 'server_streaming_predict' },
         { label: 'stream_generate_content', value: 'stream_generate_content' },
@@ -880,16 +1066,33 @@ AND modelsId = '{{ modelsId }}' --required
         { label: 'upload', value: 'upload' }
     ]}
 >
+<TabItem value="batch_embed_contents">
+
+Generates embeddings directly from multiple contents.
+
+```sql
+EXEC google.aiplatform.models.batch_embed_contents 
+@locationsId='{{ locationsId }}' --required, 
+@publishersId='{{ publishersId }}' --required, 
+@modelsId='{{ modelsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
+@@json=
+'{
+"requests": "{{ requests }}"
+}'
+;
+```
+</TabItem>
 <TabItem value="compute_tokens">
 
 Return a list of tokens based on the input text.
 
 ```sql
 EXEC google.aiplatform.models.compute_tokens 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @publishersId='{{ publishersId }}' --required, 
-@modelsId='{{ modelsId }}' --required 
+@modelsId='{{ modelsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "contents": "{{ contents }}", 
@@ -905,8 +1108,8 @@ Copies an already existing Vertex AI Model into the specified Location. The sour
 
 ```sql
 EXEC google.aiplatform.models.copy 
-@projectsId='{{ projectsId }}' --required, 
-@locationsId='{{ locationsId }}' --required 
+@locationsId='{{ locationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "customServiceAccount": "{{ customServiceAccount }}", 
@@ -924,10 +1127,10 @@ Perform a token counting.
 
 ```sql
 EXEC google.aiplatform.models.count_tokens 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @publishersId='{{ publishersId }}' --required, 
-@modelsId='{{ modelsId }}' --required 
+@modelsId='{{ modelsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "contents": "{{ contents }}", 
@@ -946,15 +1149,16 @@ Embed content with multimodal inputs.
 
 ```sql
 EXEC google.aiplatform.models.embed_content 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @publishersId='{{ publishersId }}' --required, 
-@modelsId='{{ modelsId }}' --required 
+@modelsId='{{ modelsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "autoTruncate": {{ autoTruncate }}, 
 "content": "{{ content }}", 
 "embedContentConfig": "{{ embedContentConfig }}", 
+"model": "{{ model }}", 
 "outputDimensionality": {{ outputDimensionality }}, 
 "taskType": "{{ taskType }}", 
 "title": "{{ title }}"
@@ -968,9 +1172,9 @@ Exports a trained, exportable Model to a location specified by the user. A Model
 
 ```sql
 EXEC google.aiplatform.models.export 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@modelsId='{{ modelsId }}' --required 
+@modelsId='{{ modelsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "outputConfig": "{{ outputConfig }}"
@@ -999,17 +1203,19 @@ Generate content with multimodal inputs.
 
 ```sql
 EXEC google.aiplatform.models.generate_content 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @publishersId='{{ publishersId }}' --required, 
-@modelsId='{{ modelsId }}' --required 
+@modelsId='{{ modelsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "cachedContent": "{{ cachedContent }}", 
 "contents": "{{ contents }}", 
+"continuationToken": "{{ continuationToken }}", 
 "generationConfig": "{{ generationConfig }}", 
 "labels": "{{ labels }}", 
 "modelArmorConfig": "{{ modelArmorConfig }}", 
+"outputConfig": "{{ outputConfig }}", 
 "safetySettings": "{{ safetySettings }}", 
 "systemInstruction": "{{ systemInstruction }}", 
 "toolConfig": "{{ toolConfig }}", 
@@ -1024,9 +1230,9 @@ Merges a set of aliases for a Model version.
 
 ```sql
 EXEC google.aiplatform.models.merge_version_aliases 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@modelsId='{{ modelsId }}' --required 
+@modelsId='{{ modelsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "versionAliases": "{{ versionAliases }}"
@@ -1040,10 +1246,10 @@ Successful response
 
 ```sql
 EXEC google.aiplatform.models.predict 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @publishersId='{{ publishersId }}' --required, 
-@modelsId='{{ modelsId }}' --required 
+@modelsId='{{ modelsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "instances": "{{ instances }}", 
@@ -1059,8 +1265,87 @@ Successful response
 
 ```sql
 EXEC google.aiplatform.models.predict_long_running 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
+@publishersId='{{ publishersId }}' --required, 
+@modelsId='{{ modelsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
+@@json=
+'{
+"instances": "{{ instances }}", 
+"labels": "{{ labels }}", 
+"parameters": "{{ parameters }}"
+}'
+;
+```
+</TabItem>
+<TabItem value="publishers_models_compute_tokens">
+
+Return a list of tokens based on the input text.
+
+```sql
+EXEC google.aiplatform.models.publishers_models_compute_tokens 
+@publishersId='{{ publishersId }}' --required, 
+@modelsId='{{ modelsId }}' --required 
+@@json=
+'{
+"contents": "{{ contents }}", 
+"instances": "{{ instances }}", 
+"model": "{{ model }}"
+}'
+;
+```
+</TabItem>
+<TabItem value="publishers_models_count_tokens">
+
+Perform a token counting.
+
+```sql
+EXEC google.aiplatform.models.publishers_models_count_tokens 
+@publishersId='{{ publishersId }}' --required, 
+@modelsId='{{ modelsId }}' --required 
+@@json=
+'{
+"contents": "{{ contents }}", 
+"generationConfig": "{{ generationConfig }}", 
+"instances": "{{ instances }}", 
+"model": "{{ model }}", 
+"systemInstruction": "{{ systemInstruction }}", 
+"tools": "{{ tools }}"
+}'
+;
+```
+</TabItem>
+<TabItem value="publishers_models_generate_content">
+
+Generate content with multimodal inputs.
+
+```sql
+EXEC google.aiplatform.models.publishers_models_generate_content 
+@publishersId='{{ publishersId }}' --required, 
+@modelsId='{{ modelsId }}' --required 
+@@json=
+'{
+"cachedContent": "{{ cachedContent }}", 
+"contents": "{{ contents }}", 
+"continuationToken": "{{ continuationToken }}", 
+"generationConfig": "{{ generationConfig }}", 
+"labels": "{{ labels }}", 
+"modelArmorConfig": "{{ modelArmorConfig }}", 
+"outputConfig": "{{ outputConfig }}", 
+"safetySettings": "{{ safetySettings }}", 
+"systemInstruction": "{{ systemInstruction }}", 
+"toolConfig": "{{ toolConfig }}", 
+"tools": "{{ tools }}"
+}'
+;
+```
+</TabItem>
+<TabItem value="publishers_models_predict">
+
+Successful response
+
+```sql
+EXEC google.aiplatform.models.publishers_models_predict 
 @publishersId='{{ publishersId }}' --required, 
 @modelsId='{{ modelsId }}' --required 
 @@json=
@@ -1072,16 +1357,58 @@ EXEC google.aiplatform.models.predict_long_running
 ;
 ```
 </TabItem>
+<TabItem value="publishers_models_predict_long_running">
+
+Successful response
+
+```sql
+EXEC google.aiplatform.models.publishers_models_predict_long_running 
+@publishersId='{{ publishersId }}' --required, 
+@modelsId='{{ modelsId }}' --required 
+@@json=
+'{
+"instances": "{{ instances }}", 
+"labels": "{{ labels }}", 
+"parameters": "{{ parameters }}"
+}'
+;
+```
+</TabItem>
+<TabItem value="publishers_models_stream_generate_content">
+
+Generate content with multimodal inputs with streaming support.
+
+```sql
+EXEC google.aiplatform.models.publishers_models_stream_generate_content 
+@publishersId='{{ publishersId }}' --required, 
+@modelsId='{{ modelsId }}' --required 
+@@json=
+'{
+"cachedContent": "{{ cachedContent }}", 
+"contents": "{{ contents }}", 
+"continuationToken": "{{ continuationToken }}", 
+"generationConfig": "{{ generationConfig }}", 
+"labels": "{{ labels }}", 
+"modelArmorConfig": "{{ modelArmorConfig }}", 
+"outputConfig": "{{ outputConfig }}", 
+"safetySettings": "{{ safetySettings }}", 
+"systemInstruction": "{{ systemInstruction }}", 
+"toolConfig": "{{ toolConfig }}", 
+"tools": "{{ tools }}"
+}'
+;
+```
+</TabItem>
 <TabItem value="raw_predict">
 
 Perform an online prediction with an arbitrary HTTP payload. The response includes the following HTTP headers: * `X-Vertex-AI-Endpoint-Id`: ID of the Endpoint that served this prediction. * `X-Vertex-AI-Deployed-Model-Id`: ID of the Endpoint's DeployedModel that served this prediction.
 
 ```sql
 EXEC google.aiplatform.models.raw_predict 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @publishersId='{{ publishersId }}' --required, 
-@modelsId='{{ modelsId }}' --required 
+@modelsId='{{ modelsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "httpBody": "{{ httpBody }}"
@@ -1095,10 +1422,10 @@ Perform a server-side streaming online prediction request for Vertex LLM streami
 
 ```sql
 EXEC google.aiplatform.models.server_streaming_predict 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @publishersId='{{ publishersId }}' --required, 
-@modelsId='{{ modelsId }}' --required 
+@modelsId='{{ modelsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "inputs": "{{ inputs }}", 
@@ -1113,17 +1440,19 @@ Generate content with multimodal inputs with streaming support.
 
 ```sql
 EXEC google.aiplatform.models.stream_generate_content 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @publishersId='{{ publishersId }}' --required, 
-@modelsId='{{ modelsId }}' --required 
+@modelsId='{{ modelsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "cachedContent": "{{ cachedContent }}", 
 "contents": "{{ contents }}", 
+"continuationToken": "{{ continuationToken }}", 
 "generationConfig": "{{ generationConfig }}", 
 "labels": "{{ labels }}", 
 "modelArmorConfig": "{{ modelArmorConfig }}", 
+"outputConfig": "{{ outputConfig }}", 
 "safetySettings": "{{ safetySettings }}", 
 "systemInstruction": "{{ systemInstruction }}", 
 "toolConfig": "{{ toolConfig }}", 
@@ -1138,10 +1467,10 @@ Perform a streaming online prediction with an arbitrary HTTP payload.
 
 ```sql
 EXEC google.aiplatform.models.stream_raw_predict 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @publishersId='{{ publishersId }}' --required, 
-@modelsId='{{ modelsId }}' --required 
+@modelsId='{{ modelsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "httpBody": "{{ httpBody }}"
@@ -1155,9 +1484,9 @@ Incrementally update the dataset used for an examples model.
 
 ```sql
 EXEC google.aiplatform.models.update_explanation_dataset 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@modelsId='{{ modelsId }}' --required 
+@modelsId='{{ modelsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "examples": "{{ examples }}"
@@ -1171,8 +1500,8 @@ Uploads a Model artifact into Vertex AI.
 
 ```sql
 EXEC google.aiplatform.models.upload 
-@projectsId='{{ projectsId }}' --required, 
-@locationsId='{{ locationsId }}' --required 
+@locationsId='{{ locationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "model": "{{ model }}", 

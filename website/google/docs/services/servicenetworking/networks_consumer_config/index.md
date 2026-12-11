@@ -53,7 +53,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#update_consumer_config"><CopyableCode code="update_consumer_config" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-servicesId"><code>servicesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-networksId"><code>networksId</code></a></td>
+    <td><a href="#parameter-services_id"><code>services_id</code></a>, <a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-networks_id"><code>networks_id</code></a></td>
     <td></td>
     <td>Service producers use this method to update the configuration of their connection including the import/export of custom routes and subnetwork routes with public IP.</td>
 </tr>
@@ -73,20 +73,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-networksId">
-    <td><CopyableCode code="networksId" /></td>
+<tr id="parameter-networks_id">
+    <td><CopyableCode code="networks_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: networksId)</td>
 </tr>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
 </tr>
-<tr id="parameter-servicesId">
-    <td><CopyableCode code="servicesId" /></td>
+<tr id="parameter-services_id">
+    <td><CopyableCode code="services_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: servicesId)</td>
 </tr>
 </tbody>
 </table>
@@ -108,9 +108,9 @@ UPDATE google.servicenetworking.networks_consumer_config
 SET 
 data__consumerConfig = '{{ consumerConfig }}'
 WHERE 
-servicesId = '{{ servicesId }}' --required
-AND projectsId = '{{ projectsId }}' --required
-AND networksId = '{{ networksId }}' --required
+services_id = '{{ services_id }}' --required
+AND projects_id = '{{ projects_id }}' --required
+AND networks_id = '{{ networks_id }}' --required
 RETURNING
 name,
 done,

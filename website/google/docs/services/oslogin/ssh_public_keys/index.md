@@ -92,28 +92,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-usersId"><code>usersId</code></a>, <a href="#parameter-sshPublicKeysId"><code>sshPublicKeysId</code></a></td>
+    <td><a href="#parameter-users_id"><code>users_id</code></a>, <a href="#parameter-ssh_public_keys_id"><code>ssh_public_keys_id</code></a></td>
     <td></td>
     <td>Retrieves an SSH public key.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-usersId"><code>usersId</code></a></td>
+    <td><a href="#parameter-users_id"><code>users_id</code></a></td>
     <td></td>
     <td>Create an SSH public key</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-usersId"><code>usersId</code></a>, <a href="#parameter-sshPublicKeysId"><code>sshPublicKeysId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-users_id"><code>users_id</code></a>, <a href="#parameter-ssh_public_keys_id"><code>ssh_public_keys_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates an SSH public key and returns the profile information. This method supports patch semantics.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-usersId"><code>usersId</code></a>, <a href="#parameter-sshPublicKeysId"><code>sshPublicKeysId</code></a></td>
+    <td><a href="#parameter-users_id"><code>users_id</code></a>, <a href="#parameter-ssh_public_keys_id"><code>ssh_public_keys_id</code></a></td>
     <td></td>
     <td>Deletes an SSH public key.</td>
 </tr>
@@ -133,20 +133,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-sshPublicKeysId">
-    <td><CopyableCode code="sshPublicKeysId" /></td>
+<tr id="parameter-ssh_public_keys_id">
+    <td><CopyableCode code="ssh_public_keys_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: sshPublicKeysId)</td>
 </tr>
-<tr id="parameter-usersId">
-    <td><CopyableCode code="usersId" /></td>
+<tr id="parameter-users_id">
+    <td><CopyableCode code="users_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: usersId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -170,8 +170,8 @@ expirationTimeUsec,
 fingerprint,
 key
 FROM google.oslogin.ssh_public_keys
-WHERE usersId = '{{ usersId }}' -- required
-AND sshPublicKeysId = '{{ sshPublicKeysId }}' -- required
+WHERE users_id = '{{ users_id }}' -- required
+AND ssh_public_keys_id = '{{ ssh_public_keys_id }}' -- required
 ;
 ```
 </TabItem>
@@ -195,12 +195,12 @@ Create an SSH public key
 INSERT INTO google.oslogin.ssh_public_keys (
 data__expirationTimeUsec,
 data__key,
-usersId
+users_id
 )
 SELECT 
 '{{ expirationTimeUsec }}',
 '{{ key }}',
-'{{ usersId }}'
+'{{ users_id }}'
 RETURNING
 name,
 expirationTimeUsec,
@@ -214,8 +214,8 @@ key
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: ssh_public_keys
   props:
-    - name: usersId
-      value: "{{ usersId }}"
+    - name: users_id
+      value: "{{ users_id }}"
       description: Required parameter for the ssh_public_keys resource.
     - name: expirationTimeUsec
       value: "{{ expirationTimeUsec }}"
@@ -249,9 +249,9 @@ SET
 data__expirationTimeUsec = '{{ expirationTimeUsec }}',
 data__key = '{{ key }}'
 WHERE 
-usersId = '{{ usersId }}' --required
-AND sshPublicKeysId = '{{ sshPublicKeysId }}' --required
-AND updateMask = '{{ updateMask}}'
+users_id = '{{ users_id }}' --required
+AND ssh_public_keys_id = '{{ ssh_public_keys_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 expirationTimeUsec,
@@ -276,8 +276,8 @@ Deletes an SSH public key.
 
 ```sql
 DELETE FROM google.oslogin.ssh_public_keys
-WHERE usersId = '{{ usersId }}' --required
-AND sshPublicKeysId = '{{ sshPublicKeysId }}' --required
+WHERE users_id = '{{ users_id }}' --required
+AND ssh_public_keys_id = '{{ ssh_public_keys_id }}' --required
 ;
 ```
 </TabItem>

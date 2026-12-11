@@ -117,35 +117,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-brandsId"><code>brandsId</code></a>, <a href="#parameter-identityAwareProxyClientsId"><code>identityAwareProxyClientsId</code></a></td>
+    <td><a href="#parameter-brands_id"><code>brands_id</code></a>, <a href="#parameter-identity_aware_proxy_clients_id"><code>identity_aware_proxy_clients_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Retrieves an Identity Aware Proxy (IAP) OAuth client. Requires that the client is owned by IAP.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-brandsId"><code>brandsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-brands_id"><code>brands_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists the existing clients for the brand.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-brandsId"><code>brandsId</code></a></td>
+    <td><a href="#parameter-brands_id"><code>brands_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Creates an Identity Aware Proxy (IAP) OAuth client. The client is owned by IAP. Requires that the brand for the project exists and that it is set for internal-only use.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-brandsId"><code>brandsId</code></a>, <a href="#parameter-identityAwareProxyClientsId"><code>identityAwareProxyClientsId</code></a></td>
+    <td><a href="#parameter-brands_id"><code>brands_id</code></a>, <a href="#parameter-identity_aware_proxy_clients_id"><code>identity_aware_proxy_clients_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes an Identity Aware Proxy (IAP) OAuth client. Useful for removing obsolete clients, managing the number of clients in a given project, and cleaning up after tests. Requires that the client is owned by IAP.</td>
 </tr>
 <tr>
     <td><a href="#reset_secret"><CopyableCode code="reset_secret" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-brandsId"><code>brandsId</code></a>, <a href="#parameter-identityAwareProxyClientsId"><code>identityAwareProxyClientsId</code></a></td>
+    <td><a href="#parameter-brandsId"><code>brandsId</code></a>, <a href="#parameter-identityAwareProxyClientsId"><code>identityAwareProxyClientsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Resets an Identity Aware Proxy (IAP) OAuth client secret. Useful if the secret was compromised. Requires that the client is owned by IAP.</td>
 </tr>
@@ -170,25 +170,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-brands_id">
+    <td><CopyableCode code="brands_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: brandsId)</td>
+</tr>
 <tr id="parameter-identityAwareProxyClientsId">
     <td><CopyableCode code="identityAwareProxyClientsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-identity_aware_proxy_clients_id">
+    <td><CopyableCode code="identity_aware_proxy_clients_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: identityAwareProxyClientsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -212,9 +222,9 @@ name,
 displayName,
 secret
 FROM google.iap.identity_aware_proxy_clients
-WHERE projectsId = '{{ projectsId }}' -- required
-AND brandsId = '{{ brandsId }}' -- required
-AND identityAwareProxyClientsId = '{{ identityAwareProxyClientsId }}' -- required
+WHERE brands_id = '{{ brands_id }}' -- required
+AND identity_aware_proxy_clients_id = '{{ identity_aware_proxy_clients_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -228,10 +238,10 @@ name,
 displayName,
 secret
 FROM google.iap.identity_aware_proxy_clients
-WHERE projectsId = '{{ projectsId }}' -- required
-AND brandsId = '{{ brandsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE brands_id = '{{ brands_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -254,13 +264,13 @@ Creates an Identity Aware Proxy (IAP) OAuth client. The client is owned by IAP. 
 ```sql
 INSERT INTO google.iap.identity_aware_proxy_clients (
 data__displayName,
-projectsId,
-brandsId
+brands_id,
+projectsId
 )
 SELECT 
 '{{ displayName }}',
-'{{ projectsId }}',
-'{{ brandsId }}'
+'{{ brands_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 displayName,
@@ -273,11 +283,11 @@ secret
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: identity_aware_proxy_clients
   props:
+    - name: brands_id
+      value: "{{ brands_id }}"
+      description: Required parameter for the identity_aware_proxy_clients resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the identity_aware_proxy_clients resource.
-    - name: brandsId
-      value: "{{ brandsId }}"
       description: Required parameter for the identity_aware_proxy_clients resource.
     - name: displayName
       value: "{{ displayName }}"
@@ -303,9 +313,9 @@ Deletes an Identity Aware Proxy (IAP) OAuth client. Useful for removing obsolete
 
 ```sql
 DELETE FROM google.iap.identity_aware_proxy_clients
-WHERE projectsId = '{{ projectsId }}' --required
-AND brandsId = '{{ brandsId }}' --required
-AND identityAwareProxyClientsId = '{{ identityAwareProxyClientsId }}' --required
+WHERE brands_id = '{{ brands_id }}' --required
+AND identity_aware_proxy_clients_id = '{{ identity_aware_proxy_clients_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -313,6 +323,8 @@ AND identityAwareProxyClientsId = '{{ identityAwareProxyClientsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="reset_secret"
@@ -326,9 +338,9 @@ Resets an Identity Aware Proxy (IAP) OAuth client secret. Useful if the secret w
 
 ```sql
 EXEC google.iap.identity_aware_proxy_clients.reset_secret 
-@projectsId='{{ projectsId }}' --required, 
 @brandsId='{{ brandsId }}' --required, 
-@identityAwareProxyClientsId='{{ identityAwareProxyClientsId }}' --required
+@identityAwareProxyClientsId='{{ identityAwareProxyClientsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>

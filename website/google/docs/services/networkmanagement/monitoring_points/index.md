@@ -277,35 +277,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-networkMonitoringProvidersId"><code>networkMonitoringProvidersId</code></a>, <a href="#parameter-monitoringPointsId"><code>monitoringPointsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-network_monitoring_providers_id"><code>network_monitoring_providers_id</code></a>, <a href="#parameter-monitoring_points_id"><code>monitoring_points_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the MonitoringPoint resource.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-networkMonitoringProvidersId"><code>networkMonitoringProvidersId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-network_monitoring_providers_id"><code>network_monitoring_providers_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists MonitoringPoints for a given network monitoring provider.</td>
 </tr>
 <tr>
     <td><a href="#download_install_script"><CopyableCode code="download_install_script" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-networkMonitoringProvidersId"><code>networkMonitoringProvidersId</code></a></td>
-    <td><a href="#parameter-_password"><code>_password</code></a>, <a href="#parameter-hostname"><code>hostname</code></a>, <a href="#parameter-monitoringPointType"><code>monitoringPointType</code></a>, <a href="#parameter-ntpServerAddress"><code>ntpServerAddress</code></a>, <a href="#parameter-ntpServerSecondaryAddress"><code>ntpServerSecondaryAddress</code></a>, <a href="#parameter-privateConnectivityEnabled"><code>privateConnectivityEnabled</code></a>, <a href="#parameter-staticIpAddress.dnsServerAddress"><code>staticIpAddress.dnsServerAddress</code></a>, <a href="#parameter-staticIpAddress.dnsServerSecondaryAddress"><code>staticIpAddress.dnsServerSecondaryAddress</code></a>, <a href="#parameter-staticIpAddress.domain"><code>staticIpAddress.domain</code></a>, <a href="#parameter-staticIpAddress.gatewayAddress"><code>staticIpAddress.gatewayAddress</code></a>, <a href="#parameter-staticIpAddress.ipAddress"><code>staticIpAddress.ipAddress</code></a>, <a href="#parameter-staticIpAddress.netmask"><code>staticIpAddress.netmask</code></a>, <a href="#parameter-timeZone.id"><code>timeZone.id</code></a>, <a href="#parameter-timeZone.version"><code>timeZone.version</code></a>, <a href="#parameter-useDhcp"><code>useDhcp</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-networkMonitoringProvidersId"><code>networkMonitoringProvidersId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-_password"><code>_password</code></a>, <a href="#parameter-cloudDeploymentType"><code>cloudDeploymentType</code></a>, <a href="#parameter-hostname"><code>hostname</code></a>, <a href="#parameter-monitoringPointType"><code>monitoringPointType</code></a>, <a href="#parameter-ntpServerAddress"><code>ntpServerAddress</code></a>, <a href="#parameter-ntpServerSecondaryAddress"><code>ntpServerSecondaryAddress</code></a>, <a href="#parameter-privateConnectivityEnabled"><code>privateConnectivityEnabled</code></a>, <a href="#parameter-staticIpAddress.dnsServerAddress"><code>staticIpAddress.dnsServerAddress</code></a>, <a href="#parameter-staticIpAddress.dnsServerSecondaryAddress"><code>staticIpAddress.dnsServerSecondaryAddress</code></a>, <a href="#parameter-staticIpAddress.domain"><code>staticIpAddress.domain</code></a>, <a href="#parameter-staticIpAddress.gatewayAddress"><code>staticIpAddress.gatewayAddress</code></a>, <a href="#parameter-staticIpAddress.ipAddress"><code>staticIpAddress.ipAddress</code></a>, <a href="#parameter-staticIpAddress.netmask"><code>staticIpAddress.netmask</code></a>, <a href="#parameter-timeZone.id"><code>timeZone.id</code></a>, <a href="#parameter-timeZone.version"><code>timeZone.version</code></a>, <a href="#parameter-useDhcp"><code>useDhcp</code></a></td>
     <td>Downloads an install script for MonitoringPoints for a given network monitoring provider.</td>
 </tr>
 <tr>
     <td><a href="#download_recreate_install_script"><CopyableCode code="download_recreate_install_script" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-networkMonitoringProvidersId"><code>networkMonitoringProvidersId</code></a>, <a href="#parameter-monitoringPointsId"><code>monitoringPointsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-networkMonitoringProvidersId"><code>networkMonitoringProvidersId</code></a>, <a href="#parameter-monitoringPointsId"><code>monitoringPointsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-hostname"><code>hostname</code></a></td>
-    <td>Downloads an install script for a specific Container MonitoringPoint.</td>
+    <td>Downloads an install script for a specific Container MonitoringPoint. Only MonitoringPoints whose `connection_status` isn't `ONLINE` can be recreated; otherwise, the request fails with `FAILED_PRECONDITION`.</td>
 </tr>
 <tr>
     <td><a href="#download_server_connect_config"><CopyableCode code="download_server_connect_config" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-networkMonitoringProvidersId"><code>networkMonitoringProvidersId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-networkMonitoringProvidersId"><code>networkMonitoringProvidersId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Downloads the server connect configuration for a given network monitoring provider.</td>
 </tr>
@@ -330,23 +330,43 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-monitoringPointsId">
     <td><CopyableCode code="monitoringPointsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-monitoring_points_id">
+    <td><CopyableCode code="monitoring_points_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: monitoringPointsId)</td>
 </tr>
 <tr id="parameter-networkMonitoringProvidersId">
     <td><CopyableCode code="networkMonitoringProvidersId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-network_monitoring_providers_id">
+    <td><CopyableCode code="network_monitoring_providers_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: networkMonitoringProvidersId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-_password">
     <td><CopyableCode code="_password" /></td>
+    <td><code>string</code></td>
+    <td></td>
+</tr>
+<tr id="parameter-cloudDeploymentType">
+    <td><CopyableCode code="cloudDeploymentType" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
@@ -370,15 +390,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 <tr id="parameter-privateConnectivityEnabled">
     <td><CopyableCode code="privateConnectivityEnabled" /></td>
@@ -468,10 +488,10 @@ upgradeAvailable,
 upgradeType,
 version
 FROM google.networkmanagement.monitoring_points
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND networkMonitoringProvidersId = '{{ networkMonitoringProvidersId }}' -- required
-AND monitoringPointsId = '{{ monitoringPointsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND network_monitoring_providers_id = '{{ network_monitoring_providers_id }}' -- required
+AND monitoring_points_id = '{{ monitoring_points_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -501,11 +521,11 @@ upgradeAvailable,
 upgradeType,
 version
 FROM google.networkmanagement.monitoring_points
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND networkMonitoringProvidersId = '{{ networkMonitoringProvidersId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND network_monitoring_providers_id = '{{ network_monitoring_providers_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -513,6 +533,8 @@ AND pageToken = '{{ pageToken }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="download_install_script"
@@ -528,10 +550,11 @@ Downloads an install script for MonitoringPoints for a given network monitoring 
 
 ```sql
 EXEC google.networkmanagement.monitoring_points.download_install_script 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @networkMonitoringProvidersId='{{ networkMonitoringProvidersId }}' --required, 
+@projectsId='{{ projectsId }}' --required, 
 @_password='{{ _password }}', 
+@cloudDeploymentType='{{ cloudDeploymentType }}', 
 @hostname='{{ hostname }}', 
 @monitoringPointType='{{ monitoringPointType }}', 
 @ntpServerAddress='{{ ntpServerAddress }}', 
@@ -551,14 +574,14 @@ EXEC google.networkmanagement.monitoring_points.download_install_script
 </TabItem>
 <TabItem value="download_recreate_install_script">
 
-Downloads an install script for a specific Container MonitoringPoint.
+Downloads an install script for a specific Container MonitoringPoint. Only MonitoringPoints whose `connection_status` isn't `ONLINE` can be recreated; otherwise, the request fails with `FAILED_PRECONDITION`.
 
 ```sql
 EXEC google.networkmanagement.monitoring_points.download_recreate_install_script 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @networkMonitoringProvidersId='{{ networkMonitoringProvidersId }}' --required, 
 @monitoringPointsId='{{ monitoringPointsId }}' --required, 
+@projectsId='{{ projectsId }}' --required, 
 @hostname='{{ hostname }}'
 ;
 ```
@@ -569,9 +592,9 @@ Downloads the server connect configuration for a given network monitoring provid
 
 ```sql
 EXEC google.networkmanagement.monitoring_points.download_server_connect_config 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@networkMonitoringProvidersId='{{ networkMonitoringProvidersId }}' --required
+@networkMonitoringProvidersId='{{ networkMonitoringProvidersId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>

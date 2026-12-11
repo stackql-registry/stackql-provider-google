@@ -162,7 +162,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_collections_engines_assistants_agents_a2a_v1_get_card"><CopyableCode code="projects_locations_collections_engines_assistants_agents_a2a_v1_get_card" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-enginesId"><code>enginesId</code></a>, <a href="#parameter-assistantsId"><code>assistantsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-engines_id"><code>engines_id</code></a>, <a href="#parameter-assistants_id"><code>assistants_id</code></a>, <a href="#parameter-agents_id"><code>agents_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>GetAgentCard returns the agent card for the agent.</td>
 </tr>
@@ -182,35 +182,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-agentsId">
-    <td><CopyableCode code="agentsId" /></td>
+<tr id="parameter-agents_id">
+    <td><CopyableCode code="agents_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: agentsId)</td>
 </tr>
-<tr id="parameter-assistantsId">
-    <td><CopyableCode code="assistantsId" /></td>
+<tr id="parameter-assistants_id">
+    <td><CopyableCode code="assistants_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: assistantsId)</td>
 </tr>
-<tr id="parameter-collectionsId">
-    <td><CopyableCode code="collectionsId" /></td>
+<tr id="parameter-collections_id">
+    <td><CopyableCode code="collections_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: collectionsId)</td>
 </tr>
-<tr id="parameter-enginesId">
-    <td><CopyableCode code="enginesId" /></td>
+<tr id="parameter-engines_id">
+    <td><CopyableCode code="engines_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: enginesId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 </tbody>
 </table>
@@ -248,12 +248,12 @@ supportsAuthenticatedExtendedCard,
 url,
 version
 FROM google.discoveryengine.v1_card
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND collectionsId = '{{ collectionsId }}' -- required
-AND enginesId = '{{ enginesId }}' -- required
-AND assistantsId = '{{ assistantsId }}' -- required
-AND agentsId = '{{ agentsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND collections_id = '{{ collections_id }}' -- required
+AND engines_id = '{{ engines_id }}' -- required
+AND assistants_id = '{{ assistants_id }}' -- required
+AND agents_id = '{{ agents_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>

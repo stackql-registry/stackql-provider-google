@@ -87,7 +87,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#query_context_lineage_subgraph"><CopyableCode code="query_context_lineage_subgraph" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-metadataStoresId"><code>metadataStoresId</code></a>, <a href="#parameter-contextsId"><code>contextsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-metadata_stores_id"><code>metadata_stores_id</code></a>, <a href="#parameter-contexts_id"><code>contexts_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Retrieves Artifacts and Executions within the specified Context, connected by Event edges and returned as a LineageSubgraph.</td>
 </tr>
@@ -107,25 +107,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-contextsId">
-    <td><CopyableCode code="contextsId" /></td>
+<tr id="parameter-contexts_id">
+    <td><CopyableCode code="contexts_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: contextsId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
-<tr id="parameter-metadataStoresId">
-    <td><CopyableCode code="metadataStoresId" /></td>
+<tr id="parameter-metadata_stores_id">
+    <td><CopyableCode code="metadata_stores_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: metadataStoresId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 </tbody>
 </table>
@@ -148,10 +148,10 @@ artifacts,
 events,
 executions
 FROM google.aiplatform.context_lineage_subgraph
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND metadataStoresId = '{{ metadataStoresId }}' -- required
-AND contextsId = '{{ contextsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND metadata_stores_id = '{{ metadata_stores_id }}' -- required
+AND contexts_id = '{{ contexts_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>

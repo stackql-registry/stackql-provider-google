@@ -53,7 +53,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#delete_connection"><CopyableCode code="delete_connection" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-servicesId"><code>servicesId</code></a>, <a href="#parameter-connectionsId"><code>connectionsId</code></a></td>
+    <td><a href="#parameter-services_id"><code>services_id</code></a>, <a href="#parameter-connections_id"><code>connections_id</code></a></td>
     <td></td>
     <td>Deletes a private service access connection.</td>
 </tr>
@@ -73,15 +73,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-connectionsId">
-    <td><CopyableCode code="connectionsId" /></td>
+<tr id="parameter-connections_id">
+    <td><CopyableCode code="connections_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: connectionsId)</td>
 </tr>
-<tr id="parameter-servicesId">
-    <td><CopyableCode code="servicesId" /></td>
+<tr id="parameter-services_id">
+    <td><CopyableCode code="services_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: servicesId)</td>
 </tr>
 </tbody>
 </table>
@@ -100,8 +100,8 @@ Deletes a private service access connection.
 
 ```sql
 DELETE FROM google.servicenetworking.connections_connection
-WHERE servicesId = '{{ servicesId }}' --required
-AND connectionsId = '{{ connectionsId }}' --required
+WHERE services_id = '{{ services_id }}' --required
+AND connections_id = '{{ connections_id }}' --required
 ;
 ```
 </TabItem>

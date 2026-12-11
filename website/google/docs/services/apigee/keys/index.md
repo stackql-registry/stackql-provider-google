@@ -177,56 +177,56 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_appgroups_apps_keys_get"><CopyableCode code="organizations_appgroups_apps_keys_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-appgroupsId"><code>appgroupsId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a>, <a href="#parameter-keysId"><code>keysId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-appgroups_id"><code>appgroups_id</code></a>, <a href="#parameter-apps_id"><code>apps_id</code></a>, <a href="#parameter-keys_id"><code>keys_id</code></a></td>
     <td></td>
     <td>Gets details for a consumer key for a AppGroup app, including the key and secret value, associated API products, and other information.</td>
 </tr>
 <tr>
     <td><a href="#organizations_developers_apps_keys_get"><CopyableCode code="organizations_developers_apps_keys_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-developersId"><code>developersId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a>, <a href="#parameter-keysId"><code>keysId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-developers_id"><code>developers_id</code></a>, <a href="#parameter-apps_id"><code>apps_id</code></a>, <a href="#parameter-keys_id"><code>keys_id</code></a></td>
     <td></td>
     <td>Gets details for a consumer key for a developer app, including the key and secret value, associated API products, and other information.</td>
 </tr>
 <tr>
     <td><a href="#organizations_appgroups_apps_keys_create"><CopyableCode code="organizations_appgroups_apps_keys_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-appgroupsId"><code>appgroupsId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-appgroups_id"><code>appgroups_id</code></a>, <a href="#parameter-apps_id"><code>apps_id</code></a></td>
     <td></td>
     <td>Creates a custom consumer key and secret for a AppGroup app. This is particularly useful if you want to migrate existing consumer keys and secrets to Apigee from another system. Consumer keys and secrets can contain letters, numbers, underscores, and hyphens. No other special characters are allowed. To avoid service disruptions, a consumer key and secret should not exceed 2 KBs each. **Note**: When creating the consumer key and secret, an association to API products will not be made. Therefore, you should not specify the associated API products in your request. Instead, use the UpdateAppGroupAppKey API to make the association after the consumer key and secret are created. If a consumer key and secret already exist, you can keep them or delete them using the DeleteAppGroupAppKey API.</td>
 </tr>
 <tr>
     <td><a href="#organizations_developers_apps_keys_create"><CopyableCode code="organizations_developers_apps_keys_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-developersId"><code>developersId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-developers_id"><code>developers_id</code></a>, <a href="#parameter-apps_id"><code>apps_id</code></a></td>
     <td></td>
     <td>Creates a custom consumer key and secret for a developer app. This is particularly useful if you want to migrate existing consumer keys and secrets to Apigee from another system. Consumer keys and secrets can contain letters, numbers, underscores, and hyphens. No other special characters are allowed. To avoid service disruptions, a consumer key and secret should not exceed 2 KBs each. **Note**: When creating the consumer key and secret, an association to API products will not be made. Therefore, you should not specify the associated API products in your request. Instead, use the UpdateDeveloperAppKey API to make the association after the consumer key and secret are created. If a consumer key and secret already exist, you can keep them or delete them using the DeleteDeveloperAppKey API. **Note**: All keys start out with status=approved, even if status=revoked is passed when the key is created. To revoke a key, use the UpdateDeveloperAppKey API.</td>
 </tr>
 <tr>
     <td><a href="#organizations_developers_apps_keys_replace_developer_app_key"><CopyableCode code="organizations_developers_apps_keys_replace_developer_app_key" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-developersId"><code>developersId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a>, <a href="#parameter-keysId"><code>keysId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-developers_id"><code>developers_id</code></a>, <a href="#parameter-apps_id"><code>apps_id</code></a>, <a href="#parameter-keys_id"><code>keys_id</code></a></td>
     <td></td>
     <td>Updates the scope of an app. This API replaces the existing scopes with those specified in the request. Include or exclude any existing scopes that you want to retain or delete, respectively. The specified scopes must already be defined for the API products associated with the app. This API sets the `scopes` element under the `apiProducts` element in the attributes of the app.</td>
 </tr>
 <tr>
     <td><a href="#organizations_developers_apps_keys_apiproducts_delete"><CopyableCode code="organizations_developers_apps_keys_apiproducts_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-developersId"><code>developersId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a>, <a href="#parameter-keysId"><code>keysId</code></a>, <a href="#parameter-apiproductsId"><code>apiproductsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-developers_id"><code>developers_id</code></a>, <a href="#parameter-apps_id"><code>apps_id</code></a>, <a href="#parameter-keys_id"><code>keys_id</code></a>, <a href="#parameter-apiproducts_id"><code>apiproducts_id</code></a></td>
     <td></td>
     <td>Removes an API product from an app's consumer key. After the API product is removed, the app cannot access the API resources defined in that API product. **Note**: The consumer key is not removed, only its association with the API product.</td>
 </tr>
 <tr>
     <td><a href="#organizations_appgroups_apps_keys_delete"><CopyableCode code="organizations_appgroups_apps_keys_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-appgroupsId"><code>appgroupsId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a>, <a href="#parameter-keysId"><code>keysId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-appgroups_id"><code>appgroups_id</code></a>, <a href="#parameter-apps_id"><code>apps_id</code></a>, <a href="#parameter-keys_id"><code>keys_id</code></a></td>
     <td></td>
     <td>Deletes an app's consumer key and removes all API products associated with the app. After the consumer key is deleted, it cannot be used to access any APIs.</td>
 </tr>
 <tr>
     <td><a href="#organizations_developers_apps_keys_delete"><CopyableCode code="organizations_developers_apps_keys_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-developersId"><code>developersId</code></a>, <a href="#parameter-appsId"><code>appsId</code></a>, <a href="#parameter-keysId"><code>keysId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-developers_id"><code>developers_id</code></a>, <a href="#parameter-apps_id"><code>apps_id</code></a>, <a href="#parameter-keys_id"><code>keys_id</code></a></td>
     <td></td>
     <td>Deletes an app's consumer key and removes all API products associated with the app. After the consumer key is deleted, it cannot be used to access any APIs. **Note**: After you delete a consumer key, you may want to: 1. Create a new consumer key and secret for the developer app using the CreateDeveloperAppKey API, and subsequently add an API product to the key using the UpdateDeveloperAppKey API. 2. Delete the developer app, if it is no longer required.</td>
 </tr>
@@ -279,30 +279,60 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-apiproducts_id">
+    <td><CopyableCode code="apiproducts_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: apiproductsId)</td>
+</tr>
 <tr id="parameter-appgroupsId">
     <td><CopyableCode code="appgroupsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-appgroups_id">
+    <td><CopyableCode code="appgroups_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: appgroupsId)</td>
 </tr>
 <tr id="parameter-appsId">
     <td><CopyableCode code="appsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-apps_id">
+    <td><CopyableCode code="apps_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: appsId)</td>
+</tr>
 <tr id="parameter-developersId">
     <td><CopyableCode code="developersId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-developers_id">
+    <td><CopyableCode code="developers_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: developersId)</td>
 </tr>
 <tr id="parameter-keysId">
     <td><CopyableCode code="keysId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-keys_id">
+    <td><CopyableCode code="keys_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: keysId)</td>
+</tr>
 <tr id="parameter-organizationsId">
     <td><CopyableCode code="organizationsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: organizationsId)</td>
 </tr>
 <tr id="parameter-action">
     <td><CopyableCode code="action" /></td>
@@ -337,10 +367,10 @@ issuedAt,
 scopes,
 status
 FROM google.apigee.keys
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND appgroupsId = '{{ appgroupsId }}' -- required
-AND appsId = '{{ appsId }}' -- required
-AND keysId = '{{ keysId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND appgroups_id = '{{ appgroups_id }}' -- required
+AND apps_id = '{{ apps_id }}' -- required
+AND keys_id = '{{ keys_id }}' -- required
 ;
 ```
 </TabItem>
@@ -360,10 +390,10 @@ issuedAt,
 scopes,
 status
 FROM google.apigee.keys
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND developersId = '{{ developersId }}' -- required
-AND appsId = '{{ appsId }}' -- required
-AND keysId = '{{ keysId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND developers_id = '{{ developers_id }}' -- required
+AND apps_id = '{{ apps_id }}' -- required
+AND keys_id = '{{ keys_id }}' -- required
 ;
 ```
 </TabItem>
@@ -392,9 +422,9 @@ data__consumerSecret,
 data__expiresInSeconds,
 data__scopes,
 data__status,
-organizationsId,
-appgroupsId,
-appsId
+organizations_id,
+appgroups_id,
+apps_id
 )
 SELECT 
 '{{ attributes }}',
@@ -403,9 +433,9 @@ SELECT
 '{{ expiresInSeconds }}',
 '{{ scopes }}',
 '{{ status }}',
-'{{ organizationsId }}',
-'{{ appgroupsId }}',
-'{{ appsId }}'
+'{{ organizations_id }}',
+'{{ appgroups_id }}',
+'{{ apps_id }}'
 RETURNING
 apiProducts,
 attributes,
@@ -434,9 +464,9 @@ data__expiresInSeconds,
 data__issuedAt,
 data__scopes,
 data__status,
-organizationsId,
-developersId,
-appsId
+organizations_id,
+developers_id,
+apps_id
 )
 SELECT 
 '{{ apiProducts }}',
@@ -448,9 +478,9 @@ SELECT
 '{{ issuedAt }}',
 '{{ scopes }}',
 '{{ status }}',
-'{{ organizationsId }}',
-'{{ developersId }}',
-'{{ appsId }}'
+'{{ organizations_id }}',
+'{{ developers_id }}',
+'{{ apps_id }}'
 RETURNING
 apiProducts,
 attributes,
@@ -469,17 +499,17 @@ status
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: keys
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the keys resource.
-    - name: appgroupsId
-      value: "{{ appgroupsId }}"
+    - name: appgroups_id
+      value: "{{ appgroups_id }}"
       description: Required parameter for the keys resource.
-    - name: appsId
-      value: "{{ appsId }}"
+    - name: apps_id
+      value: "{{ apps_id }}"
       description: Required parameter for the keys resource.
-    - name: developersId
-      value: "{{ developersId }}"
+    - name: developers_id
+      value: "{{ developers_id }}"
       description: Required parameter for the keys resource.
     - name: attributes
       description: |
@@ -552,10 +582,10 @@ data__issuedAt = '{{ issuedAt }}',
 data__scopes = '{{ scopes }}',
 data__status = '{{ status }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND developersId = '{{ developersId }}' --required
-AND appsId = '{{ appsId }}' --required
-AND keysId = '{{ keysId }}' --required
+organizations_id = '{{ organizations_id }}' --required
+AND developers_id = '{{ developers_id }}' --required
+AND apps_id = '{{ apps_id }}' --required
+AND keys_id = '{{ keys_id }}' --required
 RETURNING
 apiProducts,
 attributes,
@@ -587,11 +617,11 @@ Removes an API product from an app's consumer key. After the API product is remo
 
 ```sql
 DELETE FROM google.apigee.keys
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND developersId = '{{ developersId }}' --required
-AND appsId = '{{ appsId }}' --required
-AND keysId = '{{ keysId }}' --required
-AND apiproductsId = '{{ apiproductsId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND developers_id = '{{ developers_id }}' --required
+AND apps_id = '{{ apps_id }}' --required
+AND keys_id = '{{ keys_id }}' --required
+AND apiproducts_id = '{{ apiproducts_id }}' --required
 ;
 ```
 </TabItem>
@@ -601,10 +631,10 @@ Deletes an app's consumer key and removes all API products associated with the a
 
 ```sql
 DELETE FROM google.apigee.keys
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND appgroupsId = '{{ appgroupsId }}' --required
-AND appsId = '{{ appsId }}' --required
-AND keysId = '{{ keysId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND appgroups_id = '{{ appgroups_id }}' --required
+AND apps_id = '{{ apps_id }}' --required
+AND keys_id = '{{ keys_id }}' --required
 ;
 ```
 </TabItem>
@@ -614,10 +644,10 @@ Deletes an app's consumer key and removes all API products associated with the a
 
 ```sql
 DELETE FROM google.apigee.keys
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND developersId = '{{ developersId }}' --required
-AND appsId = '{{ appsId }}' --required
-AND keysId = '{{ keysId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND developers_id = '{{ developers_id }}' --required
+AND apps_id = '{{ apps_id }}' --required
+AND keys_id = '{{ keys_id }}' --required
 ;
 ```
 </TabItem>
@@ -625,6 +655,8 @@ AND keysId = '{{ keysId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="organizations_appgroups_apps_keys_update_app_group_app_key"

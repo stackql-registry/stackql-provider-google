@@ -237,36 +237,36 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-name"><code>name</code></a></td>
-    <td><a href="#parameter-host"><code>host</code></a></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-host"><code>host</code></a>, <a href="#parameter-location"><code>location</code></a></td>
     <td>Retrieves a resource containing information about a user.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
-    <td></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a></td>
     <td>Lists users in the specified Cloud SQL instance.</td>
 </tr>
 <tr>
     <td><a href="#insert"><CopyableCode code="insert" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
-    <td></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-location"><code>location</code></a></td>
     <td>Creates a new user in a Cloud SQL instance.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
-    <td><a href="#parameter-databaseRoles"><code>databaseRoles</code></a>, <a href="#parameter-host"><code>host</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-revokeExistingRoles"><code>revokeExistingRoles</code></a>, <a href="#parameter-revokeExistingServerRoles"><code>revokeExistingServerRoles</code></a>, <a href="#parameter-serverRoles"><code>serverRoles</code></a></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-database_roles"><code>database_roles</code></a>, <a href="#parameter-host"><code>host</code></a>, <a href="#parameter-location"><code>location</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-revoke_existing_roles"><code>revoke_existing_roles</code></a>, <a href="#parameter-revoke_existing_server_roles"><code>revoke_existing_server_roles</code></a>, <a href="#parameter-server_roles"><code>server_roles</code></a></td>
     <td>Updates an existing user in a Cloud SQL instance.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
-    <td><a href="#parameter-host"><code>host</code></a>, <a href="#parameter-name"><code>name</code></a></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-host"><code>host</code></a>, <a href="#parameter-location"><code>location</code></a>, <a href="#parameter-name"><code>name</code></a></td>
     <td>Deletes a user from a Cloud SQL instance.</td>
 </tr>
 </tbody>
@@ -298,15 +298,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-databaseRoles">
-    <td><CopyableCode code="databaseRoles" /></td>
+<tr id="parameter-database_roles">
+    <td><CopyableCode code="database_roles" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: databaseRoles)</td>
 </tr>
 <tr id="parameter-host">
     <td><CopyableCode code="host" /></td>
+    <td><code>string</code></td>
+    <td></td>
+</tr>
+<tr id="parameter-location">
+    <td><CopyableCode code="location" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
@@ -315,20 +320,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-revokeExistingRoles">
-    <td><CopyableCode code="revokeExistingRoles" /></td>
+<tr id="parameter-revoke_existing_roles">
+    <td><CopyableCode code="revoke_existing_roles" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: revokeExistingRoles)</td>
 </tr>
-<tr id="parameter-revokeExistingServerRoles">
-    <td><CopyableCode code="revokeExistingServerRoles" /></td>
+<tr id="parameter-revoke_existing_server_roles">
+    <td><CopyableCode code="revoke_existing_server_roles" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: revokeExistingServerRoles)</td>
 </tr>
-<tr id="parameter-serverRoles">
-    <td><CopyableCode code="serverRoles" /></td>
+<tr id="parameter-server_roles">
+    <td><CopyableCode code="server_roles" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: serverRoles)</td>
 </tr>
 </tbody>
 </table>
@@ -364,10 +369,11 @@ serverRoles,
 sqlserverUserDetails,
 type
 FROM google.sqladmin.users
-WHERE project = '{{ project }}' -- required
-AND instance = '{{ instance }}' -- required
+WHERE instance = '{{ instance }}' -- required
 AND name = '{{ name }}' -- required
+AND project = '{{ project }}' -- required
 AND host = '{{ host }}'
+AND location = '{{ location }}'
 ;
 ```
 </TabItem>
@@ -393,8 +399,9 @@ serverRoles,
 sqlserverUserDetails,
 type
 FROM google.sqladmin.users
-WHERE project = '{{ project }}' -- required
-AND instance = '{{ instance }}' -- required
+WHERE instance = '{{ instance }}' -- required
+AND project = '{{ project }}' -- required
+AND location = '{{ location }}'
 ;
 ```
 </TabItem>
@@ -431,8 +438,9 @@ data__project,
 data__serverRoles,
 data__sqlserverUserDetails,
 data__type,
+instance,
 project,
-instance
+location
 )
 SELECT 
 '{{ databaseRoles }}',
@@ -450,8 +458,9 @@ SELECT
 '{{ serverRoles }}',
 '{{ sqlserverUserDetails }}',
 '{{ type }}',
+'{{ instance }}',
 '{{ project }}',
-'{{ instance }}'
+'{{ location }}'
 RETURNING
 name,
 acquireSsrsLeaseContext,
@@ -467,7 +476,11 @@ operationType,
 preCheckMajorVersionUpgradeContext,
 selfLink,
 startTime,
+startWorkloadCaptureContext,
+startWorkloadReplayContext,
 status,
+stopWorkloadCaptureContext,
+stopWorkloadReplayContext,
 subOperationType,
 targetId,
 targetLink,
@@ -481,11 +494,11 @@ user
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: users
   props:
-    - name: project
-      value: "{{ project }}"
-      description: Required parameter for the users resource.
     - name: instance
       value: "{{ instance }}"
+      description: Required parameter for the users resource.
+    - name: project
+      value: "{{ project }}"
       description: Required parameter for the users resource.
     - name: databaseRoles
       value:
@@ -562,6 +575,8 @@ user
       description: |
         The user type. It determines the method to authenticate the user during login. The default is the database's built-in user type.
       valid_values: ['BUILT_IN', 'CLOUD_IAM_USER', 'CLOUD_IAM_SERVICE_ACCOUNT', 'CLOUD_IAM_GROUP', 'CLOUD_IAM_GROUP_USER', 'CLOUD_IAM_GROUP_SERVICE_ACCOUNT', 'CLOUD_IAM_WORKFORCE_IDENTITY', 'ENTRAID_USER']
+    - name: location
+      value: "{{ location }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -599,14 +614,15 @@ data__serverRoles = '{{ serverRoles }}',
 data__sqlserverUserDetails = '{{ sqlserverUserDetails }}',
 data__type = '{{ type }}'
 WHERE 
-project = '{{ project }}' --required
-AND instance = '{{ instance }}' --required
-AND databaseRoles = '{{ databaseRoles}}'
+instance = '{{ instance }}' --required
+AND project = '{{ project }}' --required
+AND database_roles = '{{ database_roles}}'
 AND host = '{{ host}}'
+AND location = '{{ location}}'
 AND name = '{{ name}}'
-AND revokeExistingRoles = {{ revokeExistingRoles}}
-AND revokeExistingServerRoles = {{ revokeExistingServerRoles}}
-AND serverRoles = '{{ serverRoles}}'
+AND revoke_existing_roles = {{ revoke_existing_roles}}
+AND revoke_existing_server_roles = {{ revoke_existing_server_roles}}
+AND server_roles = '{{ server_roles}}'
 RETURNING
 name,
 acquireSsrsLeaseContext,
@@ -622,7 +638,11 @@ operationType,
 preCheckMajorVersionUpgradeContext,
 selfLink,
 startTime,
+startWorkloadCaptureContext,
+startWorkloadReplayContext,
 status,
+stopWorkloadCaptureContext,
+stopWorkloadReplayContext,
 subOperationType,
 targetId,
 targetLink,
@@ -647,9 +667,10 @@ Deletes a user from a Cloud SQL instance.
 
 ```sql
 DELETE FROM google.sqladmin.users
-WHERE project = '{{ project }}' --required
-AND instance = '{{ instance }}' --required
+WHERE instance = '{{ instance }}' --required
+AND project = '{{ project }}' --required
 AND host = '{{ host }}'
+AND location = '{{ location }}'
 AND name = '{{ name }}'
 ;
 ```

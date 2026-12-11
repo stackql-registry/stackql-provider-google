@@ -18,7 +18,7 @@ datamigration service documentation.
 
 :::info[Service Summary]
 
-total resources: __14__  
+total resources: __16__  
 
 :::
 
@@ -28,12 +28,14 @@ total resources: __14__
 <a href="/services/datamigration/connection_profiles/">connection_profiles</a><br />
 <a href="/services/datamigration/connection_profiles_iam_policies/">connection_profiles_iam_policies</a><br />
 <a href="/services/datamigration/conversion_workspaces/">conversion_workspaces</a><br />
+<a href="/services/datamigration/conversion_workspaces_entities_status_view/">conversion_workspaces_entities_status_view</a><br />
 <a href="/services/datamigration/conversion_workspaces_iam_policies/">conversion_workspaces_iam_policies</a><br />
+<a href="/services/datamigration/conversion_workspaces_issues/">conversion_workspaces_issues</a><br />
 <a href="/services/datamigration/locations/">locations</a><br />
-<a href="/services/datamigration/mapping_rules/">mapping_rules</a><br />
-<a href="/services/datamigration/migration_jobs/">migration_jobs</a>
+<a href="/services/datamigration/mapping_rules/">mapping_rules</a>
 </div>
 <div class="providerDocColumn">
+<a href="/services/datamigration/migration_jobs/">migration_jobs</a><br />
 <a href="/services/datamigration/migration_jobs_iam_policies/">migration_jobs_iam_policies</a><br />
 <a href="/services/datamigration/objects/">objects</a><br />
 <a href="/services/datamigration/objects_iam_policies/">objects_iam_policies</a><br />

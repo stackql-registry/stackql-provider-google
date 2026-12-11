@@ -177,49 +177,49 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_agents_intents_get"><CopyableCode code="projects_locations_agents_intents_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-intentsId"><code>intentsId</code></a></td>
-    <td><a href="#parameter-languageCode"><code>languageCode</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-agents_id"><code>agents_id</code></a>, <a href="#parameter-intents_id"><code>intents_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-language_code"><code>language_code</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_locations_agents_intents_list"><CopyableCode code="projects_locations_agents_intents_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a></td>
-    <td><a href="#parameter-intentView"><code>intentView</code></a>, <a href="#parameter-languageCode"><code>languageCode</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-agents_id"><code>agents_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-intent_view"><code>intent_view</code></a>, <a href="#parameter-language_code"><code>language_code</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_locations_agents_intents_create"><CopyableCode code="projects_locations_agents_intents_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a></td>
-    <td><a href="#parameter-languageCode"><code>languageCode</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-agents_id"><code>agents_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-language_code"><code>language_code</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_locations_agents_intents_patch"><CopyableCode code="projects_locations_agents_intents_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-intentsId"><code>intentsId</code></a></td>
-    <td><a href="#parameter-languageCode"><code>languageCode</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-agents_id"><code>agents_id</code></a>, <a href="#parameter-intents_id"><code>intents_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-language_code"><code>language_code</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_locations_agents_intents_delete"><CopyableCode code="projects_locations_agents_intents_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-intentsId"><code>intentsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-agents_id"><code>agents_id</code></a>, <a href="#parameter-intents_id"><code>intents_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_locations_agents_intents_export"><CopyableCode code="projects_locations_agents_intents_export" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_locations_agents_intents_import"><CopyableCode code="projects_locations_agents_intents_import" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td></td>
 </tr>
@@ -244,45 +244,55 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-intentsId">
-    <td><CopyableCode code="intentsId" /></td>
+<tr id="parameter-agents_id">
+    <td><CopyableCode code="agents_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: agentsId)</td>
+</tr>
+<tr id="parameter-intents_id">
+    <td><CopyableCode code="intents_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: intentsId)</td>
 </tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-intentView">
-    <td><CopyableCode code="intentView" /></td>
+<tr id="parameter-intent_view">
+    <td><CopyableCode code="intent_view" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: intentView)</td>
 </tr>
-<tr id="parameter-languageCode">
-    <td><CopyableCode code="languageCode" /></td>
+<tr id="parameter-language_code">
+    <td><CopyableCode code="language_code" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: languageCode)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -312,11 +322,11 @@ parameters,
 priority,
 trainingPhrases
 FROM google.dialogflow.intents
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND agentsId = '{{ agentsId }}' -- required
-AND intentsId = '{{ intentsId }}' -- required
-AND languageCode = '{{ languageCode }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND agents_id = '{{ agents_id }}' -- required
+AND intents_id = '{{ intents_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND language_code = '{{ language_code }}'
 ;
 ```
 </TabItem>
@@ -336,13 +346,13 @@ parameters,
 priority,
 trainingPhrases
 FROM google.dialogflow.intents
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND agentsId = '{{ agentsId }}' -- required
-AND intentView = '{{ intentView }}'
-AND languageCode = '{{ languageCode }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND agents_id = '{{ agents_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND intent_view = '{{ intent_view }}'
+AND language_code = '{{ language_code }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -373,10 +383,10 @@ data__name,
 data__parameters,
 data__priority,
 data__trainingPhrases,
+locations_id,
+agents_id,
 projectsId,
-locationsId,
-agentsId,
-languageCode
+language_code
 )
 SELECT 
 '{{ description }}',
@@ -388,10 +398,10 @@ SELECT
 '{{ parameters }}',
 {{ priority }},
 '{{ trainingPhrases }}',
+'{{ locations_id }}',
+'{{ agents_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ agentsId }}',
-'{{ languageCode }}'
+'{{ language_code }}'
 RETURNING
 name,
 description,
@@ -410,14 +420,14 @@ trainingPhrases
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: intents
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the intents resource.
+    - name: agents_id
+      value: "{{ agents_id }}"
+      description: Required parameter for the intents resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the intents resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the intents resource.
-    - name: agentsId
-      value: "{{ agentsId }}"
       description: Required parameter for the intents resource.
     - name: description
       value: "{{ description }}"
@@ -444,8 +454,8 @@ trainingPhrases
         - id: "{{ id }}"
           parts: "{{ parts }}"
           repeatCount: {{ repeatCount }}
-    - name: languageCode
-      value: "{{ languageCode }}"
+    - name: language_code
+      value: "{{ language_code }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -477,12 +487,12 @@ data__parameters = '{{ parameters }}',
 data__priority = {{ priority }},
 data__trainingPhrases = '{{ trainingPhrases }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND agentsId = '{{ agentsId }}' --required
-AND intentsId = '{{ intentsId }}' --required
-AND languageCode = '{{ languageCode}}'
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND agents_id = '{{ agents_id }}' --required
+AND intents_id = '{{ intents_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND language_code = '{{ language_code}}'
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 description,
@@ -512,10 +522,10 @@ No description available.
 
 ```sql
 DELETE FROM google.dialogflow.intents
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND agentsId = '{{ agentsId }}' --required
-AND intentsId = '{{ intentsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND agents_id = '{{ agents_id }}' --required
+AND intents_id = '{{ intents_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -523,6 +533,8 @@ AND intentsId = '{{ intentsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_locations_agents_intents_export"
@@ -537,9 +549,9 @@ Successful response
 
 ```sql
 EXEC google.dialogflow.intents.projects_locations_agents_intents_export 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@agentsId='{{ agentsId }}' --required 
+@agentsId='{{ agentsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "dataFormat": "{{ dataFormat }}", 
@@ -556,9 +568,9 @@ Successful response
 
 ```sql
 EXEC google.dialogflow.intents.projects_locations_agents_intents_import 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@agentsId='{{ agentsId }}' --required 
+@agentsId='{{ agentsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "intentsContent": "{{ intentsContent }}", 

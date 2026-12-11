@@ -97,14 +97,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_sites_apidocs_get_documentation"><CopyableCode code="organizations_sites_apidocs_get_documentation" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-sitesId"><code>sitesId</code></a>, <a href="#parameter-apidocsId"><code>apidocsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-sites_id"><code>sites_id</code></a>, <a href="#parameter-apidocs_id"><code>apidocs_id</code></a></td>
     <td></td>
     <td>Gets the documentation for the specified catalog item.</td>
 </tr>
 <tr>
     <td><a href="#organizations_sites_apidocs_update_documentation"><CopyableCode code="organizations_sites_apidocs_update_documentation" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-sitesId"><code>sitesId</code></a>, <a href="#parameter-apidocsId"><code>apidocsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-sites_id"><code>sites_id</code></a>, <a href="#parameter-apidocs_id"><code>apidocs_id</code></a></td>
     <td></td>
     <td>Updates the documentation for the specified catalog item. Note that the documentation file contents will not be populated in the return message.</td>
 </tr>
@@ -124,20 +124,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-apidocsId">
-    <td><CopyableCode code="apidocsId" /></td>
+<tr id="parameter-apidocs_id">
+    <td><CopyableCode code="apidocs_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: apidocsId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
-<tr id="parameter-sitesId">
-    <td><CopyableCode code="sitesId" /></td>
+<tr id="parameter-sites_id">
+    <td><CopyableCode code="sites_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: sitesId)</td>
 </tr>
 </tbody>
 </table>
@@ -162,9 +162,9 @@ message,
 requestId,
 status
 FROM google.apigee.apidocs_documentation
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND sitesId = '{{ sitesId }}' -- required
-AND apidocsId = '{{ apidocsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND sites_id = '{{ sites_id }}' -- required
+AND apidocs_id = '{{ apidocs_id }}' -- required
 ;
 ```
 </TabItem>
@@ -190,9 +190,9 @@ data__asyncApiDocumentation = '{{ asyncApiDocumentation }}',
 data__graphqlDocumentation = '{{ graphqlDocumentation }}',
 data__oasDocumentation = '{{ oasDocumentation }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND sitesId = '{{ sitesId }}' --required
-AND apidocsId = '{{ apidocsId }}' --required
+organizations_id = '{{ organizations_id }}' --required
+AND sites_id = '{{ sites_id }}' --required
+AND apidocs_id = '{{ apidocs_id }}' --required
 RETURNING
 data,
 errorCode,

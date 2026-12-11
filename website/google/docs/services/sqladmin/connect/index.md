@@ -147,14 +147,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
-    <td><a href="#parameter-readTime"><code>readTime</code></a></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-read_time"><code>read_time</code></a></td>
     <td>Retrieves connect settings about a Cloud SQL instance.</td>
 </tr>
 <tr>
     <td><a href="#generate_ephemeral"><CopyableCode code="generate_ephemeral" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-instance"><code>instance</code></a></td>
+    <td><a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-project"><code>project</code></a></td>
     <td></td>
     <td>Generates a short-lived X509 certificate containing the provided public key and signed by a private key specific to the target instance. Users may use the certificate to authenticate as themselves when connecting to the database.</td>
 </tr>
@@ -199,12 +199,12 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-readTime">
-    <td><CopyableCode code="readTime" /></td>
+<tr id="parameter-read_time">
+    <td><CopyableCode code="read_time" /></td>
     <td><code>string (google-datetime)</code></td>
-    <td></td>
+    <td> (wire: readTime)</td>
 </tr>
 </tbody>
 </table>
@@ -239,9 +239,9 @@ region,
 serverCaCert,
 serverCaMode
 FROM google.sqladmin.connect
-WHERE project = '{{ project }}' -- required
-AND instance = '{{ instance }}' -- required
-AND readTime = '{{ readTime }}'
+WHERE instance = '{{ instance }}' -- required
+AND project = '{{ project }}' -- required
+AND read_time = '{{ read_time }}'
 ;
 ```
 </TabItem>
@@ -249,6 +249,8 @@ AND readTime = '{{ readTime }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="generate_ephemeral"
@@ -263,8 +265,8 @@ Generates a short-lived X509 certificate containing the provided public key and 
 
 ```sql
 EXEC google.sqladmin.connect.generate_ephemeral 
-@project='{{ project }}' --required, 
-@instance='{{ instance }}' --required 
+@instance='{{ instance }}' --required, 
+@project='{{ project }}' --required 
 @@json=
 '{
 "access_token": "{{ access_token }}", 
@@ -282,7 +284,7 @@ Retrieves connect settings about a Cloud SQL instance using the instance DNS nam
 ```sql
 EXEC google.sqladmin.connect.resolve 
 @location='{{ location }}' --required, 
-@dnsName='{{ dnsName }}' --required
+@dnsName='{{ dnsName }}' --required 
 ;
 ```
 </TabItem>

@@ -177,35 +177,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_backend_authentication_configs_get"><CopyableCode code="projects_locations_backend_authentication_configs_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-backendAuthenticationConfigsId"><code>backendAuthenticationConfigsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-backend_authentication_configs_id"><code>backend_authentication_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets details of a single BackendAuthenticationConfig to BackendAuthenticationConfig.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_backend_authentication_configs_list"><CopyableCode code="projects_locations_backend_authentication_configs_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists BackendAuthenticationConfigs in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_backend_authentication_configs_create"><CopyableCode code="projects_locations_backend_authentication_configs_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-backendAuthenticationConfigId"><code>backendAuthenticationConfigId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-backend_authentication_config_id"><code>backend_authentication_config_id</code></a></td>
     <td>Creates a new BackendAuthenticationConfig in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_backend_authentication_configs_patch"><CopyableCode code="projects_locations_backend_authentication_configs_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-backendAuthenticationConfigsId"><code>backendAuthenticationConfigsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-backend_authentication_configs_id"><code>backend_authentication_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the parameters of a single BackendAuthenticationConfig to BackendAuthenticationConfig.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_backend_authentication_configs_delete"><CopyableCode code="projects_locations_backend_authentication_configs_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-backendAuthenticationConfigsId"><code>backendAuthenticationConfigsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-backend_authentication_configs_id"><code>backend_authentication_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-etag"><code>etag</code></a></td>
     <td>Deletes a single BackendAuthenticationConfig to BackendAuthenticationConfig.</td>
 </tr>
@@ -225,45 +225,45 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-backendAuthenticationConfigsId">
-    <td><CopyableCode code="backendAuthenticationConfigsId" /></td>
+<tr id="parameter-backend_authentication_configs_id">
+    <td><CopyableCode code="backend_authentication_configs_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: backendAuthenticationConfigsId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-backendAuthenticationConfigId">
-    <td><CopyableCode code="backendAuthenticationConfigId" /></td>
+<tr id="parameter-backend_authentication_config_id">
+    <td><CopyableCode code="backend_authentication_config_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: backendAuthenticationConfigId)</td>
 </tr>
 <tr id="parameter-etag">
     <td><CopyableCode code="etag" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -293,9 +293,9 @@ trustConfig,
 updateTime,
 wellKnownRoots
 FROM google.networksecurity.backend_authentication_configs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND backendAuthenticationConfigsId = '{{ backendAuthenticationConfigsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND backend_authentication_configs_id = '{{ backend_authentication_configs_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -315,10 +315,10 @@ trustConfig,
 updateTime,
 wellKnownRoots
 FROM google.networksecurity.backend_authentication_configs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -346,9 +346,9 @@ data__labels,
 data__name,
 data__trustConfig,
 data__wellKnownRoots,
+locations_id,
 projectsId,
-locationsId,
-backendAuthenticationConfigId
+backend_authentication_config_id
 )
 SELECT 
 '{{ clientCertificate }}',
@@ -357,9 +357,9 @@ SELECT
 '{{ name }}',
 '{{ trustConfig }}',
 '{{ wellKnownRoots }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ backendAuthenticationConfigId }}'
+'{{ backend_authentication_config_id }}'
 RETURNING
 name,
 done,
@@ -374,11 +374,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: backend_authentication_configs
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the backend_authentication_configs resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the backend_authentication_configs resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the backend_authentication_configs resource.
     - name: clientCertificate
       value: "{{ clientCertificate }}"
@@ -405,8 +405,8 @@ response
       description: |
         Well known roots to use for server certificate validation.
       valid_values: ['WELL_KNOWN_ROOTS_UNSPECIFIED', 'NONE', 'PUBLIC_ROOTS']
-    - name: backendAuthenticationConfigId
-      value: "{{ backendAuthenticationConfigId }}"
+    - name: backend_authentication_config_id
+      value: "{{ backend_authentication_config_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -435,10 +435,10 @@ data__name = '{{ name }}',
 data__trustConfig = '{{ trustConfig }}',
 data__wellKnownRoots = '{{ wellKnownRoots }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND backendAuthenticationConfigsId = '{{ backendAuthenticationConfigsId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND backend_authentication_configs_id = '{{ backend_authentication_configs_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -464,9 +464,9 @@ Deletes a single BackendAuthenticationConfig to BackendAuthenticationConfig.
 
 ```sql
 DELETE FROM google.networksecurity.backend_authentication_configs
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND backendAuthenticationConfigsId = '{{ backendAuthenticationConfigsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND backend_authentication_configs_id = '{{ backend_authentication_configs_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 AND etag = '{{ etag }}'
 ;
 ```

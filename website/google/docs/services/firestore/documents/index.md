@@ -202,119 +202,119 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a>, <a href="#parameter-documentsId"><code>documentsId</code></a>, <a href="#parameter-documentsId1"><code>documentsId1</code></a>, <a href="#parameter-collectionId"><code>collectionId</code></a></td>
-    <td><a href="#parameter-mask.fieldPaths"><code>mask.fieldPaths</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-readTime"><code>readTime</code></a>, <a href="#parameter-recursive"><code>recursive</code></a>, <a href="#parameter-requestOptions.requestTags"><code>requestOptions.requestTags</code></a>, <a href="#parameter-showMissing"><code>showMissing</code></a>, <a href="#parameter-transaction"><code>transaction</code></a></td>
+    <td><a href="#parameter-databases_id"><code>databases_id</code></a>, <a href="#parameter-documents_id"><code>documents_id</code></a>, <a href="#parameter-documents_id_1"><code>documents_id_1</code></a>, <a href="#parameter-collection_id"><code>collection_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-mask.field_paths"><code>mask.field_paths</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-read_time"><code>read_time</code></a>, <a href="#parameter-recursive"><code>recursive</code></a>, <a href="#parameter-request_options.request_tags"><code>request_options.request_tags</code></a>, <a href="#parameter-show_missing"><code>show_missing</code></a>, <a href="#parameter-transaction"><code>transaction</code></a></td>
     <td>Lists documents.</td>
 </tr>
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a>, <a href="#parameter-documentsId"><code>documentsId</code></a>, <a href="#parameter-documentsId1"><code>documentsId1</code></a></td>
-    <td><a href="#parameter-mask.fieldPaths"><code>mask.fieldPaths</code></a>, <a href="#parameter-readTime"><code>readTime</code></a>, <a href="#parameter-requestOptions.requestTags"><code>requestOptions.requestTags</code></a>, <a href="#parameter-transaction"><code>transaction</code></a></td>
+    <td><a href="#parameter-databases_id"><code>databases_id</code></a>, <a href="#parameter-documents_id"><code>documents_id</code></a>, <a href="#parameter-documents_id_1"><code>documents_id_1</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-mask.field_paths"><code>mask.field_paths</code></a>, <a href="#parameter-read_time"><code>read_time</code></a>, <a href="#parameter-request_options.request_tags"><code>request_options.request_tags</code></a>, <a href="#parameter-transaction"><code>transaction</code></a></td>
     <td>Gets a single document.</td>
 </tr>
 <tr>
     <td><a href="#list_documents"><CopyableCode code="list_documents" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a>, <a href="#parameter-collectionId"><code>collectionId</code></a></td>
-    <td><a href="#parameter-mask.fieldPaths"><code>mask.fieldPaths</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-readTime"><code>readTime</code></a>, <a href="#parameter-recursive"><code>recursive</code></a>, <a href="#parameter-requestOptions.requestTags"><code>requestOptions.requestTags</code></a>, <a href="#parameter-showMissing"><code>showMissing</code></a>, <a href="#parameter-transaction"><code>transaction</code></a></td>
+    <td><a href="#parameter-databases_id"><code>databases_id</code></a>, <a href="#parameter-collection_id"><code>collection_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-mask.field_paths"><code>mask.field_paths</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-read_time"><code>read_time</code></a>, <a href="#parameter-recursive"><code>recursive</code></a>, <a href="#parameter-request_options.request_tags"><code>request_options.request_tags</code></a>, <a href="#parameter-show_missing"><code>show_missing</code></a>, <a href="#parameter-transaction"><code>transaction</code></a></td>
     <td>Lists documents.</td>
 </tr>
 <tr>
     <td><a href="#listen"><CopyableCode code="listen" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a></td>
+    <td><a href="#parameter-databases_id"><code>databases_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Listens to changes. This method is only available via gRPC or WebChannel (not REST).</td>
 </tr>
 <tr>
     <td><a href="#create_document"><CopyableCode code="create_document" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a>, <a href="#parameter-documentsId"><code>documentsId</code></a>, <a href="#parameter-collectionId"><code>collectionId</code></a></td>
-    <td><a href="#parameter-documentId"><code>documentId</code></a>, <a href="#parameter-mask.fieldPaths"><code>mask.fieldPaths</code></a>, <a href="#parameter-requestOptions.requestTags"><code>requestOptions.requestTags</code></a></td>
+    <td><a href="#parameter-databases_id"><code>databases_id</code></a>, <a href="#parameter-documents_id"><code>documents_id</code></a>, <a href="#parameter-collection_id"><code>collection_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-document_id"><code>document_id</code></a>, <a href="#parameter-mask.field_paths"><code>mask.field_paths</code></a>, <a href="#parameter-request_options.request_tags"><code>request_options.request_tags</code></a></td>
     <td>Creates a new document.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a>, <a href="#parameter-documentsId"><code>documentsId</code></a>, <a href="#parameter-documentsId1"><code>documentsId1</code></a></td>
-    <td><a href="#parameter-currentDocument.exists"><code>currentDocument.exists</code></a>, <a href="#parameter-currentDocument.updateTime"><code>currentDocument.updateTime</code></a>, <a href="#parameter-mask.fieldPaths"><code>mask.fieldPaths</code></a>, <a href="#parameter-requestOptions.requestTags"><code>requestOptions.requestTags</code></a>, <a href="#parameter-updateMask.fieldPaths"><code>updateMask.fieldPaths</code></a></td>
+    <td><a href="#parameter-databases_id"><code>databases_id</code></a>, <a href="#parameter-documents_id"><code>documents_id</code></a>, <a href="#parameter-documents_id_1"><code>documents_id_1</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-current_document.exists"><code>current_document.exists</code></a>, <a href="#parameter-current_document.update_time"><code>current_document.update_time</code></a>, <a href="#parameter-mask.field_paths"><code>mask.field_paths</code></a>, <a href="#parameter-request_options.request_tags"><code>request_options.request_tags</code></a>, <a href="#parameter-update_mask.field_paths"><code>update_mask.field_paths</code></a></td>
     <td>Updates or inserts a document.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a>, <a href="#parameter-documentsId"><code>documentsId</code></a>, <a href="#parameter-documentsId1"><code>documentsId1</code></a></td>
-    <td><a href="#parameter-currentDocument.exists"><code>currentDocument.exists</code></a>, <a href="#parameter-currentDocument.updateTime"><code>currentDocument.updateTime</code></a>, <a href="#parameter-requestOptions.requestTags"><code>requestOptions.requestTags</code></a></td>
+    <td><a href="#parameter-databases_id"><code>databases_id</code></a>, <a href="#parameter-documents_id"><code>documents_id</code></a>, <a href="#parameter-documents_id_1"><code>documents_id_1</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-current_document.exists"><code>current_document.exists</code></a>, <a href="#parameter-current_document.update_time"><code>current_document.update_time</code></a>, <a href="#parameter-request_options.request_tags"><code>request_options.request_tags</code></a></td>
     <td>Deletes a document.</td>
 </tr>
 <tr>
     <td><a href="#batch_get"><CopyableCode code="batch_get" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a></td>
+    <td><a href="#parameter-databasesId"><code>databasesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets multiple documents. Documents returned by this method are not guaranteed to be returned in the same order that they were requested.</td>
 </tr>
 <tr>
     <td><a href="#batch_write"><CopyableCode code="batch_write" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a></td>
+    <td><a href="#parameter-databasesId"><code>databasesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Applies a batch of write operations. The BatchWrite method does not apply the write operations atomically and can apply them out of order. Method does not allow more than one write per document. Each write succeeds or fails independently. See the BatchWriteResponse for the success status of each write. If you require an atomically applied set of writes, use Commit instead.</td>
 </tr>
 <tr>
     <td><a href="#begin_transaction"><CopyableCode code="begin_transaction" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a></td>
+    <td><a href="#parameter-databasesId"><code>databasesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Starts a new transaction.</td>
 </tr>
 <tr>
     <td><a href="#commit"><CopyableCode code="commit" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a></td>
+    <td><a href="#parameter-databasesId"><code>databasesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Commits a transaction, while optionally updating documents.</td>
 </tr>
 <tr>
     <td><a href="#execute_pipeline"><CopyableCode code="execute_pipeline" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a></td>
+    <td><a href="#parameter-databasesId"><code>databasesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Executes a pipeline query.</td>
 </tr>
 <tr>
     <td><a href="#partition_query"><CopyableCode code="partition_query" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a>, <a href="#parameter-documentsId"><code>documentsId</code></a>, <a href="#parameter-documentsId1"><code>documentsId1</code></a></td>
+    <td><a href="#parameter-databasesId"><code>databasesId</code></a>, <a href="#parameter-documentsId"><code>documentsId</code></a>, <a href="#parameter-documentsId1"><code>documentsId1</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Partitions a query by returning partition cursors that can be used to run the query in parallel. The returned partition cursors are split points that can be used by RunQuery as starting/end points for the query results.</td>
 </tr>
 <tr>
     <td><a href="#rollback"><CopyableCode code="rollback" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a></td>
+    <td><a href="#parameter-databasesId"><code>databasesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Rolls back a transaction.</td>
 </tr>
 <tr>
     <td><a href="#run_aggregation_query"><CopyableCode code="run_aggregation_query" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a>, <a href="#parameter-documentsId"><code>documentsId</code></a>, <a href="#parameter-documentsId1"><code>documentsId1</code></a></td>
+    <td><a href="#parameter-databasesId"><code>databasesId</code></a>, <a href="#parameter-documentsId"><code>documentsId</code></a>, <a href="#parameter-documentsId1"><code>documentsId1</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Runs an aggregation query. Rather than producing Document results like Firestore.RunQuery, this API allows running an aggregation to produce a series of AggregationResult server-side. High-Level Example: ``` -- Return the number of documents in table given a filter. SELECT COUNT(*) FROM ( SELECT * FROM k where a = true ); ```</td>
 </tr>
 <tr>
     <td><a href="#run_query"><CopyableCode code="run_query" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a>, <a href="#parameter-documentsId"><code>documentsId</code></a>, <a href="#parameter-documentsId1"><code>documentsId1</code></a></td>
+    <td><a href="#parameter-databasesId"><code>databasesId</code></a>, <a href="#parameter-documentsId"><code>documentsId</code></a>, <a href="#parameter-documentsId1"><code>documentsId1</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Runs a query.</td>
 </tr>
 <tr>
     <td><a href="#write"><CopyableCode code="write" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-databasesId"><code>databasesId</code></a></td>
+    <td><a href="#parameter-databasesId"><code>databasesId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Streams batches of document updates and deletes, in order. This method is only available via gRPC or WebChannel (not REST).</td>
 </tr>
@@ -334,15 +334,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-collectionId">
-    <td><CopyableCode code="collectionId" /></td>
+<tr id="parameter-collection_id">
+    <td><CopyableCode code="collection_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: collectionId)</td>
 </tr>
 <tr id="parameter-databasesId">
     <td><CopyableCode code="databasesId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-databases_id">
+    <td><CopyableCode code="databases_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: databasesId)</td>
 </tr>
 <tr id="parameter-documentsId">
     <td><CopyableCode code="documentsId" /></td>
@@ -354,75 +359,85 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-documents_id">
+    <td><CopyableCode code="documents_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: documentsId)</td>
+</tr>
+<tr id="parameter-documents_id_1">
+    <td><CopyableCode code="documents_id_1" /></td>
+    <td><code>string</code></td>
+    <td> (wire: documentsId1)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-currentDocument.exists">
-    <td><CopyableCode code="currentDocument.exists" /></td>
+<tr id="parameter-current_document.exists">
+    <td><CopyableCode code="current_document.exists" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: currentDocument.exists)</td>
 </tr>
-<tr id="parameter-currentDocument.updateTime">
-    <td><CopyableCode code="currentDocument.updateTime" /></td>
+<tr id="parameter-current_document.update_time">
+    <td><CopyableCode code="current_document.update_time" /></td>
     <td><code>string (google-datetime)</code></td>
-    <td></td>
+    <td> (wire: currentDocument.updateTime)</td>
 </tr>
-<tr id="parameter-documentId">
-    <td><CopyableCode code="documentId" /></td>
+<tr id="parameter-document_id">
+    <td><CopyableCode code="document_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: documentId)</td>
 </tr>
-<tr id="parameter-mask.fieldPaths">
-    <td><CopyableCode code="mask.fieldPaths" /></td>
+<tr id="parameter-mask.field_paths">
+    <td><CopyableCode code="mask.field_paths" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: mask.fieldPaths)</td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-readTime">
-    <td><CopyableCode code="readTime" /></td>
+<tr id="parameter-read_time">
+    <td><CopyableCode code="read_time" /></td>
     <td><code>string (google-datetime)</code></td>
-    <td></td>
+    <td> (wire: readTime)</td>
 </tr>
 <tr id="parameter-recursive">
     <td><CopyableCode code="recursive" /></td>
     <td><code>boolean</code></td>
     <td></td>
 </tr>
-<tr id="parameter-requestOptions.requestTags">
-    <td><CopyableCode code="requestOptions.requestTags" /></td>
+<tr id="parameter-request_options.request_tags">
+    <td><CopyableCode code="request_options.request_tags" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestOptions.requestTags)</td>
 </tr>
-<tr id="parameter-showMissing">
-    <td><CopyableCode code="showMissing" /></td>
+<tr id="parameter-show_missing">
+    <td><CopyableCode code="show_missing" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: showMissing)</td>
 </tr>
 <tr id="parameter-transaction">
     <td><CopyableCode code="transaction" /></td>
     <td><code>string (byte)</code></td>
     <td></td>
 </tr>
-<tr id="parameter-updateMask.fieldPaths">
-    <td><CopyableCode code="updateMask.fieldPaths" /></td>
+<tr id="parameter-update_mask.field_paths">
+    <td><CopyableCode code="update_mask.field_paths" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: updateMask.fieldPaths)</td>
 </tr>
 </tbody>
 </table>
@@ -449,19 +464,19 @@ createTime,
 fields,
 updateTime
 FROM google.firestore.documents
-WHERE projectsId = '{{ projectsId }}' -- required
-AND databasesId = '{{ databasesId }}' -- required
-AND documentsId = '{{ documentsId }}' -- required
-AND documentsId1 = '{{ documentsId1 }}' -- required
-AND collectionId = '{{ collectionId }}' -- required
-AND mask.fieldPaths = '{{ mask.fieldPaths }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND readTime = '{{ readTime }}'
+WHERE databases_id = '{{ databases_id }}' -- required
+AND documents_id = '{{ documents_id }}' -- required
+AND documents_id_1 = '{{ documents_id_1 }}' -- required
+AND collection_id = '{{ collection_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND mask.field_paths = '{{ mask.field_paths }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND read_time = '{{ read_time }}'
 AND recursive = '{{ recursive }}'
-AND requestOptions.requestTags = '{{ requestOptions.requestTags }}'
-AND showMissing = '{{ showMissing }}'
+AND request_options.request_tags = '{{ request_options.request_tags }}'
+AND show_missing = '{{ show_missing }}'
 AND transaction = '{{ transaction }}'
 ;
 ```
@@ -477,13 +492,13 @@ createTime,
 fields,
 updateTime
 FROM google.firestore.documents
-WHERE projectsId = '{{ projectsId }}' -- required
-AND databasesId = '{{ databasesId }}' -- required
-AND documentsId = '{{ documentsId }}' -- required
-AND documentsId1 = '{{ documentsId1 }}' -- required
-AND mask.fieldPaths = '{{ mask.fieldPaths }}'
-AND readTime = '{{ readTime }}'
-AND requestOptions.requestTags = '{{ requestOptions.requestTags }}'
+WHERE databases_id = '{{ databases_id }}' -- required
+AND documents_id = '{{ documents_id }}' -- required
+AND documents_id_1 = '{{ documents_id_1 }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND mask.field_paths = '{{ mask.field_paths }}'
+AND read_time = '{{ read_time }}'
+AND request_options.request_tags = '{{ request_options.request_tags }}'
 AND transaction = '{{ transaction }}'
 ;
 ```
@@ -499,17 +514,17 @@ createTime,
 fields,
 updateTime
 FROM google.firestore.documents
-WHERE projectsId = '{{ projectsId }}' -- required
-AND databasesId = '{{ databasesId }}' -- required
-AND collectionId = '{{ collectionId }}' -- required
-AND mask.fieldPaths = '{{ mask.fieldPaths }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND readTime = '{{ readTime }}'
+WHERE databases_id = '{{ databases_id }}' -- required
+AND collection_id = '{{ collection_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND mask.field_paths = '{{ mask.field_paths }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND read_time = '{{ read_time }}'
 AND recursive = '{{ recursive }}'
-AND requestOptions.requestTags = '{{ requestOptions.requestTags }}'
-AND showMissing = '{{ showMissing }}'
+AND request_options.request_tags = '{{ request_options.request_tags }}'
+AND show_missing = '{{ show_missing }}'
 AND transaction = '{{ transaction }}'
 ;
 ```
@@ -526,8 +541,8 @@ documentRemove,
 filter,
 targetChange
 FROM google.firestore.documents
-WHERE projectsId = '{{ projectsId }}' -- required
-AND databasesId = '{{ databasesId }}' -- required
+WHERE databases_id = '{{ databases_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -553,26 +568,26 @@ data__createTime,
 data__fields,
 data__name,
 data__updateTime,
+databases_id,
+documents_id,
+collection_id,
 projectsId,
-databasesId,
-documentsId,
-collectionId,
-documentId,
-mask.fieldPaths,
-requestOptions.requestTags
+document_id,
+mask.field_paths,
+request_options.request_tags
 )
 SELECT 
 '{{ createTime }}',
 '{{ fields }}',
 '{{ name }}',
 '{{ updateTime }}',
+'{{ databases_id }}',
+'{{ documents_id }}',
+'{{ collection_id }}',
 '{{ projectsId }}',
-'{{ databasesId }}',
-'{{ documentsId }}',
-'{{ collectionId }}',
-'{{ documentId }}',
-'{{ mask.fieldPaths }}',
-'{{ requestOptions.requestTags }}'
+'{{ document_id }}',
+'{{ mask.field_paths }}',
+'{{ request_options.request_tags }}'
 RETURNING
 name,
 createTime,
@@ -586,17 +601,17 @@ updateTime
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: documents
   props:
+    - name: databases_id
+      value: "{{ databases_id }}"
+      description: Required parameter for the documents resource.
+    - name: documents_id
+      value: "{{ documents_id }}"
+      description: Required parameter for the documents resource.
+    - name: collection_id
+      value: "{{ collection_id }}"
+      description: Required parameter for the documents resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the documents resource.
-    - name: databasesId
-      value: "{{ databasesId }}"
-      description: Required parameter for the documents resource.
-    - name: documentsId
-      value: "{{ documentsId }}"
-      description: Required parameter for the documents resource.
-    - name: collectionId
-      value: "{{ collectionId }}"
       description: Required parameter for the documents resource.
     - name: createTime
       value: "{{ createTime }}"
@@ -614,12 +629,12 @@ updateTime
       value: "{{ updateTime }}"
       description: |
         Output only. The time at which the document was last changed. This value is initially set to the \`create_time\` then increases monotonically with each change to the document. It can also be compared to values from other documents and the \`read_time\` of a query.
-    - name: documentId
-      value: "{{ documentId }}"
-    - name: mask.fieldPaths
-      value: "{{ mask.fieldPaths }}"
-    - name: requestOptions.requestTags
-      value: "{{ requestOptions.requestTags }}"
+    - name: document_id
+      value: "{{ document_id }}"
+    - name: mask.field_paths
+      value: "{{ mask.field_paths }}"
+    - name: request_options.request_tags
+      value: "{{ request_options.request_tags }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -646,15 +661,15 @@ data__fields = '{{ fields }}',
 data__name = '{{ name }}',
 data__updateTime = '{{ updateTime }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND databasesId = '{{ databasesId }}' --required
-AND documentsId = '{{ documentsId }}' --required
-AND documentsId1 = '{{ documentsId1 }}' --required
-AND currentDocument.exists = {{ currentDocument.exists}}
-AND currentDocument.updateTime = '{{ currentDocument.updateTime}}'
-AND mask.fieldPaths = '{{ mask.fieldPaths}}'
-AND requestOptions.requestTags = '{{ requestOptions.requestTags}}'
-AND updateMask.fieldPaths = '{{ updateMask.fieldPaths}}'
+databases_id = '{{ databases_id }}' --required
+AND documents_id = '{{ documents_id }}' --required
+AND documents_id_1 = '{{ documents_id_1 }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND current_document.exists = {{ current_document.exists}}
+AND current_document.update_time = '{{ current_document.update_time}}'
+AND mask.field_paths = '{{ mask.field_paths}}'
+AND request_options.request_tags = '{{ request_options.request_tags}}'
+AND update_mask.field_paths = '{{ update_mask.field_paths}}'
 RETURNING
 name,
 createTime,
@@ -679,13 +694,13 @@ Deletes a document.
 
 ```sql
 DELETE FROM google.firestore.documents
-WHERE projectsId = '{{ projectsId }}' --required
-AND databasesId = '{{ databasesId }}' --required
-AND documentsId = '{{ documentsId }}' --required
-AND documentsId1 = '{{ documentsId1 }}' --required
-AND currentDocument.exists = '{{ currentDocument.exists }}'
-AND currentDocument.updateTime = '{{ currentDocument.updateTime }}'
-AND requestOptions.requestTags = '{{ requestOptions.requestTags }}'
+WHERE databases_id = '{{ databases_id }}' --required
+AND documents_id = '{{ documents_id }}' --required
+AND documents_id_1 = '{{ documents_id_1 }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND current_document.exists = '{{ current_document.exists }}'
+AND current_document.update_time = '{{ current_document.update_time }}'
+AND request_options.request_tags = '{{ request_options.request_tags }}'
 ;
 ```
 </TabItem>
@@ -693,6 +708,8 @@ AND requestOptions.requestTags = '{{ requestOptions.requestTags }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="batch_get"
@@ -715,8 +732,8 @@ Gets multiple documents. Documents returned by this method are not guaranteed to
 
 ```sql
 EXEC google.firestore.documents.batch_get 
-@projectsId='{{ projectsId }}' --required, 
-@databasesId='{{ databasesId }}' --required 
+@databasesId='{{ databasesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "documents": "{{ documents }}", 
@@ -735,8 +752,8 @@ Applies a batch of write operations. The BatchWrite method does not apply the wr
 
 ```sql
 EXEC google.firestore.documents.batch_write 
-@projectsId='{{ projectsId }}' --required, 
-@databasesId='{{ databasesId }}' --required 
+@databasesId='{{ databasesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "labels": "{{ labels }}", 
@@ -752,8 +769,8 @@ Starts a new transaction.
 
 ```sql
 EXEC google.firestore.documents.begin_transaction 
-@projectsId='{{ projectsId }}' --required, 
-@databasesId='{{ databasesId }}' --required 
+@databasesId='{{ databasesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "options": "{{ options }}", 
@@ -768,8 +785,8 @@ Commits a transaction, while optionally updating documents.
 
 ```sql
 EXEC google.firestore.documents.commit 
-@projectsId='{{ projectsId }}' --required, 
-@databasesId='{{ databasesId }}' --required 
+@databasesId='{{ databasesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "requestOptions": "{{ requestOptions }}", 
@@ -785,8 +802,8 @@ Executes a pipeline query.
 
 ```sql
 EXEC google.firestore.documents.execute_pipeline 
-@projectsId='{{ projectsId }}' --required, 
-@databasesId='{{ databasesId }}' --required 
+@databasesId='{{ databasesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "autoCommitTransaction": {{ autoCommitTransaction }}, 
@@ -805,10 +822,10 @@ Partitions a query by returning partition cursors that can be used to run the qu
 
 ```sql
 EXEC google.firestore.documents.partition_query 
-@projectsId='{{ projectsId }}' --required, 
 @databasesId='{{ databasesId }}' --required, 
 @documentsId='{{ documentsId }}' --required, 
-@documentsId1='{{ documentsId1 }}' --required 
+@documentsId1='{{ documentsId1 }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "pageSize": {{ pageSize }}, 
@@ -827,8 +844,8 @@ Rolls back a transaction.
 
 ```sql
 EXEC google.firestore.documents.rollback 
-@projectsId='{{ projectsId }}' --required, 
-@databasesId='{{ databasesId }}' --required 
+@databasesId='{{ databasesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "requestOptions": "{{ requestOptions }}", 
@@ -843,10 +860,10 @@ Runs an aggregation query. Rather than producing Document results like Firestore
 
 ```sql
 EXEC google.firestore.documents.run_aggregation_query 
-@projectsId='{{ projectsId }}' --required, 
 @databasesId='{{ databasesId }}' --required, 
 @documentsId='{{ documentsId }}' --required, 
-@documentsId1='{{ documentsId1 }}' --required 
+@documentsId1='{{ documentsId1 }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "explainOptions": "{{ explainOptions }}", 
@@ -865,10 +882,10 @@ Runs a query.
 
 ```sql
 EXEC google.firestore.documents.run_query 
-@projectsId='{{ projectsId }}' --required, 
 @databasesId='{{ databasesId }}' --required, 
 @documentsId='{{ documentsId }}' --required, 
-@documentsId1='{{ documentsId1 }}' --required 
+@documentsId1='{{ documentsId1 }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "explainOptions": "{{ explainOptions }}", 
@@ -887,8 +904,8 @@ Streams batches of document updates and deletes, in order. This method is only a
 
 ```sql
 EXEC google.firestore.documents.write 
-@projectsId='{{ projectsId }}' --required, 
-@databasesId='{{ databasesId }}' --required 
+@databasesId='{{ databasesId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "labels": "{{ labels }}", 

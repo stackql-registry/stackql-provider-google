@@ -167,7 +167,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_models_get"><CopyableCode code="projects_models_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a></td>
+    <td><a href="#parameter-models_id"><code>models_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets information about a model, including its name, the description (if set), and the default version (if at least one version of the model has been deployed).</td>
 </tr>
@@ -175,7 +175,7 @@ The following methods are available for this resource:
     <td><a href="#projects_models_list"><CopyableCode code="projects_models_list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists the models in a project. Each project can contain multiple models, and each model can have multiple versions. If there are no models that match the request parameters, the list request returns an empty response body: &#123;&#125;.</td>
 </tr>
 <tr>
@@ -188,14 +188,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_models_patch"><CopyableCode code="projects_models_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-models_id"><code>models_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a specific model resource. Currently the only supported fields to update are `description` and `default_version.name`.</td>
 </tr>
 <tr>
     <td><a href="#projects_models_delete"><CopyableCode code="projects_models_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-modelsId"><code>modelsId</code></a></td>
+    <td><a href="#parameter-models_id"><code>models_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Deletes a model. You can only delete a model if there are no versions in it. You can delete versions by calling projects.models.versions.delete.</td>
 </tr>
@@ -215,35 +215,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-modelsId">
-    <td><CopyableCode code="modelsId" /></td>
+<tr id="parameter-models_id">
+    <td><CopyableCode code="models_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: modelsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -272,8 +272,8 @@ onlinePredictionConsoleLogging,
 onlinePredictionLogging,
 regions
 FROM google.ml.models
-WHERE projectsId = '{{ projectsId }}' -- required
-AND modelsId = '{{ modelsId }}' -- required
+WHERE models_id = '{{ models_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -294,8 +294,8 @@ regions
 FROM google.ml.models
 WHERE projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -475,9 +475,9 @@ data__onlinePredictionConsoleLogging = {{ onlinePredictionConsoleLogging }},
 data__onlinePredictionLogging = {{ onlinePredictionLogging }},
 data__regions = '{{ regions }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND modelsId = '{{ modelsId }}' --required
-AND updateMask = '{{ updateMask}}'
+models_id = '{{ models_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -503,8 +503,8 @@ Deletes a model. You can only delete a model if there are no versions in it. You
 
 ```sql
 DELETE FROM google.ml.models
-WHERE projectsId = '{{ projectsId }}' --required
-AND modelsId = '{{ modelsId }}' --required
+WHERE models_id = '{{ models_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

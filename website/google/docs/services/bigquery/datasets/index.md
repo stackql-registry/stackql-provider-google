@@ -121,6 +121,11 @@ The following fields are returned by `SELECT` queries:
     <td>Optional. Reference to a read-only external dataset defined in data catalogs outside of BigQuery. Filled out when the dataset type is EXTERNAL. (id: ExternalDatasetReference)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="failoverReservationId" /></td>
+    <td><code>string</code></td>
+    <td>Optional. The failover reservation associated with the dataset in the regionless format. Example: .. To learn about about failover reservations see: https://docs.cloud.google.com/bigquery/docs/managed-disaster-recovery#overview</td>
+</tr>
+<tr>
     <td><CopyableCode code="friendlyName" /></td>
     <td><code>string</code></td>
     <td>Optional. A descriptive name for the dataset.</td>
@@ -164,6 +169,11 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="maxTimeTravelHours" /></td>
     <td><code>string (int64)</code></td>
     <td>Optional. Defines the time travel window in hours. The value can be from 48 to 168 hours (2 to 7 days). The default value is 168 hours if this is not set.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="replicas" /></td>
+    <td><code>array</code></td>
+    <td>Optional. The list of replicas in a cross region replicated or disaster recovery dataset.</td>
 </tr>
 <tr>
     <td><CopyableCode code="resourceTags" /></td>
@@ -287,49 +297,49 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-datasetId"><code>datasetId</code></a></td>
-    <td><a href="#parameter-accessPolicyVersion"><code>accessPolicyVersion</code></a>, <a href="#parameter-datasetView"><code>datasetView</code></a></td>
+    <td><a href="#parameter-dataset_id"><code>dataset_id</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
+    <td><a href="#parameter-access_policy_version"><code>access_policy_version</code></a>, <a href="#parameter-dataset_view"><code>dataset_view</code></a></td>
     <td>Returns the dataset specified by datasetID. # IAM Permissions Requires the `bigquery.datasets.get` permission on the dataset.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-projectId"><code>projectId</code></a></td>
-    <td><a href="#parameter-all"><code>all</code></a>, <a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-all"><code>all</code></a>, <a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all datasets in the specified project to which the user has been granted the READER dataset role. # IAM Permissions Requires no specific IAM permission(s) to use this method. Results are filtered to only include datasets on which the caller has the `bigquery.datasets.get` permission.</td>
 </tr>
 <tr>
     <td><a href="#insert"><CopyableCode code="insert" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-projectId"><code>projectId</code></a></td>
-    <td><a href="#parameter-accessPolicyVersion"><code>accessPolicyVersion</code></a></td>
+    <td><a href="#parameter-access_policy_version"><code>access_policy_version</code></a></td>
     <td>Creates a new empty dataset. # IAM Permissions Requires the `bigquery.datasets.create` permission on the project.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-datasetId"><code>datasetId</code></a></td>
-    <td><a href="#parameter-accessPolicyVersion"><code>accessPolicyVersion</code></a>, <a href="#parameter-updateMode"><code>updateMode</code></a></td>
+    <td><a href="#parameter-dataset_id"><code>dataset_id</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
+    <td><a href="#parameter-access_policy_version"><code>access_policy_version</code></a>, <a href="#parameter-update_mode"><code>update_mode</code></a></td>
     <td>Updates information in an existing dataset. The update method replaces the entire dataset resource, whereas the patch method only replaces fields that are provided in the submitted dataset resource. This method supports RFC5789 patch semantics. # IAM Permissions Requires the following IAM permission(s) to use this method: - `bigquery.datasets.update` on the dataset. - `bigquery.datasets.get` on the dataset.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-datasetId"><code>datasetId</code></a></td>
-    <td><a href="#parameter-accessPolicyVersion"><code>accessPolicyVersion</code></a>, <a href="#parameter-updateMode"><code>updateMode</code></a></td>
+    <td><a href="#parameter-dataset_id"><code>dataset_id</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
+    <td><a href="#parameter-access_policy_version"><code>access_policy_version</code></a>, <a href="#parameter-update_mode"><code>update_mode</code></a></td>
     <td>Updates information in an existing dataset. The update method replaces the entire dataset resource, whereas the patch method only replaces fields that are provided in the submitted dataset resource. # IAM Permissions Requires the `bigquery.datasets.update` permission on the dataset.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-datasetId"><code>datasetId</code></a></td>
-    <td><a href="#parameter-deleteContents"><code>deleteContents</code></a></td>
+    <td><a href="#parameter-dataset_id"><code>dataset_id</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
+    <td><a href="#parameter-delete_contents"><code>delete_contents</code></a></td>
     <td>Deletes the dataset specified by the datasetId value. Before you can delete a dataset, you must delete all its tables, either manually or by specifying deleteContents. Immediately after deletion, you can create another dataset with the same name. # IAM Permissions Requires the `bigquery.datasets.delete` permission on the dataset.</td>
 </tr>
 <tr>
     <td><a href="#undelete"><CopyableCode code="undelete" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-datasetId"><code>datasetId</code></a></td>
+    <td><a href="#parameter-datasetId"><code>datasetId</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
     <td></td>
     <td>Undeletes a dataset which is within time travel window based on datasetId. If a time is specified, the dataset version deleted at that time is undeleted, else the last live version is undeleted. # IAM Permissions Requires the following IAM permission(s) to use this method: - `bigquery.datasets.create` on the project. - `bigquery.datasets.get` on the dataset.</td>
 </tr>
@@ -354,50 +364,55 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-dataset_id">
+    <td><CopyableCode code="dataset_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: datasetId)</td>
+</tr>
 <tr id="parameter-projectId">
     <td><CopyableCode code="projectId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-accessPolicyVersion">
-    <td><CopyableCode code="accessPolicyVersion" /></td>
+<tr id="parameter-access_policy_version">
+    <td><CopyableCode code="access_policy_version" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: accessPolicyVersion)</td>
 </tr>
 <tr id="parameter-all">
     <td><CopyableCode code="all" /></td>
     <td><code>boolean</code></td>
     <td></td>
 </tr>
-<tr id="parameter-datasetView">
-    <td><CopyableCode code="datasetView" /></td>
+<tr id="parameter-dataset_view">
+    <td><CopyableCode code="dataset_view" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: datasetView)</td>
 </tr>
-<tr id="parameter-deleteContents">
-    <td><CopyableCode code="deleteContents" /></td>
+<tr id="parameter-delete_contents">
+    <td><CopyableCode code="delete_contents" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: deleteContents)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
     <td><code>integer (uint32)</code></td>
-    <td></td>
+    <td> (wire: maxResults)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMode">
-    <td><CopyableCode code="updateMode" /></td>
+<tr id="parameter-update_mode">
+    <td><CopyableCode code="update_mode" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: updateMode)</td>
 </tr>
 </tbody>
 </table>
@@ -431,6 +446,7 @@ description,
 etag,
 externalCatalogDatasetOptions,
 externalDatasetReference,
+failoverReservationId,
 friendlyName,
 isCaseInsensitive,
 kind,
@@ -440,6 +456,7 @@ linkedDatasetMetadata,
 linkedDatasetSource,
 location,
 maxTimeTravelHours,
+replicas,
 resourceTags,
 restrictions,
 satisfiesPzi,
@@ -449,10 +466,10 @@ storageBillingModel,
 tags,
 type
 FROM google.bigquery.datasets
-WHERE projectId = '{{ projectId }}' -- required
-AND datasetId = '{{ datasetId }}' -- required
-AND accessPolicyVersion = '{{ accessPolicyVersion }}'
-AND datasetView = '{{ datasetView }}'
+WHERE dataset_id = '{{ dataset_id }}' -- required
+AND projectId = '{{ projectId }}' -- required
+AND access_policy_version = '{{ access_policy_version }}'
+AND dataset_view = '{{ dataset_view }}'
 ;
 ```
 </TabItem>
@@ -475,8 +492,8 @@ FROM google.bigquery.datasets
 WHERE projectId = '{{ projectId }}' -- required
 AND all = '{{ all }}'
 AND filter = '{{ filter }}'
-AND maxResults = '{{ maxResults }}'
-AND pageToken = '{{ pageToken }}'
+AND max_results = '{{ max_results }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -508,16 +525,18 @@ data__defaultTableExpirationMs,
 data__description,
 data__externalCatalogDatasetOptions,
 data__externalDatasetReference,
+data__failoverReservationId,
 data__friendlyName,
 data__isCaseInsensitive,
 data__labels,
 data__linkedDatasetSource,
 data__location,
 data__maxTimeTravelHours,
+data__replicas,
 data__resourceTags,
 data__storageBillingModel,
 projectId,
-accessPolicyVersion
+access_policy_version
 )
 SELECT 
 '{{ access }}',
@@ -530,16 +549,18 @@ SELECT
 '{{ description }}',
 '{{ externalCatalogDatasetOptions }}',
 '{{ externalDatasetReference }}',
+'{{ failoverReservationId }}',
 '{{ friendlyName }}',
 {{ isCaseInsensitive }},
 '{{ labels }}',
 '{{ linkedDatasetSource }}',
 '{{ location }}',
 '{{ maxTimeTravelHours }}',
+'{{ replicas }}',
 '{{ resourceTags }}',
 '{{ storageBillingModel }}',
 '{{ projectId }}',
-'{{ accessPolicyVersion }}'
+'{{ access_policy_version }}'
 RETURNING
 id,
 access,
@@ -555,6 +576,7 @@ description,
 etag,
 externalCatalogDatasetOptions,
 externalDatasetReference,
+failoverReservationId,
 friendlyName,
 isCaseInsensitive,
 kind,
@@ -564,6 +586,7 @@ linkedDatasetMetadata,
 linkedDatasetSource,
 location,
 maxTimeTravelHours,
+replicas,
 resourceTags,
 restrictions,
 satisfiesPzi,
@@ -656,6 +679,10 @@ type
       value:
         connection: "{{ connection }}"
         externalSource: "{{ externalSource }}"
+    - name: failoverReservationId
+      value: "{{ failoverReservationId }}"
+      description: |
+        Optional. The failover reservation associated with the dataset in the regionless format. Example: .. To learn about about failover reservations see: https://docs.cloud.google.com/bigquery/docs/managed-disaster-recovery#overview
     - name: friendlyName
       value: "{{ friendlyName }}"
       description: |
@@ -683,6 +710,20 @@ type
       value: "{{ maxTimeTravelHours }}"
       description: |
         Optional. Defines the time travel window in hours. The value can be from 48 to 168 hours (2 to 7 days). The default value is 168 hours if this is not set.
+    - name: replicas
+      description: |
+        Optional. The list of replicas in a cross region replicated or disaster recovery dataset.
+      value:
+        - backfillCompletionTime: "{{ backfillCompletionTime }}"
+          creationTime: "{{ creationTime }}"
+          failoverReservationUri: "{{ failoverReservationUri }}"
+          id: "{{ id }}"
+          location: "{{ location }}"
+          primaryAssignmentCompletionTime: "{{ primaryAssignmentCompletionTime }}"
+          primaryAssignmentTime: "{{ primaryAssignmentTime }}"
+          replicaOptions:
+            defaultKmsKeyName: "{{ defaultKmsKeyName }}"
+          replicaState: "{{ replicaState }}"
     - name: resourceTags
       value: "{{ resourceTags }}"
       description: |
@@ -692,8 +733,8 @@ type
       description: |
         Optional. Updates storage_billing_model for the dataset.
       valid_values: ['STORAGE_BILLING_MODEL_UNSPECIFIED', 'LOGICAL', 'PHYSICAL']
-    - name: accessPolicyVersion
-      value: "{{ accessPolicyVersion }}"
+    - name: access_policy_version
+      value: "{{ access_policy_version }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -725,19 +766,21 @@ data__defaultTableExpirationMs = '{{ defaultTableExpirationMs }}',
 data__description = '{{ description }}',
 data__externalCatalogDatasetOptions = '{{ externalCatalogDatasetOptions }}',
 data__externalDatasetReference = '{{ externalDatasetReference }}',
+data__failoverReservationId = '{{ failoverReservationId }}',
 data__friendlyName = '{{ friendlyName }}',
 data__isCaseInsensitive = {{ isCaseInsensitive }},
 data__labels = '{{ labels }}',
 data__linkedDatasetSource = '{{ linkedDatasetSource }}',
 data__location = '{{ location }}',
 data__maxTimeTravelHours = '{{ maxTimeTravelHours }}',
+data__replicas = '{{ replicas }}',
 data__resourceTags = '{{ resourceTags }}',
 data__storageBillingModel = '{{ storageBillingModel }}'
 WHERE 
-projectId = '{{ projectId }}' --required
-AND datasetId = '{{ datasetId }}' --required
-AND accessPolicyVersion = '{{ accessPolicyVersion}}'
-AND updateMode = '{{ updateMode}}'
+dataset_id = '{{ dataset_id }}' --required
+AND projectId = '{{ projectId }}' --required
+AND access_policy_version = '{{ access_policy_version}}'
+AND update_mode = '{{ update_mode}}'
 RETURNING
 id,
 access,
@@ -753,6 +796,7 @@ description,
 etag,
 externalCatalogDatasetOptions,
 externalDatasetReference,
+failoverReservationId,
 friendlyName,
 isCaseInsensitive,
 kind,
@@ -762,6 +806,7 @@ linkedDatasetMetadata,
 linkedDatasetSource,
 location,
 maxTimeTravelHours,
+replicas,
 resourceTags,
 restrictions,
 satisfiesPzi,
@@ -800,19 +845,21 @@ data__defaultTableExpirationMs = '{{ defaultTableExpirationMs }}',
 data__description = '{{ description }}',
 data__externalCatalogDatasetOptions = '{{ externalCatalogDatasetOptions }}',
 data__externalDatasetReference = '{{ externalDatasetReference }}',
+data__failoverReservationId = '{{ failoverReservationId }}',
 data__friendlyName = '{{ friendlyName }}',
 data__isCaseInsensitive = {{ isCaseInsensitive }},
 data__labels = '{{ labels }}',
 data__linkedDatasetSource = '{{ linkedDatasetSource }}',
 data__location = '{{ location }}',
 data__maxTimeTravelHours = '{{ maxTimeTravelHours }}',
+data__replicas = '{{ replicas }}',
 data__resourceTags = '{{ resourceTags }}',
 data__storageBillingModel = '{{ storageBillingModel }}'
 WHERE 
-projectId = '{{ projectId }}' --required
-AND datasetId = '{{ datasetId }}' --required
-AND accessPolicyVersion = '{{ accessPolicyVersion}}'
-AND updateMode = '{{ updateMode}}'
+dataset_id = '{{ dataset_id }}' --required
+AND projectId = '{{ projectId }}' --required
+AND access_policy_version = '{{ access_policy_version}}'
+AND update_mode = '{{ update_mode}}'
 RETURNING
 id,
 access,
@@ -828,6 +875,7 @@ description,
 etag,
 externalCatalogDatasetOptions,
 externalDatasetReference,
+failoverReservationId,
 friendlyName,
 isCaseInsensitive,
 kind,
@@ -837,6 +885,7 @@ linkedDatasetMetadata,
 linkedDatasetSource,
 location,
 maxTimeTravelHours,
+replicas,
 resourceTags,
 restrictions,
 satisfiesPzi,
@@ -864,9 +913,9 @@ Deletes the dataset specified by the datasetId value. Before you can delete a da
 
 ```sql
 DELETE FROM google.bigquery.datasets
-WHERE projectId = '{{ projectId }}' --required
-AND datasetId = '{{ datasetId }}' --required
-AND deleteContents = '{{ deleteContents }}'
+WHERE dataset_id = '{{ dataset_id }}' --required
+AND projectId = '{{ projectId }}' --required
+AND delete_contents = '{{ delete_contents }}'
 ;
 ```
 </TabItem>
@@ -874,6 +923,8 @@ AND deleteContents = '{{ deleteContents }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="undelete"
@@ -887,8 +938,8 @@ Undeletes a dataset which is within time travel window based on datasetId. If a 
 
 ```sql
 EXEC google.bigquery.datasets.undelete 
-@projectId='{{ projectId }}' --required, 
-@datasetId='{{ datasetId }}' --required 
+@datasetId='{{ datasetId }}' --required, 
+@projectId='{{ projectId }}' --required 
 @@json=
 '{
 "deletionTime": "{{ deletionTime }}"

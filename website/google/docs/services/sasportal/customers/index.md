@@ -117,7 +117,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#customers_get"><CopyableCode code="customers_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-customersId"><code>customersId</code></a></td>
+    <td><a href="#parameter-customers_id"><code>customers_id</code></a></td>
     <td></td>
     <td>Returns a requested customer.</td>
 </tr>
@@ -125,14 +125,14 @@ The following methods are available for this resource:
     <td><a href="#customers_list"><CopyableCode code="customers_list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Returns a list of requested customers.</td>
 </tr>
 <tr>
     <td><a href="#customers_patch"><CopyableCode code="customers_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-customersId"><code>customersId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-customers_id"><code>customers_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates an existing customer.</td>
 </tr>
 <tr>
@@ -172,25 +172,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-customersId">
-    <td><CopyableCode code="customersId" /></td>
+<tr id="parameter-customers_id">
+    <td><CopyableCode code="customers_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: customersId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -214,7 +214,7 @@ name,
 displayName,
 sasUserIds
 FROM google.sasportal.customers
-WHERE customersId = '{{ customersId }}' -- required
+WHERE customers_id = '{{ customers_id }}' -- required
 ;
 ```
 </TabItem>
@@ -228,8 +228,8 @@ name,
 displayName,
 sasUserIds
 FROM google.sasportal.customers
-WHERE pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -255,8 +255,8 @@ data__displayName = '{{ displayName }}',
 data__name = '{{ name }}',
 data__sasUserIds = '{{ sasUserIds }}'
 WHERE 
-customersId = '{{ customersId }}' --required
-AND updateMask = '{{ updateMask}}'
+customers_id = '{{ customers_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 displayName,
@@ -267,6 +267,8 @@ sasUserIds;
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="customers_migrate_organization"

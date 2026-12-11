@@ -85,6 +85,11 @@ The following fields are returned by `SELECT` queries:
     <td>[Output Only] If errors are generated during processing of the operation, this field will be populated.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="getHealthOperationMetadata" /></td>
+    <td><code>object</code></td>
+    <td>Output only. Metadata for GetHealth operations. (id: GetHealthOperationMetadata)</td>
+</tr>
+<tr>
     <td><CopyableCode code="getVersionOperationMetadata" /></td>
     <td><code>object</code></td>
     <td> (id: GetVersionOperationMetadata)</td>
@@ -207,8 +212,8 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_version"><CopyableCode code="get_version" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-reservationsId"><code>reservationsId</code></a>, <a href="#parameter-reservationBlocksId"><code>reservationBlocksId</code></a>, <a href="#parameter-reservationSubBlock"><code>reservationSubBlock</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-reservations_id"><code>reservations_id</code></a>, <a href="#parameter-reservation_blocks_id"><code>reservation_blocks_id</code></a>, <a href="#parameter-reservation_sub_block"><code>reservation_sub_block</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Allows customers to get SBOM versions of a reservation subBlock.</td>
 </tr>
 </tbody>
@@ -230,32 +235,32 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-reservationBlocksId">
-    <td><CopyableCode code="reservationBlocksId" /></td>
+<tr id="parameter-reservation_blocks_id">
+    <td><CopyableCode code="reservation_blocks_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: reservationBlocksId)</td>
 </tr>
-<tr id="parameter-reservationSubBlock">
-    <td><CopyableCode code="reservationSubBlock" /></td>
+<tr id="parameter-reservation_sub_block">
+    <td><CopyableCode code="reservation_sub_block" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: reservationSubBlock)</td>
 </tr>
-<tr id="parameter-reservationsId">
-    <td><CopyableCode code="reservationsId" /></td>
+<tr id="parameter-reservations_id">
+    <td><CopyableCode code="reservations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: reservationsId)</td>
 </tr>
 <tr id="parameter-zone">
     <td><CopyableCode code="zone" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
 </tbody>
 </table>
@@ -281,6 +286,7 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -302,12 +308,12 @@ user,
 warnings,
 zone
 FROM google.compute.reservation_sub_blocks_version
-WHERE project = '{{ project }}' -- required
-AND zone = '{{ zone }}' -- required
-AND reservationsId = '{{ reservationsId }}' -- required
-AND reservationBlocksId = '{{ reservationBlocksId }}' -- required
-AND reservationSubBlock = '{{ reservationSubBlock }}' -- required
-AND requestId = '{{ requestId }}'
+WHERE zone = '{{ zone }}' -- required
+AND reservations_id = '{{ reservations_id }}' -- required
+AND reservation_blocks_id = '{{ reservation_blocks_id }}' -- required
+AND reservation_sub_block = '{{ reservation_sub_block }}' -- required
+AND project = '{{ project }}' -- required
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>

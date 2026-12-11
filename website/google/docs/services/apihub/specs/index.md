@@ -76,6 +76,11 @@ The following fields are returned by `SELECT` queries:
     <td>Output only. The time at which the spec was created.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="deployments" /></td>
+    <td><code>array</code></td>
+    <td>Optional. The deployments linked directly to this spec. Format is `projects/&#123;project&#125;/locations/&#123;location&#125;/deployments/&#123;deployment&#125;`</td>
+</tr>
+<tr>
     <td><CopyableCode code="details" /></td>
     <td><code>object</code></td>
     <td>Output only. Details parsed from the spec. (id: GoogleCloudApihubV1SpecDetails)</td>
@@ -160,6 +165,11 @@ The following fields are returned by `SELECT` queries:
     <td>Output only. The time at which the spec was created.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="deployments" /></td>
+    <td><code>array</code></td>
+    <td>Optional. The deployments linked directly to this spec. Format is `projects/&#123;project&#125;/locations/&#123;location&#125;/deployments/&#123;deployment&#125;`</td>
+</tr>
+<tr>
     <td><CopyableCode code="details" /></td>
     <td><code>object</code></td>
     <td>Output only. Details parsed from the spec. (id: GoogleCloudApihubV1SpecDetails)</td>
@@ -227,42 +237,42 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-apisId"><code>apisId</code></a>, <a href="#parameter-versionsId"><code>versionsId</code></a>, <a href="#parameter-specsId"><code>specsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-apis_id"><code>apis_id</code></a>, <a href="#parameter-versions_id"><code>versions_id</code></a>, <a href="#parameter-specs_id"><code>specs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Get details about the information parsed from a spec. Note that this method does not return the raw spec contents. Use GetSpecContents method to retrieve the same.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-apisId"><code>apisId</code></a>, <a href="#parameter-versionsId"><code>versionsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-apis_id"><code>apis_id</code></a>, <a href="#parameter-versions_id"><code>versions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>List specs corresponding to a particular API resource.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-apisId"><code>apisId</code></a>, <a href="#parameter-versionsId"><code>versionsId</code></a></td>
-    <td><a href="#parameter-specId"><code>specId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-apis_id"><code>apis_id</code></a>, <a href="#parameter-versions_id"><code>versions_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-spec_id"><code>spec_id</code></a></td>
     <td>Add a spec to an API version in the API hub. Multiple specs can be added to an API version. Note, while adding a spec, at least one of `contents` or `source_uri` must be provided. If `contents` is provided, then `spec_type` must also be provided. On adding a spec with contents to the version, the operations present in it will be added to the version.Note that the file contents in the spec should be of the same type as defined in the `projects/&#123;project&#125;/locations/&#123;location&#125;/attributes/system-spec-type` attribute associated with spec resource. Note that specs of various types can be uploaded, however parsing of details is supported for OpenAPI spec currently. In order to access the information parsed from the spec, use the GetSpec method. In order to access the raw contents for a particular spec, use the GetSpecContents method. In order to access the operations parsed from the spec, use the ListAPIOperations method.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-apisId"><code>apisId</code></a>, <a href="#parameter-versionsId"><code>versionsId</code></a>, <a href="#parameter-specsId"><code>specsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-apis_id"><code>apis_id</code></a>, <a href="#parameter-versions_id"><code>versions_id</code></a>, <a href="#parameter-specs_id"><code>specs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Update spec. The following fields in the spec can be updated: * display_name * source_uri * lint_response * attributes * contents * spec_type In case of an OAS spec, updating spec contents can lead to: 1. Creation, deletion and update of operations. 2. Creation, deletion and update of definitions. 3. Update of other info parsed out from the new spec. In case of contents or source_uri being present in update mask, spec_type must also be present. Also, spec_type can not be present in update mask if contents or source_uri is not present. The update_mask should be used to specify the fields being updated.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-apisId"><code>apisId</code></a>, <a href="#parameter-versionsId"><code>versionsId</code></a>, <a href="#parameter-specsId"><code>specsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-apis_id"><code>apis_id</code></a>, <a href="#parameter-versions_id"><code>versions_id</code></a>, <a href="#parameter-specs_id"><code>specs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
-    <td>Delete a spec. Deleting a spec will also delete the associated operations from the version.</td>
+    <td>Delete a spec. Deleting a spec will also delete the associated operations from the version and remove any links between the spec and deployments.</td>
 </tr>
 <tr>
     <td><a href="#lint"><CopyableCode code="lint" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-apisId"><code>apisId</code></a>, <a href="#parameter-versionsId"><code>versionsId</code></a>, <a href="#parameter-specsId"><code>specsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-apisId"><code>apisId</code></a>, <a href="#parameter-versionsId"><code>versionsId</code></a>, <a href="#parameter-specsId"><code>specsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Lints the requested spec and updates the corresponding API Spec with the lint response. This lint response will be available in all subsequent Get and List Spec calls to Core service.</td>
 </tr>
@@ -287,50 +297,70 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-apis_id">
+    <td><CopyableCode code="apis_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: apisId)</td>
+</tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-specsId">
     <td><CopyableCode code="specsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-specs_id">
+    <td><CopyableCode code="specs_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: specsId)</td>
+</tr>
 <tr id="parameter-versionsId">
     <td><CopyableCode code="versionsId" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-versions_id">
+    <td><CopyableCode code="versions_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: versionsId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-specId">
-    <td><CopyableCode code="specId" /></td>
+<tr id="parameter-spec_id">
+    <td><CopyableCode code="spec_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: specId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -355,6 +385,7 @@ additionalSpecContents,
 attributes,
 contents,
 createTime,
+deployments,
 details,
 displayName,
 documentation,
@@ -365,11 +396,11 @@ sourceUri,
 specType,
 updateTime
 FROM google.apihub.specs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND apisId = '{{ apisId }}' -- required
-AND versionsId = '{{ versionsId }}' -- required
-AND specsId = '{{ specsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND apis_id = '{{ apis_id }}' -- required
+AND versions_id = '{{ versions_id }}' -- required
+AND specs_id = '{{ specs_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -384,6 +415,7 @@ additionalSpecContents,
 attributes,
 contents,
 createTime,
+deployments,
 details,
 displayName,
 documentation,
@@ -394,13 +426,13 @@ sourceUri,
 specType,
 updateTime
 FROM google.apihub.specs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND apisId = '{{ apisId }}' -- required
-AND versionsId = '{{ versionsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND apis_id = '{{ apis_id }}' -- required
+AND versions_id = '{{ versions_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -424,6 +456,7 @@ Add a spec to an API version in the API hub. Multiple specs can be added to an A
 INSERT INTO google.apihub.specs (
 data__attributes,
 data__contents,
+data__deployments,
 data__displayName,
 data__documentation,
 data__lintResponse,
@@ -431,15 +464,16 @@ data__name,
 data__parsingMode,
 data__sourceUri,
 data__specType,
+locations_id,
+apis_id,
+versions_id,
 projectsId,
-locationsId,
-apisId,
-versionsId,
-specId
+spec_id
 )
 SELECT 
 '{{ attributes }}',
 '{{ contents }}',
+'{{ deployments }}',
 '{{ displayName }}',
 '{{ documentation }}',
 '{{ lintResponse }}',
@@ -447,17 +481,18 @@ SELECT
 '{{ parsingMode }}',
 '{{ sourceUri }}',
 '{{ specType }}',
+'{{ locations_id }}',
+'{{ apis_id }}',
+'{{ versions_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ apisId }}',
-'{{ versionsId }}',
-'{{ specId }}'
+'{{ spec_id }}'
 RETURNING
 name,
 additionalSpecContents,
 attributes,
 contents,
 createTime,
+deployments,
 details,
 displayName,
 documentation,
@@ -475,17 +510,17 @@ updateTime
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: specs
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the specs resource.
+    - name: apis_id
+      value: "{{ apis_id }}"
+      description: Required parameter for the specs resource.
+    - name: versions_id
+      value: "{{ versions_id }}"
+      description: Required parameter for the specs resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the specs resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the specs resource.
-    - name: apisId
-      value: "{{ apisId }}"
-      description: Required parameter for the specs resource.
-    - name: versionsId
-      value: "{{ versionsId }}"
       description: Required parameter for the specs resource.
     - name: attributes
       value: "{{ attributes }}"
@@ -497,6 +532,11 @@ updateTime
       value:
         contents: "{{ contents }}"
         mimeType: "{{ mimeType }}"
+    - name: deployments
+      value:
+        - "{{ deployments }}"
+      description: |
+        Optional. The deployments linked directly to this spec. Format is \`projects/{project}/locations/{location}/deployments/{deployment}\`
     - name: displayName
       value: "{{ displayName }}"
       description: |
@@ -562,8 +602,8 @@ updateTime
         uriValues:
           values:
             - "{{ values }}"
-    - name: specId
-      value: "{{ specId }}"
+    - name: spec_id
+      value: "{{ spec_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -587,6 +627,7 @@ UPDATE google.apihub.specs
 SET 
 data__attributes = '{{ attributes }}',
 data__contents = '{{ contents }}',
+data__deployments = '{{ deployments }}',
 data__displayName = '{{ displayName }}',
 data__documentation = '{{ documentation }}',
 data__lintResponse = '{{ lintResponse }}',
@@ -595,18 +636,19 @@ data__parsingMode = '{{ parsingMode }}',
 data__sourceUri = '{{ sourceUri }}',
 data__specType = '{{ specType }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND apisId = '{{ apisId }}' --required
-AND versionsId = '{{ versionsId }}' --required
-AND specsId = '{{ specsId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND apis_id = '{{ apis_id }}' --required
+AND versions_id = '{{ versions_id }}' --required
+AND specs_id = '{{ specs_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 additionalSpecContents,
 attributes,
 contents,
 createTime,
+deployments,
 details,
 displayName,
 documentation,
@@ -631,15 +673,15 @@ updateTime;
 >
 <TabItem value="delete">
 
-Delete a spec. Deleting a spec will also delete the associated operations from the version.
+Delete a spec. Deleting a spec will also delete the associated operations from the version and remove any links between the spec and deployments.
 
 ```sql
 DELETE FROM google.apihub.specs
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND apisId = '{{ apisId }}' --required
-AND versionsId = '{{ versionsId }}' --required
-AND specsId = '{{ specsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND apis_id = '{{ apis_id }}' --required
+AND versions_id = '{{ versions_id }}' --required
+AND specs_id = '{{ specs_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -647,6 +689,8 @@ AND specsId = '{{ specsId }}' --required
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="lint"
@@ -660,11 +704,11 @@ Lints the requested spec and updates the corresponding API Spec with the lint re
 
 ```sql
 EXEC google.apihub.specs.lint 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @apisId='{{ apisId }}' --required, 
 @versionsId='{{ versionsId }}' --required, 
-@specsId='{{ specsId }}' --required
+@specsId='{{ specsId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>

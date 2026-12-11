@@ -162,42 +162,42 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#folders_locations_replays_get"><CopyableCode code="folders_locations_replays_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-replaysId"><code>replaysId</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-replays_id"><code>replays_id</code></a></td>
     <td></td>
     <td>Gets the specified Replay. Each `Replay` is available for at least 7 days.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_replays_get"><CopyableCode code="organizations_locations_replays_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-replaysId"><code>replaysId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-replays_id"><code>replays_id</code></a></td>
     <td></td>
     <td>Gets the specified Replay. Each `Replay` is available for at least 7 days.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_replays_get"><CopyableCode code="projects_locations_replays_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-replaysId"><code>replaysId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-replays_id"><code>replays_id</code></a></td>
     <td></td>
     <td>Gets the specified Replay. Each `Replay` is available for at least 7 days.</td>
 </tr>
 <tr>
     <td><a href="#folders_locations_replays_create"><CopyableCode code="folders_locations_replays_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
     <td></td>
     <td>Creates and starts a Replay using the given ReplayConfig.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_replays_create"><CopyableCode code="organizations_locations_replays_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
     <td></td>
     <td>Creates and starts a Replay using the given ReplayConfig.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_replays_create"><CopyableCode code="projects_locations_replays_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
     <td></td>
     <td>Creates and starts a Replay using the given ReplayConfig.</td>
 </tr>
@@ -217,30 +217,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-foldersId">
-    <td><CopyableCode code="foldersId" /></td>
+<tr id="parameter-folders_id">
+    <td><CopyableCode code="folders_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: foldersId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
 </tr>
-<tr id="parameter-replaysId">
-    <td><CopyableCode code="replaysId" /></td>
+<tr id="parameter-replays_id">
+    <td><CopyableCode code="replays_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: replaysId)</td>
 </tr>
 </tbody>
 </table>
@@ -266,9 +266,9 @@ config,
 resultsSummary,
 state
 FROM google.policysimulator.replays
-WHERE foldersId = '{{ foldersId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND replaysId = '{{ replaysId }}' -- required
+WHERE folders_id = '{{ folders_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND replays_id = '{{ replays_id }}' -- required
 ;
 ```
 </TabItem>
@@ -283,9 +283,9 @@ config,
 resultsSummary,
 state
 FROM google.policysimulator.replays
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND replaysId = '{{ replaysId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND replays_id = '{{ replays_id }}' -- required
 ;
 ```
 </TabItem>
@@ -300,9 +300,9 @@ config,
 resultsSummary,
 state
 FROM google.policysimulator.replays
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND replaysId = '{{ replaysId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND replays_id = '{{ replays_id }}' -- required
 ;
 ```
 </TabItem>
@@ -327,13 +327,13 @@ Creates and starts a Replay using the given ReplayConfig.
 ```sql
 INSERT INTO google.policysimulator.replays (
 data__config,
-foldersId,
-locationsId
+folders_id,
+locations_id
 )
 SELECT 
 '{{ config }}',
-'{{ foldersId }}',
-'{{ locationsId }}'
+'{{ folders_id }}',
+'{{ locations_id }}'
 RETURNING
 name,
 done,
@@ -350,13 +350,13 @@ Creates and starts a Replay using the given ReplayConfig.
 ```sql
 INSERT INTO google.policysimulator.replays (
 data__config,
-organizationsId,
-locationsId
+organizations_id,
+locations_id
 )
 SELECT 
 '{{ config }}',
-'{{ organizationsId }}',
-'{{ locationsId }}'
+'{{ organizations_id }}',
+'{{ locations_id }}'
 RETURNING
 name,
 done,
@@ -373,13 +373,13 @@ Creates and starts a Replay using the given ReplayConfig.
 ```sql
 INSERT INTO google.policysimulator.replays (
 data__config,
-projectsId,
-locationsId
+projects_id,
+locations_id
 )
 SELECT 
 '{{ config }}',
-'{{ projectsId }}',
-'{{ locationsId }}'
+'{{ projects_id }}',
+'{{ locations_id }}'
 RETURNING
 name,
 done,
@@ -394,17 +394,17 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: replays
   props:
-    - name: foldersId
-      value: "{{ foldersId }}"
+    - name: folders_id
+      value: "{{ folders_id }}"
       description: Required parameter for the replays resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
+    - name: locations_id
+      value: "{{ locations_id }}"
       description: Required parameter for the replays resource.
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the replays resource.
-    - name: projectsId
-      value: "{{ projectsId }}"
+    - name: projects_id
+      value: "{{ projects_id }}"
       description: Required parameter for the replays resource.
     - name: config
       description: |

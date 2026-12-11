@@ -147,28 +147,42 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-appsId"><code>appsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a></td>
+    <td><a href="#parameter-apps_id"><code>apps_id</code></a>, <a href="#parameter-services_id"><code>services_id</code></a></td>
     <td></td>
     <td>Gets the current configuration of the specified service.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-appsId"><code>appsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-apps_id"><code>apps_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all the services in the application.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-applicationsId"><code>applicationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a></td>
-    <td><a href="#parameter-migrateTraffic"><code>migrateTraffic</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-applications_id"><code>applications_id</code></a>, <a href="#parameter-services_id"><code>services_id</code></a></td>
+    <td><a href="#parameter-migrate_traffic"><code>migrate_traffic</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
+    <td>Updates the configuration of the specified service.</td>
+</tr>
+<tr>
+    <td><a href="#apps_services_patch"><CopyableCode code="apps_services_patch" /></a></td>
+    <td><CopyableCode code="update" /></td>
+    <td><a href="#parameter-apps_id"><code>apps_id</code></a>, <a href="#parameter-services_id"><code>services_id</code></a></td>
+    <td><a href="#parameter-migrate_traffic"><code>migrate_traffic</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates the configuration of the specified service.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-applicationsId"><code>applicationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-applications_id"><code>applications_id</code></a>, <a href="#parameter-services_id"><code>services_id</code></a></td>
+    <td></td>
+    <td>Deletes the specified service and all enclosed versions.</td>
+</tr>
+<tr>
+    <td><a href="#apps_services_delete"><CopyableCode code="apps_services_delete" /></a></td>
+    <td><CopyableCode code="delete" /></td>
+    <td><a href="#parameter-apps_id"><code>apps_id</code></a>, <a href="#parameter-services_id"><code>services_id</code></a></td>
     <td></td>
     <td>Deletes the specified service and all enclosed versions.</td>
 </tr>
@@ -188,50 +202,50 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-applicationsId">
-    <td><CopyableCode code="applicationsId" /></td>
+<tr id="parameter-applications_id">
+    <td><CopyableCode code="applications_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: applicationsId)</td>
 </tr>
-<tr id="parameter-appsId">
-    <td><CopyableCode code="appsId" /></td>
+<tr id="parameter-apps_id">
+    <td><CopyableCode code="apps_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: appsId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
 </tr>
-<tr id="parameter-servicesId">
-    <td><CopyableCode code="servicesId" /></td>
+<tr id="parameter-services_id">
+    <td><CopyableCode code="services_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: servicesId)</td>
 </tr>
-<tr id="parameter-migrateTraffic">
-    <td><CopyableCode code="migrateTraffic" /></td>
+<tr id="parameter-migrate_traffic">
+    <td><CopyableCode code="migrate_traffic" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: migrateTraffic)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -258,8 +272,8 @@ labels,
 networkSettings,
 split
 FROM google.appengine.services
-WHERE appsId = '{{ appsId }}' -- required
-AND servicesId = '{{ servicesId }}' -- required
+WHERE apps_id = '{{ apps_id }}' -- required
+AND services_id = '{{ services_id }}' -- required
 ;
 ```
 </TabItem>
@@ -276,9 +290,9 @@ labels,
 networkSettings,
 split
 FROM google.appengine.services
-WHERE appsId = '{{ appsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE apps_id = '{{ apps_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -290,7 +304,8 @@ AND pageToken = '{{ pageToken }}'
 <Tabs
     defaultValue="patch"
     values={[
-        { label: 'patch', value: 'patch' }
+        { label: 'patch', value: 'patch' },
+        { label: 'apps_services_patch', value: 'apps_services_patch' }
     ]}
 >
 <TabItem value="patch">
@@ -305,12 +320,36 @@ data__labels = '{{ labels }}',
 data__networkSettings = '{{ networkSettings }}',
 data__split = '{{ split }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND applicationsId = '{{ applicationsId }}' --required
-AND servicesId = '{{ servicesId }}' --required
-AND migrateTraffic = {{ migrateTraffic}}
-AND updateMask = '{{ updateMask}}'
+projects_id = '{{ projects_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND applications_id = '{{ applications_id }}' --required
+AND services_id = '{{ services_id }}' --required
+AND migrate_traffic = {{ migrate_traffic}}
+AND update_mask = '{{ update_mask}}'
+RETURNING
+name,
+done,
+error,
+metadata,
+response;
+```
+</TabItem>
+<TabItem value="apps_services_patch">
+
+Updates the configuration of the specified service.
+
+```sql
+UPDATE google.appengine.services
+SET 
+data__generatedCustomerMetadata = '{{ generatedCustomerMetadata }}',
+data__labels = '{{ labels }}',
+data__networkSettings = '{{ networkSettings }}',
+data__split = '{{ split }}'
+WHERE 
+apps_id = '{{ apps_id }}' --required
+AND services_id = '{{ services_id }}' --required
+AND migrate_traffic = {{ migrate_traffic}}
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -327,7 +366,8 @@ response;
 <Tabs
     defaultValue="delete"
     values={[
-        { label: 'delete', value: 'delete' }
+        { label: 'delete', value: 'delete' },
+        { label: 'apps_services_delete', value: 'apps_services_delete' }
     ]}
 >
 <TabItem value="delete">
@@ -336,10 +376,21 @@ Deletes the specified service and all enclosed versions.
 
 ```sql
 DELETE FROM google.appengine.services
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND applicationsId = '{{ applicationsId }}' --required
-AND servicesId = '{{ servicesId }}' --required
+WHERE projects_id = '{{ projects_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND applications_id = '{{ applications_id }}' --required
+AND services_id = '{{ services_id }}' --required
+;
+```
+</TabItem>
+<TabItem value="apps_services_delete">
+
+Deletes the specified service and all enclosed versions.
+
+```sql
+DELETE FROM google.appengine.services
+WHERE apps_id = '{{ apps_id }}' --required
+AND services_id = '{{ services_id }}' --required
 ;
 ```
 </TabItem>

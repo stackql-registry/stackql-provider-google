@@ -73,7 +73,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="signatureRrdatas" /></td>
     <td><code>array</code></td>
-    <td>As defined in RFC 4034 (section 3.2).</td>
+    <td></td>
 </tr>
 <tr>
     <td><CopyableCode code="ttl" /></td>
@@ -122,7 +122,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="signatureRrdatas" /></td>
     <td><code>array</code></td>
-    <td>As defined in RFC 4034 (section 3.2).</td>
+    <td></td>
 </tr>
 <tr>
     <td><CopyableCode code="ttl" /></td>
@@ -157,36 +157,36 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-managedZone"><code>managedZone</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-type"><code>type</code></a></td>
-    <td><a href="#parameter-clientOperationId"><code>clientOperationId</code></a></td>
+    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-managed_zone"><code>managed_zone</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-type"><code>type</code></a></td>
+    <td><a href="#parameter-client_operation_id"><code>client_operation_id</code></a></td>
     <td>Fetches the representation of an existing ResourceRecordSet.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-managedZone"><code>managedZone</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-type"><code>type</code></a></td>
+    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-managed_zone"><code>managed_zone</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-type"><code>type</code></a></td>
     <td>Enumerates ResourceRecordSets that you have created but not yet deleted.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-managedZone"><code>managedZone</code></a></td>
-    <td><a href="#parameter-clientOperationId"><code>clientOperationId</code></a></td>
+    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-managed_zone"><code>managed_zone</code></a></td>
+    <td><a href="#parameter-client_operation_id"><code>client_operation_id</code></a></td>
     <td>Creates a new ResourceRecordSet.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-managedZone"><code>managedZone</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-type"><code>type</code></a></td>
-    <td><a href="#parameter-clientOperationId"><code>clientOperationId</code></a></td>
+    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-managed_zone"><code>managed_zone</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-type"><code>type</code></a></td>
+    <td><a href="#parameter-client_operation_id"><code>client_operation_id</code></a></td>
     <td>Applies a partial update to an existing ResourceRecordSet.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-managedZone"><code>managedZone</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-type"><code>type</code></a></td>
-    <td><a href="#parameter-clientOperationId"><code>clientOperationId</code></a></td>
+    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-managed_zone"><code>managed_zone</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-type"><code>type</code></a></td>
+    <td><a href="#parameter-client_operation_id"><code>client_operation_id</code></a></td>
     <td>Deletes a previously created ResourceRecordSet.</td>
 </tr>
 </tbody>
@@ -205,10 +205,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-managedZone">
-    <td><CopyableCode code="managedZone" /></td>
+<tr id="parameter-managed_zone">
+    <td><CopyableCode code="managed_zone" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: managedZone)</td>
 </tr>
 <tr id="parameter-name">
     <td><CopyableCode code="name" /></td>
@@ -225,30 +225,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-clientOperationId">
-    <td><CopyableCode code="clientOperationId" /></td>
+<tr id="parameter-client_operation_id">
+    <td><CopyableCode code="client_operation_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: clientOperationId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: maxResults)</td>
 </tr>
 <tr id="parameter-name">
     <td><CopyableCode code="name" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 <tr id="parameter-type">
     <td><CopyableCode code="type" /></td>
@@ -282,10 +282,10 @@ ttl,
 type
 FROM google.dns.resource_record_sets
 WHERE project = '{{ project }}' -- required
-AND managedZone = '{{ managedZone }}' -- required
+AND managed_zone = '{{ managed_zone }}' -- required
 AND name = '{{ name }}' -- required
 AND type = '{{ type }}' -- required
-AND clientOperationId = '{{ clientOperationId }}'
+AND client_operation_id = '{{ client_operation_id }}'
 ;
 ```
 </TabItem>
@@ -304,11 +304,11 @@ ttl,
 type
 FROM google.dns.resource_record_sets
 WHERE project = '{{ project }}' -- required
-AND managedZone = '{{ managedZone }}' -- required
+AND managed_zone = '{{ managed_zone }}' -- required
 AND filter = '{{ filter }}'
-AND maxResults = '{{ maxResults }}'
+AND max_results = '{{ max_results }}'
 AND name = '{{ name }}'
-AND pageToken = '{{ pageToken }}'
+AND page_token = '{{ page_token }}'
 AND type = '{{ type }}'
 ;
 ```
@@ -331,7 +331,6 @@ Creates a new ResourceRecordSet.
 
 ```sql
 INSERT INTO google.dns.resource_record_sets (
-data__kind,
 data__name,
 data__routingPolicy,
 data__rrdatas,
@@ -339,11 +338,10 @@ data__signatureRrdatas,
 data__ttl,
 data__type,
 project,
-managedZone,
-clientOperationId
+managed_zone,
+client_operation_id
 )
 SELECT 
-'{{ kind }}',
 '{{ name }}',
 '{{ routingPolicy }}',
 '{{ rrdatas }}',
@@ -351,8 +349,8 @@ SELECT
 {{ ttl }},
 '{{ type }}',
 '{{ project }}',
-'{{ managedZone }}',
-'{{ clientOperationId }}'
+'{{ managed_zone }}',
+'{{ client_operation_id }}'
 RETURNING
 name,
 kind,
@@ -372,12 +370,9 @@ type
     - name: project
       value: "{{ project }}"
       description: Required parameter for the resource_record_sets resource.
-    - name: managedZone
-      value: "{{ managedZone }}"
+    - name: managed_zone
+      value: "{{ managed_zone }}"
       description: Required parameter for the resource_record_sets resource.
-    - name: kind
-      value: "{{ kind }}"
-      default: dns#resourceRecordSet
     - name: name
       value: "{{ name }}"
       description: |
@@ -461,8 +456,6 @@ type
     - name: signatureRrdatas
       value:
         - "{{ signatureRrdatas }}"
-      description: |
-        As defined in RFC 4034 (section 3.2).
     - name: ttl
       value: {{ ttl }}
       description: |
@@ -471,8 +464,8 @@ type
       value: "{{ type }}"
       description: |
         The identifier of a supported record type. See the list of Supported DNS record types.
-    - name: clientOperationId
-      value: "{{ clientOperationId }}"
+    - name: client_operation_id
+      value: "{{ client_operation_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -494,7 +487,6 @@ Applies a partial update to an existing ResourceRecordSet.
 ```sql
 UPDATE google.dns.resource_record_sets
 SET 
-data__kind = '{{ kind }}',
 data__name = '{{ name }}',
 data__routingPolicy = '{{ routingPolicy }}',
 data__rrdatas = '{{ rrdatas }}',
@@ -503,10 +495,10 @@ data__ttl = {{ ttl }},
 data__type = '{{ type }}'
 WHERE 
 project = '{{ project }}' --required
-AND managedZone = '{{ managedZone }}' --required
+AND managed_zone = '{{ managed_zone }}' --required
 AND name = '{{ name }}' --required
 AND type = '{{ type }}' --required
-AND clientOperationId = '{{ clientOperationId}}'
+AND client_operation_id = '{{ client_operation_id}}'
 RETURNING
 name,
 kind,
@@ -535,10 +527,10 @@ Deletes a previously created ResourceRecordSet.
 ```sql
 DELETE FROM google.dns.resource_record_sets
 WHERE project = '{{ project }}' --required
-AND managedZone = '{{ managedZone }}' --required
+AND managed_zone = '{{ managed_zone }}' --required
 AND name = '{{ name }}' --required
 AND type = '{{ type }}' --required
-AND clientOperationId = '{{ clientOperationId }}'
+AND client_operation_id = '{{ client_operation_id }}'
 ;
 ```
 </TabItem>

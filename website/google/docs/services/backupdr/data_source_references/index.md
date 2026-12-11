@@ -36,7 +36,6 @@ The following fields are returned by `SELECT` queries:
     defaultValue="get"
     values={[
         { label: 'get', value: 'get' },
-        { label: 'fetch_for_resource_type', value: 'fetch_for_resource_type' },
         { label: 'list', value: 'list' }
     ]}
 >
@@ -74,7 +73,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="dataSourceBackupConfigState" /></td>
     <td><code>string</code></td>
-    <td>Output only. The backup configuration state of the DataSource. (BACKUP_CONFIG_STATE_UNSPECIFIED, ACTIVE, PASSIVE)</td>
+    <td>Output only. The backup configuration state of the DataSource. (BACKUP_CONFIG_STATE_UNSPECIFIED, ACTIVE, PASSIVE, PAUSED)</td>
 </tr>
 <tr>
     <td><CopyableCode code="dataSourceBackupCount" /></td>
@@ -90,30 +89,6 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="totalStoredBytes" /></td>
     <td><code>string (int64)</code></td>
     <td>Output only. Total size of the storage used by all backup resources for the referenced datasource.</td>
-</tr>
-</tbody>
-</table>
-</TabItem>
-<TabItem value="fetch_for_resource_type">
-
-<table>
-<thead>
-    <tr>
-    <th>Name</th>
-    <th>Datatype</th>
-    <th>Description</th>
-    </tr>
-</thead>
-<tbody>
-<tr>
-    <td><CopyableCode code="dataSourceReferences" /></td>
-    <td><code>array</code></td>
-    <td>The DataSourceReferences from the specified parent.</td>
-</tr>
-<tr>
-    <td><CopyableCode code="nextPageToken" /></td>
-    <td><code>string</code></td>
-    <td>A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages.</td>
 </tr>
 </tbody>
 </table>
@@ -152,7 +127,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="dataSourceBackupConfigState" /></td>
     <td><code>string</code></td>
-    <td>Output only. The backup configuration state of the DataSource. (BACKUP_CONFIG_STATE_UNSPECIFIED, ACTIVE, PASSIVE)</td>
+    <td>Output only. The backup configuration state of the DataSource. (BACKUP_CONFIG_STATE_UNSPECIFIED, ACTIVE, PASSIVE, PAUSED)</td>
 </tr>
 <tr>
     <td><CopyableCode code="dataSourceBackupCount" /></td>
@@ -192,23 +167,23 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-dataSourceReferencesId"><code>dataSourceReferencesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-data_source_references_id"><code>data_source_references_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets details of a single DataSourceReference.</td>
 </tr>
 <tr>
-    <td><a href="#fetch_for_resource_type"><CopyableCode code="fetch_for_resource_type" /></a></td>
-    <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-resourceType"><code>resourceType</code></a></td>
-    <td>Fetch DataSourceReferences for a given project, location and resource type.</td>
-</tr>
-<tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists DataSourceReferences for a given project and location.</td>
+</tr>
+<tr>
+    <td><a href="#fetch_for_resource_type"><CopyableCode code="fetch_for_resource_type" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-resourceType"><code>resourceType</code></a></td>
+    <td>Fetch DataSourceReferences for a given project, location and resource type.</td>
 </tr>
 </tbody>
 </table>
@@ -226,20 +201,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-dataSourceReferencesId">
-    <td><CopyableCode code="dataSourceReferencesId" /></td>
+<tr id="parameter-data_source_references_id">
+    <td><CopyableCode code="data_source_references_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: dataSourceReferencesId)</td>
 </tr>
 <tr id="parameter-locationsId">
     <td><CopyableCode code="locationsId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: locationsId)</td>
+</tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
@@ -251,6 +231,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
+    <td><code>string</code></td>
+    <td> (wire: orderBy)</td>
+</tr>
 <tr id="parameter-pageSize">
     <td><CopyableCode code="pageSize" /></td>
     <td><code>integer (int32)</code></td>
@@ -260,6 +245,16 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><CopyableCode code="pageToken" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
+    <td><code>integer (int32)</code></td>
+    <td> (wire: pageSize)</td>
+</tr>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
+    <td><code>string</code></td>
+    <td> (wire: pageToken)</td>
 </tr>
 <tr id="parameter-resourceType">
     <td><CopyableCode code="resourceType" /></td>
@@ -275,7 +270,6 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     defaultValue="get"
     values={[
         { label: 'get', value: 'get' },
-        { label: 'fetch_for_resource_type', value: 'fetch_for_resource_type' },
         { label: 'list', value: 'list' }
     ]}
 >
@@ -294,28 +288,9 @@ dataSourceBackupCount,
 dataSourceGcpResourceInfo,
 totalStoredBytes
 FROM google.backupdr.data_source_references
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND dataSourceReferencesId = '{{ dataSourceReferencesId }}' -- required
-;
-```
-</TabItem>
-<TabItem value="fetch_for_resource_type">
-
-Fetch DataSourceReferences for a given project, location and resource type.
-
-```sql
-SELECT
-dataSourceReferences,
-nextPageToken
-FROM google.backupdr.data_source_references
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND resourceType = '{{ resourceType }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND data_source_references_id = '{{ data_source_references_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -334,12 +309,41 @@ dataSourceBackupCount,
 dataSourceGcpResourceInfo,
 totalStoredBytes
 FROM google.backupdr.data_source_references
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+;
+```
+</TabItem>
+</Tabs>
+
+
+## Lifecycle Methods
+
+EXEC variables use wire (API) names.
+
+<Tabs
+    defaultValue="fetch_for_resource_type"
+    values={[
+        { label: 'fetch_for_resource_type', value: 'fetch_for_resource_type' }
+    ]}
+>
+<TabItem value="fetch_for_resource_type">
+
+Fetch DataSourceReferences for a given project, location and resource type.
+
+```sql
+EXEC google.backupdr.data_source_references.fetch_for_resource_type 
+@locationsId='{{ locationsId }}' --required, 
+@projectsId='{{ projectsId }}' --required, 
+@filter='{{ filter }}', 
+@orderBy='{{ orderBy }}', 
+@pageSize='{{ pageSize }}', 
+@pageToken='{{ pageToken }}', 
+@resourceType='{{ resourceType }}'
 ;
 ```
 </TabItem>

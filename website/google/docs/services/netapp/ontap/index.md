@@ -53,28 +53,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#execute_ontap_delete"><CopyableCode code="execute_ontap_delete" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-storagePoolsId"><code>storagePoolsId</code></a>, <a href="#parameter-ontapId"><code>ontapId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-storagePoolsId"><code>storagePoolsId</code></a>, <a href="#parameter-ontapId"><code>ontapId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>`ExecuteOntapDelete` sends the ONTAP `DELETE` request to the `StoragePool` cluster.</td>
 </tr>
 <tr>
     <td><a href="#execute_ontap_get"><CopyableCode code="execute_ontap_get" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-storagePoolsId"><code>storagePoolsId</code></a>, <a href="#parameter-ontapId"><code>ontapId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-storagePoolsId"><code>storagePoolsId</code></a>, <a href="#parameter-ontapId"><code>ontapId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>`ExecuteOntapGet` sends the ONTAP `GET` request to the `StoragePool` cluster.</td>
 </tr>
 <tr>
     <td><a href="#execute_ontap_patch"><CopyableCode code="execute_ontap_patch" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-storagePoolsId"><code>storagePoolsId</code></a>, <a href="#parameter-ontapId"><code>ontapId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-storagePoolsId"><code>storagePoolsId</code></a>, <a href="#parameter-ontapId"><code>ontapId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>`ExecuteOntapPatch` sends the ONTAP `PATCH` request to the `StoragePool` cluster.</td>
 </tr>
 <tr>
     <td><a href="#execute_ontap_post"><CopyableCode code="execute_ontap_post" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-storagePoolsId"><code>storagePoolsId</code></a>, <a href="#parameter-ontapId"><code>ontapId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-storagePoolsId"><code>storagePoolsId</code></a>, <a href="#parameter-ontapId"><code>ontapId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>`ExecuteOntapPost` sends the ONTAP `POST` request to the `StoragePool` cluster.</td>
 </tr>
@@ -107,7 +107,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-storagePoolsId">
     <td><CopyableCode code="storagePoolsId" /></td>
@@ -118,6 +118,8 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 </table>
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="execute_ontap_delete"
@@ -134,10 +136,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 
 ```sql
 EXEC google.netapp.ontap.execute_ontap_delete 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @storagePoolsId='{{ storagePoolsId }}' --required, 
-@ontapId='{{ ontapId }}' --required
+@ontapId='{{ ontapId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -147,10 +149,10 @@ EXEC google.netapp.ontap.execute_ontap_delete
 
 ```sql
 EXEC google.netapp.ontap.execute_ontap_get 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @storagePoolsId='{{ storagePoolsId }}' --required, 
-@ontapId='{{ ontapId }}' --required
+@ontapId='{{ ontapId }}' --required, 
+@projectsId='{{ projectsId }}' --required
 ;
 ```
 </TabItem>
@@ -160,10 +162,10 @@ EXEC google.netapp.ontap.execute_ontap_get
 
 ```sql
 EXEC google.netapp.ontap.execute_ontap_patch 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @storagePoolsId='{{ storagePoolsId }}' --required, 
-@ontapId='{{ ontapId }}' --required 
+@ontapId='{{ ontapId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "body": "{{ body }}"
@@ -177,10 +179,10 @@ EXEC google.netapp.ontap.execute_ontap_patch
 
 ```sql
 EXEC google.netapp.ontap.execute_ontap_post 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
 @storagePoolsId='{{ storagePoolsId }}' --required, 
-@ontapId='{{ ontapId }}' --required 
+@ontapId='{{ ontapId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "body": "{{ body }}"

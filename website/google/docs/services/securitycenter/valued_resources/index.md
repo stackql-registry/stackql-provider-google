@@ -257,29 +257,29 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_simulations_attack_exposure_results_valued_resources_list"><CopyableCode code="organizations_simulations_attack_exposure_results_valued_resources_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-simulationsId"><code>simulationsId</code></a>, <a href="#parameter-attackExposureResultsId"><code>attackExposureResultsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-simulations_id"><code>simulations_id</code></a>, <a href="#parameter-attack_exposure_results_id"><code>attack_exposure_results_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#organizations_simulations_valued_resources_get"><CopyableCode code="organizations_simulations_valued_resources_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-simulationsId"><code>simulationsId</code></a>, <a href="#parameter-valuedResourcesId"><code>valuedResourcesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-simulations_id"><code>simulations_id</code></a>, <a href="#parameter-valued_resources_id"><code>valued_resources_id</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#organizations_simulations_valued_resources_list"><CopyableCode code="organizations_simulations_valued_resources_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-simulationsId"><code>simulationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-simulations_id"><code>simulations_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#organizations_valued_resources_list"><CopyableCode code="organizations_valued_resources_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-orderBy"><code>orderBy</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-order_by"><code>order_by</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td></td>
 </tr>
 </tbody>
@@ -298,45 +298,45 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-attackExposureResultsId">
-    <td><CopyableCode code="attackExposureResultsId" /></td>
+<tr id="parameter-attack_exposure_results_id">
+    <td><CopyableCode code="attack_exposure_results_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: attackExposureResultsId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
-<tr id="parameter-simulationsId">
-    <td><CopyableCode code="simulationsId" /></td>
+<tr id="parameter-simulations_id">
+    <td><CopyableCode code="simulations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: simulationsId)</td>
 </tr>
-<tr id="parameter-valuedResourcesId">
-    <td><CopyableCode code="valuedResourcesId" /></td>
+<tr id="parameter-valued_resources_id">
+    <td><CopyableCode code="valued_resources_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: valuedResourcesId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-orderBy">
-    <td><CopyableCode code="orderBy" /></td>
+<tr id="parameter-order_by">
+    <td><CopyableCode code="order_by" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: orderBy)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -366,13 +366,13 @@ resourceType,
 resourceValue,
 resourceValueConfigsUsed
 FROM google.securitycenter.valued_resources
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND simulationsId = '{{ simulationsId }}' -- required
-AND attackExposureResultsId = '{{ attackExposureResultsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND simulations_id = '{{ simulations_id }}' -- required
+AND attack_exposure_results_id = '{{ attack_exposure_results_id }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -390,9 +390,9 @@ resourceType,
 resourceValue,
 resourceValueConfigsUsed
 FROM google.securitycenter.valued_resources
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND simulationsId = '{{ simulationsId }}' -- required
-AND valuedResourcesId = '{{ valuedResourcesId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND simulations_id = '{{ simulations_id }}' -- required
+AND valued_resources_id = '{{ valued_resources_id }}' -- required
 ;
 ```
 </TabItem>
@@ -410,12 +410,12 @@ resourceType,
 resourceValue,
 resourceValueConfigsUsed
 FROM google.securitycenter.valued_resources
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND simulationsId = '{{ simulationsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND simulations_id = '{{ simulations_id }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -433,11 +433,11 @@ resourceType,
 resourceValue,
 resourceValueConfigsUsed
 FROM google.securitycenter.valued_resources
-WHERE organizationsId = '{{ organizationsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
 AND filter = '{{ filter }}'
-AND orderBy = '{{ orderBy }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND order_by = '{{ order_by }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>

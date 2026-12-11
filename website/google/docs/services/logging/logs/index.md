@@ -192,98 +192,98 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#billing_accounts_locations_buckets_views_logs_list"><CopyableCode code="billing_accounts_locations_buckets_views_logs_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-billingAccountsId"><code>billingAccountsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-bucketsId"><code>bucketsId</code></a>, <a href="#parameter-viewsId"><code>viewsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-resourceNames"><code>resourceNames</code></a></td>
+    <td><a href="#parameter-billing_accounts_id"><code>billing_accounts_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-buckets_id"><code>buckets_id</code></a>, <a href="#parameter-views_id"><code>views_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-resource_names"><code>resource_names</code></a></td>
     <td>Lists the logs in projects, organizations, folders, or billing accounts. Only logs that have entries are listed.</td>
 </tr>
 <tr>
     <td><a href="#folders_locations_buckets_views_logs_list"><CopyableCode code="folders_locations_buckets_views_logs_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-bucketsId"><code>bucketsId</code></a>, <a href="#parameter-viewsId"><code>viewsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-resourceNames"><code>resourceNames</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-buckets_id"><code>buckets_id</code></a>, <a href="#parameter-views_id"><code>views_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-resource_names"><code>resource_names</code></a></td>
     <td>Lists the logs in projects, organizations, folders, or billing accounts. Only logs that have entries are listed.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_buckets_views_logs_list"><CopyableCode code="organizations_locations_buckets_views_logs_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-bucketsId"><code>bucketsId</code></a>, <a href="#parameter-viewsId"><code>viewsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-resourceNames"><code>resourceNames</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-buckets_id"><code>buckets_id</code></a>, <a href="#parameter-views_id"><code>views_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-resource_names"><code>resource_names</code></a></td>
     <td>Lists the logs in projects, organizations, folders, or billing accounts. Only logs that have entries are listed.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_buckets_views_logs_list"><CopyableCode code="projects_locations_buckets_views_logs_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-bucketsId"><code>bucketsId</code></a>, <a href="#parameter-viewsId"><code>viewsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-resourceNames"><code>resourceNames</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-buckets_id"><code>buckets_id</code></a>, <a href="#parameter-views_id"><code>views_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-resource_names"><code>resource_names</code></a></td>
     <td>Lists the logs in projects, organizations, folders, or billing accounts. Only logs that have entries are listed.</td>
 </tr>
 <tr>
     <td><a href="#logs_list"><CopyableCode code="logs_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-parentType"><code>parentType</code></a>, <a href="#parameter-parent"><code>parent</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-resourceNames"><code>resourceNames</code></a></td>
+    <td><a href="#parameter-parent_type"><code>parent_type</code></a>, <a href="#parameter-parent"><code>parent</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-resource_names"><code>resource_names</code></a></td>
     <td>Lists the logs in projects, organizations, folders, or billing accounts. Only logs that have entries are listed.</td>
 </tr>
 <tr>
     <td><a href="#billing_accounts_logs_list"><CopyableCode code="billing_accounts_logs_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-billingAccountsId"><code>billingAccountsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-resourceNames"><code>resourceNames</code></a></td>
+    <td><a href="#parameter-billing_accounts_id"><code>billing_accounts_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-resource_names"><code>resource_names</code></a></td>
     <td>Lists the logs in projects, organizations, folders, or billing accounts. Only logs that have entries are listed.</td>
 </tr>
 <tr>
     <td><a href="#folders_logs_list"><CopyableCode code="folders_logs_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-resourceNames"><code>resourceNames</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-resource_names"><code>resource_names</code></a></td>
     <td>Lists the logs in projects, organizations, folders, or billing accounts. Only logs that have entries are listed.</td>
 </tr>
 <tr>
     <td><a href="#organizations_logs_list"><CopyableCode code="organizations_logs_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-resourceNames"><code>resourceNames</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-resource_names"><code>resource_names</code></a></td>
     <td>Lists the logs in projects, organizations, folders, or billing accounts. Only logs that have entries are listed.</td>
 </tr>
 <tr>
     <td><a href="#projects_logs_list"><CopyableCode code="projects_logs_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-resourceNames"><code>resourceNames</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-resource_names"><code>resource_names</code></a></td>
     <td>Lists the logs in projects, organizations, folders, or billing accounts. Only logs that have entries are listed.</td>
 </tr>
 <tr>
     <td><a href="#billing_accounts_logs_delete"><CopyableCode code="billing_accounts_logs_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-billingAccountsId"><code>billingAccountsId</code></a>, <a href="#parameter-logsId"><code>logsId</code></a></td>
+    <td><a href="#parameter-billing_accounts_id"><code>billing_accounts_id</code></a>, <a href="#parameter-logs_id"><code>logs_id</code></a></td>
     <td></td>
     <td>Deletes all the log entries in a log for the global _Default Log Bucket. The log reappears if it receives new entries. Log entries written shortly before the delete operation might not be deleted. Entries received after the delete operation with a timestamp before the operation will be deleted.</td>
 </tr>
 <tr>
     <td><a href="#folders_logs_delete"><CopyableCode code="folders_logs_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-logsId"><code>logsId</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-logs_id"><code>logs_id</code></a></td>
     <td></td>
     <td>Deletes all the log entries in a log for the global _Default Log Bucket. The log reappears if it receives new entries. Log entries written shortly before the delete operation might not be deleted. Entries received after the delete operation with a timestamp before the operation will be deleted.</td>
 </tr>
 <tr>
     <td><a href="#organizations_logs_delete"><CopyableCode code="organizations_logs_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-logsId"><code>logsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-logs_id"><code>logs_id</code></a></td>
     <td></td>
     <td>Deletes all the log entries in a log for the global _Default Log Bucket. The log reappears if it receives new entries. Log entries written shortly before the delete operation might not be deleted. Entries received after the delete operation with a timestamp before the operation will be deleted.</td>
 </tr>
 <tr>
     <td><a href="#projects_logs_delete"><CopyableCode code="projects_logs_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-logsId"><code>logsId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-logs_id"><code>logs_id</code></a></td>
     <td></td>
     <td>Deletes all the log entries in a log for the global _Default Log Bucket. The log reappears if it receives new entries. Log entries written shortly before the delete operation might not be deleted. Entries received after the delete operation with a timestamp before the operation will be deleted.</td>
 </tr>
 <tr>
     <td><a href="#logs_delete"><CopyableCode code="logs_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-logName"><code>logName</code></a></td>
+    <td><a href="#parameter-log_name"><code>log_name</code></a></td>
     <td></td>
     <td>Deletes all the log entries in a log for the global _Default Log Bucket. The log reappears if it receives new entries. Log entries written shortly before the delete operation might not be deleted. Entries received after the delete operation with a timestamp before the operation will be deleted.</td>
 </tr>
@@ -303,75 +303,75 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-billingAccountsId">
-    <td><CopyableCode code="billingAccountsId" /></td>
+<tr id="parameter-billing_accounts_id">
+    <td><CopyableCode code="billing_accounts_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: billingAccountsId)</td>
 </tr>
-<tr id="parameter-bucketsId">
-    <td><CopyableCode code="bucketsId" /></td>
+<tr id="parameter-buckets_id">
+    <td><CopyableCode code="buckets_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: bucketsId)</td>
 </tr>
-<tr id="parameter-foldersId">
-    <td><CopyableCode code="foldersId" /></td>
+<tr id="parameter-folders_id">
+    <td><CopyableCode code="folders_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: foldersId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
-<tr id="parameter-logName">
-    <td><CopyableCode code="logName" /></td>
+<tr id="parameter-log_name">
+    <td><CopyableCode code="log_name" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: logName)</td>
 </tr>
-<tr id="parameter-logsId">
-    <td><CopyableCode code="logsId" /></td>
+<tr id="parameter-logs_id">
+    <td><CopyableCode code="logs_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: logsId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
 <tr id="parameter-parent">
     <td><CopyableCode code="parent" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-parentType">
-    <td><CopyableCode code="parentType" /></td>
+<tr id="parameter-parent_type">
+    <td><CopyableCode code="parent_type" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: parentType)</td>
 </tr>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
 </tr>
-<tr id="parameter-viewsId">
-    <td><CopyableCode code="viewsId" /></td>
+<tr id="parameter-views_id">
+    <td><CopyableCode code="views_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: viewsId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-resourceNames">
-    <td><CopyableCode code="resourceNames" /></td>
+<tr id="parameter-resource_names">
+    <td><CopyableCode code="resource_names" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: resourceNames)</td>
 </tr>
 </tbody>
 </table>
@@ -400,13 +400,13 @@ Lists the logs in projects, organizations, folders, or billing accounts. Only lo
 SELECT
 *
 FROM google.logging.logs
-WHERE billingAccountsId = '{{ billingAccountsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND bucketsId = '{{ bucketsId }}' -- required
-AND viewsId = '{{ viewsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND resourceNames = '{{ resourceNames }}'
+WHERE billing_accounts_id = '{{ billing_accounts_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND buckets_id = '{{ buckets_id }}' -- required
+AND views_id = '{{ views_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND resource_names = '{{ resource_names }}'
 ;
 ```
 </TabItem>
@@ -418,13 +418,13 @@ Lists the logs in projects, organizations, folders, or billing accounts. Only lo
 SELECT
 *
 FROM google.logging.logs
-WHERE foldersId = '{{ foldersId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND bucketsId = '{{ bucketsId }}' -- required
-AND viewsId = '{{ viewsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND resourceNames = '{{ resourceNames }}'
+WHERE folders_id = '{{ folders_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND buckets_id = '{{ buckets_id }}' -- required
+AND views_id = '{{ views_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND resource_names = '{{ resource_names }}'
 ;
 ```
 </TabItem>
@@ -436,13 +436,13 @@ Lists the logs in projects, organizations, folders, or billing accounts. Only lo
 SELECT
 *
 FROM google.logging.logs
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND bucketsId = '{{ bucketsId }}' -- required
-AND viewsId = '{{ viewsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND resourceNames = '{{ resourceNames }}'
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND buckets_id = '{{ buckets_id }}' -- required
+AND views_id = '{{ views_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND resource_names = '{{ resource_names }}'
 ;
 ```
 </TabItem>
@@ -454,13 +454,13 @@ Lists the logs in projects, organizations, folders, or billing accounts. Only lo
 SELECT
 *
 FROM google.logging.logs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND bucketsId = '{{ bucketsId }}' -- required
-AND viewsId = '{{ viewsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND resourceNames = '{{ resourceNames }}'
+WHERE projects_id = '{{ projects_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND buckets_id = '{{ buckets_id }}' -- required
+AND views_id = '{{ views_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND resource_names = '{{ resource_names }}'
 ;
 ```
 </TabItem>
@@ -472,11 +472,11 @@ Lists the logs in projects, organizations, folders, or billing accounts. Only lo
 SELECT
 *
 FROM google.logging.logs
-WHERE parentType = '{{ parentType }}' -- required
+WHERE parent_type = '{{ parent_type }}' -- required
 AND parent = '{{ parent }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND resourceNames = '{{ resourceNames }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND resource_names = '{{ resource_names }}'
 ;
 ```
 </TabItem>
@@ -488,10 +488,10 @@ Lists the logs in projects, organizations, folders, or billing accounts. Only lo
 SELECT
 *
 FROM google.logging.logs
-WHERE billingAccountsId = '{{ billingAccountsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND resourceNames = '{{ resourceNames }}'
+WHERE billing_accounts_id = '{{ billing_accounts_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND resource_names = '{{ resource_names }}'
 ;
 ```
 </TabItem>
@@ -503,10 +503,10 @@ Lists the logs in projects, organizations, folders, or billing accounts. Only lo
 SELECT
 *
 FROM google.logging.logs
-WHERE foldersId = '{{ foldersId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND resourceNames = '{{ resourceNames }}'
+WHERE folders_id = '{{ folders_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND resource_names = '{{ resource_names }}'
 ;
 ```
 </TabItem>
@@ -518,10 +518,10 @@ Lists the logs in projects, organizations, folders, or billing accounts. Only lo
 SELECT
 *
 FROM google.logging.logs
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND resourceNames = '{{ resourceNames }}'
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND resource_names = '{{ resource_names }}'
 ;
 ```
 </TabItem>
@@ -533,10 +533,10 @@ Lists the logs in projects, organizations, folders, or billing accounts. Only lo
 SELECT
 *
 FROM google.logging.logs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND resourceNames = '{{ resourceNames }}'
+WHERE projects_id = '{{ projects_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND resource_names = '{{ resource_names }}'
 ;
 ```
 </TabItem>
@@ -561,8 +561,8 @@ Deletes all the log entries in a log for the global _Default Log Bucket. The log
 
 ```sql
 DELETE FROM google.logging.logs
-WHERE billingAccountsId = '{{ billingAccountsId }}' --required
-AND logsId = '{{ logsId }}' --required
+WHERE billing_accounts_id = '{{ billing_accounts_id }}' --required
+AND logs_id = '{{ logs_id }}' --required
 ;
 ```
 </TabItem>
@@ -572,8 +572,8 @@ Deletes all the log entries in a log for the global _Default Log Bucket. The log
 
 ```sql
 DELETE FROM google.logging.logs
-WHERE foldersId = '{{ foldersId }}' --required
-AND logsId = '{{ logsId }}' --required
+WHERE folders_id = '{{ folders_id }}' --required
+AND logs_id = '{{ logs_id }}' --required
 ;
 ```
 </TabItem>
@@ -583,8 +583,8 @@ Deletes all the log entries in a log for the global _Default Log Bucket. The log
 
 ```sql
 DELETE FROM google.logging.logs
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND logsId = '{{ logsId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND logs_id = '{{ logs_id }}' --required
 ;
 ```
 </TabItem>
@@ -594,8 +594,8 @@ Deletes all the log entries in a log for the global _Default Log Bucket. The log
 
 ```sql
 DELETE FROM google.logging.logs
-WHERE projectsId = '{{ projectsId }}' --required
-AND logsId = '{{ logsId }}' --required
+WHERE projects_id = '{{ projects_id }}' --required
+AND logs_id = '{{ logs_id }}' --required
 ;
 ```
 </TabItem>
@@ -605,7 +605,7 @@ Deletes all the log entries in a log for the global _Default Log Bucket. The log
 
 ```sql
 DELETE FROM google.logging.logs
-WHERE logName = '{{ logName }}' --required
+WHERE log_name = '{{ log_name }}' --required
 ;
 ```
 </TabItem>

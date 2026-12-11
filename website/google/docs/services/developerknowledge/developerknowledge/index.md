@@ -78,6 +78,8 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
     defaultValue="answer_query"
     values={[
@@ -92,6 +94,7 @@ Answers a query using grounded generation.
 EXEC google.developerknowledge.developerknowledge.answer_query 
 @@json=
 '{
+"filter": "{{ filter }}", 
 "query": "{{ query }}"
 }'
 ;

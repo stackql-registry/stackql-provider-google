@@ -75,6 +75,11 @@ The following fields are returned by `SELECT` queries:
     <td>Optional. The connector level alert config.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="authProvider" /></td>
+    <td><code>string</code></td>
+    <td>Optional. Existing Agent Identity `AuthProvider` resource name bound to this connector's MCP server instead of a Gemini Enterprise-managed provider. Supported only when `data_source` is `"custom_mcp"`. The `AuthProvider` must be in the same project and location as the `DataConnector` and in the `ENABLED` state. Its lifecycle is owned by the caller; Discovery Engine never mutates or deletes it. Format: `projects/&#123;project&#125;/locations/&#123;location&#125;/authProviders/&#123;auth_provider&#125;`</td>
+</tr>
+<tr>
     <td><CopyableCode code="autoRunDisabled" /></td>
     <td><code>boolean</code></td>
     <td>Optional. Indicates whether the connector is disabled for auto run. It can be used to pause periodical and real time sync. Update: with the introduction of incremental_sync_disabled, auto_run_disabled is used to pause/disable only full syncs</td>
@@ -118,6 +123,11 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="createTime" /></td>
     <td><code>string (google-datetime)</code></td>
     <td>Output only. Timestamp the DataConnector was created at.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="dataProtectionPolicy" /></td>
+    <td><code>object</code></td>
+    <td>Optional. Specifies the data protection policy for the connector. (id: GoogleCloudDiscoveryengineV1DataProtectionPolicy)</td>
 </tr>
 <tr>
     <td><CopyableCode code="dataSource" /></td>
@@ -272,7 +282,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="tag" /></td>
     <td><code>string</code></td>
-    <td>Optional. Immutable. User-facing, version-independent label for this connector. May be shared by multiple connectors under the same (project, location, collection, data_source); tag-based lookup returns the one with the greatest create_time. Optional at Create time. Agent Designer resolves connectors via (data_source, tag) when set, falling back to the legacy resource-name lookup when unset, so connectors created before the tag-write launch continue to work without a backfill.</td>
+    <td>Optional. Immutable. User-facing, version-independent label for this connector. May be shared by multiple connectors under the same (project, location, collection, data_source); tag-based lookup returns the one with the greatest create_time. Optional at Create time. If the caller omits `tag`, the server auto-derives one from the collection_id (falling back to data_source, else a time-based `t-` sentinel). The auto-derived tag is subject to the same immutability guarantee as a caller-supplied one, so callers who care about the exact tag value should provide it explicitly rather than relying on the server default. Agent Designer resolves connectors via (data_source, tag) when set, falling back to the legacy resource-name lookup when unset, so connectors created before the tag-write launch continue to work without a backfill.</td>
 </tr>
 <tr>
     <td><CopyableCode code="updateTime" /></td>
@@ -307,15 +317,15 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_collections_get_data_connector"><CopyableCode code="projects_locations_collections_get_data_connector" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets the DataConnector. DataConnector is a singleton resource for each Collection.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_update_data_connector"><CopyableCode code="projects_locations_collections_update_data_connector" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates a DataConnector.</td>
 </tr>
 </tbody>
@@ -334,25 +344,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-collectionsId">
-    <td><CopyableCode code="collectionsId" /></td>
+<tr id="parameter-collections_id">
+    <td><CopyableCode code="collections_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: collectionsId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -376,6 +386,7 @@ aclEnabled,
 actionConfig,
 actionState,
 alertPolicyConfigs,
+authProvider,
 autoRunDisabled,
 bapConfig,
 blockingReasons,
@@ -385,6 +396,7 @@ connectorSourceId,
 connectorType,
 createEuaSaas,
 createTime,
+dataProtectionPolicy,
 dataSource,
 destinationConfigs,
 dynamicTools,
@@ -419,9 +431,9 @@ tag,
 updateTime,
 vpcscEnabled
 FROM google.discoveryengine.collections_data_connector
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND collectionsId = '{{ collectionsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND collections_id = '{{ collections_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -446,12 +458,14 @@ SET
 data__aclEnabled = {{ aclEnabled }},
 data__actionConfig = '{{ actionConfig }}',
 data__alertPolicyConfigs = '{{ alertPolicyConfigs }}',
+data__authProvider = '{{ authProvider }}',
 data__autoRunDisabled = {{ autoRunDisabled }},
 data__bapConfig = '{{ bapConfig }}',
 data__cliConfig = '{{ cliConfig }}',
 data__connectorModes = '{{ connectorModes }}',
 data__connectorSourceId = '{{ connectorSourceId }}',
 data__createEuaSaas = {{ createEuaSaas }},
+data__dataProtectionPolicy = '{{ dataProtectionPolicy }}',
 data__dataSource = '{{ dataSource }}',
 data__destinationConfigs = '{{ destinationConfigs }}',
 data__endUserConfig = '{{ endUserConfig }}',
@@ -475,16 +489,17 @@ data__staticIpEnabled = {{ staticIpEnabled }},
 data__syncMode = '{{ syncMode }}',
 data__tag = '{{ tag }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND collectionsId = '{{ collectionsId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND collections_id = '{{ collections_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 aclEnabled,
 actionConfig,
 actionState,
 alertPolicyConfigs,
+authProvider,
 autoRunDisabled,
 bapConfig,
 blockingReasons,
@@ -494,6 +509,7 @@ connectorSourceId,
 connectorType,
 createEuaSaas,
 createTime,
+dataProtectionPolicy,
 dataSource,
 destinationConfigs,
 dynamicTools,

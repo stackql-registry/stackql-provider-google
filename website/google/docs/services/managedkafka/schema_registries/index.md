@@ -102,28 +102,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-schemaRegistriesId"><code>schemaRegistriesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-schema_registries_id"><code>schema_registries_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Get the schema registry instance.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td><a href="#parameter-view"><code>view</code></a></td>
     <td>List schema registries.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Create a schema registry instance.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-schemaRegistriesId"><code>schemaRegistriesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-schema_registries_id"><code>schema_registries_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Delete a schema registry instance.</td>
 </tr>
@@ -143,20 +143,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-schemaRegistriesId">
-    <td><CopyableCode code="schemaRegistriesId" /></td>
+<tr id="parameter-schema_registries_id">
+    <td><CopyableCode code="schema_registries_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: schemaRegistriesId)</td>
 </tr>
 <tr id="parameter-view">
     <td><CopyableCode code="view" /></td>
@@ -184,9 +184,9 @@ SELECT
 name,
 contexts
 FROM google.managedkafka.schema_registries
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND schemaRegistriesId = '{{ schemaRegistriesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND schema_registries_id = '{{ schema_registries_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -198,8 +198,8 @@ List schema registries.
 SELECT
 schemaRegistries
 FROM google.managedkafka.schema_registries
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 AND view = '{{ view }}'
 ;
 ```
@@ -224,14 +224,14 @@ Create a schema registry instance.
 INSERT INTO google.managedkafka.schema_registries (
 data__schemaRegistry,
 data__schemaRegistryId,
-projectsId,
-locationsId
+locations_id,
+projectsId
 )
 SELECT 
 '{{ schemaRegistry }}',
 '{{ schemaRegistryId }}',
-'{{ projectsId }}',
-'{{ locationsId }}'
+'{{ locations_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 contexts
@@ -243,11 +243,11 @@ contexts
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: schema_registries
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the schema_registries resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the schema_registries resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the schema_registries resource.
     - name: schemaRegistry
       description: |
@@ -280,9 +280,9 @@ Delete a schema registry instance.
 
 ```sql
 DELETE FROM google.managedkafka.schema_registries
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND schemaRegistriesId = '{{ schemaRegistriesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND schema_registries_id = '{{ schema_registries_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

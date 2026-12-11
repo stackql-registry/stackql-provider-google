@@ -177,21 +177,21 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#folders_policies_get_effective_policy"><CopyableCode code="folders_policies_get_effective_policy" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-policiesId"><code>policiesId</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-policies_id"><code>policies_id</code></a></td>
     <td></td>
     <td>Gets the effective policy on a resource. This is the result of merging policies in the resource hierarchy and evaluating conditions. The returned policy will not have an ETag or `condition` set because it is an evaluated policy across multiple resources. Subtrees of Resource Manager resource hierarchy with 'under:' prefix will not be expanded.</td>
 </tr>
 <tr>
     <td><a href="#organizations_policies_get_effective_policy"><CopyableCode code="organizations_policies_get_effective_policy" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-policiesId"><code>policiesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-policies_id"><code>policies_id</code></a></td>
     <td></td>
     <td>Gets the effective policy on a resource. This is the result of merging policies in the resource hierarchy and evaluating conditions. The returned policy will not have an ETag or `condition` set because it is an evaluated policy across multiple resources. Subtrees of Resource Manager resource hierarchy with 'under:' prefix will not be expanded.</td>
 </tr>
 <tr>
     <td><a href="#projects_policies_get_effective_policy"><CopyableCode code="projects_policies_get_effective_policy" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-policiesId"><code>policiesId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-policies_id"><code>policies_id</code></a></td>
     <td></td>
     <td>Gets the effective policy on a resource. This is the result of merging policies in the resource hierarchy and evaluating conditions. The returned policy will not have an ETag or `condition` set because it is an evaluated policy across multiple resources. Subtrees of Resource Manager resource hierarchy with 'under:' prefix will not be expanded.</td>
 </tr>
@@ -211,25 +211,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-foldersId">
-    <td><CopyableCode code="foldersId" /></td>
+<tr id="parameter-folders_id">
+    <td><CopyableCode code="folders_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: foldersId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
-<tr id="parameter-policiesId">
-    <td><CopyableCode code="policiesId" /></td>
+<tr id="parameter-policies_id">
+    <td><CopyableCode code="policies_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: policiesId)</td>
 </tr>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
 </tr>
 </tbody>
 </table>
@@ -256,8 +256,8 @@ dryRunSpec,
 etag,
 spec
 FROM google.orgpolicy.policies_effective_policy
-WHERE foldersId = '{{ foldersId }}' -- required
-AND policiesId = '{{ policiesId }}' -- required
+WHERE folders_id = '{{ folders_id }}' -- required
+AND policies_id = '{{ policies_id }}' -- required
 ;
 ```
 </TabItem>
@@ -273,8 +273,8 @@ dryRunSpec,
 etag,
 spec
 FROM google.orgpolicy.policies_effective_policy
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND policiesId = '{{ policiesId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND policies_id = '{{ policies_id }}' -- required
 ;
 ```
 </TabItem>
@@ -290,8 +290,8 @@ dryRunSpec,
 etag,
 spec
 FROM google.orgpolicy.policies_effective_policy
-WHERE projectsId = '{{ projectsId }}' -- required
-AND policiesId = '{{ policiesId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND policies_id = '{{ policies_id }}' -- required
 ;
 ```
 </TabItem>

@@ -107,28 +107,28 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_collections_engines_assistants_agents_a2a_v1_tasks_push_notification_configs_get"><CopyableCode code="projects_locations_collections_engines_assistants_agents_a2a_v1_tasks_push_notification_configs_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-enginesId"><code>enginesId</code></a>, <a href="#parameter-assistantsId"><code>assistantsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-tasksId"><code>tasksId</code></a>, <a href="#parameter-pushNotificationConfigsId"><code>pushNotificationConfigsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-engines_id"><code>engines_id</code></a>, <a href="#parameter-assistants_id"><code>assistants_id</code></a>, <a href="#parameter-agents_id"><code>agents_id</code></a>, <a href="#parameter-tasks_id"><code>tasks_id</code></a>, <a href="#parameter-push_notification_configs_id"><code>push_notification_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Get a push notification config for a task.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_engines_assistants_agents_a2a_v1_tasks_push_notification_configs_list"><CopyableCode code="projects_locations_collections_engines_assistants_agents_a2a_v1_tasks_push_notification_configs_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-enginesId"><code>enginesId</code></a>, <a href="#parameter-assistantsId"><code>assistantsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-tasksId"><code>tasksId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-engines_id"><code>engines_id</code></a>, <a href="#parameter-assistants_id"><code>assistants_id</code></a>, <a href="#parameter-agents_id"><code>agents_id</code></a>, <a href="#parameter-tasks_id"><code>tasks_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Get a list of push notifications configured for a task.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_engines_assistants_agents_a2a_v1_tasks_push_notification_configs_create"><CopyableCode code="projects_locations_collections_engines_assistants_agents_a2a_v1_tasks_push_notification_configs_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-enginesId"><code>enginesId</code></a>, <a href="#parameter-assistantsId"><code>assistantsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-tasksId"><code>tasksId</code></a></td>
-    <td><a href="#parameter-configId"><code>configId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-engines_id"><code>engines_id</code></a>, <a href="#parameter-assistants_id"><code>assistants_id</code></a>, <a href="#parameter-agents_id"><code>agents_id</code></a>, <a href="#parameter-tasks_id"><code>tasks_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-config_id"><code>config_id</code></a></td>
     <td>Set a push notification config for a task.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_collections_engines_assistants_agents_a2a_v1_tasks_push_notification_configs_delete"><CopyableCode code="projects_locations_collections_engines_assistants_agents_a2a_v1_tasks_push_notification_configs_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-collectionsId"><code>collectionsId</code></a>, <a href="#parameter-enginesId"><code>enginesId</code></a>, <a href="#parameter-assistantsId"><code>assistantsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-tasksId"><code>tasksId</code></a>, <a href="#parameter-pushNotificationConfigsId"><code>pushNotificationConfigsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-collections_id"><code>collections_id</code></a>, <a href="#parameter-engines_id"><code>engines_id</code></a>, <a href="#parameter-assistants_id"><code>assistants_id</code></a>, <a href="#parameter-agents_id"><code>agents_id</code></a>, <a href="#parameter-tasks_id"><code>tasks_id</code></a>, <a href="#parameter-push_notification_configs_id"><code>push_notification_configs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Delete a push notification config for a task.</td>
 </tr>
@@ -148,60 +148,60 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-agentsId">
-    <td><CopyableCode code="agentsId" /></td>
+<tr id="parameter-agents_id">
+    <td><CopyableCode code="agents_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: agentsId)</td>
 </tr>
-<tr id="parameter-assistantsId">
-    <td><CopyableCode code="assistantsId" /></td>
+<tr id="parameter-assistants_id">
+    <td><CopyableCode code="assistants_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: assistantsId)</td>
 </tr>
-<tr id="parameter-collectionsId">
-    <td><CopyableCode code="collectionsId" /></td>
+<tr id="parameter-collections_id">
+    <td><CopyableCode code="collections_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: collectionsId)</td>
 </tr>
-<tr id="parameter-enginesId">
-    <td><CopyableCode code="enginesId" /></td>
+<tr id="parameter-engines_id">
+    <td><CopyableCode code="engines_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: enginesId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-pushNotificationConfigsId">
-    <td><CopyableCode code="pushNotificationConfigsId" /></td>
+<tr id="parameter-push_notification_configs_id">
+    <td><CopyableCode code="push_notification_configs_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pushNotificationConfigsId)</td>
 </tr>
-<tr id="parameter-tasksId">
-    <td><CopyableCode code="tasksId" /></td>
+<tr id="parameter-tasks_id">
+    <td><CopyableCode code="tasks_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: tasksId)</td>
 </tr>
-<tr id="parameter-configId">
-    <td><CopyableCode code="configId" /></td>
+<tr id="parameter-config_id">
+    <td><CopyableCode code="config_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: configId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -224,14 +224,14 @@ SELECT
 name,
 pushNotificationConfig
 FROM google.discoveryengine.push_notification_configs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND collectionsId = '{{ collectionsId }}' -- required
-AND enginesId = '{{ enginesId }}' -- required
-AND assistantsId = '{{ assistantsId }}' -- required
-AND agentsId = '{{ agentsId }}' -- required
-AND tasksId = '{{ tasksId }}' -- required
-AND pushNotificationConfigsId = '{{ pushNotificationConfigsId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND collections_id = '{{ collections_id }}' -- required
+AND engines_id = '{{ engines_id }}' -- required
+AND assistants_id = '{{ assistants_id }}' -- required
+AND agents_id = '{{ agents_id }}' -- required
+AND tasks_id = '{{ tasks_id }}' -- required
+AND push_notification_configs_id = '{{ push_notification_configs_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -244,15 +244,15 @@ SELECT
 name,
 pushNotificationConfig
 FROM google.discoveryengine.push_notification_configs
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND collectionsId = '{{ collectionsId }}' -- required
-AND enginesId = '{{ enginesId }}' -- required
-AND assistantsId = '{{ assistantsId }}' -- required
-AND agentsId = '{{ agentsId }}' -- required
-AND tasksId = '{{ tasksId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND collections_id = '{{ collections_id }}' -- required
+AND engines_id = '{{ engines_id }}' -- required
+AND assistants_id = '{{ assistants_id }}' -- required
+AND agents_id = '{{ agents_id }}' -- required
+AND tasks_id = '{{ tasks_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -276,26 +276,26 @@ Set a push notification config for a task.
 INSERT INTO google.discoveryengine.push_notification_configs (
 data__name,
 data__pushNotificationConfig,
+locations_id,
+collections_id,
+engines_id,
+assistants_id,
+agents_id,
+tasks_id,
 projectsId,
-locationsId,
-collectionsId,
-enginesId,
-assistantsId,
-agentsId,
-tasksId,
-configId
+config_id
 )
 SELECT 
 '{{ name }}',
 '{{ pushNotificationConfig }}',
+'{{ locations_id }}',
+'{{ collections_id }}',
+'{{ engines_id }}',
+'{{ assistants_id }}',
+'{{ agents_id }}',
+'{{ tasks_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ collectionsId }}',
-'{{ enginesId }}',
-'{{ assistantsId }}',
-'{{ agentsId }}',
-'{{ tasksId }}',
-'{{ configId }}'
+'{{ config_id }}'
 RETURNING
 name,
 pushNotificationConfig
@@ -307,26 +307,26 @@ pushNotificationConfig
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: push_notification_configs
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the push_notification_configs resource.
+    - name: collections_id
+      value: "{{ collections_id }}"
+      description: Required parameter for the push_notification_configs resource.
+    - name: engines_id
+      value: "{{ engines_id }}"
+      description: Required parameter for the push_notification_configs resource.
+    - name: assistants_id
+      value: "{{ assistants_id }}"
+      description: Required parameter for the push_notification_configs resource.
+    - name: agents_id
+      value: "{{ agents_id }}"
+      description: Required parameter for the push_notification_configs resource.
+    - name: tasks_id
+      value: "{{ tasks_id }}"
+      description: Required parameter for the push_notification_configs resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the push_notification_configs resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the push_notification_configs resource.
-    - name: collectionsId
-      value: "{{ collectionsId }}"
-      description: Required parameter for the push_notification_configs resource.
-    - name: enginesId
-      value: "{{ enginesId }}"
-      description: Required parameter for the push_notification_configs resource.
-    - name: assistantsId
-      value: "{{ assistantsId }}"
-      description: Required parameter for the push_notification_configs resource.
-    - name: agentsId
-      value: "{{ agentsId }}"
-      description: Required parameter for the push_notification_configs resource.
-    - name: tasksId
-      value: "{{ tasksId }}"
       description: Required parameter for the push_notification_configs resource.
     - name: name
       value: "{{ name }}"
@@ -343,8 +343,8 @@ pushNotificationConfig
         id: "{{ id }}"
         token: "{{ token }}"
         url: "{{ url }}"
-    - name: configId
-      value: "{{ configId }}"
+    - name: config_id
+      value: "{{ config_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -365,14 +365,14 @@ Delete a push notification config for a task.
 
 ```sql
 DELETE FROM google.discoveryengine.push_notification_configs
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND collectionsId = '{{ collectionsId }}' --required
-AND enginesId = '{{ enginesId }}' --required
-AND assistantsId = '{{ assistantsId }}' --required
-AND agentsId = '{{ agentsId }}' --required
-AND tasksId = '{{ tasksId }}' --required
-AND pushNotificationConfigsId = '{{ pushNotificationConfigsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND collections_id = '{{ collections_id }}' --required
+AND engines_id = '{{ engines_id }}' --required
+AND assistants_id = '{{ assistants_id }}' --required
+AND agents_id = '{{ agents_id }}' --required
+AND tasks_id = '{{ tasks_id }}' --required
+AND push_notification_configs_id = '{{ push_notification_configs_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

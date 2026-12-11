@@ -116,11 +116,6 @@ The following fields are returned by `SELECT` queries:
     <td>User-provided description of the Service. This field currently has a 512-character limit.</td>
 </tr>
 <tr>
-    <td><CopyableCode code="durableExecution" /></td>
-    <td><code>boolean</code></td>
-    <td>Optional. Immutable. Indicates whether the Service has durable execution enabled. This field is immutable once the Service is created.</td>
-</tr>
-<tr>
     <td><CopyableCode code="etag" /></td>
     <td><code>string</code></td>
     <td>Optional. A system-generated fingerprint for this version of the resource. May be used to detect modification conflict during updates.</td>
@@ -129,6 +124,11 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="expireTime" /></td>
     <td><code>string (google-datetime)</code></td>
     <td>Output only. For a deleted resource, the time after which it will be permanently deleted.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="functionalType" /></td>
+    <td><code>string</code></td>
+    <td>Optional. The functional type of the Service. (FUNCTIONAL_TYPE_UNSPECIFIED, FUNCTIONAL_TYPE_AGENT, FUNCTIONAL_TYPE_MCP_SERVER)</td>
 </tr>
 <tr>
     <td><CopyableCode code="generation" /></td>
@@ -330,11 +330,6 @@ The following fields are returned by `SELECT` queries:
     <td>User-provided description of the Service. This field currently has a 512-character limit.</td>
 </tr>
 <tr>
-    <td><CopyableCode code="durableExecution" /></td>
-    <td><code>boolean</code></td>
-    <td>Optional. Immutable. Indicates whether the Service has durable execution enabled. This field is immutable once the Service is created.</td>
-</tr>
-<tr>
     <td><CopyableCode code="etag" /></td>
     <td><code>string</code></td>
     <td>Optional. A system-generated fingerprint for this version of the resource. May be used to detect modification conflict during updates.</td>
@@ -343,6 +338,11 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="expireTime" /></td>
     <td><code>string (google-datetime)</code></td>
     <td>Output only. For a deleted resource, the time after which it will be permanently deleted.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="functionalType" /></td>
+    <td><code>string</code></td>
+    <td>Optional. The functional type of the Service. (FUNCTIONAL_TYPE_UNSPECIFIED, FUNCTIONAL_TYPE_AGENT, FUNCTIONAL_TYPE_MCP_SERVER)</td>
 </tr>
 <tr>
     <td><CopyableCode code="generation" /></td>
@@ -487,36 +487,36 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-services_id"><code>services_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Gets information about a Service.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-showDeleted"><code>showDeleted</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-show_deleted"><code>show_deleted</code></a></td>
     <td>Lists Services. Results are sorted by creation time, descending.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-serviceId"><code>serviceId</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Creates a new Service in a given project and location.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a></td>
-    <td><a href="#parameter-allowMissing"><code>allowMissing</code></a>, <a href="#parameter-forceNewRevision"><code>forceNewRevision</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-services_id"><code>services_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-allow_missing"><code>allow_missing</code></a>, <a href="#parameter-force_new_revision"><code>force_new_revision</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Updates a Service.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-servicesId"><code>servicesId</code></a></td>
-    <td><a href="#parameter-etag"><code>etag</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-services_id"><code>services_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-etag"><code>etag</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Deletes a Service. This will cause the Service to stop serving traffic and will delete all revisions.</td>
 </tr>
 </tbody>
@@ -535,65 +535,65 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-servicesId">
-    <td><CopyableCode code="servicesId" /></td>
+<tr id="parameter-services_id">
+    <td><CopyableCode code="services_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: servicesId)</td>
 </tr>
-<tr id="parameter-allowMissing">
-    <td><CopyableCode code="allowMissing" /></td>
+<tr id="parameter-allow_missing">
+    <td><CopyableCode code="allow_missing" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: allowMissing)</td>
 </tr>
 <tr id="parameter-etag">
     <td><CopyableCode code="etag" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-forceNewRevision">
-    <td><CopyableCode code="forceNewRevision" /></td>
+<tr id="parameter-force_new_revision">
+    <td><CopyableCode code="force_new_revision" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: forceNewRevision)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-serviceId">
-    <td><CopyableCode code="serviceId" /></td>
+<tr id="parameter-service_id">
+    <td><CopyableCode code="service_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: serviceId)</td>
 </tr>
-<tr id="parameter-showDeleted">
-    <td><CopyableCode code="showDeleted" /></td>
+<tr id="parameter-show_deleted">
+    <td><CopyableCode code="show_deleted" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: showDeleted)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
-<tr id="parameter-validateOnly">
-    <td><CopyableCode code="validateOnly" /></td>
+<tr id="parameter-validate_only">
+    <td><CopyableCode code="validate_only" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: validateOnly)</td>
 </tr>
 </tbody>
 </table>
@@ -626,9 +626,9 @@ customAudiences,
 defaultUriDisabled,
 deleteTime,
 description,
-durableExecution,
 etag,
 expireTime,
+functionalType,
 generation,
 iapEnabled,
 ingress,
@@ -654,9 +654,9 @@ updateTime,
 uri,
 urls
 FROM google.run.services
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND servicesId = '{{ servicesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND services_id = '{{ services_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -679,9 +679,9 @@ customAudiences,
 defaultUriDisabled,
 deleteTime,
 description,
-durableExecution,
 etag,
 expireTime,
+functionalType,
 generation,
 iapEnabled,
 ingress,
@@ -707,11 +707,11 @@ updateTime,
 uri,
 urls
 FROM google.run.services
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
-AND showDeleted = '{{ showDeleted }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
+AND show_deleted = '{{ show_deleted }}'
 ;
 ```
 </TabItem>
@@ -741,8 +741,8 @@ data__clientVersion,
 data__customAudiences,
 data__defaultUriDisabled,
 data__description,
-data__durableExecution,
 data__etag,
+data__functionalType,
 data__iapEnabled,
 data__ingress,
 data__invokerIamDisabled,
@@ -754,10 +754,10 @@ data__scaling,
 data__sshEnabled,
 data__template,
 data__traffic,
+locations_id,
 projectsId,
-locationsId,
-serviceId,
-validateOnly
+service_id,
+validate_only
 )
 SELECT 
 '{{ annotations }}',
@@ -768,8 +768,8 @@ SELECT
 '{{ customAudiences }}',
 {{ defaultUriDisabled }},
 '{{ description }}',
-{{ durableExecution }},
 '{{ etag }}',
+'{{ functionalType }}',
 {{ iapEnabled }},
 '{{ ingress }}',
 {{ invokerIamDisabled }},
@@ -781,10 +781,10 @@ SELECT
 {{ sshEnabled }},
 '{{ template }}',
 '{{ traffic }}',
+'{{ locations_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ serviceId }}',
-'{{ validateOnly }}'
+'{{ service_id }}',
+'{{ validate_only }}'
 RETURNING
 name,
 done,
@@ -799,11 +799,11 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: services
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the services resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the services resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
       description: Required parameter for the services resource.
     - name: annotations
       value: "{{ annotations }}"
@@ -850,14 +850,15 @@ response
       value: "{{ description }}"
       description: |
         User-provided description of the Service. This field currently has a 512-character limit.
-    - name: durableExecution
-      value: {{ durableExecution }}
-      description: |
-        Optional. Immutable. Indicates whether the Service has durable execution enabled. This field is immutable once the Service is created.
     - name: etag
       value: "{{ etag }}"
       description: |
         Optional. A system-generated fingerprint for this version of the resource. May be used to detect modification conflict during updates.
+    - name: functionalType
+      value: "{{ functionalType }}"
+      description: |
+        Optional. The functional type of the Service.
+      valid_values: ['FUNCTIONAL_TYPE_UNSPECIFIED', 'FUNCTIONAL_TYPE_AGENT', 'FUNCTIONAL_TYPE_MCP_SERVER']
     - name: iapEnabled
       value: {{ iapEnabled }}
       description: |
@@ -907,12 +908,34 @@ response
       description: |
         Required. The template used to create revisions for this Service.
       value:
+        ambientNetworking:
+          ambientScope: "{{ ambientScope }}"
+          enabled: {{ enabled }}
         annotations: "{{ annotations }}"
         client: "{{ client }}"
         clientVersion: "{{ clientVersion }}"
         containers:
           - args: "{{ args }}"
             baseImageUri: "{{ baseImageUri }}"
+            buildConfig:
+              buildpacksBuild:
+                buildBaseImageUri: "{{ buildBaseImageUri }}"
+                cacheImageUri: "{{ cacheImageUri }}"
+                environmentVariables: "{{ environmentVariables }}"
+              dockerBuild: "{{ dockerBuild }}"
+              environmentVariables:
+                - name: "{{ name }}"
+                  value: "{{ value }}"
+                  valueSource:
+                    secretKeyRef: "{{ secretKeyRef }}"
+              imageRepositoryUri: "{{ imageRepositoryUri }}"
+              serviceAccount: "{{ serviceAccount }}"
+              tags:
+                - "{{ tags }}"
+              workerConfiguration:
+                cloudBuildWorkerConfiguration:
+                  machineType: "{{ machineType }}"
+                  workerPool: "{{ workerPool }}"
             buildInfo:
               functionTarget: "{{ functionTarget }}"
               sourceLocation: "{{ sourceLocation }}"
@@ -997,6 +1020,15 @@ response
         nodeSelector:
           accelerator: "{{ accelerator }}"
         revision: "{{ revision }}"
+        sandboxes:
+          templates:
+            - args: "{{ args }}"
+              command: "{{ command }}"
+              env: "{{ env }}"
+              image: "{{ image }}"
+              name: "{{ name }}"
+              volumeMounts: "{{ volumeMounts }}"
+              workingDir: "{{ workingDir }}"
         scaling:
           concurrencyUtilization: {{ concurrencyUtilization }}
           cpuUtilization: {{ cpuUtilization }}
@@ -1038,6 +1070,10 @@ response
             - network: "{{ network }}"
               subnetwork: "{{ subnetwork }}"
               tags: "{{ tags }}"
+        workloadIdentityConfig:
+          identity: "{{ identity }}"
+          identityCertificateEnabled: {{ identityCertificateEnabled }}
+          identityType: "{{ identityType }}"
     - name: traffic
       description: |
         Optional. Specifies how to distribute traffic over a collection of Revisions belonging to the Service. If traffic is empty or not provided, defaults to 100% traffic to the latest \`Ready\` Revision.
@@ -1046,10 +1082,10 @@ response
           revision: "{{ revision }}"
           tag: "{{ tag }}"
           type: "{{ type }}"
-    - name: serviceId
-      value: "{{ serviceId }}"
-    - name: validateOnly
-      value: {{ validateOnly }}
+    - name: service_id
+      value: "{{ service_id }}"
+    - name: validate_only
+      value: {{ validate_only }}
 `}</CodeBlock>
 
 </TabItem>
@@ -1079,8 +1115,8 @@ data__clientVersion = '{{ clientVersion }}',
 data__customAudiences = '{{ customAudiences }}',
 data__defaultUriDisabled = {{ defaultUriDisabled }},
 data__description = '{{ description }}',
-data__durableExecution = {{ durableExecution }},
 data__etag = '{{ etag }}',
+data__functionalType = '{{ functionalType }}',
 data__iapEnabled = {{ iapEnabled }},
 data__ingress = '{{ ingress }}',
 data__invokerIamDisabled = {{ invokerIamDisabled }},
@@ -1093,13 +1129,13 @@ data__sshEnabled = {{ sshEnabled }},
 data__template = '{{ template }}',
 data__traffic = '{{ traffic }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND servicesId = '{{ servicesId }}' --required
-AND allowMissing = {{ allowMissing}}
-AND forceNewRevision = {{ forceNewRevision}}
-AND updateMask = '{{ updateMask}}'
-AND validateOnly = {{ validateOnly}}
+locations_id = '{{ locations_id }}' --required
+AND services_id = '{{ services_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND allow_missing = {{ allow_missing}}
+AND force_new_revision = {{ force_new_revision}}
+AND update_mask = '{{ update_mask}}'
+AND validate_only = {{ validate_only}}
 RETURNING
 name,
 done,
@@ -1125,11 +1161,11 @@ Deletes a Service. This will cause the Service to stop serving traffic and will 
 
 ```sql
 DELETE FROM google.run.services
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND servicesId = '{{ servicesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND services_id = '{{ services_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 AND etag = '{{ etag }}'
-AND validateOnly = '{{ validateOnly }}'
+AND validate_only = '{{ validate_only }}'
 ;
 ```
 </TabItem>

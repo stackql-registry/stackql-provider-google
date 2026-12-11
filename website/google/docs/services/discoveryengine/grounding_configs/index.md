@@ -53,7 +53,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_grounding_configs_check"><CopyableCode code="projects_locations_grounding_configs_check" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-groundingConfigsId"><code>groundingConfigsId</code></a></td>
+    <td><a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-groundingConfigsId"><code>groundingConfigsId</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Performs a grounding check.</td>
 </tr>
@@ -86,12 +86,14 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 </tbody>
 </table>
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="projects_locations_grounding_configs_check"
@@ -105,9 +107,9 @@ Performs a grounding check.
 
 ```sql
 EXEC google.discoveryengine.grounding_configs.projects_locations_grounding_configs_check 
-@projectsId='{{ projectsId }}' --required, 
 @locationsId='{{ locationsId }}' --required, 
-@groundingConfigsId='{{ groundingConfigsId }}' --required 
+@groundingConfigsId='{{ groundingConfigsId }}' --required, 
+@projectsId='{{ projectsId }}' --required 
 @@json=
 '{
 "answerCandidate": "{{ answerCandidate }}", 

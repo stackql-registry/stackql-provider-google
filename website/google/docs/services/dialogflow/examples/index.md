@@ -197,35 +197,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_agents_playbooks_examples_get"><CopyableCode code="projects_locations_agents_playbooks_examples_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-playbooksId"><code>playbooksId</code></a>, <a href="#parameter-examplesId"><code>examplesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-agents_id"><code>agents_id</code></a>, <a href="#parameter-playbooks_id"><code>playbooks_id</code></a>, <a href="#parameter-examples_id"><code>examples_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_locations_agents_playbooks_examples_list"><CopyableCode code="projects_locations_agents_playbooks_examples_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-playbooksId"><code>playbooksId</code></a></td>
-    <td><a href="#parameter-languageCode"><code>languageCode</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-agents_id"><code>agents_id</code></a>, <a href="#parameter-playbooks_id"><code>playbooks_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-language_code"><code>language_code</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_locations_agents_playbooks_examples_create"><CopyableCode code="projects_locations_agents_playbooks_examples_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-playbooksId"><code>playbooksId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-agents_id"><code>agents_id</code></a>, <a href="#parameter-playbooks_id"><code>playbooks_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_locations_agents_playbooks_examples_patch"><CopyableCode code="projects_locations_agents_playbooks_examples_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-playbooksId"><code>playbooksId</code></a>, <a href="#parameter-examplesId"><code>examplesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-agents_id"><code>agents_id</code></a>, <a href="#parameter-playbooks_id"><code>playbooks_id</code></a>, <a href="#parameter-examples_id"><code>examples_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#projects_locations_agents_playbooks_examples_delete"><CopyableCode code="projects_locations_agents_playbooks_examples_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-agentsId"><code>agentsId</code></a>, <a href="#parameter-playbooksId"><code>playbooksId</code></a>, <a href="#parameter-examplesId"><code>examplesId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-agents_id"><code>agents_id</code></a>, <a href="#parameter-playbooks_id"><code>playbooks_id</code></a>, <a href="#parameter-examples_id"><code>examples_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td></td>
 </tr>
@@ -245,50 +245,50 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-agentsId">
-    <td><CopyableCode code="agentsId" /></td>
+<tr id="parameter-agents_id">
+    <td><CopyableCode code="agents_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: agentsId)</td>
 </tr>
-<tr id="parameter-examplesId">
-    <td><CopyableCode code="examplesId" /></td>
+<tr id="parameter-examples_id">
+    <td><CopyableCode code="examples_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: examplesId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
-<tr id="parameter-playbooksId">
-    <td><CopyableCode code="playbooksId" /></td>
+<tr id="parameter-playbooks_id">
+    <td><CopyableCode code="playbooks_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: playbooksId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-languageCode">
-    <td><CopyableCode code="languageCode" /></td>
+<tr id="parameter-language_code">
+    <td><CopyableCode code="language_code" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: languageCode)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -320,11 +320,11 @@ playbookOutput,
 tokenCount,
 updateTime
 FROM google.dialogflow.examples
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND agentsId = '{{ agentsId }}' -- required
-AND playbooksId = '{{ playbooksId }}' -- required
-AND examplesId = '{{ examplesId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND agents_id = '{{ agents_id }}' -- required
+AND playbooks_id = '{{ playbooks_id }}' -- required
+AND examples_id = '{{ examples_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -346,13 +346,13 @@ playbookOutput,
 tokenCount,
 updateTime
 FROM google.dialogflow.examples
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND agentsId = '{{ agentsId }}' -- required
-AND playbooksId = '{{ playbooksId }}' -- required
-AND languageCode = '{{ languageCode }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND agents_id = '{{ agents_id }}' -- required
+AND playbooks_id = '{{ playbooks_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND language_code = '{{ language_code }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -382,10 +382,10 @@ data__languageCode,
 data__name,
 data__playbookInput,
 data__playbookOutput,
-projectsId,
-locationsId,
-agentsId,
-playbooksId
+locations_id,
+agents_id,
+playbooks_id,
+projectsId
 )
 SELECT 
 '{{ actions }}',
@@ -396,10 +396,10 @@ SELECT
 '{{ name }}',
 '{{ playbookInput }}',
 '{{ playbookOutput }}',
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ agentsId }}',
-'{{ playbooksId }}'
+'{{ locations_id }}',
+'{{ agents_id }}',
+'{{ playbooks_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 actions,
@@ -420,17 +420,17 @@ updateTime
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: examples
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the examples resource.
+    - name: agents_id
+      value: "{{ agents_id }}"
+      description: Required parameter for the examples resource.
+    - name: playbooks_id
+      value: "{{ playbooks_id }}"
+      description: Required parameter for the examples resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the examples resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the examples resource.
-    - name: agentsId
-      value: "{{ agentsId }}"
-      description: Required parameter for the examples resource.
-    - name: playbooksId
-      value: "{{ playbooksId }}"
       description: Required parameter for the examples resource.
     - name: actions
       value:
@@ -509,12 +509,12 @@ data__name = '{{ name }}',
 data__playbookInput = '{{ playbookInput }}',
 data__playbookOutput = '{{ playbookOutput }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND agentsId = '{{ agentsId }}' --required
-AND playbooksId = '{{ playbooksId }}' --required
-AND examplesId = '{{ examplesId }}' --required
-AND updateMask = '{{ updateMask}}'
+locations_id = '{{ locations_id }}' --required
+AND agents_id = '{{ agents_id }}' --required
+AND playbooks_id = '{{ playbooks_id }}' --required
+AND examples_id = '{{ examples_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 actions,
@@ -546,11 +546,11 @@ No description available.
 
 ```sql
 DELETE FROM google.dialogflow.examples
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND agentsId = '{{ agentsId }}' --required
-AND playbooksId = '{{ playbooksId }}' --required
-AND examplesId = '{{ examplesId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND agents_id = '{{ agents_id }}' --required
+AND playbooks_id = '{{ playbooks_id }}' --required
+AND examples_id = '{{ examples_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

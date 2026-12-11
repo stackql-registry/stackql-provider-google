@@ -53,14 +53,14 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#projects_locations_catalogs_attributes_config_add_catalog_attribute"><CopyableCode code="projects_locations_catalogs_attributes_config_add_catalog_attribute" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-catalogs_id"><code>catalogs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Adds the specified CatalogAttribute to the AttributesConfig. If the CatalogAttribute to add already exists, an ALREADY_EXISTS error is returned.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_catalogs_attributes_config_remove_catalog_attribute"><CopyableCode code="projects_locations_catalogs_attributes_config_remove_catalog_attribute" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-catalogsId"><code>catalogsId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-catalogs_id"><code>catalogs_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Removes the specified CatalogAttribute from the AttributesConfig. If the CatalogAttribute to remove does not exist, a NOT_FOUND error is returned.</td>
 </tr>
@@ -80,20 +80,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-catalogsId">
-    <td><CopyableCode code="catalogsId" /></td>
+<tr id="parameter-catalogs_id">
+    <td><CopyableCode code="catalogs_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: catalogsId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 </tbody>
 </table>
@@ -114,15 +114,15 @@ Adds the specified CatalogAttribute to the AttributesConfig. If the CatalogAttri
 ```sql
 INSERT INTO google.retail.attributes_config_catalog_attribute (
 data__catalogAttribute,
-projectsId,
-locationsId,
-catalogsId
+locations_id,
+catalogs_id,
+projectsId
 )
 SELECT 
 '{{ catalogAttribute }}',
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ catalogsId }}'
+'{{ locations_id }}',
+'{{ catalogs_id }}',
+'{{ projectsId }}'
 RETURNING
 name,
 attributeConfigLevel,
@@ -135,14 +135,14 @@ catalogAttributes
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: attributes_config_catalog_attribute
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the attributes_config_catalog_attribute resource.
+    - name: catalogs_id
+      value: "{{ catalogs_id }}"
+      description: Required parameter for the attributes_config_catalog_attribute resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the attributes_config_catalog_attribute resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the attributes_config_catalog_attribute resource.
-    - name: catalogsId
-      value: "{{ catalogsId }}"
       description: Required parameter for the attributes_config_catalog_attribute resource.
     - name: catalogAttribute
       description: |
@@ -195,9 +195,9 @@ Removes the specified CatalogAttribute from the AttributesConfig. If the Catalog
 
 ```sql
 DELETE FROM google.retail.attributes_config_catalog_attribute
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND catalogsId = '{{ catalogsId }}' --required
+WHERE locations_id = '{{ locations_id }}' --required
+AND catalogs_id = '{{ catalogs_id }}' --required
+AND projectsId = '{{ projectsId }}' --required
 ;
 ```
 </TabItem>

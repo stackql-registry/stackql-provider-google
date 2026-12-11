@@ -127,22 +127,22 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_rule"><CopyableCode code="get_rule" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-securityPolicy"><code>securityPolicy</code></a></td>
+    <td><a href="#parameter-security_policy"><code>security_policy</code></a></td>
     <td><a href="#parameter-priority"><code>priority</code></a></td>
     <td>Gets a rule at the specified priority.<br /><br />Use this API to read Cloud Armor policies. Previously, alpha and beta<br />versions of this API were used to read firewall policies. This usage is now<br />disabled for most organizations. Use firewallPolicies.getRule instead.</td>
 </tr>
 <tr>
     <td><a href="#add_rule"><CopyableCode code="add_rule" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-securityPolicy"><code>securityPolicy</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-security_policy"><code>security_policy</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Inserts a rule into a security policy.<br /><br />Use this API to modify Cloud Armor policies. Previously, alpha and beta<br />versions of this API were used to modify firewall policies. This usage is<br />now disabled for most organizations. Use firewallPolicies.addRule instead.</td>
 </tr>
 <tr>
     <td><a href="#remove_rule"><CopyableCode code="remove_rule" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-securityPolicy"><code>securityPolicy</code></a></td>
-    <td><a href="#parameter-priority"><code>priority</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-security_policy"><code>security_policy</code></a></td>
+    <td><a href="#parameter-priority"><code>priority</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes a rule at the specified priority.<br /><br />Use this API to modify Cloud Armor policies. Previously, alpha and beta<br />versions of this API were used to modify firewall policies. This usage is<br />now disabled for most organizations. Use firewallPolicies.removeRule<br />instead.</td>
 </tr>
 </tbody>
@@ -161,20 +161,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-securityPolicy">
-    <td><CopyableCode code="securityPolicy" /></td>
+<tr id="parameter-security_policy">
+    <td><CopyableCode code="security_policy" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: securityPolicy)</td>
 </tr>
 <tr id="parameter-priority">
     <td><CopyableCode code="priority" /></td>
     <td><code>integer (int32)</code></td>
     <td></td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
 </tbody>
 </table>
@@ -205,7 +205,7 @@ priority,
 rateLimitOptions,
 redirectOptions
 FROM google.compute.organization_security_policies_rule
-WHERE securityPolicy = '{{ securityPolicy }}' -- required
+WHERE security_policy = '{{ security_policy }}' -- required
 AND priority = '{{ priority }}'
 ;
 ```
@@ -238,8 +238,8 @@ data__preview,
 data__priority,
 data__rateLimitOptions,
 data__redirectOptions,
-securityPolicy,
-requestId
+security_policy,
+request_id
 )
 SELECT 
 '{{ action }}',
@@ -252,8 +252,8 @@ SELECT
 {{ priority }},
 '{{ rateLimitOptions }}',
 '{{ redirectOptions }}',
-'{{ securityPolicy }}',
-'{{ requestId }}'
+'{{ security_policy }}',
+'{{ request_id }}'
 RETURNING
 id,
 name,
@@ -262,6 +262,7 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -290,8 +291,8 @@ zone
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: organization_security_policies_rule
   props:
-    - name: securityPolicy
-      value: "{{ securityPolicy }}"
+    - name: security_policy
+      value: "{{ security_policy }}"
       description: Required parameter for the organization_security_policies_rule resource.
     - name: action
       value: "{{ action }}"
@@ -410,7 +411,8 @@ zone
         evaluatePreconfiguredWaf() is not used, this field will have no effect.
       value:
         exclusions:
-          - requestCookiesToExclude: "{{ requestCookiesToExclude }}"
+          - requestBodiesToExclude: "{{ requestBodiesToExclude }}"
+            requestCookiesToExclude: "{{ requestCookiesToExclude }}"
             requestHeadersToExclude: "{{ requestHeadersToExclude }}"
             requestQueryParamsToExclude: "{{ requestQueryParamsToExclude }}"
             requestUrisToExclude: "{{ requestUrisToExclude }}"
@@ -458,8 +460,8 @@ zone
       value:
         target: "{{ target }}"
         type: "{{ type }}"
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -480,9 +482,9 @@ Deletes a rule at the specified priority.<br /><br />Use this API to modify Clou
 
 ```sql
 DELETE FROM google.compute.organization_security_policies_rule
-WHERE securityPolicy = '{{ securityPolicy }}' --required
+WHERE security_policy = '{{ security_policy }}' --required
 AND priority = '{{ priority }}'
-AND requestId = '{{ requestId }}'
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>

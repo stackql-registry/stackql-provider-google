@@ -497,140 +497,140 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#billing_accounts_locations_saved_queries_get"><CopyableCode code="billing_accounts_locations_saved_queries_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-billingAccountsId"><code>billingAccountsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-savedQueriesId"><code>savedQueriesId</code></a></td>
+    <td><a href="#parameter-billing_accounts_id"><code>billing_accounts_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-saved_queries_id"><code>saved_queries_id</code></a></td>
     <td></td>
     <td>Returns all data associated with the requested query.</td>
 </tr>
 <tr>
     <td><a href="#folders_locations_saved_queries_get"><CopyableCode code="folders_locations_saved_queries_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-savedQueriesId"><code>savedQueriesId</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-saved_queries_id"><code>saved_queries_id</code></a></td>
     <td></td>
     <td>Returns all data associated with the requested query.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_saved_queries_get"><CopyableCode code="organizations_locations_saved_queries_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-savedQueriesId"><code>savedQueriesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-saved_queries_id"><code>saved_queries_id</code></a></td>
     <td></td>
     <td>Returns all data associated with the requested query.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_saved_queries_get"><CopyableCode code="projects_locations_saved_queries_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-savedQueriesId"><code>savedQueriesId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-saved_queries_id"><code>saved_queries_id</code></a></td>
     <td></td>
     <td>Returns all data associated with the requested query.</td>
 </tr>
 <tr>
     <td><a href="#billing_accounts_locations_saved_queries_list"><CopyableCode code="billing_accounts_locations_saved_queries_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-billingAccountsId"><code>billingAccountsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-billing_accounts_id"><code>billing_accounts_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists the SavedQueries that were created by the user making the request.</td>
 </tr>
 <tr>
     <td><a href="#folders_locations_saved_queries_list"><CopyableCode code="folders_locations_saved_queries_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists the SavedQueries that were created by the user making the request.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_saved_queries_list"><CopyableCode code="organizations_locations_saved_queries_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists the SavedQueries that were created by the user making the request.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_saved_queries_list"><CopyableCode code="projects_locations_saved_queries_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists the SavedQueries that were created by the user making the request.</td>
 </tr>
 <tr>
     <td><a href="#billing_accounts_locations_saved_queries_create"><CopyableCode code="billing_accounts_locations_saved_queries_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-billingAccountsId"><code>billingAccountsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-savedQueryId"><code>savedQueryId</code></a></td>
+    <td><a href="#parameter-billing_accounts_id"><code>billing_accounts_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
+    <td><a href="#parameter-saved_query_id"><code>saved_query_id</code></a></td>
     <td>Creates a new SavedQuery for the user making the request.</td>
 </tr>
 <tr>
     <td><a href="#folders_locations_saved_queries_create"><CopyableCode code="folders_locations_saved_queries_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-savedQueryId"><code>savedQueryId</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
+    <td><a href="#parameter-saved_query_id"><code>saved_query_id</code></a></td>
     <td>Creates a new SavedQuery for the user making the request.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_saved_queries_create"><CopyableCode code="organizations_locations_saved_queries_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-savedQueryId"><code>savedQueryId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
+    <td><a href="#parameter-saved_query_id"><code>saved_query_id</code></a></td>
     <td>Creates a new SavedQuery for the user making the request.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_saved_queries_create"><CopyableCode code="projects_locations_saved_queries_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a></td>
-    <td><a href="#parameter-savedQueryId"><code>savedQueryId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a></td>
+    <td><a href="#parameter-saved_query_id"><code>saved_query_id</code></a></td>
     <td>Creates a new SavedQuery for the user making the request.</td>
 </tr>
 <tr>
     <td><a href="#billing_accounts_locations_saved_queries_patch"><CopyableCode code="billing_accounts_locations_saved_queries_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-billingAccountsId"><code>billingAccountsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-savedQueriesId"><code>savedQueriesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-billing_accounts_id"><code>billing_accounts_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-saved_queries_id"><code>saved_queries_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates an existing SavedQuery.</td>
 </tr>
 <tr>
     <td><a href="#folders_locations_saved_queries_patch"><CopyableCode code="folders_locations_saved_queries_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-savedQueriesId"><code>savedQueriesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-saved_queries_id"><code>saved_queries_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates an existing SavedQuery.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_saved_queries_patch"><CopyableCode code="organizations_locations_saved_queries_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-savedQueriesId"><code>savedQueriesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-saved_queries_id"><code>saved_queries_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates an existing SavedQuery.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_saved_queries_patch"><CopyableCode code="projects_locations_saved_queries_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-savedQueriesId"><code>savedQueriesId</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-saved_queries_id"><code>saved_queries_id</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates an existing SavedQuery.</td>
 </tr>
 <tr>
     <td><a href="#billing_accounts_locations_saved_queries_delete"><CopyableCode code="billing_accounts_locations_saved_queries_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-billingAccountsId"><code>billingAccountsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-savedQueriesId"><code>savedQueriesId</code></a></td>
+    <td><a href="#parameter-billing_accounts_id"><code>billing_accounts_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-saved_queries_id"><code>saved_queries_id</code></a></td>
     <td></td>
     <td>Deletes an existing SavedQuery that was created by the user making the request.</td>
 </tr>
 <tr>
     <td><a href="#folders_locations_saved_queries_delete"><CopyableCode code="folders_locations_saved_queries_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-foldersId"><code>foldersId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-savedQueriesId"><code>savedQueriesId</code></a></td>
+    <td><a href="#parameter-folders_id"><code>folders_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-saved_queries_id"><code>saved_queries_id</code></a></td>
     <td></td>
     <td>Deletes an existing SavedQuery that was created by the user making the request.</td>
 </tr>
 <tr>
     <td><a href="#organizations_locations_saved_queries_delete"><CopyableCode code="organizations_locations_saved_queries_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-savedQueriesId"><code>savedQueriesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-saved_queries_id"><code>saved_queries_id</code></a></td>
     <td></td>
     <td>Deletes an existing SavedQuery that was created by the user making the request.</td>
 </tr>
 <tr>
     <td><a href="#projects_locations_saved_queries_delete"><CopyableCode code="projects_locations_saved_queries_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-savedQueriesId"><code>savedQueriesId</code></a></td>
+    <td><a href="#parameter-projects_id"><code>projects_id</code></a>, <a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-saved_queries_id"><code>saved_queries_id</code></a></td>
     <td></td>
     <td>Deletes an existing SavedQuery that was created by the user making the request.</td>
 </tr>
@@ -650,60 +650,60 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-billingAccountsId">
-    <td><CopyableCode code="billingAccountsId" /></td>
+<tr id="parameter-billing_accounts_id">
+    <td><CopyableCode code="billing_accounts_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: billingAccountsId)</td>
 </tr>
-<tr id="parameter-foldersId">
-    <td><CopyableCode code="foldersId" /></td>
+<tr id="parameter-folders_id">
+    <td><CopyableCode code="folders_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: foldersId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
-<tr id="parameter-projectsId">
-    <td><CopyableCode code="projectsId" /></td>
+<tr id="parameter-projects_id">
+    <td><CopyableCode code="projects_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectsId)</td>
 </tr>
-<tr id="parameter-savedQueriesId">
-    <td><CopyableCode code="savedQueriesId" /></td>
+<tr id="parameter-saved_queries_id">
+    <td><CopyableCode code="saved_queries_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: savedQueriesId)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-savedQueryId">
-    <td><CopyableCode code="savedQueryId" /></td>
+<tr id="parameter-saved_query_id">
+    <td><CopyableCode code="saved_query_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: savedQueryId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -738,9 +738,9 @@ opsAnalyticsQuery,
 updateTime,
 visibility
 FROM google.logging.saved_queries
-WHERE billingAccountsId = '{{ billingAccountsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND savedQueriesId = '{{ savedQueriesId }}' -- required
+WHERE billing_accounts_id = '{{ billing_accounts_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND saved_queries_id = '{{ saved_queries_id }}' -- required
 ;
 ```
 </TabItem>
@@ -759,9 +759,9 @@ opsAnalyticsQuery,
 updateTime,
 visibility
 FROM google.logging.saved_queries
-WHERE foldersId = '{{ foldersId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND savedQueriesId = '{{ savedQueriesId }}' -- required
+WHERE folders_id = '{{ folders_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND saved_queries_id = '{{ saved_queries_id }}' -- required
 ;
 ```
 </TabItem>
@@ -780,9 +780,9 @@ opsAnalyticsQuery,
 updateTime,
 visibility
 FROM google.logging.saved_queries
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND savedQueriesId = '{{ savedQueriesId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND saved_queries_id = '{{ saved_queries_id }}' -- required
 ;
 ```
 </TabItem>
@@ -801,9 +801,9 @@ opsAnalyticsQuery,
 updateTime,
 visibility
 FROM google.logging.saved_queries
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND savedQueriesId = '{{ savedQueriesId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
+AND saved_queries_id = '{{ saved_queries_id }}' -- required
 ;
 ```
 </TabItem>
@@ -822,11 +822,11 @@ opsAnalyticsQuery,
 updateTime,
 visibility
 FROM google.logging.saved_queries
-WHERE billingAccountsId = '{{ billingAccountsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE billing_accounts_id = '{{ billing_accounts_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -845,11 +845,11 @@ opsAnalyticsQuery,
 updateTime,
 visibility
 FROM google.logging.saved_queries
-WHERE foldersId = '{{ foldersId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE folders_id = '{{ folders_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -868,11 +868,11 @@ opsAnalyticsQuery,
 updateTime,
 visibility
 FROM google.logging.saved_queries
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -891,11 +891,11 @@ opsAnalyticsQuery,
 updateTime,
 visibility
 FROM google.logging.saved_queries
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
+WHERE projects_id = '{{ projects_id }}' -- required
+AND locations_id = '{{ locations_id }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -925,9 +925,9 @@ data__displayName,
 data__loggingQuery,
 data__opsAnalyticsQuery,
 data__visibility,
-billingAccountsId,
-locationsId,
-savedQueryId
+billing_accounts_id,
+locations_id,
+saved_query_id
 )
 SELECT 
 '{{ description }}',
@@ -935,9 +935,9 @@ SELECT
 '{{ loggingQuery }}',
 '{{ opsAnalyticsQuery }}',
 '{{ visibility }}',
-'{{ billingAccountsId }}',
-'{{ locationsId }}',
-'{{ savedQueryId }}'
+'{{ billing_accounts_id }}',
+'{{ locations_id }}',
+'{{ saved_query_id }}'
 RETURNING
 name,
 createTime,
@@ -961,9 +961,9 @@ data__displayName,
 data__loggingQuery,
 data__opsAnalyticsQuery,
 data__visibility,
-foldersId,
-locationsId,
-savedQueryId
+folders_id,
+locations_id,
+saved_query_id
 )
 SELECT 
 '{{ description }}',
@@ -971,9 +971,9 @@ SELECT
 '{{ loggingQuery }}',
 '{{ opsAnalyticsQuery }}',
 '{{ visibility }}',
-'{{ foldersId }}',
-'{{ locationsId }}',
-'{{ savedQueryId }}'
+'{{ folders_id }}',
+'{{ locations_id }}',
+'{{ saved_query_id }}'
 RETURNING
 name,
 createTime,
@@ -997,9 +997,9 @@ data__displayName,
 data__loggingQuery,
 data__opsAnalyticsQuery,
 data__visibility,
-organizationsId,
-locationsId,
-savedQueryId
+organizations_id,
+locations_id,
+saved_query_id
 )
 SELECT 
 '{{ description }}',
@@ -1007,9 +1007,9 @@ SELECT
 '{{ loggingQuery }}',
 '{{ opsAnalyticsQuery }}',
 '{{ visibility }}',
-'{{ organizationsId }}',
-'{{ locationsId }}',
-'{{ savedQueryId }}'
+'{{ organizations_id }}',
+'{{ locations_id }}',
+'{{ saved_query_id }}'
 RETURNING
 name,
 createTime,
@@ -1033,9 +1033,9 @@ data__displayName,
 data__loggingQuery,
 data__opsAnalyticsQuery,
 data__visibility,
-projectsId,
-locationsId,
-savedQueryId
+projects_id,
+locations_id,
+saved_query_id
 )
 SELECT 
 '{{ description }}',
@@ -1043,9 +1043,9 @@ SELECT
 '{{ loggingQuery }}',
 '{{ opsAnalyticsQuery }}',
 '{{ visibility }}',
-'{{ projectsId }}',
-'{{ locationsId }}',
-'{{ savedQueryId }}'
+'{{ projects_id }}',
+'{{ locations_id }}',
+'{{ saved_query_id }}'
 RETURNING
 name,
 createTime,
@@ -1063,20 +1063,20 @@ visibility
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: saved_queries
   props:
-    - name: billingAccountsId
-      value: "{{ billingAccountsId }}"
+    - name: billing_accounts_id
+      value: "{{ billing_accounts_id }}"
       description: Required parameter for the saved_queries resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
+    - name: locations_id
+      value: "{{ locations_id }}"
       description: Required parameter for the saved_queries resource.
-    - name: foldersId
-      value: "{{ foldersId }}"
+    - name: folders_id
+      value: "{{ folders_id }}"
       description: Required parameter for the saved_queries resource.
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the saved_queries resource.
-    - name: projectsId
-      value: "{{ projectsId }}"
+    - name: projects_id
+      value: "{{ projects_id }}"
       description: Required parameter for the saved_queries resource.
     - name: description
       value: "{{ description }}"
@@ -1175,8 +1175,8 @@ visibility
       description: |
         Required. The visibility status of this query, which determines its ownership.
       valid_values: ['VISIBILITY_UNSPECIFIED', 'PRIVATE', 'SHARED']
-    - name: savedQueryId
-      value: "{{ savedQueryId }}"
+    - name: saved_query_id
+      value: "{{ saved_query_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -1207,10 +1207,10 @@ data__loggingQuery = '{{ loggingQuery }}',
 data__opsAnalyticsQuery = '{{ opsAnalyticsQuery }}',
 data__visibility = '{{ visibility }}'
 WHERE 
-billingAccountsId = '{{ billingAccountsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND savedQueriesId = '{{ savedQueriesId }}' --required
-AND updateMask = '{{ updateMask}}'
+billing_accounts_id = '{{ billing_accounts_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND saved_queries_id = '{{ saved_queries_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 createTime,
@@ -1235,10 +1235,10 @@ data__loggingQuery = '{{ loggingQuery }}',
 data__opsAnalyticsQuery = '{{ opsAnalyticsQuery }}',
 data__visibility = '{{ visibility }}'
 WHERE 
-foldersId = '{{ foldersId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND savedQueriesId = '{{ savedQueriesId }}' --required
-AND updateMask = '{{ updateMask}}'
+folders_id = '{{ folders_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND saved_queries_id = '{{ saved_queries_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 createTime,
@@ -1263,10 +1263,10 @@ data__loggingQuery = '{{ loggingQuery }}',
 data__opsAnalyticsQuery = '{{ opsAnalyticsQuery }}',
 data__visibility = '{{ visibility }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND savedQueriesId = '{{ savedQueriesId }}' --required
-AND updateMask = '{{ updateMask}}'
+organizations_id = '{{ organizations_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND saved_queries_id = '{{ saved_queries_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 createTime,
@@ -1291,10 +1291,10 @@ data__loggingQuery = '{{ loggingQuery }}',
 data__opsAnalyticsQuery = '{{ opsAnalyticsQuery }}',
 data__visibility = '{{ visibility }}'
 WHERE 
-projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND savedQueriesId = '{{ savedQueriesId }}' --required
-AND updateMask = '{{ updateMask}}'
+projects_id = '{{ projects_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND saved_queries_id = '{{ saved_queries_id }}' --required
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 createTime,
@@ -1326,9 +1326,9 @@ Deletes an existing SavedQuery that was created by the user making the request.
 
 ```sql
 DELETE FROM google.logging.saved_queries
-WHERE billingAccountsId = '{{ billingAccountsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND savedQueriesId = '{{ savedQueriesId }}' --required
+WHERE billing_accounts_id = '{{ billing_accounts_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND saved_queries_id = '{{ saved_queries_id }}' --required
 ;
 ```
 </TabItem>
@@ -1338,9 +1338,9 @@ Deletes an existing SavedQuery that was created by the user making the request.
 
 ```sql
 DELETE FROM google.logging.saved_queries
-WHERE foldersId = '{{ foldersId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND savedQueriesId = '{{ savedQueriesId }}' --required
+WHERE folders_id = '{{ folders_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND saved_queries_id = '{{ saved_queries_id }}' --required
 ;
 ```
 </TabItem>
@@ -1350,9 +1350,9 @@ Deletes an existing SavedQuery that was created by the user making the request.
 
 ```sql
 DELETE FROM google.logging.saved_queries
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND savedQueriesId = '{{ savedQueriesId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND saved_queries_id = '{{ saved_queries_id }}' --required
 ;
 ```
 </TabItem>
@@ -1362,9 +1362,9 @@ Deletes an existing SavedQuery that was created by the user making the request.
 
 ```sql
 DELETE FROM google.logging.saved_queries
-WHERE projectsId = '{{ projectsId }}' --required
-AND locationsId = '{{ locationsId }}' --required
-AND savedQueriesId = '{{ savedQueriesId }}' --required
+WHERE projects_id = '{{ projects_id }}' --required
+AND locations_id = '{{ locations_id }}' --required
+AND saved_queries_id = '{{ saved_queries_id }}' --required
 ;
 ```
 </TabItem>

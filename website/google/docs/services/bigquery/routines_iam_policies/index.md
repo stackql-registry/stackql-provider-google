@@ -185,6 +185,8 @@ version;
 
 ## Lifecycle Methods
 
+EXEC variables use wire (API) names.
+
 <Tabs
     defaultValue="test_iam_permissions"
     values={[

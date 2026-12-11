@@ -207,105 +207,105 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_apis_keyvaluemaps_entries_get"><CopyableCode code="organizations_apis_keyvaluemaps_entries_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-apisId"><code>apisId</code></a>, <a href="#parameter-keyvaluemapsId"><code>keyvaluemapsId</code></a>, <a href="#parameter-entriesId"><code>entriesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-apis_id"><code>apis_id</code></a>, <a href="#parameter-keyvaluemaps_id"><code>keyvaluemaps_id</code></a>, <a href="#parameter-entries_id"><code>entries_id</code></a></td>
     <td></td>
     <td>Get the key value entry value for a key value map scoped to an organization, environment, or API proxy. **Note**: Supported for Apigee hybrid 1.8.x and higher.</td>
 </tr>
 <tr>
     <td><a href="#organizations_environments_keyvaluemaps_entries_get"><CopyableCode code="organizations_environments_keyvaluemaps_entries_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-keyvaluemapsId"><code>keyvaluemapsId</code></a>, <a href="#parameter-entriesId"><code>entriesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-keyvaluemaps_id"><code>keyvaluemaps_id</code></a>, <a href="#parameter-entries_id"><code>entries_id</code></a></td>
     <td></td>
     <td>Get the key value entry value for a key value map scoped to an organization, environment, or API proxy. **Note**: Supported for Apigee hybrid 1.8.x and higher.</td>
 </tr>
 <tr>
     <td><a href="#organizations_apis_keyvaluemaps_entries_list"><CopyableCode code="organizations_apis_keyvaluemaps_entries_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-apisId"><code>apisId</code></a>, <a href="#parameter-keyvaluemapsId"><code>keyvaluemapsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-apis_id"><code>apis_id</code></a>, <a href="#parameter-keyvaluemaps_id"><code>keyvaluemaps_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists key value entries for key values maps scoped to an organization, environment, or API proxy. **Note**: Supported for Apigee hybrid 1.8.x and higher.</td>
 </tr>
 <tr>
     <td><a href="#organizations_environments_keyvaluemaps_entries_list"><CopyableCode code="organizations_environments_keyvaluemaps_entries_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-keyvaluemapsId"><code>keyvaluemapsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-keyvaluemaps_id"><code>keyvaluemaps_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists key value entries for key values maps scoped to an organization, environment, or API proxy. **Note**: Supported for Apigee hybrid 1.8.x and higher.</td>
 </tr>
 <tr>
     <td><a href="#organizations_keyvaluemaps_entries_get"><CopyableCode code="organizations_keyvaluemaps_entries_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-keyvaluemapsId"><code>keyvaluemapsId</code></a>, <a href="#parameter-entriesId"><code>entriesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-keyvaluemaps_id"><code>keyvaluemaps_id</code></a>, <a href="#parameter-entries_id"><code>entries_id</code></a></td>
     <td></td>
     <td>Get the key value entry value for a key value map scoped to an organization, environment, or API proxy. **Note**: Supported for Apigee hybrid 1.8.x and higher.</td>
 </tr>
 <tr>
     <td><a href="#organizations_keyvaluemaps_entries_list"><CopyableCode code="organizations_keyvaluemaps_entries_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-keyvaluemapsId"><code>keyvaluemapsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-keyvaluemaps_id"><code>keyvaluemaps_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists key value entries for key values maps scoped to an organization, environment, or API proxy. **Note**: Supported for Apigee hybrid 1.8.x and higher.</td>
 </tr>
 <tr>
     <td><a href="#organizations_apis_keyvaluemaps_entries_create"><CopyableCode code="organizations_apis_keyvaluemaps_entries_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-apisId"><code>apisId</code></a>, <a href="#parameter-keyvaluemapsId"><code>keyvaluemapsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-apis_id"><code>apis_id</code></a>, <a href="#parameter-keyvaluemaps_id"><code>keyvaluemaps_id</code></a></td>
     <td></td>
     <td>Creates key value entries in a key value map scoped to an organization, environment, or API proxy. **Note**: Supported for Apigee hybrid 1.8.x and higher.</td>
 </tr>
 <tr>
     <td><a href="#organizations_environments_keyvaluemaps_entries_create"><CopyableCode code="organizations_environments_keyvaluemaps_entries_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-keyvaluemapsId"><code>keyvaluemapsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-keyvaluemaps_id"><code>keyvaluemaps_id</code></a></td>
     <td></td>
     <td>Creates key value entries in a key value map scoped to an organization, environment, or API proxy. **Note**: Supported for Apigee hybrid 1.8.x and higher.</td>
 </tr>
 <tr>
     <td><a href="#organizations_keyvaluemaps_entries_create"><CopyableCode code="organizations_keyvaluemaps_entries_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-keyvaluemapsId"><code>keyvaluemapsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-keyvaluemaps_id"><code>keyvaluemaps_id</code></a></td>
     <td></td>
     <td>Creates key value entries in a key value map scoped to an organization, environment, or API proxy. **Note**: Supported for Apigee hybrid 1.8.x and higher.</td>
 </tr>
 <tr>
     <td><a href="#organizations_apis_keyvaluemaps_entries_update"><CopyableCode code="organizations_apis_keyvaluemaps_entries_update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-apisId"><code>apisId</code></a>, <a href="#parameter-keyvaluemapsId"><code>keyvaluemapsId</code></a>, <a href="#parameter-entriesId"><code>entriesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-apis_id"><code>apis_id</code></a>, <a href="#parameter-keyvaluemaps_id"><code>keyvaluemaps_id</code></a>, <a href="#parameter-entries_id"><code>entries_id</code></a></td>
     <td></td>
     <td>Update key value entry scoped to an organization, environment, or API proxy for an existing key.</td>
 </tr>
 <tr>
     <td><a href="#organizations_environments_keyvaluemaps_entries_update"><CopyableCode code="organizations_environments_keyvaluemaps_entries_update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-keyvaluemapsId"><code>keyvaluemapsId</code></a>, <a href="#parameter-entriesId"><code>entriesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-keyvaluemaps_id"><code>keyvaluemaps_id</code></a>, <a href="#parameter-entries_id"><code>entries_id</code></a></td>
     <td></td>
     <td>Update key value entry scoped to an organization, environment, or API proxy for an existing key.</td>
 </tr>
 <tr>
     <td><a href="#organizations_keyvaluemaps_entries_update"><CopyableCode code="organizations_keyvaluemaps_entries_update" /></a></td>
     <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-keyvaluemapsId"><code>keyvaluemapsId</code></a>, <a href="#parameter-entriesId"><code>entriesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-keyvaluemaps_id"><code>keyvaluemaps_id</code></a>, <a href="#parameter-entries_id"><code>entries_id</code></a></td>
     <td></td>
     <td>Update key value entry scoped to an organization, environment, or API proxy for an existing key.</td>
 </tr>
 <tr>
     <td><a href="#organizations_apis_keyvaluemaps_entries_delete"><CopyableCode code="organizations_apis_keyvaluemaps_entries_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-apisId"><code>apisId</code></a>, <a href="#parameter-keyvaluemapsId"><code>keyvaluemapsId</code></a>, <a href="#parameter-entriesId"><code>entriesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-apis_id"><code>apis_id</code></a>, <a href="#parameter-keyvaluemaps_id"><code>keyvaluemaps_id</code></a>, <a href="#parameter-entries_id"><code>entries_id</code></a></td>
     <td></td>
     <td>Deletes a key value entry from a key value map scoped to an organization, environment, or API proxy. **Notes:** * After you delete the key value entry, the policy consuming the entry will continue to function with its cached values for a few minutes. This is expected behavior. * Supported for Apigee hybrid 1.8.x and higher.</td>
 </tr>
 <tr>
     <td><a href="#organizations_environments_keyvaluemaps_entries_delete"><CopyableCode code="organizations_environments_keyvaluemaps_entries_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-environmentsId"><code>environmentsId</code></a>, <a href="#parameter-keyvaluemapsId"><code>keyvaluemapsId</code></a>, <a href="#parameter-entriesId"><code>entriesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-environments_id"><code>environments_id</code></a>, <a href="#parameter-keyvaluemaps_id"><code>keyvaluemaps_id</code></a>, <a href="#parameter-entries_id"><code>entries_id</code></a></td>
     <td></td>
     <td>Deletes a key value entry from a key value map scoped to an organization, environment, or API proxy. **Notes:** * After you delete the key value entry, the policy consuming the entry will continue to function with its cached values for a few minutes. This is expected behavior. * Supported for Apigee hybrid 1.8.x and higher.</td>
 </tr>
 <tr>
     <td><a href="#organizations_keyvaluemaps_entries_delete"><CopyableCode code="organizations_keyvaluemaps_entries_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-keyvaluemapsId"><code>keyvaluemapsId</code></a>, <a href="#parameter-entriesId"><code>entriesId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-keyvaluemaps_id"><code>keyvaluemaps_id</code></a>, <a href="#parameter-entries_id"><code>entries_id</code></a></td>
     <td></td>
     <td>Deletes a key value entry from a key value map scoped to an organization, environment, or API proxy. **Notes:** * After you delete the key value entry, the policy consuming the entry will continue to function with its cached values for a few minutes. This is expected behavior. * Supported for Apigee hybrid 1.8.x and higher.</td>
 </tr>
@@ -325,40 +325,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-apisId">
-    <td><CopyableCode code="apisId" /></td>
+<tr id="parameter-apis_id">
+    <td><CopyableCode code="apis_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: apisId)</td>
 </tr>
-<tr id="parameter-entriesId">
-    <td><CopyableCode code="entriesId" /></td>
+<tr id="parameter-entries_id">
+    <td><CopyableCode code="entries_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: entriesId)</td>
 </tr>
-<tr id="parameter-environmentsId">
-    <td><CopyableCode code="environmentsId" /></td>
+<tr id="parameter-environments_id">
+    <td><CopyableCode code="environments_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: environmentsId)</td>
 </tr>
-<tr id="parameter-keyvaluemapsId">
-    <td><CopyableCode code="keyvaluemapsId" /></td>
+<tr id="parameter-keyvaluemaps_id">
+    <td><CopyableCode code="keyvaluemaps_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: keyvaluemapsId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
 </tbody>
 </table>
@@ -385,10 +385,10 @@ SELECT
 name,
 value
 FROM google.apigee.entries
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND apisId = '{{ apisId }}' -- required
-AND keyvaluemapsId = '{{ keyvaluemapsId }}' -- required
-AND entriesId = '{{ entriesId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND apis_id = '{{ apis_id }}' -- required
+AND keyvaluemaps_id = '{{ keyvaluemaps_id }}' -- required
+AND entries_id = '{{ entries_id }}' -- required
 ;
 ```
 </TabItem>
@@ -401,10 +401,10 @@ SELECT
 name,
 value
 FROM google.apigee.entries
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND environmentsId = '{{ environmentsId }}' -- required
-AND keyvaluemapsId = '{{ keyvaluemapsId }}' -- required
-AND entriesId = '{{ entriesId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND environments_id = '{{ environments_id }}' -- required
+AND keyvaluemaps_id = '{{ keyvaluemaps_id }}' -- required
+AND entries_id = '{{ entries_id }}' -- required
 ;
 ```
 </TabItem>
@@ -417,11 +417,11 @@ SELECT
 name,
 value
 FROM google.apigee.entries
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND apisId = '{{ apisId }}' -- required
-AND keyvaluemapsId = '{{ keyvaluemapsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND apis_id = '{{ apis_id }}' -- required
+AND keyvaluemaps_id = '{{ keyvaluemaps_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -434,11 +434,11 @@ SELECT
 name,
 value
 FROM google.apigee.entries
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND environmentsId = '{{ environmentsId }}' -- required
-AND keyvaluemapsId = '{{ keyvaluemapsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND environments_id = '{{ environments_id }}' -- required
+AND keyvaluemaps_id = '{{ keyvaluemaps_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -451,9 +451,9 @@ SELECT
 name,
 value
 FROM google.apigee.entries
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND keyvaluemapsId = '{{ keyvaluemapsId }}' -- required
-AND entriesId = '{{ entriesId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND keyvaluemaps_id = '{{ keyvaluemaps_id }}' -- required
+AND entries_id = '{{ entries_id }}' -- required
 ;
 ```
 </TabItem>
@@ -466,10 +466,10 @@ SELECT
 name,
 value
 FROM google.apigee.entries
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND keyvaluemapsId = '{{ keyvaluemapsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND keyvaluemaps_id = '{{ keyvaluemaps_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -495,16 +495,16 @@ Creates key value entries in a key value map scoped to an organization, environm
 INSERT INTO google.apigee.entries (
 data__name,
 data__value,
-organizationsId,
-apisId,
-keyvaluemapsId
+organizations_id,
+apis_id,
+keyvaluemaps_id
 )
 SELECT 
 '{{ name }}',
 '{{ value }}',
-'{{ organizationsId }}',
-'{{ apisId }}',
-'{{ keyvaluemapsId }}'
+'{{ organizations_id }}',
+'{{ apis_id }}',
+'{{ keyvaluemaps_id }}'
 RETURNING
 name,
 value
@@ -519,16 +519,16 @@ Creates key value entries in a key value map scoped to an organization, environm
 INSERT INTO google.apigee.entries (
 data__name,
 data__value,
-organizationsId,
-environmentsId,
-keyvaluemapsId
+organizations_id,
+environments_id,
+keyvaluemaps_id
 )
 SELECT 
 '{{ name }}',
 '{{ value }}',
-'{{ organizationsId }}',
-'{{ environmentsId }}',
-'{{ keyvaluemapsId }}'
+'{{ organizations_id }}',
+'{{ environments_id }}',
+'{{ keyvaluemaps_id }}'
 RETURNING
 name,
 value
@@ -543,14 +543,14 @@ Creates key value entries in a key value map scoped to an organization, environm
 INSERT INTO google.apigee.entries (
 data__name,
 data__value,
-organizationsId,
-keyvaluemapsId
+organizations_id,
+keyvaluemaps_id
 )
 SELECT 
 '{{ name }}',
 '{{ value }}',
-'{{ organizationsId }}',
-'{{ keyvaluemapsId }}'
+'{{ organizations_id }}',
+'{{ keyvaluemaps_id }}'
 RETURNING
 name,
 value
@@ -562,17 +562,17 @@ value
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: entries
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the entries resource.
-    - name: apisId
-      value: "{{ apisId }}"
+    - name: apis_id
+      value: "{{ apis_id }}"
       description: Required parameter for the entries resource.
-    - name: keyvaluemapsId
-      value: "{{ keyvaluemapsId }}"
+    - name: keyvaluemaps_id
+      value: "{{ keyvaluemaps_id }}"
       description: Required parameter for the entries resource.
-    - name: environmentsId
-      value: "{{ environmentsId }}"
+    - name: environments_id
+      value: "{{ environments_id }}"
       description: Required parameter for the entries resource.
     - name: name
       value: "{{ name }}"
@@ -608,10 +608,10 @@ SET
 data__name = '{{ name }}',
 data__value = '{{ value }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND apisId = '{{ apisId }}' --required
-AND keyvaluemapsId = '{{ keyvaluemapsId }}' --required
-AND entriesId = '{{ entriesId }}' --required
+organizations_id = '{{ organizations_id }}' --required
+AND apis_id = '{{ apis_id }}' --required
+AND keyvaluemaps_id = '{{ keyvaluemaps_id }}' --required
+AND entries_id = '{{ entries_id }}' --required
 RETURNING
 name,
 value;
@@ -627,10 +627,10 @@ SET
 data__name = '{{ name }}',
 data__value = '{{ value }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND environmentsId = '{{ environmentsId }}' --required
-AND keyvaluemapsId = '{{ keyvaluemapsId }}' --required
-AND entriesId = '{{ entriesId }}' --required
+organizations_id = '{{ organizations_id }}' --required
+AND environments_id = '{{ environments_id }}' --required
+AND keyvaluemaps_id = '{{ keyvaluemaps_id }}' --required
+AND entries_id = '{{ entries_id }}' --required
 RETURNING
 name,
 value;
@@ -646,9 +646,9 @@ SET
 data__name = '{{ name }}',
 data__value = '{{ value }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND keyvaluemapsId = '{{ keyvaluemapsId }}' --required
-AND entriesId = '{{ entriesId }}' --required
+organizations_id = '{{ organizations_id }}' --required
+AND keyvaluemaps_id = '{{ keyvaluemaps_id }}' --required
+AND entries_id = '{{ entries_id }}' --required
 RETURNING
 name,
 value;
@@ -673,10 +673,10 @@ Deletes a key value entry from a key value map scoped to an organization, enviro
 
 ```sql
 DELETE FROM google.apigee.entries
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND apisId = '{{ apisId }}' --required
-AND keyvaluemapsId = '{{ keyvaluemapsId }}' --required
-AND entriesId = '{{ entriesId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND apis_id = '{{ apis_id }}' --required
+AND keyvaluemaps_id = '{{ keyvaluemaps_id }}' --required
+AND entries_id = '{{ entries_id }}' --required
 ;
 ```
 </TabItem>
@@ -686,10 +686,10 @@ Deletes a key value entry from a key value map scoped to an organization, enviro
 
 ```sql
 DELETE FROM google.apigee.entries
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND environmentsId = '{{ environmentsId }}' --required
-AND keyvaluemapsId = '{{ keyvaluemapsId }}' --required
-AND entriesId = '{{ entriesId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND environments_id = '{{ environments_id }}' --required
+AND keyvaluemaps_id = '{{ keyvaluemaps_id }}' --required
+AND entries_id = '{{ entries_id }}' --required
 ;
 ```
 </TabItem>
@@ -699,9 +699,9 @@ Deletes a key value entry from a key value map scoped to an organization, enviro
 
 ```sql
 DELETE FROM google.apigee.entries
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND keyvaluemapsId = '{{ keyvaluemapsId }}' --required
-AND entriesId = '{{ entriesId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND keyvaluemaps_id = '{{ keyvaluemaps_id }}' --required
+AND entries_id = '{{ entries_id }}' --required
 ;
 ```
 </TabItem>

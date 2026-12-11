@@ -137,22 +137,22 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-privateCloudsId"><code>privateCloudsId</code></a>, <a href="#parameter-hcxActivationKeysId"><code>hcxActivationKeysId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-private_clouds_id"><code>private_clouds_id</code></a>, <a href="#parameter-hcx_activation_keys_id"><code>hcx_activation_keys_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
     <td></td>
     <td>Retrieves a `HcxActivationKey` resource by its resource name.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-privateCloudsId"><code>privateCloudsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-private_clouds_id"><code>private_clouds_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists `HcxActivationKey` resources in a given private cloud.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-privateCloudsId"><code>privateCloudsId</code></a></td>
-    <td><a href="#parameter-hcxActivationKeyId"><code>hcxActivationKeyId</code></a>, <a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-private_clouds_id"><code>private_clouds_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-hcx_activation_key_id"><code>hcx_activation_key_id</code></a>, <a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Creates a new HCX activation key in a given private cloud.</td>
 </tr>
 </tbody>
@@ -171,45 +171,45 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-hcxActivationKeysId">
-    <td><CopyableCode code="hcxActivationKeysId" /></td>
+<tr id="parameter-hcx_activation_keys_id">
+    <td><CopyableCode code="hcx_activation_keys_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: hcxActivationKeysId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
-<tr id="parameter-privateCloudsId">
-    <td><CopyableCode code="privateCloudsId" /></td>
+<tr id="parameter-private_clouds_id">
+    <td><CopyableCode code="private_clouds_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: privateCloudsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-hcxActivationKeyId">
-    <td><CopyableCode code="hcxActivationKeyId" /></td>
+<tr id="parameter-hcx_activation_key_id">
+    <td><CopyableCode code="hcx_activation_key_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: hcxActivationKeyId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
 </tbody>
 </table>
@@ -235,10 +235,10 @@ createTime,
 state,
 uid
 FROM google.vmwareengine.hcx_activation_keys
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND privateCloudsId = '{{ privateCloudsId }}' -- required
-AND hcxActivationKeysId = '{{ hcxActivationKeysId }}' -- required
+WHERE locations_id = '{{ locations_id }}' -- required
+AND private_clouds_id = '{{ private_clouds_id }}' -- required
+AND hcx_activation_keys_id = '{{ hcx_activation_keys_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
 ;
 ```
 </TabItem>
@@ -254,11 +254,11 @@ createTime,
 state,
 uid
 FROM google.vmwareengine.hcx_activation_keys
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND privateCloudsId = '{{ privateCloudsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND private_clouds_id = '{{ private_clouds_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -280,18 +280,18 @@ Creates a new HCX activation key in a given private cloud.
 
 ```sql
 INSERT INTO google.vmwareengine.hcx_activation_keys (
+locations_id,
+private_clouds_id,
 projectsId,
-locationsId,
-privateCloudsId,
-hcxActivationKeyId,
-requestId
+hcx_activation_key_id,
+request_id
 )
 SELECT 
+'{{ locations_id }}',
+'{{ private_clouds_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ privateCloudsId }}',
-'{{ hcxActivationKeyId }}',
-'{{ requestId }}'
+'{{ hcx_activation_key_id }}',
+'{{ request_id }}'
 RETURNING
 name,
 done,
@@ -306,19 +306,19 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: hcx_activation_keys
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the hcx_activation_keys resource.
+    - name: private_clouds_id
+      value: "{{ private_clouds_id }}"
+      description: Required parameter for the hcx_activation_keys resource.
     - name: projectsId
       value: "{{ projectsId }}"
       description: Required parameter for the hcx_activation_keys resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the hcx_activation_keys resource.
-    - name: privateCloudsId
-      value: "{{ privateCloudsId }}"
-      description: Required parameter for the hcx_activation_keys resource.
-    - name: hcxActivationKeyId
-      value: "{{ hcxActivationKeyId }}"
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: hcx_activation_key_id
+      value: "{{ hcx_activation_key_id }}"
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>

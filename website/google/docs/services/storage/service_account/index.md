@@ -82,8 +82,8 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectId"><code>projectId</code></a></td>
-    <td><a href="#parameter-userProject"><code>userProject</code></a></td>
+    <td><a href="#parameter-project_id"><code>project_id</code></a></td>
+    <td><a href="#parameter-user_project"><code>user_project</code></a></td>
     <td>Get the email address of this project's Google Cloud Storage service account.</td>
 </tr>
 </tbody>
@@ -102,15 +102,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-projectId">
-    <td><CopyableCode code="projectId" /></td>
+<tr id="parameter-project_id">
+    <td><CopyableCode code="project_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: projectId)</td>
 </tr>
-<tr id="parameter-userProject">
-    <td><CopyableCode code="userProject" /></td>
+<tr id="parameter-user_project">
+    <td><CopyableCode code="user_project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: userProject)</td>
 </tr>
 </tbody>
 </table>
@@ -132,8 +132,8 @@ SELECT
 email_address,
 kind
 FROM google.storage.service_account
-WHERE projectId = '{{ projectId }}' -- required
-AND userProject = '{{ userProject }}'
+WHERE project_id = '{{ project_id }}' -- required
+AND user_project = '{{ user_project }}'
 ;
 ```
 </TabItem>

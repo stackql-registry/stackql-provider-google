@@ -177,35 +177,35 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#organizations_apim_service_extensions_get"><CopyableCode code="organizations_apim_service_extensions_get" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-apimServiceExtensionsId"><code>apimServiceExtensionsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-apim_service_extensions_id"><code>apim_service_extensions_id</code></a></td>
     <td></td>
     <td>Gets APIM service extension details.</td>
 </tr>
 <tr>
     <td><a href="#organizations_apim_service_extensions_list"><CopyableCode code="organizations_apim_service_extensions_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
-    <td><a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
+    <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>Lists all APIM service extensions in an organization.</td>
 </tr>
 <tr>
     <td><a href="#organizations_apim_service_extensions_create"><CopyableCode code="organizations_apim_service_extensions_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a></td>
-    <td><a href="#parameter-apimServiceExtensionId"><code>apimServiceExtensionId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a></td>
+    <td><a href="#parameter-apim_service_extension_id"><code>apim_service_extension_id</code></a></td>
     <td>Creates an APIM ServiceExtension in an organization.</td>
 </tr>
 <tr>
     <td><a href="#organizations_apim_service_extensions_patch"><CopyableCode code="organizations_apim_service_extensions_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-apimServiceExtensionsId"><code>apimServiceExtensionsId</code></a></td>
-    <td><a href="#parameter-allowMissing"><code>allowMissing</code></a>, <a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-apim_service_extensions_id"><code>apim_service_extensions_id</code></a></td>
+    <td><a href="#parameter-allow_missing"><code>allow_missing</code></a>, <a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Updates an APIM service extension in an organization.</td>
 </tr>
 <tr>
     <td><a href="#organizations_apim_service_extensions_delete"><CopyableCode code="organizations_apim_service_extensions_delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-organizationsId"><code>organizationsId</code></a>, <a href="#parameter-apimServiceExtensionsId"><code>apimServiceExtensionsId</code></a></td>
+    <td><a href="#parameter-organizations_id"><code>organizations_id</code></a>, <a href="#parameter-apim_service_extensions_id"><code>apim_service_extensions_id</code></a></td>
     <td></td>
     <td>Deletes APIM service extension from an organization.</td>
 </tr>
@@ -225,40 +225,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-apimServiceExtensionsId">
-    <td><CopyableCode code="apimServiceExtensionsId" /></td>
+<tr id="parameter-apim_service_extensions_id">
+    <td><CopyableCode code="apim_service_extensions_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: apimServiceExtensionsId)</td>
 </tr>
-<tr id="parameter-organizationsId">
-    <td><CopyableCode code="organizationsId" /></td>
+<tr id="parameter-organizations_id">
+    <td><CopyableCode code="organizations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: organizationsId)</td>
 </tr>
-<tr id="parameter-allowMissing">
-    <td><CopyableCode code="allowMissing" /></td>
+<tr id="parameter-allow_missing">
+    <td><CopyableCode code="allow_missing" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: allowMissing)</td>
 </tr>
-<tr id="parameter-apimServiceExtensionId">
-    <td><CopyableCode code="apimServiceExtensionId" /></td>
+<tr id="parameter-apim_service_extension_id">
+    <td><CopyableCode code="apim_service_extension_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: apimServiceExtensionId)</td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -288,8 +288,8 @@ networkConfigs,
 state,
 updateTime
 FROM google.apigee.apim_service_extensions
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND apimServiceExtensionsId = '{{ apimServiceExtensionsId }}' -- required
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND apim_service_extensions_id = '{{ apim_service_extensions_id }}' -- required
 ;
 ```
 </TabItem>
@@ -309,9 +309,9 @@ networkConfigs,
 state,
 updateTime
 FROM google.apigee.apim_service_extensions
-WHERE organizationsId = '{{ organizationsId }}' -- required
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+WHERE organizations_id = '{{ organizations_id }}' -- required
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -339,8 +339,8 @@ data__lbForwardingRule,
 data__name,
 data__network,
 data__networkConfigs,
-organizationsId,
-apimServiceExtensionId
+organizations_id,
+apim_service_extension_id
 )
 SELECT 
 '{{ extensionProcessor }}',
@@ -349,8 +349,8 @@ SELECT
 '{{ name }}',
 '{{ network }}',
 '{{ networkConfigs }}',
-'{{ organizationsId }}',
-'{{ apimServiceExtensionId }}'
+'{{ organizations_id }}',
+'{{ apim_service_extension_id }}'
 RETURNING
 name,
 done,
@@ -365,8 +365,8 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: apim_service_extensions
   props:
-    - name: organizationsId
-      value: "{{ organizationsId }}"
+    - name: organizations_id
+      value: "{{ organizations_id }}"
       description: Required parameter for the apim_service_extensions resource.
     - name: extensionProcessor
       value: "{{ extensionProcessor }}"
@@ -399,8 +399,8 @@ response
       value:
         - region: "{{ region }}"
           subnet: "{{ subnet }}"
-    - name: apimServiceExtensionId
-      value: "{{ apimServiceExtensionId }}"
+    - name: apim_service_extension_id
+      value: "{{ apim_service_extension_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -429,10 +429,10 @@ data__name = '{{ name }}',
 data__network = '{{ network }}',
 data__networkConfigs = '{{ networkConfigs }}'
 WHERE 
-organizationsId = '{{ organizationsId }}' --required
-AND apimServiceExtensionsId = '{{ apimServiceExtensionsId }}' --required
-AND allowMissing = {{ allowMissing}}
-AND updateMask = '{{ updateMask}}'
+organizations_id = '{{ organizations_id }}' --required
+AND apim_service_extensions_id = '{{ apim_service_extensions_id }}' --required
+AND allow_missing = {{ allow_missing}}
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 done,
@@ -458,8 +458,8 @@ Deletes APIM service extension from an organization.
 
 ```sql
 DELETE FROM google.apigee.apim_service_extensions
-WHERE organizationsId = '{{ organizationsId }}' --required
-AND apimServiceExtensionsId = '{{ apimServiceExtensionsId }}' --required
+WHERE organizations_id = '{{ organizations_id }}' --required
+AND apim_service_extensions_id = '{{ apim_service_extensions_id }}' --required
 ;
 ```
 </TabItem>

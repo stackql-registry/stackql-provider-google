@@ -237,8 +237,8 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#services_list"><CopyableCode code="services_list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-parentType"><code>parentType</code></a>, <a href="#parameter-parent"><code>parent</code></a></td>
-    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-pageSize"><code>pageSize</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a></td>
+    <td><a href="#parameter-parent_type"><code>parent_type</code></a>, <a href="#parameter-parent"><code>parent</code></a></td>
+    <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
     <td>List Services for this Metrics Scope.</td>
 </tr>
 <tr>
@@ -251,15 +251,15 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#services_create"><CopyableCode code="services_create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-parentType"><code>parentType</code></a>, <a href="#parameter-parent"><code>parent</code></a></td>
-    <td><a href="#parameter-serviceId"><code>serviceId</code></a></td>
+    <td><a href="#parameter-parent_type"><code>parent_type</code></a>, <a href="#parameter-parent"><code>parent</code></a></td>
+    <td><a href="#parameter-service_id"><code>service_id</code></a></td>
     <td>Create a Service.</td>
 </tr>
 <tr>
     <td><a href="#services_patch"><CopyableCode code="services_patch" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-name"><code>name</code></a></td>
-    <td><a href="#parameter-updateMask"><code>updateMask</code></a></td>
+    <td><a href="#parameter-update_mask"><code>update_mask</code></a></td>
     <td>Update this Service.</td>
 </tr>
 <tr>
@@ -295,35 +295,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-parentType">
-    <td><CopyableCode code="parentType" /></td>
+<tr id="parameter-parent_type">
+    <td><CopyableCode code="parent_type" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: parentType)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-pageSize">
-    <td><CopyableCode code="pageSize" /></td>
+<tr id="parameter-page_size">
+    <td><CopyableCode code="page_size" /></td>
     <td><code>integer (int32)</code></td>
-    <td></td>
+    <td> (wire: pageSize)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-serviceId">
-    <td><CopyableCode code="serviceId" /></td>
+<tr id="parameter-service_id">
+    <td><CopyableCode code="service_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: serviceId)</td>
 </tr>
-<tr id="parameter-updateMask">
-    <td><CopyableCode code="updateMask" /></td>
+<tr id="parameter-update_mask">
+    <td><CopyableCode code="update_mask" /></td>
     <td><code>string (google-fieldmask)</code></td>
-    <td></td>
+    <td> (wire: updateMask)</td>
 </tr>
 </tbody>
 </table>
@@ -359,11 +359,11 @@ meshIstio,
 telemetry,
 userLabels
 FROM google.monitoring.services
-WHERE parentType = '{{ parentType }}' -- required
+WHERE parent_type = '{{ parent_type }}' -- required
 AND parent = '{{ parent }}' -- required
 AND filter = '{{ filter }}'
-AND pageSize = '{{ pageSize }}'
-AND pageToken = '{{ pageToken }}'
+AND page_size = '{{ page_size }}'
+AND page_token = '{{ page_token }}'
 ;
 ```
 </TabItem>
@@ -426,9 +426,9 @@ data__meshIstio,
 data__name,
 data__telemetry,
 data__userLabels,
-parentType,
+parent_type,
 parent,
-serviceId
+service_id
 )
 SELECT 
 '{{ appEngine }}',
@@ -446,9 +446,9 @@ SELECT
 '{{ name }}',
 '{{ telemetry }}',
 '{{ userLabels }}',
-'{{ parentType }}',
+'{{ parent_type }}',
 '{{ parent }}',
-'{{ serviceId }}'
+'{{ service_id }}'
 RETURNING
 name,
 appEngine,
@@ -473,8 +473,8 @@ userLabels
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: services
   props:
-    - name: parentType
-      value: "{{ parentType }}"
+    - name: parent_type
+      value: "{{ parent_type }}"
       description: Required parameter for the services resource.
     - name: parent
       value: "{{ parent }}"
@@ -571,8 +571,8 @@ userLabels
       value: "{{ userLabels }}"
       description: |
         Labels which have been used to annotate the service. Label keys must start with a letter. Label keys and values may contain lowercase letters, numbers, underscores, and dashes. Label keys and values have a maximum length of 63 characters, and must be less than 128 bytes in size. Up to 64 label entries may be stored. For labels which do not have a semantic value, the empty string may be supplied for the label value.
-    - name: serviceId
-      value: "{{ serviceId }}"
+    - name: service_id
+      value: "{{ service_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -611,7 +611,7 @@ data__telemetry = '{{ telemetry }}',
 data__userLabels = '{{ userLabels }}'
 WHERE 
 name = '{{ name }}' --required
-AND updateMask = '{{ updateMask}}'
+AND update_mask = '{{ update_mask}}'
 RETURNING
 name,
 appEngine,

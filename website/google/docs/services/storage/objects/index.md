@@ -240,6 +240,11 @@ The following fields are returned by `SELECT` queries:
     <td><code>string (date-time)</code></td>
     <td>The modification time of the object metadata in RFC 3339 format. Set initially to object creation time and then updated whenever any metadata of the object changes. This includes changes made by a requester, such as modifying custom metadata, as well as changes made by Cloud Storage on behalf of a requester, such as changing the storage class based on an Object Lifecycle Configuration.</td>
 </tr>
+<tr>
+    <td><CopyableCode code="zonalAvailabilityInfo" /></td>
+    <td><code>object</code></td>
+    <td>Information about the object's availability in Rapid Cache Ultra (RCU) zonal caches. This field will only populate once the object is loaded into the cache.</td>
+</tr>
 </tbody>
 </table>
 </TabItem>
@@ -444,6 +449,11 @@ The following fields are returned by `SELECT` queries:
     <td><code>string (date-time)</code></td>
     <td>The modification time of the object metadata in RFC 3339 format. Set initially to object creation time and then updated whenever any metadata of the object changes. This includes changes made by a requester, such as modifying custom metadata, as well as changes made by Cloud Storage on behalf of a requester, such as changing the storage class based on an Object Lifecycle Configuration.</td>
 </tr>
+<tr>
+    <td><CopyableCode code="zonalAvailabilityInfo" /></td>
+    <td><code>object</code></td>
+    <td>Information about the object's availability in Rapid Cache Ultra (RCU) zonal caches. This field will only populate once the object is loaded into the cache.</td>
+</tr>
 </tbody>
 </table>
 </TabItem>
@@ -468,42 +478,42 @@ The following methods are available for this resource:
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-bucket"><code>bucket</code></a>, <a href="#parameter-object"><code>object</code></a></td>
-    <td><a href="#parameter-generation"><code>generation</code></a>, <a href="#parameter-ifGenerationMatch"><code>ifGenerationMatch</code></a>, <a href="#parameter-ifGenerationNotMatch"><code>ifGenerationNotMatch</code></a>, <a href="#parameter-ifMetagenerationMatch"><code>ifMetagenerationMatch</code></a>, <a href="#parameter-ifMetagenerationNotMatch"><code>ifMetagenerationNotMatch</code></a>, <a href="#parameter-projection"><code>projection</code></a>, <a href="#parameter-restoreToken"><code>restoreToken</code></a>, <a href="#parameter-softDeleted"><code>softDeleted</code></a>, <a href="#parameter-userProject"><code>userProject</code></a></td>
+    <td><a href="#parameter-generation"><code>generation</code></a>, <a href="#parameter-if_generation_match"><code>if_generation_match</code></a>, <a href="#parameter-if_generation_not_match"><code>if_generation_not_match</code></a>, <a href="#parameter-if_metageneration_match"><code>if_metageneration_match</code></a>, <a href="#parameter-if_metageneration_not_match"><code>if_metageneration_not_match</code></a>, <a href="#parameter-projection"><code>projection</code></a>, <a href="#parameter-restore_token"><code>restore_token</code></a>, <a href="#parameter-soft_deleted"><code>soft_deleted</code></a>, <a href="#parameter-user_project"><code>user_project</code></a></td>
     <td>Retrieves an object or its metadata.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-bucket"><code>bucket</code></a></td>
-    <td><a href="#parameter-delimiter"><code>delimiter</code></a>, <a href="#parameter-endOffset"><code>endOffset</code></a>, <a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-includeFoldersAsPrefixes"><code>includeFoldersAsPrefixes</code></a>, <a href="#parameter-includeTrailingDelimiter"><code>includeTrailingDelimiter</code></a>, <a href="#parameter-matchGlob"><code>matchGlob</code></a>, <a href="#parameter-maxResults"><code>maxResults</code></a>, <a href="#parameter-pageToken"><code>pageToken</code></a>, <a href="#parameter-prefix"><code>prefix</code></a>, <a href="#parameter-projection"><code>projection</code></a>, <a href="#parameter-softDeleted"><code>softDeleted</code></a>, <a href="#parameter-startOffset"><code>startOffset</code></a>, <a href="#parameter-userProject"><code>userProject</code></a>, <a href="#parameter-versions"><code>versions</code></a></td>
+    <td><a href="#parameter-delimiter"><code>delimiter</code></a>, <a href="#parameter-end_offset"><code>end_offset</code></a>, <a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-include_folders_as_prefixes"><code>include_folders_as_prefixes</code></a>, <a href="#parameter-include_trailing_delimiter"><code>include_trailing_delimiter</code></a>, <a href="#parameter-match_glob"><code>match_glob</code></a>, <a href="#parameter-max_results"><code>max_results</code></a>, <a href="#parameter-page_token"><code>page_token</code></a>, <a href="#parameter-prefix"><code>prefix</code></a>, <a href="#parameter-projection"><code>projection</code></a>, <a href="#parameter-soft_deleted"><code>soft_deleted</code></a>, <a href="#parameter-start_offset"><code>start_offset</code></a>, <a href="#parameter-user_project"><code>user_project</code></a>, <a href="#parameter-versions"><code>versions</code></a></td>
     <td>Retrieves a list of objects matching the criteria.</td>
 </tr>
 <tr>
     <td><a href="#insert"><CopyableCode code="insert" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-bucket"><code>bucket</code></a></td>
-    <td><a href="#parameter-contentEncoding"><code>contentEncoding</code></a>, <a href="#parameter-ifGenerationMatch"><code>ifGenerationMatch</code></a>, <a href="#parameter-ifGenerationNotMatch"><code>ifGenerationNotMatch</code></a>, <a href="#parameter-ifMetagenerationMatch"><code>ifMetagenerationMatch</code></a>, <a href="#parameter-ifMetagenerationNotMatch"><code>ifMetagenerationNotMatch</code></a>, <a href="#parameter-kmsKeyName"><code>kmsKeyName</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-predefinedAcl"><code>predefinedAcl</code></a>, <a href="#parameter-projection"><code>projection</code></a>, <a href="#parameter-userProject"><code>userProject</code></a></td>
+    <td><a href="#parameter-content_encoding"><code>content_encoding</code></a>, <a href="#parameter-if_generation_match"><code>if_generation_match</code></a>, <a href="#parameter-if_generation_not_match"><code>if_generation_not_match</code></a>, <a href="#parameter-if_metageneration_match"><code>if_metageneration_match</code></a>, <a href="#parameter-if_metageneration_not_match"><code>if_metageneration_not_match</code></a>, <a href="#parameter-kms_key_name"><code>kms_key_name</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-predefined_acl"><code>predefined_acl</code></a>, <a href="#parameter-projection"><code>projection</code></a>, <a href="#parameter-user_project"><code>user_project</code></a></td>
     <td>Stores a new object and metadata.</td>
 </tr>
 <tr>
     <td><a href="#patch"><CopyableCode code="patch" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-bucket"><code>bucket</code></a>, <a href="#parameter-object"><code>object</code></a></td>
-    <td><a href="#parameter-generation"><code>generation</code></a>, <a href="#parameter-ifGenerationMatch"><code>ifGenerationMatch</code></a>, <a href="#parameter-ifGenerationNotMatch"><code>ifGenerationNotMatch</code></a>, <a href="#parameter-ifMetagenerationMatch"><code>ifMetagenerationMatch</code></a>, <a href="#parameter-ifMetagenerationNotMatch"><code>ifMetagenerationNotMatch</code></a>, <a href="#parameter-overrideUnlockedRetention"><code>overrideUnlockedRetention</code></a>, <a href="#parameter-predefinedAcl"><code>predefinedAcl</code></a>, <a href="#parameter-projection"><code>projection</code></a>, <a href="#parameter-userProject"><code>userProject</code></a></td>
+    <td><a href="#parameter-generation"><code>generation</code></a>, <a href="#parameter-if_generation_match"><code>if_generation_match</code></a>, <a href="#parameter-if_generation_not_match"><code>if_generation_not_match</code></a>, <a href="#parameter-if_metageneration_match"><code>if_metageneration_match</code></a>, <a href="#parameter-if_metageneration_not_match"><code>if_metageneration_not_match</code></a>, <a href="#parameter-override_unlocked_retention"><code>override_unlocked_retention</code></a>, <a href="#parameter-predefined_acl"><code>predefined_acl</code></a>, <a href="#parameter-projection"><code>projection</code></a>, <a href="#parameter-user_project"><code>user_project</code></a></td>
     <td>Patches an object's metadata.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-bucket"><code>bucket</code></a>, <a href="#parameter-object"><code>object</code></a></td>
-    <td><a href="#parameter-generation"><code>generation</code></a>, <a href="#parameter-ifGenerationMatch"><code>ifGenerationMatch</code></a>, <a href="#parameter-ifGenerationNotMatch"><code>ifGenerationNotMatch</code></a>, <a href="#parameter-ifMetagenerationMatch"><code>ifMetagenerationMatch</code></a>, <a href="#parameter-ifMetagenerationNotMatch"><code>ifMetagenerationNotMatch</code></a>, <a href="#parameter-overrideUnlockedRetention"><code>overrideUnlockedRetention</code></a>, <a href="#parameter-predefinedAcl"><code>predefinedAcl</code></a>, <a href="#parameter-projection"><code>projection</code></a>, <a href="#parameter-userProject"><code>userProject</code></a></td>
+    <td><a href="#parameter-generation"><code>generation</code></a>, <a href="#parameter-if_generation_match"><code>if_generation_match</code></a>, <a href="#parameter-if_generation_not_match"><code>if_generation_not_match</code></a>, <a href="#parameter-if_metageneration_match"><code>if_metageneration_match</code></a>, <a href="#parameter-if_metageneration_not_match"><code>if_metageneration_not_match</code></a>, <a href="#parameter-override_unlocked_retention"><code>override_unlocked_retention</code></a>, <a href="#parameter-predefined_acl"><code>predefined_acl</code></a>, <a href="#parameter-projection"><code>projection</code></a>, <a href="#parameter-user_project"><code>user_project</code></a></td>
     <td>Updates an object's metadata.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-bucket"><code>bucket</code></a>, <a href="#parameter-object"><code>object</code></a></td>
-    <td><a href="#parameter-generation"><code>generation</code></a>, <a href="#parameter-ifGenerationMatch"><code>ifGenerationMatch</code></a>, <a href="#parameter-ifGenerationNotMatch"><code>ifGenerationNotMatch</code></a>, <a href="#parameter-ifMetagenerationMatch"><code>ifMetagenerationMatch</code></a>, <a href="#parameter-ifMetagenerationNotMatch"><code>ifMetagenerationNotMatch</code></a>, <a href="#parameter-userProject"><code>userProject</code></a></td>
+    <td><a href="#parameter-generation"><code>generation</code></a>, <a href="#parameter-if_generation_match"><code>if_generation_match</code></a>, <a href="#parameter-if_generation_not_match"><code>if_generation_not_match</code></a>, <a href="#parameter-if_metageneration_match"><code>if_metageneration_match</code></a>, <a href="#parameter-if_metageneration_not_match"><code>if_metageneration_not_match</code></a>, <a href="#parameter-user_project"><code>user_project</code></a></td>
     <td>Deletes an object and its metadata. Deletions are permanent if versioning is not enabled for the bucket, or if the generation parameter is used.</td>
 </tr>
 <tr>
@@ -548,6 +558,13 @@ The following methods are available for this resource:
     <td><a href="#parameter-destinationKmsKeyName"><code>destinationKmsKeyName</code></a>, <a href="#parameter-destinationPredefinedAcl"><code>destinationPredefinedAcl</code></a>, <a href="#parameter-dropContextGroups"><code>dropContextGroups</code></a>, <a href="#parameter-ifGenerationMatch"><code>ifGenerationMatch</code></a>, <a href="#parameter-ifGenerationNotMatch"><code>ifGenerationNotMatch</code></a>, <a href="#parameter-ifMetagenerationMatch"><code>ifMetagenerationMatch</code></a>, <a href="#parameter-ifMetagenerationNotMatch"><code>ifMetagenerationNotMatch</code></a>, <a href="#parameter-ifSourceGenerationMatch"><code>ifSourceGenerationMatch</code></a>, <a href="#parameter-ifSourceGenerationNotMatch"><code>ifSourceGenerationNotMatch</code></a>, <a href="#parameter-ifSourceMetagenerationMatch"><code>ifSourceMetagenerationMatch</code></a>, <a href="#parameter-ifSourceMetagenerationNotMatch"><code>ifSourceMetagenerationNotMatch</code></a>, <a href="#parameter-maxBytesRewrittenPerCall"><code>maxBytesRewrittenPerCall</code></a>, <a href="#parameter-projection"><code>projection</code></a>, <a href="#parameter-rewriteToken"><code>rewriteToken</code></a>, <a href="#parameter-sourceGeneration"><code>sourceGeneration</code></a>, <a href="#parameter-userProject"><code>userProject</code></a></td>
     <td>Rewrites a source object to a destination object. Optionally overrides metadata.</td>
 </tr>
+<tr>
+    <td><a href="#view_full_context"><CopyableCode code="view_full_context" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-bucket"><code>bucket</code></a>, <a href="#parameter-object"><code>object</code></a>, <a href="#parameter-contextKey"><code>contextKey</code></a></td>
+    <td><a href="#parameter-generation"><code>generation</code></a>, <a href="#parameter-userProject"><code>userProject</code></a></td>
+    <td>Retrieves a specific object context with its extended data for a given object.</td>
+</tr>
 </tbody>
 </table>
 
@@ -566,6 +583,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tbody>
 <tr id="parameter-bucket">
     <td><CopyableCode code="bucket" /></td>
+    <td><code>string</code></td>
+    <td></td>
+</tr>
+<tr id="parameter-contextKey">
+    <td><CopyableCode code="contextKey" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
@@ -599,10 +621,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-contentEncoding">
-    <td><CopyableCode code="contentEncoding" /></td>
+<tr id="parameter-content_encoding">
+    <td><CopyableCode code="content_encoding" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: contentEncoding)</td>
 </tr>
 <tr id="parameter-copySourceAcl">
     <td><CopyableCode code="copySourceAcl" /></td>
@@ -629,10 +651,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-endOffset">
-    <td><CopyableCode code="endOffset" /></td>
+<tr id="parameter-end_offset">
+    <td><CopyableCode code="end_offset" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: endOffset)</td>
 </tr>
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
@@ -684,55 +706,80 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string (int64)</code></td>
     <td></td>
 </tr>
-<tr id="parameter-includeFoldersAsPrefixes">
-    <td><CopyableCode code="includeFoldersAsPrefixes" /></td>
-    <td><code>boolean</code></td>
-    <td></td>
+<tr id="parameter-if_generation_match">
+    <td><CopyableCode code="if_generation_match" /></td>
+    <td><code>string (int64)</code></td>
+    <td> (wire: ifGenerationMatch)</td>
 </tr>
-<tr id="parameter-includeTrailingDelimiter">
-    <td><CopyableCode code="includeTrailingDelimiter" /></td>
+<tr id="parameter-if_generation_not_match">
+    <td><CopyableCode code="if_generation_not_match" /></td>
+    <td><code>string (int64)</code></td>
+    <td> (wire: ifGenerationNotMatch)</td>
+</tr>
+<tr id="parameter-if_metageneration_match">
+    <td><CopyableCode code="if_metageneration_match" /></td>
+    <td><code>string (int64)</code></td>
+    <td> (wire: ifMetagenerationMatch)</td>
+</tr>
+<tr id="parameter-if_metageneration_not_match">
+    <td><CopyableCode code="if_metageneration_not_match" /></td>
+    <td><code>string (int64)</code></td>
+    <td> (wire: ifMetagenerationNotMatch)</td>
+</tr>
+<tr id="parameter-include_folders_as_prefixes">
+    <td><CopyableCode code="include_folders_as_prefixes" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: includeFoldersAsPrefixes)</td>
+</tr>
+<tr id="parameter-include_trailing_delimiter">
+    <td><CopyableCode code="include_trailing_delimiter" /></td>
+    <td><code>boolean</code></td>
+    <td> (wire: includeTrailingDelimiter)</td>
 </tr>
 <tr id="parameter-kmsKeyName">
     <td><CopyableCode code="kmsKeyName" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-matchGlob">
-    <td><CopyableCode code="matchGlob" /></td>
+<tr id="parameter-kms_key_name">
+    <td><CopyableCode code="kms_key_name" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: kmsKeyName)</td>
+</tr>
+<tr id="parameter-match_glob">
+    <td><CopyableCode code="match_glob" /></td>
+    <td><code>string</code></td>
+    <td> (wire: matchGlob)</td>
 </tr>
 <tr id="parameter-maxBytesRewrittenPerCall">
     <td><CopyableCode code="maxBytesRewrittenPerCall" /></td>
     <td><code>string (int64)</code></td>
     <td></td>
 </tr>
-<tr id="parameter-maxResults">
-    <td><CopyableCode code="maxResults" /></td>
+<tr id="parameter-max_results">
+    <td><CopyableCode code="max_results" /></td>
     <td><code>integer (uint32)</code></td>
-    <td></td>
+    <td> (wire: maxResults)</td>
 </tr>
 <tr id="parameter-name">
     <td><CopyableCode code="name" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-overrideUnlockedRetention">
-    <td><CopyableCode code="overrideUnlockedRetention" /></td>
+<tr id="parameter-override_unlocked_retention">
+    <td><CopyableCode code="override_unlocked_retention" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: overrideUnlockedRetention)</td>
 </tr>
-<tr id="parameter-pageToken">
-    <td><CopyableCode code="pageToken" /></td>
+<tr id="parameter-page_token">
+    <td><CopyableCode code="page_token" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: pageToken)</td>
 </tr>
-<tr id="parameter-predefinedAcl">
-    <td><CopyableCode code="predefinedAcl" /></td>
+<tr id="parameter-predefined_acl">
+    <td><CopyableCode code="predefined_acl" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: predefinedAcl)</td>
 </tr>
 <tr id="parameter-prefix">
     <td><CopyableCode code="prefix" /></td>
@@ -749,30 +796,40 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-restore_token">
+    <td><CopyableCode code="restore_token" /></td>
+    <td><code>string</code></td>
+    <td> (wire: restoreToken)</td>
+</tr>
 <tr id="parameter-rewriteToken">
     <td><CopyableCode code="rewriteToken" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-softDeleted">
-    <td><CopyableCode code="softDeleted" /></td>
+<tr id="parameter-soft_deleted">
+    <td><CopyableCode code="soft_deleted" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: softDeleted)</td>
 </tr>
 <tr id="parameter-sourceGeneration">
     <td><CopyableCode code="sourceGeneration" /></td>
     <td><code>string (int64)</code></td>
     <td></td>
 </tr>
-<tr id="parameter-startOffset">
-    <td><CopyableCode code="startOffset" /></td>
+<tr id="parameter-start_offset">
+    <td><CopyableCode code="start_offset" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: startOffset)</td>
 </tr>
 <tr id="parameter-userProject">
     <td><CopyableCode code="userProject" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-user_project">
+    <td><CopyableCode code="user_project" /></td>
+    <td><code>string</code></td>
+    <td> (wire: userProject)</td>
 </tr>
 <tr id="parameter-versions">
     <td><CopyableCode code="versions" /></td>
@@ -834,19 +891,20 @@ timeCreated,
 timeDeleted,
 timeFinalized,
 timeStorageClassUpdated,
-updated
+updated,
+zonalAvailabilityInfo
 FROM google.storage.objects
 WHERE bucket = '{{ bucket }}' -- required
 AND object = '{{ object }}' -- required
 AND generation = '{{ generation }}'
-AND ifGenerationMatch = '{{ ifGenerationMatch }}'
-AND ifGenerationNotMatch = '{{ ifGenerationNotMatch }}'
-AND ifMetagenerationMatch = '{{ ifMetagenerationMatch }}'
-AND ifMetagenerationNotMatch = '{{ ifMetagenerationNotMatch }}'
+AND if_generation_match = '{{ if_generation_match }}'
+AND if_generation_not_match = '{{ if_generation_not_match }}'
+AND if_metageneration_match = '{{ if_metageneration_match }}'
+AND if_metageneration_not_match = '{{ if_metageneration_not_match }}'
 AND projection = '{{ projection }}'
-AND restoreToken = '{{ restoreToken }}'
-AND softDeleted = '{{ softDeleted }}'
-AND userProject = '{{ userProject }}'
+AND restore_token = '{{ restore_token }}'
+AND soft_deleted = '{{ soft_deleted }}'
+AND user_project = '{{ user_project }}'
 ;
 ```
 </TabItem>
@@ -893,22 +951,23 @@ timeCreated,
 timeDeleted,
 timeFinalized,
 timeStorageClassUpdated,
-updated
+updated,
+zonalAvailabilityInfo
 FROM google.storage.objects
 WHERE bucket = '{{ bucket }}' -- required
 AND delimiter = '{{ delimiter }}'
-AND endOffset = '{{ endOffset }}'
+AND end_offset = '{{ end_offset }}'
 AND filter = '{{ filter }}'
-AND includeFoldersAsPrefixes = '{{ includeFoldersAsPrefixes }}'
-AND includeTrailingDelimiter = '{{ includeTrailingDelimiter }}'
-AND matchGlob = '{{ matchGlob }}'
-AND maxResults = '{{ maxResults }}'
-AND pageToken = '{{ pageToken }}'
+AND include_folders_as_prefixes = '{{ include_folders_as_prefixes }}'
+AND include_trailing_delimiter = '{{ include_trailing_delimiter }}'
+AND match_glob = '{{ match_glob }}'
+AND max_results = '{{ max_results }}'
+AND page_token = '{{ page_token }}'
 AND prefix = '{{ prefix }}'
 AND projection = '{{ projection }}'
-AND softDeleted = '{{ softDeleted }}'
-AND startOffset = '{{ startOffset }}'
-AND userProject = '{{ userProject }}'
+AND soft_deleted = '{{ soft_deleted }}'
+AND start_offset = '{{ start_offset }}'
+AND user_project = '{{ user_project }}'
 AND versions = '{{ versions }}'
 ;
 ```
@@ -969,17 +1028,18 @@ data__timeDeleted,
 data__timeFinalized,
 data__timeStorageClassUpdated,
 data__updated,
+data__zonalAvailabilityInfo,
 bucket,
-contentEncoding,
-ifGenerationMatch,
-ifGenerationNotMatch,
-ifMetagenerationMatch,
-ifMetagenerationNotMatch,
-kmsKeyName,
+content_encoding,
+if_generation_match,
+if_generation_not_match,
+if_metageneration_match,
+if_metageneration_not_match,
+kms_key_name,
 name,
-predefinedAcl,
+predefined_acl,
 projection,
-userProject
+user_project
 )
 SELECT 
 '{{ acl }}',
@@ -1020,17 +1080,18 @@ SELECT
 '{{ timeFinalized }}',
 '{{ timeStorageClassUpdated }}',
 '{{ updated }}',
+'{{ zonalAvailabilityInfo }}',
 '{{ bucket }}',
-'{{ contentEncoding }}',
-'{{ ifGenerationMatch }}',
-'{{ ifGenerationNotMatch }}',
-'{{ ifMetagenerationMatch }}',
-'{{ ifMetagenerationNotMatch }}',
-'{{ kmsKeyName }}',
+'{{ content_encoding }}',
+'{{ if_generation_match }}',
+'{{ if_generation_not_match }}',
+'{{ if_metageneration_match }}',
+'{{ if_metageneration_not_match }}',
+'{{ kms_key_name }}',
 '{{ name }}',
-'{{ predefinedAcl }}',
+'{{ predefined_acl }}',
 '{{ projection }}',
-'{{ userProject }}'
+'{{ user_project }}'
 RETURNING
 id,
 name,
@@ -1069,7 +1130,8 @@ timeCreated,
 timeDeleted,
 timeFinalized,
 timeStorageClassUpdated,
-updated
+updated,
+zonalAvailabilityInfo
 ;
 ```
 </TabItem>
@@ -1256,26 +1318,32 @@ updated
       value: "{{ updated }}"
       description: |
         The modification time of the object metadata in RFC 3339 format. Set initially to object creation time and then updated whenever any metadata of the object changes. This includes changes made by a requester, such as modifying custom metadata, as well as changes made by Cloud Storage on behalf of a requester, such as changing the storage class based on an Object Lifecycle Configuration.
-    - name: contentEncoding
-      value: "{{ contentEncoding }}"
-    - name: ifGenerationMatch
-      value: "{{ ifGenerationMatch }}"
-    - name: ifGenerationNotMatch
-      value: "{{ ifGenerationNotMatch }}"
-    - name: ifMetagenerationMatch
-      value: "{{ ifMetagenerationMatch }}"
-    - name: ifMetagenerationNotMatch
-      value: "{{ ifMetagenerationNotMatch }}"
-    - name: kmsKeyName
-      value: "{{ kmsKeyName }}"
+    - name: zonalAvailabilityInfo
+      description: |
+        Information about the object's availability in Rapid Cache Ultra (RCU) zonal caches. This field will only populate once the object is loaded into the cache.
+      value:
+        availableZones:
+          - "{{ availableZones }}"
+    - name: content_encoding
+      value: "{{ content_encoding }}"
+    - name: if_generation_match
+      value: "{{ if_generation_match }}"
+    - name: if_generation_not_match
+      value: "{{ if_generation_not_match }}"
+    - name: if_metageneration_match
+      value: "{{ if_metageneration_match }}"
+    - name: if_metageneration_not_match
+      value: "{{ if_metageneration_not_match }}"
+    - name: kms_key_name
+      value: "{{ kms_key_name }}"
     - name: name
       value: "{{ name }}"
-    - name: predefinedAcl
-      value: "{{ predefinedAcl }}"
+    - name: predefined_acl
+      value: "{{ predefined_acl }}"
     - name: projection
       value: "{{ projection }}"
-    - name: userProject
-      value: "{{ userProject }}"
+    - name: user_project
+      value: "{{ user_project }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -1334,19 +1402,20 @@ data__timeCreated = '{{ timeCreated }}',
 data__timeDeleted = '{{ timeDeleted }}',
 data__timeFinalized = '{{ timeFinalized }}',
 data__timeStorageClassUpdated = '{{ timeStorageClassUpdated }}',
-data__updated = '{{ updated }}'
+data__updated = '{{ updated }}',
+data__zonalAvailabilityInfo = '{{ zonalAvailabilityInfo }}'
 WHERE 
 bucket = '{{ bucket }}' --required
 AND object = '{{ object }}' --required
 AND generation = '{{ generation}}'
-AND ifGenerationMatch = '{{ ifGenerationMatch}}'
-AND ifGenerationNotMatch = '{{ ifGenerationNotMatch}}'
-AND ifMetagenerationMatch = '{{ ifMetagenerationMatch}}'
-AND ifMetagenerationNotMatch = '{{ ifMetagenerationNotMatch}}'
-AND overrideUnlockedRetention = {{ overrideUnlockedRetention}}
-AND predefinedAcl = '{{ predefinedAcl}}'
+AND if_generation_match = '{{ if_generation_match}}'
+AND if_generation_not_match = '{{ if_generation_not_match}}'
+AND if_metageneration_match = '{{ if_metageneration_match}}'
+AND if_metageneration_not_match = '{{ if_metageneration_not_match}}'
+AND override_unlocked_retention = {{ override_unlocked_retention}}
+AND predefined_acl = '{{ predefined_acl}}'
 AND projection = '{{ projection}}'
-AND userProject = '{{ userProject}}'
+AND user_project = '{{ user_project}}'
 RETURNING
 id,
 name,
@@ -1385,7 +1454,8 @@ timeCreated,
 timeDeleted,
 timeFinalized,
 timeStorageClassUpdated,
-updated;
+updated,
+zonalAvailabilityInfo;
 ```
 </TabItem>
 </Tabs>
@@ -1443,19 +1513,20 @@ data__timeCreated = '{{ timeCreated }}',
 data__timeDeleted = '{{ timeDeleted }}',
 data__timeFinalized = '{{ timeFinalized }}',
 data__timeStorageClassUpdated = '{{ timeStorageClassUpdated }}',
-data__updated = '{{ updated }}'
+data__updated = '{{ updated }}',
+data__zonalAvailabilityInfo = '{{ zonalAvailabilityInfo }}'
 WHERE 
 bucket = '{{ bucket }}' --required
 AND object = '{{ object }}' --required
 AND generation = '{{ generation}}'
-AND ifGenerationMatch = '{{ ifGenerationMatch}}'
-AND ifGenerationNotMatch = '{{ ifGenerationNotMatch}}'
-AND ifMetagenerationMatch = '{{ ifMetagenerationMatch}}'
-AND ifMetagenerationNotMatch = '{{ ifMetagenerationNotMatch}}'
-AND overrideUnlockedRetention = {{ overrideUnlockedRetention}}
-AND predefinedAcl = '{{ predefinedAcl}}'
+AND if_generation_match = '{{ if_generation_match}}'
+AND if_generation_not_match = '{{ if_generation_not_match}}'
+AND if_metageneration_match = '{{ if_metageneration_match}}'
+AND if_metageneration_not_match = '{{ if_metageneration_not_match}}'
+AND override_unlocked_retention = {{ override_unlocked_retention}}
+AND predefined_acl = '{{ predefined_acl}}'
 AND projection = '{{ projection}}'
-AND userProject = '{{ userProject}}'
+AND user_project = '{{ user_project}}'
 RETURNING
 id,
 name,
@@ -1494,7 +1565,8 @@ timeCreated,
 timeDeleted,
 timeFinalized,
 timeStorageClassUpdated,
-updated;
+updated,
+zonalAvailabilityInfo;
 ```
 </TabItem>
 </Tabs>
@@ -1517,11 +1589,11 @@ DELETE FROM google.storage.objects
 WHERE bucket = '{{ bucket }}' --required
 AND object = '{{ object }}' --required
 AND generation = '{{ generation }}'
-AND ifGenerationMatch = '{{ ifGenerationMatch }}'
-AND ifGenerationNotMatch = '{{ ifGenerationNotMatch }}'
-AND ifMetagenerationMatch = '{{ ifMetagenerationMatch }}'
-AND ifMetagenerationNotMatch = '{{ ifMetagenerationNotMatch }}'
-AND userProject = '{{ userProject }}'
+AND if_generation_match = '{{ if_generation_match }}'
+AND if_generation_not_match = '{{ if_generation_not_match }}'
+AND if_metageneration_match = '{{ if_metageneration_match }}'
+AND if_metageneration_not_match = '{{ if_metageneration_not_match }}'
+AND user_project = '{{ user_project }}'
 ;
 ```
 </TabItem>
@@ -1529,6 +1601,8 @@ AND userProject = '{{ userProject }}'
 
 
 ## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="bulk_restore"
@@ -1538,7 +1612,8 @@ AND userProject = '{{ userProject }}'
         { label: 'copy', value: 'copy' },
         { label: 'move', value: 'move' },
         { label: 'restore', value: 'restore' },
-        { label: 'rewrite', value: 'rewrite' }
+        { label: 'rewrite', value: 'rewrite' },
+        { label: 'view_full_context', value: 'view_full_context' }
     ]}
 >
 <TabItem value="bulk_restore">
@@ -1647,7 +1722,8 @@ EXEC google.storage.objects.copy
 "timeDeleted": "{{ timeDeleted }}", 
 "timeFinalized": "{{ timeFinalized }}", 
 "timeStorageClassUpdated": "{{ timeStorageClassUpdated }}", 
-"updated": "{{ updated }}"
+"updated": "{{ updated }}", 
+"zonalAvailabilityInfo": "{{ zonalAvailabilityInfo }}"
 }'
 ;
 ```
@@ -1759,8 +1835,23 @@ EXEC google.storage.objects.rewrite
 "timeDeleted": "{{ timeDeleted }}", 
 "timeFinalized": "{{ timeFinalized }}", 
 "timeStorageClassUpdated": "{{ timeStorageClassUpdated }}", 
-"updated": "{{ updated }}"
+"updated": "{{ updated }}", 
+"zonalAvailabilityInfo": "{{ zonalAvailabilityInfo }}"
 }'
+;
+```
+</TabItem>
+<TabItem value="view_full_context">
+
+Retrieves a specific object context with its extended data for a given object.
+
+```sql
+EXEC google.storage.objects.view_full_context 
+@bucket='{{ bucket }}' --required, 
+@object='{{ object }}' --required, 
+@contextKey='{{ contextKey }}' --required, 
+@generation='{{ generation }}', 
+@userProject='{{ userProject }}'
 ;
 ```
 </TabItem>

@@ -107,8 +107,8 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#get_protected_resources_summary"><CopyableCode code="get_protected_resources_summary" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-keyRingsId"><code>keyRingsId</code></a>, <a href="#parameter-cryptoKeysId"><code>cryptoKeysId</code></a></td>
-    <td><a href="#parameter-fallbackScope"><code>fallbackScope</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-key_rings_id"><code>key_rings_id</code></a>, <a href="#parameter-crypto_keys_id"><code>crypto_keys_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-fallback_scope"><code>fallback_scope</code></a></td>
     <td>Returns aggregate information about the resources protected by the given Cloud KMS CryptoKey. By default, summary of resources within the same Cloud organization as the key will be returned, which requires the KMS organization service account to be configured(refer https://docs.cloud.google.com/kms/docs/view-key-usage#required-roles). If the KMS organization service account is not configured or key's project is not part of an organization, set fallback_scope to `FALLBACK_SCOPE_PROJECT` to retrieve a summary of protected resources within the key's project.</td>
 </tr>
 </tbody>
@@ -127,30 +127,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-cryptoKeysId">
-    <td><CopyableCode code="cryptoKeysId" /></td>
+<tr id="parameter-crypto_keys_id">
+    <td><CopyableCode code="crypto_keys_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: cryptoKeysId)</td>
 </tr>
-<tr id="parameter-keyRingsId">
-    <td><CopyableCode code="keyRingsId" /></td>
+<tr id="parameter-key_rings_id">
+    <td><CopyableCode code="key_rings_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: keyRingsId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-fallbackScope">
-    <td><CopyableCode code="fallbackScope" /></td>
+<tr id="parameter-fallback_scope">
+    <td><CopyableCode code="fallback_scope" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: fallbackScope)</td>
 </tr>
 </tbody>
 </table>
@@ -177,11 +177,11 @@ resourceCount,
 resourceTypes,
 warnings
 FROM google.kmsinventory.crypto_keys_protected_resources_summary
-WHERE projectsId = '{{ projectsId }}' -- required
-AND locationsId = '{{ locationsId }}' -- required
-AND keyRingsId = '{{ keyRingsId }}' -- required
-AND cryptoKeysId = '{{ cryptoKeysId }}' -- required
-AND fallbackScope = '{{ fallbackScope }}'
+WHERE locations_id = '{{ locations_id }}' -- required
+AND key_rings_id = '{{ key_rings_id }}' -- required
+AND crypto_keys_id = '{{ crypto_keys_id }}' -- required
+AND projectsId = '{{ projectsId }}' -- required
+AND fallback_scope = '{{ fallback_scope }}'
 ;
 ```
 </TabItem>

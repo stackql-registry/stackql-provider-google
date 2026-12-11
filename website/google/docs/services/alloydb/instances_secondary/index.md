@@ -53,8 +53,8 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#createsecondary"><CopyableCode code="createsecondary" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-projectsId"><code>projectsId</code></a>, <a href="#parameter-locationsId"><code>locationsId</code></a>, <a href="#parameter-clustersId"><code>clustersId</code></a></td>
-    <td><a href="#parameter-instanceId"><code>instanceId</code></a>, <a href="#parameter-requestId"><code>requestId</code></a>, <a href="#parameter-validateOnly"><code>validateOnly</code></a></td>
+    <td><a href="#parameter-locations_id"><code>locations_id</code></a>, <a href="#parameter-clusters_id"><code>clusters_id</code></a>, <a href="#parameter-projectsId"><code>projectsId</code></a></td>
+    <td><a href="#parameter-instance_id"><code>instance_id</code></a>, <a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-validate_only"><code>validate_only</code></a></td>
     <td>Creates a new SECONDARY Instance in a given project and location.</td>
 </tr>
 </tbody>
@@ -73,35 +73,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-clustersId">
-    <td><CopyableCode code="clustersId" /></td>
+<tr id="parameter-clusters_id">
+    <td><CopyableCode code="clusters_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: clustersId)</td>
 </tr>
-<tr id="parameter-locationsId">
-    <td><CopyableCode code="locationsId" /></td>
+<tr id="parameter-locations_id">
+    <td><CopyableCode code="locations_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: locationsId)</td>
 </tr>
 <tr id="parameter-projectsId">
     <td><CopyableCode code="projectsId" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE projectsId = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
-<tr id="parameter-instanceId">
-    <td><CopyableCode code="instanceId" /></td>
+<tr id="parameter-instance_id">
+    <td><CopyableCode code="instance_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: instanceId)</td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
-<tr id="parameter-validateOnly">
-    <td><CopyableCode code="validateOnly" /></td>
+<tr id="parameter-validate_only">
+    <td><CopyableCode code="validate_only" /></td>
     <td><code>boolean</code></td>
-    <td></td>
+    <td> (wire: validateOnly)</td>
 </tr>
 </tbody>
 </table>
@@ -139,12 +139,12 @@ data__observabilityConfig,
 data__pscInstanceConfig,
 data__queryInsightsConfig,
 data__readPoolConfig,
+locations_id,
+clusters_id,
 projectsId,
-locationsId,
-clustersId,
-instanceId,
-requestId,
-validateOnly
+instance_id,
+request_id,
+validate_only
 )
 SELECT 
 '{{ activationPolicy }}',
@@ -165,12 +165,12 @@ SELECT
 '{{ pscInstanceConfig }}',
 '{{ queryInsightsConfig }}',
 '{{ readPoolConfig }}',
+'{{ locations_id }}',
+'{{ clusters_id }}',
 '{{ projectsId }}',
-'{{ locationsId }}',
-'{{ clustersId }}',
-'{{ instanceId }}',
-'{{ requestId }}',
-'{{ validateOnly }}'
+'{{ instance_id }}',
+'{{ request_id }}',
+'{{ validate_only }}'
 RETURNING
 name,
 done,
@@ -185,14 +185,14 @@ response
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: instances_secondary
   props:
+    - name: locations_id
+      value: "{{ locations_id }}"
+      description: Required parameter for the instances_secondary resource.
+    - name: clusters_id
+      value: "{{ clusters_id }}"
+      description: Required parameter for the instances_secondary resource.
     - name: projectsId
       value: "{{ projectsId }}"
-      description: Required parameter for the instances_secondary resource.
-    - name: locationsId
-      value: "{{ locationsId }}"
-      description: Required parameter for the instances_secondary resource.
-    - name: clustersId
-      value: "{{ clustersId }}"
       description: Required parameter for the instances_secondary resource.
     - name: activationPolicy
       value: "{{ activationPolicy }}"
@@ -290,12 +290,17 @@ response
       value:
         allowedConsumerProjects:
           - "{{ allowedConsumerProjects }}"
+        pscAutoConnectionPolicyState: "{{ pscAutoConnectionPolicyState }}"
         pscAutoConnections:
           - consumerNetwork: "{{ consumerNetwork }}"
             consumerNetworkStatus: "{{ consumerNetworkStatus }}"
             consumerProject: "{{ consumerProject }}"
+            dnsAutomationInfos: "{{ dnsAutomationInfos }}"
             ipAddress: "{{ ipAddress }}"
+            serviceConnectionPolicy: "{{ serviceConnectionPolicy }}"
+            serviceConnectionPolicyCreationState: "{{ serviceConnectionPolicyCreationState }}"
             status: "{{ status }}"
+        pscAutoDnsState: "{{ pscAutoDnsState }}"
         pscDnsName: "{{ pscDnsName }}"
         pscInterfaceConfigs:
           - networkAttachmentResource: "{{ networkAttachmentResource }}"
@@ -312,13 +317,30 @@ response
       description: |
         Read pool instance configuration. This is required if the value of instanceType is READ_POOL.
       value:
+        autoScalingConfig:
+          policy:
+            connectionsCount:
+              targetCount: "{{ targetCount }}"
+            coolDownPeriodSec: "{{ coolDownPeriodSec }}"
+            cpuUtilization:
+              utilizationTarget: {{ utilizationTarget }}
+            enabled: {{ enabled }}
+            maxNodeCount: "{{ maxNodeCount }}"
+          schedules:
+            - cronExpression: "{{ cronExpression }}"
+              description: "{{ description }}"
+              disabled: {{ disabled }}
+              durationSec: "{{ durationSec }}"
+              minNodeCount: "{{ minNodeCount }}"
+              name: "{{ name }}"
+              timeZone: "{{ timeZone }}"
         nodeCount: {{ nodeCount }}
-    - name: instanceId
-      value: "{{ instanceId }}"
-    - name: requestId
-      value: "{{ requestId }}"
-    - name: validateOnly
-      value: {{ validateOnly }}
+    - name: instance_id
+      value: "{{ instance_id }}"
+    - name: request_id
+      value: "{{ request_id }}"
+    - name: validate_only
+      value: {{ validate_only }}
 `}</CodeBlock>
 
 </TabItem>

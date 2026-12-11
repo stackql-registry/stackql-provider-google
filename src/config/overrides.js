@@ -1,4 +1,16 @@
 export const resourceNameOverridesByOperationId = {
+    // googleadmin (service `directory`): user aliases and group aliases are
+    // distinct endpoints that both tag to `aliases`, so one of them silently won
+    // the resource depending on the discovery doc's key order and the other was
+    // unreachable - and the winner flipped between regenerations, taking the
+    // required params with it (userKey vs groupKey). Pin the user aliases to
+    // `aliases` (the published surface) and give the group aliases their own
+    // resource, which makes both addressable and removes the collision.
+    directory: {
+        'directory.groups.aliases.list': 'group_aliases',
+        'directory.groups.aliases.insert': 'group_aliases',
+        'directory.groups.aliases.delete': 'group_aliases',
+    },
     aiplatform: {
         'aiplatform.projects.locations.metadataStores.contexts.queryContextLineageSubgraph': 'context_lineage_subgraph',
         'aiplatform.projects.locations.metadataStores.contexts.addContextArtifactsAndExecutions': 'contexts',
@@ -209,6 +221,8 @@ export const resourceNameOverridesByOperationId = {
         'compute.regionNetworkFirewallPolicies.getAssociation': 'firewall_policies_associations',
         'compute.regionNetworkFirewallPolicies.addAssociation': 'firewall_policies_associations',
         'compute.regionNetworkFirewallPolicies.removeAssociation': 'firewall_policies_associations',
+        'compute.regionNetworkFirewallPolicies.patchAssociation': 'firewall_policies_associations',
+        'compute.networkFirewallPolicies.aggregatedList': 'firewall_policies',
         'compute.networkFirewallPolicies.getIamPolicy': 'firewall_policies_iam_policies',
         'compute.networkFirewallPolicies.setIamPolicy': 'firewall_policies_iam_policies',
         'compute.networkFirewallPolicies.testIamPermissions': 'firewall_policies_iam_policies',

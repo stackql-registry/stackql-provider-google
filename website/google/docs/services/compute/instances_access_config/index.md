@@ -53,22 +53,22 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#add_access_config"><CopyableCode code="add_access_config" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-networkInterface"><code>networkInterface</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-network_interface"><code>network_interface</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Adds an access config to an instance's network interface.</td>
 </tr>
 <tr>
     <td><a href="#update_access_config"><CopyableCode code="update_access_config" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-networkInterface"><code>networkInterface</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-network_interface"><code>network_interface</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Updates the specified access config from an instance's network interface<br />with the data included in the request. This method supportsPATCH<br />semantics and uses theJSON merge<br />patch format and processing rules.</td>
 </tr>
 <tr>
     <td><a href="#delete_access_config"><CopyableCode code="delete_access_config" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-accessConfig"><code>accessConfig</code></a>, <a href="#parameter-networkInterface"><code>networkInterface</code></a></td>
-    <td><a href="#parameter-requestId"><code>requestId</code></a></td>
+    <td><a href="#parameter-zone"><code>zone</code></a>, <a href="#parameter-instance"><code>instance</code></a>, <a href="#parameter-access_config"><code>access_config</code></a>, <a href="#parameter-network_interface"><code>network_interface</code></a>, <a href="#parameter-project"><code>project</code></a></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a></td>
     <td>Deletes an access config from an instance's network interface.</td>
 </tr>
 </tbody>
@@ -87,35 +87,35 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-accessConfig">
-    <td><CopyableCode code="accessConfig" /></td>
+<tr id="parameter-access_config">
+    <td><CopyableCode code="access_config" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: accessConfig)</td>
 </tr>
 <tr id="parameter-instance">
     <td><CopyableCode code="instance" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-networkInterface">
-    <td><CopyableCode code="networkInterface" /></td>
+<tr id="parameter-network_interface">
+    <td><CopyableCode code="network_interface" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: networkInterface)</td>
 </tr>
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Google Cloud project id. Resolved from the GOOGLE_PROJECT environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE project = '&lt;project&gt;'. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: GOOGLE_PROJECT)</td>
 </tr>
 <tr id="parameter-zone">
     <td><CopyableCode code="zone" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-requestId">
-    <td><CopyableCode code="requestId" /></td>
+<tr id="parameter-request_id">
+    <td><CopyableCode code="request_id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td> (wire: requestId)</td>
 </tr>
 </tbody>
 </table>
@@ -144,11 +144,11 @@ data__publicPtrDomainName,
 data__securityPolicy,
 data__setPublicPtr,
 data__type,
-project,
 zone,
 instance,
-networkInterface,
-requestId
+network_interface,
+project,
+request_id
 )
 SELECT 
 '{{ externalIpv6 }}',
@@ -160,11 +160,11 @@ SELECT
 '{{ securityPolicy }}',
 {{ setPublicPtr }},
 '{{ type }}',
-'{{ project }}',
 '{{ zone }}',
 '{{ instance }}',
-'{{ networkInterface }}',
-'{{ requestId }}'
+'{{ network_interface }}',
+'{{ project }}',
+'{{ request_id }}'
 RETURNING
 id,
 name,
@@ -173,6 +173,7 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -201,17 +202,17 @@ zone
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: instances_access_config
   props:
-    - name: project
-      value: "{{ project }}"
-      description: Required parameter for the instances_access_config resource.
     - name: zone
       value: "{{ zone }}"
       description: Required parameter for the instances_access_config resource.
     - name: instance
       value: "{{ instance }}"
       description: Required parameter for the instances_access_config resource.
-    - name: networkInterface
-      value: "{{ networkInterface }}"
+    - name: network_interface
+      value: "{{ network_interface }}"
+      description: Required parameter for the instances_access_config resource.
+    - name: project
+      value: "{{ project }}"
       description: Required parameter for the instances_access_config resource.
     - name: externalIpv6
       value: "{{ externalIpv6 }}"
@@ -278,8 +279,8 @@ zone
         The type of configuration. In accessConfigs (IPv4), the
         default and only option is ONE_TO_ONE_NAT. Inipv6AccessConfigs, the default and only option isDIRECT_IPV6.
       valid_values: ['DIRECT_IPV6', 'ONE_TO_ONE_NAT']
-    - name: requestId
-      value: "{{ requestId }}"
+    - name: request_id
+      value: "{{ request_id }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -311,11 +312,11 @@ data__securityPolicy = '{{ securityPolicy }}',
 data__setPublicPtr = {{ setPublicPtr }},
 data__type = '{{ type }}'
 WHERE 
-project = '{{ project }}' --required
-AND zone = '{{ zone }}' --required
+zone = '{{ zone }}' --required
 AND instance = '{{ instance }}' --required
-AND networkInterface = '{{ networkInterface }}' --required
-AND requestId = '{{ requestId}}'
+AND network_interface = '{{ network_interface }}' --required
+AND project = '{{ project }}' --required
+AND request_id = '{{ request_id}}'
 RETURNING
 id,
 name,
@@ -324,6 +325,7 @@ creationTimestamp,
 description,
 endTime,
 error,
+getHealthOperationMetadata,
 getVersionOperationMetadata,
 httpErrorMessage,
 httpErrorStatusCode,
@@ -363,12 +365,12 @@ Deletes an access config from an instance's network interface.
 
 ```sql
 DELETE FROM google.compute.instances_access_config
-WHERE project = '{{ project }}' --required
-AND zone = '{{ zone }}' --required
+WHERE zone = '{{ zone }}' --required
 AND instance = '{{ instance }}' --required
-AND accessConfig = '{{ accessConfig }}' --required
-AND networkInterface = '{{ networkInterface }}' --required
-AND requestId = '{{ requestId }}'
+AND access_config = '{{ access_config }}' --required
+AND network_interface = '{{ network_interface }}' --required
+AND project = '{{ project }}' --required
+AND request_id = '{{ request_id }}'
 ;
 ```
 </TabItem>

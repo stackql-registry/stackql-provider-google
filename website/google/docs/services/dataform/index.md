@@ -18,7 +18,7 @@ dataform service documentation.
 
 :::info[Service Summary]
 
-total resources: __22__  
+total resources: __24__  
 
 :::
 
@@ -26,6 +26,7 @@ total resources: __22__
 <div class="row">
 <div class="providerDocColumn">
 <a href="/services/dataform/compilation_results/">compilation_results</a><br />
+<a href="/services/dataform/compilation_results_long_running/">compilation_results_long_running</a><br />
 <a href="/services/dataform/config/">config</a><br />
 <a href="/services/dataform/folders/">folders</a><br />
 <a href="/services/dataform/folders_iam_policies/">folders_iam_policies</a><br />
@@ -48,6 +49,7 @@ total resources: __22__
 <a href="/services/dataform/workspaces_file_diff/">workspaces_file_diff</a><br />
 <a href="/services/dataform/workspaces_file_git_statuses/">workspaces_file_git_statuses</a><br />
 <a href="/services/dataform/workspaces_git_ahead_behind/">workspaces_git_ahead_behind</a><br />
-<a href="/services/dataform/workspaces_iam_policies/">workspaces_iam_policies</a>
+<a href="/services/dataform/workspaces_iam_policies/">workspaces_iam_policies</a><br />
+<a href="/services/dataform/workspaces_long_running/">workspaces_long_running</a>
 </div>
 </div>
