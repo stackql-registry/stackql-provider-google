@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage firebase resources using SQL
+description: "Query, deploy and manage the default_location resource in the firebase firebase service using SQL"
 custom_edit_url: null
 image: /img/stackql-firebase-provider-featured-image.png
 ---

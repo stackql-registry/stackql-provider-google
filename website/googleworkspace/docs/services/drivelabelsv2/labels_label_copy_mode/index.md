@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage googleworkspace resources using SQL
+description: "Query, deploy and manage the labels_label_copy_mode resource in the googleworkspace drivelabelsv2 service using SQL"
 custom_edit_url: null
 image: /img/stackql-googleworkspace-provider-featured-image.png
 ---

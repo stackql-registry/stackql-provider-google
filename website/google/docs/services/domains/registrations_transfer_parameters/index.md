@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage google resources using SQL
+description: "Query, deploy and manage the registrations_transfer_parameters resource in the google domains service using SQL"
 custom_edit_url: null
 image: /img/stackql-google-provider-featured-image.png
 ---
