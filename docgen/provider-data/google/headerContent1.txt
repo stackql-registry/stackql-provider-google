@@ -13,6 +13,7 @@ description: Query, deploy and manage Google Cloud Platform resources using SQL
 custom_edit_url: null
 image: /img/stackql-google-provider-featured-image.png
 id: 'provider-intro'
+softwareApplication: true
 
 ---
 
