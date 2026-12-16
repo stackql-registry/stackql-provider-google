@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage googleadmin resources using SQL
+description: "Query, deploy and manage googleadmin directory resources using SQL"
 custom_edit_url: null
 image: /img/stackql-googleadmin-provider-featured-image.png
 ---

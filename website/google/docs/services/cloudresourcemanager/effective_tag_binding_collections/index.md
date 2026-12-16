@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage google resources using SQL
+description: "Query, deploy and manage the effective_tag_binding_collections resource in the google cloudresourcemanager service using SQL"
 custom_edit_url: null
 image: /img/stackql-google-provider-featured-image.png
 ---
