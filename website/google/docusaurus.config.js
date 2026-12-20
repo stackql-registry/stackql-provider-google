@@ -12,7 +12,21 @@ const config = withStructuredData(createConfig({
   overrides: {
     future: {
       v4: true,
-      faster: true,
+      // Spelled out instead of `faster: true` to leave the two caches off:
+      // they keep every compiled page in memory, and this site (2,400 pages)
+      // builds in a container with about 8 GB. Cold local build: peak 10.0 GB
+      // with the caches, 8.0 GB without.
+      faster: {
+        swcJsLoader: true,
+        swcJsMinimizer: true,
+        swcHtmlMinimizer: true,
+        lightningCssMinimizer: true,
+        rspackBundler: true,
+        rspackPersistentCache: false,
+        mdxCrossCompilerCache: false,
+        ssgWorkerThreads: true,
+        gitEagerVcs: true,
+      },
     },
   },
 }), { providerName, providerTitle });
