@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage google resources using SQL
+description: "Query, deploy and manage the snapshots resource in the google dataflow service using SQL"
 custom_edit_url: null
 image: /img/stackql-google-provider-featured-image.png
 ---

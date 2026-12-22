@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage google resources using SQL
+description: "Query, deploy and manage the reservation_groups resource in the google bigqueryreservation service using SQL"
 custom_edit_url: null
 image: /img/stackql-google-provider-featured-image.png
 ---

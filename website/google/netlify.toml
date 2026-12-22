@@ -11,5 +11,14 @@
   # pages / 35 MB. Docusaurus sizes its static-generation worker pool from the
   # CPU count the container reports, not its memory, and each worker may grow
   # to ~1 GB before it is recycled - cap the pool and its async concurrency.
-  DOCUSAURUS_SSG_WORKER_THREAD_COUNT = "2"
+  # With the structured-data, AEO and stackql-deploy template plugins two
+  # workers still hit the limit (a deploy preview was killed with exit 137),
+  # so pages render in the main process: one copy of the server bundle.
+  DOCUSAURUS_SSG_WORKER_THREAD_COUNT = "1"
   DOCUSAURUS_SSR_CONCURRENCY = "8"
+  # Rspack keeps about 5 GB of native memory after bundling, so the JS heap has
+  # to stay small while pages render and the postBuild plugins run. Uncapped it
+  # grows to 2.4 GB before a full collection; about 1.1 GB of that is live.
+  NODE_OPTIONS = "--max-old-space-size=2048"
+  # Phase timings and heap sizes in the deploy log.
+  DOCUSAURUS_PERF_LOGGER = "true"
